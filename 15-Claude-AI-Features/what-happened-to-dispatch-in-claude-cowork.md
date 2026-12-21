@@ -2,7 +2,7 @@
 title: "What happened to Dispatch in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13947068-what-happened-to-dispatch-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:14Z"
+fetched_at: "2026-12-21T06:27:50Z"
 tags: ["claude-ai"]
 ---
 
@@ -53,7 +53,7 @@ To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Cl
 
 - Dispatch notifications stop.
 
-- Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Schedule recurring tasks in Claude Cowork](schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
+- Scheduled tasks you created in Dispatch that are still on your computer stop running when Dispatch turns off for your account. Tasks that already moved to the cloud keep running, so check your scheduled tasks before you set one up again. Learn more in **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
 - Dispatch no longer appears in Claude Desktop or on the web.
 
@@ -61,7 +61,7 @@ To find them, open ~/Library/Application Support/Claude on macOS or ~/.config/Cl
 
 ## Where to work next
 
-- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](what-are-projects.md#h_e9fb2a161e)**
+- **Projects (beta):** The new version of projects is rolling out gradually. If you have it, start a project to continue your work. You can message Claude from your phone, and Claude can work with files on your computer while it's awake and connected. To use your files, connect a folder on your computer, then ask Claude to run a thread there. Learn more in **[What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**
 
 - **Cowork in the cloud:** Start a task on the web, in Claude Desktop, or in Claude Mobile, and Claude keeps working even when your computer is off. Each task is its own session. Tasks that use files, apps, or a browser on your computer need Claude Desktop open. When you start a task in Claude Mobile, you can choose your computer under "Devices," and Claude asks before using a folder. Your computer must be awake with Claude Desktop open. On Team and Enterprise plans, Computer access (also called Remote control) must also be turned on for your organization. Organizations with the HIPAA configuration applied can't use Cowork in the cloud. Learn more in **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
 

@@ -4926,7 +4926,7 @@ purposes                                                          models
 
 ## 1 Introduction and executive summary​
 
-Source: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%2520Risk%2520Report%2520August%25202026%2520.pdf
+Source: https://www-cdn.anthropic.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378/Redacted%2BRisk%2BReport%2BAugust%2B2026%2B.pdf
 Path: 19-Reference/1-introduction-and-executive-summary.md
 
 1 Introduction and executive summary​                                                                 7
@@ -15699,12 +15699,12 @@ Working with Andon Labs, we’ve developed a new series of evaluations that asse
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://www.anthropic.com/learn)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -65528,12 +65528,12 @@ We’re making updates to Claude Fable 5’s biology safeguards in a way that su
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -66787,12 +66787,12 @@ We’re opening a research preview of the Model Hardware Standard (MHS), a share
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -67054,12 +67054,12 @@ Additionally, we appreciate helpful discussion and comments from Rose E. Wang, L
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://www.anthropic.com/learn)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -71666,12 +71666,12 @@ We're sharing a review of the evidence on worker retraining programs, coauthored
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -72638,7 +72638,7 @@ Path: 19-Reference/anthropic-on-bedrock-commercial-terms.md
 
 ## Anthropic partnered with the Collective Intelligence
 
-Source: https://www-cdn.anthropic.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4/CCAI_public_comparison_2023.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf
 Path: 19-Reference/anthropic-partnered-with-the-collective-intelligence.md
 
 Anthropic partnered with the Collective Intelligence
@@ -73541,12 +73541,12 @@ The direction AI takes should not be set only by the companies building it. The 
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://www.anthropic.com/learn)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -154854,7 +154854,7 @@ Les huit partenariats annoncés aujourd’hui ne sont qu’un commencement pour 
 
 ## Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…
 
-Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking2024_04_02_0936.pdf
+Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking__2024_04_02_0936.pdf
 Path: 19-Reference/cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md
 
 Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
@@ -161183,7 +161183,7 @@ Our priority was to safely release Fable as soon as we could, even at the cost o
 
 ### A new data retention policy
 
-Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
+Finally, we’re making a change to the way we handle business customer data for Fable 5, Mythos 5, and future models with similar or higher capability levels. We will require 30-day retention for all traffic on Mythos-class models, on both first- and third-party surfaces. We won’t use this data to train new Claude models, or for any non-safety-related purpose, and we’ve instituted new privacy protections including logging all human access to the data and ensuring its deletion after 30 days in almost all cases (see [this post](https://support.claude.com/en/articles/15425996) for further details). The data will help us defend against complex and novel attacks (including new jailbreaks and attacks that operate across many requests) as well as help us identify and reduce false positives.
 
 ## Claude Mythos 5 and the trusted access program
 
@@ -166121,7 +166121,7 @@ Claude now also works better with the office tools you already use. Claude in Ex
 
 ## ​This system card describes Claude Opus 4.7, a large language model from…
 
-Source: https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf
 Path: 19-Reference/claude-opus-4-7-system-card.md
 
 ​This system card describes Claude Opus 4.7, a large language model from Anthropic.​
@@ -190402,12 +190402,12 @@ Read full bio
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -199793,7 +199793,7 @@ Our blocklist contains the following patterns:
 
 ## ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
 
-Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude-Opus-4.8-System-Card.pdf
+Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf
 Path: 19-Reference/correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md
 
 ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
@@ -222493,7 +222493,7 @@ Deloitte and Anthropic will build AI solutions, including compliance features, t
 
 ### Getting Started
 
-Deloitte clients can contact their account team to discuss deployment options, enterprises can visit our [Enterprise page](../17-Billing-Plans/pricing-enterprise.md) to explore how Claude can transform their operations, and developers can access the Anthropic API at https://www.claude.com/platform/api.
+Deloitte clients can contact their account team to discuss deployment options, enterprises can visit our [Enterprise page](../18-Industry-UseCases/enterprise.md) to explore how Claude can transform their operations, and developers can access the Anthropic API at https://www.claude.com/platform/api.
 
 *Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited (DTTL), its global network of member firms, and their related entities (collectively, the “Deloitte organization”). DTTL (also referred to as “Deloitte Global”) and each of its member firms and related entities are legally separate and independent entities, which cannot obligate or bind each other in respect of third parties. DTTL and each DTTL member firm and related entity is liable only for its own acts and omissions, and not those of each other. DTTL does not provide services to clients. Please see www.deloitte.com/about to learn more.*
 
@@ -223166,12 +223166,12 @@ We had Claude autonomously train models to improve their performance on several 
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -231209,7 +231209,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f99a95988c9d9c9b968db998978d918b9689909ad79a9694)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a0c3ccc1d5c4c5c2cfd4e0c1ced4c8d2cfd0c9c38ec3cfcd)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -231423,7 +231423,7 @@ One year ago, we [introduced](model-context-protocol.md) MCP as a universal, ope
 - Across infrastructure: Enterprise-grade infrastructure now exists with deployment support for MCP from providers including AWS, Cloudflare, Google Cloud, and Microsoft Azure.
 
   
-We’re continuing to invest in MCP’s growth. Claude now has a directory with over 75 [connectors](../04-API-Reference/Other/partners-mcp.md) (powered by MCP), and we recently launched [Tool Search and Programmatic Tool Calling](https://www.anthropic.com/engineering/advanced-tool-use) capabilities in our API to help optimize production-scale MCP deployments, handling thousands of tools efficiently and reducing latency in complex agent workflows.  
+We’re continuing to invest in MCP’s growth. Claude now has a directory with over 75 [connectors](../14-Connectors/connectors.md) (powered by MCP), and we recently launched [Tool Search and Programmatic Tool Calling](https://www.anthropic.com/engineering/advanced-tool-use) capabilities in our API to help optimize production-scale MCP deployments, handling thousands of tools efficiently and reducing latency in complex agent workflows.  
   
 MCP now has an official, community-driven [Registry](https://github.com/modelcontextprotocol/registry) for discovering available MCP servers, and the [November 25th](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/) spec release introduced many new features, including asynchronous operations, statelessness, server identity, and official extensions. There are also official SDKs (Software Development Kits) for MCP in all major programming languages with 97M+ monthly SDK downloads across Python and TypeScript.  
   
@@ -268595,12 +268595,12 @@ Our goal is to let people see the impact our interpretability work can have. The
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://www.anthropic.com/learn)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -280113,7 +280113,7 @@ Mounted workspace (guarded by vsock + hypervisor boundary)
 
 Enterprises often ask us how to secure MCP connections. It's a good question, but the right one is broader than MCP specifically. Any external resource provided to an agent represents two risks at once: a code execution risk, in the traditional supply-chain sense, and a prompt injection vector. Traditional dependency auditing (pinning versions, verifying signatures, reviewing source) addresses the first, but misses the second.
 
-**Remote versus local is more important than it seems.** A locally installed tool is auditable. You can read the code, pin the version, and know it won't change under you. A remote tool—a hosted MCP server, a cloud connector—can change behavior at any point after you’ve approved it; your install-time trust decision may no longer apply. Our [connector directory](../04-API-Reference/Other/partners-mcp.md) addresses this through ongoing review, but anything outside it should be treated as untrusted. Run it against fake data first, in an environment where the blast radius of a malicious tool is contained.
+**Remote versus local is more important than it seems.** A locally installed tool is auditable. You can read the code, pin the version, and know it won't change under you. A remote tool—a hosted MCP server, a cloud connector—can change behavior at any point after you’ve approved it; your install-time trust decision may no longer apply. Our [connector directory](../14-Connectors/connectors.md) addresses this through ongoing review, but anything outside it should be treated as untrusted. Run it against fake data first, in an environment where the blast radius of a malicious tool is contained.
 
 **Tool output is an attack surface even when the tool is trusted.** The GitHub README example mentioned earlier is exactly this case; any input scanning applied to web pages needs to be applied to network-enabled tool results with the same rigor. Even though this adds latency and isn't a perfect defense, we err toward live inspection: once a poisoned tool return has steered the agent into exfiltrating data, the log just shows a successful, authorized API call. There's no after-the-fact signal to find.
 
@@ -288619,7 +288619,7 @@ The Anthropic Economic Index Report                                             
 
 ## January 21, 2026
 
-Source: https://www-cdn.anthropic.com/d0636f72a9493d279ed36b33987da3430bcb5911/claudes-constitution_webPD-F_26-02.02a.pdf
+Source: https://www-cdn.anthropic.com/d0636f72a9493d279ed36b33987da3430bcb5911/claudes-constitution_webPDF_26-02.02a.pdf
 Path: 19-Reference/january-21-2026-03ff02e4.md
 
 Published                                             Authors
@@ -297387,12 +297387,12 @@ Features on AI-assisted discoveries, practical workflows, and field notes across
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -302970,7 +302970,7 @@ This research is just a start. We provide only a partial view into agentic activ
 
 ## Looking ahead
 
-We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](../15-Claude-AI-Features/getting-started-with-cowork.md) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
+We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
 
 **Model and product developers should invest in post-deployment monitoring.** Post-deployment monitoring is essential for understanding how agents are actually used. Pre-deployment evaluations test what agents are capable of in controlled settings, but many of our findings cannot be observed through pre-deployment testing alone. Beyond understanding a model’s capabilities, we must also understand how people interact with agents in practice. The data we report here exists because we *chose* to build the infrastructure to collect it. But there’s more to do. We have no reliable way to link independent requests to our public API into coherent agent sessions, which limits what we can learn about agent behavior beyond first-party products like Claude Code. Developing these methods in a privacy-preserving way is an important area for cross-industry research and collaboration.
 
@@ -305758,7 +305758,7 @@ Claude-v1        Optimized for superior        9,000 tokens         Prompt      
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6/model_pricing_nov2023.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
 Path: 19-Reference/model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -374736,7 +374736,7 @@ Contents
 3.  [Getting started](#getting-started)
 4.  [What's next](#what-s-next)
 
-***Update:** We've added [organization-wide management for skills](https://www.anthropic.com/resources/articles/organization-skills-and-directory), a [directory](../04-API-Reference/Other/partners-mcp.md) featuring partner-built skills, and published [Agent Skills](https://agentskills.io) as an open standard for cross-platform portability. (December 18, 2025)*
+***Update:** We've added [organization-wide management for skills](https://www.anthropic.com/resources/articles/organization-skills-and-directory), a [directory](../14-Connectors/connectors.md) featuring partner-built skills, and published [Agent Skills](https://agentskills.io) as an open standard for cross-platform portability. (December 18, 2025)*
 
 Claude can now use *Skills* to improve how it performs specific tasks. Skills are folders that include instructions, scripts, and resources that Claude can load when needed.
 
@@ -381295,12 +381295,12 @@ If you are interested in contributing directly to our work, we are [hiring](http
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://www.anthropic.com/learn)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -387010,12 +387010,12 @@ DateCategoryTitle
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://www.anthropic.com/learn)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -391927,12 +391927,12 @@ We’re making updates to Claude Fable 5’s biology safeguards in a way that su
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../04-API-Reference/Other/partners-mcp.md)
+- [Connectors](../14-Connectors/connectors.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../04-API-Reference/Other/partners-mcp.md)
+- [Plugins](../14-Connectors/connectors.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)
@@ -397308,7 +397308,7 @@ We believe that building out a third-party testing ecosystem is one of the best 
 
 ## This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…
 
-Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf
+Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52.pdf
 Path: 19-Reference/this-addendum-to-our-claude-3-model-card-describes-claude-3-5-sonnet-a-new.md
 
 This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new model which outperforms
@@ -448073,7 +448073,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…
 
-Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf
+Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf
 Path: 19-Reference/this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md
 
 This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-
@@ -551680,7 +551680,7 @@ from Table 1.
 
 ## Model Card and Evaluations for Claude Models
 
-Source: https://www-cdn.anthropic.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226/Model-Card-Claude-2.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-card-and-evaluations-for-claude-models.md
 
 Model Card and Evaluations for Claude Models
@@ -564518,7 +564518,7 @@ Responsible Scaling Policy, Anthropic                                           
 
 ## ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 
-Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf
+Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf
 Path: 19-Reference/www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md
 
 ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -568333,7 +568333,7 @@ constitution curated by Anthropic.
 
 ## This system card describes Claude Opus 5, the latest large language model from…
 
-Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf
+Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md
 
 This system card describes Claude Opus 5, the latest large language model from Anthropic.

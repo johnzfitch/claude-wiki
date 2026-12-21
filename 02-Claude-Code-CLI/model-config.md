@@ -2,8 +2,8 @@
 title: "Model configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/model-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:23:14Z"
-last_modified: "Sat, 19 Dec 2026 19:29:23 GMT"
+fetched_at: "2026-12-21T06:27:23Z"
+last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
 tags: ["claude-code"]
 ---
 
@@ -60,6 +60,14 @@ The `opus`, `sonnet`, and `haiku` aliases resolve to the newest version on the A
 Unless you set `ANTHROPIC_DEFAULT_FABLE_MODEL`, the `fable` alias resolves to Fable 5 in [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions and to Fable 5.2 everywhere else. A gateway that isn’t configured to serve `claude-fable-5-2` rejects requests for that model. To use Fable 5.2 through a gateway that serves it, select it with `/model claude-fable-5-2`. Where `opus` or `sonnet` resolves to an older model, newer models are available by selecting the full model name explicitly or setting `ANTHROPIC_DEFAULT_OPUS_MODEL` or `ANTHROPIC_DEFAULT_SONNET_MODEL`. Earlier versions resolve these aliases to older models. For the version at which each alias changed, see [Version history](#version-history). Aliases point to the recommended version for your provider and update over time. To pin to a specific version, use the full model name, for example `claude-opus-5-5`, or set the corresponding environment variable like `ANTHROPIC_DEFAULT_OPUS_MODEL`.
 
 Sonnet 5.5 requires Claude Code v2.1.284 or later, and Opus 5.5 requires v2.1.280 or later. If a request for one of them from an older version fails, see [Claude Code does not support this model](errors.md#claude-code-does-not-support-this-model). Use v2.1.293 or later with Haiku 5.5. Run `claude update` to upgrade.
+
+#### [](#sonnet-4-6-model-list)Sonnet 4.6 on Pro, Max, and Ultra plans
+
+To keep using Sonnet 4.6 on a Pro, Max, or Ultra plan when you can’t select it with `/model`, start a session with `claude --model claude-sonnet-4-6`. Anthropic [removed Sonnet 4.6 from the model list](https://support.claude.com/en/articles/18537562) for these plans on December 17, 2026. If you saved Sonnet 4.6 as the model in your [user settings](settings.md#where-settings-live), Claude Code might change that setting to the `sonnet` alias. After that change, you see a notice like this one when you next start Claude Code in the terminal:
+
+```python
+Your default is now Sonnet 5.5, as 4.6 left the model list
+```
 
 ### [](#work-with-fable)Work with Fable
 
@@ -284,7 +292,7 @@ Every surface enforces the allowlist it receives. Which delivery mechanism reach
 
 #### [](#when-the-allowlist-limits-cowork)When the allowlist limits Cowork
 
-On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). If you turn on **Auto model for unified Chat and Cowork** there, members who get it can still use disabled [models it covers](https://support.claude.com/en/articles/18415222) in Cowork and unified conversations. The Models page has these limits:
+On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). You might also see a setting there for the **Auto** option in unified Chat and Cowork. If you turn it on, members who get it can still use disabled [models it covers](https://support.claude.com/en/articles/18415222) in Chat and Cowork. The Models page has these limits:
 
 - It has no switch for Haiku models or for a model that isn’t generally available.
 - You can’t disable a model there for one product alone.
@@ -374,7 +382,7 @@ If none of those is permitted, a session starting on the Default option [refuses
 
 Organization admins on Claude Enterprise plans restrict which models members can run by disabling individual models in the claude.ai admin console. This restriction is delivered with the account’s entitlements when Claude Code authenticates, separate from any `availableModels` list in settings, and the server enforces the same restriction independently when a session is created. Requires Claude Code v2.1.187 or later. The restriction applies when a member signs in or uses their own API key. Organization-scoped credentials, such as organization service keys, are not tied to a user, so the restriction does not apply to them. The Claude Console has no model restriction control. Organizations without a Claude Enterprise plan, including those whose members authenticate through the Anthropic API, restrict models with [`availableModels`](#restrict-model-selection) in [managed settings](../13-Enterprise-Admin/managed-settings.md) instead, adding [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model) to cover the Default option. [Surface coverage](#surface-coverage) says how each surface receives and enforces these settings. A restricted model is hidden from the `/model` picker. Selecting it by name with `--model`, the `ANTHROPIC_MODEL` environment variable, or the `model` setting shows the notice `Model "<name>" is restricted by your organization's settings. Using <model> instead.` and the session starts on an allowed model. Typing `/model <name>` for a restricted model is rejected with `Model '<name>' is restricted by your organization's settings. Run /model to choose a different model.` and the session keeps its current model. A [model family alias](#restrict-model-selection) such as `opus` resolves to its usual model when the organization permits it. When the organization restricts that model, Claude Code substitutes the newest version of the family that the organization permits, with the same substitution notice. `/model <alias>` is rejected only when every version of its family is restricted; an alias set with `--model`, `ANTHROPIC_MODEL`, or the `model` setting is still replaced at startup in that case. Before v2.1.205, a family alias was substituted or rejected based on its newest released version alone, even when an older version was allowed. Restrictions apply org-wide or per role:
 
-- Disabling a model at the organization level removes it for every member, except in Cowork and unified conversations where the [Auto model setting](#when-the-allowlist-limits-cowork) covers it.
+- If you disable a model at the organization level, every member loses it, except in Chat and Cowork where the [setting for **Auto**](#when-the-allowlist-limits-cowork) covers it.
 - Role-level access grants different models to different custom roles, and a member who holds several roles can use any model that one of their roles grants.
 - Haiku models are always available and can’t be disabled, so every member keeps at least one usable model.
 - An access change takes effect on new requests within about a minute; the `/model` picker reflects it the next time a session starts.
@@ -689,7 +697,7 @@ Claude Code checks these plan requirements only when it connects to the Anthropi
 
 #### [](#select-1m-context-for-opus-4-6-or-sonnet-4-6)Select 1M context for Opus 4.6 or Sonnet 4.6
 
-To select a 1M variant by name, append the `[1m]` suffix to a model alias or a full model name:
+For Sonnet 4.6 on [Pro, Max, and Ultra plans](#sonnet-4-6-model-list), start a session with `claude --model 'claude-sonnet-4-6[1m]'`. To select a 1M variant by name, append the `[1m]` suffix to a model alias or a full model name:
 
 ```python
 # Append [1m] to a full model name

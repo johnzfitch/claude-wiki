@@ -2,7 +2,7 @@
 title: "Claude Enterprise | Enterprise AI software and solutions"
 source_url: "https://www.claude.com/enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-20T06:22:39Z"
+fetched_at: "2026-12-21T06:27:03Z"
 tags: ["enterprise"]
 ---
 
@@ -12,7 +12,7 @@ Built for the work you have to get right
 
 Help your teams tackle their hardest problems on Claude’s frontier models, with safeguards built in. Stay in control of data, access, and spend.
 
-[Explore resources](https://www.claude.com/resources/collections/top-claude-enterprise-ai-articles)[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.claude.com/contact-sales)[Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)
 
 - 
 

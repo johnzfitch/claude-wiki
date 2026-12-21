@@ -2,7 +2,7 @@
 title: "Claude Design admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans"
 category: "21-Account-Support"
-fetched_at: "2026-12-20T06:23:36Z"
+fetched_at: "2026-12-21T06:27:52Z"
 tags: ["account", "enterprise"]
 ---
 
@@ -73,7 +73,7 @@ Anyone with access to design systems can create one. Only an Owner or Primary Ow
 
 ## Recommended rollout phases
 
-On Enterprise plans, you can phase access to Claude Design using **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**, with the **Design** capability (under **Artifacts**).
+On Enterprise plans, you can phase access to Claude Design using **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**, with the **Design** capability (under **Artifacts**).
 
 ### Phase 1: Design system setup
 

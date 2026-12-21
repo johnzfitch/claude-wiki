@@ -2,8 +2,7 @@
 title: "How T-Mobile engineers use Claude Code | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/t-mobile"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-20T06:24:09Z"
-last_modified: "Sun, 20 Dec 2026 06:21:20 GMT"
+fetched_at: "2026-12-21T06:28:32Z"
 tags: ["case-studies", "claude-code", "mobile"]
 ---
 

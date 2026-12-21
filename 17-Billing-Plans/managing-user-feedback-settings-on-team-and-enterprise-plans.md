@@ -2,7 +2,7 @@
 title: "Manage user feedback settings on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10504844-managing-user-feedback-settings-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:22:56Z"
+fetched_at: "2026-12-21T06:27:34Z"
 tags: ["billing", "enterprise"]
 ---
 

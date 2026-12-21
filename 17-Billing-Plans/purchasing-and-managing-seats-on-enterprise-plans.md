@@ -2,7 +2,7 @@
 title: "Purchase and manage seats on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:11Z"
+fetched_at: "2026-12-21T06:27:40Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -11,9 +11,9 @@ tags: ["billing", "claude-code", "enterprise"]
 
 This article covers how to add seats, manage your seat allocation, and handle member access on Enterprise plans. For pricing and billing details, see **[How am I billed for my Enterprise plan?](https://support.claude.com/en/articles/11526368-usage-based-enterprise-plans)**
 
-**Permissions note:** Of the built-in roles, only Owners and Primary Owners can purchase seats and access **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Org members with a **[custom role](manage-custom-roles-on-enterprise-plans.md)** that has the Billing permission set to "Can manage" can also purchase seats. Admins and above can reassign seat types for members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. To check your role, click your name or initials in the lower left corner—your role is listed next to your organization's plan type.
+**Permissions note:** Of the built-in roles, only Owners and Primary Owners can purchase seats and access **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Org members with a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)** that has the Billing permission set to "Can manage" can also purchase seats. Admins and above can reassign seat types for members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. To check your role, click your name or initials in the lower left corner—your role is listed next to your organization's plan type.
 
-For information on adding and removing members from your organization, see **[Manage members on Team and Enterprise plans](managing-members-on-team-and-enterprise-plans.md)**.
+For information on adding and removing members from your organization, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)**.
 
 **Important:** The main sections of this article describe the current Enterprise seat model, which applies to all new Enterprise plans.
 
@@ -77,7 +77,7 @@ For details on how seat additions are billed, see **[How am I billed for my Ente
 
 **Sales-assisted Enterprise plans:** Contact your account manager to discuss changes to your seat allocation.
 
-Removing a member from your organization is different from reducing your seat count. When you remove a member, their seat becomes available to assign to someone else, so your total seat allocation and bill don't change. To reduce your bill, you'll need to reduce your total seat allocation. See **[Manage members on Team and Enterprise plans](managing-members-on-team-and-enterprise-plans.md)** for instructions on removing members.
+Removing a member from your organization is different from reducing your seat count. When you remove a member, their seat becomes available to assign to someone else, so your total seat allocation and bill don't change. To reduce your bill, you'll need to reduce your total seat allocation. See **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)** for instructions on removing members.
 
 ------------------------------------------------------------------------
 

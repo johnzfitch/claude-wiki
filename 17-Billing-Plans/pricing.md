@@ -2,8 +2,8 @@
 title: "Plans & pricing | Claude by Anthropic"
 source_url: "https://www.claude.com/pricing"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:03Z"
-last_modified: "Sun, 20 Dec 2026 06:21:16 GMT"
+fetched_at: "2026-12-21T06:27:07Z"
+last_modified: "Mon, 21 Dec 2026 06:24:06 GMT"
 tags: ["billing"]
 ---
 
@@ -740,7 +740,7 @@ You can cancel anytime, and your plan stays active until the end of your current
 - Team and self-serve Enterprise: an Owner or Primary Owner cancels under [Organization settings \> Billing](https://claude.ai/admin-settings/billing).
 - Sales-assisted Enterprise: Reach out to your Anthropic Contact or our Sales team to discuss cancellation.
 
-Canceling doesn't delete your data. Your chats, projects, and files stay with your account, though some features aren't available on the Free plan. For Pro, Max, and Ultra, your account moves to the Free plan once the period ends. For step-by-step help, see [how to cancel a Pro, Max, or Ultra plan](https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription) or [cancel a Team plan](https://support.claude.com/en/articles/9267323-cancel-your-organization-s-team-plan-subscription).
+Canceling doesn't delete your data. Your chats, projects, and files stay with your account, though some features aren't available on the Free plan. For Pro, Max, and Ultra, your account moves to the Free plan once the period ends. For step-by-step help, see [how to cancel a Pro, Max, or Ultra plan](how-do-i-cancel-my-paid-claude-subscription.md) or [cancel a Team plan](cancel-your-organization-s-team-plan-subscription.md).
 
 #### Does Claude offer volume discounts?
 

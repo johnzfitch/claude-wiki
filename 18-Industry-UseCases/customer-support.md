@@ -2,7 +2,7 @@
 title: "Customer support | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/customer-support"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-20T06:23:04Z"
+fetched_at: "2026-12-21T06:27:09Z"
 tags: ["case-studies"]
 ---
 

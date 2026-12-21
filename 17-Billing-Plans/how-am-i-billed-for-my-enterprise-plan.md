@@ -2,7 +2,7 @@
 title: "How am I billed for my Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:22:44Z"
+fetched_at: "2026-12-21T06:27:13Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 

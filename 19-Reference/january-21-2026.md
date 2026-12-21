@@ -2,7 +2,7 @@
 title: "January 21, 2026"
 source_url: "https://www-cdn.anthropic.com/9214f02e82c4489fb6cf45441d448a1ecd1a3aca/claudes-constitution.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:17Z"
+fetched_at: "2026-12-21T06:27:50Z"
 tags: ["news-research"]
 ---
 

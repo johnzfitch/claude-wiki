@@ -2,7 +2,7 @@
 title: "Powered by Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/powered-by-claude"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-20T06:24:17Z"
+fetched_at: "2026-12-21T06:29:05Z"
 tags: ["api"]
 ---
 

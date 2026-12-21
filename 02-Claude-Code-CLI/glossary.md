@@ -2,8 +2,8 @@
 title: "Glossary - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/glossary"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:37Z"
-last_modified: "Sat, 19 Dec 2026 19:30:42 GMT"
+fetched_at: "2026-12-21T06:26:58Z"
+last_modified: "Sun, 20 Dec 2026 21:17:30 GMT"
 tags: ["claude-code"]
 ---
 
@@ -327,7 +327,7 @@ A way to continue a local Claude Code session from your phone or browser via cla
 
 ### [](#rules)Rules
 
-Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A rule can be path-scoped with YAML `paths:` frontmatter so it only loads when Claude reads, writes, or edits a matching file, keeping context lean until it’s relevant. Learn more: [Organize rules with `.claude/rules/`](memory.md#organize-rules-with-claude/rules/)
+Modular instruction files in `.claude/rules/` that load alongside CLAUDE.md. A rule can be path-scoped with YAML `paths:` frontmatter so it only loads [on demand](memory.md#path-specific-rules) for matching files, keeping context lean. Learn more: [Organize rules with `.claude/rules/`](memory.md#organize-rules-with-claude/rules/)
 
 ## [](#s)S
 

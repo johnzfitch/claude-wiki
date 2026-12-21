@@ -2,7 +2,7 @@
 title: "Claude Opus 5 5 System Card B473Df8343"
 source_url: "https://www.anthropic.com/claude-opus-5-5-system-card"
 category: "19-Reference"
-fetched_at: "2026-12-20T06:23:39Z"
+fetched_at: "2026-12-21T06:28:06Z"
 tags: ["news-research"]
 ---
 

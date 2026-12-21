@@ -2,8 +2,8 @@
 title: "Continue local sessions from any device with Remote Control - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:23Z"
-last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
+fetched_at: "2026-12-21T06:27:11Z"
+last_modified: "Sun, 20 Dec 2026 21:05:43 GMT"
 tags: ["claude-code", "mobile", "security"]
 ---
 
@@ -83,7 +83,7 @@ Remote Control is a Claude Code feature. For conversations in other Claude produ
 Before using Remote Control, confirm that your environment meets these conditions:
 
 - **Subscription**: available on Pro, Max, Ultra, Team, and Enterprise plans. API keys are not supported. On Team and Enterprise, an Owner must first enable the Remote Control toggle in [Claude Code admin settings](https://claude.ai/admin-settings/claude-code).
-- **Custom roles**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles must give you both the cloud sessions permission and the **Claude Code remote control** permission. If either is missing, `/remote-control` shows [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy). Ask an Owner to check your roles and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+- **Custom roles**: if your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), your roles must give you both the cloud sessions permission and the **Claude Code remote control** permission. If either is missing, `/remote-control` shows [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy). Ask an Owner to check your roles and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **Authentication**: run `claude` and use `/login` to sign in through claude.ai if you haven’t already. Without an eligible login, `claude remote-control` exits with an error, while `claude --remote-control` starts an interactive session with Remote Control off.
 - **API endpoint**: not available in any of these configurations:
   - You use Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry.
@@ -296,25 +296,12 @@ Biometric checks run on the device through the operating system or browser, the 
 
 ### [](#enable-trusted-devices-for-your-organization)Enable Trusted Devices for a Team or Enterprise organization
 
-An Owner enables the setting from the claude.ai organization settings.
+An Owner can require trusted devices for every member of a Team or Enterprise organization with the **Require trusted devices** toggle. Before you turn it on, tell members how it affects their Remote Control sessions:
 
-1
+- **New sessions**: members need an [enrolled browser, phone, or desktop app](#what-members-see) to connect to a session that starts after the toggle is on.
+- **Running sessions**: sessions that were already running aren’t fully protected, and they can disconnect from Remote Control. Members who see the `Trusted devices now required` message [start a new Remote Control session](#trusted-devices-now-required).
 
-Go to the Capabilities page
-
-Go to [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities).
-
-2
-
-Turn on Require trusted devices
-
-The setting applies to every member of the organization and to Remote Control sessions started after you enable it. Sessions that were already running before the toggle was turned on are not retroactively protected. Per-team or per-project scoping is not available.
-
-3
-
-Tell members what to expect
-
-Members can be prompted to enroll a browser, phone, or desktop app the first time they use it to view or steer a new Remote Control session. Letting them know ahead of time avoids confusion.
+After you tell members, go to [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities) and turn on the **Require trusted devices** toggle.
 
 ### [](#what-members-see)What members see
 
@@ -504,7 +491,7 @@ A policy blocks Remote Control. Check these causes in order:
 - **The message doesn’t say to contact your organization admin**: with the [HIPAA configuration](hipaa-setup.md) applied, Remote Control is off by default, and an Owner can turn it on once the unified HIPAA configuration is applied. Before v2.1.267, this case showed “Remote Control isn’t available for your organization due to its compliance policy” instead.
   - **To check**: run `/status` and look for `HIPAA` on the `Organization configuration` line
   - **To turn it on**: ask an Owner to follow [Cloud sessions and Remote Control under the HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration), then restart Claude Code
-- **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+- **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **An Owner sees a [Zero Data Retention](zero-data-retention.md) banner in [admin settings](https://claude.ai/admin-settings/claude-code)**: Remote Control isn’t available for your organization, and an Owner can’t turn it on.
 - **Otherwise, an Owner hasn’t enabled it for your organization**: Remote Control is off by default on Team and Enterprise plans. An Owner can enable it at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code) by turning on the **Remote Control** toggle. This toggle is a server-side organization setting.
 

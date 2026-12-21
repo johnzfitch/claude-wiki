@@ -40,7 +40,7 @@ The router shows up as "auto," a new option in the model picker. When someone st
 
 4.  Save your changes.
 
-To start with fewer members, turn it on for a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
+To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
 
 Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
 

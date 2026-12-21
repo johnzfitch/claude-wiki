@@ -2,7 +2,7 @@
 title: "Introducing Agent Skills | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/skills"
 category: "19-Reference"
-fetched_at: "2026-12-20T06:23:47Z"
+fetched_at: "2026-12-21T06:28:09Z"
 tags: ["agents", "news-research", "skills"]
 ---
 
@@ -30,7 +30,7 @@ Contents
 3.  [Getting started](#getting-started)
 4.  [What's next](#what-s-next)
 
-***Update:** We've added [organization-wide management for skills](https://www.anthropic.com/resources/articles/organization-skills-and-directory), a [directory](../04-API-Reference/Other/partners-mcp.md) featuring partner-built skills, and published [Agent Skills](https://agentskills.io) as an open standard for cross-platform portability. (December 18, 2025)*
+***Update:** We've added [organization-wide management for skills](https://www.anthropic.com/resources/articles/organization-skills-and-directory), a [directory](../14-Connectors/connectors.md) featuring partner-built skills, and published [Agent Skills](https://agentskills.io) as an open standard for cross-platform portability. (December 18, 2025)*
 
 Claude can now use *Skills* to improve how it performs specific tasks. Skills are folders that include instructions, scripts, and resources that Claude can load when needed.
 

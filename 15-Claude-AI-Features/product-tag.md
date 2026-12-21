@@ -2,8 +2,7 @@
 title: "Claude Tag | Add @Claude in any Slack thread"
 source_url: "https://www.claude.com/product/tag"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:24:18Z"
-last_modified: "Sun, 20 Dec 2026 06:15:25 GMT"
+fetched_at: "2026-12-21T06:29:06Z"
 tags: ["claude-ai", "slack"]
 ---
 

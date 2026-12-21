@@ -2,7 +2,8 @@
 title: "How Harvey builds on Claude for legal work | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/harvey"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-20T06:23:58Z"
+fetched_at: "2026-12-21T06:28:19Z"
+last_modified: "Mon, 21 Dec 2026 06:23:08 GMT"
 tags: ["agents", "case-studies"]
 ---
 

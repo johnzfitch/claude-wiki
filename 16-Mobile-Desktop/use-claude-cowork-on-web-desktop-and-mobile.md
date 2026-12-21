@@ -2,7 +2,7 @@
 title: "Use Claude Cowork on web, desktop, and mobile | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-20T06:23:19Z"
+fetched_at: "2026-12-21T06:27:48Z"
 tags: ["desktop", "mobile"]
 ---
 
@@ -21,7 +21,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls#h_bdb63199e1)**.
 
-The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ Tasks you already started on your computer stay there, and you can keep working 
 
 Your folders stay on your computer. Claude reaches only the folders you've connected, through the desktop app, and only while it's open. When a task needs a file in the cloud, Claude fetches a copy of just that file. When you delete a session, the copies Claude fetched are deleted too, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Whether your conversations are used to improve Claude follows the **Help improve our AI models** setting in **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
 
-Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
+Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
 ### If you want tasks to run on your computer
 
@@ -99,15 +99,15 @@ A few notes on the table:
 
 - \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Local connectors and plugins that include local MCP servers work through the desktop app only.
 
-- Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
+- Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
-- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
+- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
 ## What requires the desktop app
 
@@ -133,4 +133,4 @@ When using Cowork in the cloud, sessions follow your account, so you can switch 
 
 For example, start a task in the Chrome side panel while you're looking at a dashboard, then pick it up on desktop to work with the downloaded files.
 
-When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190)**.
+When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](../15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)**.

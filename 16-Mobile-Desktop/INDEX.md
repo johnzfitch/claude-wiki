@@ -2,7 +2,7 @@
 
 38 pages. The full text of every page is in [llms.txt](llms.txt).
 
-- [Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center](accessing-claude-app-on-ios-lock-screen-control-center-and-action-button.md) — The features described in this guide are available on iOS 18 and above.
+- [Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center](access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md) — The features described in this guide are available on iOS 18 and above.
 - [Building Desktop Extensions with MCPB | Claude Help Center](building-desktop-extensions-with-mcpb.md) — The MCPB and Desktop Extensions build guide has moved to the Claude developer docs.
 - [Claude Code Desktop in WSL - Claude Code Docs](desktop-wsl.md) — Run Code sessions inside a WSL 2 distribution on Windows
 - [Claude Code on mobile - Claude Code Docs](mobile.md) — Platforms and integrations
@@ -18,7 +18,7 @@
 - [How to update Claude for iOS | Claude Help Center](how-to-update-claude-for-ios.md) — If you aren’t seeing the latest features on Claude for iOS, you may need to update your mobile app manually by following these instructions from Apple:
 - [Install Claude Desktop | Claude Help Center](installing-claude-desktop.md) — The Claude desktop apps bring Claude's capabilities directly to your computer, allowing for seamless integration with your workflow.
 - [Install Claude for Android | Claude Help Center](install-claude-for-android.md) — You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our Play…
-- [Install Claude for iOS | Claude Help Center](installing-claude-for-ios.md) — You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our…
+- [Install Claude for iOS | Claude Help Center](install-claude-for-ios.md) — You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our…
 - [Make your own home screen widgets with Claude for Android | Claude Help Center](make-your-own-home-screen-widgets-with-claude-for-android.md) — You can ask Claude to make a widget in a chat, then add it to the home screen of your Android phone or tablet. This article explains how to make, change, and…
 - [Make your own Home Screen widgets with Claude for iOS | Claude Help Center](make-your-own-home-screen-widgets-with-claude-for-ios.md) — You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a…
 - [Manage SSH sessions for your organization - Claude Code Docs](desktop-ssh-admin.md) — Restrict which hosts Claude Desktop connects to over SSH, give your team saved SSH connections, and review what Desktop installs and runs on a remote machine.

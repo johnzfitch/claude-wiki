@@ -2,7 +2,7 @@
 title: "Manage usage credits for paid Claude plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:04Z"
+fetched_at: "2026-12-21T06:27:32Z"
 tags: ["billing"]
 ---
 

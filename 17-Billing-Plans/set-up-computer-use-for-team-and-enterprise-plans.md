@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:07Z"
+fetched_at: "2026-12-21T06:28:01Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -85,7 +85,7 @@ To keep computer use off on chosen computers, see **Manage computer use with dev
 
 ## Limit computer use to certain users (Enterprise plans)
 
-Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
+Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ### Users with a built-in role
 

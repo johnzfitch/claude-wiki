@@ -2,7 +2,7 @@
 title: "Install Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-20T06:22:54Z"
+fetched_at: "2026-12-21T06:27:09Z"
 tags: ["desktop"]
 ---
 
@@ -161,7 +161,7 @@ Claude Cowork is available for all paid plans (Pro, Max, Ultra, Team, Enterprise
 
 Users on paid Claude plans can access Cowork in Claude Desktop. Cowork brings Claude Code's agentic capabilities to a visual interface, allowing you to hand off complex, multi-step tasks without using a terminal.
 
-**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)**.
+**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)**.
 
 With Cowork, Claude can:
 

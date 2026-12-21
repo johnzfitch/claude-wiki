@@ -2,7 +2,7 @@
 title: "Runway Claude Platform case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/runway"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-20T06:24:07Z"
+fetched_at: "2026-12-21T06:28:29Z"
 tags: ["case-studies"]
 ---
 

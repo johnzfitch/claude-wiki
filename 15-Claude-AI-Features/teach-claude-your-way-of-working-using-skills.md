@@ -130,7 +130,7 @@ The habit worth keeping goes beyond skills themselves: whenever you hand Claude 
 
 ### Getting started[](#getting-started)
 
-- [Help Center: Using Skills(opens in new tab)](https://support.claude.com/en/articles/12512180-use-skills-in-claude) - Setup and troubleshooting
+- [Help Center: Using Skills(opens in new tab)](../02-Claude-Code-CLI/use-skills-in-claude.md) - Setup and troubleshooting
 - [How to create a skill with Claude(opens in new tab)](how-to-create-a-skill-with-claude-through-conversation.md) - Build your first Skill with Claude's guidance
 
 ### Going deeper[](#going-deeper)

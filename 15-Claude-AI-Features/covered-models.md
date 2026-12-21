@@ -2,7 +2,7 @@
 title: "Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425695-covered-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:38Z"
+fetched_at: "2026-12-21T06:27:36Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -35,7 +35,7 @@ The following policies apply to every Covered Model listed above, on every platf
 
 - Eligible organizations may be able to use ZDR with certain Covered Models. See **[Zero data retention and Enterprise Frontier Safeguards](#h_077fc48764)** below. Other customers with ZDR can continue to use Claude models not listed on this page under their existing settings and agreements.
 
-- Learn more about data retention practices for Covered Models here: [**Data retention practices for Covered Models**](../20-Models/data-retention-practices-for-covered-models-claude-help-center.md).
+- Learn more about data retention practices for Covered Models here: [**Data retention practices for Covered Models**](https://support.claude.com/en/articles/15425996).
 
 ### Use and review of retained data
 

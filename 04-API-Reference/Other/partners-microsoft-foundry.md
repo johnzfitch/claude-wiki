@@ -2,7 +2,7 @@
 title: "Claude in Microsoft Foundry | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/microsoft-foundry"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-20T06:24:32Z"
+fetched_at: "2026-12-21T06:28:31Z"
 tags: ["api"]
 ---
 

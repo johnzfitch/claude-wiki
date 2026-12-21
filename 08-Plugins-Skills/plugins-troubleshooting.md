@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:30Z"
-last_modified: "Thu, 17 Dec 2026 05:38:02 GMT"
+fetched_at: "2026-12-21T06:27:13Z"
+last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -58,6 +58,7 @@ Back to top
 - [Plugin installed but not working](#plugin-installed-but-not-working)
   - [Plugin doesn’t appear or its skills don’t show up](#plugin-doesnt-appear-or-its-skills-dont-show-up)
   - [Run /reload-plugins to apply.](#run-reload-plugins-to-activate)
+  - [A plugin doesn’t update in the desktop app](#a-plugin-doesnt-update-in-the-desktop-app)
   - [The packages it lists are not installed or were not installed, because ...](#the-packages-it-lists-are-not-installed)
   - [Plugin "\<name\>" not cached at \<path\>](#plugin-not-cached-at)
   - [installed_plugins.json holds a record under "\<id\>" that this version of Claude Code cannot read](#installed-plugins-json-holds-a-record-this-version-cannot-read)
@@ -644,12 +645,23 @@ If the plugin loads with no error and its skills still don’t appear, the next 
 
 ### [](#run-reload-plugins-to-activate)`Run /reload-plugins to apply.`
 
-The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time. You don’t need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
+The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time. The `/plugin` panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
 
 - **`Reloaded:` with counts of plugins, skills, agents, hooks, and servers**: the plugin is now active. When something failed to load, the line adds `N errors during load. Run /plugin for details.`
 - **`This reload changes MCP tools (...) — your next message will re-read the whole conversation instead of using the cache. Run /reload-plugins --force to apply.`**: the reload would add or remove a plugin MCP server, or the `LSP` tool, and invalidate your prompt cache. For the LSP case the line starts `This reload adds the LSP tool` or `This reload removes the LSP tool`. Run it with `--force` to activate the plugin anyway, or start a new session
 
 Before v2.1.268, an install that didn’t activate during the install stayed pending until you ran `/reload-plugins` yourself. Before v2.1.246, the skills count in that summary included only a plugin’s `commands/` entries, so a reload could load a plugin’s `SKILL.md` skills and still report `0 skills`.
+
+### [](#a-plugin-doesnt-update-in-the-desktop-app)A plugin doesn’t update in the desktop app
+
+If a plugin you installed stays at an old version in the desktop app, update it from a terminal:
+
+1.  Open a terminal in the session’s folder. For an [SSH session](../16-Mobile-Desktop/desktop-ssh.md), open that terminal on the SSH host and another on your computer, since the plugin can be on either.
+2.  In each terminal, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin’s name.
+3.  Run `claude plugin update <plugin>` in each terminal whose list shows the plugin
+4.  Start a new session in the desktop app to load the new version
+
+For automatic updates in [local sessions](../16-Mobile-Desktop/desktop.md#environment-configuration), check [which marketplaces and plugins auto-update](plugins-loading.md#which-marketplaces-and-plugins-auto-update). Settings errors stop auto-update in those sessions, so run [`claude doctor`](../02-Claude-Code-CLI/debug-your-config.md) in a terminal in the session’s folder to find them. After changing auto-update or settings, quit and reopen the desktop app.
 
 ### [](#the-packages-it-lists-are-not-installed)`The packages it lists are not installed` or `were not installed, because ...`
 

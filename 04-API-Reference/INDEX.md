@@ -1,6 +1,6 @@
 # API Reference
 
-2411 pages. The full text of every page is in [llms.txt](llms.txt).
+2456 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -2020,9 +2020,11 @@
 
 ## Guides
 
+- [Adaptive thinking - Claude Platform Docs](Guides/build-with-claude-thinking-adaptive.md) — Claude determines for each request whether to think and how much. Steer it with effort and with your prompt.
 - [Admin API overview](Guides/build-with-claude-administration-api.md) — The Admin API is unavailable for individual accounts. To collaborate with teammates and add members, set up your organization in Console → Settings →…
 - [API and data retention - Claude Platform Docs](Guides/build-with-claude-api-and-data-retention.md) — Learn about how Anthropic's APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
 - [Batch processing - Claude Platform Docs](Guides/build-with-claude-batch-processing.md) — Process large volumes of Messages requests asynchronously with the Message Batches API, cutting costs by 50 percent and increasing throughput.
+- [Build an agent that thinks across tool calls - Claude Platform Docs](Guides/build-with-claude-thinking-examples-think-with-tools-across-turns.md) — Build a small inventory agent that reasons between tool calls and keeps its reasoning from one turn to the next.
 - [Build an orchestration mode - Claude Platform Docs](Guides/build-with-claude-mid-conversation-effort-example.md) — Build a session-level mode that grants standing consent for multiagent fan-out, switched on and off with mid-conversation system messages.
 - [Cache diagnostics - Claude Platform Docs](Guides/build-with-claude-cache-diagnostics.md) — Diagnose unexpected prompt cache misses by comparing consecutive requests and identifying exactly where the prompt prefix diverged.
 - [Change tools or instructions without failing the prefix check - Claude Platform Docs](Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md) — Send an instruction, tool, reminder, or summary, resume a saved conversation, or pass on other people’s requests, so that Claude keeps its earlier thinking.
@@ -2038,6 +2040,9 @@
 - [Claude on Amazon Bedrock - Claude API Docs](Guides/build-with-claude-claude-on-amazon-bedrock.md) — Anthropic's Claude models are now generally available through Amazon Bedrock.
 - [Claude on Google Cloud - Claude Platform Docs](Guides/build-with-claude-claude-on-vertex-ai.md) — Claude on cloud platforms
 - [Claude Platform on AWS - Claude Platform Docs](Guides/build-with-claude-claude-platform-on-aws.md) — Access Claude’s full platform capabilities through AWS with Anthropic-managed infrastructure.
+- [Client-side fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-client-side-fallback.md) — Client-side fallback is in betaThe middleware handles calls to the SDK's beta Messages methods.
+- [Client-side fallback reference - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-client-side-fallback-reference.md) — 2.  Refusals and fallback
+- [Client-side fallback troubleshooting - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-client-side-fallback-troubleshooting.md) — 2.  Refusals and fallback
 - [Combining JSON outputs and strict tool use - Claude Platform Docs](Guides/build-with-claude-structured-outputs-combine-with-strict-tool-use.md) — Get valid tool parameters and a structured JSON response in the same request.
 - [Compaction and preserved thinking - Claude Platform Docs](Guides/build-with-claude-compaction-thinking-blocks.md) — When thinking in turns kept after compaction, or after your own summary or cut, stays valid on models with preserved thinking, and how to check.
 - [Compaction at a token threshold - Claude Platform Docs](Guides/build-with-claude-compaction-threshold.md) — Have the API summarize older context automatically, inside an ordinary request, when the conversation reaches a token threshold you set.
@@ -2045,6 +2050,7 @@
 - [Compaction on demand - Claude Platform Docs](Guides/build-with-claude-compaction-on-demand.md) — Ask Claude to summarize a conversation when your application chooses, then continue from the summary.
 - [Compaction overview - Claude Platform Docs](Guides/build-with-claude-compaction.md) — Learn what compaction does, how compaction on demand and compaction at a token threshold differ, and which page covers your task.
 - [Compaction that keeps recent turns - Claude Platform Docs](Guides/build-with-claude-compaction-keep-recent-turns.md) — Summarize the older turns of a conversation with on-demand compaction and send the most recent turns after the summary, word for word.
+- [Comparing effort levels - Claude Platform Docs](Guides/build-with-claude-thinking-examples-comparing-effort-levels.md) — Send one prompt at every effort level and compare tokens and time.
 - [Context editing - Claude Platform Docs](Guides/build-with-claude-context-editing.md) — Automatically manage conversation context as it grows with context editing.
 - [Context windows - Claude Platform Docs](Guides/build-with-claude-context-windows.md) — Understand how the context window works, how extended thinking and tool use count toward it, and how to manage context as conversations grow.
 - [Context windows - Claude Platform Docs](Guides/platform-claude-com-build-with-claude-context-windows.md) — Understand how the context window works, how extended thinking and tool use count toward it, and how to manage context as conversations grow.
@@ -2052,13 +2058,22 @@
 - [Effort - Claude Platform Docs](Guides/build-with-claude-effort.md) — Control how many tokens Claude uses when responding with the effort parameter, trading off between response thoroughness and token efficiency.
 - [Embeddings - Claude Platform Docs](Guides/build-with-claude-embeddings.md) — Text embeddings are numerical representations of text that let you measure semantic similarity. This guide introduces embeddings, their applications, and how…
 - [Extended thinking - Claude Platform Docs](Guides/build-with-claude-extended-thinking.md) — Configure manual extended thinking with a fixed budgettokens budget on Claude models that support it, and migrate to adaptive thinking.
+- [Extended thinking migration - Claude Platform Docs](Guides/build-with-claude-extended-thinking-migration.md) — Move requests that set budgettokens to adaptive thinking and effort.
+- [Extended thinking reference - Claude Platform Docs](Guides/build-with-claude-extended-thinking-reference.md) — Budget rules, model support, interleaving, turn structure, and caching for extended thinking.
+- [Extended thinking troubleshooting - Claude Platform Docs](Guides/build-with-claude-extended-thinking-troubleshooting.md) — Fix errors about budgettokens and “enabled”, and thinking that’s missing between tool calls.
 - [Extracting data with structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-extract-data.md) — Extract invoice fields from unstructured text into JSON that matches a schema.
 - [Fallback credit - Claude Platform Docs](Guides/build-with-claude-fallback-credit.md) — Avoid paying the prompt-cache cost twice when you retry a refused request on another model.
+- [Fallback credit pricing - Claude Platform Docs](Guides/build-with-claude-fallback-credit-pricing.md) — 2.  Refusals and fallback
+- [Fallback credit redemption - Claude Platform Docs](Guides/build-with-claude-fallback-credit-redemption.md) — 2.  Refusals and fallback
+- [Fallback credit troubleshooting - Claude Platform Docs](Guides/build-with-claude-fallback-credit-troubleshooting.md) — 2.  Refusals and fallback
+- [Fallback models - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference-fallback-models.md) — 2.  Refusals and fallback
+- [Fallback with fast mode - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference-fast-mode.md) — 2.  Refusals and fallback
 - [Fast mode - Claude Platform Docs](Guides/build-with-claude-fast-mode.md) — Get up to 2.5x higher output tokens per second from supported Claude models.
 - [Features overview - Claude Platform Docs](Guides/build-with-claude-overview.md) — Explore Claude’s advanced features and capabilities.
 - [Files API - Claude Platform Docs](Guides/build-with-claude-files.md) — Upload files once, reference them by fileid in Messages requests, and download outputs created by skills or the code execution tool.
 - [Fix a thinking block bound to a different conversation - Claude Platform Docs](Guides/build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md) — Get a conversation going again after the 400 error that says a thinking block is bound to a different conversation, find what your code changed, and test that…
 - [Formatting API responses with structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-format-api-responses.md) — Generate an API-ready response body in JSON that matches a schema.
+- [Interleaved thinking - Claude Platform Docs](Guides/build-with-claude-thinking-interleaved.md) — Claude thinks between tool calls, so that each step builds on what the last result showed.
 - [Message threads - Claude Platform Docs](Guides/build-with-claude-message-threads.md) — Give long-running agents a faster time to first token, especially in long conversations, by sending only the new messages on each request.
 - [Mid-conversation system messages and tool changes - Claude Platform Docs](Guides/build-with-claude-mid-conversation-system-messages.md) — Change system instructions or tool availability partway through a conversation without invalidating the cached prefix that came before them.
 - [Multilingual support - Claude Platform Docs](Guides/build-with-claude-multilingual-support.md) — Claude excels at tasks across multiple languages, maintaining strong cross-lingual performance relative to English.
@@ -2066,23 +2081,53 @@
 - [Per-message effort - Claude Platform Docs](Guides/build-with-claude-effort-per-message.md) — Use a system message to change the effort level partway through a conversation and keep the prompt cache.
 - [Prefix checks on thinking blocks - Claude Platform Docs](Guides/build-with-claude-preserved-thinking-prefix-checks.md) — What the prefix check compares, which models run it, what happens when a request fails it, and how to handle the 400 error and the case with no error.
 - [Preserved thinking - Claude Platform Docs](Guides/build-with-claude-preserved-thinking.md) — On Claude models that run the prefix check, preserved thinking determines whether the model can use a thinking block you send back from an earlier turn.
+- [Progress updates - Claude Platform Docs](Guides/build-with-claude-thinking-progress-updates.md) — The display setting for progress updates is in betaSend the thinking-display-updates-2026-08-18 beta with each request.
+- [Progress updates reference - Claude Platform Docs](Guides/build-with-claude-thinking-progress-updates-reference.md) — Which models write progress updates, where the blocks sit, how they stream, and how to handle responses that stop early.
 - [Prompt caching - Claude Platform Docs](Guides/build-with-claude-prompt-caching.md) — Cache prompt prefixes with cachecontrol to cut costs and latency, using automatic caching or explicit breakpoints with 5-minute or 1-hour TTLs.
 - [Rate Limits API](Guides/build-with-claude-rate-limits-api.md) — Programmatically query your organization's API rate limits with the Rate Limits API.
+- [Reading the requests of a Messages API tool loop - Claude Platform Docs](Guides/build-with-claude-thinking-examples-reading-the-requests-of-a-tool-loop.md) — Follow the two requests and responses behind one tool call, field by field.
+- [Recovering from a rejected fallback credit retry - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples-recovering-from-a-rejected-fallback.md) — 2.  Refusals and fallback
+- [Refusal categories - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference-categories.md) — 2.  Refusals and fallback
+- [Refusal responses - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference-responses.md) — 2.  Refusals and fallback
 - [Refusals and fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback.md) — How Claude Fable models, Claude Opus models, Claude Sonnet 5.5, and Claude Haiku 5.5 return classifier refusals and how to retry refused requests on a fallback…
+- [Refusals and fallback examples - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples.md) — 2.  Refusals and fallback
+- [Refusals and fallback pricing - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-pricing.md) — 2.  Refusals and fallback
+- [Refusals and fallback reference - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference.md) — Look up the fields, rules, and limits of refusals, fallback, and fallback credit.
+- [Refusals and fallback troubleshooting - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-troubleshooting.md) — 2.  Refusals and fallback
+- [Reminding a quiet agent to send progress updates - Claude Platform Docs](Guides/build-with-claude-thinking-examples-reminding-a-quiet-agent-to-send-progress-updates.md) — Count silent tool-calling steps, and send a turn-scoped system message that asks Claude for an update.
+- [Retrying a refused request on another model - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples-retrying-a-refused-request-on-another.md) — 2.  Refusals and fallback
+- [Retrying refused batch requests - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples-retrying-refused-batch-requests.md) — 2.  Refusals and fallback
 - [Search results - Claude Platform Docs](Guides/build-with-claude-search-results.md) — Get natural citations for RAG applications by providing search results with source attribution
+- [Server-side fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) — Server-side fallback is in betaSend the server-side-fallback-2026-07-01 beta with each request.
+- [Server-side fallback pricing - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-server-side-fallback-pricing.md) — 2.  Refusals and fallback
+- [Server-side fallback requests - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-server-side-fallback-requests.md) — 2.  Refusals and fallback
+- [Server-side fallback responses - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-server-side-fallback-responses.md) — 2.  Refusals and fallback
+- [Server-side fallback troubleshooting - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-server-side-fallback-troubleshooting.md) — 2.  Refusals and fallback
 - [Steering thinking - Claude Platform Docs](Guides/build-with-claude-thinking-steering-and-cost.md) — Steer how often and how deeply Claude thinks with effort levels, system prompt guidance, and per-message steering, and understand thinking’s cost and pricing.
 - [Stop reasons and fallback - Claude Platform Docs](Guides/build-with-claude-handling-stop-reasons.md) — Learn what each stopreason value means and how to handle truncation, tool use, paused turns, and refusals in your application.
+- [Streaming a response with server-side fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples-streaming-a-response-with-server-side.md) — 2.  Refusals and fallback
 - [Streaming messages - Claude Platform Docs](Guides/build-with-claude-streaming.md) — Stream Messages API responses incrementally with server-sent events, including text, tool use, and thinking deltas.
+- [Streaming thinking summaries - Claude Platform Docs](Guides/build-with-claude-thinking-examples-streaming-thinking-summaries.md) — Show a summary of Claude’s thinking as it arrives, and then the answer.
 - [Structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs.md) — Get validated JSON results from agent workflows
 - [Structured outputs schema rules - Claude Platform Docs](Guides/build-with-claude-structured-outputs-schema-rules.md) — The JSON Schema features that structured outputs support, property order, complexity limits, and schema caching.
 - [Structured outputs SDK helpers - Claude Platform Docs](Guides/build-with-claude-structured-outputs-sdk-helpers.md) — How the SDKs transform schemas for structured outputs, and the schema options in Java, PHP, and Ruby.
 - [Task budgets - Claude Platform Docs](Guides/build-with-claude-task-budgets.md) — Give Claude an advisory token budget for the full agentic loop to help the model self-regulate on long agentic tasks.
 - [Text watermark - Claude Platform Docs](Guides/build-with-claude-text-watermark.md) — What Anthropic’s text watermark leaves unchanged, where to find the models and platforms it covers, and which sampling parameters to omit if you rely on it.
 - [Thinking - Claude Platform Docs](Guides/build-with-claude-thinking.md) — Understand how Claude’s thinking works: turn it on, read thinking output, steer thinking depth with effort, and use thinking with tools, caching, and streaming.
+- [Thinking blocks - Claude Platform Docs](Guides/build-with-claude-thinking-reference-blocks.md) — The thinking and redacted thinking blocks in a response, their summaries and signatures, how they stream, and how to send them back.
+- [Thinking configuration - Claude Platform Docs](Guides/build-with-claude-thinking-reference-configuration.md) — The thinking field, what each model does with each value, display defaults, and the limits that apply with thinking.
+- [Thinking context and caching - Claude Platform Docs](Guides/build-with-claude-thinking-reference-context-and-caching.md) — Which earlier thinking blocks each model keeps, how thinking counts against the context window, and what invalidates the prompt cache.
+- [Thinking examples - Claude Platform Docs](Guides/build-with-claude-thinking-examples.md) — See thinking in use, with a sample and its result.
+- [Thinking FAQ - Claude Platform Docs](Guides/build-with-claude-thinking-faq.md) — Short answers about what thinking shows, what it costs, and what to store and send back.
 - [Thinking in tool and multi-turn workflows - Claude Platform Docs](Guides/build-with-claude-thinking-tool-workflows.md) — Walk through a complete two-turn tool-use round trip that preserves thinking blocks correctly, and see how interleaved thinking changes the flow.
+- [Thinking pricing - Claude Platform Docs](Guides/build-with-claude-thinking-pricing.md) — How thinking tokens are billed, where the response reports them, and how to limit what thinking costs.
+- [Thinking reference - Claude Platform Docs](Guides/build-with-claude-thinking-reference.md) — Look up the fields, rules, and limits of thinking.
+- [Thinking with tool use - Claude Platform Docs](Guides/build-with-claude-thinking-reference-tool-use.md) — How thinking works in a tool loop, with the blocks to send back, changes during a turn, tool choice, and where thinking appears.
 - [Token counting - Claude Platform Docs](Guides/build-with-claude-token-counting.md) — Count the tokens in a message before you send it to Claude. Use token counts to manage rate limits and costs, make model routing decisions, and fit prompts to…
 - [Troubleshooting structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-troubleshooting.md) — Fix responses that don’t match your schema, unexpected values, and schema errors.
 - [Troubleshooting thinking - Claude Platform Docs](Guides/build-with-claude-thinking-troubleshooting.md) — Diagnose and fix thinking failures: configuration 400 errors, empty or missing thinking blocks, maxtokens stops, and cache misses.
+- [Turn off thinking - Claude Platform Docs](Guides/build-with-claude-thinking-turn-off.md) — Get an answer with no up-front thinking, on the models that allow it.
+- [Turn off thinking troubleshooting - Claude Platform Docs](Guides/build-with-claude-thinking-turn-off-troubleshooting.md) — Fix errors about “disabled” and “betweentools”, and output problems when thinking is off.
 - [Usage and Cost API - Claude Platform Docs](Guides/build-with-claude-usage-cost-api.md) — Programmatically access your organization's API usage and cost data with the Usage & Cost Admin API.
 - [Using a raw JSON schema for structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-raw-json-schema.md) — Send a JSON schema from a file, an OpenAPI spec, or code that builds it at runtime.
 - [Using Agent Skills with the API - Claude Platform Docs](Guides/build-with-claude-skills-guide.md) — Learn how to use Agent Skills to extend Claude’s capabilities through the API.
@@ -2104,7 +2149,7 @@
 - [Agent identity and credentials - Claude Platform Docs](Other/managed-agents-self-hosted-agent-identity.md) — Have your self-hosted Claude Managed Agents server sign a short-lived token that names each agent, keep vault credentials in your secret manager, and keep…
 - [Analytics APIs - Claude Platform Docs](Other/manage-claude-analytics-api.md) — Understand which analytics API and API key your organization needs, then provision access to Claude Code productivity metrics or Claude Enterprise engagement…
 - [API and data retention - Claude Platform Docs](Other/manage-claude-api-and-data-retention.md) — Learn about how Anthropic’s APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
-- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keep-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
+- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
 - [API Safeguards Tools | Claude Help Center](Other/api-safeguards-tools.md) — Whether you are just starting the process of setting up safeguards for your API deployment of Claude, or your deployment is already running, here are some…
 - [API usage primer for Claude - Claude Platform Docs](Other/claude-api-primer.md) — This guide is designed to give Claude the basics of using the Claude API. It gives explanation and examples of model IDs/the basic messages API, tool use…
 - [App Attest for iOS and macOS apps - Claude Platform Docs](Other/manage-claude-app-attest.md) — Let genuine installations of your iOS or macOS app call the Claude API without shipping an API key or running a proxy, using Apple’s App Attest service.
@@ -2215,7 +2260,7 @@
 - [Inspect sessions and track usage - Claude Platform Docs](Other/managed-agents-session-observability.md) — Inspect a session in the Claude Console, read its token usage and list cost, and debug unexpected agent behavior.
 - [Intro to Claude - Claude Platform Docs](Other/welcome.md) — Claude on cloud platforms
 - [Investigate a flagged agent - Claude Platform Docs](Other/managed-agents-self-hosted-risk-detection-investigate-a-flagged-agent.md) — 3.  Self-hosted Managed Agents
-- [Invite members to the Claude Console | Claude Help Center](Other/inviting-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
+- [Invite members to the Claude Console | Claude Help Center](Other/invite-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
 - [IP allowlisting - Claude Platform Docs](Other/manage-claude-ip-allowlist.md) — Secure your organization by limiting access to specific IP addresses that you trust.
 - [Java SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-java.md) — Install and configure the Anthropic Java SDK with builder patterns and async support
 - [Keep a pause through a database restore - Claude Platform Docs](Other/managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md) — 3.  Self-hosted Managed Agents

@@ -2,7 +2,7 @@
 title: "Use connectors to extend Claude's capabilities | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities"
 category: "14-Connectors"
-fetched_at: "2026-12-20T06:23:22Z"
+fetched_at: "2026-12-21T06:27:37Z"
 tags: ["connectors", "enterprise", "security"]
 ---
 
@@ -141,7 +141,7 @@ To configure action restrictions:
 
 **Note:** Action restrictions work alongside source-system permissions. Even when you allow a write action in Claude, a person still needs the underlying permission in the source system to make that change. Restricting actions in Claude never grants more access than the source system permits—it only narrows it.
 
-**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md#h_979e558d00)**.
+**Note:** On Enterprise plans, a member's custom role can also limit connector permissions. Claude applies the stricter of the role's permission and the setting you choose here, so "Always allow" doesn't raise members above a role set to "Always ask". Role limits apply only to members whose role is set to “Custom,” so an Owner or Admin testing with their own account may not see what those members see. Learn more about **[connector permissions in custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_979e558d00)**.
 
 ### Turn on file transfers
 
@@ -151,7 +151,7 @@ On Team and Enterprise plans, file transfers with connectors are off until an Ow
 
 2.  Under **File transfers**, turn on **File uploads to connectors**, **File downloads from connectors**, or both.
 
-These settings don't cover files that a connector moves with its own tools, such as Google Drive, Gmail, or Microsoft 365. Learn more about **[managing file transfers on Team and Enterprise plans](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
+These settings don't cover files that a connector moves with its own tools, such as Google Drive, Gmail, or Microsoft 365. Learn more about **[managing file transfers on Team and Enterprise plans](https://support.claude.com/en/articles/18534325)**.
 
 ------------------------------------------------------------------------
 

@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:23:12Z"
-last_modified: "Sat, 19 Dec 2026 19:29:10 GMT"
+fetched_at: "2026-12-21T06:27:17Z"
+last_modified: "Sun, 20 Dec 2026 21:02:25 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -1445,7 +1445,7 @@ API Error: Usage credits required for 1M context · run /usage-credits to turn t
 
 In a session the Claude Desktop app runs, the hint names no commands: it points at the claude.ai usage settings page, or on Team and Enterprise plans says to turn on usage credits at claude.ai/admin-settings/usage or to ask your admin. This is an entitlement check, not a quota exhaustion. It fires even when your session and weekly allowances have capacity remaining. See [Extended context](model-config.md#extended-context) for which plans include 1M context directly and which require usage credits. **What to do:** The steps below apply when you explicitly selected a `[1m]` model.
 
-- Run `/model` and select the variant without the `[1m]` suffix to fall back to the standard context window
+- Run `/model` and select a model without the `[1m]` suffix to clear the error
 - Where the message names `/usage-credits`, run it to turn on metered billing for the 1M variant on Pro, Max, and Ultra, or to request usage credits from your admin on Team and Enterprise. Once usage credits are on, restart Claude Code or start a new session, whichever the message says. Until then, the session stays at the standard context limit.
 - If the error persists after `/model`, a 1M model ID may be set elsewhere. See [Setting your model](model-config.md#setting-your-model) for the configuration locations to check in priority order.
 - To remove 1M variants from the model picker entirely, set [`CLAUDE_CODE_DISABLE_1M_CONTEXT=1`](env-vars.md)

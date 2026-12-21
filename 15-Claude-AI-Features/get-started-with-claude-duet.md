@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:05Z"
+fetched_at: "2026-12-21T06:27:31Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 

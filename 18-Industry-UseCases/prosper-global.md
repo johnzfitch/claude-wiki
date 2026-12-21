@@ -2,7 +2,7 @@
 title: "Prosper Global’s Claude for Nonprofits case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/prosper-global"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-20T06:23:42Z"
+fetched_at: "2026-12-21T06:28:20Z"
 tags: ["case-studies"]
 ---
 

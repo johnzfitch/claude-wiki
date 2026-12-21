@@ -2,7 +2,8 @@
 title: "Piloting Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-20T06:23:00Z"
+fetched_at: "2026-12-21T06:27:01Z"
+last_modified: "Mon, 21 Dec 2026 06:18:27 GMT"
 tags: ["claude-code", "ide"]
 ---
 

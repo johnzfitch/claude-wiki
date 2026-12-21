@@ -2,7 +2,7 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-cyber-verification-program"
 category: "21-Account-Support"
-fetched_at: "2026-12-20T06:22:58Z"
+fetched_at: "2026-12-21T06:27:26Z"
 tags: ["account"]
 ---
 

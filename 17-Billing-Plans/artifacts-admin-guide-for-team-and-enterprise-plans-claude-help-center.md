@@ -2,7 +2,7 @@
 title: "Artifacts admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16994751"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:22Z"
+fetched_at: "2026-12-21T06:27:51Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -103,7 +103,7 @@ Keep these limits in mind:
 
 - We recommend read-only roles for connectors that people share.
 
-Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**.
+Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
 
 ## Projects from standalone Claude Design
 
@@ -177,7 +177,7 @@ The address is checked when the invitation is sent. The address and the organiza
 
 Both of these must be true:
 
-- **Verified domain:** The person's email address is at a domain your parent organization has verified. The match is exact, so verifying example.com doesn't cover team.example.com. If your parent organization has no verified domain, nobody can be invited this way. Learn more about **[verifying a domain](../21-Account-Support/set-up-single-sign-on-sso.md#h_dba6dc0ec9)**.
+- **Verified domain:** The person's email address is at a domain your parent organization has verified. The match is exact, so verifying example.com doesn't cover team.example.com. If your parent organization has no verified domain, nobody can be invited this way. Learn more about **[verifying a domain](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso#h_dba6dc0ec9)**.
 
 - **Same parent organization:** The person is signed in, with the invited address, to another organization under your parent organization.
 
@@ -191,7 +191,7 @@ Invited people can be given Viewer, Commenter, or Editor access.
 
 **How invited people are treated**
 
-Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](../15-Claude-AI-Features/share-artifacts.md#h_13ad8c9c2c)**.
+Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
 
 - **Finding people:** Names in other organizations aren't suggested. Users type or paste the full email address.
 
@@ -347,7 +347,7 @@ The capabilities that cover artifacts are:
 
 Users without the **Artifacts** capability can still open artifacts shared with them, comment on them, and change their data, at the sharing level they were given, up to Contributor. Contributor lets someone use an artifact, save what they enter in it, and comment, without editing the artifact itself. A user without the capability who was shared as an Editor gets Contributor access at most. They can't create, edit, publish, or share artifacts. They may find "New artifact" grayed out on the web and in Claude Desktop, with the tooltip "Contact your admin to request access to this feature."
 
-Learn more about **[managing custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)** and **[setting up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
+Learn more about **[managing custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans-claude-help-center.md)** and **[setting up role-based permissions on Enterprise plans](https://support.claude.com/en/articles/13930458)**.
 
 ------------------------------------------------------------------------
 

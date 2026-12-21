@@ -2,7 +2,8 @@
 title: "Claude Code on the web | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:37Z"
+fetched_at: "2026-12-21T06:27:01Z"
+last_modified: "Mon, 21 Dec 2026 06:22:20 GMT"
 tags: ["claude-code", "security"]
 ---
 

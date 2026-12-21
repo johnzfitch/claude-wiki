@@ -2,11 +2,13 @@
 title: "Restrict verified-domain connectors to your Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15402193-restrict-verified-domain-connectors-to-your-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-20T06:23:18Z"
+fetched_at: "2026-12-21T06:27:53Z"
 tags: ["connectors", "enterprise"]
 ---
 
 # Restrict verified-domain connectors to your Enterprise
+
+November 20, 2026
 
 
 This article explains how to prevent Claude accounts outside your Enterprise organization from connecting certain services, like Gmail and Slack, using an email address on your verified domains. Use the **Restrict verified-domain connectors to your enterprise** setting to keep company data from reaching personal Claude accounts through connectors.

@@ -2,8 +2,8 @@
 title: "How Claude remembers your project - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/memory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:24Z"
-last_modified: "Thu, 17 Dec 2026 05:36:19 GMT"
+fetched_at: "2026-12-21T06:27:11Z"
+last_modified: "Sun, 20 Dec 2026 21:02:17 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -227,7 +227,7 @@ paths:
 - Include OpenAPI documentation comments
 ```
 
-A path-scoped rule loads when Claude uses the Read, Write, or Edit tool on a matching file. It also loads when Claude views a matching file with a Bash command that [counts as a read](tools-reference.md#edit-tool-behavior), such as `cat` or `head` on a single file. Each pattern is relative to the rule’s base directory:
+A path-scoped rule loads when Claude uses the Read, Write, or Edit tool on a matching file. It also loads when Claude views a matching file with a Bash command that [counts as a read](tools-reference.md#edit-tool-behavior), such as `cat` or `head` on a single file. If Claude changes a matching file with a shell command such as `sed -i`, the path-scoped rule doesn’t load. To give Claude the rule’s instructions for those changes too, put the instructions in a rule that [loads when a session starts](#set-up-rules). Each pattern in `paths` is relative to the rule’s base directory:
 
 - **Project rules**: the directory that contains the rule’s `.claude` folder
 - **[User-level rules](#user-level-rules)**: the session’s [primary working directory](permissions.md#working-directories)

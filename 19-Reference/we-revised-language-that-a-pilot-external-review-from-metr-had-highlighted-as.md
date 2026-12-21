@@ -2,7 +2,7 @@
 title: "We revised language that a pilot external review from METR had highlighted as…"
 source_url: "https://www-cdn.anthropic.com/f4294ebe6210558c62226f44bd5c716f9cb80add.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:01Z"
+fetched_at: "2026-12-21T06:28:22Z"
 tags: ["news-research"]
 ---
 

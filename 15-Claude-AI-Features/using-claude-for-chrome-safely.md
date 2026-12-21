@@ -2,7 +2,7 @@
 title: "Use Claude in Chrome safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:07Z"
+fetched_at: "2026-12-21T06:27:36Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -95,7 +95,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Claude asks for permission before accessing financial sites.
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#374244524544565152434e775659435f4558475e541954585a).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7c090f190e0f1d1a1908053c1d1208140e130c151f521f1311).
 
 ------------------------------------------------------------------------
 

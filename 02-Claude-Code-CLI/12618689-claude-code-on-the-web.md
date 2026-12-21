@@ -2,7 +2,7 @@
 title: "Use Claude Code in the cloud | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12618689-claude-code-on-the-web"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:23:05Z"
+fetched_at: "2026-12-21T06:27:34Z"
 tags: ["claude-code"]
 ---
 

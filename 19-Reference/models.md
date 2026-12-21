@@ -2,7 +2,7 @@
 title: "Models \\ Anthropic"
 source_url: "https://www.anthropic.com/news/models"
 category: "19-Reference"
-fetched_at: "2026-12-20T06:23:58Z"
+fetched_at: "2026-12-21T06:28:29Z"
 tags: ["news-research"]
 ---
 

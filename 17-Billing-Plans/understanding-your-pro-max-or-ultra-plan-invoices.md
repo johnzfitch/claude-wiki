@@ -2,7 +2,7 @@
 title: "Understanding your Pro, Max, or Ultra plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:40Z"
+fetched_at: "2026-12-21T06:27:37Z"
 tags: ["billing"]
 ---
 

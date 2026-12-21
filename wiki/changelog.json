@@ -1,6 +1,574 @@
 {
  "entries": [
   {
+   "date": "2026-12-21",
+   "added": [
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+     "title": "Adaptive thinking - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-adaptive.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns",
+     "title": "Build an agent that thinks across tool calls - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-examples-think-with-tools-across-turns.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback",
+     "title": "Client-side fallback - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-client-side-fallback.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/reference",
+     "title": "Client-side fallback reference - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-client-side-fallback-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback/troubleshooting",
+     "title": "Client-side fallback troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-client-side-fallback-troubleshooting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/comparing-effort-levels",
+     "title": "Comparing effort levels - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-examples-comparing-effort-levels.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration",
+     "title": "Extended thinking migration - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-extended-thinking-migration.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/reference",
+     "title": "Extended thinking reference - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-extended-thinking-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking/troubleshooting",
+     "title": "Extended thinking troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-extended-thinking-troubleshooting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/pricing",
+     "title": "Fallback credit pricing - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-fallback-credit-pricing.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption",
+     "title": "Fallback credit redemption - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-fallback-credit-redemption.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/fallback-credit/troubleshooting",
+     "title": "Fallback credit troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-fallback-credit-troubleshooting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+     "title": "Fallback models - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-fallback-models.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fast-mode",
+     "title": "Fallback with fast mode - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-fast-mode.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved",
+     "title": "Interleaved thinking - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-interleaved.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates",
+     "title": "Progress updates - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-progress-updates.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates/reference",
+     "title": "Progress updates reference - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-progress-updates-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reading-the-requests-of-a-tool-loop",
+     "title": "Reading the requests of a Messages API tool loop - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-examples-reading-the-requests-of-a-tool-loop.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/recovering-from-a-rejected-fallback-credit-retry",
+     "title": "Recovering from a rejected fallback credit retry - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-examples-recovering-from-a-rejected-fallback.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories",
+     "title": "Refusal categories - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses",
+     "title": "Refusal responses - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-responses.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples",
+     "title": "Refusals and fallback examples - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-examples.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing",
+     "title": "Refusals and fallback pricing - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-pricing.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference",
+     "title": "Refusals and fallback reference - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/troubleshooting",
+     "title": "Refusals and fallback troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-troubleshooting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/reminding-a-quiet-agent-to-send-progress-updates",
+     "title": "Reminding a quiet agent to send progress updates - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-examples-reminding-a-quiet-agent-to-send-progress-updates.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-a-refused-request-on-another-model",
+     "title": "Retrying a refused request on another model - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-examples-retrying-a-refused-request-on-another.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/retrying-refused-batch-requests",
+     "title": "Retrying refused batch requests - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-examples-retrying-refused-batch-requests.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback",
+     "title": "Server-side fallback - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/pricing",
+     "title": "Server-side fallback pricing - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback-pricing.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests",
+     "title": "Server-side fallback requests - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback-requests.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses",
+     "title": "Server-side fallback responses - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback-responses.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/troubleshooting",
+     "title": "Server-side fallback troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback-troubleshooting.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/examples/streaming-a-response-with-server-side-fallback",
+     "title": "Streaming a response with server-side fallback - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-refusals-and-fallback-examples-streaming-a-response-with-server-side.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/streaming-thinking-summaries",
+     "title": "Streaming thinking summaries - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-examples-streaming-thinking-summaries.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks",
+     "title": "Thinking blocks - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-reference-blocks.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration",
+     "title": "Thinking configuration - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-reference-configuration.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching",
+     "title": "Thinking context and caching - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-reference-context-and-caching.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples",
+     "title": "Thinking examples - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-examples.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/faq",
+     "title": "Thinking FAQ - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-faq.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/pricing",
+     "title": "Thinking pricing - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-pricing.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference",
+     "title": "Thinking reference - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-reference.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use",
+     "title": "Thinking with tool use - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-reference-tool-use.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off",
+     "title": "Turn off thinking - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-turn-off.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting",
+     "title": "Turn off thinking troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Guides/build-with-claude-thinking-turn-off-troubleshooting.md"
+    }
+   ],
+   "changed": [
+    {
+     "url": "https://www.claude.com/customers/irc-qa",
+     "title": "A conversation with IRC on frontline health data | Claude by Anthropic",
+     "path": "18-Industry-UseCases/irc-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/advantage-solutions",
+     "title": "Advantage Solutions Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/advantage-solutions.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15171100-age-assurance-on-claude",
+     "title": "Age assurance on Claude | Claude Help Center",
+     "path": "22-Safety-Policy/age-assurance-on-claude.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/aig-case-study",
+     "title": "AIG Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/aig-case-study.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/airops",
+     "title": "AirOps Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/airops.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "title": "Best practices for Claude Code - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/best-practices.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/blank-metal-qa",
+     "title": "Blank Metal Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/blank-metal-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/brainlabs",
+     "title": "Brainlabs Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/brainlabs.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/canva",
+     "title": "Canva Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/customers-canva.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/canva",
+     "title": "Canva Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/customers-canva.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/chronograph",
+     "title": "Chronograph Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/chronograph.md"
+    },
+    {
+     "url": "https://www.claude.com/enterprise",
+     "title": "Claude Enterprise | Enterprise AI software and solutions",
+     "path": "13-Enterprise-Admin/enterprise.md"
+    },
+    {
+     "url": "https://www.claude.com/solutions/enterprise",
+     "title": "Claude Enterprise | Enterprise AI software and solutions",
+     "path": "18-Industry-UseCases/enterprise.md"
+    },
+    {
+     "url": "https://www.claude.com/solutions/enterprise",
+     "title": "Claude Enterprise | Enterprise AI software and solutions",
+     "path": "18-Industry-UseCases/enterprise.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/mcp",
+     "title": "Connect Claude Code to tools via MCP - Claude Code Docs",
+     "path": "06-MCP-Tools/General/mcp.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365",
+     "title": "Connect to Microsoft 365 | Claude Help Center",
+     "path": "14-Connectors/connect-to-microsoft-365.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/remote-control",
+     "title": "Continue local sessions from any device with Remote Control - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/remote-control.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cox-communications-qa",
+     "title": "Cox Communications Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cox-communications-qa.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/self-hosted-environments-configuration",
+     "title": "Customize sessions in self-hosted environments - Claude Code Docs",
+     "path": "13-Enterprise-Admin/self-hosted-environments-configuration.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cyera-qa",
+     "title": "Cyera Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cyera-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cyera",
+     "title": "Cyera Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cyera.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/deepgram",
+     "title": "Deepgram Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/deepgram.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/errors",
+     "title": "Error reference - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/errors.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/context-window",
+     "title": "Explore the context window - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/context-window.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization",
+     "title": "Find and join a Console organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/find-and-join-a-console-organization.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/gitlab-enterprise",
+     "title": "GitLab Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/gitlab-enterprise.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/glossary",
+     "title": "Glossary - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/glossary.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/hooks",
+     "title": "Hooks reference - Claude Code Docs",
+     "path": "07-Hooks/hooks.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/memory",
+     "title": "How Claude remembers your project - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/memory.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14730684-how-claude-suggests-connected-apps",
+     "title": "How Claude suggests connected apps | Claude Help Center",
+     "path": "15-Claude-AI-Features/how-claude-suggests-connected-apps.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/impel",
+     "title": "Impel Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/impel.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/league-qa",
+     "title": "League Q&A | Claude Enterprise | Claude by Anthropic",
+     "path": "18-Industry-UseCases/league-qa.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-projects",
+     "title": "Let Claude coordinate ongoing work with Projects - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/claude-projects.md"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/main/README.md",
+     "title": "MCP Python SDK",
+     "path": "06-MCP-Tools/General/python-sdk-readme.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/prosper-global-qa",
+     "title": "Mercy Corps Q&A | Claude by Anthropic",
+     "path": "18-Industry-UseCases/prosper-global-qa.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/model-config",
+     "title": "Model configuration - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/model-config.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/nbim",
+     "title": "NBIM Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/nbim.md"
+    },
+    {
+     "url": "https://www.claude.com/pricing",
+     "title": "Plans & pricing | Claude by Anthropic",
+     "path": "17-Billing-Plans/pricing.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/loading",
+     "title": "Plugin loading reference - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-loading.md"
+    },
+    {
+     "url": "https://www.claude.com/connectors",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "14-Connectors/connectors.md"
+    },
+    {
+     "url": "https://www.claude.com/connectors",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "14-Connectors/connectors.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats",
+     "title": "Public links for shared chats | Claude Help Center",
+     "path": "15-Claude-AI-Features/public-links-for-shared-chats.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/pwc-qa",
+     "title": "PwC Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/pwc-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/rainn",
+     "title": "RAINN Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/rainn.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15402193-restrict-verified-domain-connectors-to-your-enterprise",
+     "title": "Restrict verified-domain connectors to your Enterprise | Claude Help Center",
+     "path": "13-Enterprise-Admin/restrict-verified-domain-connectors-to-your-enterprise.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/headless",
+     "title": "Run Claude Code programmatically - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/headless.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/satispay",
+     "title": "Satispay Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/satispay.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/self-hosted-environments-reference",
+     "title": "Self-hosted environments reference - Claude Code Docs",
+     "path": "13-Enterprise-Admin/self-hosted-environments-reference.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/large-codebases",
+     "title": "Set up Claude Code in a monorepo or large codebase - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/large-codebases.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/sourcegraph-claude-for-work",
+     "title": "Sourcegraph Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/sourcegraph-claude-for-work.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/syracuse",
+     "title": "Syracuse University Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/syracuse.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/syracuse-university",
+     "title": "Syracuse University Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/syracuse-university.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/tahoe-lead-removal-project",
+     "title": "Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/tahoe-lead-removal-project.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/terminal-guide",
+     "title": "Terminal guide for new users - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/terminal-guide.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugin-evals",
+     "title": "Test plugins with evals - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugin-evals.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/irc",
+     "title": "The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic",
+     "path": "18-Industry-UseCases/irc.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/pjmf",
+     "title": "The Patrick J. McGovern Foundation Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/pjmf.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/travelers",
+     "title": "Travelers Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/travelers.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/tribe-ai",
+     "title": "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/tribe-ai.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/troubleshoot-install",
+     "title": "Troubleshoot installation and login - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/troubleshoot-install.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/troubleshooting",
+     "title": "Troubleshoot plugins - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-troubleshooting.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/try",
+     "title": "TRY Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/try.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16608069-understanding-your-claude-api-invoices",
+     "title": "Understanding your Claude API invoices | Claude Help Center",
+     "path": "04-API-Reference/Other/understanding-your-claude-api-invoices.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/chrome",
+     "title": "Use Claude Code with Chrome - Claude Code Docs",
+     "path": "03-IDE-Integrations/chrome.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/vercel-qa",
+     "title": "Vercel Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/vercel-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/zapier-cowork-qa",
+     "title": "Zapier Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/zapier-cowork-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/zapier",
+     "title": "Zapier Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/zapier.md"
+    }
+   ],
+   "removed": []
+  },
+  {
    "date": "2026-12-20",
    "added": [
     {

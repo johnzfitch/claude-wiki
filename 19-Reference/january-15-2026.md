@@ -2,7 +2,7 @@
 title: "January 15, 2026"
 source_url: "https://www-cdn.anthropic.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:10Z"
+fetched_at: "2026-12-21T06:28:12Z"
 tags: ["news-research"]
 ---
 

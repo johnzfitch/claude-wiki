@@ -2,8 +2,8 @@
 title: "Claude in Chrome | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-20T06:22:59Z"
-last_modified: "Sun, 20 Dec 2026 06:16:26 GMT"
+fetched_at: "2026-12-21T06:27:04Z"
+last_modified: "Mon, 21 Dec 2026 06:23:21 GMT"
 tags: ["claude-code", "ide"]
 ---
 
@@ -91,7 +91,7 @@ Access internal tools, legacy portals, admin consoles, and invoice systems. Clau
 
 Your whole setup, in the side panel
 
-The [skills](../08-Plugins-Skills/claude-com-skills.md), [plugins](../04-API-Reference/Other/partners-mcp.md), and [plugins](https://www.claude.com/marketplace/plugins) you've already built are available in your side panel session, with nothing to set up in the browser.
+The [skills](../08-Plugins-Skills/claude-com-skills.md), [plugins](../14-Connectors/connectors.md), and [plugins](https://www.claude.com/marketplace/plugins) you've already built are available in your side panel session, with nothing to set up in the browser.
 
 ### Your session follows you
 

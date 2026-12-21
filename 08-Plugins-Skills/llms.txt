@@ -12999,6 +12999,7 @@ Back to top
   - [JSON result](#json-result)
 - [What a run can access](#security)
   - [Trust the plugin directory](#trust-the-plugin-directory)
+  - [Opt in to scaffold scripts and extra tools](#opt-in-to-scaffold-scripts-and-extra-tools)
   - [How runs are isolated](#how-runs-are-isolated)
 - [Eval suite reference](#eval-suite-reference)
   - [prompt.md frontmatter](#prompt-md-fields)
@@ -13021,6 +13022,7 @@ Back to top
   - [A regex over the trace doesn’t match text I can see](#a-regex-over-the-trace-doesn%E2%80%99t-match-text-i-can-see)
   - [Tools are denied, MCP tools are missing, or Bash won’t run](#tools-are-denied-mcp-tools-are-missing-or-bash-won%E2%80%99t-run)
   - [The run exits 1 but the results look fine](#the-run-exits-1-but-the-results-look-fine)
+  - [“a plugin’s permission hook approved calls” or “tried to allow calls”](#plugin-hook-approvals)
   - [--json output path must end in .json](#json-output-path-must-end-in-json)
   - [A grader shows passed: false under a run that scored 1.0](#a-grader-shows-passed-false-under-a-run-that-scored-1-0)
   - [“ended on an API error and scored 0 without grading”](#runs-ended-on-an-api-error)
@@ -13326,16 +13328,23 @@ Add `--case <glob>` to filter by case name and `--tag <tag>` to keep cases with 
 
 ### [](#grant-tools)Grant tools
 
-Runs never stop to ask for permission. Built-in tools that need a grant you didn’t give, such as `Bash`, `Write`, `Edit`, `WebFetch`, and `WebSearch`, are removed from the session, so Claude can’t call them at all. A run pre-approves the read-only tools the case lists in `allowed_tools`, from `Read`, `Glob`, `Grep`, `Skill`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`. To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`, which applies to every case in the run:
+To let cases use `Bash`, `Write`, `Edit`, `WebFetch`, or `WebSearch`, grant them with `--allow-tools`, which applies to every case in the run. This example grants `Write`, `Edit`, and shell commands that start with `npm test`:
 
 ```python
 claude plugin eval . --allow-tools Write Edit "Bash(npm test *)"
 ```
 
-When a case asked for a tool you didn’t grant, the progress output lists it as `not granted`. Claude can call [mocked](#mock-mcp-servers) MCP tools without a grant. To let Claude call real servers, do both of these:
+Runs don’t stop to ask for permission. If a built-in tool needs a grant you didn’t give, Claude Code removes it from the session. When a case asked for a tool you didn’t grant, the progress output lists it as `not granted`. Claude Code pre-approves these tools without a grant:
+
+- The read-only tools the case lists in its `allowed_tools` field, from `Read`, `Glob`, `Grep`, `Skill`, `Agent`, `TodoWrite`, and the task tools `TaskCreate`, `TaskGet`, `TaskList`, `TaskUpdate`, and `TaskStop`
+- [Mocked](#mock-mcp-servers) MCP tools
+
+To let Claude call your plugin’s real MCP servers, do both of these:
 
 - Pass `--allow-real-servers` to start the servers that have no mock files, or `--mocks off` to start all of them.
 - Grant their tools by name, in the form `mcp__plugin_<plugin>_<server>__<tool>`, such as `--allow-tools "mcp__plugin_my-plugin_github__*"`.
+
+A [mod](plugins-mods-overview.md) in the plugin can [allow a call that goes beyond a grant](#plugin-hook-approvals), unless Claude Code’s [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) blocks it.
 
 #### [](#pre-approve-reads-from-another-path)Pre-approve reads from another path
 
@@ -13441,7 +13450,7 @@ If you’re signed in with a claude.ai subscription and [artifacts](../02-Claude
 
 ### [](#json-result)JSON result
 
-`aggregate-result.json`, and `--json` output, is a versioned document with `schemaVersion: 1` for CI scripts to parse. Field names are camelCase and new fields are added without renaming existing ones, so write your script to ignore fields it doesn’t recognize. These are the fields a gating script usually reads. The document also carries the suite configuration, every grader definition, and per-run grader results with explanations and evidence:
+To check results from a CI script, parse `aggregate-result.json` or the `--json` output. Both are the same document, with `schemaVersion: 1`. Later Claude Code versions can add fields, so write your script to ignore any it doesn’t recognize. These are the fields a gating script usually reads. The document also carries the suite configuration, every grader definition, and per-run grader results with explanations and evidence:
 
 | Field | Meaning |
 |:---|:---|
@@ -13452,8 +13461,9 @@ If you’re signed in with a claude.ai subscription and [artifacts](../02-Claude
 | `cases[].name` | Case name |
 | `cases[].aggregates.score` | Mean with-arm run score for the case |
 | `cases[].aggregates.delta` | With-arm score minus without-arm score. Omitted when the case ran one arm or the arms aren’t comparable |
-| `cases[].arms.with[].error` | `null`, or why a run ended abnormally, such as `timed out after 300s`. Some of these runs are still graded on what they produced, so a non-null error doesn’t imply score 0. A run that [ended on an API error](#runs-ended-on-an-api-error) scores 0 without grading |
+| `cases[].arms.with[].error` | `null`, or why a run ended abnormally, such as `timed out after 300s`. Some of these runs are still graded on what they produced. A run that [ended on an API error](#runs-ended-on-an-api-error) scores 0 without grading |
 | `cases[].arms.with[].aborted` | Present when a [mock](#mock-mcp-servers) stopped the run through `expect:`, `abort_when`, or the [agent-mock call budget](#mock-call-budget-exceeded), with `server`, `tool`, and `reason`. The run scores 0 and `error` stays `null` |
+| `cases[].arms.with[].pluginHookApprovals` | Requires Claude Code v2.1.327 or later. Present when the run recorded calls that a [mod](plugins-mods-overview.md) in the plugin allowed [beyond the run’s own permission check](#plugin-hook-approvals). The `approved` field names the tool for each of those calls that ran, and the `refused` field for each one the run recorded as refused |
 | `cases[].arms.with[].skippedPaidGraders` | `true` when the cost ceiling skipped this run’s judge graders, so its score isn’t comparable |
 | `costUsd`, `durationSeconds`, `claudeVersion` | Estimated cost at list price including judge calls, wall-clock seconds, and the Claude Code version that ran the suite |
 
@@ -13463,12 +13473,22 @@ If you’re signed in with a claude.ai subscription and [artifacts](../02-Claude
 
 ### [](#trust-the-plugin-directory)Trust the plugin directory
 
-The first time you run `claude plugin eval` against a directory, Claude Code asks `Trust this plugin directory?` before it loads anything from it, unless you already accepted the trust prompt there in an interactive `claude` session. Inside a git repository, answering yes trusts the whole repository, for interactive sessions too. When stdin or stdout isn’t a terminal, or under `--json`, the run can’t ask and is refused with exit 1; pass `--trust-plugin` to assert the trust yourself, only for a plugin you’d run on your own machine. A target you name rather than give as a path, meaning an installed plugin or a skills-directory plugin, skips the prompt. Some parts of the plugin and suite run only when you pass their flag for that run:
+When you run `claude plugin eval` against a directory you haven’t trusted yet, Claude Code asks `Trust this plugin directory?` before it loads anything from it. If you answer yes inside a git repository, you trust the whole repository, for interactive sessions too. Claude Code skips the trust prompt in these cases:
+
+- You already trusted the directory, at this prompt or in an interactive `claude` session
+- You pass the name of an installed plugin or a skills-directory plugin as the [target](#choose-what-to-evaluate)
+- You pass `--trust-plugin`, which is only for a plugin you’d run on your own machine
+
+Otherwise, when stdin or stdout isn’t a terminal, or under `--json`, Claude Code can’t ask and the command exits 1. If someone else wrote any part of the plugin, or you start its [real MCP servers](#mock-mcp-servers), treat its scores as advisory. Hooks and servers run outside the agent’s sandbox and could modify the files the graders read.
+
+### [](#opt-in-to-scaffold-scripts-and-extra-tools)Opt in to scaffold scripts and extra tools
+
+Some parts of the plugin and suite run only when you pass their flag for that run:
 
 - A case’s [`scaffold_script`](#add-setup-or-history-with-case-yaml) with `--scaffold`
 - [Tools beyond the read-only set](#grant-tools) with `--allow-tools`
 
-A case’s `allowed_tools` and a skill’s own `allowed-tools` frontmatter can’t widen any of them. If someone else wrote any part of the plugin, or you start its [real MCP servers](#mock-mcp-servers), treat its scores as advisory. Hooks and servers run outside the agent’s sandbox and could modify the files the graders read.
+A case’s `allowed_tools` field and a skill’s own `allowed-tools` frontmatter can’t widen either one. A [mod](plugins-mods-overview.md) in the plugin can still [allow a call that goes beyond a grant](#grant-tools), unless Claude Code’s [built-in guard](plugins-mods-admin.md#know-what-happens-by-default) blocks it.
 
 ### [](#how-runs-are-isolated)How runs are isolated
 
@@ -13673,6 +13693,10 @@ Built-in tools beyond the read-only set need your grant, such as `--allow-tools 
 ### [](#the-run-exits-1-but-the-results-look-fine)The run exits 1 but the results look fine
 
 When every case scored at or above `--threshold` and the command still exits 1, a line on stderr names the cause, even under `--json`. For example, a case file failed to load, or runs [ended on an API error](#runs-ended-on-an-api-error). For the other causes, see the [exit codes](#run-evals-in-ci). The default `--threshold` is 1.0, so the command exits 1 when any case scores below perfect. Set a threshold that matches the score you require.
+
+### [](#plugin-hook-approvals)“a plugin’s permission hook approved calls” or “tried to allow calls”
+
+If you see a message that a plugin’s permission hook approved calls or tried to allow calls, the hook is a [mod](plugins-mods-overview.md). The mod answered `allow` for tool calls that the run’s own permission check didn’t allow. To stop the mod from allowing those calls, fix its [`tool.check`](plugins-mods-events.md#approve-or-refuse-a-tool-call-before-the-user-is-asked) handler and run the suite again.
 
 ### [](#json-output-path-must-end-in-json)`--json output path must end in .json`
 
@@ -17980,6 +18004,7 @@ Back to top
   - [When Claude Code refreshes a marketplace before an install](#when-claude-code-refreshes-a-marketplace-before-an-install)
   - [When auto-update runs](#when-auto-update-runs)
   - [Which marketplaces and plugins auto-update](#which-marketplaces-and-plugins-auto-update)
+  - [Updates during a running session](#updates-during-a-running-session)
   - [When a command source re-runs](#when-a-command-source-re-runs)
 - [Name conflicts](#name-conflicts)
   - [Hooks when two enabled plugins share a name](#hooks-when-two-enabled-plugins-share-a-name)
@@ -18313,13 +18338,19 @@ In an interactive session, after you send your first message, Claude Code waits 
 
 #### [](#which-marketplaces-and-plugins-auto-update)Which marketplaces and plugins auto-update
 
-Whether a marketplace auto-updates follows the first of these that is set:
+To decide whether a marketplace auto-updates, Claude Code uses the first of these that applies:
 
 1.  **`autoUpdate` on its `extraKnownMarketplaces` entry** in a settings file
 2.  **`autoUpdate` on its `known_marketplaces.json` entry**, which the auto-update toggle under `/plugin` **Marketplaces** writes. When your user, project, or local settings also declare the marketplace under `extraKnownMarketplaces`, the toggle writes `autoUpdate` there as well
 3.  **The default**: on for Anthropic’s official marketplaces such as `claude-plugins-official`, off for `knowledge-work-plugins` and `first-party-plugins`, on for [marketplaces added from claude.ai](discover-plugins.md#add-from-claude-ai), and off for most other marketplaces
 
-If you set `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, the whole pass is off and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`. The [environment variables reference](../02-Claude-Code-CLI/env-vars.md) covers each variable’s wider effect. Auto-update also skips a plugin whose marketplace entry declares a `headersHelper`. [Installs and updates that refuse a command instead of asking](plugins-host-marketplace.md#installs-and-updates-that-refuse-the-command-instead-of-asking) explains when such a plugin appears in the `/plugin` **Errors** tab and how you update it from there. When a copied plugin updates mid-session, hook commands, monitors, MCP servers, and LSP servers keep using the previous version’s path. Run `/reload-plugins` to switch hooks, MCP servers, and LSP servers to the new path. Monitors require a session restart.
+If you set the [environment variable](../02-Claude-Code-CLI/env-vars.md) `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, auto-update is off for every marketplace and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`. Auto-update also skips a plugin whose marketplace entry declares a `headersHelper` command. See [when the `/plugin` **Errors** tab lists such a plugin](plugins-host-marketplace.md#installs-and-updates-that-refuse-the-command-instead-of-asking).
+
+If a plugin you installed stays at an old version in the desktop app, [update it from a terminal](plugins-troubleshooting.md#a-plugin-doesnt-update-in-the-desktop-app).
+
+#### [](#updates-during-a-running-session)Updates during a running session
+
+When a copied plugin updates mid-session, hook commands, monitors, MCP servers, and LSP servers keep using the previous version’s path. Run `/reload-plugins` to switch hooks, MCP servers, and LSP servers to the new path. Monitors require a session restart.
 
 ### [](#when-a-command-source-re-runs)When a command source re-runs
 
@@ -26548,6 +26579,7 @@ Back to top
 - [Plugin installed but not working](#plugin-installed-but-not-working)
   - [Plugin doesn’t appear or its skills don’t show up](#plugin-doesnt-appear-or-its-skills-dont-show-up)
   - [Run /reload-plugins to apply.](#run-reload-plugins-to-activate)
+  - [A plugin doesn’t update in the desktop app](#a-plugin-doesnt-update-in-the-desktop-app)
   - [The packages it lists are not installed or were not installed, because ...](#the-packages-it-lists-are-not-installed)
   - [Plugin "\<name\>" not cached at \<path\>](#plugin-not-cached-at)
   - [installed_plugins.json holds a record under "\<id\>" that this version of Claude Code cannot read](#installed-plugins-json-holds-a-record-this-version-cannot-read)
@@ -27134,12 +27166,23 @@ If the plugin loads with no error and its skills still don’t appear, the next 
 
 ### [](#run-reload-plugins-to-activate)`Run /reload-plugins to apply.`
 
-The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time. You don’t need to type the command. The panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
+The install summary in `/plugin` ended with `Run /reload-plugins to apply.` instead of `Plugin is now active.` A `Plugins changed. Run /reload-plugins to activate.` notice can appear at the same time. The `/plugin` panel closes and Claude Code runs `/reload-plugins` for you, or queues it until the response that’s streaming finishes. Read what that reload prints:
 
 - **`Reloaded:` with counts of plugins, skills, agents, hooks, and servers**: the plugin is now active. When something failed to load, the line adds `N errors during load. Run /plugin for details.`
 - **`This reload changes MCP tools (...) — your next message will re-read the whole conversation instead of using the cache. Run /reload-plugins --force to apply.`**: the reload would add or remove a plugin MCP server, or the `LSP` tool, and invalidate your prompt cache. For the LSP case the line starts `This reload adds the LSP tool` or `This reload removes the LSP tool`. Run it with `--force` to activate the plugin anyway, or start a new session
 
 Before v2.1.268, an install that didn’t activate during the install stayed pending until you ran `/reload-plugins` yourself. Before v2.1.246, the skills count in that summary included only a plugin’s `commands/` entries, so a reload could load a plugin’s `SKILL.md` skills and still report `0 skills`.
+
+### [](#a-plugin-doesnt-update-in-the-desktop-app)A plugin doesn’t update in the desktop app
+
+If a plugin you installed stays at an old version in the desktop app, update it from a terminal:
+
+1.  Open a terminal in the session’s folder. For an [SSH session](../16-Mobile-Desktop/desktop-ssh.md), open that terminal on the SSH host and another on your computer, since the plugin can be on either.
+2.  In each terminal, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin’s name.
+3.  Run `claude plugin update <plugin>` in each terminal whose list shows the plugin
+4.  Start a new session in the desktop app to load the new version
+
+For automatic updates in [local sessions](../16-Mobile-Desktop/desktop.md#environment-configuration), check [which marketplaces and plugins auto-update](plugins-loading.md#which-marketplaces-and-plugins-auto-update). Settings errors stop auto-update in those sessions, so run [`claude doctor`](../02-Claude-Code-CLI/debug-your-config.md) in a terminal in the session’s folder to find them. After changing auto-update or settings, quit and reopen the desktop app.
 
 ### [](#the-packages-it-lists-are-not-installed)`The packages it lists are not installed` or `were not installed, because ...`
 

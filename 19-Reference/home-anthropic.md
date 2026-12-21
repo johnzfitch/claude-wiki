@@ -2,7 +2,7 @@
 title: "Home \\ Anthropic"
 source_url: "https://www-cdn.anthropic.com/package.json"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:28:25Z"
+fetched_at: "2026-12-21T06:28:25Z"
 tags: ["news-research"]
 ---
 

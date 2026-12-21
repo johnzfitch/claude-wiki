@@ -2,7 +2,7 @@
 title: "Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:24Z"
+fetched_at: "2026-12-21T06:27:53Z"
 tags: ["claude-ai", "desktop"]
 ---
 

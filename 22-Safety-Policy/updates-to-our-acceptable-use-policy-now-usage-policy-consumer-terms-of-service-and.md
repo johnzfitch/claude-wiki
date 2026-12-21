@@ -2,7 +2,7 @@
 title: "Updates to our Acceptable Use Policy (now “Usage Policy”), Consumer Terms of Service, and Privacy Policy | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9301722-updates-to-our-acceptable-use-policy-now-usage-policy-consumer-terms-of-service-and-privacy-policy"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-20T06:23:13Z"
+fetched_at: "2026-12-21T06:27:48Z"
 tags: ["safety"]
 ---
 

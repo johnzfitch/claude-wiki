@@ -2,8 +2,8 @@
 title: "Connect Claude Code to tools via MCP - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-19T06:26:11Z"
-last_modified: "Sat, 19 Dec 2026 04:41:34 GMT"
+fetched_at: "2026-12-21T06:27:10Z"
+last_modified: "Sun, 20 Dec 2026 21:02:24 GMT"
 tags: ["claude-code", "desktop", "mcp", "prompting", "search", "skills"]
 ---
 
@@ -564,7 +564,7 @@ $env:CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS = "1"
 claude
 ```
 
-Ask Claude which MCP events it can subscribe to. Then name one, such as `Subscribe to build.finished for the main branch`, and approve the permission prompt. If Claude has no tool for events, check the requirements at the start of this section. If you meet them, also set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` to `0` to keep Code Mode off, and start a new session. To stop a subscription, ask Claude to stop it, or run [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands), select the subscription, and press `x`. Exiting Claude Code or running `/clear` also ends it. If [Remote Control](../../02-Claude-Code-CLI/remote-control.md) is on when you subscribe, the subscription ends after 30 minutes at most.
+Ask Claude which MCP events it can subscribe to. Then name one, such as `Subscribe to build.finished for the main branch`, and approve the permission prompt. If Claude has no tool for events, check the requirements at the start of this section. If you meet them, also set `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` to `0` to keep Code Mode off, and start a new session. To stop a subscription, ask Claude to stop it, or run [`/tasks`](../../02-Claude-Code-CLI/commands.md#all-commands), select the subscription, and press `x`. Exiting Claude Code or running `/clear` also ends it. Claude stops responding to events after 20 responses without a message from you. To resume, send a message.
 
 ### [](#time-limits-on-mcp-tool-calls)Time limits on MCP tool calls
 
@@ -672,7 +672,7 @@ MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-cl
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
 - Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) that you create yourself and run in Anthropic-hosted environments
 - New sessions that you start with the **Cowork** option in the message box and that [run in the cloud](https://support.claude.com/en/articles/15811196-what-to-expect-with-claude-cowork-in-the-cloud)
-- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, Team, and Enterprise plans
+- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, Team, and Enterprise plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in a chat or Cowork session, try a new one. If it also fails in the new chat or session, run the tool from a terminal session. Only some accounts get MCP tasks in these other places:
 
@@ -1603,7 +1603,7 @@ File transfers are in beta and have these requirements:
 - **Connector**: one added in claude.ai from the [Anthropic Directory](https://claude.ai/directory). Google Drive, Gmail, and Microsoft 365 use their own file tools instead.
 - **File size**: up to 499 MiB
 
-On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
+On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](../../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
 
 #### [](#approve-files-sent-to-a-connector)Approve files sent to a connector
 
@@ -1961,7 +1961,7 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 - **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
 - **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use. For cloud sessions, set it in server-managed settings, after you check [how they affect your device settings](../../13-Enterprise-Admin/server-managed-settings.md#settings-precedence)
 
-If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
+If your Enterprise organization uses [custom roles](../../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
 

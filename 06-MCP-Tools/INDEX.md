@@ -109,7 +109,7 @@
 - [MCP Inspector - Model Context Protocol](General/2025-11-25-tools-inspector.md) — In-depth guide to using the MCP Inspector for testing and debugging Model Context Protocol servers
 - [MCP Inspector - Model Context Protocol](General/2026-07-28-tools-inspector.md) — Interactive developer tooling for testing and debugging MCP servers, in the browser, on the command line, and in the terminal
 - [MCP Memory Server](General/servers-src-memory-readme.md) — A basic implementation of persistent memory using a local knowledge graph. This lets Claude remember information about the user across chats.
-- [MCP Python SDK](General/python-sdk-readme.md) — The documentation lives at <https://py.sdk.modelcontextprotocol.io/>.
+- [MCP Python SDK](General/python-sdk-readme.md) — Documentation · Get started · API reference · Migration guide
 - [MCP Reference Servers](General/servers-readme.md) — This repository is a collection of reference implementations for the Model Context Protocol (MCP), as well as references to community-built servers and…
 - [MCP Server Types: Deep Dive](General/claude-code-plugins-plugin-dev-skills-mcp-integration-references-server-types.md) — Complete reference for all MCP server types supported in Claude Code plugins.
 - [MCP tunnels | Claude Help Center](General/mcp-tunnels.md) — MCP tunnels connect Claude to MCP servers inside your private network, and are generally available for Claude Enterprise customers. For setup and details, see…

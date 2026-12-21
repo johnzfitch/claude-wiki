@@ -314,7 +314,7 @@ To let Claude act on a site, approve it when Claude Code asks. In [auto mode](..
 In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. Claude Code asks before browser actions as follows in these permission modes:
 
 - **Manual and Accept edits modes**: in a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before most browser actions on a [site you haven’t allowed](#manage-site-permissions).
-- **[Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) and [Bypass permissions](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) modes**: Claude Code doesn’t ask before most browser actions. In Bypass permissions mode, it can still ask when auto mode isn’t available to your session, such as on a model that doesn’t support it.
+- **[Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) and [Bypass permissions](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) modes**: Claude Code can run most browser actions without asking you.
 
 ### [](#browser-tools-in-plan-mode)Browser tools in plan mode
 
@@ -616,7 +616,7 @@ Access internal tools, legacy portals, admin consoles, and invoice systems. Clau
 
 Your whole setup, in the side panel
 
-The [skills](../08-Plugins-Skills/claude-com-skills.md), [plugins](../04-API-Reference/Other/partners-mcp.md), and [plugins](https://www.claude.com/marketplace/plugins) you've already built are available in your side panel session, with nothing to set up in the browser.
+The [skills](../08-Plugins-Skills/claude-com-skills.md), [plugins](../14-Connectors/connectors.md), and [plugins](https://www.claude.com/marketplace/plugins) you've already built are available in your side panel session, with nothing to set up in the browser.
 
 ### Your session follows you
 

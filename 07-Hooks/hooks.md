@@ -2,8 +2,8 @@
 title: "Hooks reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks"
 category: "07-Hooks"
-fetched_at: "2026-12-18T06:26:50Z"
-last_modified: "Fri, 18 Dec 2026 05:38:14 GMT"
+fetched_at: "2026-12-21T06:27:22Z"
+last_modified: "Sun, 20 Dec 2026 21:02:21 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting", "security"]
 ---
 
@@ -2151,6 +2151,42 @@ An MCP tool whose server marks it with [`_meta["anthropic/requiresUserInteractio
 3.  The calling process reads `deferred_tool_use` from the SDK result, surfaces the question in its own UI, and waits for an answer.
 4.  The calling process runs `claude -p --resume <session-id>` with the same permission host. The same tool call fires `PreToolUse` again.
 5.  The hook returns `permissionDecision: "allow"` with the answer in `updatedInput`. The tool executes and Claude continues.
+
+To resume a deferred tool call when your hook is an [Agent SDK callback hook](../05-Agent-SDK/agent-sdk-hooks.md), call `query()` with the session ID and no new prompt. Requires TypeScript SDK v0.3.339 or later, or Python SDK v0.2.191 or later. This example resumes the session with the same hooks and [`canUseTool` callback](../05-Agent-SDK/agent-sdk-user-input.md) that you passed the first time:
+
+Python
+
+TypeScript
+
+```python
+from claude_agent_sdk import ClaudeAgentOptions, query
+
+
+async def no_prompt():
+    return
+    yield  # Makes this function an async generator
+
+
+async def resume_deferred_call(session_id, hooks, can_use_tool):
+    options = ClaudeAgentOptions(
+        resume=session_id, hooks=hooks, can_use_tool=can_use_tool
+    )
+    async for message in query(prompt=no_prompt(), options=options):
+        print(message)
+```
+
+```python
+import { query } from "@anthropic-ai/claude-agent-sdk";
+
+async function* noPrompt() {}
+
+for await (const message of query({
+  prompt: noPrompt(),
+  options: { resume: sessionId, hooks, canUseTool }
+})) {
+  console.log(message);
+}
+```
 
 The `deferred_tool_use` field carries the tool’s `id`, `name`, and `input`:
 

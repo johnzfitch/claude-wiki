@@ -6,8 +6,8 @@
 
 ## Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10302511-accessing-claude-app-on-ios-lock-screen-control-center-and-action-button
-Path: 16-Mobile-Desktop/accessing-claude-app-on-ios-lock-screen-control-center-and-action-button.md
+Source: https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button
+Path: 16-Mobile-Desktop/access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md
 
 # Access Claude for iOS on your Lock Screen, Control Center, and Action button
 
@@ -3001,7 +3001,7 @@ Computer use in the Code tab is available on macOS and Windows for Pro, Max, and
 
 Check that computer use is [on in Settings](#enable-computer-use) before you ask Claude to control your screen. On macOS, you also need to grant Accessibility and Screen Recording permissions. On macOS 15 or later, computer use can also run in the background: Claude works in the apps you’ve approved while you keep working.
 
-Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md) for best practices.
+Unlike the [sandboxed Bash tool](../02-Claude-Code-CLI/sandboxing.md), computer use runs on your actual desktop with access to whatever you approve. Claude checks each action and flags potential prompt injection from on-screen content, but the trust boundary is different. See the [computer use safety guide](https://support.claude.com/en/articles/14128542) for best practices.
 
 ### [](#when-computer-use-applies)When computer use applies
 
@@ -3858,7 +3858,7 @@ With either list, also allow these third-party hosts for browser checks:
 
 ### [](#authentication-and-sso)Authentication and SSO
 
-Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
+Team and Enterprise organizations can require SSO for all users. See [authentication](../02-Claude-Code-CLI/authentication.md) for plan-level details and [Setting up SSO](../21-Account-Support/setting-up-single-sign-on-sso.md) for SAML configuration; OIDC setup is covered in the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide).
 
 ### [](#data-handling)Data handling
 
@@ -4406,6 +4406,50 @@ Note that if you have an active paid subscription and would like to uninstall th
 
 ---
 
+## Install Claude for iOS | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9266462-install-claude-for-ios
+Path: 16-Mobile-Desktop/install-claude-for-ios.md
+
+# Install Claude for iOS
+
+October 30, 2026
+
+
+## How do I install the Claude for iOS app?
+
+You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our **[App Store listing](https://apps.apple.com/us/app/claude/id6473753684)**. Click on “Get” from the app listing to prompt your download.
+
+## Which Claude app should I install?
+
+Anthropic has two Claude apps on the App Store:
+
+- **[Claude by Anthropic](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)** is the standard Claude app.
+
+- **[Claude for Intune](https://apps.apple.com/us/app/claude-intune/id6812855318)** is a managed version of Claude for iOS for Enterprise plans that use Microsoft Intune.
+
+If your organization hasn't asked you to use Claude for Intune, install Claude by Anthropic.
+
+**Note:** If your organization uses Microsoft Intune, it may require you to use Claude for Intune instead of the standard Claude app. Check with your IT team before you install. Admins can learn more in **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
+
+## Why can’t I find Claude for iOS in the App Store?
+
+If you’re unable to locate Claude for iOS or Claude for Intune in your App Store, you may be located in an **[unsupported region](../15-Claude-AI-Features/where-can-i-access-claude.md)**, using an unsupported device, or using an unsupported version of iOS.
+
+If your organization requires Claude for Intune and you can't find it, contact your IT administrator.
+
+## What versions of iOS are supported?
+
+We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This applies to both the standard Claude app and Claude for Intune.
+
+## How do I uninstall the Claude for iOS app?
+
+To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
+
+Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+
+---
+
 ## Install Claude Desktop | Claude Help Center
 
 Source: https://support.claude.com/en/articles/10065433-installing-claude-desktop
@@ -4566,7 +4610,7 @@ Claude Cowork is available for all paid plans (Pro, Max, Ultra, Team, Enterprise
 
 Users on paid Claude plans can access Cowork in Claude Desktop. Cowork brings Claude Code's agentic capabilities to a visual interface, allowing you to hand off complex, multi-step tasks without using a terminal.
 
-**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md)**.
+**Note:** If your message box doesn’t show "Chat" and "Cowork" options, you have the new Claude experience. What Cowork does is available from any conversation, and tasks run in the cloud. Tasks that use files or apps on your computer need Claude Desktop open. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude)**.
 
 With Cowork, Claude can:
 
@@ -4599,50 +4643,6 @@ Cowork and Unified Claude on Linux has its own setup requirements. Before it can
     - If you installed the .deb file directly on x64, run `sudo apt install qemu-system-x86 ovmf virtiofsd`
 
     - On arm64, run `qemu-system-arm qemu-efi-aarch64 virtiofsd` instead
-
----
-
-## Install Claude for iOS | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9266462-installing-claude-for-ios
-Path: 16-Mobile-Desktop/installing-claude-for-ios.md
-
-# Install Claude for iOS
-
-October 30, 2026
-
-
-## How do I install the Claude for iOS app?
-
-You can install the Claude app onto your iOS device by navigating to the App Store and searching for “Claude by Anthropic”, or by navigating directly to our **[App Store listing](https://apps.apple.com/us/app/claude/id6473753684)**. Click on “Get” from the app listing to prompt your download.
-
-## Which Claude app should I install?
-
-Anthropic has two Claude apps on the App Store:
-
-- **[Claude by Anthropic](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684)** is the standard Claude app.
-
-- **[Claude for Intune](https://apps.apple.com/us/app/claude-intune/id6812855318)** is a managed version of Claude for iOS for Enterprise plans that use Microsoft Intune.
-
-If your organization hasn't asked you to use Claude for Intune, install Claude by Anthropic.
-
-**Note:** If your organization uses Microsoft Intune, it may require you to use Claude for Intune instead of the standard Claude app. Check with your IT team before you install. Admins can learn more in **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)**.
-
-## Why can’t I find Claude for iOS in the App Store?
-
-If you’re unable to locate Claude for iOS or Claude for Intune in your App Store, you may be located in an **[unsupported region](../15-Claude-AI-Features/where-can-i-access-claude.md)**, using an unsupported device, or using an unsupported version of iOS.
-
-If your organization requires Claude for Intune and you can't find it, contact your IT administrator.
-
-## What versions of iOS are supported?
-
-We currently support iOS version 18.0 and above, and iPadOS 18.0 and above. This applies to both the standard Claude app and Claude for Intune.
-
-## How do I uninstall the Claude for iOS app?
-
-To uninstall the Claude for iOS from your device, hold down on the app from your home screen until you see the menu options. Click on “Remove App.” From the next series of options, select “Delete App.”
-
-Note that if you have an active paid Claude subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
 ---
 
@@ -4790,7 +4790,7 @@ Without credits, a widget that asks Claude says "Usage limit reached," and that 
 
 For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
 
-The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Your widget's data
 
@@ -4988,7 +4988,7 @@ Past your plan's limit, new widgets, changes, answers, and safety checks use you
 
 For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
 
-The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Report a widget
 
@@ -5529,7 +5529,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls#h_bdb63199e1)**.
 
-The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
+The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -5579,7 +5579,7 @@ Tasks you already started on your computer stay there, and you can keep working 
 
 Your folders stay on your computer. Claude reaches only the folders you've connected, through the desktop app, and only while it's open. When a task needs a file in the cloud, Claude fetches a copy of just that file. When you delete a session, the copies Claude fetched are deleted too, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Whether your conversations are used to improve Claude follows the **Help improve our AI models** setting in **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
 
-Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
+Scheduled tasks you created on your computer move to the cloud automatically. New scheduled tasks run in the cloud. See **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
 ### If you want tasks to run on your computer
 
@@ -5607,15 +5607,15 @@ A few notes on the table:
 
 - \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Local connectors and plugins that include local MCP servers work through the desktop app only.
 
-- Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork-claude-help-center.md)**.
+- Scheduled tasks run in the cloud, so they no longer need your computer to be awake. For more information, see **[Schedule recurring tasks in Claude Cowork](https://support.claude.com/en/articles/13854387)**.
 
-- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork-claude-help-center.md)**.
+- Computer use is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, computer use is in beta and rolling out to organizations gradually. It doesn't work in tasks started with the "Cowork" option. It works in the new Claude experience once an owner turns it on. For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
 ## What requires the desktop app
 
@@ -5641,7 +5641,7 @@ When using Cowork in the cloud, sessions follow your account, so you can switch 
 
 For example, start a task in the Chrome side panel while you're looking at a dashboard, then pick it up on desktop to work with the downloaded files.
 
-When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190)**.
+When Claude finishes a task or needs your input, you'll get a notification on your phone. To get started, see **[Get started with Claude Cowork](../15-Claude-AI-Features/get-started-with-claude-cowork-claude-help-center.md)**.
 
 ---
 
@@ -6455,7 +6455,7 @@ Claude can help you:
 
 - **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
 
 ### Limitations
 
@@ -6727,7 +6727,7 @@ Dictation allows you to speak your prompts instead of typing them when using Cla
 
 Dictation is available to all Claude users (Free, Pro, Max, Ultra, Team, and Enterprise plans). Support for languages other than English is in beta.
 
-Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](../15-Claude-AI-Features/use-voice-mode.md)**.
+Dictation is different from voice mode. Dictation turns your speech into text so you can send a written prompt, and Claude replies in text. Voice mode is a full spoken conversation—you talk to Claude and Claude talks back, and it can use your connected tools. Learn more about **[voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)**.
 
 ## Get started with dictation
 

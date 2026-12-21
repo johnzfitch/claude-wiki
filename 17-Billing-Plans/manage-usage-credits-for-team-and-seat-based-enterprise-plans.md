@@ -2,7 +2,7 @@
 title: "Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:01Z"
+fetched_at: "2026-12-21T06:27:30Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -139,7 +139,7 @@ If you want to prevent users from submitting requests for usage credits, an orga
 
 ### Do usage credits expire or get refunded?
 
-Usage credits purchased for Team and seat-based Enterprise plans expire 12 months after purchase, and purchases are non-refundable. See the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)** for details. If your organization moves from Team to Enterprise, any unused balance carries over. Learn more about **[migrating your organization from Team to Enterprise](../13-Enterprise-Admin/migrate-your-organization-from-team-to-enterprise-claude-help-center.md)**.
+Usage credits purchased for Team and seat-based Enterprise plans expire 12 months after purchase, and purchases are non-refundable. See the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)** for details. If your organization moves from Team to Enterprise, any unused balance carries over. Learn more about **[migrating your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868)**.
 
 ### What happens when I reach my spend limit?
 

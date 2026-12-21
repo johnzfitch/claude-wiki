@@ -2,7 +2,7 @@
 title: "Move your personal Claude account to a Team or Enterprise organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267400-move-your-personal-claude-account-to-a-team-or-enterprise-organization"
 category: "21-Account-Support"
-fetched_at: "2026-12-20T06:23:43Z"
+fetched_at: "2026-12-21T06:28:04Z"
 tags: ["account", "enterprise"]
 ---
 
@@ -15,7 +15,7 @@ Your personal account is the Claude account you signed up for yourself. Your org
 
 Unless your admin has claimed your account, you don't have to decide now. You can keep both accounts and nothing changes. You can move your account later from **[Settings \> Account](https://claude.ai/settings/account)**.
 
-**Note:** Enterprise organizations that have turned on HIPAA readiness or customer-managed encryption keys (CMEK) can't receive data from a personal account. If your organization uses either, you can't bring your data, whether you start the move or your admin does. You can **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** first if you want a copy. The export doesn't include copies of your artifacts or the original files you uploaded. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
+**Note:** Enterprise organizations that have turned on HIPAA readiness or customer-managed encryption keys (CMEK) can't receive data from a personal account. If your organization uses either, you can't bring your data, whether you start the move or your admin does. You can **[export your data](../22-Safety-Policy/export-your-claude-data.md)** first if you want a copy. The export doesn't include copies of your artifacts or the original files you uploaded. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973)** and **[customer-managed encryption keys](https://support.claude.com/en/articles/15505325)**.
 
 ------------------------------------------------------------------------
 
@@ -35,7 +35,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Claude Docs, if your organization has it. Some docs may not move, or may move without their charts or pictures. Each copy is private, and comments and version history don't come with it.
 
-- Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
+- Projects, project instructions, and files, including projects created through or used with Cowork. Most projects on the **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** move too, with their messages, instructions, memory, and most files. To use your computer or its folders in a moved project, link them again.
 
 - Most uploaded files and attachments
 
@@ -67,7 +67,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 - Chats that are too large to move. The last screen says how many.
 
-- Some newer chats, and the files Claude created in them. The last screen usually lists them as "other chats." They're deleted after your personal account closes, so **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** and download any files you want to keep before you migrate.
+- Some newer chats, and the files Claude created in them. The last screen usually lists them as "other chats." They're deleted after your personal account closes, so **[export your data](../22-Safety-Policy/export-your-claude-data.md)** and download any files you want to keep before you migrate.
 
 - Connections to apps and services. They're turned off, and you'll reconnect each one from your organization account.
 
@@ -101,7 +101,7 @@ Both paths move the same content for each person. Before you confirm, the last s
 
 Before you migrate, do the following in **[your personal account](#h_c20f7490d4)**:
 
-1.  To keep a copy of your chats, **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Download the file before you start the move: that export's link stops working once the account closes. The export doesn't include copies of your artifacts or the original files you uploaded.
+1.  To keep a copy of your chats, **[export your data](../22-Safety-Policy/export-your-claude-data.md)**. Download the file before you start the move: that export's link stops working once the account closes. The export doesn't include copies of your artifacts or the original files you uploaded.
 
 2.  Export any Claude Docs or Claude Sheets you want to keep. You can **[export a doc](../15-Claude-AI-Features/get-started-with-claude-docs.md#h_9920271284)** as Word, PDF, Markdown, HTML, plain text, or Google Docs.
 
@@ -117,7 +117,7 @@ Before you migrate, do the following in **[your personal account](#h_c20f7490d4)
 
 8.  Make a note of the apps you've connected so you can reconnect them.
 
-9.  Some shared links may keep working, so **[turn off sharing](../15-Claude-AI-Features/share-artifacts.md#h_93fcc84306)** on any chat or artifact you don't want left shared. You can't change it once your personal account closes.
+9.  Some shared links may keep working, so **[turn off sharing](https://support.claude.com/en/articles/9547008-share-artifacts#h_93fcc84306)** on any chat or artifact you don't want left shared. You can't change it once your personal account closes.
 
 10. Save anything you need from your projects, in case a project or some of its files don't move.
 
@@ -215,7 +215,7 @@ If you subscribed to the Pro, Max, or Ultra plan through the Apple App Store, yo
 
 - **How to move:** If you're invited to a Team, choose "Bring my work to \[your organization\]" when you join. Otherwise, on the web or in Claude Desktop, go to **[Settings \> Account](https://claude.ai/settings/account)** and select "Move to \[your organization\]."
 
-- **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](../17-Billing-Plans/cancel-your-pro-max-or-ultra-subscription.md#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan#h_0d726f5bbf)**.
+- **Cancel your subscription yourself:** We can't cancel or refund it. **[Cancel your iOS subscription](https://support.claude.com/en/articles/8325617-cancel-your-pro-max-or-ultra-subscription#h_54384c9962)** in your Apple ID settings. Until you do, Apple keeps charging you, even after your personal account closes. To ask Apple for a refund, see **[Request a refund for a paid Claude plan](https://support.claude.com/en/articles/12386328-request-a-refund-for-a-paid-claude-plan#h_0d726f5bbf)**.
 
 - **When your personal account closes:** A few weeks after you move. It's then deleted, per our **[data retention practices](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**. Chats you start in your personal account before it closes usually move to your organization too, and your organization can access them.
 
@@ -227,7 +227,7 @@ If you subscribed to the Pro, Max, or Ultra plan through the Apple App Store, yo
 
 Domain claiming is supported on Claude Enterprise plans only.
 
-Enterprise admins can claim all existing personal accounts on their organization's verified domain. If your admin initiates a domain claim, you'll receive an email and in-product notification with a deadline (at least 30 days out) to choose between bringing what you can into the Enterprise workspace or starting fresh. If your organization has turned on HIPAA readiness or CMEK, you'll still get the notification and deadline, but bringing your data isn't offered. **[Export](https://support.claude.com/en/articles/9450526-export-your-claude-data)** anything you want to keep before the deadline, then start fresh. The export doesn't include copies of your artifacts or the original files you uploaded.
+Enterprise admins can claim all existing personal accounts on their organization's verified domain. If your admin initiates a domain claim, you'll receive an email and in-product notification with a deadline (at least 30 days out) to choose between bringing what you can into the Enterprise workspace or starting fresh. If your organization has turned on HIPAA readiness or CMEK, you'll still get the notification and deadline, but bringing your data isn't offered. **[Export](../22-Safety-Policy/export-your-claude-data.md)** anything you want to keep before the deadline, then start fresh. The export doesn't include copies of your artifacts or the original files you uploaded.
 
 For the full walkthrough of your options, deadlines, and what happens to your subscription, see **[Respond to an Enterprise domain claim on your Claude account](respond-to-an-enterprise-domain-claim-on-your-claude-account.md)**.
 
@@ -244,7 +244,7 @@ A blue checkmark shows which account you're currently using. Click the other acc
 
 ## Close your personal account without moving your work
 
-**Note:** The download in step 2 may be missing some newer chats or their messages, so **[export your data](https://support.claude.com/en/articles/9450526-export-your-claude-data)** from your personal account first.
+**Note:** The download in step 2 may be missing some newer chats or their messages, so **[export your data](../22-Safety-Policy/export-your-claude-data.md)** from your personal account first.
 
 If you're in a Team or Enterprise organization and want to close your personal account without moving any of your work:
 

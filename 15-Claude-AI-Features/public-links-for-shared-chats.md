@@ -2,11 +2,13 @@
 title: "Public links for shared chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16762437-public-links-for-shared-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:40Z"
+fetched_at: "2026-12-21T06:27:29Z"
 tags: ["claude-ai", "search"]
 ---
 
 # Public links for shared chats
+
+November 20, 2026
 
 
 When you share a chat with a public link, anyone who has the link can view a snapshot of that chat. This article covers who can see it, what's included, and how public links interact with search engines like Google.

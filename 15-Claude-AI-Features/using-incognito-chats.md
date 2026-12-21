@@ -2,7 +2,7 @@
 title: "Use incognito chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12260368-using-incognito-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:03Z"
+fetched_at: "2026-12-21T06:27:31Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -35,7 +35,7 @@ These differ from regular chats in several ways:
 
   - Incognito chats will not be included in future memory entries.
 
-- **[Your monthly recap](see-your-monthly-recap-claude-help-center.md)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too. The "Time spent" chart in your recap includes your time in them, and is designed to count only the time, not use what's in them.
+- **[Your monthly recap](https://support.claude.com/en/articles/15672559)** is designed to leave out incognito chats. If you have the monthly recap, we still record the time you have Claude open, in incognito chats too. The "Time spent" chart in your recap includes your time in them, and is designed to count only the time, not use what's in them.
 
 ------------------------------------------------------------------------
 

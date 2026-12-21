@@ -325,7 +325,7 @@ Products
 
 - Max plan
 
-  [Max plan](../17-Billing-Plans/pricing-max.md)
+  [Max plan](../17-Billing-Plans/pricing.md)
   Max plan
 
 - Team plan
@@ -335,7 +335,7 @@ Products
 
 - Enterprise plan
 
-  [Enterprise plan](../17-Billing-Plans/pricing-enterprise.md)
+  [Enterprise plan](enterprise.md)
   Enterprise plan
 
 - Download app
@@ -519,7 +519,7 @@ Resources
 
 - Connectors
 
-  [Connectors](../04-API-Reference/Other/partners-mcp.md)
+  [Connectors](../14-Connectors/connectors.md)
   Connectors
 
 - Courses
@@ -544,7 +544,7 @@ Resources
 
 - Plugins
 
-  [Plugins](../04-API-Reference/Other/partners-mcp.md)
+  [Plugins](../14-Connectors/connectors.md)
   Plugins
 
 - Powered by Claude

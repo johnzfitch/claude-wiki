@@ -2,7 +2,7 @@
 title: "Measuring Faithfulness in Chain-of-Thought Reasoning"
 source_url: "https://www-cdn.anthropic.com/827afa7dd36e4afbb1a49c735bfbb2c69749756e/measuring-faithfulness-in-chain-of-thought-reasoning.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:27:56Z"
+fetched_at: "2026-12-21T06:27:58Z"
 tags: ["news-research"]
 ---
 

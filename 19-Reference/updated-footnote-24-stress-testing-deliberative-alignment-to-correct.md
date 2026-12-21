@@ -2,7 +2,7 @@
 title: "●​ Updated footnote 24 (“Stress testing deliberative alignment…”) to correct…"
 source_url: "https://www-cdn.anthropic.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-18T06:27:58Z"
+fetched_at: "2026-12-21T06:27:59Z"
 tags: ["news-research", "testing"]
 ---
 

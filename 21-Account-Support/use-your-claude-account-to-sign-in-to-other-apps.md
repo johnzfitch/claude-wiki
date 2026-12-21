@@ -2,7 +2,7 @@
 title: "Use your Claude account to sign in to other apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079089-use-your-claude-account-to-sign-in-to-other-apps"
 category: "21-Account-Support"
-fetched_at: "2026-12-20T06:23:09Z"
+fetched_at: "2026-12-21T06:27:58Z"
 tags: ["account"]
 ---
 
@@ -149,7 +149,7 @@ No. Signing in with Claude only confirms who you are. The app bills you separate
 
 ### Is this the same as linked billing?
 
-No. Linked billing lets an administrator pay for an app's Claude usage from a Claude Console organization. Learn more about **[using your Claude Platform account in a third-party app](use-your-claude-platform-account-in-a-third-party-app-claude-help-center.md)**.
+No. Linked billing lets an administrator pay for an app's Claude usage from a Claude Console organization. Learn more about **[using your Claude Platform account in a third-party app](https://support.claude.com/en/articles/18467148)**.
 
 ### Does the app get my Google password or login link?
 

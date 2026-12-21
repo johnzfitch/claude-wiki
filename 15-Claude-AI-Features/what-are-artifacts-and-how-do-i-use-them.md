@@ -1,8 +1,8 @@
 ---
 title: "What are artifacts and how do I use them? | Claude Help Center"
-source_url: "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them"
+source_url: "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:22Z"
+fetched_at: "2026-12-21T06:28:09Z"
 tags: ["claude-ai", "claude-code"]
 ---
 
@@ -55,13 +55,13 @@ Templates are starting points for work you'll share with others. Ask for one in 
 
 - **Design:** Visuals, mockups, prototypes, one-pagers, and landing pages, built with your design system. Learn more in **[Get started with Claude Design](get-started-with-claude-design-claude-help-center.md)**.
 
-- **Data:** Dashboards, data stories, narrated short videos, and letters built from your data platforms or connected apps, like Salesforce. Claude writes the queries, and each chart shows its query and when it was last refreshed. Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**.
+- **Data:** Dashboards, data stories, narrated short videos, and letters built from your data platforms or connected apps, like Salesforce. Claude writes the queries, and each chart shows its query and when it was last refreshed. Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
 
-- **Sheets:** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](get-started-with-claude-sheets-claude-help-center.md)**.
+- **Sheets:** Spreadsheets Claude builds with you, with formulas across tabs, that you and Claude edit in the same cells. Learn more in **[Get started with Claude Sheets](https://support.claude.com/en/articles/18324300)**.
 
-- **Whiteboards:** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](https://support.claude.com/en/articles/18324319)**.
+- **Whiteboards:** A shared board for thinking through ideas with Claude and your team. Learn more in **[Get started with Claude Whiteboards](get-started-with-claude-whiteboards-claude-help-center.md)**.
 
-- **Motion:** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video or a GIF. Available on Team and Enterprise plans. Learn more in **[Get started with Claude Motion](https://support.claude.com/en/articles/17454997)**.
+- **Motion:** Animated explainers, charts, and walkthroughs built from your content. Ask Claude to change any detail, like a word, a number, or the timing, and the rest stays as it was. Export the result as an MP4 video or a GIF. Available on Team and Enterprise plans. Learn more in **[Get started with Claude Motion](get-started-with-claude-motion-claude-help-center.md)**.
 
 Whichever template you start from, the artifact works the same way: edit it by talking to Claude or directly in the artifact, and it updates live as you work. When it's ready, share it or export it.
 

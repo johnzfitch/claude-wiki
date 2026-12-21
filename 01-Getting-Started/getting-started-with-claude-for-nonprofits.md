@@ -32,7 +32,7 @@ Claude connects to nonprofit platforms through the Model Context Protocol (MCP).
 - [**Blackbaud**(opens in new tab)](https://www.blackbaud.com/)**:** Connect to Raiser's Edge NXT for donor records, gift history, events, and personalized communications
 - [**Candid**(opens in new tab)](https://candid.org/)**:** Search nonprofits and foundations with detailed profiles, financials, and grant data
 
-Additional connectors include Microsoft 365, Gmail, Google Drive, Asana, Slack, and HubSpot. Browse all available connectors in the [connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md).
+Additional connectors include Microsoft 365, Gmail, Google Drive, Asana, Slack, and HubSpot. Browse all available connectors in the [connector directory(opens in new tab)](../14-Connectors/connectors.md).
 
 ## AI fluency for nonprofits[](#ai-fluency-for-nonprofits)
 

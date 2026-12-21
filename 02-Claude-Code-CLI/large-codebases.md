@@ -2,8 +2,8 @@
 title: "Set up Claude Code in a monorepo or large codebase - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/large-codebases"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:18Z"
-last_modified: "Thu, 17 Dec 2026 05:36:22 GMT"
+fetched_at: "2026-12-21T06:27:09Z"
+last_modified: "Sun, 20 Dec 2026 21:02:25 GMT"
 tags: ["claude-code", "git", "skills"]
 ---
 
@@ -139,7 +139,7 @@ Per-directory `CLAUDE.md` files and [path-scoped rules](memory.md#path-specific-
 | Approach | File location | Loads when | Use when |
 |:---|:---|:---|:---|
 | Per-directory `CLAUDE.md` | Inside the directory, alongside its code | At launch when started from that directory, or on demand | Directory owners maintain their own conventions; instructions are versioned with the code |
-| Path-scoped rule in `.claude/rules/` | Central `.claude/` at the repo root | When Claude works with a file matching the rule’s `paths:` glob | You want all conventions in one place, or the same rule applies to many scattered paths |
+| Path-scoped rule in `.claude/rules/` | Central `.claude/` at the repo root | [On demand](memory.md#path-specific-rules), such as when Claude uses the Read, Write, or Edit tool on a file matching the rule’s `paths:` glob | You want all conventions in one place, or the same rule applies to many scattered paths |
 
 For a comparison that also covers skills, see [Compare similar features](features-overview.md#compare-similar-features).
 

@@ -2,7 +2,7 @@
 title: "Manage Claude’s tool access | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-20T06:22:55Z"
+fetched_at: "2026-12-21T06:27:23Z"
 tags: ["safety"]
 ---
 

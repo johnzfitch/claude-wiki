@@ -2,8 +2,8 @@
 title: "Terminal guide for new users - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/terminal-guide"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:38Z"
-last_modified: "Sat, 19 Dec 2026 19:42:46 GMT"
+fetched_at: "2026-12-21T06:27:01Z"
+last_modified: "Sun, 20 Dec 2026 21:50:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -296,7 +296,7 @@ If the error started right after Claude Code updated, see [restore `claude.exe` 
 
 ```python
 $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
-[Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
+[Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
 ```
 
 Close PowerShell, open a new window, and try `claude` again. You should see the Claude Code welcome screen. See [verify your PATH](troubleshoot-install.md#verify-your-path) for more details.

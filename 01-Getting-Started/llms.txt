@@ -351,7 +351,7 @@ Create an interactive artifact showing: portfolio summary with weighted returns 
 
 Open in Claude
 
-[Artifacts can be shared(opens in new tab)](../15-Claude-AI-Features/share-artifacts.md) with other members of your organization. The interactive nature allows stakeholders to explore the data without requiring multiple static reports.
+[Artifacts can be shared(opens in new tab)](https://support.claude.com/en/articles/9547008-share-artifacts) with other members of your organization. The interactive nature allows stakeholders to explore the data without requiring multiple static reports.
 
 ## Next Steps[](#next-steps)
 
@@ -652,7 +652,7 @@ Claude connects to nonprofit platforms through the Model Context Protocol (MCP).
 - [**Blackbaud**(opens in new tab)](https://www.blackbaud.com/)**:** Connect to Raiser's Edge NXT for donor records, gift history, events, and personalized communications
 - [**Candid**(opens in new tab)](https://candid.org/)**:** Search nonprofits and foundations with detailed profiles, financials, and grant data
 
-Additional connectors include Microsoft 365, Gmail, Google Drive, Asana, Slack, and HubSpot. Browse all available connectors in the [connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md).
+Additional connectors include Microsoft 365, Gmail, Google Drive, Asana, Slack, and HubSpot. Browse all available connectors in the [connector directory(opens in new tab)](../14-Connectors/connectors.md).
 
 ## AI fluency for nonprofits[](#ai-fluency-for-nonprofits)
 
@@ -779,7 +779,7 @@ Type your prompt into the chat interface and click the submit button to start a 
 
 The model you're currently chatting with is displayed either below your text input (on web and desktop) or in the message box (on mobile). If you don't see it, tap the message box. You can click on the model you're using to open the model selector and switch to another available model.
 
-You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+You can also choose how much effort Claude puts into each response and whether it uses extended thinking. Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### Can I chat with Claude in different languages?
 

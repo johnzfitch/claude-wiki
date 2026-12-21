@@ -2,7 +2,7 @@
 title: "Get started with Centralized Management | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18232924"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:25Z"
+fetched_at: "2026-12-21T06:27:53Z"
 tags: ["claude-ai"]
 ---
 

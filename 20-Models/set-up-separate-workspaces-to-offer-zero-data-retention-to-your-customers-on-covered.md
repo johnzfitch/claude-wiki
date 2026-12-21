@@ -2,7 +2,7 @@
 title: "Set up separate workspaces to offer zero data retention to your customers on Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered-models"
 category: "20-Models"
-fetched_at: "2026-12-20T06:23:39Z"
+fetched_at: "2026-12-21T06:27:56Z"
 tags: ["models"]
 ---
 

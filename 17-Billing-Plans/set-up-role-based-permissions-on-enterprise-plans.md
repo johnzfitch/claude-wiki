@@ -2,7 +2,7 @@
 title: "Set up role-based permissions on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:34Z"
+fetched_at: "2026-12-21T06:27:24Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -15,7 +15,7 @@ Before you start, make sure you're familiar with:
 
 - **[Manage groups and group spend limits on Enterprise plans](manage-groups-and-group-spend-limits-on-enterprise-plans.md)** — how to create and manage groups
 
-- **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)** — how custom roles and capabilities work
+- **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)** — how custom roles and capabilities work
 
 ------------------------------------------------------------------------
 
@@ -61,7 +61,7 @@ Create roles that map to departments: "Engineering" with chat, Cowork, Claude Co
 
 ### Admin delegation roles
 
-Create roles that delegate parts of administration without granting the Owner role. A custom role with admin permissions does not need any user capabilities, and vice versa. You could create a "Finance" role that grants Billing access but no chat or Claude Code capability, or an "Engineering Lead" role that grants Claude Code plus Analytics view access. To give a role every admin permission an Owner has, turn on **Owner access** (beta). Learn more **[about admin permissions for custom roles](manage-custom-roles-on-enterprise-plans.md#h_536123d968)**.
+Create roles that delegate parts of administration without granting the Owner role. A custom role with admin permissions does not need any user capabilities, and vice versa. You could create a "Finance" role that grants Billing access but no chat or Claude Code capability, or an "Engineering Lead" role that grants Claude Code plus Analytics view access. To give a role every admin permission an Owner has, turn on **Owner access** (beta). Learn more **[about admin permissions for custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans#h_536123d968)**.
 
 ------------------------------------------------------------------------
 
@@ -103,13 +103,13 @@ Create your custom roles before enabling any features or migrating members. This
 
 Role changes may take up to 15 minutes to take effect. Members may need to refresh their browser to see updated access.
 
-See **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)** for details on available capabilities, admin permissions, and connectors.
+See **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)** for details on available capabilities, admin permissions, and connectors.
 
 ------------------------------------------------------------------------
 
 ## Step 3: Configure admin permissions (optional)
 
-Set admin permissions on each role to delegate access to admin settings, like billing, user management, or privacy, without granting the Owner role. This step is optional. If you don't configure it, roles grant no admin access and administration stays with Owners and Primary Owners. For what each permission area covers, see **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
+Set admin permissions on each role to delegate access to admin settings, like billing, user management, or privacy, without granting the Owner role. This step is optional. If you don't configure it, roles grant no admin access and administration stays with Owners and Primary Owners. For what each permission area covers, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 ### Locate the Permissions tab
 
@@ -151,7 +151,7 @@ Verify admin permissions after you’ve migrated members to "Custom" roles (Step
 
 ## Step 4: Configure connector permissions (optional)
 
-Set connector permissions on each role to control which connectors, and which tools on those connectors, the role can use. This step is optional. If you don’t configure it, your roles fall back to the default behavior described below. For how the permission model works end to end, see **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
+Set connector permissions on each role to control which connectors, and which tools on those connectors, the role can use. This step is optional. If you don’t configure it, your roles fall back to the default behavior described below. For how the permission model works end to end, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 **Important:** When Anthropic enables connector permissions for your organization, every existing custom role is seeded with the “All connectors” grant at “Always allow.” Because “Always allow” is the most permissive grant, your organization-wide tool policy alone determines each member’s effective ceiling at enablement. Members neither gain nor lose access at enablement. Your first configuration pass narrows from that baseline.
 
@@ -377,7 +377,7 @@ Membership changes take effect automatically—users inherit or lose limits as s
 
 ## Step 11: Verify and monitor
 
-1.  **Spot-check access**: Open the "⋮" menu on the right side of a member's row in **[Organization settings \> Members](https://claude.ai/admin-settings/members)** and select "View effective role." The modal shows every capability, admin permission, and connector the member has across all their roles, with a "Granted by" label naming which role provides each one. You can do the same for a group from **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. For details, see **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
+1.  **Spot-check access**: Open the "⋮" menu on the right side of a member's row in **[Organization settings \> Members](https://claude.ai/admin-settings/members)** and select "View effective role." The modal shows every capability, admin permission, and connector the member has across all their roles, with a "Granted by" label naming which role provides each one. You can do the same for a group from **[Organization settings \> Groups](https://claude.ai/admin-settings/groups)**. For details, see **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 2.  **Test the restricted state**: Log in as (or ask) a member who should not have a feature like Cowork. They should see it greyed out with the message "Contact your admin to request access to this feature."
 

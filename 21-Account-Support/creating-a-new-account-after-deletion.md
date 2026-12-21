@@ -2,7 +2,7 @@
 title: "Creating a new account after deletion | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12109679-creating-a-new-account-after-deletion"
 category: "21-Account-Support"
-fetched_at: "2026-12-20T06:23:25Z"
+fetched_at: "2026-12-21T06:27:39Z"
 tags: ["account"]
 ---
 

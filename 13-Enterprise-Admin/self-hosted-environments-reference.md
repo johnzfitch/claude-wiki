@@ -2,8 +2,8 @@
 title: "Self-hosted environments reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-reference"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-19T06:26:25Z"
-last_modified: "Sat, 19 Dec 2026 04:47:35 GMT"
+fetched_at: "2026-12-21T06:27:00Z"
+last_modified: "Mon, 21 Dec 2026 04:08:34 GMT"
 tags: ["claude-code", "cli", "enterprise"]
 ---
 
@@ -134,6 +134,7 @@ The `self-hosted-runner orchestrator` subcommand, which spawns [on-demand runner
 | `--min-idle <n>` | `0` | Keep at least N idle session slots free by spawning standby runners proactively. `0` disables pre-warming. Pair with the runner’s `--exit-if-unused-min` so surplus standby runners reclaim themselves. |
 | `--no-agent-proxy-session-tokens` | off | Have the runners that your hook starts [register directly](../02-Claude-Code-CLI/self-hosted-agent-proxy-deploy.md#register-a-runner-directly-with-anthropic). Your hook receives the setting as `SELF_HOSTED_RUNNER_NO_AGENT_PROXY_SESSION_TOKENS` and must set it on each runner it starts. |
 | `--shutdown-drain-sec <n>` | `0` | On `SIGTERM`, stop polling for spawn requests and give running `spawn-runner` hooks and any unanswered poll up to this many seconds to finish before stopping what’s left. At `0`, stop running hooks immediately. Maximum `3600`, which the orchestrator enforces at startup. To choose a value, see [Size `--shutdown-drain-sec` and the orchestrator’s stop timeout](self-hosted-environments-configuration.md#size-shutdown-drain-sec-and-the-supervisors-stop-timeout-for-the-orchestrator). Requires Claude Code v2.1.299 or later. |
+| `--health-host 127.0.0.1` | every network interface | Serve [`/healthz`](#health-endpoint) and `/metrics` on `127.0.0.1` only, so clients that connect over the network fail. The orchestrator exits at startup on any other value. Before you set the flag, see [Serve orchestrator health endpoints on loopback only](self-hosted-environments-configuration.md#serve-orchestrator-health-endpoints-on-loopback-only). Requires Claude Code v2.1.334 or later. |
 | `--debug-dir <path>` | unset | Write debug files for each spawn request to disk. Debug only; don’t set in production. |
 
 ### [](#scm-connector-flags)SCM connector flags

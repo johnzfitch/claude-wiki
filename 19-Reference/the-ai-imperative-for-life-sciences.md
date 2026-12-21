@@ -2,7 +2,7 @@
 title: "The AI imperative for life sciences"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/4ab17c5effbd02ad2ad86c278de0e8455a693305.pdf"
 category: "19-Reference"
-fetched_at: "2026-08-25T06:49:38Z"
+fetched_at: "2026-12-21T06:28:19Z"
 tags: ["news-research"]
 ---
 

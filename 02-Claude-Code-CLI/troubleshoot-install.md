@@ -2,8 +2,8 @@
 title: "Troubleshoot installation and login - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshoot-install"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:31Z"
-last_modified: "Wed, 16 Dec 2026 05:22:54 GMT"
+fetched_at: "2026-12-21T06:27:12Z"
+last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -27,6 +27,7 @@ Back to top
   - [Cask 'claude-code@latest' is not installed](#cask-is-not-installed)
   - [TLS or SSL connection errors](#tls-or-ssl-connection-errors)
   - [Failed to fetch version from downloads.claude.ai](#failed-to-fetch-version-from-downloads-claude-ai)
+  - [Failed to get latest version, Failed to get manifest, or Failed to download binary](#windows-install-script-download-errors)
   - [The connection dropped while downloading the update](#the-connection-dropped-while-downloading-the-update)
   - [Release verification failed for Claude Code](#release-verification-failed)
   - [Auto-update failed · Run claude doctor in the session footer](#auto-update-failed)
@@ -99,6 +100,7 @@ The following table lists install and login error messages and symptoms, with a 
 | `CRYPT_E_NO_REVOCATION_CHECK` or `CRYPT_E_REVOCATION_OFFLINE` | [Work around blocked revocation checks](#tls-or-ssl-connection-errors) |
 | `Failed to fetch version` or can’t reach download server | [Check network and proxy settings](#check-network-connectivity), or for a certificate error, [configure corporate CA certificates](#tls-or-ssl-connection-errors) |
 | `The connection dropped while downloading the update` or `Download timed out: exceeded the total deadline` | [Run the update again or set your proxy](#the-connection-dropped-while-downloading-the-update) |
+| `Failed to get latest version`, `Failed to get manifest`, or `Failed to download binary` | [Find the error behind the message and fix it](#windows-install-script-download-errors) |
 | `Release verification failed for Claude Code` | [Run `claude update` or `claude install` again](#release-verification-failed) |
 | `Auto-update failed · Run claude doctor` in red in the session footer | [Run `claude update` from your shell](#auto-update-failed) |
 | `did not return a version` from `claude update` or `claude install` | To see what the download server returns, run `curl -s https://downloads.claude.ai/claude-code-releases/latest`. In PowerShell, type `curl.exe` instead of `curl`. If the output isn’t a version number, allow `downloads.claude.ai` through your network filter or proxy. Then retry the update or install |
@@ -180,6 +182,8 @@ export HTTP_PROXY=http://proxy.example.com:8080
 export HTTPS_PROXY=http://proxy.example.com:8080
 curl -fsSL https://claude.ai/install.sh | bash
 ```
+
+In Windows PowerShell 5.1, the version included with Windows, make sure your proxy is also set on the Windows **Settings \> Network & internet \> Proxy** page. The install script downloads through that proxy.Then run these commands in a new PowerShell window:
 
 ```python
 $env:HTTP_PROXY = 'http://proxy.example.com:8080'
@@ -268,7 +272,7 @@ If this prints `C:\Users\you\.local\bin`, the directory is in your PATH and you 
 
 ```python
 $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
-[Environment]::SetEnvironmentVariable('PATH', "$currentPath;$env:USERPROFILE\.local\bin", 'User')
+[Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
 ```
 
 Restart your terminal for the change to take effect.Verify the fix worked:
@@ -633,6 +637,17 @@ For `CRYPT_E_NO_REVOCATION_CHECK` or `CRYPT_E_REVOCATION_OFFLINE`, go to step 4.
 ### [](#failed-to-fetch-version-from-downloads-claude-ai)`Failed to fetch version from downloads.claude.ai`
 
 The end of the message gives the reason. If it’s a certificate error such as `unable to verify the first certificate`, see [TLS or SSL connection errors](#tls-or-ssl-connection-errors). For any other reason, see [Check network connectivity](#check-network-connectivity).
+
+### [](#windows-install-script-download-errors)`Failed to get latest version`, `Failed to get manifest`, or `Failed to download binary`
+
+These messages mean the Windows install script stopped while getting the version number, the manifest, or the binary from `downloads.claude.ai`. Find the specific error after the message’s first colon in PowerShell, or in the `curl` line printed above the message in CMD. Fix the cause if it’s a locked file, a TLS error, or your network, then run the install command again:
+
+- **`The process cannot access the file`**: [clear the Claude Code downloads folder](#the-process-cannot-access-the-file-during-windows-install)
+- **A TLS or certificate error, such as `SSL/TLS secure channel` or `schannel`**: follow [TLS or SSL connection errors](#tls-or-ssl-connection-errors)
+- **Any other error with `Failed to get latest version`**: run the check in [Check network connectivity](#check-network-connectivity) and fix any problem it shows
+- **Any other error with `Failed to get manifest` or `Failed to download binary`**: run the install command again
+
+If the same specific error comes back, [report the problem](#still-stuck).
 
 ### [](#the-connection-dropped-while-downloading-the-update)The connection dropped while downloading the update
 
@@ -1102,7 +1117,7 @@ If you see `API Error: 403 Request not allowed` after logging in:
 
 ### [](#claude-code-access-has-not-been-granted-for-this-account)Claude Code access has not been granted for this account
 
-If the sign-in page shows `Authorization failed` with the message `Claude Code access has not been granted for this account. Contact your administrator.` after you log in from Claude Code, your Claude Enterprise organization has set your role to Custom and none of the [custom roles](https://support.claude.com/en/articles/13930452) assigned to your groups grants Claude Code. On the Custom role, you get access only from those custom roles, so nothing you change in Claude Code resolves this error. To get access:
+If the sign-in page shows `Authorization failed` with the message `Claude Code access has not been granted for this account. Contact your administrator.` after you log in from Claude Code, your Claude Enterprise organization has set your role to Custom and none of the [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) assigned to your groups grants Claude Code. On the Custom role, you get access only from those custom roles, so nothing you change in Claude Code resolves this error. To get access:
 
 1.  Ask an Owner of your Claude organization to assign a custom role that grants Claude Code access to one of your groups, or to change your role from Custom to a standard role such as User. Owners manage roles in the organization’s [role settings](https://claude.ai/admin-settings/roles).
 2.  After the Owner makes the change, run `claude` and log in again.

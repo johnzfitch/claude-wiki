@@ -74,7 +74,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 
 - [Use case library(opens in new tab)](https://support.claude.com/all?kind=use-case)
 - [View usage analytics for Team and Enterprise plans(opens in new tab)](../17-Billing-Plans/view-usage-analytics-for-team-and-enterprise-plans.md)
-- [MCP connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md)
+- [MCP connector directory(opens in new tab)](../14-Connectors/connectors.md)
 
 #### Recommended actions
 

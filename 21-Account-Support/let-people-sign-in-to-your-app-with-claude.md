@@ -2,7 +2,7 @@
 title: "Let people sign in to your app with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079180-let-people-sign-in-to-your-app-with-claude"
 category: "21-Account-Support"
-fetched_at: "2026-12-19T06:27:44Z"
+fetched_at: "2026-12-21T06:28:03Z"
 tags: ["account"]
 ---
 
@@ -55,4 +55,4 @@ Learn more about **[letting people sign up from your connector](https://platform
 
 - You decide how to match and merge accounts. Only treat an email address as verified if Claude marks it as verified.
 
-To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.
+To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](https://support.claude.com/en/articles/18467110)**.

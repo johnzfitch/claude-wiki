@@ -2,7 +2,7 @@
 title: "Use Claude’s chat search and memory to build on previous context | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:22:44Z"
+fetched_at: "2026-12-21T06:27:14Z"
 tags: ["claude-ai", "enterprise", "search"]
 ---
 
@@ -358,7 +358,7 @@ If you want to disable Claude’s memory, click the toggle to see two options:
 
 - **Reset memory:** Permanently deletes all memories including project memories. Once you select this option and click “Reset memory,” this cannot be undone. Upon re-enabling the feature, you’ll start from scratch and Claude will not have its previous memory.
 
-**Note:** Turning memory off also hides your monthly recap. Learn more about **[the monthly recap](see-your-monthly-recap-claude-help-center.md)**.
+**Note:** Turning memory off also hides your monthly recap. Learn more about **[the monthly recap](https://support.claude.com/en/articles/15672559)**.
 
 ### What does Claude remember?
 

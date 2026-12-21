@@ -2,8 +2,8 @@
 title: "Use Claude Code with Chrome - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/chrome"
 category: "03-IDE-Integrations"
-fetched_at: "2026-12-17T06:20:14Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-21T06:27:07Z"
+last_modified: "Sun, 20 Dec 2026 21:02:17 GMT"
 tags: ["claude-code", "cli", "ide"]
 ---
 
@@ -156,7 +156,7 @@ To let Claude act on a site, approve it when Claude Code asks. In [auto mode](..
 In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel. Claude Code asks before browser actions as follows in these permission modes:
 
 - **Manual and Accept edits modes**: in a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before most browser actions on a [site you haven’t allowed](#manage-site-permissions).
-- **[Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) and [Bypass permissions](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) modes**: Claude Code doesn’t ask before most browser actions. In Bypass permissions mode, it can still ask when auto mode isn’t available to your session, such as on a model that doesn’t support it.
+- **[Auto](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode) and [Bypass permissions](../02-Claude-Code-CLI/permission-modes.md#skip-all-checks-with-bypasspermissions-mode) modes**: Claude Code can run most browser actions without asking you.
 
 ### [](#browser-tools-in-plan-mode)Browser tools in plan mode
 

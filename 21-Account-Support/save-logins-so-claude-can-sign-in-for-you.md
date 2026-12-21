@@ -2,7 +2,7 @@
 title: "Save logins so Claude can sign in for you | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you"
 category: "21-Account-Support"
-fetched_at: "2026-12-20T06:23:29Z"
+fetched_at: "2026-12-21T06:27:35Z"
 tags: ["account"]
 ---
 

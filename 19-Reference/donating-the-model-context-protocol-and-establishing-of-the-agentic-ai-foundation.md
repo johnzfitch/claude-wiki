@@ -52,7 +52,7 @@ One year ago, we [introduced](model-context-protocol.md) MCP as a universal, ope
 - Across infrastructure: Enterprise-grade infrastructure now exists with deployment support for MCP from providers including AWS, Cloudflare, Google Cloud, and Microsoft Azure.
 
   
-We’re continuing to invest in MCP’s growth. Claude now has a directory with over 75 [connectors](../04-API-Reference/Other/partners-mcp.md) (powered by MCP), and we recently launched [Tool Search and Programmatic Tool Calling](https://www.anthropic.com/engineering/advanced-tool-use) capabilities in our API to help optimize production-scale MCP deployments, handling thousands of tools efficiently and reducing latency in complex agent workflows.  
+We’re continuing to invest in MCP’s growth. Claude now has a directory with over 75 [connectors](../14-Connectors/connectors.md) (powered by MCP), and we recently launched [Tool Search and Programmatic Tool Calling](https://www.anthropic.com/engineering/advanced-tool-use) capabilities in our API to help optimize production-scale MCP deployments, handling thousands of tools efficiently and reducing latency in complex agent workflows.  
   
 MCP now has an official, community-driven [Registry](https://github.com/modelcontextprotocol/registry) for discovering available MCP servers, and the [November 25th](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/) spec release introduced many new features, including asynchronous operations, statelessness, server identity, and official extensions. There are also official SDKs (Software Development Kits) for MCP in all major programming languages with 97M+ monthly SDK downloads across Python and TypeScript.  
   

@@ -905,8 +905,8 @@ For more information about using remote MCP servers with the Claude API, see the
 
 ## API key best practices: keep your keys safe and secure | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure
-Path: 04-API-Reference/Other/api-key-best-practices-keep-your-keys-safe-and-secure.md
+Source: https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure
+Path: 04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md
 
 # API key best practices: keep your keys safe and secure
 
@@ -14161,7 +14161,7 @@ The following runtimes are supported:
 - Vercel Edge Runtime.
 - Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 - Nitro v2.6 or greater.
-- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](api-key-best-practices-keeping-your-keys-safe-and-secure.md)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
 
 Note that React Native is not supported at this time.
 
@@ -15623,9 +15623,9 @@ You can query model capabilities and token limits programmatically with the [Mod
 
 Each model in the response also has a [`line`](https://support.claude.com/docs/en/api/models#model_info.line)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field, which names the model line it belongs to. Claude Opus 4.5 and Claude Opus 4.6 both report `opus`. Use `line` to group models, for example, in a model picker. `line` is `null` when a model belongs to no line. Read `line` instead of inferring it from the model’s `id`. Anthropic might add more lines, so don’t treat the set of values as fixed.
 
-Each model’s `capabilities` object includes [`thinking.types.disabled`](https://support.claude.com/docs/en/api/models#thinking_types.disabled)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts `thinking: {type: "disabled"}`, the setting that [turns thinking off](https://support.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off). `supported` is `false` when the model rejects `"disabled"` with a 400 error, and `true` on a model that doesn’t support thinking. Even when `supported` is `true`, the API can still reject a `"disabled"` request for another reason. One such reason is an [effort](https://support.claude.com/docs/en/build-with-claude/effort) level that the model doesn’t allow with thinking off.
+Each model’s `capabilities` object includes [`thinking.types.disabled`](https://support.claude.com/docs/en/api/models#thinking_types.disabled)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts `thinking: {type: "disabled"}`, the setting that [turns thinking off](https://support.claude.com/docs/en/build-with-claude/thinking/turn-off). `supported` is `false` when the model rejects `"disabled"` with a 400 error, and `true` on a model that doesn’t support thinking. Even when `supported` is `true`, the API can still reject a `"disabled"` request for another reason. One such reason is an [effort](https://support.claude.com/docs/en/build-with-claude/effort) level that the model doesn’t allow with thinking off.
 
-Each model’s `capabilities` object also includes [`thinking.types.between_tools`](https://support.claude.com/docs/en/api/models#thinking_types.between_tools)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts `thinking: {type: "between_tools"}`, the setting that [turns off up-front thinking](https://support.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off). `supported` is `false` when the model rejects `"between_tools"` with a 400 error. Even when `supported` is `true`, the API can still reject a `"between_tools"` request for another reason, such as an [effort](https://support.claude.com/docs/en/build-with-claude/effort) level that the model doesn’t allow with `"between_tools"`. For Claude Sonnet 5.5, for example, the Models API reports `thinking.types.between_tools.supported` as `true` and `thinking.types.disabled.supported` as `false`.
+Each model’s `capabilities` object also includes [`thinking.types.between_tools`](https://support.claude.com/docs/en/api/models#thinking_types.between_tools)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts `thinking: {type: "between_tools"}`, the setting that [turns off up-front thinking](https://support.claude.com/docs/en/build-with-claude/thinking/turn-off). `supported` is `false` when the model rejects `"between_tools"` with a 400 error. Even when `supported` is `true`, the API can still reject a `"between_tools"` request for another reason, such as an [effort](https://support.claude.com/docs/en/build-with-claude/effort) level that the model doesn’t allow with `"between_tools"`. For Claude Sonnet 5.5, for example, the Models API reports `thinking.types.between_tools.supported` as `true` and `thinking.types.disabled.supported` as `false`.
 
 Each model’s `capabilities` object also includes [`server_tools`](https://support.claude.com/docs/en/api/models#model_capabilities.server_tools)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., which reports whether the model accepts the [web search](https://support.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) and [code execution](https://support.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) tools. It doesn’t cover other server tools, such as web fetch. `server_tools.web_search.supported` and `server_tools.code_execution.supported` are `true` when the model accepts at least one version of that tool, not necessarily every version. `server_tools.supported` is `true` when the model accepts at least one of the two tools. Even when a tool is supported, your organization’s settings can still cause a request that uses it to fail. For example, an administrator can [disable web search](https://support.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool#how-to-use-web-search).
 
@@ -15771,8 +15771,8 @@ If you're using Claude through AWS Bedrock, your usage is non-refundable. If you
 
 ## Invite members to the Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13443764-inviting-members-to-the-claude-console
-Path: 04-API-Reference/Other/inviting-members-to-the-claude-console.md
+Source: https://support.claude.com/en/articles/13443764-invite-members-to-the-claude-console
+Path: 04-API-Reference/Other/invite-members-to-the-claude-console.md
 
 # Invite members to the Claude Console
 
@@ -23882,7 +23882,7 @@ To record these activities for members on other domains, verify those domains.
 
 If your parent organization requires SSO, a newly verified domain requires it too, for the same products. Everyone with an email address on that domain, member or not, must then sign in with SSO. In that case, anyone who is not set up in your identity provider cannot sign in.
 
-To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](../../21-Account-Support/set-up-single-sign-on-sso.md). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
+To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
 
 ## Microsoft Purview sensitivity labels (MIP labels)
 
@@ -26019,7 +26019,7 @@ To test every endpoint, set up a Claude Enterprise sandbox organization linked t
 
 1.  **Provision the Claude Enterprise organization.** Contact your Anthropic representative to set up a Claude Enterprise sandbox organization. On an existing Claude Enterprise organization, the primary owner can [enable the Compliance API directly in claude.ai](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 2.  **Create the Claude Console organization.** Create a Claude Console organization yourself at `platform.claude.com` using the same email address.
-3.  **Link the two organizations.** Sign in as the primary owner of the Claude Enterprise organization and go to the [Organization and access](https://claude.ai/admin-settings/organization) page under **Organization settings** in claude.ai. Use the **Merge organizations** section to link the two under a shared parent. The section appears only when your organization has a parent organization and a verified domain. To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](../../21-Account-Support/set-up-single-sign-on-sso.md). The section is hidden if your organization is a hybrid deployment or your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management).
+3.  **Link the two organizations.** Sign in as the primary owner of the Claude Enterprise organization and go to the [Organization and access](https://claude.ai/admin-settings/organization) page under **Organization settings** in claude.ai. Use the **Merge organizations** section to link the two under a shared parent. The section appears only when your organization has a parent organization and a verified domain. To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). The section is hidden if your organization is a hybrid deployment or your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management).
 
 Once linked, follow [Set up the Compliance API](manage-claude-compliance-api-access.md) to create keys and start querying. Test organizations use the same enablement process as production organizations.
 
@@ -41207,7 +41207,7 @@ On Foundry, [Legacy ZDR](manage-claude-api-and-data-retention.md#zero-data-reten
 - **Where it’s enabled:** On Foundry, Legacy ZDR is off unless Anthropic has enabled it for your Azure subscription. ZDR on a Claude Console organization or on another Azure subscription doesn’t carry over.
 - **What it covers:** Legacy ZDR covers the features that the [feature eligibility table](manage-claude-api-and-data-retention.md#feature-eligibility) marks as eligible. To check which of them Microsoft Foundry offers, see [Feature support on Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md#feature-support). For exclusions, see [What Legacy ZDR does not cover](manage-claude-api-and-data-retention.md#what-zdr-does-not-cover).
 - **[Self-hosted Claude Managed Agents](managed-agents-self-hosted.md):** If Legacy ZDR is enabled for the subscription that holds your Foundry resource, it covers your server’s model calls in the same way as other Foundry calls.
-- **Models that require 30-day retention:** [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) require 30-day data retention and aren’t available under Legacy ZDR unless expressly authorized by Anthropic. To use these models on Foundry, follow the [Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models) support article. Use the article instead of the Claude Console steps in the [Enable 30-day retention for a workspace](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) section.
+- **Models that require 30-day retention:** [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) require 30-day data retention and aren’t available under Legacy ZDR unless expressly authorized by Anthropic. To use these models on Foundry, follow the [Data retention practices for Covered Models](../../20-Models/data-retention-practices-for-covered-models.md) support article. Use the article instead of the Claude Console steps in the [Enable 30-day retention for a workspace](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) section.
 
 ## HIPAA readiness
 
@@ -90398,8 +90398,6 @@ Source: https://support.claude.com/en/articles/16608069-understanding-your-claud
 Path: 04-API-Reference/Other/understanding-your-claude-api-invoices.md
 
 # Understanding your Claude API invoices
-
-Updated today
 
 
 This article explains the invoices and receipts you'll receive for Claude API and Console usage, where to find them, and how to read the line items on them.

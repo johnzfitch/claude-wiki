@@ -2,7 +2,7 @@
 title: "Block files and email from Claude by sensitivity label | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18549037-block-files-and-email-from-claude-by-sensitivity-label"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-20T06:23:38Z"
+fetched_at: "2026-12-21T06:27:34Z"
 tags: ["claude-ai"]
 ---
 

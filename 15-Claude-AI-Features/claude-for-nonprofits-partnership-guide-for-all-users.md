@@ -43,7 +43,7 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 ### Key resources[](#key-resources-2)
 
 - [Use case library(opens in new tab)](https://support.claude.com/all?kind=use-case)
-- [MCP connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md)
+- [MCP connector directory(opens in new tab)](../14-Connectors/connectors.md)
 
 ### Recommended actions[](#recommended-actions-2)
 

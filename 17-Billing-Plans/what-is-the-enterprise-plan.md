@@ -2,7 +2,7 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:15Z"
+fetched_at: "2026-12-21T06:28:11Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["billing", "claude-code", "enterprise"]
 
 The **[Enterprise plan](../18-Industry-UseCases/enterprise.md)** is designed for organizations that need advanced security, compliance controls, and scalable AI across their teams. It includes everything in the **[Team plan](what-is-the-team-plan.md)**, plus additional security and compliance features. Enterprise plan pricing works differently than Team plans: the seat fee covers access only, and all usage is billed separately at API rates.
 
-For more information on Enterprise plan pricing, refer to **[our pricing page](pricing-enterprise.md)**.
+For more information on Enterprise plan pricing, refer to **[our pricing page](../18-Industry-UseCases/enterprise.md)**.
 
 Enterprise plans are available two ways:
 
@@ -127,7 +127,7 @@ Here's what to know about ACH payments:
 
 Enterprise is also available through the **[AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-nnvi6wff6ef6m)**.
 
-If your organization is currently on a Team plan and you're interested in upgrading to Enterprise, see this article for more information: **[Migrate your organization from Team to Enterprise](https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise)**.
+If your organization is currently on a Team plan and you're interested in upgrading to Enterprise, see this article for more information: **[Migrate your organization from Team to Enterprise](../13-Enterprise-Admin/migrate-your-organization-from-team-to-enterprise.md)**.
 
 ------------------------------------------------------------------------
 
