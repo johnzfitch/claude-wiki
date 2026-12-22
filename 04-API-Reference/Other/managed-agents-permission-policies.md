@@ -2,37 +2,49 @@
 title: "Permission policies - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/permission-policies"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:44Z"
+fetched_at: "2026-12-22T06:28:53Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Agents](managed-agents-agent-setup.md)
+
 # Permission policies
-
-Copy page
-
-
 
 Control which agent, MCP, and custom tool calls can run.
 
-Copy page
+`read`Automatic
 
-
+`bash: deploy.sh`Needs approval
 
-Permission policies
+Allow**Deny
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Permission policies control which tool calls can run across the agent toolset, MCP toolsets, and custom tools. Your application runs custom tools itself, so check each call’s outcome before you run it.
 
@@ -78,7 +90,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -97,7 +113,7 @@ agent.md
 ```python
 ---
 name: Coding Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     default_config:
@@ -110,9 +126,11 @@ tools:
 
 ### MCP toolset permissions
 
-MCP toolsets default to `always_ask`. If a person must approve the calls of tools an MCP server adds later, set the toolset’s `default_config.permission_policy` to `always_ask`. To auto-approve tools from a trusted MCP server, set `default_config.permission_policy` on the `mcp_toolset` entry.
+A policy that you set in `default_config.permission_policy` on the `mcp_toolset` entry covers the MCP server’s tools, including tools that it adds later.
 
 The `mcp_server_name` must match the `name` of a server in the `mcp_servers` array.
+
+If a person must approve each call, use `always_ask`, not the [`auto` policy](#let-the-server-evaluate-each-call-with-auto), which can run a call without approval. Use `always_allow` only for an MCP server that you trust.
 
 This example connects a GitHub MCP server and allows its tools to run without confirmation:
 
@@ -134,7 +152,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -153,7 +175,7 @@ agent.md
 ```python
 ---
 name: Dev Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 mcp_servers:
   - type: url
     name: github
@@ -190,7 +212,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -209,7 +235,7 @@ agent.md
 ```python
 ---
 name: Coding Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     default_config:
@@ -254,7 +280,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -273,7 +303,7 @@ agent.md
 ```python
 ---
 name: Ops Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 mcp_servers:
   - type: url
     name: github
@@ -351,7 +381,7 @@ When `evaluation.type` is `"auto"`, its nested `evaluated_permission.type` repea
 
 `evaluation` is absent in two cases. When the agent names a tool that is not enabled in the session, the server denies the call without evaluating a policy: the event carries `evaluated_permission: "deny"` and no `evaluation`. Events recorded before `evaluation` was introduced also omit it: read those as `always_allow` when `evaluated_permission` is `"allow"` and as `always_ask` when it is `"ask"`. In a session with async tools, see [How scripts run](managed-agents-async-tools-rules.md#how-scripts-run) for which calls to a tool that is not enabled have an event.
 
-On [Amazon Bedrock](managed-agents-amazon-bedrock.md#permission-policy-defaults) and [self-hosted Claude Managed Agents](managed-agents-self-hosted-differences.md#features-that-behave-differently), an `agent.custom_tool_use` event has `evaluated_permission` only if one of the agent’s custom tools sets a `permission_policy`.
+On [Amazon Bedrock](managed-agents-amazon-bedrock.md#permission-policy-defaults), an `agent.custom_tool_use` event has `evaluated_permission` only if one of the agent’s custom tools sets a `permission_policy`.
 
 Write your client to tolerate a `type` in `evaluation` or a `reason_code` it does not recognize.
 
@@ -411,6 +441,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -468,6 +502,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguageCLI
+
 CLI
 
 
@@ -485,7 +523,7 @@ agent.md
 ```python
 ---
 name: Support Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: custom
     name: add_ticket_note
@@ -535,93 +573,85 @@ Send events, stream responses, and interrupt or redirect your session while it r
 
 ## Availability
 
-Permission policies
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Note  
-On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](../Guides/build-with-claude-claude-in-amazon-bedrock.md#permission-policy-defaults).
+On Amazon Bedrock, an agent toolset or MCP toolset that a request sends with no permission policy gets `auto`, or `always_ask` where `auto` isn’t available. See [Permission policy defaults](managed-agents-amazon-bedrock.md#permission-policy-defaults).
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSkills](managed-agents-skills.md)[NextEnvironments](managed-agents-environments.md)

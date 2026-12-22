@@ -2,35 +2,43 @@
 title: "Data residency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/data-residency"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:37Z"
+fetched_at: "2026-12-22T06:27:55Z"
 tags: ["api"]
 ---
 
 # Data residency
 
-Copy page
-
-
-
 Manage where model inference runs and where data is stored with geographic controls.
 
-Copy page
+globalus
 
-
+Inference geous
 
-Data residency
+Workspace geous
 
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+Pricing  
+- [See rates](#pricing)
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -80,6 +88,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -88,7 +100,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     inference_geo="us",
     messages=[
@@ -138,7 +150,7 @@ Workspace settings also support restricting which inference geos are available:
 
 To change these settings in the Claude Console:
 
-1.  Go to the [Data residency](spending-cost.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
+1.  Go to the [Data residency](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/residency`). If the **Data controls** page opens instead, find its **Data residency** section.
 2.  Select the workspace from the dropdown menu beside the **Data residency** heading.
 3.  Under **Inference geo**, select the allowed geos from the **Allowed** dropdown menu and the fallback geo from the **Default** dropdown menu.
 4.  Click **Save**, then click **Confirm**.
@@ -246,53 +258,67 @@ Track usage and costs by inference geo.
 
 ## Availability
 
-Data residency
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
 Workspace geo is not configurable.
 
-- Managed Agents
+- Managed Agents
 
 Workspace geo is not configurable; Managed Agents sessions there run with workspace geo “us”.
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 
 Note  
 Workspace geo and the workspace’s inference geo settings are not configurable.
@@ -301,12 +327,13 @@ Workspace geo and the workspace’s inference geo settings are not configurable.
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `inference_geo`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
 
-Excludes [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-HIPAAEligible
+[PreviousBucket lookup and files](manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket-setup-files.md)[NextAccess Transparency](manage-claude-access-transparency.md)

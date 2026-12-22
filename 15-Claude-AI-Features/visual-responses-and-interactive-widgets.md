@@ -2,16 +2,18 @@
 title: "Visual and interactive content | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13641943-visual-and-interactive-content"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:48Z"
+fetched_at: "2026-12-22T06:27:44Z"
 tags: ["claude-ai"]
 ---
 
 # Visual and interactive content
 
+Updated today
+
 
 Claude can respond with visual content when it’s clearer than plain text. Some visuals display real-world data—like weather and recipes. Others are custom-built by Claude for your specific question, like a diagram or an interactive chart. Claude can also ask you structured questions using interactive inputs instead of asking you to type.
 
-Visual responses and interactive content are available to all Claude users. Data display widgets (weather and recipes) require web search to be enabled. For setup instructions, see **[Enabling and using web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)**.
+Visual responses and interactive content are available to all Claude users. Data display widgets (weather and recipes) require web search to be enabled. For setup instructions, see **[Enabling and using web search](enabling-and-using-web-search.md)**.
 
 ------------------------------------------------------------------------
 
@@ -21,11 +23,11 @@ When you ask Claude about certain topics, it may respond with visual content ins
 
 ### Weather
 
-**Note:** Visual weather content is available on web and desktop. On mobile (iOS and Android), Claude provides weather information as text in the conversation.
+**Note:** Visual weather content is available on web, desktop, and mobile. To see weather cards on mobile, update to the latest version of Claude for iOS or Claude for Android. Mobile weather cards use your phone's temperature setting and don't appear in voice mode.
 
-Claude can show current weather conditions and forecasts when you ask about the weather in a specific location. You can ask directly — "What's the weather in Tokyo?" — or more casually, like "Should I bring an umbrella today?" or "What's it like in Denver this weekend?"
+Claude can show current weather conditions and forecasts when you ask about the weather in a specific location. You can ask directly—"What's the weather in Tokyo?"—or more casually, like "Should I bring an umbrella today?" or "What's it like in Denver this weekend?"
 
-Claude automatically displays temperatures in Fahrenheit for US locations and Celsius for everywhere else.
+On web and desktop, Claude automatically displays temperatures in Fahrenheit for US locations and Celsius for everywhere else. On mobile, weather cards use your phone's temperature setting. Mobile weather cards don't appear in voice mode.
 
 
 Weather is powered by Google Maps ([https://policies.google.com/privacy](https://policies.google.com/privacy)).
@@ -34,7 +36,7 @@ Weather is powered by Google Maps ([https://policies.google.com/privacy](https:/
 
 When you ask about recipes, Claude can display formatted recipe cards that are easier to follow than a block of text. Within the recipe cards, you’ll see several ways to interact: change the number of servings or the units of measurement, or click “Get cooking” to launch a step-by-step interface walking you through the recipe.
 
-**Note:** Visual recipe cards are available on web and desktop only. On mobile, Claude provides recipe information as text in the conversation.
+**Note:** Visual recipe cards are available on web, desktop, and mobile. On mobile, they don't appear in voice mode.
 
 
 ### Custom visuals
@@ -88,8 +90,6 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## Limitations
 
-- Visual weather and recipe content doesn’t render on mobile (Claude for iOS and Android). You'll still see the same information, but it will be text-only.
-
 - Sports data is available as text only, not as visual content.
 
 - Interactive content availability may vary based on the type of question and the information available.
@@ -100,9 +100,9 @@ This content appears at the bottom of the chat. You can still type a response if
 
 ## Privacy
 
-- Weather content is powered by Google Maps ([Google's privacy policy](https://policies.google.com/privacy)).
+- Weather content is powered by Google Maps (**[Google's privacy policy](https://policies.google.com/privacy)**).
 
-- Recipe images are powered by Bing Image Search ([Microsoft's privacy policy](https://privacy.microsoft.com/en-us/privacystatement)).
+- Recipe images are powered by Bing Image Search (**[Microsoft's privacy policy](https://privacy.microsoft.com/en-us/privacystatement)**).
 
 - Interactive inputs don't involve third-party services.
 

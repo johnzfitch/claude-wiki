@@ -2,30 +2,41 @@
 title: "Bash tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:29Z"
+fetched_at: "2026-12-22T06:26:51Z"
 tags: ["api", "security"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Bash tool
-
-Copy page
-
-
 
 Let Claude request shell commands that your application runs in a persistent bash session and returns as tool results.
 
-Copy page
+\$ cd app && ls
 
-
+src tests README.md
 
-Bash tool
+\$ npm test▍
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+Pricing  
+- [See rates](#pricing)
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 The bash tool is a [client tool](agents-and-tools-tool-use-how-tool-use-works.md): Claude doesn’t run commands itself. When you include the tool in a request, Claude replies with a `tool_use` block that names the command to run. Your application runs that command in a bash session it owns and returns the output in a `tool_result` block.
 
@@ -60,6 +71,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -68,7 +83,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[{"type": "bash_20250124", "name": "bash"}],
     messages=[
@@ -88,7 +103,7 @@ Output
 ```python
 {
   "id": "msg_01XAbCDeFgHiJkLmNoPQrStU",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "tool_use",
   "role": "assistant",
   "content": [
@@ -205,9 +220,9 @@ Claude determines which command to run. Your application owns everything else: t
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -219,8 +234,11 @@ Claude determines which command to run. Your application owns everything else: t
         """A bash process that stays alive between commands so state persists."""
 
         def __init__(self):
+            # Unset the API key and tokens so Claude's commands don't inherit them
+            keys = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_IDENTITY_TOKEN"]
+            unset = [arg for key in keys for arg in ("-u", key)]
             self.process = subprocess.Popen(
-                ["/bin/bash"],
+                ["/usr/bin/env", *unset, "/bin/bash"],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,  # interleave errors with output, in order
@@ -267,9 +285,9 @@ Claude determines which command to run. Your application owns everything else: t
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -304,16 +322,18 @@ Claude determines which command to run. Your application owns everything else: t
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
     client = anthropic.Anthropic()
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[{"type": "bash_20250124", "name": "bash"}],
         messages=[
@@ -360,9 +380,9 @@ Claude determines which command to run. Your application owns everything else: t
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -480,6 +500,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -523,6 +545,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -554,6 +578,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -584,6 +610,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -689,10 +717,7 @@ Connect Claude to external tools and APIs. See where tools run, when Claude call
 
 ## Availability
 
-Bash tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Bash tool are the same across all supported platforms.
@@ -700,71 +725,70 @@ Availability requirements for Bash tool are the same across all supported platfo
 Claude API
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `bash` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Client-side tool run in your environment.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-Client-side tool run in your environment.
-
-HIPAAEligible
+[PreviousMemory tool](agents-and-tools-tool-use-memory-tool.md)[NextText editor tool](agents-and-tools-tool-use-text-editor-tool.md)

@@ -2,8 +2,8 @@
 title: "Customize keyboard shortcuts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/keybindings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:22Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-22T06:27:28Z"
+last_modified: "Tue, 22 Dec 2026 06:10:32 GMT"
 tags: ["claude-code"]
 ---
 
@@ -173,6 +173,8 @@ Actions available in the `Chat` context:
 | `chat:killAgents` | Ctrl+X Ctrl+K | Stop all running [background subagents](../09-Agents-Patterns/sub-agents.md#run-subagents-in-foreground-or-background) in this session and turn off [artifact auto-replies](artifacts.md#let-claude-reply-to-comments-on-its-own) for the rest of it. Press the shortcut twice within 3 seconds to confirm. You can press it while a background subagent’s permission prompt is open |
 | `chat:cycleMode` | Shift+Tab\* | Cycle permission modes |
 | `chat:modelPicker` | Meta+P | Open model picker |
+| `chat:increaseEffort` | Shift+Up, Ctrl+X =, Ctrl+X Ctrl+= | Move to the next higher effort level for the current session. See the [shortcut requirements](model-config.md#change-the-effort-level-with-keyboard-shortcuts) |
+| `chat:decreaseEffort` | Shift+Down, Ctrl+X -, Ctrl+X Ctrl+-, Ctrl+X Ctrl+\_ | Move to the next lower effort level for the current session. See the [shortcut requirements](model-config.md#change-the-effort-level-with-keyboard-shortcuts) |
 | `chat:fastMode` | Meta+O | Toggle fast mode |
 | `chat:thinkingToggle` | Meta+T | Toggle extended thinking |
 | `chat:workflowKeywordToggle` | Meta+W | Dismiss or restore the [`ultracode` keyword](workflows.md#dismiss-or-turn-off-the-keyword) in the current prompt |

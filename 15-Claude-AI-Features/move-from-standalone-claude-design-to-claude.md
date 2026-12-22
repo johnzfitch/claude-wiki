@@ -2,7 +2,7 @@
 title: "Move from standalone Claude Design to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:39Z"
+fetched_at: "2026-12-22T06:27:49Z"
 tags: ["claude-ai", "claude-code", "enterprise", "mcp"]
 ---
 
@@ -63,7 +63,7 @@ People who can edit it see "Finish setting up," which asks Claude to reorganize 
 
 **Important:** You can't undo "Finish setting up," and your own navigation or interactive pages may not come back as they were. To keep a copy, duplicate the design system first.
 
-Learn more about **[getting started with Claude Design](https://support.claude.com/en/articles/14604416-get-started-with-claude-design)**.
+Learn more about **[getting started with Claude Design](get-started-with-claude-design.md)**.
 
 ### If a design system can't move
 
@@ -143,7 +143,7 @@ If you don't see "Move everything," check that you're an Owner or the Primary Ow
 
 Most projects keep their owner, and private projects stay private. If a project's owner has left your organization, it goes to an owner of your organization, usually the Primary Owner, and Claude shows that person a list called "Projects moved to you." If something can't move, the results say why.
 
-**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](https://support.claude.com/en/articles/10440198)**.
+**Important:** If your organization has a retention period that covers artifacts, a project or design system that moves, or has already moved, to Claude can be permanently deleted if nobody opens it for that period. The period starts on the day of the move and restarts when someone opens or edits the artifact. Learn more in **[Configure custom data retention controls for Enterprise plans](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**.
 
 ### Before you delete a moved project
 

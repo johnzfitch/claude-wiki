@@ -2,37 +2,43 @@
 title: "Session event stream - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/events-and-streaming"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:07Z"
+fetched_at: "2026-12-22T06:27:21Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Sessions](managed-agents-sessions.md)
+
 # Session event stream
-
-Copy page
-
-
 
 Send events, stream responses, and interrupt or redirect your session while it runs.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 Communication with Claude Managed Agents is event-based. You open a stream to follow a session, send events to direct it, and answer it when it pauses for input.
 
@@ -68,6 +74,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -132,6 +142,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -180,6 +194,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -259,6 +277,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -349,6 +371,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -397,6 +423,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -448,6 +478,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -505,6 +539,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -534,6 +572,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -572,6 +614,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -595,19 +641,7 @@ client.beta.sessions.events.send(
 
 ### Supported models
 
-These models support `system.message`:
-
-- Claude Fable 5.2
-- Claude Mythos 5.2
-- Claude Fable 5.1
-- Claude Mythos 5.1
-- Claude Fable 5
-- Claude Mythos 5
-- Claude Opus 5.5
-- Claude Opus 5
-- Claude Opus 4.8
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+To check whether your model supports `system.message`, see the Managed Agents row in [Availability of mid-conversation system messages](../Guides/build-with-claude-mid-conversation-system-messages.md#feature-availability).
 
 If the agent’s primary model does not support mid-conversation system injection, the API rejects the event with a `model_does_not_support_mid_conversation_system` validation error. The API does not check subagent models, because `system.message` lands on the primary thread only.
 
@@ -640,3 +674,5 @@ Get notified when major events occur without polling.
 [Event types](managed-agents-reference.md#event-types)
 
 Look up every event type a session can send or receive.
+
+[PreviousSession operations](managed-agents-session-operations.md)[NextStreaming deltas](managed-agents-event-deltas.md)

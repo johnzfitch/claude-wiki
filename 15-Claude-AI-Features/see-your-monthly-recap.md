@@ -2,7 +2,7 @@
 title: "See your monthly recap | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15672559-see-your-monthly-recap"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:28Z"
+fetched_at: "2026-12-22T06:29:30Z"
 tags: ["claude-ai"]
 ---
 
@@ -113,7 +113,7 @@ Your recap is designed to leave out some conversations and sessions, including:
 
 Time spent includes your time in them on the web, in Claude Desktop, and in Claude for iOS and Android, and is designed to count only the time, not use what's in them. On iOS and Android, "Days with Claude" under Time spent can count a day on which you only had these.
 
-Learn more about **[memory](https://support.claude.com/en/articles/11817273)**, **[incognito chats](https://support.claude.com/en/articles/12260368)**, and health features on **[iOS](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps#h_21f4b10d6d)** and **[Android](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps#h_62b72ef926)**.
+Learn more about **[memory](https://support.claude.com/en/articles/11817273)**, **[incognito chats](use-incognito-chats-claude-help-center.md)**, and health features on **[iOS](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps#h_21f4b10d6d)** and **[Android](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps#h_62b72ef926)**.
 
 ------------------------------------------------------------------------
 

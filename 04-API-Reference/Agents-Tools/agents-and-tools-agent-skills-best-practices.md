@@ -2,21 +2,15 @@
 title: "Skill authoring best practices - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:48Z"
+fetched_at: "2026-12-22T06:28:11Z"
 tags: ["api", "authentication", "evaluation", "search", "skills"]
 ---
 
+2.  [Skills](agents-and-tools-agent-skills-overview.md)
+
 # Skill authoring best practices
 
-Copy page
-
-
-
 Learn how to write effective Skills that Claude can discover and use successfully.
-
-Copy page
-
-
 
 Good Skills are concise, well-structured, and tested with real usage. This guide provides practical authoring decisions to help you write Skills that Claude can discover and use effectively.
 
@@ -1268,3 +1262,5 @@ Create and manage Skills in Claude Code
 [Use Skills with the API](../Guides/build-with-claude-skills-guide.md)
 
 Upload and use Skills programmatically
+
+[PreviousGet started with Agent Skills in the API](agents-and-tools-agent-skills-quickstart.md)[NextSkills for enterprise](agents-and-tools-agent-skills-enterprise.md)

@@ -2,35 +2,38 @@
 title: "Web fetch tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:34Z"
+fetched_at: "2026-12-22T06:27:32Z"
 tags: ["api", "prompting", "search"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Web fetch tool
-
-Copy page
-
-
 
 Fetch and read content from specific URLs to augment Claude’s context with live web content.
 
-Copy page
+`example.com/pricing`**
 
-
+Models  
+- All models
 
-Web fetch tool
+APIs  
+- Messages API
+- Managed Agents
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Microsoft Foundry
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft Foundry
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -134,6 +137,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -142,7 +149,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -183,6 +190,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -191,7 +202,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -260,6 +271,8 @@ On [Claude Managed Agents](../Other/managed-agents-overview.md), set these field
 The `max_content_tokens` parameter limits the amount of content included in the context. If the fetched content exceeds this limit, the tool truncates it. This helps control token usage when fetching large documents. The limit is approximate: the actual number of input tokens used can vary by a small amount. The limit applies to text content, not to binary content such as PDFs.
 
 If a fetched PDF would make the request exceed the [PDF page or size limits](../Guides/build-with-claude-pdf-support.md#check-pdf-requirements), the `web_fetch_tool_result` is an error with the `content_too_large` error code. PDFs and images already in the conversation count toward those limits, so removing them can let the fetch succeed.
+
+A fetch can also return content that isn’t text, HTML, or PDF, such as a ZIP file. If the API estimates that this content won’t fit in the remaining [context window](../Guides/build-with-claude-context-windows.md), the result can be a `content_too_large` error. This check doesn’t apply to fetches from [dynamic filtering](#dynamic-filtering).
 
 On Claude Managed Agents, the `web_fetch` entry of the agent toolset also accepts `max_content_tokens`; see the [web tool settings](../Other/managed-agents-tools-web-restrictions.md#settings).
 
@@ -459,8 +472,8 @@ These are the possible error codes:
 - `url_not_in_prior_context`: URL did not appear earlier in the conversation, or appeared only in sources that `url_sources` excludes (see [URL validation](#url-validation))
 - `url_not_accessible`: Failed to fetch content (HTTP error)
 - `too_many_requests`: Rate limit exceeded
-- `unsupported_content_type`: Content type not supported (only text, HTML, and PDF)
-- `content_too_large`: Fetched PDF would make the request exceed the PDF page or size limits (see [Content limits](#content-limits))
+- `unsupported_content_type`: Content type not supported (text, HTML, and PDF are supported, and this set can expand without notice, so don’t rely on this error to block other types)
+- `content_too_large`: Fetched PDF would make the request exceed the PDF page or size limits, or content that isn’t text, HTML, or PDF doesn’t fit in the context window (see [Content limits](#content-limits))
 - `max_uses_exceeded`: Maximum web fetch tool uses exceeded
 - `unavailable`: An internal error occurred
 
@@ -546,6 +559,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -554,7 +571,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -675,46 +692,43 @@ Directory of Anthropic-provided tools and reference for optional tool definition
 
 ## Availability
 
-Web fetch tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry (hosted on Azure)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Deployments hosted on Azure support only `web_fetch_20250910`: no dynamic filtering, response inclusion or cache bypass.
@@ -722,23 +736,22 @@ Deployments hosted on Azure support only `web_fetch_20250910`: no dynamic filter
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `web_fetch` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)`web_fetch_20260209` and later versions are not eligible for Legacy ZDR or EFS ZDR by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Fetched web content returned in the API response. Website publishers might retain request data (such as fetched URLs and request metadata) according to their own policies. [Learn more](agents-and-tools-tool-use-server-tools.md#zdr-and-allowed-callers)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligible
 
-`web_fetch_20260209` and later versions are not eligible for Legacy ZDR or EFS ZDR by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Fetched web content returned in the API response. Website publishers might retain request data (such as fetched URLs and request metadata) according to their own policies. [Learn more](agents-and-tools-tool-use-server-tools.md#zdr-and-allowed-callers)
-
-HIPAANot eligible
+[PreviousWeb search tool](agents-and-tools-tool-use-web-search-tool.md)[NextCode execution tool](agents-and-tools-tool-use-code-execution-tool.md)

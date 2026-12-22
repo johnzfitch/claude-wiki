@@ -2,21 +2,23 @@
 title: "Content moderation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation"
 category: "04-API-Reference/About"
-fetched_at: "2026-12-14T06:30:22Z"
+fetched_at: "2026-12-22T06:26:45Z"
 tags: ["api"]
 ---
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Content moderation
-
-Copy page
-
-
 
 Content moderation is a critical aspect of maintaining a safe, respectful, and productive environment in digital applications. This guide discusses how Claude can be used to moderate content within your digital application.
 
-Copy page
+Great tips, thanks!Allow
 
-
+Free gift cards, click…Spam
+
+That game was killerAllow
+
+Needs a second lookReview
 
 > Visit the [content moderation recipe](https://platform.claude.com/cookbook/misc-building-moderation-filter) in the Claude Cookbook to see an example content moderation implementation using Claude.
 
@@ -79,6 +81,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -184,6 +188,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -272,6 +278,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -364,7 +372,7 @@ Once you are confident in the quality of your solution, it’s time to deploy it
 
 ## Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
 
 ### Define topics and provide examples
 
@@ -383,6 +391,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -495,6 +505,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -575,3 +587,5 @@ View a fully implemented code-based example of how to use Claude for content mod
 [Mitigate jailbreaks](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-mitigate-jailbreaks.md)
 
 Explore guardrail techniques to moderate interactions with Claude.
+
+[PreviousCustomer support agent](about-claude-use-case-guides-customer-support-chat.md)[NextLegal summarization](about-claude-use-case-guides-legal-summarization.md)

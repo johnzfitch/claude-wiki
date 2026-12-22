@@ -2,7 +2,7 @@
 title: "Claude Code cheatsheet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14553413-claude-code-cheatsheet"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:51Z"
+fetched_at: "2026-12-22T06:28:31Z"
 tags: ["claude-code"]
 ---
 

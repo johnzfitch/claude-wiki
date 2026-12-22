@@ -282,7 +282,7 @@ The lifecycle rules do the following:
 
 Get the setup file and its commands from the **Create in AWS** step of the **Connect storage** dialog. If the dialog isn’t open, open it as [step 4](#connect-the-bucket) describes, enter your bucket’s details, and stop at **Create in AWS**. Save the file and commands, because the Claude Console doesn’t show them after the test passes. If someone else runs the file in AWS, send them the file and commands, and click **Test setup** when they’ve finished.
 
-Get the setup file and its commands from the Claude Console, which fills in your values. As an Organization Admin, open the [Data retention](spending-cost.md) page and select **Organization** at the top. Click **Finish setup** beside the bucket you registered, and stop at **Create in AWS**. Run the file as [Create your bucket and its KMS key](manage-claude-enterprise-frontier-safeguards-external-storage.md#create-the-bucket) describes. You can also create the same resources another way, as long as they match the file.
+Get the setup file and its commands from the Claude Console, which fills in your values. As an Organization Admin, open the [Data retention](platform-claude-com-playground.md) page and select **Organization** at the top. Click **Finish setup** beside the bucket you registered, and stop at **Create in AWS**. Run the file as [Create your bucket and its KMS key](manage-claude-enterprise-frontier-safeguards-external-storage.md#create-the-bucket) describes. You can also create the same resources another way, as long as they match the file.
 
 Create everything in the region that you entered in the dialog, even if the file’s header names another region. For a new bucket, run only the file that the dialog gives you, which creates seven roles. If you already ran an earlier file that creates roles with fixed names, see “Test setup says that Anthropic could not assume the verify role” in [Troubleshooting for customer-owned storage](#troubleshooting).
 
@@ -400,7 +400,7 @@ After you create your bucket and the roles, don’t change the bucket, its bucke
 
 Sign in to the Claude Console in the Anthropic organization whose workspaces will use your bucket, because the roles accept only that organization’s ID.
 
-On the [Data retention](spending-cost.md) page, select **Organization** at the top. Under **Storage destinations**, click **Connect storage**, or click **Finish setup** if you already started the dialog. A storage destination is the Claude Console’s record of your bucket.
+On the [Data retention](platform-claude-com-playground.md) page, select **Organization** at the top. Under **Storage destinations**, click **Connect storage**, or click **Finish setup** if you already started the dialog. A storage destination is the Claude Console’s record of your bucket.
 
 #### Select your provider
 
@@ -470,11 +470,11 @@ Anthropic strongly recommends a customer-managed key for a workspace that uses c
 
 Selecting a bucket for a workspace [ties the bucket to this organization](#before-you-begin). Treat the tie as permanent. Before you select a bucket, check that you’re in the Anthropic organization whose workspaces will use this bucket.
 
-On the workspace’s [Data retention](spending-cost.md) page, select the **Enterprise Frontier Safeguards** card, then select your bucket under **Sealed Safety Data storage**. Also select your bucket under **Safety Case and Transcript storage**.**Safety Case and Transcript storage** is optional. Without a bucket under it, your team gets Safety Cases only if your organization has [access to the Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access). You can select your bucket under it if your bucket [can receive Transcripts and Safety Cases](#case-and-transcript-bucket).
+On the workspace’s [Data retention](platform-claude-com-playground.md) page, select the **Enterprise Frontier Safeguards** card, then select your bucket under **Sealed Safety Data storage**. Also select your bucket under **Safety Case and Transcript storage**.**Safety Case and Transcript storage** is optional. Without a bucket under it, your team gets Safety Cases only if your organization has [access to the Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access). You can select your bucket under it if your bucket [can receive Transcripts and Safety Cases](#case-and-transcript-bucket).
 
 Then, save the workspace. If Anthropic refuses your bucket when you save, see [Troubleshooting](#troubleshooting).
 
-Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-long-changes-take). To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-workspaces.md) page. If **Case review by** doesn’t read **My organization**, open the workspace on the [Data retention](spending-cost.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
+Saving turns Anthropic Human Review off, which [can take up to 2 hours](#how-long-changes-take). To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-workspaces.md) page. If **Case review by** doesn’t read **My organization**, open the workspace on the [Data retention](platform-claude-com-playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
 ### Attach your bucket to a workspace
 
@@ -598,7 +598,7 @@ To find out whether a bucket can receive Transcripts and Safety Cases, look at t
 - **Names that start with `anthropic-efs-<RoleDigest>-`:** The bucket can receive Transcripts and Safety Cases.
 - **Fixed names, such as `anthropic-efs-ingest`:** The bucket can’t receive them. To receive them, [change to a new bucket](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#change-your-bucket) and select it under both storage settings.
 
-If the bucket can receive them, open the workspace’s [Data retention](spending-cost.md) page. If it shows **Safety Case and Transcript storage**, select the same bucket under that setting and under **Sealed Safety Data storage**. If you select a different bucket, it might not receive Transcripts and Safety Cases, even if the save succeeds. When you save, Anthropic checks that the bucket is set up for Transcripts and Safety Cases. If Anthropic refuses the bucket, the whole save stops. To fix it, see [Troubleshooting](#troubleshooting). If the page doesn’t show **Safety Case and Transcript storage** with the **Enterprise Frontier Safeguards** card selected, contact your Anthropic account team.
+If the bucket can receive them, open the workspace’s [Data retention](platform-claude-com-playground.md) page. If it shows **Safety Case and Transcript storage**, select the same bucket under that setting and under **Sealed Safety Data storage**. If you select a different bucket, it might not receive Transcripts and Safety Cases, even if the save succeeds. When you save, Anthropic checks that the bucket is set up for Transcripts and Safety Cases. If Anthropic refuses the bucket, the whole save stops. To fix it, see [Troubleshooting](#troubleshooting). If the page doesn’t show **Safety Case and Transcript storage** with the **Enterprise Frontier Safeguards** card selected, contact your Anthropic account team.
 
 Each kind of file has its own prefix:
 
@@ -759,7 +759,7 @@ Setup has three parts:
 Make sure that you have the following:
 
 - **[Access to Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-setup-console.md).** If your organization has it, the [Programs](https://platform.claude.com/settings/programs) page in the Claude Console shows it with a **Configure** button.
-- **A way to connect your bucket.** On Claude Platform, check that you can select **Google Cloud Storage** under **Connect storage**. **Connect storage** is on the [Data retention](spending-cost.md) page in the Claude Console, with **Organization** selected at the top. If you can’t select **Google Cloud Storage**, contact your Anthropic account team before you start part 1.
+- **A way to connect your bucket.** On Claude Platform, check that you can select **Google Cloud Storage** under **Connect storage**. **Connect storage** is on the [Data retention](platform-claude-com-playground.md) page in the Claude Console, with **Organization** selected at the top. If you can’t select **Google Cloud Storage**, contact your Anthropic account team before you start part 1.
 - **An Organization Admin** in the Claude Console, who gets the setup file and connects your bucket. On Claude Models on Google Cloud (Anthropic managed), that’s someone with [`roles/claude.admin`](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#using-the-claude-console) on the Google Cloud project whose organization will use this bucket.
 - **A Google Cloud project** where no automation removes custom roles, grants, or buckets.
 - **Tools:** [Terraform 1.9 or later](https://developer.hashicorp.com/terraform/install) and the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk).
@@ -850,7 +850,7 @@ The bucket’s own lifecycle rules delete each object of Sealed Safety Data afte
 
 Anyone with the Viewer role on the project can download the objects in all its buckets, including any Transcripts and Safety Case files. Those files aren’t sealed, so anyone who downloads them can read them. Anyone with the Editor or Owner role can also change or delete the objects. Use one project for more than one Anthropic organization only if you accept that access.
 
-1.  On the [Data retention](spending-cost.md) page in the Claude Console, select **Organization** at the top and click **Connect storage**. Make sure that you’re in the Anthropic organization whose workspaces will use this bucket.
+1.  On the [Data retention](platform-claude-com-playground.md) page in the Claude Console, select **Organization** at the top and click **Connect storage**. Make sure that you’re in the Anthropic organization whose workspaces will use this bucket.
     - **On Claude Models on Google Cloud (Anthropic managed):** The dialog doesn’t ask for a provider, and it fills in the number of the project whose organization will use this bucket. If it does otherwise, you’re in the wrong organization. Open the Claude Console from that project.
     - **On Claude Platform:** Select **Google Cloud Storage**.
     - If **Connect storage** is missing or unavailable, or **Google Cloud Storage** shows **Not available yet**, contact your Anthropic account team.
@@ -949,7 +949,7 @@ If the request fails, check `error.details.error_code`:
 
 ### Get the Terraform file
 
-1.  On the [Data retention](spending-cost.md) page in the Claude Console, select **Organization** at the top. Make sure that you’re in the Anthropic organization that registered your bucket.
+1.  On the [Data retention](platform-claude-com-playground.md) page in the Claude Console, select **Organization** at the top. Make sure that you’re in the Anthropic organization that registered your bucket.
 2.  Click **Finish setup** beside the bucket you registered.
 3.  Select **Terraform**, enter your project’s ID, and download `customer-bucket-setup-gcs.tf` to an empty folder.
 4.  In that folder, run the following commands. The dialog shows the two `terraform` commands with your own values.
@@ -1141,7 +1141,7 @@ Talk to your Anthropic account team before you selectattach the bucket if:
 
 Attaching a [customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md#attach-a-customer-managed-key) to the workspace is permanent. Use a different key from the bucket’s own key.
 
-On the workspace’s [Data retention](spending-cost.md) page, select the **Enterprise Frontier Safeguards** card, then select your bucket under **Sealed Safety Data storage**. **Safety Case and Transcript storage** sets the bucket for Transcripts and Safety Cases, which aren’t sealed, so your team can read them. If the page shows that setting, you can select the same bucket. Your save fails if you don’t select a bucket under that setting. If the page doesn’t show the setting, contact your Anthropic account team before you save. Then, save the workspace. If Anthropic refuses your bucket when you save, contact your Anthropic account team before you connect another bucket. For the full steps, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace).For the full steps, see [Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed)](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#turn-on-efs-for-a-workspace).
+On the workspace’s [Data retention](platform-claude-com-playground.md) page, select the **Enterprise Frontier Safeguards** card, then select your bucket under **Sealed Safety Data storage**. **Safety Case and Transcript storage** sets the bucket for Transcripts and Safety Cases, which aren’t sealed, so your team can read them. If the page shows that setting, you can select the same bucket. Your save fails if you don’t select a bucket under that setting. If the page doesn’t show the setting, contact your Anthropic account team before you save. Then, save the workspace. If Anthropic refuses your bucket when you save, contact your Anthropic account team before you connect another bucket. For the full steps, see [Set up Enterprise Frontier Safeguards on Claude Platform](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace).For the full steps, see [Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed)](manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md#turn-on-efs-for-a-workspace).
 
 ### Attach your bucket to a workspace
 
@@ -1213,7 +1213,7 @@ If the request fails, check `error.details.error_code`. Unless the `message` lis
 
 [Troubleshooting for the Admin API](manage-claude-enterprise-frontier-safeguards-external-storage-manage.md#api-troubleshooting) covers `grant_required`, `workspace_created_incomplete`, and errors on `transcripts_storage`.
 
-Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-workspaces.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](spending-cost.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
+Saving turns Anthropic Human Review off, which can take up to 2 hours. To check that your save worked, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-workspaces.md) page. If it doesn’t read **My organization**, open the workspace on the [Data retention](platform-claude-com-playground.md) page and click **Save** again, even if you’ve changed nothing. If you can’t, or **Case review by** still doesn’t read **My organization**, contact your Anthropic account team before you send real traffic.
 
 Turning off Anthropic Human Review can take up to 2 hours. To check that it’s off, make sure that **Case review by** reads **My organization** in the workspace’s side panel on the [Workspaces](settings-workspaces.md) page. If it doesn’t, contact your Anthropic account team before you send real traffic.
 
@@ -1311,7 +1311,7 @@ Keep the setup file with its state
 
 Without the file, Terraform plans to destroy everything still in the state, and `prevent_destroy` no longer stops it.
 
-1.  Take every workspace off the bucket. On each workspace’s [Data retention](spending-cost.md) page, select another bucket under **Sealed Safety Data storage**. Or, select the **Anthropic managed** card or, if listed, the **Legacy ZDR** card. Talk to your Anthropic account team before you select another bucket. If **Safety Case and Transcript storage** still shows this bucket, change that setting too. Then, save.
+1.  Take every workspace off the bucket. On each workspace’s [Data retention](platform-claude-com-playground.md) page, select another bucket under **Sealed Safety Data storage**. Or, select the **Anthropic managed** card or, if listed, the **Legacy ZDR** card. Talk to your Anthropic account team before you select another bucket. If **Safety Case and Transcript storage** still shows this bucket, change that setting too. Then, save.
     - **If you can’t select the Anthropic managed card,** first change your organization’s [policy for new workspaces](manage-claude-enterprise-frontier-safeguards-setup-console.md#set-organization-defaults).
     - The FAQ’s [Glossary](manage-claude-enterprise-frontier-safeguards-faq.md#glossary) describes each card. Either card takes the workspace off EFS, and the **Anthropic managed** card can [turn Anthropic Human Review back on](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md#turn-off-anthropic-human-review). To use EFS again after **Legacy ZDR**, see [Turn on EFS for a workspace](manage-claude-enterprise-frontier-safeguards-setup-console.md#turn-on-efs-for-a-workspace).To use EFS again after **Legacy ZDR**, create a new workspace on the **Enterprise Frontier Safeguards** card.
 

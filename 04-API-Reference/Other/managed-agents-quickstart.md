@@ -2,41 +2,44 @@
 title: "Get started with Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:44Z"
+fetched_at: "2026-12-22T06:28:20Z"
 tags: ["agents", "api", "sdk"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Get started with Claude Managed Agents
-
-Copy page
-
-
 
 Create your first autonomous agent.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 This guide walks you through creating an agent, setting up an environment, starting a session, and streaming agent responses.
-
-Let Claude Code set up your agent for you
 
 /claude-api managed-agents-onboard
 
@@ -80,9 +83,17 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
     ### Install the CLI
 
-    Homebrew (macOS)
-    curl (Linux/WSL)
-    go install
+    curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
+    Homebrew (macOS)Homebrew (macOS)
+    go installgo install
+
+    curl (macOS, Linux, WSL)
+
+    ``` shiki
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+
+    
 
     Homebrew (macOS)
 
@@ -91,25 +102,6 @@ The examples use the Claude API. If you use one of the following cloud platforms
     ```
 
     
-
-    curl (Linux/WSL)
-
-    For Linux environments, download the release binary directly.
-
-    ``` shiki
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
     go install
 
@@ -129,7 +121,7 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
     
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 2.  4
 
@@ -169,11 +161,19 @@ The examples use the Claude API. If you use one of the following cloud platforms
 
 To run the CLI examples, install the CLI:
 
-Homebrew (macOS)
+curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
 
-curl (Linux/WSL)
+Homebrew (macOS)Homebrew (macOS)
 
-go install
+go installgo install
+
+curl (macOS, Linux, WSL)
+
+```python
+curl -fsSL https://platform.claude.com/install/ant.sh | sh
+```
+
+
 
 Homebrew (macOS)
 
@@ -182,25 +182,6 @@ brew install anthropics/tap/ant
 ```
 
 
-
-curl (Linux/WSL)
-
-For Linux environments, download the release binary directly.
-
-```python
-VERSION=2.19.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-```
-
-
-
-You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
 go install
 
@@ -220,23 +201,25 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 
 
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 ## Install the SDK
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-Java
+JavaJava
 
-Go
+GoGo
 
-C#
+C#C#
 
-Ruby
+RubyRuby
 
-PHP
+PHPPHP
+
+RustRust
 
 Python
 
@@ -263,10 +246,12 @@ pip install anthropic
     Java
     PHP
     Ruby
+    Rust
     Terraform
 
-    CLI
+    LanguageCLI
 
+    CLI
     
 
     ``` shiki
@@ -280,7 +265,7 @@ pip install anthropic
     ``` shiki
     ---
     name: Coding Assistant
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     tools:
       - type: agent_toolset_20260401
         configs:
@@ -312,10 +297,12 @@ pip install anthropic
     Java
     PHP
     Ruby
+    Rust
     Terraform
 
-    CLI
+    LanguageCLI
 
+    CLI
     
 
     ``` shiki
@@ -356,9 +343,11 @@ pip install anthropic
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -386,9 +375,11 @@ pip install anthropic
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -499,3 +490,5 @@ Run your agent on a recurring cron schedule
 [Knowledge wiki quickstart](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki)
 
 Distill a document corpus once into a knowledge wiki, then answer repeated questions from it at a fraction of the cost
+
+[PreviousManaged Agents](managed-agents-overview.md)[NextAgents](managed-agents-agent-setup.md)

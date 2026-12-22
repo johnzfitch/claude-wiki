@@ -2,23 +2,15 @@
 title: "Get started with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/get-started"
 category: "01-Getting-Started"
-fetched_at: "2026-12-14T06:30:57Z"
+fetched_at: "2026-12-22T06:27:48Z"
 tags: ["api", "getting-started"]
 ---
 
 # Get started with Claude
 
-Copy page
-
-
-
 Make your first call to the Claude API from your terminal or your own code.
 
-Copy page
-
-
-
-By the end of this quickstart, you’ll have sent Claude a question and gotten its answer. You create a Claude Console account and sign in with the `ant` CLI or create an API key. Then, you make one request with cURL, the `ant` CLI, or a short program in Python, TypeScript, C#, Go, Java, PHP, or Ruby.
+By the end of this quickstart, you’ll have sent Claude a question and gotten its answer. You create a Claude Console account and sign in with the `ant` CLI or create an API key. Then, you make one request with cURL, the `ant` CLI, or a short program that uses an Anthropic SDK.
 
 ## Before you begin
 
@@ -42,9 +34,17 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
     ### Install the CLI
 
-    Homebrew (macOS)
-    curl (Linux/WSL)
-    go install
+    curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
+    Homebrew (macOS)Homebrew (macOS)
+    go installgo install
+
+    curl (macOS, Linux, WSL)
+
+    ``` shiki
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+
+    
 
     Homebrew (macOS)
 
@@ -53,25 +53,6 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
     ```
 
     
-
-    curl (Linux/WSL)
-
-    For Linux environments, download the release binary directly.
-
-    ``` shiki
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
     go install
 
@@ -91,7 +72,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
     
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 2.  4
 
@@ -131,23 +112,25 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
 
 ## Call the API
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -179,7 +162,7 @@ Python
     client = anthropic.Anthropic()
 
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1000,
         messages=[
             {
@@ -251,3 +234,5 @@ Reference documentation for Python, TypeScript, C#, and other client libraries.
 [Authentication](../04-API-Reference/Other/manage-claude-authentication.md)
 
 Compare CLI sign-in, Workload Identity Federation, App Attest, and API keys.
+
+[PreviousSystem prompts](../20-Models/release-notes-system-prompts-overview.md)[NextUsing the Messages API](../04-API-Reference/Guides/build-with-claude-working-with-messages.md)

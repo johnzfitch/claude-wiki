@@ -2,21 +2,15 @@
 title: "TypeScript SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/typescript"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:57Z"
+fetched_at: "2026-12-22T06:27:47Z"
 tags: ["api", "mcp", "sdk", "typescript"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # TypeScript SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic TypeScript SDK for Node.js, Deno, Bun, and browser environments
-
-Copy page
-
-
 
 This library provides convenient access to the Claude API from TypeScript or JavaScript.
 
@@ -45,7 +39,7 @@ The following runtimes are supported:
 - Vercel Edge Runtime.
 - Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 - Nitro v2.6 or greater.
-- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](api-key-best-practices-keeping-your-keys-safe-and-secure.md)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+- Web browsers: disabled by default to avoid exposing your API credentials (see [Browser usage](#runtime-support)).
 
 Note that React Native is not supported at this time.
 
@@ -61,7 +55,7 @@ const client = new Anthropic({
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 
 for (const block of message.content) {
@@ -87,7 +81,7 @@ const client = new Anthropic({
 const params: Anthropic.MessageCreateParams = {
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 };
 const message: Anthropic.Message = await client.messages.create(params);
 ```
@@ -104,7 +98,7 @@ You can see the exact usage for a given request through the `usage` response pro
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 console.log(message.usage);
 // { input_tokens: 25, output_tokens: 13 }
@@ -122,7 +116,7 @@ const client = new Anthropic();
 const stream = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   stream: true
 });
 for await (const messageStreamEvent of stream) {
@@ -143,7 +137,7 @@ const anthropic = new Anthropic();
 
 const stream = anthropic.messages
   .stream({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     messages: [
       {
@@ -190,7 +184,7 @@ const weatherTool = betaZodTool({
 });
 
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1000,
   messages: [{ role: "user", content: "What is the weather in San Francisco?" }],
   tools: [weatherTool]
@@ -270,7 +264,7 @@ await mcpClient.connect(transport);
 // Use MCP prompts
 const { messages } = await mcpClient.getPrompt({ name: "my-prompt" });
 const response = await anthropic.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: mcpMessages(messages)
 });
@@ -279,7 +273,7 @@ console.log(response.content);
 // Use MCP tools with toolRunner
 const { tools } = await mcpClient.listTools();
 const finalMessage = await anthropic.beta.messages.toolRunner({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Use the available tools" }],
   tools: mcpTools(tools, mcpClient)
@@ -289,7 +283,7 @@ console.log(finalMessage.content);
 // Use MCP resources as content
 const resource = await mcpClient.readResource({ uri: "file:///path/to/doc.txt" });
 await anthropic.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [
     {
@@ -327,7 +321,7 @@ const batch = await client.messages.batches.create({
     {
       custom_id: "my-first-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hello, world" }]
       }
@@ -335,7 +329,7 @@ const batch = await client.messages.batches.create({
     {
       custom_id: "my-second-request",
       params: {
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         messages: [{ role: "user", content: "Hi again, friend" }]
       }
@@ -365,12 +359,12 @@ for await (const entry of results) {
 
 Request parameters that correspond to file uploads can be passed in many different forms:
 
-- `File` (or an object with the same structure)
-- a `fetch` `Response` (or an object with the same structure)
+- a `File`
+- a `Response` from the built-in `fetch`
 - an `fs.ReadStream`
 - the return value of the `toFile` helper
 
-Set the content type explicitly as the Files API does not infer it for you:
+For a `File` or a `Response` that you pass directly, the SDK sends the content type that the object already has. It sends an upload that has no type, such as a stream, as `application/octet-stream`. To choose the type yourself, set `type` in `toFile()` or `new File()`, as most uploads in this example do:
 
 ```python
 import fs from "node:fs";
@@ -418,20 +412,20 @@ Two errors don’t come from a failed connection or an error response. A check f
 
 ## Request IDs
 
-> For more information on debugging requests, see [Request ID](../Endpoints/errors.md#request-id).
-
-All object responses in the SDK provide a `_request_id` property, which is added from the `request-id` response header so that you can log failing requests and report them back to Anthropic.
+Most methods, such as `client.messages.create()`, return an object with a `_request_id` property. The SDK sets it from the `request-id` response header. Include it when you report a request to Anthropic.
 
 ```python
 const message = await client.messages.create({
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
-  model: "claude-opus-5-5"
+  model: "claude-opus-5-6"
 });
 console.log(message._request_id); // req_018EeWyXxfu5pfWkrYcMdjWG
 ```
 
 
+
+Read `_request_id` on the top-level object. Nested objects and messages built from a stream don’t have it. For a stream from `client.messages.stream()`, read `stream.request_id` in a `text` event handler or after `await stream.finalMessage()`. For `stream: true`, errors, and other results, see the [Request ID](../Endpoints/errors.md#request-id) section of the API errors page.
 
 ## Retries
 
@@ -452,7 +446,7 @@ await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { maxRetries: 5 }
 );
@@ -467,7 +461,7 @@ By default, requests time out after 10 minutes. You can configure this with a `t
 ```python
 // Configure the default for all requests:
 const client = new Anthropic({
-  timeout: 20 * 1000 // 20 seconds (default is 10 minutes)
+  timeout: 60 * 1000 // 1 minute for each attempt
 });
 
 // Override per-request:
@@ -475,17 +469,22 @@ await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
-  { timeout: 5 * 1000 }
+  { timeout: 120 * 1000 }
 );
 ```
 
 
 
-On timeout, an `APIConnectionTimeoutError` is thrown.
+The `timeout` option takes milliseconds and limits how long each attempt can take. What that covers depends on the request:
 
-Note that requests that time out are [retried twice by default](#retries).
+- **Non-streaming request:** The API sends the headers when the response is complete, so the limit covers the whole time that Claude takes to respond. The limit also covers reading the response body.
+- **Streaming request or file download:** The limit covers only the wait for the response headers. It doesn’t end a stream that has started. To cancel a stream, see the [Streaming responses](#streaming-responses) section.
+
+If an attempt exceeds `timeout`, the SDK [retries the request](#retries), twice by default. If the last attempt also times out, the SDK throws an `APIConnectionTimeoutError`, which is a subclass of `APIConnectionError`.
+
+Setting `timeout` also turns off the SDK’s check for [long requests](#long-requests).
 
 By default, a stream that has started fails after 5 minutes with no data. To change that limit, set `streamIdleTimeout` (in milliseconds, or `null` for no limit) on the client or a request.
 
@@ -510,11 +509,11 @@ Consider using the [streaming Messages API](#streaming-responses) for longer-run
 
 Avoid setting a large `max_tokens` value without using streaming. Some networks might drop idle connections after a certain period of time, which can cause the request to fail or [time out](#timeouts) without receiving a response from Anthropic.
 
-This SDK also throws an error if a non-streaming request is expected to be above roughly 10 minutes long. Passing `stream: true` or [overriding](#timeouts) the `timeout` option at the client or request level disables this error.
+The SDK uses `max_tokens` to estimate how long a non-streaming Messages request could take. If `max_tokens` is greater than 21,333, the estimate is over 10 minutes. The SDK then throws an `AnthropicError` and doesn’t send the request. To avoid the error, do one of the following:
 
-An expected request latency longer than the [timeout](#timeouts) for a non-streaming request will result in the client ending the connection and retrying without receiving a response.
-
-When supported by the `fetch` implementation, the SDK sets a [TCP socket keep-alive](https://tldp.org/HOWTO/TCP-Keepalive-HOWTO/overview.html) option to reduce the impact of idle connection timeouts on some networks. This can be [overridden](#configuring-proxies) by configuring a custom proxy.
+- **Stream the response (recommended):** To get the complete message, call `client.messages.stream()` and then `finalMessage()` (see the [Streaming helpers](#streaming-helpers) section). To read the events yourself, pass `stream: true` instead.
+- **Lower `max_tokens`:** Use 21,333 or less.
+- **Set a timeout:** Any `timeout` value, on the client or the request, turns off the check. Choose this only if you can’t stream or lower `max_tokens`.
 
 ## Auto-pagination
 
@@ -565,7 +564,7 @@ const message = await client.messages.create(
   {
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   },
   { headers: { "anthropic-version": "My-Custom-Value" } }
 );
@@ -577,9 +576,10 @@ const message = await client.messages.create(
 
 ### Accessing raw Response data (for example, headers)
 
-The “raw” `Response` returned by `fetch()` can be accessed through the `.asResponse()` method on the `APIPromise` type that all methods return. This method returns as soon as the headers for a successful response are received and does not consume the response body, so you are free to write custom parsing or streaming logic.
+Most methods return a promise (an `APIPromise`). To get the raw `Response` from `fetch()`, call one of these methods on it:
 
-You can also use the `.withResponse()` method to get the raw `Response` along with the parsed data. Unlike `.asResponse()`, this method consumes the body, returning once it is parsed.
+- **`.asResponse()`:** Returns as soon as the headers of a successful response arrive. It doesn’t read the body, so you can write custom parsing or streaming logic.
+- **`.withResponse()`:** Returns the raw `Response` along with the parsed data. Before it returns, it reads and parses the body, except for `stream: true` or a file download, where `data` is the unread stream or `Response`.
 
 ```python
 const client = new Anthropic();
@@ -588,7 +588,7 @@ const response = await client.messages
   .create({
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   })
   .asResponse();
 console.log(response.headers.get("X-My-Header"));
@@ -598,7 +598,7 @@ const { data: message, response: raw } = await client.messages
   .create({
     max_tokens: 1024,
     messages: [{ role: "user", content: "Hello, Claude" }],
-    model: "claude-opus-5-5"
+    model: "claude-opus-5-6"
   })
   .withResponse();
 console.log(raw.headers.get("X-My-Header"));
@@ -606,6 +606,10 @@ console.log(message.content);
 ```
 
 
+
+For an error status, both methods throw an `APIError`.
+
+Helpers such as `client.messages.stream()` and `client.beta.messages.toolRunner()` don’t return an `APIPromise`, so you can’t call `.asResponse()` on them. To read the response headers of `client.messages.stream()`, call `.withResponse()` on the stream. For `client.beta.messages.toolRunner()`, use [SDK middleware](cli-sdks-libraries-middleware.md).
 
 ### Logging
 
@@ -634,24 +638,37 @@ Available log levels, from most to least verbose:
 - `'info'` - Show info messages, warnings, and errors
 - `'warn'` - Show warnings and errors (default)
 - `'error'` - Show only errors
-- `'off'` - Disable all logging
+- `'off'` - Show no log messages
 
-At the `'debug'` level, all HTTP requests and responses are logged, including headers and bodies. Some authentication-related headers are redacted, but sensitive data in request and response bodies might still be visible.
+At the `'debug'` level, the SDK logs HTTP requests and responses, including headers and most bodies. It doesn’t log these bodies:
+
+- File uploads and downloads
+- Streamed responses, except an event that the SDK can’t parse
+- Error responses that the SDK retries
+
+The SDK redacts some authentication-related headers, such as `authorization` and `x-api-key`, but sensitive data in request and response bodies might still be visible.
+
+Deprecation warnings can appear at any level, including `'off'`. The SDK uses `console.warn` for its warnings about a deprecated model or `thinking` setting, even if you set a custom logger.
 
 #### Custom logger
 
 By default, this library logs to `globalThis.console`. You can also provide a custom logger. Most logging libraries are supported, including [pino](https://www.npmjs.com/package/pino), [winston](https://www.npmjs.com/package/winston), [bunyan](https://www.npmjs.com/package/bunyan), [consola](https://www.npmjs.com/package/consola), [signale](https://www.npmjs.com/package/signale), and [@std/log](https://jsr.io/@std/log). If your logger doesn’t work, open an issue.
 
-When providing a custom logger, the `logLevel` option still controls which messages are emitted; messages below the configured level are not sent to your logger.
+The `logLevel` option still filters the messages that the SDK sends to your logger, and the logger’s own level can hide more.
+
+Whether you see headers and bodies depends on the logger:
+
+- **Some loggers, such as pino:** They print only the message text.
+- **The default logger:** It prints headers and bodies, but Node.js and Bun shorten nested values. For example, `messages` shows as `[Array]`.
 
 ```python
 import pino from "pino";
 
-const logger = pino();
+const logger = pino({ level: "debug" }); // The default level, "info", hides debug messages
 
 const client = new Anthropic({
   logger: logger.child({ name: "Anthropic" }),
-  logLevel: "debug" // Send all messages to pino, allowing it to filter
+  logLevel: "debug" // Send all messages to pino
 });
 ```
 
@@ -742,11 +759,11 @@ const client = new Anthropic({
 
 To modify proxy behavior, you can provide custom `fetchOptions` that add runtime-specific proxy options to requests:
 
-Node.js
+Node.jsNode.js
 
-Bun
+BunBun
 
-Deno
+DenoDeno
 
 Node.js
 
@@ -811,7 +828,7 @@ For example, to enable [context editing](../Guides/build-with-claude-context-edi
 ```python
 const client = new Anthropic();
 const response = await client.beta.messages.create({
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   max_tokens: 1024,
   messages: [{ role: "user", content: "Hello, Claude" }],
   betas: ["context-management-2025-06-27"]
@@ -820,20 +837,13 @@ const response = await client.beta.messages.create({
 
 
 
-## Runtime support
+## Browser usage
 
-### Browser usage
+Call the Claude API from your own back end, not from code that runs in a browser, even for an internal tool. Anyone who can open your webpage can copy a credential from its code, then use it for anything that credential allows (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)).
 
-Enabling the `dangerouslyAllowBrowser` option can be dangerous because it exposes your secret API credentials in the client-side code. Web browsers are inherently less secure than server environments. Any user with access to the browser can potentially inspect, extract, and misuse these credentials. This could lead to unauthorized access using your credentials and potentially compromise sensitive data or functionality.
+To develop or debug in a browser on your own computer, use a Developer API key [scoped to one workspace](manage-claude-api-keys.md#scope) that holds no production data, and set a short [key expiration](manage-claude-api-keys.md#key-expiration) when you create the key.
 
-**When might this not be dangerous?**
-
-In certain scenarios where enabling browser support might not pose significant risks:
-
-- **Internal tools:** If the application is used solely within a controlled internal environment where the users are trusted, the risk of credential exposure can be mitigated.
-- **Development or debugging purpose:** Enabling this feature temporarily might be acceptable, provided the credentials are short-lived, aren’t also used in production environments, or are frequently rotated.
-
-Even in these cases, browser support works only if your organization can call the Claude API directly from a browser. Organizations with zero data retention (ZDR) cannot, and their browser requests fail with a 401 error. See [Browser-based applications](manage-claude-authentication.md#browser-based-applications).
+To enable browser support, set the `dangerouslyAllowBrowser` client option to `true`. Some organization and workspace settings, such as zero data retention (ZDR), still block browser requests with a 401 error. See [Browser-based applications](manage-claude-authentication.md#browser-based-applications) on the Authentication page.
 
 ## Platform integrations
 
@@ -882,3 +892,5 @@ See the [GitHub repository](https://github.com/anthropics/anthropic-sdk-typescri
 - [TypeScript API Reference](https://platform.claude.com/docs/en/api/typescript)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)
 - [Tool use with Claude](../Agents-Tools/agents-and-tools-tool-use-overview.md)
+
+[PreviousPython](cli-sdks-libraries-sdks-python.md)[NextC#](cli-sdks-libraries-sdks-csharp.md)

@@ -52,7 +52,7 @@
 - [Manage mods for your organization - Claude Code Docs](plugins-mods-admin.md) — Manage plugins for your organization
 - [Marketplace Considerations for Commands](claude-code-plugins-plugin-dev-skills-command-development-references-marketplace.md) — Guidelines for creating commands designed for distribution and marketplace success.
 - [Marketplace reference - Claude Code Docs](plugins-marketplace-reference.md) — Reference for marketplace.json fields, plugin entries, and the plugin and marketplace source objects, with where each is valid.
-- [Measure plugin cost and usage - Claude Code Docs](plugins-measure.md) — Measure a Claude Code plugin’s token cost, find out whether people still use it, and pick the telemetry events for organization-wide plugin questions.
+- [Measure plugin cost and usage - Claude Code Docs](plugins-measure.md) — Measure a Claude Code plugin’s token cost, find where its usage shows up, and pick the telemetry events for organization-wide plugin questions.
 - [Minimal Plugin Example](claude-code-plugins-plugin-dev-skills-plugin-structure-examples-minimal-plugin.md) — A bare-bones plugin with a single command.
 - [Mods overview - Claude Code Docs](plugins-mods-overview.md) — Add panes, commands, and tool call rules to Claude Code with a mod. See what a mod can do, how to make or install one, and where mods run.
 - [Mods reference - Claude Code Docs](plugins-mods-reference.md) — Find the type declarations that list every mod event, method, and prop, and look up file layout, which app draws what, and limits.

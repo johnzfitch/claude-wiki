@@ -2,21 +2,13 @@
 title: "Analytics APIs - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:52Z"
+fetched_at: "2026-12-22T06:27:11Z"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
 # Analytics APIs
 
-Copy page
-
-
-
 Understand which analytics API and API key your organization needs, then provision access to Claude Code productivity metrics or Claude Enterprise engagement and adoption data.
-
-Copy page
-
-
 
 Anthropic provides two product analytics APIs, and which one you use depends on which Claude product your organization manages:
 
@@ -29,7 +21,7 @@ The two APIs use different key types, created in different places by different r
 
 | API | Key type | Created in | Who can create it | What it covers |
 |----|----|----|----|----|
-| **Claude Code Analytics API** | Console Admin API key | [Admin keys](spending-cost.md) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
+| **Claude Code Analytics API** | Console Admin API key | [Admin keys](platform-claude-com-playground.md) page in the Claude Console | Organization admin | Daily Claude Code metrics for each user: sessions, lines of code, commits, pull requests, tool acceptance, and estimated cost by model |
 | **Claude Enterprise Analytics API** | Analytics API key | [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**) | Primary owner | Organization-wide engagement and adoption (user activity, active-user summaries, project, skill, and connector usage), plus cost and usage reports |
 
 The two key types differ in what they can call:
@@ -177,6 +169,8 @@ If your organization uses [customer-managed encryption keys](manage-claude-cmek.
 - **Code changes:** In user activity, these fields in `claude_code_metrics.core_metrics` can be zero: `lines_of_code` (lines added and removed) and `commit_count`. The `pull_request_count` field can be lower than the real number of pull requests.
 - **Skills started with a slash command:** If a user starts a skill in Claude Code or Cowork by typing a slash command, such as `/skill-name`, that use is not counted. This applies to skill usage, and to Cowork skill counts in user activity. Skills that Claude invokes without a slash command are still counted.
 
+Connector numbers can also be low. See [Cowork connector calls in cloud sessions](#cowork-connector-calls-in-cloud-sessions).
+
 For other analytics changes with customer-managed encryption keys, see [What CMEK covers on Claude Enterprise](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
 
 ### Cowork connector calls in cloud sessions
@@ -185,10 +179,17 @@ Some Cowork sessions run in the cloud in Anthropic-managed environments instead 
 
 Earlier dates are not restated. If your organization runs Cowork sessions in the cloud, these counts rise on November 9, 2026, with no change in use. As a result, do not compare totals from before and after that date. The count for the most recent available day can also be low until the next day’s data arrives.
 
-The following numbers leave out most connector use in cloud sessions for all dates:
+For dates before December 14, 2026, the following numbers leave out most connector use in cloud sessions:
 
 - **Distinct connectors:** In user activity, this applies to `distinct_connectors_used_count` in the same two objects. A user can have connector calls and zero distinct connectors on the same day.
-- **Connector usage:** In [connector usage](../Admin/http-beta-organization-analytics-connectors-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., this applies to the Cowork numbers for each connector, such as `cowork_metrics.distinct_session_connector_used_count`. They can be lower than the call counts in user activity suggest.
+- **Connector usage:** In [connector usage](../Admin/http-beta-organization-analytics-connectors-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., this applies to `distinct_user_count` and `unclassified_call_count` for each connector.
+
+These dates are not restated. If your organization runs Cowork sessions in the cloud, these numbers can rise on December 14 with no change in use. `read_call_count` and `write_call_count` can fall, because some calls move to `unclassified_call_count`. Do not compare totals from before and after that date.
+
+Some numbers can be low on any date:
+
+- **Restricted organizations:** The numbers in the preceding list can be low if your organization uses [customer-managed encryption keys](manage-claude-cmek.md). The same applies under some other data-handling restrictions. To check whether one applies to your organization, ask your Anthropic account team.
+- **Session counts:** In connector usage, `distinct_session_connector_used_count` can leave out many cloud sessions. This applies to `cowork_metrics` and `chat_cowork_unified_metrics.sessions`.
 
 ## Next steps
 
@@ -207,3 +208,5 @@ Endpoint reference for engagement, adoption, and cost data.
 [Set up the Compliance API](manage-claude-compliance-api-access.md)
 
 Audit and compliance data uses its own key types.
+
+[PreviousRate Limits API](manage-claude-rate-limits-api.md)[NextClaude Code Analytics API](manage-claude-claude-code-analytics-api.md)

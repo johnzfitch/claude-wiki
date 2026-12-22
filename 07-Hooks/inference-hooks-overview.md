@@ -23,7 +23,7 @@ Common uses include data loss prevention, real-time transcript archival, and enf
 
 On Enterprise plans, your server can also check files that users upload to Claude before the files are stored. File checks are off by default.
 
-For setup steps and limits, see the **[File checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)** docs.
+For setup steps and limits, see the **[File checks](../04-API-Reference/Other/manage-claude-inference-hooks-file-checks.md)** docs.
 
 ## Technical documentation
 

@@ -2,8 +2,8 @@
 title: "Keep Claude working toward a goal - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/goal"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-11T06:23:19Z"
-last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
+fetched_at: "2026-12-22T06:27:55Z"
+last_modified: "Tue, 22 Dec 2026 06:10:32 GMT"
 tags: ["claude-code", "evaluation"]
 ---
 
@@ -20,6 +20,7 @@ Back to top
   - [Resume with an active goal](#resume-with-an-active-goal)
   - [Run non-interactively](#run-non-interactively)
 - [How evaluation works](#how-evaluation-works)
+  - [When a goal ends at a limit in its condition](#when-a-goal-ends-at-a-limit-in-its-condition)
   - [When a turn fails](#when-a-turn-fails)
   - [Errors you have to fix clear the goal](#errors-you-have-to-fix-clear-the-goal)
   - [Other errors retry or pause the goal](#other-errors-retry-or-pause-the-goal)
@@ -81,7 +82,7 @@ The [evaluator](#how-evaluation-works) judges your condition against what Claude
 - **A stated check**: how Claude should prove it, such as “`npm test` exits 0” or “`git status` is clean”
 - **Constraints that matter**: anything that must not change on the way there, such as “no other test file is modified”
 
-The condition can be up to 4,000 characters. To bound how long a goal runs, include a turn or time clause in the condition, such as `or stop after 20 turns`. Claude reports progress against that clause each turn and the evaluator judges it from the conversation.
+The condition can be up to 4,000 characters. To bound how long a goal runs, include a turn or time clause in the condition, such as `or stop after 20 turns`.
 
 ### [](#check-status)Check status
 
@@ -99,7 +100,7 @@ If a goal is active, the status shows:
 - The current token spend
 - The evaluator’s most recent reason
 
-The turn count and the most recent reason appear after the first evaluation has run. If no goal is active but one was achieved earlier in the session, the status shows the achieved condition along with its duration, turn count, and token spend.
+The turn count and the most recent reason appear after the first evaluation has run. If no goal is active but one was achieved or [ended by its own stop rule](#when-a-goal-ends-at-a-limit-in-its-condition) earlier in the session, the status in your terminal shows that goal’s condition. You also see how it ended and its duration, turn count, and output tokens.
 
 ### [](#clear-a-goal)Clear a goal
 
@@ -130,10 +131,14 @@ With the default text output, Claude’s final response prints when the loop end
 `/goal` is a wrapper around a session-scoped [prompt-based Stop hook](../07-Hooks/hooks.md#prompt-based-hooks). Each time Claude finishes a turn, Claude Code sends the condition and the conversation so far to your configured [small fast model](model-config.md). The model returns one of three verdicts, each with a short reason:
 
 - **Not yet met**: Claude keeps working and takes the reason as guidance for the next turn.
-- **Met**: Claude Code clears the goal and records an achieved entry in the transcript.
+- **Met**: Claude Code clears the goal and records in the transcript that the goal was achieved or that it [ended at a limit in its condition](#when-a-goal-ends-at-a-limit-in-its-condition).
 - **Impossible**: the evaluator judged that the condition can never be satisfied. Claude Code clears the goal and records a failed entry in the transcript along with the reason. You don’t need to clear it yourself.
 
-If Claude keeps answering the evaluator without making progress (no tool use for several turns in a row), Claude Code stops the loop, prints a warning, and returns control to you with the goal still set. Evaluation resumes after your next prompt. The [hooks guide](../07-Hooks/hooks-guide.md#stop-hook-hits-the-block-cap) explains the underlying mechanism.
+If Claude answers the evaluator several turns in a row without using a tool, Claude Code stops the loop and returns control to you with the goal still set. Evaluation resumes after your next prompt. The [hooks guide](../07-Hooks/hooks-guide.md#stop-hook-hits-the-block-cap) explains the underlying mechanism.
+
+### [](#when-a-goal-ends-at-a-limit-in-its-condition)When a goal ends at a limit in its condition
+
+If you see `Goal ended by its own stop rule` in your terminal, the goal reached a limit or exit in its [condition](#write-an-effective-condition), such as `or stop after 20 turns`. The work may be unfinished, so read the reason under the message to see what’s left. To have Claude continue, [set the goal again](#set-a-goal) with a new limit.
 
 ### [](#when-a-turn-fails)When a turn fails
 

@@ -2,8 +2,8 @@
 title: "Connect Claude Code to an LLM gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-connect"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-17T06:20:22Z"
-last_modified: "Thu, 17 Dec 2026 05:36:23 GMT"
+fetched_at: "2026-12-22T06:27:28Z"
+last_modified: "Tue, 22 Dec 2026 06:10:32 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -192,7 +192,12 @@ Each variable sends the credential in a different HTTP header: `ANTHROPIC_AUTH_T
 
 ### [](#conflicts-with-an-existing-login)Conflicts with an existing login
 
-Your requests use a gateway credential variable rather than a saved claude.ai login. With `ANTHROPIC_AUTH_TOKEN`, the variable takes precedence immediately. With `ANTHROPIC_API_KEY`, you are prompted once in interactive mode to approve the key before it takes over. Run `/status` to confirm which credential source is active. If startup shows an auth-conflict warning naming two sources, see the first row of the [troubleshooting table](#troubleshoot-gateway-errors) for which one to drop. To clear a saved login so only the gateway credential remains, run `/logout`.
+If you’re also signed in to claude.ai, set the gateway variables for the CLI or the [VS Code extension](#vs-code-extension), then finish the switch for your variable:
+
+- **`ANTHROPIC_API_KEY`**: before you send a message, [set it and the base URL in your shell](#set-as-shell-environment-variables), [run `claude`](../01-Getting-Started/setup.md), and approve the key [when asked](#troubleshoot-gateway-errors). Until then, interactive sessions and the extension use your login.
+- **`ANTHROPIC_AUTH_TOKEN`**: you’re done. It replaces your login right away.
+
+Run `/status` to confirm which credential source is active. If startup shows an auth-conflict warning naming two sources, follow the step that it lists for the credential you want to use. To clear the saved login, run `/logout`. That also clears an API key’s approval, so approve the key again afterward.
 
 ## [](#configure-each-surface)Configure each surface
 
@@ -213,10 +218,10 @@ To set the gateway variables for the [VS Code extension](../03-IDE-Integrations/
 
 ### [](#desktop-app)Desktop app
 
-The desktop app reads gateway routing from its [third-party inference configuration](https://claude.com/docs/third-party/claude-desktop/gateway), not from `ANTHROPIC_BASE_URL` or `settings.json`. That configuration can come from your organization or from a form in the app itself:
+The desktop app reads gateway routing from its [third-party inference configuration](https://claude.com/docs/third-party/claude-desktop/gateway). That configuration can come from your organization or from a form in the app itself:
 
-- **Distributed by an administrator**: if your organization has [deployed the configuration](llm-gateway-rollout.md#distribute-through-managed-settings), the desktop app routes through the gateway with no setup on your part
-- **Configured locally**: for devices without an administrator-distributed configuration, open Help → Troubleshooting → Enable Developer Mode, which restarts the app with a Developer menu. Then open Developer → Configure Third-Party Inference and enter your gateway base URL. An administrator-distributed configuration takes precedence and makes this form read-only
+- **Distributed by an administrator**: if your organization has [deployed the configuration](llm-gateway-rollout.md#distribute-through-managed-settings), the **Configure Third-Party Inference** form is read-only
+- **Configured locally**: for devices without an administrator-distributed configuration, open **Help \> Troubleshooting \> Enable Developer Mode**, which restarts the app with a **Developer** menu. Then open **Developer \> Configure Third-Party Inference** and enter your gateway base URL
 
 With the gateway configuration active, the environment selector doesn’t offer Anthropic-hosted cloud environments, and [Remote Control](../02-Claude-Code-CLI/remote-control.md) is unavailable. With a gateway configuration, SSH sessions require Claude Desktop v1.40609.0 or later. Before you connect, check the allowlist and the gateway’s address:
 
@@ -227,32 +232,28 @@ See [SSH remote sessions in Claude Desktop on 3P](https://claude.com/docs/third-
 
 ### [](#github-actions)GitHub Actions
 
-[Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md) reads `ANTHROPIC_BASE_URL` and `ANTHROPIC_CUSTOM_HEADERS` from the workflow’s `env` block. Pass the credential as the action’s `anthropic_api_key` input; the action sets it as `ANTHROPIC_API_KEY`, so it reaches the gateway in the `x-api-key` header. For an `x-api-key` gateway, set the base URL in `env` and pass the gateway key as the input:
+[Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md) reads `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, and `ANTHROPIC_CUSTOM_HEADERS` from environment variables. To route the action through your gateway, set the base URL and credential in an `env` block on the action’s step. Remove the `anthropic_api_key` input from the action’s step, because the input overrides the `ANTHROPIC_API_KEY` variable. If that leaves the step with no inputs, remove its `with` key too. For an `x-api-key` gateway, set the base URL and the gateway key:
 
 ```python
-env:
-  ANTHROPIC_BASE_URL: https://llm-gateway.example.com
-
 steps:
   - uses: anthropics/claude-code-action@v1
-    with:
-      anthropic_api_key: ${{ secrets.GATEWAY_API_KEY }}
+    env:
+      ANTHROPIC_BASE_URL: https://llm-gateway.example.com
+      ANTHROPIC_API_KEY: ${{ secrets.GATEWAY_API_KEY }}
 ```
 
-For a bearer-token gateway, pass the same secret twice: as the `anthropic_api_key` input and as `ANTHROPIC_AUTH_TOKEN` in the workflow `env` block. The action requires `anthropic_api_key`, `CLAUDE_CODE_OAUTH_TOKEN`, or workload identity federation before it launches Claude Code, and it doesn’t read `ANTHROPIC_AUTH_TOKEN`, so the input is there only to satisfy that launch check. The env variable is what puts the key in the `Authorization` header the gateway reads; the copy in `x-api-key` is ignored:
+For a bearer-token gateway, set both the `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` variables to the gateway key:
 
 ```python
-env:
-  ANTHROPIC_BASE_URL: https://llm-gateway.example.com
-  ANTHROPIC_AUTH_TOKEN: ${{ secrets.GATEWAY_API_KEY }}
-
 steps:
   - uses: anthropics/claude-code-action@v1
-    with:
-      anthropic_api_key: ${{ secrets.GATEWAY_API_KEY }}
+    env:
+      ANTHROPIC_BASE_URL: https://llm-gateway.example.com
+      ANTHROPIC_API_KEY: ${{ secrets.GATEWAY_API_KEY }}
+      ANTHROPIC_AUTH_TOKEN: ${{ secrets.GATEWAY_API_KEY }}
 ```
 
-For the action’s other authentication options, including `CLAUDE_CODE_OAUTH_TOKEN` and workload identity federation, see [Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md) and the action’s [README](https://github.com/anthropics/claude-code-action#readme).
+With a bearer-token gateway, Claude Code sends the `ANTHROPIC_AUTH_TOKEN` value in the `Authorization` header. Keep the `ANTHROPIC_API_KEY` variable to pass the credential check that the action runs before it starts Claude Code. For the action’s other authentication options, including `CLAUDE_CODE_OAUTH_TOKEN` and workload identity federation, see [Claude Code GitHub Actions](../02-Claude-Code-CLI/github-actions.md) and the action’s [README](https://github.com/anthropics/claude-code-action#readme).
 
 ### [](#agent-sdk)Agent SDK
 
@@ -512,7 +513,7 @@ These are the most common errors when running Claude Code through a gateway, wit
 
 | Error | Cause | Fix |
 |:---|:---|:---|
-| A startup warning naming two credential sources and ending in `auth may not work as expected`. Older versions show `Auth conflict: Both a token (SOURCE) and an API key (SOURCE) are set` instead. | A gateway credential and a saved login are both active | Unset the variable to use the saved login, or run `/logout` to use the gateway credential |
+| A startup warning naming two credential sources and ending in `auth may not work as expected`. Older versions show `Auth conflict: Both a token (SOURCE) and an API key (SOURCE) are set` instead. | Two credential sources are set | Follow the step that the warning lists for the credential you want to use |
 | `401` errors naming an invalid or unrecognized token | The credential isn’t one the gateway issued, or it’s in a header the gateway doesn’t read | Confirm the variable matches your credential kind in the [credential table](#set-the-credential-variable), and regenerate the key at the gateway if it was revoked |
 | `Your apiKeyHelper script is failing`, or `apiKeyHelper failed:` on stderr in non-interactive mode | The command in the [`apiKeyHelper`](../02-Claude-Code-CLI/settings-reference.md#apikeyhelper) setting didn’t produce a usable key, so requests carry a placeholder key | Run the command directly to see why it fails, and re-authenticate with your credential provider if it reports an expired session; see [the error reference](../02-Claude-Code-CLI/errors.md#your-apikeyhelper-script-is-failing) |
 | `Connection refused — a firewall or proxy may be blocking it (ConnectionRefused)` when nothing answers at the address, or `Can't reach the API server — check your internet or DNS (ENOTFOUND)` when the hostname doesn’t resolve, often after a silent pause while Claude Code [retries with backoff](../02-Claude-Code-CLI/errors.md#automatic-retries). The code in parentheses varies; [Unable to connect to API](../02-Claude-Code-CLI/errors.md#unable-to-connect-to-api) covers the code spellings and the earlier wording | Nothing answered at the base URL: the address is wrong, or a VPN or firewall blocks the path to the gateway | Run the [curl test above](#verify-the-connection), which fails immediately with the same cause, and confirm the URL and network path with your gateway team |

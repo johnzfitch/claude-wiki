@@ -2,8 +2,8 @@
 title: "Claude apps gateway spend limits - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:26:39Z"
-last_modified: "Fri, 18 Dec 2026 06:23:38 GMT"
+fetched_at: "2026-12-22T06:27:45Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 
@@ -83,13 +83,19 @@ Send one of:
 
 ## [](#how-enforcement-works)How enforcement works
 
-When a developer is over any cap, their `/v1/messages` requests fail with a `429`, `error.type: billing_error`, and the header `x-should-retry: false`. For a cap above `"0"`, the message gives the UTC date that cap resets. If you set [`admin.blocked_message`](claude-apps-gateway-config.md#admin), the gateway appends it, as in this example:
+When a developer is over any cap, their `/v1/messages` requests fail with:
+
+- **Status**: `429`
+- **Error type**: `billing_error`
+- **Header**: `x-should-retry: false`
+
+Caps reset at 00:00 UTC. Weekly caps reset on Monday, and monthly caps on the first of the month. For a cap above `"0"`, the message gives the UTC date that cap resets. If you set [`admin.blocked_message`](claude-apps-gateway-config.md#admin), the gateway appends it, as in this example:
 
 ```python
 spend limit reached · resets Dec 1 · request an increase at https://go.example.com/claude-limits
 ```
 
-For a `"0"` cap, which a reset doesn’t lift, the message has no date. When a developer exceeds several caps at once, the message describes the cap that resets last. The response also carries a `retry-after` header with the seconds until that cap’s period ends. Before v2.1.319 on the gateway server, the message named the period and reset time, such as `spend limit reached (daily; resets 2026-08-08 00:00 UTC)`. Before v2.1.225, the message was `spend limit reached` with no period, reset time, or `retry-after` header. Caps reset on UTC calendar boundaries: daily at 00:00 UTC, weekly on Monday, and monthly on the first. The gateway never blocks `/v1/messages/count_tokens`, because token counting is free.
+For a `"0"` cap, which a reset doesn’t lift, the message has no date. When a developer exceeds several caps at once, the message describes the cap that resets last. The response also carries a `retry-after` header with the seconds until that cap’s period ends. Before v2.1.319 on the gateway server, the message named the period and reset time, such as `spend limit reached (daily; resets 2026-08-08 00:00 UTC)`. Before v2.1.225, the message was `spend limit reached` with no period, reset time, or `retry-after` header.
 
 ### [](#how-requests-are-priced)How requests are priced
 
@@ -100,7 +106,7 @@ After each response, a usage meter reads the token counts and adds the cost to t
 3.  List price for the [`models[].id`](claude-apps-gateway-config.md#models) you mapped to that upstream ID, for upstream strings that carry no model name, such as an Amazon Bedrock application-inference-profile ARN or a Microsoft Foundry deployment name. Requires v2.1.218 or later.
 4.  The unknown-model tier of \$5/\$25 per million input/output tokens, so an ID the meter can’t place is never free. The gateway warns at boot and once per ID at runtime when it uses this tier.
 
-Whichever rate applies, the meter then multiplies the amount by [`pricing.multiplier`](claude-apps-gateway-config.md#pricing), default `1`. Requires a gateway server running Claude Code v2.1.227 or later. When a stream ends without the upstream’s final usage frame, the meter bills a floor estimate of about four characters per output token for text already sent to the client.
+Whichever rate applies, the meter then multiplies the amount by [`pricing.multiplier`](claude-apps-gateway-config.md#pricing), default `1`. Requires a gateway server running Claude Code v2.1.227 or later. When a streamed response ends without the upstream’s final token counts, the meter estimates the output at about four characters per token.
 
 #### [](#long-prompt-rates)Long-prompt rates
 

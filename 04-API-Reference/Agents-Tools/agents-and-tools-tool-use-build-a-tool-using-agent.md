@@ -2,21 +2,15 @@
 title: "Tutorial: Build a tool-using agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:36Z"
+fetched_at: "2026-12-22T06:27:28Z"
 tags: ["agents", "api", "sdk"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Tutorial: Build a tool-using agent
 
-Copy page
-
-
-
 A guided walkthrough from a single tool call to a production-ready agentic loop.
-
-Copy page
-
-
 
 This tutorial builds a calendar-management agent in five concentric rings. Each ring is a complete, runnable program that adds exactly one concept to the ring before it. By the end you will have written the agentic loop by hand and then replaced it with the tool runner SDK abstraction.
 
@@ -49,6 +43,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -98,7 +96,7 @@ tools = [
 # Send the user's request along with the tool definition. Claude determines
 # whether to call the tool based on the request and the tool description.
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -128,7 +126,7 @@ result = {"event_id": "evt_123", "status": "created"}
 # its tool_use_id must match the ID from the earlier tool_use block. The
 # assistant's previous response is included so Claude has the full history.
 followup = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -198,6 +196,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -258,7 +260,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -286,7 +288,7 @@ while response.stop_reason == "tool_use":
     )
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -332,6 +334,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -407,7 +413,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     messages=messages,
@@ -432,7 +438,7 @@ while response.stop_reason == "tool_use":
     messages.append({"role": "user", "content": tool_results})
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         messages=messages,
@@ -475,6 +481,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -553,7 +563,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     messages=messages,
@@ -587,7 +597,7 @@ while response.stop_reason == "tool_use":
     messages.append({"role": "user", "content": tool_results})
 
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=tools,
         messages=messages,
@@ -632,6 +642,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -683,7 +697,7 @@ def list_calendar_events(date: str) -> str:
 
 
 final_message = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[create_calendar_event, list_calendar_events],
     messages=[
@@ -728,3 +742,5 @@ The full SDK abstraction reference.
 [Troubleshooting](agents-and-tools-tool-use-troubleshooting-tool-use.md)
 
 Fix common tool-use errors.
+
+[PreviousHow tool use works](agents-and-tools-tool-use-how-tool-use-works.md)[NextTroubleshooting tool use](agents-and-tools-tool-use-troubleshooting-tool-use.md)

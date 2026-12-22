@@ -2,21 +2,21 @@
 title: "Handle tool calls - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:31Z"
+fetched_at: "2026-12-22T06:28:17Z"
 tags: ["api", "cli"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Handle tool calls
-
-Copy page
-
-
 
 Parse tool_use blocks, format tool_result responses, and handle errors with is_error.
 
-Copy page
+`tool_use`get_weather
 
-
+Your app runs it
+
+`tool_result`**
 
 When Claude’s response contains `tool_use` blocks, your code runs each tool and sends back `tool_result` blocks, including any errors. Write this code yourself when you need custom control over tool execution. Otherwise, use the SDK’s [tool runner](agents-and-tools-tool-use-tool-runner.md), which runs the tools and sends the results for you.
 
@@ -41,7 +41,7 @@ JSON
 ```python
 {
   "id": "msg_01Aq9w938a90dw8q",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "tool_use",
   "role": "assistant",
   "content": [
@@ -59,7 +59,7 @@ JSON
 }
 ```
 
-When you receive a tool use response for a client tool, follow these steps:
+When you receive a tool use response for a client tool and its stop reason is `tool_use`, follow these steps:
 
 1.  For each `tool_use` block, run the tool that the block names, passing in its `input`.
 2.  In a new request, keep the earlier messages and add the response’s `content` unchanged as an `assistant` message.
@@ -294,7 +294,7 @@ Claude can then call the tool again with the missing information filled in.
 
 
 
-To eliminate invalid tool calls entirely, use [strict tool use](agents-and-tools-tool-use-strict-tool-use.md) with `strict: true` on your tool definitions. This guarantees that tool inputs always match your schema exactly, preventing missing parameters and type mismatches.
+To have tool inputs follow your schema, use [strict tool use](agents-and-tools-tool-use-strict-tool-use.md) with `strict: true` on your tool definitions.
 
 ### Server tool errors
 
@@ -321,3 +321,5 @@ Let the SDK manage the `tool_use` loop, result formatting, and retries for you.
 [Define tools](agents-and-tools-tool-use-implement-tool-use.md)
 
 Write schemas and descriptions that steer Claude toward the right tool.
+
+[PreviousDefine tools](agents-and-tools-tool-use-implement-tool-use.md)[NextParallel tool use](agents-and-tools-tool-use-parallel-tool-use.md)

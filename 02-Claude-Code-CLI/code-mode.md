@@ -2,8 +2,8 @@
 title: "Run tool calls from code with Code Mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:15Z"
-last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
+fetched_at: "2026-12-22T06:27:04Z"
+last_modified: "Tue, 22 Dec 2026 06:16:55 GMT"
 tags: ["claude-code"]
 ---
 
@@ -95,7 +95,7 @@ Before you turn on Code Mode, check that you can accept these limits:
 - **Version**: Claude Code v2.1.323 or later, on either [release channel](../01-Getting-Started/setup.md#configure-release-channel). An older version starts without Code Mode, with or without the reason `it isn't open to your account yet`
 - **Account or provider**: a Claude subscription, a Console account, or a [cloud provider](feature-availability.md#availability-by-model-provider) such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. With a cloud provider, you need v2.1.331 or later. You can’t use Code Mode through a [gateway](../13-Enterprise-Admin/gateways.md) or with Claude for Government. If you reach a cloud provider with an [Enterprise Admin Console sign-in](authentication.md#log-in-to-claude-code), you need Agent Platform, or Amazon Bedrock without the [Mantle endpoint](amazon-bedrock.md#use-the-mantle-endpoint)
 - **Organization**: your organization doesn’t use the [HIPAA configuration](hipaa-setup.md)
-- **Model**: Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, or Fable 5.2. If you select the model by a deployment name or an application inference profile, ask whoever manages that name whether it points to one of these models
+- **Model**: Claude Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, or a later model. If you select the model by a deployment name or an application inference profile, ask whoever manages that name whether it points to one of these models
 - **Surface**: an interactive `claude` session in a terminal. Code Mode doesn’t work with the VS Code panel, the Desktop app, or cloud sessions
 - **Agent teams**: to use Code Mode with [agent teams](../09-Agents-Patterns/agent-teams.md) on, you need v2.1.326 or later. Teammates run in Code Mode in the default [in-process display mode](../09-Agents-Patterns/agent-teams.md#choose-a-display-mode), and start without it in split panes
 - **Mods**: to use Code Mode with a [mod](../08-Plugins-Skills/plugins-mods-overview.md) that hooks tool calls, you need v2.1.327 or later. If you’re on the `stable` channel and an update doesn’t reach that version, [switch to `latest`](../01-Getting-Started/setup.md#configure-release-channel)

@@ -2,31 +2,15 @@
 title: "Increase output consistency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-14T06:31:19Z"
+fetched_at: "2026-12-22T06:28:13Z"
 tags: ["api", "prompting"]
 ---
 
 # Increase output consistency
 
-Copy page
-
-
-
 Make Claude’s outputs more consistent by specifying exact formats, prefilling responses, constraining with examples, and grounding answers in retrieval.
 
-Copy page
-
-
-
-
-
-**For guaranteed JSON schema conformance**
-
-If you need Claude to always output valid JSON that conforms to a specific schema, use [Structured Outputs](../Guides/build-with-claude-structured-outputs.md) instead of the prompt engineering techniques below. Structured outputs provide guaranteed schema compliance and are specifically designed for this use case.
-
-The techniques below are useful for general output consistency or when you need flexibility beyond strict JSON schemas.
-
-Here’s how to make Claude’s responses more consistent:
+Use these prompting techniques to make Claude’s responses more consistent. For JSON that follows a schema, use [structured outputs](../Guides/build-with-claude-structured-outputs.md) instead, unless you need more flexibility than a schema allows.
 
 ## Specify the output format you want
 
@@ -402,3 +386,5 @@ As AcmeBot, you should handle situations along these guidelines:
     - If questioned on best practices: "Per ISO/IEC 25010, we prioritize..."
     - If unclear on a doc: "To ensure accuracy, please clarify section 3.2..."
 ```
+
+[PreviousReduce hallucinations](test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md)[NextMitigate jailbreaks](test-and-evaluate-strengthen-guardrails-mitigate-jailbreaks.md)

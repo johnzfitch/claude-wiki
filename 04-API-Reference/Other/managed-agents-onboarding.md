@@ -2,35 +2,44 @@
 title: "Build in Console - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/onboarding"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:59Z"
+fetched_at: "2026-12-22T06:28:02Z"
 tags: ["agents", "api", "testing"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Build in Console
-
-Copy page
-
-
 
 Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API.
 
-Copy page
+Console
 
-
+Test**
 
-Console agent builder
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 The [Claude Console](https://platform.claude.com/workspaces/default/agents/create) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
 
@@ -74,6 +83,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -88,10 +101,7 @@ session = client.beta.sessions.create(
 
 ## Availability
 
-Console agent builder
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Console agent builder are the same across all supported platforms.
@@ -99,49 +109,46 @@ Availability requirements for Console agent builder are the same across all supp
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousRisks and boundaries](managed-agents-secure-deployment-risks.md)[NextMigration](managed-agents-migration.md)

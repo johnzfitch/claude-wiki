@@ -2,7 +2,7 @@
 title: "Manage project visibility and sharing | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519189"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:28:04Z"
+fetched_at: "2026-12-22T06:29:04Z"
 tags: ["claude-ai"]
 ---
 

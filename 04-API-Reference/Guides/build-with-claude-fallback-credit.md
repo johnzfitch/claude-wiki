@@ -2,87 +2,80 @@
 title: "Fallback credit - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fallback-credit"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:44Z"
+fetched_at: "2026-12-22T06:26:59Z"
 tags: ["api"]
 ---
 
+**Fallback credit is in beta**Send the `fallback-credit-2026-07-01` beta on the first request and on the retry.
+
+1.  [Build](../Other/home.md)
+2.  [Refusals and fallback](build-with-claude-refusals-and-fallback.md)
+
 # Fallback credit
 
-Copy page
+Retry a refused request on another model without paying to cache the conversation twice.
 
-
+Cache write, first modelBilled
 
-Avoid paying the prompt-cache cost twice when you retry a refused request on another model.
+Cache write, retryCredited
 
-Copy page
+Pay for the cache write once
 
-
+Feature of  
+- [Classifier refusals](build-with-claude-refusals-and-fallback.md)
 
-Fallback credit
-
+Status  
 Beta
 
-- Feature of [Classifier refusals](build-with-claude-refusals-and-fallback.md)
-- [Models](#feature-availability) 
-  - Claude Fable 5.2Includes Mythos
-  - Claude Opus 5.5
-  - Claude Sonnet 5.5
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Beta header](#feature-availability) 
-  - Varies; see details
+Models  
+- Claude Fable 5.2Includes Mythos
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- [Some other models](#feature-availability)
 
-Prompt caches are per-model. When a model declines a request and you retry on another model, the conversation prefix already cached for the first model must be written into the new model’s cache in full. Cache writes cost more than cache reads. Fallback credit removes that extra cost. The refusal carries a credit token, you echo the token on the retry, and the retry is billed as though the conversation had been on the new model from the start.
+APIs  
+- Messages API
+- Managed Agents
 
-You need this page only when you build the retry yourself: over raw HTTP or with custom retry logic. [Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback) and [client-side fallback with the SDK middleware](build-with-claude-refusals-and-fallback.md#client-side-fallback) apply fallback credit automatically. If you use either, skip this page.
+Platforms  
+- All platforms
 
-[Refusals and fallback](build-with-claude-refusals-and-fallback.md) covers detecting refusals and choosing a fallback approach. [Prompt caching](build-with-claude-prompt-caching.md) explains cache reads and cache writes if those terms are new.
+Header  
+- [Varies](#feature-availability)
 
-## The basic flow
+[Availability details](#feature-availability)[Details](#feature-availability)
 
-1.  1
+/claude-api redeem fallback credit in this project's refusal retries, as this page⁠ describes
 
-    ### Opt in with the beta header
+claude.ai/codeWeb
 
-    Send the request that might be refused with the `anthropic-beta: fallback-credit-2026-07-01` header. The `server-side-fallback-2026-07-01` header also grants the same fields, except on Claude Models on Google Cloud (Google managed) and Amazon Bedrock, which return a 400 error for that header. The `fallback-credit-2026-06-01` header is accepted and grants the same fields.
+
 
-2.  2
+Fallback credit lowers the cost of retrying a refused request on another model. The refusal returns a token, and a retry that sends it is billed as if the conversation had been on that model from the start. The token can also let the second model finish a partial answer.
 
-    ### Read two fields from the refusal
+## When to use fallback credit
 
-    On a refusal, `stop_details` includes two fields:
+Use fallback credit when you:
 
-    - **`fallback_credit_token`:** an opaque string that represents the credit
-    - **`fallback_has_prefill_claim`:** a boolean that tells you which retry body shape to use
+- Write your own retry after a refusal
+- Cache long conversations or system prompts
+- Want the second model to continue an answer instead of starting over
 
-    Both are `null` when no credit is available for the refusal.
+Use [server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md) or [client-side fallback](build-with-claude-refusals-and-fallback-client-side-fallback.md) when you don’t need custom logic. Both apply the credit for you.
 
-3.  3
+Fallback credit is available only on the Messages API. With Managed Agents, handle the refused turn as [Refusals and fallback](build-with-claude-refusals-and-fallback.md#managed-agents) describes.
 
-    ### Build the retry
+## What fallback credit does
 
-    Start from the refused request body. Set `model` to the fallback model and add the token as the top-level `fallback_credit_token` parameter. If the request used fast mode, delete `speed` (see [With a manual retry](build-with-claude-refusals-and-fallback.md#with-a-manual-retry)). Pick the body shape from the following table.
+Each model has its own prompt cache. A retry on another model writes the conversation to that model’s cache, and writes cost more than reads. With the token, the part that the first model read from its cache is billed at the read price.
 
-4.  4
+Suppose 100,000 tokens were cached, and the fallback model’s input price is \$5 USD per million tokens. Caching them again costs \$0.625 USD without the token and \$0.05 USD with it. The refusal and the retry’s other tokens are billed as usual.
 
-    ### Send the retry with the same header
+See [Availability](#feature-availability) for the supported models.
 
-    Send the retry with the same `fallback-credit-2026-07-01` beta header. The retry needs the header to redeem the token.
+## Basic usage
 
-The `fallback_has_prefill_claim` field tells you whether the retry can continue the refused model’s partial output instead of starting over:
-
-| `fallback_has_prefill_claim` | Retry body |
-|:---|:---|
-| `true` | The body you built, plus one appended assistant message whose `content` echoes the refused response’s `content`. The retry model continues the response from where the refused model stopped, and completed server tool calls are not run again. |
-| `false` | The body you built. |
-
-## Example
-
-The following example makes a request that might be refused and redeems the credit token on a retry against Claude Opus 4.8. When a retry attempt is rejected, the example degrades through the rejection ladder: the sequence of progressively simpler retry shapes covered in [When a retry is rejected](#when-a-retry-is-rejected).
+Send the beta on both requests. On a refusal, send the same request to a [permitted fallback model](build-with-claude-refusals-and-fallback-reference-fallback-models.md#permitted-fallback-models) within 5 minutes, with the token from `stop_details`. The token is `null` when there’s nothing to credit, and the retry then goes without it.
 
 cURL
 
@@ -102,258 +95,218 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
-client = Anthropic()
-
-request = {
-    "max_tokens": 1024,
-    "messages": [{"role": "user", "content": "Hello, Claude"}],
-}
+client = anthropic.Anthropic()
+messages: list[BetaMessageParam] = [
+    {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+]
 
 
-def send(model: str, body: dict[str, object]) -> BetaMessage:
+def send(
+    model: str, messages: list[BetaMessageParam], token: str | None = None
+) -> BetaMessage:
     return client.beta.messages.create(
-        model=model, betas=["fallback-credit-2026-07-01"], **body
+        model=model,
+        max_tokens=1024,
+        cache_control={"type": "ephemeral"},
+        messages=messages,
+        fallback_credit_token=token or anthropic.omit,
+        betas=["fallback-credit-2026-07-01"],
     )
 
 
-response = send("claude-fable-5", request)
-
-if (
-    response.stop_reason == "refusal"
-    and (details := response.stop_details)
-    and (token := details.fallback_credit_token)
-):
-    exact_body = request | {"fallback_credit_token": token}
-    # Prefer the continuation shape unless the claim is False
-    if details.fallback_has_prefill_claim is not False:
-        echoed = [block.model_dump() for block in response.content]
-        match echoed:
-            case [*_, {"type": "text"} as final_block]:
-                final_block["text"] = final_block["text"].rstrip()
-        attempt = exact_body | {
-            "messages": [
-                *request["messages"],
-                {"role": "assistant", "content": echoed},
-            ]
-        }
-    else:
-        attempt = exact_body
-
-    try:
-        response = send("claude-opus-4-8", attempt)
-    except BadRequestError as error:
-        if "redemption temporarily unavailable" in error.message:
-            raise  # Transient: retry with the token within its five-minute window
-        try:
-            # Fall back to the unchanged body, still with the token
-            response = send("claude-opus-4-8", exact_body)
-        except BadRequestError as retry_error:
-            if "redemption temporarily unavailable" in retry_error.message:
-                raise  # Transient: retry with the token within its five-minute window
-            # The token itself was rejected: forfeit it and retry without.
-            response = send("claude-opus-4-8", request)
-
-print(json.dumps({"stop_reason": response.stop_reason, "model": response.model}))
+response = send("claude-opus-5-5", messages)
+details = response.stop_details
+if details and details.type == "refusal":
+    token = details.fallback_credit_token
+    response = send("claude-opus-4-8", messages, token)
+print(response.model)
 ```
 
-## Where it works
+## Continue a partial response
 
-Fallback credit is in beta on the Claude API and on some cloud platforms. For the models on each platform, see [Availability](#feature-availability).
+When `fallback_has_prefill_claim` is `true`, add the refused `content` as one assistant message at the end. The fallback model continues from there, and server tools that already ran don’t run again. Leave out tool calls that have no result, then trim the trailing whitespace.
 
-A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+Python
 
-Refusals in [batch processing](build-with-claude-batch-processing.md) don’t carry a credit token. Batch requests can’t redeem one either: only direct Messages API requests can. The API accepts a token on a batch request but ignores it.
+TypeScript
 
-The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8. For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, Claude Fable 5.1 accepts only the credit from a `"cryptanalysis"` refusal.
+C#
 
-### Looking up permitted fallback targets programmatically
+Go
 
-On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), the [Models API](../Endpoints/http-beta-models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
+Java
 
-## Checking that the credit applied
+PHP
 
-The refund is visible in the retry’s `usage`. Compared with what the same request would report without the token, `cache_creation_input_tokens` is lower, and `cache_read_input_tokens` is higher by the same amount. A shift of zero means the token was honored but there was nothing to reprice, for example because the retry model’s cache was already warm.
+Ruby
 
-## When a retry is rejected
+Rust
 
-Most retries redeem on the first attempt. When one does not, the API returns a 400 error that tells you what to try next.
+Python
 
-1.  1
+
 
-    ### Continuation rejected: remove the assistant message
+```python
+client = anthropic.Anthropic()
+messages: list[BetaMessageParam] = [
+    {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+]
 
-    If the retry that appends the assistant message is rejected with a 400 error, resend it without that message, still with the token. The rest of this page calls this the unchanged body.
 
-2.  2
+def send(
+    model: str, messages: list[BetaMessageParam], token: str | None = None
+) -> BetaMessage:
+    return client.beta.messages.create(
+        model=model,
+        max_tokens=1024,
+        cache_control={"type": "ephemeral"},
+        messages=messages,
+        fallback_credit_token=token or anthropic.omit,
+        betas=["fallback-credit-2026-07-01"],
+    )
 
-    ### Token rejected: drop the token
 
-    If the unchanged body is also rejected with a 400 error whose message names `fallback_credit_token`, retry without the token. The credit is forfeited, but the retry itself goes through.
+def continuation(content: list[BetaContentBlock]) -> BetaMessageParam:
+    blocks = [block for block in content if block.type != "tool_use"]
+    if blocks and blocks[-1].type == "text":
+        blocks[-1] = blocks[-1].model_copy(update={"text": blocks[-1].text.rstrip()})
+    return {"role": "assistant", "content": blocks}
 
-
 
-If the refused request ran server tools, a tokenless retry re-runs and re-bills those tools. In that case, surface the 400 error to your caller instead of falling through to a tokenless retry.
+response = send("claude-opus-5-5", messages)
+details = response.stop_details
+if details and details.type == "refusal":
+    token = details.fallback_credit_token
+    if details.fallback_has_prefill_claim:
+        messages = [*messages, continuation(response.content)]
+    response = send("claude-opus-4-8", messages, token)
+print(response.model)
+```
 
-### If the error says ‘redemption temporarily unavailable’
+## Check that the credit applied
 
-This rejection is transient, not a verdict on your retry shape. Retry the same request, with the same token, within the token’s 5-minute window. Do not move to the next step of the ladder.
+Read `usage.fallback_credit` on the retry. When it’s `redeemed`, the credited tokens have moved from `cache_creation_input_tokens` to `cache_read_input_tokens`.
+
+Response
+
+
+
+```python
+{
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 100000,
+    "output_tokens": 264,
+    "fallback_credit": { "status": { "type": "redeemed" } }
+  }
+}
+```
+
+## Serve the retry when the token fails
+
+A token that fails returns a 400 error by default. To get the answer at the normal price instead, send `{"token": token, "mode": "best_effort"}` in place of the string. [Redemption modes](build-with-claude-fallback-credit-redemption.md#redemption-modes) compares the two. To handle the error in your own code, follow [Recovering from a rejected fallback credit retry](build-with-claude-refusals-and-fallback-examples-recovering-from-a-rejected-fallback.md).
+
+## Considerations
+
+- **Matching request:** The retry must repeat the prompt, tools, and thinking blocks exactly. [Fields that must match](build-with-claude-fallback-credit-redemption.md#fields-that-must-match) lists what can change.
+- **Server tools:** After server tools have run, the token works only when you continue the response. A retry without it runs and bills those tools again.
+- **Cost:** The credit covers only what was read from the cache. [Fallback credit pricing](build-with-claude-fallback-credit-pricing.md) has the details.
+- **Conflicts:** The retry can’t set `fallbacks`, and [batch processing](build-with-claude-batch-processing.md) neither returns nor redeems tokens.
+
+## More on fallback credit
+
+[Fallback credit pricing](build-with-claude-fallback-credit-pricing.md)
+
+What the credit takes off a retry’s bill, and where the response shows it.
+
+
+
+[Fallback credit troubleshooting](build-with-claude-fallback-credit-troubleshooting.md)
+
+Fixes for a missing token, a credit that didn’t apply, and each error that a retry can return.
 
 ## Reference
 
-The following sections cover edge cases and the complete redemption rules. Most integrations do not need them.
+
 
-### Fields that must match the refused request
+[Fallback credit redemption](build-with-claude-fallback-credit-redemption.md)
 
-Redemption compares the retry against the refused request. Every field that shapes the prompt must match exactly. Fields that do not shape the prompt may change on the retry.
+When a refusal has a credit token, what a retry must match, and how each mode and platform handles it.
 
-| Rule | Fields |
-|:---|:---|
-| Must match exactly | `system`, `messages`, `tools`, `tool_choice`, `thinking`, and `cache_control`, plus `output_config`, `mcp_servers`, `context_management`, and `container` when you use them |
-| May change on the retry | `model`, `max_tokens`, `stop_sequences`, `stream`, `metadata`, and `service_tier` |
-| May be deleted, not added | `speed`: delete it to run at standard speed. `"fast"` can stay only where the retry model has fast mode. [With the SDK middleware](build-with-claude-refusals-and-fallback.md#with-the-sdk-middleware), set `speed` to null on each fallback entry instead. |
+## Examples
 
-The continuation shape (`fallback_has_prefill_claim: true`) is the one exception to the `messages` match: it adds exactly one assistant message at the end of `messages`.
+
 
-Do not strip `thinking` or `redacted_thinking` blocks from earlier turns on the retry, even though a plain retry without a token usually strips them. The body must match the refused request, and the server handles those blocks itself.
+[Recovering from a rejected fallback credit retry](build-with-claude-refusals-and-fallback-examples-recovering-from-a-rejected-fallback.md)
 
-### Beta headers must match too
+Step down through simpler retries when the API rejects a credit token, without running server tools twice.
 
-Send the same `anthropic-beta` headers on the retry as on the refused request. A beta header present on one of the two requests but not the other can fail the match even when the bodies are identical. The resulting 400 error carries the same `request body ... does not match` message as a body difference. A header difference is therefore easy to misread as a body problem. Apart from the three kinds that follow, do not add or drop beta headers based on which model the request targets.
-
-Three kinds of header are exempt from the match:
-
-- **`server-side-fallback-*`:** a retry must drop the `fallbacks` parameter, and dropping this header along with it does not cause a mismatch.
-- **`fallback-credit-*`:** keep this header on both requests. The retry needs it to redeem the token.
-- **`fast-mode-2026-02-01`:** on the Claude API, a retry can add or drop this header. On Claude Models on Google Cloud (Google managed), a retry must leave it out.
-
-
-
-On models that include the 1M token context window by default, such as Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Sonnet 5, the `context-1m-2025-08-07` beta header has no effect. To keep the two requests identical, omit that header on both rather than sending it on one and not the other.
-
-### When fallback_has_prefill_claim is absent
-
-The field has no value only when the token has none either, so while you hold a token the field has a value, except on Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, where it can still be absent while their support for the field rolls out. In that case, treat the retry shape as unknown rather than as `False`. Try the appended-assistant-message shape first, and rely on the rejection handling in [When a retry is rejected](#when-a-retry-is-rejected), which falls back to the unchanged body.
-
-### Echoing the refused response’s content
-
-When a refusal’s token supports the continuation shape, the response `content` carries only the model’s own output, and the refusal explanation is delivered in `stop_details.explanation`. You can therefore echo `content` into the appended assistant message as-is.
-
-Two adjustments might still be needed before sending:
-
-- If the final block you send is a `text` block, strip its trailing whitespace.
-- Omit any client-side `tool_use` block that has no matching `tool_result`.
-
-If the echoed content includes a `fallback` block from an earlier [server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback), keep the block exactly where it appeared. It is accepted on any request without a beta header. The API uses its position to validate the thinking blocks around it, so a request that echoes thinking blocks from both sides of that boundary is rejected if the block is omitted or moved.
-
-### Token scope and lifetime
-
-The token redeems only from the organization and workspace that received the refusal, including on Microsoft Foundry. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, which do not have workspaces, the token is bound to the platform’s caller identity instead.
-
-The token expires 5 minutes after the refusal. After that, send the retry without it. The token is also stateless: the server stores nothing about it, and there is no endpoint to inspect or revoke it.
-
-### When a token cannot be redeemed by either shape
-
-When the refusal arrived after server tools had already run within the request, the token redeems only by continuing the partial response. That restriction is what prevents the completed tool calls from running, and billing, again.
-
-One combination can therefore leave the token unredeemable by either shape, when both of the following are true:
-
-- The request used `output_config.format` or a `tool_choice` that forces tool use. Either one rules out the appended-assistant-message shape.
-- The refusal arrived after server tools had run. That rules out the unchanged body.
-
-If the unchanged-body retry is rejected with a 400 error saying the token must be redeemed by continuing the partial response, discard the token. A retry without it goes through, but it re-runs and re-bills the completed server tools. Surface the cost or the error to your caller rather than retrying silently.
-
-## Next steps
-
-
-
-[Refusals and fallback](build-with-claude-refusals-and-fallback.md)
-
-Detect refusals and choose between server-side fallback, the SDK middleware, and a manual retry.
+## Related topics
 
 
 
 [Prompt caching](build-with-claude-prompt-caching.md)
 
-How cache reads and cache writes are billed.
-
-
-
-[Stop reasons and fallback](build-with-claude-handling-stop-reasons.md)
-
-Every `stop_reason` value and how to handle it.
-
-
-
-[SDK middleware](build-with-claude-refusals-and-fallback.md#client-side-fallback)
-
-The SDK helper that applies fallback credit automatically.
+Reuse the start of a prompt across requests, so that repeated content costs less and responses start sooner.
 
 ## Availability
 
-Fallback credit
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01`, `server-side-fallback-2026-07-01`, `fallback-credit-2026-06-01`, or `server-side-fallback-2026-06-01`
 
-fallback-credit-2026-07-01
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
 
-,
-
-server-side-fallback-2026-07-01
-
-, or
-
-fallback-credit-2026-06-01
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta headers  
-Requires either
-
-fallback-credit-2026-07-01
-
-or
-
-fallback-credit-2026-06-01
+Requires either `fallback-credit-2026-07-01` or `fallback-credit-2026-06-01`
 
 Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
 Note  
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
@@ -361,22 +314,18 @@ On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token 
 Amazon Bedrock (bedrock-runtime)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01` or `fallback-credit-2026-06-01`
 
-fallback-credit-2026-07-01
-
-or
-
-fallback-credit-2026-06-01
-
-Model  
-- Claude Fable 5.2
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
 
 Note  
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
@@ -384,82 +333,73 @@ On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01`, `server-side-fallback-2026-07-01`, `fallback-credit-2026-06-01`, or `server-side-fallback-2026-06-01`
 
-fallback-credit-2026-07-01
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
 
-,
-
-server-side-fallback-2026-07-01
-
-, or
-
-fallback-credit-2026-06-01
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01`, `server-side-fallback-2026-07-01`, `fallback-credit-2026-06-01`, or `server-side-fallback-2026-06-01`
 
-fallback-credit-2026-07-01
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
 
-,
-
-server-side-fallback-2026-07-01
-
-, or
-
-fallback-credit-2026-06-01
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01` or `fallback-credit-2026-06-01`
 
-fallback-credit-2026-07-01
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
 
-or
-
-fallback-credit-2026-06-01
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
 Note  
 On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
@@ -467,51 +407,42 @@ On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01`, `server-side-fallback-2026-07-01`, `fallback-credit-2026-06-01`, or `server-side-fallback-2026-06-01`
 
-fallback-credit-2026-07-01
+Latest models  
+- Claude Sonnet 5.6
 
-,
-
-server-side-fallback-2026-07-01
-
-, or
-
-fallback-credit-2026-06-01
-
-Models  
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+Additional models  
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta headers  
-Requires either
+Requires either `fallback-credit-2026-07-01`, `server-side-fallback-2026-07-01`, `fallback-credit-2026-06-01`, or `server-side-fallback-2026-06-01`
 
-fallback-credit-2026-07-01
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
 
-,
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5
+- Claude Sonnet 5.5
 
-server-side-fallback-2026-07-01
-
-, or
-
-fallback-credit-2026-06-01
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5
-- Claude Sonnet 5.5
+[PreviousClient-side fallback](build-with-claude-refusals-and-fallback-client-side-fallback.md)[NextRefusals and fallback examples](build-with-claude-refusals-and-fallback-examples.md)

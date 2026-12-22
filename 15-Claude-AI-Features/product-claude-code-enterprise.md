@@ -2,7 +2,7 @@
 title: "Claude Code for Enterprise | The AI coding agent for businesses"
 source_url: "https://www.claude.com/product/claude-code/enterprise"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:26:55Z"
+fetched_at: "2026-12-22T06:26:28Z"
 tags: ["agents", "claude-ai", "claude-code", "enterprise"]
 ---
 
@@ -201,7 +201,7 @@ Permissions, sandboxing (macOS, Linux and WSL2), and deny rules can be enforced 
 - [Managed settings](../02-Claude-Code-CLI/permissions.md)
 
   (opens in new tab)
-- [Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)
+- [Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)
 
   (opens in new tab)
 - [Trust center](https://trust.anthropic.com/)
@@ -212,7 +212,7 @@ Permissions, sandboxing (macOS, Linux and WSL2), and deny rules can be enforced 
 
 Current Claude models are trained to decline destructive actions and are tested before release.
 
-- [Claude Opus 5.5](https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude%20Opus%205.5%20System%20Card.pdf)
+- [Claude Opus 5.6](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
 
   (opens in new tab)
 - [Petri, our open-source audit tool](../19-Reference/petri-open-source-auditing.md)
@@ -292,9 +292,9 @@ All Team plan features, plus:
 - Custom data retention controls
 - Network-level access control and IP allowlisting
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Price and plans are subject to change at Anthropic's discretion.
 
 Trusted by engineering teams at leading global organizations
 

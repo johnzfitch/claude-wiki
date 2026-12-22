@@ -2,21 +2,15 @@
 title: "Java SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/java"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:56Z"
+fetched_at: "2026-12-22T06:28:07Z"
 tags: ["api", "cli", "sdk"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # Java SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic Java SDK with builder patterns and async support
-
-Copy page
-
-
 
 The Anthropic Java SDK provides convenient access to the Claude API from applications written in Java. It uses the builder pattern for creating requests and supports both synchronous and asynchronous operations.
 
@@ -26,14 +20,14 @@ This page covers what’s specific to the Java SDK. To use Claude’s features, 
 
 ## Installation
 
-Gradle
+GradleGradle
 
-Maven
+MavenMaven
 
 Gradle
 
 ```python
-implementation("com.anthropic:anthropic-java:3.21.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
 ```
 
 
@@ -44,7 +38,7 @@ Maven
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.21.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -54,15 +48,15 @@ Maven
 
 Cloud platform integrations and the client-side MCP helpers ship as separate add-on artifacts. Install an add-on alongside `anthropic-java`, which provides `AnthropicOkHttpClient`. Use the same version for both. This example adds the client-side MCP helpers:
 
-Gradle
+GradleGradle
 
-Maven
+MavenMaven
 
 Gradle
 
 ```python
-implementation("com.anthropic:anthropic-java:3.21.0")
-implementation("com.anthropic:anthropic-java-mcp:3.21.0")
+implementation("com.anthropic:anthropic-java:3.26.0")
+implementation("com.anthropic:anthropic-java-mcp:3.26.0")
 ```
 
 
@@ -73,12 +67,12 @@ Maven
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java</artifactId>
-    <version>3.21.0</version>
+    <version>3.26.0</version>
 </dependency>
 <dependency>
     <groupId>com.anthropic</groupId>
     <artifactId>anthropic-java-mcp</artifactId>
-    <version>3.21.0</version>
+    <version>3.26.0</version>
 </dependency>
 ```
 
@@ -110,7 +104,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .build();
 
 Message message = client.messages().create(params);
@@ -225,7 +219,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .build();
 
 CompletableFuture<Message> message = client.async().messages().create(params);
@@ -248,7 +242,7 @@ AnthropicClientAsync client = AnthropicOkHttpClientAsync.fromEnv();
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .build();
 
 CompletableFuture<Message> message = client.messages().create(params);
@@ -442,13 +436,13 @@ A `BetaMessageAccumulator` is also available for the accumulation of a `BetaMess
 
 ## Structured outputs
 
-For complete structured outputs documentation including Java examples, see [Structured outputs](../Guides/build-with-claude-structured-outputs.md).
+For a first example, see [Structured outputs](../Guides/build-with-claude-structured-outputs.md). For more options, see [Java SDK helpers](../Guides/build-with-claude-structured-outputs-sdk-helpers.md#java).
 
 ## Tool use
 
 [Tool use with Claude](../Agents-Tools/agents-and-tools-tool-use-overview.md) lets you integrate external tools and functions directly into the AI model’s responses. Instead of producing plain text, the model can output instructions (with parameters) for calling a tool or function when appropriate. You define JSON schemas for tools, and the model uses the schemas to determine when and how to use these tools.
 
-The tool use feature supports a “strict” mode that guarantees that the JSON output from the AI model conforms to the JSON schema you provide in the input parameters.
+The tool use feature supports a “strict” mode that makes the JSON output from the AI model follow the JSON schema you provide in the input parameters.
 
 The SDK can derive a tool and its parameters automatically from the structure of an arbitrary Java class: the class’s name (converted to snake case) provides the tool name, and the class’s fields define the tool’s parameters.
 
@@ -529,7 +523,7 @@ import java.util.List;
 AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
 MessageCreateParams.Builder createParamsBuilder = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(2048)
     .addTool(GetWeather.class)
     .addUserMessage("What's the temperature in New York?");
@@ -585,7 +579,7 @@ To use a different name, annotate the class with `@JsonTypeName`. The SDK uses t
 
 ### Local tool JSON schema validation
 
-The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
+The builder of the beta `MessageCreateParams` class has an `addTool()` method that takes a tool class. By default, it checks the JSON schema that the SDK derives from the class. It throws an `IllegalArgumentException` for anything that the check doesn’t allow, such as `minimum` or a `Map` field. The check is close to the API’s [supported subset of JSON Schema](../Guides/build-with-claude-structured-outputs-schema-rules.md#json-schema-limitations), but it isn’t the same. For example, it rejects `pattern` and `default`. To leave the check to the API for one tool, also pass `JsonSchemaLocalValidation.NO`:
 
 ```python
 import com.anthropic.core.JsonSchemaLocalValidation;
@@ -593,7 +587,7 @@ import com.anthropic.models.beta.messages.MessageCreateParams;
 import com.anthropic.models.messages.Model;
 
 MessageCreateParams.Builder createParamsBuilder = MessageCreateParams.builder()
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .maxTokens(2048)
     .addTool(GetWeather.class, JsonSchemaLocalValidation.NO)
     .addUserMessage("What's the temperature in New York?");
@@ -953,7 +947,7 @@ import com.anthropic.models.messages.Model;
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .build();
 
 // Create a modified copy using toBuilder()
@@ -1025,7 +1019,7 @@ import com.anthropic.models.messages.Model;
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     // For illustration: a string in place of the documented list
     .stopSequences(JsonValue.from("STOP"))
     .build();
@@ -1077,7 +1071,7 @@ import com.anthropic.models.messages.Model;
 
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     // For illustration: omits messages, so create() gets an error from the API
     .messages(JsonMissing.of())
     .build();
@@ -1310,7 +1304,7 @@ AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 MessageCreateParams params = MessageCreateParams.builder()
     .maxTokens(1024L)
     .addUserMessage("Hello, Claude")
-    .model(Model.CLAUDE_OPUS_5_5)
+    .model(Model.CLAUDE_OPUS_5_6)
     .build();
 
 HttpResponseFor<Message> message = client.messages().withRawResponse().create(params);
@@ -1434,7 +1428,7 @@ void main() {
 
     BetaMessage message = client.beta().messages().create(
         MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024L)
             .addBeta(AnthropicBeta.CONTEXT_MANAGEMENT_2025_06_27)
             .addUserMessage("Hello, Claude")
@@ -1491,3 +1485,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 - [Java API Reference](https://platform.claude.com/docs/en/api/java)
 - [Streaming messages](../Guides/build-with-claude-streaming.md)
 - [Tool use with Claude](../Agents-Tools/agents-and-tools-tool-use-overview.md)
+
+[PreviousGo](cli-sdks-libraries-sdks-go.md)[NextPHP](cli-sdks-libraries-sdks-php.md)

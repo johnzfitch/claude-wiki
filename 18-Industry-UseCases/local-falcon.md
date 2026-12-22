@@ -540,7 +540,7 @@ Resources
 
 - Connectors
 
-  [Connectors](../14-Connectors/connectors.md)
+  [Connectors](../04-API-Reference/Other/partners-mcp.md)
   Connectors
 
 - Courses
@@ -565,7 +565,7 @@ Resources
 
 - Plugins
 
-  [Plugins](../14-Connectors/connectors.md)
+  [Plugins](../04-API-Reference/Other/partners-mcp.md)
   Plugins
 
 - Powered by Claude

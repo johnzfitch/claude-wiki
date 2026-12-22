@@ -2,8 +2,8 @@
 title: "Troubleshoot installation and login - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshoot-install"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:12Z"
-last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
+fetched_at: "2026-12-22T06:27:17Z"
+last_modified: "Tue, 22 Dec 2026 06:10:29 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -123,6 +123,7 @@ The following table lists install and login error messages and symptoms, with a 
 | `running scripts is disabled on this system` or `PSSecurityException` | [Allow the npm shims to run](#running-scripts-is-disabled-on-this-system) |
 | `Error: claude native binary not installed` | [Complete the npm install](#native-binary-not-found-after-npm-install) |
 | `npm skipped the install script` | [Fix an npm 12 install](#fix-an-npm-12-install) |
+| `Native package "<name>" not found in full` during an npm install or update | Free up space if the disk is full, then run the install again |
 | `npm error code ENOTEMPTY` during update or reinstall | [Remove the leftover package directory](#npm-enotempty-during-update-or-reinstall) |
 | `'claude' is not recognized` right after an update on Windows | [Restore `claude.exe` from its backup](#claude-exe-missing-after-an-update-on-windows) |
 | On Windows, the install command prints script text and nothing installs | [Run the complete install command](#wrong-install-command-on-windows) |
@@ -1117,7 +1118,7 @@ If you see `API Error: 403 Request not allowed` after logging in:
 
 ### [](#claude-code-access-has-not-been-granted-for-this-account)Claude Code access has not been granted for this account
 
-If the sign-in page shows `Authorization failed` with the message `Claude Code access has not been granted for this account. Contact your administrator.` after you log in from Claude Code, your Claude Enterprise organization has set your role to Custom and none of the [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) assigned to your groups grants Claude Code. On the Custom role, you get access only from those custom roles, so nothing you change in Claude Code resolves this error. To get access:
+If the sign-in page shows `Authorization failed` with the message `Claude Code access has not been granted for this account. Contact your administrator.` after you log in from Claude Code, your Claude Enterprise organization has set your role to Custom and none of the [custom roles](https://support.claude.com/en/articles/13930452) assigned to your groups grants Claude Code. On the Custom role, you get access only from those custom roles, so nothing you change in Claude Code resolves this error. To get access:
 
 1.  Ask an Owner of your Claude organization to assign a custom role that grants Claude Code access to one of your groups, or to change your role from Custom to a standard role such as User. Owners manage roles in the organization’s [role settings](https://claude.ai/admin-settings/roles).
 2.  After the Owner makes the change, run `claude` and log in again.

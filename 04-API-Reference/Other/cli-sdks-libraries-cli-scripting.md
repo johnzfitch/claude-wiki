@@ -2,21 +2,15 @@
 title: "CLI scripting and automation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/scripting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:49Z"
+fetched_at: "2026-12-22T06:28:34Z"
 tags: ["api", "claude-code", "cli"]
 ---
 
+2.  [CLI](cli-sdks-libraries-cli-quickstart.md)
+
 # CLI scripting and automation
 
-Copy page
-
-
-
 Version-control API resources as files with ant apply, chain ant CLI commands in scripts, operate on resources from Claude Code, and authenticate curl calls with CLI credentials.
-
-Copy page
-
-
 
 This page covers task-oriented workflows built on the `ant` CLI. For the underlying flags and output options, see [Using the CLI](cli-sdks-libraries-cli-using.md).
 
@@ -142,7 +136,7 @@ If `--transform-error` matches nothing, the CLI prints the whole response body.
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../01-Getting-Started/overview.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”
@@ -166,10 +160,12 @@ curl https://api.anthropic.com/v1/messages \
   -H "anthropic-version: 2026-10-21" \
   -H "content-type: application/json" \
   -d '{
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "max_tokens": 256,
     "messages": [{"role": "user", "content": "hi"}]
   }'
 ```
 
 Run [`ant auth status`](cli-sdks-libraries-cli-authentication.md#check-authentication-status) to confirm which organization and workspace you are logged in to; it warns when an environment variable is overriding your login. For the full ordering of credential sources, see [Credential precedence](manage-claude-wif-reference.md#credential-precedence).
+
+[PreviousUsing the CLI](cli-sdks-libraries-cli-using.md)[NextManage resources as code](cli-sdks-libraries-cli-apply.md)

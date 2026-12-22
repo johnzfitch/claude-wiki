@@ -2,32 +2,42 @@
 title: "Prompt caching - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:27Z"
+fetched_at: "2026-12-22T06:28:28Z"
 tags: ["api", "prompting"]
 ---
 
 # Prompt caching
 
-Copy page
-
-
-
 Cache prompt prefixes with `cache_control` to cut costs and latency, using automatic caching or explicit breakpoints with 5-minute or 1-hour TTLs.
 
-Copy page
+Request 1
 
-
+Request 2
 
-Prompt caching
+Request 3
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Prefix read from cacheNew tokens
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed AgentsBeta
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+Pricing  
+- [See rates](#pricing)
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -66,6 +76,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -74,7 +88,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system="You are an AI assistant tasked with analyzing literary works. Your goal is to provide insightful commentary on themes, characters, and writing style.",
@@ -125,7 +139,7 @@ Prompt caching has its own pricing. The following table shows the price per mill
 
 *^(1 Cache hits and refreshes on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 are priced at 0.025x the base input price.)*
 
-*^(2 Cache hits and refreshes on Claude Opus 5.5 and Claude Sonnet 5.5 are priced at 0.05x the base input price.)*
+*^(2 Cache hits and refreshes on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5 are priced at 0.05x the base input price.)*
 
 *^(All other models use the standard 0.1x multiplier.)*
 
@@ -169,6 +183,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -177,7 +195,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system="You are a helpful assistant that remembers our conversation.",
@@ -219,7 +237,7 @@ This lets you combine both approaches. For example, use an explicit breakpoint t
 
 ```python
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1024,
   "cache_control": { "type": "ephemeral" },
   "system": [
@@ -321,26 +339,25 @@ Adding more `cache_control` breakpoints doesn’t increase your costs; you still
 
 ### Cache limitations
 
-On the Claude API, [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md), the minimum cacheable prompt length is:
+Each model has a minimum cacheable prompt length. These minimums apply wherever the model is available on the Claude API, [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Claude in Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md):
 
-- 512 tokens for Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Fable 5.1, [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Fable 5, [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md), and Claude Haiku 5.5
-- 1,024 tokens for Claude Opus 4.8, Claude Sonnet 5, Claude Sonnet 4.6, Claude Opus 4.1, Claude Opus 4, and Claude Sonnet 4
-- 2,048 tokens for [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md) and Claude Opus 4.7
-- 4,096 tokens for Claude Opus 4.6, Claude Opus 4.5 ([deprecated on Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview)), and Claude Haiku 4.5
+[TABLE]
 
-These minimums apply to each model on each of these platforms where that model is available. Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 are retired on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview).
+Claude Opus 4.5 is deprecated on the Claude API and the other [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Opus 4.1 is retired on those platforms. Claude Models on Google Cloud (Google managed) and Amazon Bedrock set their own retirement schedules.
 
-Shorter prompts cannot be cached, even if marked with `cache_control`. Any requests to cache fewer than this number of tokens are processed without caching, and no error is returned. To check whether a prompt was cached, look at the [response usage fields](#tracking-cache-performance): if both `cache_creation_input_tokens` and `cache_read_input_tokens` are 0, the prompt was not cached (likely because it did not meet the minimum length requirement).
+AWS operates [Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md). For the minimums, failure behavior, and usage field names on Amazon Bedrock, see the [Bedrock prompt caching documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html).
 
-If your prompt falls just short of the minimum for your model and platform, expanding the cached content to reach the threshold is often worthwhile. Cache reads cost significantly less than uncached input tokens, so reaching the minimum can reduce costs for frequently reused prompts.
+#### Prompts below the minimum
 
-
+The API processes a prompt below the minimum without caching it, even if you mark it for caching, and returns no error. To check, read the [response usage fields](#tracking-cache-performance). If `cache_creation_input_tokens` and `cache_read_input_tokens` are both 0, the prompt wasn’t cached, likely because it’s too short.
 
-[Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md) is an AWS-operated platform. On Amazon Bedrock, see the [Bedrock prompt caching documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html) for the per-model minimums, failure behavior, and usage-field names that apply.
+If a prompt that you reuse often is slightly too short, consider expanding it to reach the minimum. Cache reads cost much less than uncached input tokens, so the longer prompt can cost less overall.
 
-For concurrent requests, note that a cache entry only becomes available after the first response starts. If you need cache hits for parallel requests, wait for the first response before sending subsequent requests.
+#### When a cache entry is available
 
-`ephemeral` is the only supported cache type, which by default has a 5-minute lifetime.
+A cache entry becomes available only after the first response starts. To get cache hits on parallel requests, wait for the first response before you send the rest.
+
+An entry has a 5-minute lifetime unless you set the [1-hour duration](#1-hour-cache-duration). The only supported cache type is `ephemeral`.
 
 ### What can be cached
 
@@ -382,16 +399,21 @@ The following table shows which parts of the cache are invalidated by different 
 | **Speed setting** | ✓ | ✘ | ✘ | Switching between [`speed: "fast"` and standard speed](build-with-claude-fast-mode.md) invalidates system and message caches |
 | **Tool choice** | ✓ | ✓ | ✘ | Changes to the `tool_choice` parameter only affect message blocks |
 | **Images** | ✓ | ✓ | ✘ | Adding/removing images anywhere in the prompt affects message blocks |
-| **Thinking parameters** | Model-specific | Model-specific | ✘ | The thinking configuration (mode, and `budget_tokens` in extended mode) is rendered into the prompt, so changing it always invalidates message blocks; tool and system caches are also invalidated on models that render the configuration ahead of them. See [Thinking and prompt caching](build-with-claude-thinking.md#thinking-and-prompt-caching). |
-| **Effort setting** | Model-specific | Model-specific | ✘ | Changing the [`output_config.effort`](build-with-claude-effort.md) value can invalidate message blocks, and on some models tool and system caches too (see [Thinking and prompt caching](build-with-claude-thinking.md#thinking-and-prompt-caching)). Setting effort explicitly to the model’s default is equivalent to omitting it and does not invalidate. On models that support [per-message effort](build-with-claude-effort-per-message.md), an effort change carried in a `role: "system"` message inside `messages` leaves the cached prefix intact. |
+| **Thinking parameters** | Model-specific | Model-specific | ✘ | The thinking configuration (mode, and `budget_tokens` in extended mode) is rendered into the prompt, so changing it always invalidates message blocks; tool and system caches are also invalidated on models that render the configuration ahead of them. See [Thinking context and caching](build-with-claude-thinking-reference-context-and-caching.md#prompt-caching). |
+| **Effort setting** | Model-specific | Model-specific | ✘ | Changing the [`output_config.effort`](build-with-claude-effort.md) value can invalidate message blocks, and on some models tool and system caches too (see [Thinking context and caching](build-with-claude-thinking-reference-context-and-caching.md#prompt-caching)). Setting effort explicitly to the model’s default is equivalent to omitting it and does not invalidate. On models that support [per-message effort](build-with-claude-effort-per-message.md), an effort change carried in a `role: "system"` message inside `messages` leaves the cached prefix intact. |
 | **Non-tool results passed to requests with thinking** | ✓ | ✓ | Model-specific | On Claude Opus 4.5 and later Opus models, Claude Sonnet 4.6 and later Sonnet models, Claude Haiku 5.5, and every Claude Fable and Claude Mythos model, thinking blocks are preserved by default, so the cache remains valid (✓). On other models, all previously cached thinking blocks are stripped from context, and any messages that follow those thinking blocks are removed from the cache (✘). For more details, see [Caching with thinking blocks](#caching-with-thinking-blocks). |
-| **Dropped thinking blocks** | ✓ | ✓ | ✘ | When the API drops a thinking block that isn’t [preserved](build-with-claude-thinking.md#preserved-thinking) on that request, the cached prefix changes from that block’s position onward on that request. Blocks the receiving model can read, passed back unchanged, keep the cache intact. |
+| **Dropped thinking blocks** | ✓ | ✓ | ✘ | When the API drops a thinking block that isn’t [preserved](build-with-claude-preserved-thinking.md) on that request, the cached prefix changes from that block’s position onward on that request. Blocks the receiving model can read, passed back unchanged, keep the cache intact. |
 
-On models that support [mid-conversation tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes), the `inline-tools-2026-09-15` beta header lets you add a tool, or change a tool’s definition, partway through a conversation without editing `tools`. Send the definition in a `tool_addition` block in a mid-conversation system message and leave `tools` exactly as you first sent it. The cached prefix still matches, so only the appended message is processed as new input. The one exception is a `tools` array with no non-deferred tool, where the first tool defined this way costs one full cache miss on that request. See [Define tools in a message](build-with-claude-mid-conversation-system-messages.md#define-tools-in-a-message-beta).
+#### Change instructions or tools and keep the cache
 
-
+During a conversation, leave the tools and top-level system prompt as you first sent them, so the cached prefix still matches. To make a change on a [supported model](build-with-claude-mid-conversation-system-messages.md#feature-availability), append a [mid-conversation system message](build-with-claude-mid-conversation-system-messages.md) (`{"role": "system"}`):
 
-On Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Fable 5.1, [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md), Claude Fable 5, [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md), Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Haiku 5.5, you can add a new system instruction partway through a conversation without invalidating the system or message caches. Append a `{"role": "system"}` message to `messages` instead of editing the top-level `system` field, so the cached prefix stays unchanged. This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead. See [Mid-conversation system messages and tool changes](build-with-claude-mid-conversation-system-messages.md).
+- **To add an instruction:** Send it as the message’s text.
+- **To add a tool or change its definition:** Send the definition in a `tool_addition` block. This needs the `inline-tools-2026-09-15` beta header and a [platform that accepts it](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes). [Define tools in a message](build-with-claude-mid-conversation-system-messages.md#define-tools-in-a-message-beta) has the rules, including when this causes a cache miss.
+
+On [models with preserved thinking](build-with-claude-preserved-thinking-prefix-checks.md#outcomes), editing risks more than a cache miss. If you edit the tools, the system prompt, or an earlier message, a request that sends thinking blocks back can get a 400 error.
+
+Mid-conversation system messages are not available on Claude Sonnet 5. If your model isn’t among the [models that support them](build-with-claude-mid-conversation-system-messages.md#feature-availability), you can [migrate to one of those models](../../20-Models/about-claude-models-migration-guide.md). Otherwise, edit the system prompt or tools, which invalidates the cache from that level on.
 
 ### Tracking cache performance
 
@@ -474,7 +496,7 @@ User: [Text response, cache=True]
 
 On the [models that keep earlier thinking](#caching-with-thinking-blocks), prior thinking blocks stay in context by default and remain part of the cached prefix. On other models, all previous thinking blocks are removed from context at this point.
 
-For more detailed information, see [Thinking and prompt caching](build-with-claude-thinking.md#thinking-and-prompt-caching).
+For more detailed information, see [Thinking context and caching](build-with-claude-thinking-reference-context-and-caching.md#prompt-caching).
 
 ### Cache storage and sharing
 
@@ -646,6 +668,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -655,7 +681,7 @@ client = anthropic.Anthropic()
 
 # Fire this before users arrive to warm the shared system-prompt cache.
 prewarm = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=0,
     system=[
         {
@@ -683,7 +709,7 @@ Output
   "type": "message",
   "role": "assistant",
   "content": [],
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "max_tokens",
   "stop_sequence": null,
   "usage": {
@@ -736,6 +762,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -755,7 +785,7 @@ SYSTEM_PROMPT = [
 def prewarm_cache() -> None:
     """Call this at application startup or on a scheduled interval."""
     client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=0,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": "warmup"}],
@@ -765,7 +795,7 @@ def prewarm_cache() -> None:
 def respond(user_message: str) -> anthropic.types.Message:
     """The real user request; benefits from a warm cache."""
     return client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": user_message}],
@@ -827,6 +857,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -835,7 +867,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system=[
         {
@@ -878,7 +910,7 @@ Tool definitions can be cached by placing `cache_control` on the last tool in yo
 
 ```python
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1024,
   "tools": [
     {
@@ -931,6 +963,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -939,7 +973,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system=[
         {
@@ -1013,6 +1047,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -1021,7 +1057,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -1130,7 +1166,7 @@ Mars has been a target of exploration for decades...
 print(response.usage.model_dump_json())
 ```
 
-This comprehensive example demonstrates how to use all 4 available cache breakpoints to optimize different parts of your prompt:
+This example uses all four cache breakpoints:
 
 1.  **Tools cache** (cache breakpoint 1): The `cache_control` parameter on the last tool definition caches all tool definitions.
 
@@ -1140,7 +1176,7 @@ This comprehensive example demonstrates how to use all 4 available cache breakpo
 
 4.  **Conversation history cache** (cache breakpoint 4): The final user message is marked with `cache_control` to enable incremental caching of the conversation as it progresses.
 
-This approach provides maximum flexibility:
+What the cache reuses depends on what you change:
 
 - If you append a new turn to the conversation without changing earlier content, all four cache segments are reused.
 - If you update the RAG documents but keep the same tools and instructions, the first two cache segments are reused.
@@ -1159,7 +1195,9 @@ For subsequent requests with only a new user message (and the fourth breakpoint 
 - `cache_creation_input_tokens`: Tokens in the new user message and the previous assistant turn (the new conversation segment being cached)
 - `cache_read_input_tokens`: All previously cached tokens (tools + instructions + RAG documents + previous conversation)
 
-This pattern is especially powerful for:
+On [models with preserved thinking](build-with-claude-preserved-thinking-prefix-checks.md#outcomes), a request that edits earlier content can get a 400 error when it sends thinking blocks back. During a conversation on those models, [send changes in a new message](build-with-claude-preserved-thinking-change-tools-or-instructions.md) instead.
+
+This pattern works well for:
 
 - RAG applications with large document contexts
 - Agent systems that use multiple tools
@@ -1168,7 +1206,7 @@ This pattern is especially powerful for:
 
 ## Data retention
 
-Prompt caching (both automatic and explicit) is ZDR eligible. Anthropic does not store the raw text of your prompts or Claude’s responses.
+Prompt caching (both automatic and explicit) is ZDR eligible. Anthropic does not store the raw text of your prompts or Claude’s responses unless a model’s own [data retention requirements](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) apply, or where needed to comply with law or combat misuse.
 
 KV (key-value) cache representations and cryptographic hashes of cached content are held in memory only and are not stored at rest. Cached entries have a minimum lifetime of 5 minutes (standard) or 1 hour (extended), after which they are promptly, though not immediately, deleted.
 
@@ -1251,7 +1289,7 @@ Changing thinking parameters (switching modes, or changing the budget in extende
 
 For more details on cache invalidation, see [What invalidates the cache](#what-invalidates-the-cache).
 
-For more on thinking, including its interaction with tool use and prompt caching, see [Thinking and prompt caching](build-with-claude-thinking.md#thinking-and-prompt-caching).
+For more on thinking, including its interaction with tool use and prompt caching, see [Thinking context and caching](build-with-claude-thinking-reference-context-and-caching.md#prompt-caching).
 
 ### How do I enable prompt caching?
 
@@ -1349,83 +1387,79 @@ client.messages.create(/* ... */);
 
 ## Availability
 
-Prompt caching
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents Beta
+- Messages API
+- Managed AgentsBeta
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents Beta
+- Messages API
+- Managed AgentsBeta
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents Beta
+- Messages API
+- Managed AgentsBeta
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Your prompts and Claude’s outputs are not stored. KV cache representations and cryptographic hashes are held in memory for the cache TTL and promptly deleted after expiry. [Learn more](build-with-claude-prompt-caching.md#data-retention)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-Your prompts and Claude’s outputs are not stored. KV cache representations and cryptographic hashes are held in memory for the cache TTL and promptly deleted after expiry. [Learn more](build-with-claude-prompt-caching.md#data-retention)
-
-HIPAAEligible
+[PreviousFast mode](build-with-claude-fast-mode.md)[NextCache diagnostics](build-with-claude-cache-diagnostics.md)

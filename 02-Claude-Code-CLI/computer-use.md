@@ -2,8 +2,8 @@
 title: "Let Claude use your computer from the CLI - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/computer-use"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:25Z"
-last_modified: "Sat, 19 Dec 2026 04:40:56 GMT"
+fetched_at: "2026-12-22T06:27:47Z"
+last_modified: "Tue, 22 Dec 2026 06:17:07 GMT"
 tags: ["claude-code", "cli", "desktop"]
 ---
 
@@ -16,8 +16,9 @@ Back to top
 - [Enable computer use](#enable-computer-use)
 - [Approve apps per session](#approve-apps-per-session)
 - [How Claude works on your screen](#how-claude-works-on-your-screen)
+  - [Background and full control](#background-and-full-control)
   - [One session at a time](#one-session-at-a-time)
-  - [Apps are hidden while Claude works](#apps-are-hidden-while-claude-works)
+  - [Apps are hidden when Claude has full control of your screen](#apps-are-hidden-while-claude-works)
   - [Screenshots are downscaled automatically](#screenshots-are-downscaled-automatically)
   - [Stop at any time](#stop-at-any-time)
 - [Safety and the trust boundary](#safety-and-the-trust-boundary)
@@ -38,7 +39,7 @@ Platforms and integrations
 
 Copy pageCopy page
 
-Enable computer use in the Claude Code CLI so Claude can open apps, click, type, and see your screen on macOS. Test native apps, debug visual issues, and automate GUI-only tools without leaving your terminal.
+Enable computer use in the Claude Code CLI so Claude can open apps, click, type, and see your screen on macOS.
 
 Copy pageCopy page
 
@@ -68,8 +69,9 @@ Screen control is reserved for things nothing else can reach: native apps, simul
 
 ## [](#enable-computer-use)Enable computer use
 
-Computer use is available as a built-in MCP server called `computer-use`. It’s off by default until you enable it. If Claude Code asks **Turn on computer use?** during a task, choose **Turn on** to allow it in all your projects except any where you’ve disabled it in `/mcp`. Then grant the macOS permissions in the last step below. If you choose either of the other answers, computer use stays off:
+Computer use is available as a built-in MCP server called `computer-use`. It’s off by default until you enable it. If Claude Code asks **Turn on computer use?** during a task, choose one of these answers:
 
+- **Turn on**: allows computer use in all your projects except any where you’ve disabled it in `/mcp`. Then follow the **Grant macOS permissions** step below.
 - **Not now**: Claude Code can ask again later
 - **Turn off**: Claude Code doesn’t ask again in any project until you enable computer use in `/mcp`
 
@@ -85,13 +87,11 @@ In an interactive Claude Code session, run:
 /mcp
 ```
 
-Find `computer-use` in the server list. It shows as disabled.
-
 2
 
 Enable the server
 
-Select `computer-use` and choose **Enable**. If Claude Code asks **Turn on computer use?**, choose **Turn on**.
+Select `computer-use` in the server list and choose **Enable**. If Claude Code asks **Turn on computer use?**, choose **Turn on**.
 
 3
 
@@ -117,7 +117,7 @@ Enabling the `computer-use` server doesn’t grant Claude access to every app on
 
 - Which apps Claude wants to control
 - Any extra permissions requested, such as clipboard access
-- How many other apps will be hidden while Claude works
+- How many other apps will be hidden, if Claude will take [full control](#background-and-full-control) of your screen
 
 Choose **Allow for this session** or **Deny**. Apps with broad reach show an extra warning in the prompt so you know what approving them grants:
 
@@ -133,21 +133,25 @@ Approve Finder to let Claude click the desktop, the Dock, or a Finder window. Cl
 
 Understanding the flow helps you anticipate what Claude will do and how to intervene.
 
+### [](#background-and-full-control)Background and full control
+
+On macOS 15 or later with Claude Code v2.1.340 or later, you can keep using your Mac while Claude works in the background. Otherwise, Claude takes full control of your screen while it works. If Claude is working in the background and needs your whole screen, it asks to take full control unless your earlier approval still applies. To let Claude take full control without asking, run `/config` and change the **How Claude uses the apps you allow** setting to **Full control**.
+
 ### [](#one-session-at-a-time)One session at a time
 
 Only one session at a time can use your computer. A session takes a lock at its first computer use action and releases it when the session exits, not when the task finishes. A second session’s computer use fails with an error naming the session that holds the lock. Exit that session first.
 
-### [](#apps-are-hidden-while-claude-works)Apps are hidden while Claude works
+### [](#apps-are-hidden-while-claude-works)Apps are hidden when Claude has full control of your screen
 
-When Claude starts controlling your screen, other visible apps are hidden so Claude interacts with only the approved apps. Your terminal window stays visible and is excluded from screenshots, so you can watch the session and Claude never sees its own output. When Claude finishes the turn, hidden apps are restored automatically.
+When Claude has full control of your screen, other visible apps are hidden so Claude interacts with only the approved apps. Your terminal window stays visible so you can watch the session. The terminal window is excluded from screenshots. When Claude finishes the turn, hidden apps are restored automatically.
 
 ### [](#screenshots-are-downscaled-automatically)Screenshots are downscaled automatically
 
-Claude Code downscales every screenshot before sending it to the model. You don’t need to lower your display resolution or resize windows on Retina or other high-resolution displays. A 16-inch MacBook Pro at native Retina resolution captures at 3456×2234 and downscales to roughly 1372×887, preserving aspect ratio. There is no setting to change the target size. If on-screen text or controls are too small for Claude to read after downscaling, increase their size in the app rather than changing your display resolution.
+Claude Code downscales large screenshots before sending them to the model. If on-screen text or controls are too small for Claude to read after downscaling, increase their size in the app.
 
 ### [](#stop-at-any-time)Stop at any time
 
-To stop the turn and restore the hidden apps, press `Esc`. If Claude keeps working, press `Ctrl+C` in the terminal. The session keeps the [computer use lock](#one-session-at-a-time) until it exits.
+To stop Claude, press `Esc` in the terminal. When Claude has [full control](#background-and-full-control) of your screen, you can also press `Esc` in an approved app. If Claude keeps working, press `Ctrl+C` in the terminal.
 
 ## [](#safety-and-the-trust-boundary)Safety and the trust boundary
 
@@ -158,7 +162,7 @@ The built-in guardrails reduce risk without requiring configuration:
 - **Per-app approval**: Claude can only control apps you’ve approved in the current session.
 - **Sentinel warnings**: apps that grant shell, filesystem, or system settings access are flagged before you approve.
 - **Terminal excluded from screenshots**: Claude never sees your terminal window, so on-screen prompts in your session can’t feed back into the model.
-- **Global escape**: you can press `Esc` anywhere to [stop a running action](#stop-at-any-time).
+- **Escape**: press `Esc` in the terminal to [stop Claude](#stop-at-any-time).
 - **Lock file**: only one session can control your machine at a time.
 
 ## [](#example-workflows)Example workflows
@@ -198,11 +202,11 @@ Open the iOS Simulator, launch the app, tap through the onboarding
 screens, and tell me if any screen takes more than a second to load.
 ```
 
-Claude controls the simulator the same way you would with a mouse. This flow applies to the CLI; in the Desktop app, the same request opens the [iOS Simulator pane](../16-Mobile-Desktop/desktop-ios-simulator.md) instead of screen control.
+If you send this prompt in the Desktop app, Claude opens the [iOS Simulator pane](../16-Mobile-Desktop/desktop-ios-simulator.md).
 
 ## [](#differences-from-the-desktop-app)Differences from the Desktop app
 
-The CLI and Desktop surfaces share the same computer use engine, with a few differences:
+This table compares computer use in the Desktop app and the CLI:
 
 | Feature | Desktop | CLI |
 |:---|:---|:---|
@@ -219,16 +223,16 @@ Another Claude Code session holds the lock, which it keeps until it exits. Exit 
 
 ### [](#macos-permissions-prompt-keeps-reappearing)macOS permissions prompt keeps reappearing
 
-macOS sometimes requires a restart of the requesting process after you grant Screen Recording. Quit Claude Code completely and start a new session. If the prompt persists, open **System Settings \> Privacy & Security \> Screen Recording** and confirm your terminal app is listed and enabled.
+macOS may require you to restart Claude Code after you grant Screen Recording. Quit Claude Code completely and start a new session. If the prompt persists, open **System Settings \> Privacy & Security \> Screen Recording** and confirm your terminal app is listed and enabled.
 
 ### [](#computer-use-doesn’t-appear-in-/mcp)`computer-use` doesn’t appear in `/mcp`
 
-The server only appears on eligible setups. Check that:
+If `/mcp` doesn’t list the `computer-use` server, check that each of these is true:
 
 - You’re on macOS 14 or later. On Windows, use [computer use in Desktop](../16-Mobile-Desktop/desktop.md#let-claude-use-your-computer) instead.
 - Your plan [includes computer use](feature-availability.md#availability-by-subscription-plan). Run `/status` to confirm your subscription.
-- You’re authenticated through claude.ai. Computer use is not available with third-party providers like Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry. If you access Claude exclusively through a third-party provider, you need a separate claude.ai account to use this feature.
-- You’re in an interactive session. Computer use is not available in non-interactive mode with the `-p` flag.
+- You’re authenticated through claude.ai. Computer use isn’t available with third-party providers such as Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry.
+- You’re in an interactive session. Computer use isn’t available in non-interactive mode with the `-p` flag.
 - On Team or Enterprise, you’ve updated to Claude Code v2.1.336 or later. Run `claude --version` to check, and [update Claude Code](../01-Getting-Started/setup.md#update-claude-code) if it’s older.
 - On Team or Enterprise, an Owner has turned on computer use for your organization. Ask an Owner to confirm that you have access, then start a new session. If `computer-use` is still missing, start another session.
 

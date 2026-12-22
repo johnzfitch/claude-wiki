@@ -2,8 +2,8 @@
 title: "Run parallel sessions with worktrees - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/worktrees"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:38Z"
-last_modified: "Thu, 17 Dec 2026 05:43:14 GMT"
+fetched_at: "2026-12-22T06:27:42Z"
+last_modified: "Tue, 22 Dec 2026 06:14:17 GMT"
 tags: ["agents", "claude-code", "git", "subagents"]
 ---
 
@@ -59,7 +59,7 @@ A [git worktree](https://git-scm.com/docs/git-worktree) is a separate working di
 
 If you use another version control system or the desktop app, follow the instructions for your setup:
 
-- **Other version control systems**: worktrees require a git repository; [configure hooks to replace the git logic](#non-git-version-control)
+- **Other version control systems**: [configure hooks to replace the git logic](#non-git-version-control)
 - **Desktop app**: see [Run a session in its own worktree](../16-Mobile-Desktop/desktop.md#run-a-session-in-its-own-worktree)
 
 Worktrees are one of several ways to run Claude in parallel. They isolate file edits. [Subagents](../09-Agents-Patterns/sub-agents.md) split work up inside one session, and [cross-session messaging](cross-session-messaging.md) lets Claude pass findings between the sessions in your worktrees. See [Run agents in parallel](../09-Agents-Patterns/agents.md) to compare the approaches, or skip ahead to [Isolate subagents with worktrees](#isolate-subagents-with-worktrees) to use worktrees and subagents together. Most sessions need only the first two sections: [start Claude in a worktree](#start-claude-in-a-worktree), then [clean up when you exit](#clean-up-worktrees). Return to the rest of the page when you need to [resume a session](#resume-a-worktree-session), [change how worktrees are created](#customize-worktree-creation), or [debug a failure](#troubleshooting).
@@ -72,7 +72,7 @@ Pass `--worktree` or `-w` with a name to create a worktree and start Claude in i
 claude --worktree feature-auth
 ```
 
-Run the command again with a different name in another terminal to start a second isolated session. If you omit the name, Claude generates one such as `bright-running-fox`. Interactive runs require [workspace trust](../13-Enterprise-Admin/security.md): if you haven’t run Claude in the directory before, run `claude` once there to accept the trust dialog, or `--worktree` exits with an error prompting you to. Non-interactive runs with `-p` skip the trust check, so `claude -p --worktree` proceeds without it.
+Run the command again with a different name in another terminal to start a second isolated session. If you omit the name, Claude generates one such as `bright-running-fox`. Before you start an interactive session with `--worktree` in a directory you haven’t trusted, run `claude` there once and accept the [trust dialog](permissions.md#project-allow-rules-and-workspace-trust). Without that trust, Claude Code exits with an error. You can skip this step for `claude -p --worktree`, unless you also pass `--restricted`.
 
 Add `.claude/worktrees/` to your `.gitignore` so worktree contents don’t appear as untracked files in your main checkout.
 
@@ -134,7 +134,7 @@ To resume a worktree session in the VS Code extension, [reopen the conversation]
 
 ### [](#transcript-location)Transcript location
 
-When Claude enters or exits a worktree that Claude Code created with git, the transcript follows. Claude Code records the session under the session’s new working directory, the same way [`/cd`](commands.md) does, so `/desktop` and `--resume` find it there. Exiting moves it back the same way. A worktree created by a [`WorktreeCreate` hook](#non-git-version-control) keeps its transcript at the launch directory.
+When Claude enters or exits a worktree that Claude Code created with git, the transcript follows. Claude Code records the session under the session’s new working directory, the same way [`/cd`](commands.md) does, so `/desktop` and `--resume` find it there. Exiting moves it back the same way.
 
 ## [](#how-claude-code-enforces-isolation)How Claude Code enforces isolation
 
@@ -192,10 +192,10 @@ Claude Code’s defaults for creating worktrees cover most sessions: it creates 
 
 ### [](#choose-the-base-branch)Choose the base branch
 
-New worktrees branch from the repository’s default branch. Set `worktree.baseRef` in [settings](settings-reference.md#worktree) to branch from your current work instead. The setting accepts two values:
+New worktrees branch from the repository’s default branch. Set `worktree.baseRef` in [settings](settings-reference.md#worktree) to branch from your local `HEAD` instead. The setting accepts two values:
 
 - `"fresh"` (default): branch from the repository’s default branch on the remote, usually `main`, so the worktree starts from a clean tree matching the remote.
-- `"head"`: branch from your current local `HEAD`, so the worktree carries your unpushed commits and feature-branch state. Use this when isolating subagents that need to operate on in-progress work. Inside a worktree, `"head"` resolves to that worktree’s `HEAD`, not the main checkout’s.
+- `"head"`: branch from your current local `HEAD`, so the worktree carries your unpushed commits. Inside a worktree, `"head"` resolves to that worktree’s `HEAD`.
 
 You can’t set `worktree.baseRef` to a branch name. To start a worktree from a specific existing branch, [create it with git directly](#manage-worktrees-manually). For a `"fresh"` base, Claude Code keeps `origin/HEAD` current:
 
@@ -203,7 +203,7 @@ You can’t set `worktree.baseRef` to a branch name. To start a worktree from a 
 - The fetch never waits for input in your terminal. It also counts as failed when git or ssh would ask for a password, a key passphrase, or confirmation of a new SSH host.
 - If no remote is configured, or `origin/HEAD` isn’t cached locally and can’t be fetched, the worktree falls back to your current local `HEAD`.
 
-This example makes every new worktree branch from your current work:
+This example sets new worktrees to branch from your local `HEAD`:
 
 ```python
 {
@@ -267,7 +267,7 @@ Configure a [`WorktreeCreate` hook](../07-Hooks/hooks.md#worktreecreate) to repl
 A worktree gets its own files and branch, but it shares the following with the main checkout:
 
 - **The repository’s `.git` directory**: git commands in a worktree write to the main repository’s shared `.git` directory. With the [sandbox](sandbox-reference.md#filesystem-isolation) enabled, commands such as `git commit` work in a session at the worktree’s root, which is where `--worktree` starts one. By default, they [fail with an `index.lock` error if you run `claude` in a subdirectory of the worktree](sandbox-troubleshooting.md#git-index-lock).
-- **Plugins**: plugins installed at [project scope](../08-Plugins-Skills/plugins-loading.md#find-where-a-plugin-is-enabled) from the main checkout also load in worktrees of the same repository.
+- **Plugins**: in a CLI session, plugins installed at [project scope](../08-Plugins-Skills/plugins-loading.md#find-where-a-plugin-is-enabled) from the main checkout also load in a worktree of the same repository when the worktree’s `.claude/settings.json` file enables them.
 - **Permission approvals**: choosing “Yes, and don’t ask again” for a Bash command in a worktree session saves the rule to the main checkout’s `.claude/settings.local.json`. The rule applies in the main checkout and in every other worktree of the repository, and it survives the worktree’s removal. On Windows and in the other cases where Claude Code [doesn’t use the repository root](settings.md#where-claude-code-looks-for-each-file), the rule stays with that worktree. See [where approvals are saved](permissions.md#permission-system).
 - **Untracked skills, agents, and commands**: when the worktree checkout has no `.claude/skills` directory at its root, for example because your `.claude/skills` is gitignored, Claude Code loads the main checkout’s [project skills](../08-Plugins-Skills/skills.md#where-skills-live) in the worktree session. In a worktree with its own `.claude/skills` directory, only that copy loads. The same read-through covers `.claude/agents` and `.claude/commands`. For skills, the read-through requires Claude Code v2.1.277 or later.
 

@@ -2,7 +2,7 @@
 title: "Customizing your appearance settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8887527-customizing-your-appearance-settings"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:28:07Z"
+fetched_at: "2026-12-22T06:29:02Z"
 tags: ["claude-ai"]
 ---
 

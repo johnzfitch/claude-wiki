@@ -2,7 +2,7 @@
 title: "Troubleshoot Claude error messages | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12466728-understanding-claude-error-messages"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-21T06:27:41Z"
+fetched_at: "2026-12-22T06:29:18Z"
 tags: ["safety"]
 ---
 
@@ -19,7 +19,7 @@ Your plan has a weekly limit and, except on verified Ultra accounts, a five-hour
 
 If you reach a limit and don’t have usage credits enabled, you’ll see an error message letting you know when you can use Claude again: "5-hour limit reached - resets \[time\]" or "You've reached your weekly limit. It resets \[day\] at \[time\]."
 
-Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ### Usage credits
 
@@ -31,7 +31,7 @@ Refer to these articles for more information about this feature depending on you
 
 - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
-- **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
+- **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/12005970.md)**
 
 ## Length limit errors
 

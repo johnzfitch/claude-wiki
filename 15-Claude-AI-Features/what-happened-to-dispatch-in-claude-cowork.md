@@ -2,7 +2,7 @@
 title: "What happened to Dispatch in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13947068-what-happened-to-dispatch-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:50Z"
+fetched_at: "2026-12-22T06:28:29Z"
 tags: ["claude-ai"]
 ---
 

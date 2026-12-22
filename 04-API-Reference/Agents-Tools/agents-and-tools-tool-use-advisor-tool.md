@@ -2,39 +2,48 @@
 title: "Advisor tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:35Z"
+fetched_at: "2026-12-22T06:27:27Z"
 tags: ["agents", "api", "billing", "prompting"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Advisor tool
-
-Copy page
-
-
 
 Pair a faster executor model with a higher-intelligence advisor model that provides strategic guidance mid-generation.
 
-Copy page
+Executor
 
-
+Advisor
 
-Advisor tool
+Fix the schema first, then rerun the tests.
 
+Status  
 Beta
 
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - Varies; see details
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- [Varies](#feature-availability)
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -46,7 +55,7 @@ Add an advisor tool (type `advisor_20260301`) to the request’s `tools`.
 
 Set `advisor` in the agent’s `multiagent` block; there are no `max_uses` or `max_tokens` options.
 
-The advisor tool lets a faster, lower-cost **executor model** consult a higher-intelligence **advisor model** mid-generation for strategic guidance. The advisor reads the full conversation and produces a plan or course correction, and the executor continues with the task.
+The advisor tool lets a faster, lower-cost **executor model** consult a higher-intelligence **advisor model** mid-generation for strategic guidance. The advisor reads the conversation and produces a plan or course correction, and the executor continues with the task.
 
 This pattern fits long-horizon agentic workloads (coding agents, computer use, multistep research pipelines) where most turns are mechanical but having an excellent plan is crucial. You get close to advisor-solo quality while the bulk of token generation occurs at executor-model rates. For measured results, including how the benefit shrinks as the executor’s own capability approaches the advisor’s, see [Optimizing for cost and intelligence](../../20-Models/about-claude-models-optimizing-for-cost-and-intelligence.md).
 
@@ -67,6 +76,8 @@ The advisor is a weaker fit for single-turn Q&A (nothing to plan), pure pass-thr
 
 The advisor tool is in beta. Include the beta header `advisor-tool-2026-03-01` in your requests.
 
+The following request pairs a Claude Sonnet executor with a Claude Opus advisor:
+
 cURL
 
 CLI
@@ -85,6 +96,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -100,7 +115,7 @@ response = client.beta.messages.create(
         {
             "type": "advisor_20260301",
             "name": "advisor",
-            "model": "claude-opus-5-5",
+            "model": "claude-opus-5-6",
         }
     ],
     messages=[
@@ -114,20 +129,22 @@ response = client.beta.messages.create(
 print(response)
 ```
 
-The response `content` includes an `advisor_tool_result` block carrying the advisor’s guidance. With the newest Opus model as the advisor, as in this quick start, the block’s `content` field is an `advisor_redacted_result` variant (encrypted; the executor reads it server-side, but your client does not). To see the advice text directly in your response, use `claude-opus-4-8` as the advisor model instead, which returns the plaintext `advisor_result` variant. See [Result variants](#result-variants) for both shapes side by side and which advisor models return which, and [Model compatibility](#model-compatibility) for the full list of valid pairs.
+The advice arrives in an `advisor_tool_result` block in the response’s `content`. This advisor returns [encrypted advice](#result-variants), which the executor can read but your application can’t. To read the advice yourself, use `claude-opus-4-8` as the advisor. For every valid pair of models, see [Model compatibility](#model-compatibility).
 
 ## How it works
 
 When you add the advisor tool to your `tools` array, the executor model determines when to call it, like any other tool. When the executor calls the advisor:
 
 1.  The executor emits a [`server_tool_use`](agents-and-tools-tool-use-server-tools.md) block with `name: "advisor"` and an empty `input`. The executor signals timing, and the server supplies context.
-2.  Anthropic runs a separate inference pass on the advisor model server-side. The advisor runs under its own Anthropic-supplied system prompt and receives the executor’s full transcript as quoted context in its input. That transcript includes your system prompt, the tool definitions, the prior turns and tool results, and the text the executor has produced so far in this turn.
+2.  Anthropic runs the advisor model server-side in a separate inference pass and gives it the executor’s transcript as quoted context.
 3.  The advisor’s response returns to the executor as an `advisor_tool_result` block.
 4.  The executor continues generating, informed by the advice.
 
 All of this occurs inside a single `/v1/messages` request, with no extra round trips on your side. The exception is a turn that pauses mid-call, which you resume with a follow-up request (see [Resuming a paused turn](#resuming-a-paused-turn)).
 
-The advisor itself runs without tools and without context management. Its thinking blocks are dropped before the result returns. Only the advice text reaches the executor.
+The transcript that the advisor reads includes your system prompt, the tool definitions, earlier turns and tool results, and the executor’s text so far in this turn. Don’t rely on the advisor seeing the executor’s thinking blocks. A plan that appears only in thinking might not reach it.
+
+The advisor runs under its own Anthropic-supplied system prompt, without tools or context management. The executor receives only the advice text, not the advisor’s thinking.
 
 ## Tool parameters
 
@@ -135,7 +152,7 @@ The advisor itself runs without tools and without context management. Its thinki
 |----|----|----|----|
 | `type` | string | *required* | Must be `"advisor_20260301"`. |
 | `name` | string | *required* | Must be `"advisor"`. |
-| `model` | string | *required* | The advisor model ID, such as `claude-opus-5-5`. Billed at this model’s rates for the sub-inference. |
+| `model` | string | *required* | The advisor model ID, such as `claude-opus-5-6`. Must form a [valid pair](#model-compatibility) with the executor. Advisor calls are billed at this model’s rates. |
 | `max_uses` | integer | unlimited | Maximum number of advisor calls allowed in a single turn. Once the executor reaches this cap, further advisor calls return an `advisor_tool_result_error` with `error_code: "max_uses_exceeded"` and the executor continues without further advice. See [Cost control](#cost-control) for conversation-level limits. |
 | `max_tokens` | integer | advisor model’s output cap | Caps the advisor’s total output (thinking plus text) per call. Minimum 1024. See [Capping advisor output](#capping-advisor-output). |
 | `caching` | object \| null | `null` (off) | Enables [prompt caching](../Guides/build-with-claude-prompt-caching.md) for the advisor’s own transcript across calls within a conversation. See [Advisor prompt caching](#advisor-prompt-caching). |
@@ -150,7 +167,7 @@ The advisor tool also accepts the generic properties available on any tool defin
 
 ### Successful advisor call
 
-When the advisor is called, a `server_tool_use` block is followed by an `advisor_tool_result` block in the assistant’s content. The following example shows the plaintext `advisor_result` variant returned by a Claude Opus 4.8 advisor. The [Quick start](#quick-start) uses the newest Opus model, which returns the encrypted `advisor_redacted_result` variant instead; see [Result variants](#result-variants) for both shapes side by side.
+An advisor call adds two blocks to the assistant’s content: `server_tool_use`, then `advisor_tool_result`. This example shows the plaintext [result variant](#result-variants), from a Claude Opus 4.8 advisor:
 
 ```python
 {
@@ -184,24 +201,20 @@ When the advisor is called, a `server_tool_use` block is followed by an `advisor
 
 
 
-The `server_tool_use.input` is always empty. The server constructs the advisor’s view from the full transcript automatically. Nothing the executor puts in `input` reaches the advisor.
+The `server_tool_use.input` field is always empty, so the executor can’t pass the advisor anything through it. The server builds the advisor’s view from the transcript.
 
 ### Result variants
 
-The `advisor_tool_result.content` field is a discriminated union. For successful calls, the variant depends on the advisor model:
+A successful call returns either plaintext or encrypted advice, depending on the advisor model. The `content.type` field of the `advisor_tool_result` block names the variant:
 
-| Variant | Fields | Returned when |
+| Variant | Advice | Advisor models |
 |----|----|----|
-| `advisor_result` | `text`, `stop_reason` | The advisor model returns plaintext (for example, Claude Opus 4.8). |
-| `advisor_redacted_result` | `encrypted_content`, `stop_reason` | The advisor model returns encrypted output. |
+| `advisor_result` | Plaintext, in `text` | Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5, and Claude Sonnet 4.6 |
+| `advisor_redacted_result` | Encrypted, in `encrypted_content` | All other advisor models |
 
-
+To read the advice yourself, choose a plaintext advisor that [your executor accepts](#model-compatibility). Some executors accept only advisors that return encrypted advice.
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Opus 5, Claude Fable 5, Claude Mythos 5, and Claude Haiku 5.5 advisors return the encrypted `advisor_redacted_result`. Every other advisor model in [Model compatibility](#model-compatibility) returns the plaintext `advisor_result`. To read the advice text in your own responses, use an advisor that returns plaintext, such as `claude-opus-4-8`, where [Model compatibility](#model-compatibility) lists one for your executor. Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Opus 5, Claude Fable 5, and Claude Mythos 5 executors pair only with advisors that return the encrypted form, so on those executors the advice text isn’t readable in the response.
-
-Here is the same request sent twice, identical except for the advisor `model` in the tool definition, showing both variants.
-
-With `"model": "claude-opus-4-8"`, the advice is plaintext:
+With `claude-opus-4-8` as the advisor, the advice is plaintext:
 
 ```python
 {
@@ -216,7 +229,7 @@ With `"model": "claude-opus-4-8"`, the advice is plaintext:
 
 
 
-With `"model": "claude-opus-5-5"`, the advice is encrypted:
+With `claude-opus-5-6` as the advisor, the advice is encrypted:
 
 ```python
 {
@@ -231,11 +244,11 @@ With `"model": "claude-opus-5-5"`, the advice is encrypted:
 
 
 
+Send either variant back unchanged in later requests. The server decrypts encrypted advice for the executor.
+
 Both result variants carry a `stop_reason` field when you set [`max_tokens`](#capping-advisor-output) on the tool definition, and omit it when you do not. It holds the advisor sub-call’s stop reason, typically `"end_turn"`, or `"max_tokens"` when the cap is hit. The values match the top-level Messages API [`stop_reason`](../Guides/build-with-claude-handling-stop-reasons.md).
 
-With `advisor_result`, the `text` field contains human-readable advice. With `advisor_redacted_result`, the `encrypted_content` field contains an opaque blob that you cannot read. In the next request, the server decrypts it and renders the plaintext into the executor’s prompt.
-
-In both cases, round-trip the content verbatim in later requests. If you switch advisor models mid-conversation, branch on `content.type` to handle both shapes. A switch is an edit to `tools`, so read [Multi-turn conversations](#multi-turn-conversations) before you make one in a conversation that carries thinking blocks.
+If you switch advisor models mid-conversation, handle both variants. A switch is an edit to `tools`, so if the conversation has thinking blocks, read [Multi-turn conversations](#multi-turn-conversations) first.
 
 ### Error results
 
@@ -290,6 +303,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -301,7 +318,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
     }
 ]
 
@@ -355,7 +372,11 @@ A response can end with `stop_reason: "pause_turn"` while an advisor call is sti
 
 ### Mid-conversation nudge for under-calling executors
 
-If a Haiku executor has not called the advisor in its first assistant turn, append a short reminder as an additional user message before the second assistant turn. In Anthropic’s internal behavioral evaluation on Claude Haiku 4.5 executors, this raised task pass rates by roughly 7 percentage points. On Sonnet executors, the plain-text nudge had no measurable effect in Anthropic’s testing. The call-timing considerations that follow are especially relevant for Sonnet. Do not apply the nudge to Opus executors: On Opus it slightly lowered pass rates.
+If a Haiku executor has not called the advisor in its first assistant turn, add a short reminder. Send it as another user message before the second assistant turn. In Anthropic’s testing, the effect of this nudge on task pass rates depended on the executor:
+
+- **Claude Haiku 4.5:** Pass rates rose by roughly 7 percentage points.
+- **Sonnet:** Pass rates didn’t measurably change. If you nudge a Sonnet executor, follow the timing advice later in this section.
+- **Opus:** Pass rates fell slightly, so don’t nudge Opus executors.
 
 With the default `NUDGE_TURN` of 2, the reminder typically arrives after the model has oriented on the task but before it has committed to an approach.
 
@@ -376,6 +397,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -410,7 +435,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
     },
     # ... your other tools
 ]
@@ -452,9 +477,22 @@ Append the nudge as its own user message after the tool results rather than as a
 
 **Trade-offs:** The nudge raises the call rate, which can push trivially simple tasks into an unnecessary consult. If your workload mixes simple and complex tasks, consider raising `NUDGE_TURN` to 3 so two-turn tasks complete before the nudge fires, or gate the nudge on a task-complexity signal you already compute. If your system prompt already contains restraint language (“reserve the advisor for genuine uncertainty”), skip the nudge entirely, because the two instructions conflict.
 
-The plain-text nudge is highly salient on Claude Haiku 4.5 and Sonnet executors: 74 percent (Sonnet) to 98 percent (Claude Haiku 4.5) of nudged attempts in Anthropic’s testing called the advisor immediately at turn 2. If that lands before your executor has read the problem or gathered context, the resulting advisor call is low-context and can displace a better-timed later call. Measure your executor’s baseline first-call turn before adding the nudge. If the executor already calls the advisor reliably and its first call typically lands at turn N, set `NUDGE_TURN` greater than N. In Anthropic’s testing, a turn-2 nudge on workloads where the baseline first call was turn 7 or later correlated with a 3 to 4 percentage-point task-performance drop. On a browse workload where the baseline call rate was 86 percent, the same nudge raised engagement with no task-performance cost.
+**Timing:** A nudge can trigger a call before the executor has read the problem or gathered context. That call can displace a better-timed one. Before you add the nudge, measure when your executor first calls the advisor. If it already calls reliably, typically starting at turn N, set `NUDGE_TURN` greater than N.
 
-To force a consult on a specific request instead of nudging, set `tool_choice` to `{"type": "tool", "name": "advisor"}`, subject to the constraints in [Forcing tool use](agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use). Forcing tool use cannot be combined with manual extended thinking (`thinking: {type: "enabled"}`): the API returns a `400 invalid_request_error` if you enable both. Adaptive thinking supports forced tool use. Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and Claude Mythos 5.1 executors reject `tool_choice` types `tool` and `any`, so use the prompt nudge on those models instead.
+Anthropic’s tests of a nudge at turn 2 had these results:
+
+- Most nudged attempts called the advisor immediately: 74 percent on Sonnet and 98 percent on Claude Haiku 4.5.
+- On workloads whose first call normally came at turn 7 or later, the nudge correlated with a 3 to 4 percentage-point drop in task performance.
+- On a browse workload with a baseline call rate of 86 percent, the nudge raised advisor use at no cost to task performance.
+
+### Forcing an advisor call
+
+To force an advisor call on a request, set `tool_choice` to `{"type": "tool", "name": "advisor"}`. The API returns a `400 invalid_request_error` in either of these cases:
+
+- The executor is a [model that rejects forced tool use](agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use).
+- The request uses manual [extended thinking](../Guides/build-with-claude-extended-thinking.md) (`thinking: {type: "enabled"}`) rather than [adaptive thinking](../Guides/build-with-claude-thinking-adaptive.md).
+
+If you can’t force a call, prompt for one. For an Opus executor, follow [Increasing advisor calls on Opus executors](#increasing-advisor-calls-on-opus-executors). For other executors, use the [mid-conversation nudge](#mid-conversation-nudge-for-under-calling-executors). A prompt doesn’t guarantee a call, so measure how often your executor makes one.
 
 ## Streaming
 
@@ -487,7 +525,7 @@ Advisor calls run as a separate sub-inference billed at the advisor model’s ra
       },
       {
         "type": "advisor_message",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "input_tokens": 823,
         "cache_read_input_tokens": 0,
         "cache_creation_input_tokens": 0,
@@ -543,6 +581,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -552,7 +592,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "caching": {"type": "ephemeral", "ttl": "5m"},
     }
 ]
@@ -586,6 +626,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -600,7 +642,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
     },
     {
         "name": "run_bash",
@@ -675,7 +717,7 @@ Use this block in place of the earlier timing and advice blocks when your Haiku 
 ```python
 Consult a stronger reviewer who sees your full conversation transcript.
 
-No parameters. When you call advisor(), your entire history -- task, every tool call and result, your reasoning -- is automatically forwarded. The advisor sees exactly what you've done.
+No parameters. When you call advisor(), your entire history (task, every tool call and result) is automatically forwarded. The advisor sees exactly what you've done.
 
 Call advisor BEFORE substantive work -- before writing, before committing to an interpretation, before building on an assumption. If the task requires orientation first (finding files, fetching a source, seeing what's there), do that, then call advisor. Orientation is not substantive work. Writing, editing, and declaring an answer are.
 
@@ -749,6 +791,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -758,7 +802,7 @@ tools = [
     {
         "type": "advisor_20260301",
         "name": "advisor",
-        "model": "claude-opus-5-5",
+        "model": "claude-opus-5-6",
         "max_tokens": 2048,
     }
 ]
@@ -800,7 +844,7 @@ Compared with the [prompt-based approach](#trimming-advisor-output-length), `max
 
 ### Pairing with effort settings
 
-For coding tasks, pairing a Sonnet executor at medium [effort](../Guides/build-with-claude-effort.md) with an Opus advisor achieves intelligence comparable to Sonnet at default effort, at lower cost. For maximum intelligence, keep the executor at default effort.
+Lower [effort](../Guides/build-with-claude-effort.md) can make the executor [call the advisor less often](../../20-Models/about-claude-models-optimizing-for-cost-and-intelligence.md#advisor-strategy-escalate-hard-decisions). Compare effort levels on your own models and workload, with and without the advisor.
 
 ### Cost control
 
@@ -809,7 +853,9 @@ For coding tasks, pairing a Sonnet executor at medium [effort](../Guides/build-w
 
 ## Model compatibility
 
-The executor model (the top-level `model` field) and the advisor model (the `model` field inside the tool definition) must form a valid pair. The advisor must be Claude Sonnet 4.6 or a more capable model, and it must be at least as capable as the executor. Models of equal capability (for example, Claude Opus 4.7 and Claude Opus 4.8) can advise each other.
+The executor model (the top-level `model` field) and the advisor model (the `model` field inside the tool definition) must form a valid pair. Otherwise, the API returns a `400 invalid_request_error` that names the pair.
+
+In general, the advisor must be at least as capable as both the executor and Claude Sonnet 4.6. Look up your executor model to see exactly which advisors it accepts:
 
 Differs by model
 
@@ -817,9 +863,9 @@ Featured models
 
 Claude Fable 5.2
 
-Claude Opus 5.5
+Claude Opus 5.6
 
-Claude Sonnet 5.5
+Claude Sonnet 5.6
 
 Claude Haiku 5.5
 
@@ -829,6 +875,8 @@ Claude Fable 5.1
 
 Claude Fable 5
 
+Claude Opus 5.5
+
 Claude Opus 5
 
 Claude Opus 4.8
@@ -836,6 +884,8 @@ Claude Opus 4.8
 Claude Opus 4.7
 
 Claude Opus 4.6
+
+Claude Sonnet 5.5
 
 Claude Sonnet 5
 
@@ -852,7 +902,7 @@ Claude Fable 5.2
 - [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
 - [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
 
-[Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md)For long-running agentic coding and knowledge work
+[Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md)For long-running agentic coding and knowledge work
 
 **Supported advisor models**
 
@@ -862,10 +912,11 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 
-[Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)The best combination of speed and intelligence
+[Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md)The best combination of speed and intelligence
 
 **Supported advisor models**
 
@@ -875,9 +926,10 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
-- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 
 [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md)For high-volume, latency-sensitive tasks such as classification, extraction, and routing
 
@@ -889,10 +941,12 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 - [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
 - [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
@@ -916,6 +970,21 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+
+[Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md)
+
+**Supported advisor models**
+
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 
@@ -929,6 +998,7 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 
@@ -942,10 +1012,12 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 
 [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md)
@@ -958,10 +1030,12 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 
 [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md)
@@ -974,14 +1048,32 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
 - [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (`claude-opus-4-6`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 - [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
 - [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
+
+[Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)
+
+**Supported advisor models**
+
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) (`claude-mythos-5-2`)
+- [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) (`claude-fable-5-2`)
+- [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) (`claude-mythos-5-1`)
+- [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
+- [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
+- [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
+- [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
+- [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
+- [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 
 [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md)
 
@@ -993,10 +1085,12 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 - [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
 - [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
@@ -1011,11 +1105,13 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
 - [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (`claude-opus-4-6`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 - [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
 - [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md) (`claude-sonnet-4-6`)
@@ -1031,17 +1127,23 @@ Claude Fable 5.2
 - [Claude Fable 5.1](../../20-Models/models-fable-5-1-overview.md) (`claude-fable-5-1`)
 - [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md) (`claude-mythos-5`)
 - [Claude Fable 5](../../20-Models/models-fable-5-overview.md) (`claude-fable-5`)
+- [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) (`claude-opus-5-6`)
 - [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) (`claude-opus-5-5`)
 - [Claude Opus 5](../../20-Models/models-opus-5-overview.md) (`claude-opus-5`)
 - [Claude Opus 4.8](../../20-Models/models-opus-4-8-overview.md) (`claude-opus-4-8`)
 - [Claude Opus 4.7](../../20-Models/models-opus-4-7-overview.md) (`claude-opus-4-7`)
 - [Claude Opus 4.6](../../20-Models/models-opus-4-6-overview.md) (`claude-opus-4-6`)
+- [Claude Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md) (`claude-sonnet-5-6`)
 - [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md) (`claude-sonnet-5-5`)
 - [Claude Sonnet 5](../../20-Models/models-sonnet-5-overview.md) (`claude-sonnet-5`)
 - [Claude Sonnet 4.6](../../20-Models/models-sonnet-4-6-overview.md) (`claude-sonnet-4-6`)
 - [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-overview.md) (`claude-haiku-5-5`)
 
-If you request an invalid pair, the API returns a `400 invalid_request_error` naming the unsupported combination.
+### Advisor data retention requirements
+
+[Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), such as Claude Opus 5.6, require 30-day data retention unless your organization qualifies to use them with zero data retention. This requirement also applies when a Covered Model is the advisor. If your organization or workspace doesn’t meet it, the request fails. For the error and your options, see [Data retention required](../Endpoints/errors.md#data-retention-required).
+
+If you can’t meet the requirement for Claude Opus 5.6, use Claude Opus 5.5. It isn’t a Covered Model, and it can advise the same executors.
 
 ### Platform availability
 
@@ -1079,81 +1181,90 @@ Control how many tokens Claude uses when responding with the `effort` parameter,
 
 ## Availability
 
-Advisor tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- 
-  Messages API
-  requires
-  advisor-tool-2026-03-01
-- Managed Agents
+- Messages APIRequires `advisor-tool-2026-03-01`
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5, Haiku 4.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 4.5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- 
-  Messages API
-  requires
-  advisor-tool-2026-03-01
-- Managed Agents
+- Messages APIRequires `advisor-tool-2026-03-01`
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5, Haiku 4.5
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 4.5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`advisor-tool-2026-03-01`
 
-advisor-tool-2026-03-01
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5, Haiku 4.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
+- Claude Haiku 4.5
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `advisor` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Advisor model output is returned in the API response; nothing is stored server-side after the response.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligible
 
-Advisor model output is returned in the API response; nothing is stored server-side after the response.
-
-HIPAANot eligible
+[PreviousCode execution tool](agents-and-tools-tool-use-code-execution-tool.md)[NextTool search tool](agents-and-tools-tool-use-tool-search-tool.md)

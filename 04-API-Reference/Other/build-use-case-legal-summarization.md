@@ -266,7 +266,7 @@ Here are some additional considerations to keep in mind as you deploy your solut
 
 ## Improve performance
 
-In complex scenarios, it may be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
+In complex scenarios, it may be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
 
 ### Perform meta-summarization to summarize long documents
 

@@ -2,37 +2,42 @@
 title: "Reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:59Z"
+fetched_at: "2026-12-22T06:28:03Z"
 tags: ["api", "mcp"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Reference
-
-Copy page
-
-
 
 Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 This page collects reference material for Claude Managed Agents. For task-oriented guides, follow the links in each section. For the operations on the session resource, see [Session operations](managed-agents-session-operations.md).
 
@@ -40,17 +45,19 @@ This page collects reference material for Claude Managed Agents. For task-orient
 
 Persisted event type strings follow a `{domain}.{action}` naming convention; the stream-only event deltas (see the **Event deltas** tab) are the exception. See [Session event stream](managed-agents-events-and-streaming.md) for sending, streaming, and listing events. [Subscribe to webhooks](managed-agents-webhooks.md#supported-event-types) lists webhook event types separately, and some of their names differ from the stream’s (for example, `session.status_idled` rather than `session.status_idle`).
 
-User events
+User eventsUser events
 
-Agent events
+Agent eventsAgent events
 
-Session events
+Session eventsSession events
 
-Span events
+Span eventsSpan events
 
-System events
+System eventsSystem events
 
-Event deltas
+Event deltasEvent deltas
+
+
 
 User events
 
@@ -175,3 +182,5 @@ For partners integrating Claude Managed Agents, use of Claude branding is option
 - Claude Code-branded ASCII art or visual elements that mimic Claude Code
 
 Your product should maintain its own branding and not appear to be Claude Code, Claude Cowork, or any other Anthropic product. For questions about branding compliance, contact the Anthropic [sales team](https://www.anthropic.com/contact-sales).
+
+[PreviousMigration](managed-agents-migration.md)[NextStructured outputs](../Guides/build-with-claude-structured-outputs.md)

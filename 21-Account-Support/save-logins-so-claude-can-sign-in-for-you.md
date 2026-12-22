@@ -2,11 +2,13 @@
 title: "Save logins so Claude can sign in for you | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:35Z"
+fetched_at: "2026-12-22T06:29:36Z"
 tags: ["account"]
 ---
 
 # Save logins so Claude can sign in for you
+
+Updated today
 
 
 You can save a website login so Claude can sign in for you when it uses its browser. This article explains how saving works, what you can save, and how to remove a login.
@@ -25,7 +27,7 @@ Saved logins work in:
 
 - Claude for iOS
 
-- Claude Duet, except in the Android and Windows apps
+- Claude Duet, except in the Android app
 
 Claude can use your saved logins in the cloud browser, and in the built-in browser in Claude for Mac. They don't work in Claude for Android, Claude for Windows, or Claude in Chrome yet.
 
@@ -65,7 +67,7 @@ To save a login in this mode, confirm it’s you by signing in to Claude again. 
 
 Claude may still ask you to approve a sign-in. For example, it may ask if your message doesn’t name the site, on a new device, if you haven't signed in to Claude recently, or when a site splits sign-in across multiple pages.
 
-**Important:** With "Always allow," Claude can sign in and act on your behalf on that site without confirming with you first. Only use it for sites where you're comfortable with this level of autonomy. Learn more in **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**.
+**Important:** With "Always allow," Claude can sign in and act on your behalf on that site without confirming with you first. Only use it for sites where you're comfortable with this level of autonomy. Learn more in **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely.md)**.
 
 ## Scheduled tasks
 
@@ -107,7 +109,7 @@ After a password expires, you can enter it again the next time Claude tries to s
 
 Saving a login and signing in to a site are separate actions. After Claude signs in to a site, the browser it used can stay signed in until the site ends the session or someone signs out. The behavior depends in part on the browser Claude uses:
 
-- **Cloud browser (Claude and Claude Duet):** for up to seven days after it’s last used. In Claude Duet, this applies across your chats and tasks.
+- **Cloud browser**: for up to seven days after it's last used in Claude chats and Cowork. Claude Duet can stay signed in for longer.
 
 - **Built-in browser in** **Claude for Mac:** in future sessions on that computer.
 

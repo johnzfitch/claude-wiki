@@ -2,21 +2,15 @@
 title: "Coordinates and bounding boxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:32Z"
+fetched_at: "2026-12-22T06:27:07Z"
 tags: ["api"]
 ---
 
+2.  [Images and vision](build-with-claude-vision.md)
+
 # Coordinates and bounding boxes
 
-Copy page
-
-
-
 How Claude resizes images, and how to work with the pixel coordinates it returns for bounding boxes, points, and UI elements.
-
-Copy page
-
-
 
 Claude can locate and label regions of an image (for example, returning bounding boxes for tables, form fields, chart elements, or UI components). This guide covers how Claude resizes images before processing them and how to work with the pixel coordinates it returns, so that boxes and points line up with your original image.
 
@@ -74,6 +68,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -165,7 +163,7 @@ messages.0.content.0: image dimensions 1920x1080 exceed the maximum image size o
 
 
 
-Rescale to the reported target and resend: the target is the largest size, at your image’s aspect ratio, that every model named on the request accepts. How marked images interact with the [server-side fallback beta](build-with-claude-refusals-and-fallback.md#server-side-fallback) is described with that feature; in every mode, a marked image is never served resized.
+Rescale to the reported target and resend: the target is the largest size, at your image’s aspect ratio, that every model named on the request accepts. How marked images interact with the [server-side fallback beta](build-with-claude-refusals-and-fallback-server-side-fallback-requests.md#other-features) is described with that feature; in every mode, a marked image is never served resized.
 
 Each image has its own setting. `"oversized_image": "downsize"` (the default when the field is omitted) keeps automatic resizing as described on this page. Each image block is checked only against its own setting, so one request can mix images whose dimensions matter (a screenshot you’ll click) with images where resizing is harmless (a logo). What the setting does and does not change:
 
@@ -200,6 +198,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -259,3 +261,5 @@ Process PDFs with Claude. Extract text, analyze charts, and understand visual co
 [Token counting](build-with-claude-token-counting.md)
 
 Count the tokens in a message before you send it to Claude. Use token counts to manage rate limits and costs, make model routing decisions, and fit prompts to a target length.
+
+[PreviousImages and vision](build-with-claude-vision.md)[NextEmbeddings](build-with-claude-embeddings.md)

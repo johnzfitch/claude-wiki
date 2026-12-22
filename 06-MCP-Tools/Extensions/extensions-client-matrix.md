@@ -2,8 +2,8 @@
 title: "Extension Support Matrix - Model Context Protocol"
 source_url: "https://modelcontextprotocol.io/extensions/client-matrix"
 category: "06-MCP-Tools/Extensions"
-fetched_at: "2026-12-19T06:26:49Z"
-last_modified: "Sat, 19 Dec 2026 01:37:26 GMT"
+fetched_at: "2026-12-22T06:27:43Z"
+last_modified: "Mon, 21 Dec 2026 23:18:11 GMT"
 tags: ["cli", "mcp", "mcp-extensions"]
 ---
 
@@ -39,7 +39,7 @@ Apps where people use MCP servers directly, such as chat assistants, IDEs and co
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Claude (web)](https://claude.ai) |  |  |  |  |  |  |
 | [Claude Desktop](https://claude.ai/download) |  |  |  |  |  |  |
-| [Claude Code](https://claude.com/claude-code) |  |  |  |  |  |  |
+| [Claude Code](https://claude.com/claude-code) |  |  |  |  |  | [Poll, push](../General/mcp.md#mcp-events) |
 | [VS Code GitHub Copilot](https://code.visualstudio.com/) |  |  |  |  |  |  |
 | [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot) |  |  |  |  |  |  |
 | [Goose](https://block.github.io/goose/) |  |  |  |  |  |  |

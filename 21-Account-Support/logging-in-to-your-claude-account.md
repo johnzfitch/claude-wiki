@@ -2,7 +2,7 @@
 title: "Log in to your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:21Z"
+fetched_at: "2026-12-22T06:27:42Z"
 tags: ["account"]
 ---
 
@@ -39,11 +39,11 @@ If you requested the login email and clicked the link using a different device (
 
 Claude offers subscription plans (Free, Pro, Max, Ultra, Team, Enterprise) that let subscribers authenticate using OAuth tokens or other methods. Subscription plans can only be used by subscribers, and the usage included in these plans is designed to support ordinary use of native Anthropic applications, including the Claude web, desktop, and mobile applications and Claude Code.
 
-The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](https://support.claude.com/en/articles/18467110)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
+The preferred way to access Anthropic services using third-party software, tools, or services (“third-party tools”), including open-source projects, is through API key authentication through Claude Console or a supported cloud provider, or through **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)** in apps that offer it. Anthropic may at its discretion allow paid subscribers who have enabled **[usage credits](https://support.claude.com/en/articles/12429409-)** to use certain third-party tools to access Anthropic services included in paid subscription plans, but reserves the right to draw use of such third-party tools from usage credits rather than subscription limits. Users are responsible for any usage credit charges incurred this way. Use of third-party tools that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies is prohibited and such use may be enforced against.
 
 ## Developers
 
-If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](https://support.claude.com/en/articles/18467110)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
+If you’re building a product, application, or tool for others, use API key authentication through Claude Console or a supported cloud provider. You can also offer **[linked billing](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**, which lets your customers link their own Claude Console organization to your app and pay Anthropic directly, without sharing an API key. Applications that misrepresent their identity to Anthropic’s servers, attempt to route third-party traffic against subscription limits, or otherwise violate applicable terms or policies are prohibited and may be enforced against.
 
 ------------------------------------------------------------------------
 
@@ -65,7 +65,7 @@ If you requested a login email but you haven’t received it yet, do the followi
 
 ### I received the email but I'm still having trouble logging in.
 
-If you received the login email but can’t log in with the link or code, take note of the error message you’re seeing. If you’re creating an account or logging in for the first time and seeing a message about your phone number, please refer to **[Verifying your phone number](verifying-your-phone-number.md)**.
+If you received the login email but can’t log in with the link or code, take note of the error message you’re seeing. If you’re creating an account or logging in for the first time and seeing a message about your phone number, please refer to **[Verifying your phone number](https://support.claude.com/en/articles/8287232-verifying-your-phone-number)**.
 
 Otherwise, visit the **[Claude status page](https://status.claude.com/)** to check if there are any known service disruptions or maintenance activities. If the status page shows an ongoing system-wide incident, it's best to wait for service restoration before attempting further troubleshooting.
 
@@ -83,7 +83,7 @@ To use your Claude account across multiple devices, enter the same email address
 
 ### Can I use my Claude account to sign in to other apps?
 
-Yes, in apps that offer it. Signing in confirms who you are and doesn't let the app use your Claude plan. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
+Yes, in apps that offer it. Signing in confirms who you are and doesn't let the app use your Claude plan. Learn more about **[using your Claude account to sign in to other apps](use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
 
 ### I have multiple accounts – how can I switch between them?
 

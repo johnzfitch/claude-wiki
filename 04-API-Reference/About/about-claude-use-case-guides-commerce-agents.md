@@ -2,21 +2,13 @@
 title: "Commerce agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents"
 category: "04-API-Reference/About"
-fetched_at: "2026-12-14T06:30:32Z"
+fetched_at: "2026-12-22T06:27:24Z"
 tags: ["agents", "api", "claude-code"]
 ---
 
 # Commerce agent
 
-Copy page
-
-
-
 Build a shopping agent and a merchant agent on Claude using Claude for commerce, an open-source blueprint with working implementations on the Messages API, the Claude Agent SDK, and Claude Managed Agents.
-
-Copy page
-
-
 
 This guide shows how to build commerce agents on Claude: a shopping agent that customers use inside your app, and a merchant agent for the people running the store, whether that is the business’s own operations staff or the sellers on its platform. It does that through Claude for commerce, an open-source blueprint that includes the following:
 
@@ -76,7 +68,7 @@ The Messages API and Agent SDK runtimes run against the Claude API, [Amazon Bedr
 
 ## Build your own with the Claude Code plugin
 
-The blueprint ships with a [Claude Code](../../02-Claude-Code-CLI/code-home.md) plugin that reads the cloned repository as its reference and builds an agent against your own systems. Its four commands cover the path from nothing to a tested agent:
+The blueprint ships with a [Claude Code](../../01-Getting-Started/overview.md) plugin that reads the cloned repository as its reference and builds an agent against your own systems. Its four commands cover the path from nothing to a tested agent:
 
 | Command | What it does |
 |----|----|
@@ -100,3 +92,5 @@ Clone the blueprint and run both agents locally.
 [A guide to the anatomy of effective commerce agents](https://claude.com/blog/the-anatomy-of-effective-commerce-agents)
 
 Read how the agents are built and why.
+
+[PreviousLegal summarization](about-claude-use-case-guides-legal-summarization.md)[NextDefine success and build evaluations](../Test-Evaluate/test-and-evaluate-develop-tests.md)

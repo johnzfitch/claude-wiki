@@ -2,36 +2,42 @@
 title: "Web search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:55Z"
+fetched_at: "2026-12-22T06:26:54Z"
 tags: ["api", "prompting", "search"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Web search tool
-
-Copy page
-
-
 
 Give Claude access to current web content with cited sources, optional dynamic filtering, and domain controls.
 
-Copy page
+museum hours this weekend
 
-
+museum.example.org
 
-Web search tool
+Open 10 to 6 on Saturday **1**
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Claude Models on Google CloudGoogle managed
-  - Microsoft Foundry
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google Cloud
+- Microsoft Foundry
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -99,9 +105,7 @@ Dynamic filtering runs web search from inside [code execution](agents-and-tools-
 
 To call web search directly, without dynamic filtering, set `allowed_callers: ["direct"]`. Models that don’t support programmatic tool calling require this setting. Without it, the API returns a 400 error that tells you to set it.
 
-
-
-The web search tool (with and without dynamic filtering) is available on the Claude API, [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), and [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md). On Microsoft Foundry, deployments [hosted on Azure](../Guides/build-with-claude-claude-in-microsoft-foundry.md#additional-features-not-supported-when-hosted-on-azure) support only the basic web search tool (`web_search_20250305`, without dynamic filtering). Deployments hosted on Anthropic support all versions. On Claude Models on Google Cloud (Google managed), only the basic web search tool (without dynamic filtering) is available.
+Dynamic filtering is available on the Claude API, [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), and [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md) deployments hosted on Anthropic. For every platform that supports web search, see [Availability](#feature-availability).
 
 The following examples use `web_search_20260318`:
 
@@ -123,6 +127,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -131,7 +139,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -172,6 +180,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -180,7 +192,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[{"role": "user", "content": "What's the weather in NYC?"}],
     tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
@@ -454,7 +466,7 @@ data: {"type": "content_block_start", "index": 2, "content_block": {"type": "web
 
 You can include the web search tool in the [Message Batches API](../Guides/build-with-claude-batch-processing.md). Web search tool calls through the Message Batches API are priced the same as those in regular Messages API requests.
 
-To protect shared capacity, the Batches API throttles web search requests for each organization, so large batches with many searches might take longer to complete. You can see your organization’s web search rate limit on the [Rate limits](../Other/spending-cost.md) page in the Claude Console. To request a higher limit, contact sales from that page.
+To protect shared capacity, the Batches API throttles web search requests for each organization, so large batches with many searches might take longer to complete. You can see your organization’s web search rate limit on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. To request a higher limit, contact sales from that page.
 
 ## Usage and pricing
 
@@ -502,46 +514,43 @@ Directory of Anthropic-provided tools and reference for optional tool definition
 
 ## Availability
 
-Web search tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Only the basic web search tool (`web_search_20250305`), without dynamic filtering.
@@ -549,10 +558,10 @@ Only the basic web search tool (`web_search_20250305`), without dynamic filterin
 Microsoft Foundry (hosted on Azure)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Only the basic web search tool (`web_search_20250305`), without dynamic filtering.
@@ -560,25 +569,22 @@ Only the basic web search tool (`web_search_20250305`), without dynamic filterin
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `web_search` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)`web_search_20260209` and later versions are not eligible for Legacy ZDR, EFS ZDR, or HIPAA readiness by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Real-time web search results returned in the API response. [Learn more](agents-and-tools-tool-use-server-tools.md#zdr-and-allowed-callers)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible`web_search_20260209` and later versions are not eligible for Legacy ZDR, EFS ZDR, or HIPAA readiness by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool.
 
-`web_search_20260209` and later versions are not eligible for Legacy ZDR, EFS ZDR, or HIPAA readiness by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Real-time web search results returned in the API response. [Learn more](agents-and-tools-tool-use-server-tools.md#zdr-and-allowed-callers)
-
-HIPAAEligible
-
-`web_search_20260209` and later versions are not eligible for Legacy ZDR, EFS ZDR, or HIPAA readiness by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool.
+[PreviousServer tools](agents-and-tools-tool-use-server-tools.md)[NextWeb fetch tool](agents-and-tools-tool-use-web-fetch-tool.md)

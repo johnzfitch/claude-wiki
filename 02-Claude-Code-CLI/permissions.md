@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permissions"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:12Z"
-last_modified: "Sat, 19 Dec 2026 05:29:52 GMT"
+fetched_at: "2026-12-22T06:27:11Z"
+last_modified: "Tue, 22 Dec 2026 06:10:39 GMT"
 tags: ["claude-code", "hooks"]
 ---
 
@@ -542,8 +542,8 @@ A bare `WebFetch` rule is the tool name with no `domain:` part, such as `"deny":
 
 | Rule | In `allow` | In `deny` |
 |:---|:---|:---|
-| `WebFetch` | Claude fetches without prompting you. Doesn’t change which hosts sandboxed commands can reach. | Claude Code removes the `WebFetch` tool. Doesn’t change which hosts sandboxed commands can reach. |
-| `WebFetch(domain:*)` | Claude fetches without prompting you, and sandboxed commands can reach any host. | Claude Code keeps the tool and refuses each fetch, and sandboxed commands can’t reach any host. |
+| `WebFetch` | Claude fetches without a permission prompt. Doesn’t change which hosts sandboxed commands can reach. | Claude Code removes the `WebFetch` tool. Doesn’t change which hosts sandboxed commands can reach. |
+| `WebFetch(domain:*)` | Claude fetches without a permission prompt, and sandboxed commands can reach any host that your [sandbox settings](sandbox-reference.md#hosts-outside-your-allowed-domains) don’t refuse. | Claude Code keeps the tool and refuses each fetch, and sandboxed commands can’t reach any host. |
 
 The two forms also differ on reads of [artifacts](artifacts.md), the pages the Artifact tool publishes on claude.ai. A bare `WebFetch` deny or ask rule doesn’t apply to Artifact tool reads. A `domain:` rule covering `claude.ai` or the `*.claudeusercontent.com` content host, such as `WebFetch(domain:claude.ai)` or `WebFetch(domain:*)`, denies each read or prompts before it. When a rule blocks a read, the denial names the rule. Before v2.1.268, a bare `WebFetch` deny rule blocked every artifact read, and a bare ask rule prompted before each one. To let Claude fetch freely while keeping the sandbox allowlist as it is, use the bare form. This `settings.json` does that:
 
@@ -714,7 +714,7 @@ Commands that won’t run sandboxed, such as excluded commands, respect the bare
 
 ## [](#managed-settings)Managed settings
 
-For organizations that need centralized control, administrators deploy managed settings, which rank above user and project settings. A developer can still [change or add to some values](../13-Enterprise-Admin/managed-settings.md#what-a-developer-can-change). Server-managed settings are a client-side control: [Security considerations](../13-Enterprise-Admin/server-managed-settings.md#security-considerations) lists cases where a session doesn’t apply them. [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md) covers the delivery mechanisms, precedence within the managed tier, and the [keys that only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings). One of those keys, [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly), makes managed settings the only settings source of permission rules. Its entry lists every source Claude Code then ignores. `disableBypassPermissionsMode` is typically placed in managed settings to enforce organizational policy, but it works from any scope. A user can set it in their own settings to lock themselves out of bypass mode.
+For organizations that need centralized control, administrators deploy managed settings, which rank above user and project settings. A developer can still [change or add to some values](../13-Enterprise-Admin/managed-settings.md#what-a-developer-can-change). Server-managed settings are a client-side control: [Security considerations](../13-Enterprise-Admin/server-managed-settings.md#security-considerations) lists cases where a session doesn’t apply them. [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md) covers the delivery mechanisms, precedence within the managed tier, and the [keys that only managed settings can set](../13-Enterprise-Admin/managed-settings.md#managed-only-settings). Administrators can set the managed-only [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly) key to limit which permission rules from developers’ settings apply. `disableBypassPermissionsMode` is typically placed in managed settings to enforce organizational policy, but it works from any scope. A user can set it in their own settings to lock themselves out of bypass mode.
 
 ## [](#settings-precedence)Settings precedence
 

@@ -2,35 +2,43 @@
 title: "Context editing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/context-editing"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:46Z"
+fetched_at: "2026-12-22T06:27:58Z"
 tags: ["api", "cli", "sdk"]
 ---
 
 # Context editing
 
-Copy page
-
-
-
 Automatically manage conversation context as it grows with context editing.
 
-Copy page
+Old tool resultCleared
 
-
+Old thinking blockCleared
 
-Context editing
+Latest tool resultKept
 
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
 Beta
 
-- Feature of [Messages API](build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Beta header](#feature-availability) 
-  - 
-    Copy`context-management-2025-06-27`
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`context-management-2025-06-27`
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 ## Overview
 
@@ -77,15 +85,13 @@ When a request doesn’t include the `clear_thinking_20251015` strategy, the def
 
 Use this strategy to override the default. If your code runs across multiple model classes, include this strategy and set `keep` explicitly rather than relying on the per-model default.
 
-An assistant conversation turn might include multiple content blocks (for example, when using tools) and multiple thinking blocks (for example, with [interleaved thinking](build-with-claude-thinking.md#interleaved-thinking)).
+An assistant conversation turn might include multiple content blocks (for example, when using tools) and multiple thinking blocks (for example, with [interleaved thinking](build-with-claude-thinking-interleaved.md)).
 
 ### Context editing occurs server-side
 
-Context editing is applied server-side before the prompt reaches Claude. Your client application maintains the full, unmodified conversation history. You do not need to sync your client state with the edited version. Continue managing your full conversation history locally as you normally would.
+The API edits the context before the prompt reaches Claude. Your application keeps the full, unmodified conversation history, and you don’t need to sync it with the edited version.
 
-On [models with preserved thinking](build-with-claude-preserved-thinking-prefix-checks.md#outcomes), server-side context management never invalidates thinking blocks. Client-side edits to earlier turns can invalidate the thinking blocks in every later assistant turn. See [What must stay the same, and why](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check).
-
-The models with preserved thinking are Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5.
+On [models with preserved thinking](build-with-claude-preserved-thinking-prefix-checks.md#outcomes), server-side context management never invalidates thinking blocks. Client-side edits to earlier turns can [invalidate the thinking blocks](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check) in every later assistant turn.
 
 ### Context editing and prompt caching
 
@@ -121,13 +127,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[{"role": "user", "content": "Search for recent developments in AI"}],
     tools=[{"type": "web_search_20250305", "name": "web_search"}],
@@ -158,13 +168,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -221,13 +235,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     messages=[{"role": "user", "content": "Hello"}],
     betas=["context-management-2025-06-27"],
@@ -276,13 +294,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     messages=[{"role": "user", "content": "Hello"}],
     betas=["context-management-2025-06-27"],
@@ -317,13 +339,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     messages=[{"role": "user", "content": "Hello"}],
     betas=["context-management-2025-06-27"],
@@ -364,6 +390,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -372,7 +402,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     messages=[
         {
@@ -502,13 +532,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     messages=[{"role": "user", "content": "Continue our conversation..."}],
     betas=["context-management-2025-06-27"],
     context_management={
@@ -546,17 +580,9 @@ The response shows both the final token count after context management is applie
 
 ## Using with the memory tool
 
-Context editing can be combined with the [memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md). When your conversation context approaches the configured clearing threshold, Claude receives an automatic warning to preserve important information. This allows Claude to save tool results or context to its memory files before they’re cleared from the conversation history.
+Combine context editing with the [memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md) when a long workflow would exceed the context window and Claude still needs details from old tool results. Claude can write those details to memory files, then look them up after the results are cleared. For example, while it edits many files, Claude can keep a summary of the changes it has completed.
 
-This combination allows you to:
-
-- **Preserve important context:** Claude can write essential information from tool results to memory files before those results are cleared.
-- **Maintain long-running workflows:** Claude can continue agentic workflows that would otherwise exceed context limits by offloading information to persistent storage.
-- **Access information on demand:** Claude can look up previously cleared information from memory files when needed, rather than keeping everything in the active context window.
-
-For example, in a file editing workflow where Claude performs many operations, Claude can summarize completed changes to memory files as the context grows. When tool results are cleared, Claude retains access to that information through its memory system and can continue working effectively.
-
-To use both features together, enable them in your API request:
+To use both features, enable them in the same request:
 
 cURL
 
@@ -576,13 +602,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[{"role": "user", "content": "Hello"}],
     tools=[{"type": "memory_20250818", "name": "memory"}],
@@ -591,7 +621,9 @@ response = client.beta.messages.create(
 )
 ```
 
-For the full memory tool reference including commands and examples, see [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md).
+The memory tool [tells Claude to save its progress](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md#prompting-guidance) as it works. As the context nears the clearing threshold, the API also warns Claude to save important information before it’s cleared.
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, the API doesn’t send this warning, so test whether Claude saves what it needs in time. If Claude loses something it needs from a tool’s results, list that tool in the `exclude_tools` [configuration option](#configuration-options-for-tool-result-clearing). Its results are then never cleared, but they keep taking up context.
 
 ## Client-side compaction (SDK)
 
@@ -620,23 +652,25 @@ When compaction is enabled, the SDK monitors token usage after each model respon
 
 Add `compaction_control` to your `tool_runner` call to enable automatic summarization when token usage exceeds the threshold.
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -700,23 +734,25 @@ Claude continues working from this summary as if it were the original conversati
 
 The threshold determines when compaction occurs. A lower threshold means more frequent compactions with smaller context windows. A higher threshold allows more context but risks hitting limits.
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -728,23 +764,25 @@ In v1.0 and later, the Python SDK’s tool runner does not support client-side `
 
 You can use a faster or cheaper model for generating summaries:
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -756,23 +794,25 @@ In v1.0 and later, the Python SDK’s tool runner does not support client-side `
 
 You can provide a custom prompt for domain-specific needs. Your prompt should instruct Claude to wrap its summary in `<summary></summary>` tags.
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -871,23 +911,25 @@ When the SDK triggers compaction while a tool use response is pending, it remove
 
 Understanding when compaction triggers helps you tune thresholds and verify expected behavior.
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -926,10 +968,7 @@ Reduce cost and latency by caching prompt prefixes, and learn how context editin
 
 ## Availability
 
-Context editing
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Context editing are the same across all supported platforms.
@@ -937,127 +976,119 @@ Availability requirements for Context editing are the same across all supported 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
-
-context-management-2025-06-27
+- 
+  Copy`context-management-2025-06-27`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `context_management`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Context edits (tool use clearing and thinking clearing) are applied in real time.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligible
 
-Context edits (tool use clearing and thinking clearing) are applied in real time.
-
-HIPAANot eligible
+[PreviousPer-message effort (beta)](build-with-claude-effort-per-message.md)[NextMessage threads](build-with-claude-message-threads.md)

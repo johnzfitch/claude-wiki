@@ -1398,21 +1398,13 @@ Path: 04-API-Reference/Endpoints/claude-code-routines-fire.md
 
 # Trigger a routine through the API
 
-Copy page
-
-
-
 Start a Claude Code routine session on demand by sending an authenticated POST request.
-
-Copy page
-
-
 
 
 
 This is an experimental API. Request and response shapes, rate limits, and token semantics might change.
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) is Anthropic’s agentic coding tool. [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) runs Claude Code sessions on Anthropic-managed cloud infrastructure at claude.ai/code, and a [routine](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) is a saved configuration there: a prompt, one or more repositories, and connectors, packaged so it can run unattended on a schedule, in response to GitHub events, or when called over HTTP.
+[Claude Code](../../01-Getting-Started/overview.md) is Anthropic’s agentic coding tool. [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) runs Claude Code sessions on Anthropic-managed cloud infrastructure at claude.ai/code, and a [routine](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) is a saved configuration there: a prompt, one or more repositories, and connectors, packaged so it can run unattended on a schedule, in response to GitHub events, or when called over HTTP.
 
 This endpoint is the HTTP entry point. POSTing to it starts a new run of an existing routine and returns the resulting session ID and URL. Typical callers are alerting systems, CI pipelines, and internal tools that need to start a Claude Code session programmatically.
 
@@ -1574,6 +1566,8 @@ This endpoint is not in the SDK. Its token model differs from Claude Platform au
 
 - [Automate work with routines](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) in the Claude Code documentation
 - [Claude API errors](errors.md)
+
+[PreviousSupported regions](supported-regions.md)[NextThinking reference](../Guides/build-with-claude-thinking-reference.md)
 
 ---
 
@@ -1778,15 +1772,7 @@ Path: 04-API-Reference/Endpoints/claude-platform-on-aws-iam-actions.md
 
 # IAM actions for Claude Platform on AWS
 
-Copy page
-
-
-
 IAM action reference for controlling access to Claude Platform on AWS through AWS policies.
-
-Copy page
-
-
 
 Claude Platform on AWS uses AWS IAM for access control. Every API route maps to an IAM action in the `aws-external-anthropic` namespace. This page lists all actions, the routes each action authorizes, and the managed policies available for common access patterns. For platform setup and authentication, see [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
 
@@ -1977,13 +1963,23 @@ These actions manage your organization’s [customer-managed encryption key (CME
 |:---------------------------|:--------------------------------|
 | `ListComplianceActivities` | `GET /v1/compliance/activities` |
 
-
+`ListComplianceActivities` authorizes reading the [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) of the [Compliance API](../Other/manage-claude-compliance-api.md). The feed is the organization-wide audit log that includes access transparency events. The route returns an error until you [set up the Compliance API](../Other/manage-claude-compliance-api-access.md) for your organization.
 
-`ListComplianceActivities` authorizes reading the [Compliance API](../Other/manage-claude-compliance-api.md) [Activity Feed](../Other/manage-claude-compliance-activity-feed.md), the organization-wide audit log that includes access transparency events. The route returns an error until the Compliance API is [enabled for your organization](../Other/manage-claude-compliance-api-access.md); enablement is on request through your Anthropic account team. The `AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, and `AnthropicLimitedAccess` policies’ `List*` wildcards include this action.
+The action is account-scoped, so use `Resource: "*"`. A workspace ARN has no effect. Managed policies with the [`List*` wildcard](#what-the-read-wildcards-grant) include the action.
 
-
+#### Safety Cases
 
-`ListComplianceActivities` is account-scoped, like `ListWorkspaces`. Specifying a workspace ARN on this action has no effect; use `Resource: "*"`.
+These actions authorize the [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access), which your team uses to review messages that automated safety monitoring flagged:
+
+[TABLE]
+
+When you grant these actions, consider the following:
+
+- **Message content:** Only `RevealAccountComplianceReviewItem` authorizes reading the prompts and responses of flagged messages.
+- **Responses:** `RespondToAccountComplianceReviewCase` authorizes responding to a Safety Case, which closes it.
+- **Scope:** The actions are account-scoped, so use `Resource: "*"`. You cannot limit them to the Safety Cases of one workspace or region. Grant them only to principals you trust with all of your organization’s Safety Cases and flagged messages.
+- **Wildcards:** `Get*` and `List*` do not match the actions in an `Allow` or a `Deny` statement.
+- **Managed policies:** Only `AnthropicFullAccess` includes the actions.
 
 ### Telemetry destinations
 
@@ -2096,6 +2092,11 @@ CloudTrail classifies each action as either a Data event (high-volume, data-plan
 | `POST` | `/v1/organizations/telemetry_destinations/{id}/workspaces/{workspace_id}` | `AddTelemetryDestinationWorkspace` | Management |
 | `DELETE` | `/v1/organizations/telemetry_destinations/{id}/workspaces/{workspace_id}` | `RemoveTelemetryDestinationWorkspace` | Management |
 | `GET` | `/v1/compliance/activities` | `ListComplianceActivities` | Management |
+| `GET` | `/v1/compliance/review/cases` | `RevealAccountComplianceReviewCases` | Management |
+| `GET` | `/v1/compliance/review/cases/{id}` | `RevealAccountComplianceReviewCases` | Management |
+| `POST` | `/v1/compliance/review/cases/{id}/respond` | `RespondToAccountComplianceReviewCase` | Management |
+| `GET` | `/v1/compliance/review/notices` | `RevealAccountComplianceReviewNotices` | Management |
+| `GET` | `/v1/compliance/review/items/{id}` | `RevealAccountComplianceReviewItem` | Management |
 | `POST` | `/v1/agents` | `CreateAgent` | Data |
 | `GET` | `/v1/agents` | `ListAgents` | Data |
 | `GET` | `/v1/agents/{id}` | `GetAgent` | Data |
@@ -2188,24 +2189,56 @@ AWS provides five managed policies for Claude Platform on AWS. All managed polic
 | `AnthropicFullAccess` | `aws-external-anthropic:*` |
 | `AnthropicReadOnlyAccess` | `Get*`, `List*`, `CallWithBearerToken` |
 | `AnthropicInferenceAccess` | `Get*`, `List*`, `CreateInference`, `CreateBatchInference`, `CancelBatchInference`, `DeleteBatchInference`, `CountTokens`, `CallWithBearerToken` |
-| `AnthropicLimitedAccess` | All `AnthropicInferenceAccess` actions, plus all Claude Managed Agents actions (agents, sessions, environments, vaults, memory stores, webhooks, and self-hosted environment work) |
+| `AnthropicLimitedAccess` | All `AnthropicInferenceAccess` actions, plus all Claude Managed Agents actions (agents, sessions, environments, vaults, memory stores, webhooks, and self-hosted environment work) and [conditional `AssumeConsole`](#policies-for-the-claude-console) |
 | `AnthropicSelfHostedEnvironmentAccess` | `GetEnvironment`, `ProcessEnvironmentWork`, `GetSession`, `UpdateSession`, `GetSkill`, `CallWithBearerToken` |
 
-`AnthropicInferenceAccess` is the narrowest managed policy sufficient to run inference. It covers both synchronous and batch inference and, through the `Get*` and `List*` wildcards, grants read access to every API resource in the namespace, including Claude Managed Agents (CMA) resources (agents, sessions, environments, vaults, memory stores, and webhooks). This includes file content download through `GetFile` (see the [Files](#files) note), skill content download through `GetSkill` (see the [Skills](#skills) note), and memory contents through `GetMemoryStore`. Vault credential secrets and webhook signing secrets are not exposed: those fields are write-only and are never returned by `GetVault` or `GetWebhook` (see [Authenticate with vaults](../Other/managed-agents-vaults.md)). `AnthropicInferenceAccess` does not grant file creation or deletion, skill management, user profile management, workspace mutation, encryption key management, telemetry destination management, or any Claude Managed Agents write action (create, update, archive, delete, process, or rotate). To exclude CMA reads, replace `AnthropicInferenceAccess` with a custom policy that enumerates only the specific non-CMA actions you need.
+### What the read wildcards grant
 
-
+`AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, and `AnthropicLimitedAccess` include the `Get*` and `List*` wildcards. A principal with any of these policies can read every API resource except those under [Safety Cases](#safety-cases). To limit what a principal can read, replace the managed policy with a custom policy that lists only the actions it needs.
 
-`AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, and `AnthropicLimitedAccess` all carry the `Get*` and `List*` wildcards, which grant read access to all content in the workspace: file bytes, skill content, batch results, session conversation history, and memory contents. The wildcards also grant `GetKey` and `ListKeys`, which read the organization’s registered encryption key configurations (key ARNs and metadata, never key material). They also grant the account-scoped `GetUserProfile` and `ListUserProfiles`, which read user profiles. The `List*` wildcard also grants `ListComplianceActivities`, which reads the organization’s compliance [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) once the Compliance API is enabled for the organization (see [Compliance](#compliance)). It also grants `ListAccountUsage` and `ListAccountCost`, which read the organization’s usage and cost data (see [Usage and cost](#usage-and-cost)). The wildcards also grant `GetAccountTelemetryDestination`, `ListAccountTelemetryDestinations`, and `ListAccountTelemetryDestinationWorkspaces`, which read the organization’s telemetry destinations but never their header values. Vault credential secrets and webhook signing secrets are not exposed; those fields are write-only and are never returned by `GetVault` or `GetWebhook`. If your principal should not read existing content, use a custom policy that enumerates only the actions you need.
+The wildcards grant read access to all content in every workspace:
 
-`AnthropicLimitedAccess` includes all Claude Managed Agents actions in addition to inference actions.
+- [File contents](#files)
+- [Skill contents](#skills)
+- [Batch results](#batch-processing)
+- [Session conversation history](#sessions)
+- [Memory store contents](#memory-stores)
+
+They also grant read access to settings and records, including these:
+
+| Resource | What a principal can read |
+|:---|:---|
+| [Agents](#agents) and [environments](#environments) | Each agent and environment |
+| [Vaults](#vaults) and [webhooks](#webhooks) | Each vault and webhook, but never credential secrets or signing secrets |
+| [User profiles](#user-profiles) | Every user profile in the account |
+| [Encryption keys](#encryption-keys) | Registered key ARNs and metadata, but never key material |
+| [Compliance](#compliance) | The organization’s Activity Feed, if the Compliance API is on |
+| [Telemetry destinations](#telemetry-destinations) | The organization’s destinations, but never their header values |
+| [Usage and cost](#usage-and-cost) | The organization’s usage and cost data |
+
+### Policies for inference
+
+`AnthropicInferenceAccess` is the narrowest managed policy sufficient to run inference. It covers both synchronous and batch inference, and it includes the [read wildcards](#what-the-read-wildcards-grant). It does not grant the following:
+
+- File creation or deletion
+- Skill management
+- User profile management
+- Workspace mutation
+- Encryption key management
+- Telemetry destination management
+- Any Claude Managed Agents write action (create, update, archive, delete, process, or rotate)
+
+To run inference and also use every Claude Managed Agents action, attach `AnthropicLimitedAccess`.
+
+To prevent all model calls, deny both `CreateInference` and `CreateBatchInference`. They are separate actions, so denying one does not block the other.
+
+### Policy for self-hosted sandboxes
 
 `AnthropicSelfHostedEnvironmentAccess` is the narrowest managed policy sufficient to run a [self-hosted sandbox](../Other/managed-agents-self-hosted-sandboxes.md) worker. Attach it to the principal your environment worker authenticates as.
 
+### Policies for the Claude Console
+
 To open the Claude Console, a principal needs `AssumeConsole` (see [Console access](#console-access)). `AnthropicFullAccess` allows it through `aws-external-anthropic:*`. `AnthropicLimitedAccess` allows it only under a condition (see [AnthropicLimitedAccess in the AWS Managed Policy Reference](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AnthropicLimitedAccess.html)). A custom policy can also grant `aws-external-anthropic:AssumeConsole`.
-
-
-
-`CreateInference` and `CreateBatchInference` are separate actions. Denying one does not block the other. If you intend to prevent all model calls, deny both.
 
 ## Example policies
 
@@ -2334,6 +2367,8 @@ Grants a CI/CD role the actions needed to create and manage workspaces, without 
 - [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) for setup, authentication, and platform overview
 - [AWS IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) for IAM policy syntax and evaluation logic
 - [AWS CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/) for audit logging configuration
+
+[PreviousService tiers](service-tiers.md)[NextGoogle Cloud IAM permissions](claude-models-on-google-cloud-anthropic-managed-iam-permissions.md)
 
 ---
 
@@ -2698,23 +2733,17 @@ Path: 04-API-Reference/Endpoints/errors.md
 
 # Claude API errors
 
-Copy page
-
-
-
 Understand the HTTP status codes, error response shape, and request IDs the Claude API returns, and handle errors with the SDK’s typed exceptions.
 
-Copy page
-
-
-
-To find the SDK error that an API error becomes, see [SDK error types](#sdk-error-types). To catch it in your code, see [Handle errors](handle-errors.md).
+To find the SDK error that an API error becomes, see [SDK error types](#sdk-error-types). To catch it in your code, see [Handle errors](handle-errors.md). For TLS failures, see [TLS handshake errors](#tls-handshake-errors).
 
 ## HTTP errors
 
 The API follows a predictable HTTP error code format:
 
 - 400 - `invalid_request_error`: There’s an issue with the format or content of your request. The API might also use this error type for other 4XX status codes not listed in this section. The API also returns a 400 when usage reaches an organization or workspace [spend limit you set](rate-limits.md#setting-your-own-spend-limit). Limits on the [Claude Code workspace](../Other/manage-claude-workspaces.md#claude-code-workspace) are the exception: they can return a 429 instead. If the message names a problem with your request, look for it in [Common validation errors](#common-validation-errors).
+
+  On [models later than Claude 5.5](../Guides/build-with-claude-structured-outputs-later-models.md), output that never matches your schema usually returns a 200 with `stop_reason: "schema_enforcement_failed"`. Some requests return an error instead. See [Where the result differs](../Guides/build-with-claude-structured-outputs-output-that-never-matches.md#where-the-result-differs).
 
 - 401 - `authentication_error`: There’s an issue with your credential (for example, an API key that’s malformed, revoked, or expired; see [Key expiration](../Other/manage-claude-api-keys.md#key-expiration)). On Claude Platform on AWS, this can also indicate a problem with your AWS credentials or SigV4 signature. For the credentials you can send, see [Authentication](../Other/manage-claude-authentication.md). To create a key, see [Get your Claude API key](../Other/get-api-key.md).
 
@@ -2742,6 +2771,8 @@ The API follows a predictable HTTP error code format:
 
   To tell the spend cap from a rate limit in code, check the [error code](#error-codes).
 
+  On models later than Claude 5.5, a 429 can have the error code `schema_compilation_rate_limit_exceeded`. It means that your organization used up its share of the time to compile JSON output schemas. Retry later, or send fewer different schemas. See [Schema compilation](../Guides/build-with-claude-structured-outputs-later-models.md#schema-compilation) in Structured outputs on later models.
+
 - 500 - `api_error`: An unexpected error has occurred internal to Anthropic’s systems. Don’t retry if the response’s `x-should-retry` header is `false` (see [Retries](#retries)). If the error persists, contact support with the [request ID](#request-id). If the error type is `timeout_error` instead, see the 504 entry.
 
 - 504 - `timeout_error`: The request timed out while processing. The API also returns `timeout_error` with other status codes, such as a 500 when a request reaches the server’s time limit before the response starts. For long-running Messages API requests, use the [streaming Messages API](../Guides/build-with-claude-streaming.md). See [Long requests](#long-requests) for more options.
@@ -2751,6 +2782,8 @@ The API follows a predictable HTTP error code format:
   
 
   A 529 error can occur when the API experiences high traffic across all users.
+
+  On models later than Claude 5.5, a 529 can also mean that the API can’t compile your JSON output schema right now. Retry later. See [Schema compilation](../Guides/build-with-claude-structured-outputs-later-models.md#schema-compilation) in Structured outputs on later models.
 
 When receiving a [streaming](../Guides/build-with-claude-streaming.md) response over server-sent events (SSE), an error can occur after the API returns a 200 response. In that case, error handling doesn’t follow these standard mechanisms. See [Error events](../Guides/build-with-claude-streaming.md#error-events) for the shape of mid-stream errors.
 
@@ -2835,19 +2868,21 @@ For the full list of codes, see [`ErrorDetails`](https://platform.claude.com/doc
 
 This section lists what to catch or check in the SDK for each kind of error. To write a handler, see [Handle errors](handle-errors.md).
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -2893,7 +2928,7 @@ On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.m
 
 When the API returns an error response, read the ID from the SDK error in `request_id`. For a sample, see [Catch errors by kind](handle-errors.md#catch-errors-by-kind). When a request succeeds, read the ID from the response.
 
-The Python and TypeScript SDKs expose the request ID as a `_request_id` property on top-level response objects. The C#, Go, Java, and PHP SDKs expose it through their raw-response accessors, and the Ruby SDK through [middleware](../Other/cli-sdks-libraries-middleware.md). In every SDK except Ruby, use `with_raw_response` to read any other [response header](overview.md#response-headers), such as `anthropic-organization-id` and [`anthropic-workspace-id`](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response). In Ruby, use the same middleware. On Claude Platform on AWS, use the raw-response accessor to read the AWS request ID (`x-amzn-requestid`) as well:
+The Python, TypeScript, and Rust SDKs expose the request ID on top-level response objects, as `_request_id`. The C#, Go, Java, and PHP SDKs expose it through their raw-response accessors, and the Ruby SDK through [middleware](../Other/cli-sdks-libraries-middleware.md). In every SDK except Ruby, use `with_raw_response` to read any other [response header](overview.md#response-headers), such as `anthropic-organization-id` and [`anthropic-workspace-id`](../Other/manage-claude-workspaces.md#identify-the-workspace-behind-an-api-response). In Ruby, use the same middleware. On Claude Platform on AWS, use the raw-response accessor to read the AWS request ID (`x-amzn-requestid`) as well:
 
 cURL
 
@@ -2916,6 +2951,10 @@ Ruby
 Python (Claude Platform on AWS)
 
 TypeScript (Claude Platform on AWS)
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -2969,6 +3008,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -3018,7 +3061,7 @@ If thinking blocks in the request don’t match what the API returned, the reque
 
 
 
-With tool use, pass back every `thinking` and `redacted_thinking` block from the assistant turn exactly as received, including blocks whose `thinking` field is empty. If your application filters content blocks by type before resending, include both `thinking` and `redacted_thinking`. This is a different failure from the [prefix check](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check), whose error says that a block is bound to a different conversation. Setting `prefix_mismatch_behavior` might not clear it. See the [fix for modified thinking blocks](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-blocks-modified) in Troubleshooting thinking.
+With tool use, pass back every `thinking` and `redacted_thinking` block from the assistant turn exactly as received, including blocks whose `thinking` field is empty. If your application filters content blocks by type before resending, include both `thinking` and `redacted_thinking`. This is a different failure from the [prefix check](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check), whose error says that a block is bound to a different conversation. Setting `prefix_mismatch_behavior` might not clear it. See the [fix for modified thinking blocks](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-blocks-modified) in Thinking troubleshooting.
 
 ### Extended thinking not supported
 
@@ -3030,7 +3073,7 @@ Claude 4.7 and later models don’t support extended thinking. Sending `thinking
 
 
 
-Use [adaptive thinking](../Guides/build-with-claude-thinking.md) instead. For the parameter mapping, see [Migrating to adaptive thinking](../Guides/build-with-claude-extended-thinking.md#migrating-to-adaptive-thinking). To fix the error from its symptom, see [A 400 error says `"thinking.type.enabled"` is not supported](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-type-enabled).
+Use [adaptive thinking](../Guides/build-with-claude-thinking-adaptive.md) instead. For the parameter mapping, see [Extended thinking migration](../Guides/build-with-claude-extended-thinking-migration.md). To fix the error from its symptom, see [Extended thinking not supported](../Guides/build-with-claude-extended-thinking-troubleshooting.md#extended-thinking-not-supported) in Extended thinking troubleshooting.
 
 ### Adaptive thinking not supported
 
@@ -3042,19 +3085,21 @@ adaptive thinking is not supported on this model
 
 
 
-Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](../Guides/build-with-claude-extended-thinking.md) for the configuration and the [symptom-first fix for the adaptive thinking error](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-type-adaptive) in Troubleshooting thinking.
+Use `thinking: {"type": "enabled", "budget_tokens": N}` on these models; see [Extended thinking](../Guides/build-with-claude-extended-thinking.md) for the configuration and the [symptom-first fix for the adaptive thinking error](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-type-adaptive) in Thinking troubleshooting.
 
 ### Thinking cannot be disabled
 
-On Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Fable 5.1, [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md), Claude Fable 5, [Claude Mythos 5](../../20-Models/models-mythos-5-overview.md), Claude Opus 5.5, and [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md), thinking is always on. Sending `thinking: {"type": "disabled"}` to any of these models returns a 400 `invalid_request_error`. On all of these models except Claude Mythos Preview, the message reads:
+Sending `thinking: {"type": "disabled"}` to a [model with thinking always on](../Guides/build-with-claude-thinking-reference-configuration.md#thinking-types-by-model) returns a 400 `invalid_request_error`:
 
 ```
-"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.
+"thinking.type.disabled" is not supported for this model. Use "thinking.type.adaptive" and to minimize thinking, set "output_config.effort" to "low".
 ```
 
 
 
-On Claude Mythos Preview, the only one of these models that accepts extended thinking, the message reads:
+Omit the `thinking` field to use adaptive thinking. To reduce cost or latency, lower the [effort](../Guides/build-with-claude-effort.md) level. If your goal is to hide the thinking text, always-on models already [omit it by default](../Guides/build-with-claude-thinking-reference-configuration.md#display-defaults-by-model).
+
+On [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md), the only always-on model that accepts extended thinking, the fix is the same, but the message reads:
 
 ```
 "thinking.type.disabled" is not supported for this model. Thinking defaults to adaptive mode when not specified; use "thinking.type.enabled" with "budget_tokens" for extended thinking.
@@ -3062,7 +3107,7 @@ On Claude Mythos Preview, the only one of these models that accepts extended thi
 
 
 
-On Claude Sonnet 5.5, thinking can’t be set to `disabled`. Use `thinking: {"type": "between_tools"}` for the lowest thinking setting, which turns off up-front thinking. Sending `thinking: {"type": "disabled"}` returns a 400 `invalid_request_error` with this message:
+Claude Sonnet 5.5 also rejects `"disabled"`, with this message:
 
 ```
 To turn thinking off on this model, send "thinking": {"type": "between_tools"} instead of {"type": "disabled"}. The model does not think before responding. The short updates it writes between tool calls come back as thinking blocks.
@@ -3070,7 +3115,11 @@ To turn thinking off on this model, send "thinking": {"type": "between_tools"} i
 
 
 
-At `xhigh` or `max` [effort](../Guides/build-with-claude-effort.md), a request with `between_tools` also returns a 400 `invalid_request_error`. The error message says thinking is disabled because `between_tools` has no up-front thinking:
+To turn off up-front thinking on Claude Sonnet 5.5, send `thinking: {"type": "between_tools"}` at `high` effort or below.
+
+### Effort not supported while thinking is off
+
+[Some models limit effort](../Guides/build-with-claude-thinking-turn-off-troubleshooting.md#effort-too-high) when you turn thinking off with `"disabled"` or `"between_tools"`. Setting [effort](../Guides/build-with-claude-effort.md) to `xhigh` or `max` then returns a 400 `invalid_request_error`:
 
 ```
 output_config.effort 'xhigh' is not supported when thinking is disabled on this model. Use effort 'high' or below, or enable thinking.
@@ -3078,7 +3127,7 @@ output_config.effort 'xhigh' is not supported when thinking is disabled on this 
 
 
 
-With `between_tools`, effort can’t change mid-conversation: a per-message `output_config.effort` that differs from the level in effect returns a 400 error. The error names the position of the message that set the new level:
+On these models, [changing effort mid-conversation](../Guides/build-with-claude-thinking-turn-off-troubleshooting.md#effort-changed-during-the-conversation) with thinking off also returns a 400 error. The error names the position of the message that set the new level:
 
 ```
 messages.N: output_config.effort 'low' differs from the 'high' in effect before it; effort cannot change when thinking is disabled on this model. Use effort 'high', or enable thinking.
@@ -3086,11 +3135,14 @@ messages.N: output_config.effort 'low' differs from the 'high' in effect before 
 
 
 
-Claude Haiku 5.5 accepts `thinking: {"type": "disabled"}` and holds it to the same two effort limits that apply to `between_tools`: at `xhigh` or `max` effort, or with a per-message `output_config.effort` that differs from the level in effect, the request returns a 400 `invalid_request_error` with the matching message shown earlier.
+Both errors have the same fixes:
 
-In both messages, “enable thinking” means adaptive thinking: omit the `thinking` field or send `thinking: {"type": "adaptive"}`. Claude Sonnet 5.5 and Claude Haiku 5.5 also reject `"enabled"` with a 400 error. To vary effort for each turn, use adaptive thinking.
+- **To keep thinking off:** Stay at one effort level, `high` or below.
+- **To use higher effort or change it between turns:** Omit the `thinking` field or send `thinking: {"type": "adaptive"}`. Don’t send `"enabled"`, which these models reject.
 
-Sending `thinking: {"type": "between_tools"}` to any model other than Claude Sonnet 5.5 returns a 400 `invalid_request_error`:
+### `between_tools` not supported
+
+Sending `thinking: {"type": "between_tools"}` to any model other than Claude Sonnet 5.5 returns a 400 `invalid_request_error` whose message starts with:
 
 ```
 "thinking.type.between_tools" is not supported for this model.
@@ -3098,13 +3150,11 @@ Sending `thinking: {"type": "between_tools"}` to any model other than Claude Son
 
 
 
-For the fixes, see the [`between_tools` and effort errors](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-type-between-tools) in Troubleshooting thinking.
-
-Omit the `thinking` parameter and the request runs with adaptive thinking. To keep thinking content out of responses without turning thinking off, set `display: "omitted"` on the thinking configuration. See the [fix for the disabled thinking error](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-type-disabled) in Troubleshooting thinking.
+Omit the `thinking` field or send a [value that your model accepts](../Guides/build-with-claude-thinking-reference-configuration.md#thinking-types-by-model). To minimize thinking on a model where it’s always on, set [effort](../Guides/build-with-claude-effort.md) to `low`. If you’re moving to Claude Sonnet 5.6, see the [`between_tools` error](../Guides/build-with-claude-thinking-turn-off-troubleshooting.md#between-tools-not-supported) in Turn off thinking troubleshooting.
 
 ### Forced tool use not supported
 
-Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) don’t support forced tool use. Sending `tool_choice: {"type": "any"}` or `tool_choice: {"type": "tool", "name": "..."}` to any of these models, including on the [token counting endpoint](../Guides/build-with-claude-token-counting.md), returns a 400 `invalid_request_error`:
+[Models that don’t support forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use) reject `tool_choice: {"type": "any"}` and `tool_choice: {"type": "tool", "name": "..."}`, including on the [token counting endpoint](../Guides/build-with-claude-token-counting.md). The request returns a 400 `invalid_request_error`:
 
 ```
 tool_choice: type "tool" and "any" are not supported for this model.
@@ -3112,11 +3162,15 @@ tool_choice: type "tool" and "any" are not supported for this model.
 
 
 
-`tool_choice: {"type": "auto"}` (the default) and `{"type": "none"}` are accepted. Use `auto` with [strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) to keep tool inputs schema-valid, or [structured outputs](../Guides/build-with-claude-structured-outputs.md) when you need the response itself in a fixed JSON shape. See [Forcing tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use).
+These models accept `auto` (the default) and `none`. To replace a forced call, use `auto` with the approach that fits your goal:
+
+- **To steer Claude to a tool:** Ask for the tool in a `user` message, and check that Claude calls it.
+- **To keep tool inputs schema-valid:** Use [strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md).
+- **To get the response itself in a fixed JSON shape:** Use [structured outputs](../Guides/build-with-claude-structured-outputs.md).
 
 ### Computer use tool version not supported
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 return a 400 error for any [computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) tool version they don’t accept. On the Claude API, that includes `computer_20251124` with its beta header. They don’t accept `computer_20250124` on any platform. The Claude API’s `invalid_request_error` message names the rejected type and, after `Did you mean one of`, lists the tool types the model accepts. For Claude Opus 5.5, the message begins:
+Sending a [computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) tool version that the model doesn’t accept returns a 400 error, even with that version’s beta header. For example, with Claude Opus 5.5 on the Claude API, the `invalid_request_error` message starts with:
 
 ```python
 'claude-opus-5-5' does not support tool types: computer_20251124.
@@ -3124,9 +3178,12 @@ Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Cla
 
 
 
-The Claude API returns the same message for any Anthropic-defined tool type that the requested model doesn’t support. Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 support computer use through the `computer_toolset_20260801` toolset. Declare `{"type": "computer_toolset_20260801"}` without the beta header and update your agent loop as described in [Migrate from `computer_20251124`](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). To move from `computer_20250124`, see [Move computer use to the toolset](../../20-Models/models-haiku-5-5-migration-guide.md#computer-use-toolset) in the Claude Haiku 5.5 migration guide.
+Send a version that your model accepts:
 
-On Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 also accept the `computer_20251124` tool with the `computer-use-2025-11-24` beta header. With Amazon Bedrock’s InvokeModel API, send `computer-use-2025-11-24` in the `anthropic_beta` array of the request body instead of in a header. For that API, see [Claude on Amazon Bedrock (`bedrock-runtime`)](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md). For the models to use with each earlier version, see [Earlier tool versions](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#earlier-tool-versions).
+- **The computer use toolset:** On a [model that supports it](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#feature-availability), replace `computer_20251124` or `computer_20250124` with `computer_toolset_20260801`. Then, make the other changes in [Migrate from `computer_20251124`](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124).
+- **An earlier version:** Use the [earlier tool version](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#earlier-tool-versions) listed for your model and platform, if there is one.
+
+The Claude API returns the same message for any Anthropic-defined tool type that the model doesn’t support. The message lists the accepted types after `Did you mean one of`.
 
 ### Thinking block bound to a different conversation
 
@@ -3143,7 +3200,7 @@ Resending the same history fails the same way. Fixing the code that made the edi
 - Send the `thinking-binding-controls-2026-08-01` beta header and set `thinking.block_binding.prefix_mismatch_behavior` to `"drop_block"`, on the retry and on every later request in that conversation. On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`.
 - Strip the block the error names and every `thinking` and `redacted_thinking` block after it, in that message and in every later message. Retry, and leave the stripped blocks out of later requests.
 
-To stop new conversations from failing, [keep the history append-only](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#what-to-check). See the [fix for an invalid thinking block signature](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-block-signature) in Troubleshooting thinking.
+To stop new conversations from failing, [keep the history append-only](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#what-to-check). See the [fix for an invalid thinking block signature](../Guides/build-with-claude-thinking-troubleshooting.md#error-thinking-block-signature) in Thinking troubleshooting.
 
 Sending `thinking.block_binding` without the `thinking-binding-controls-2026-08-01` [beta header](beta-headers.md) returns a 400 `invalid_request_error` whose message ends in:
 
@@ -3155,17 +3212,47 @@ block_binding: Extra inputs are not permitted
 
 Add the header, turn thinking on, or remove the field.
 
+### Data retention required
+
+Some [models require 30-day data retention](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements). If your [legacy zero data retention (Legacy ZDR)](../Other/manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) arrangement doesn’t cover the one you call, the Claude API returns a 400 `invalid_request_error`:
+
+```
+In order to access this model, your organization or workspace must have data retention enabled.
+```
+
+
+
+For Claude Mythos models, the error is a 404 `not_found_error` instead. A 404 can also mean that you don’t have access to the model, so ask your account team to confirm your access before you turn on retention.
+
+To use the model with data retention, call it from a [workspace with 30-day retention enabled](../Other/manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace). That setting covers the workspace’s requests to every model.
+
+To keep zero data retention, do one of the following:
+
+- Use [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md), if your organization qualifies for it.
+- For Claude Opus 5.6, check whether your organization can [become eligible under Legacy ZDR](../Other/manage-claude-api-and-data-retention.md#legacy-zdr-eligibility).
+- Use a model that doesn’t require data retention, such as Claude Opus 5.5.
+
 ### Outbound web identity federation disabled (Claude Platform on AWS)
 
 If every request to [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) returns `"Outbound web identity federation is disabled for your account"`, run `aws iam enable-outbound-web-identity-federation` once for each AWS account. See [Enable outbound web identity federation](../Guides/build-with-claude-claude-platform-on-aws.md#enable-outbound-web-identity-federation) for details.
+
+## TLS handshake errors
+
+The certificates for `api.anthropic.com`, `platform.claude.com`, and `claude.ai` are changing to P-384 keys. Most clients need no changes. Check now that your client or proxy supports P-384, and remove any leaf or intermediate certificate pins.
+
+### Test for P-384 support
+
+Request `https://code.claude.com/docs`, which uses P-384, with the same client, proxy, and TLS settings that you use for Claude. If the handshake fails with an error such as `wrong curve`, enable TLS 1.3 (recommended) or the P-384 curve (`secp384r1`). The Claude API will require TLS 1.3 in the future.
+
+On a proxy or gateway, apply either fix to its outgoing connections. Keep your existing TLS versions and curves enabled, because turning them off can break connections.
 
 ## Next steps
 
 
 
-[Troubleshooting thinking](../Guides/build-with-claude-thinking-troubleshooting.md)
+[Thinking troubleshooting](../Guides/build-with-claude-thinking-troubleshooting.md)
 
-Symptom-first fixes for thinking configuration 400 errors, empty thinking blocks, and `max_tokens` stops.
+Fix empty or missing thinking blocks, cut-off answers, lost cache hits, and errors about thinking blocks.
 
 
 
@@ -3178,6 +3265,8 @@ To mitigate misuse and manage capacity on the API, limits are in place on how mu
 [Handle errors](handle-errors.md)
 
 Use the SDK to catch Claude API errors by error code, HTTP status, or connection failure and to handle an error that arrives in a stream.
+
+[PreviousBeta headers](beta-headers.md)[NextHandle errors](handle-errors.md)
 
 ---
 
@@ -4632,15 +4721,7 @@ Path: 04-API-Reference/Endpoints/ip-addresses.md
 
 # IP addresses
 
-Copy page
-
-
-
-Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
-
-Copy page
-
-
+Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice. Some traffic uses other addresses.
 
 This page groups Anthropic’s IP addresses by the direction of traffic, from Anthropic’s point of view:
 
@@ -4667,6 +4748,29 @@ On Claude Platform on AWS, [OpenTelemetry trace deliveries](../Other/manage-clau
 ```
 
 
+
+### Which traffic uses which range
+
+`160.79.104.0/21` carries a mix of traffic. `153.61.208.0/20` contains two smaller ranges, `153.61.208.0/21` and `153.61.216.0/21`. A rule for the `/20` covers both. A rule for `160.79.104.0/21` alone doesn’t cover them.
+
+Each kind of traffic can come from either range listed for it.
+
+- **From `160.79.104.0/21` or `153.61.216.0/21`:**
+  - Git hosts
+  - Connectors
+  - Webhooks
+  - Inference hooks
+  - Encryption key services
+  - Identity federation
+  - OpenTelemetry trace deliveries
+  - Claude Tag’s connected services
+- **File downloads:** `160.79.104.0/21` or `153.61.208.0/21`.
+
+This list doesn’t cover every kind of traffic.
+
+Claude’s hosted browser uses the addresses listed under `Claude-Agent` at [claude.com/.well-known/sail](https://claude.com/.well-known/sail), which can change over time. For details, see [how Anthropic-hosted browsers identify themselves](../../15-Claude-AI-Features/how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s.md).
+
+On Claude Platform on AWS and some other clouds and regions, some calls come from unlisted addresses, which can change.
 
 ## Inbound IP addresses
 
@@ -4715,6 +4819,8 @@ Anthropic no longer uses the following outbound IP addresses. If you allowlisted
 ```
 
 
+
+[PreviousMigrating to 2026-10-21](migration-2026-10-21.md)[NextSupported regions](supported-regions.md)
 
 ---
 
@@ -8723,30 +8829,31 @@ curl https://api.anthropic.com/v1/messages/count_tokens \
 Source: https://platform.claude.com/docs/en/api/messages/create
 Path: 04-API-Reference/Endpoints/messages-create.md
 
-Claude PlatformAmazon BedrockClaude Platform
-
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-
-
-
-A beta version of this method exists and may have additional functionality. [View the beta version](http-beta-messages-create.md).
-
-1.  [API reference](http.md)
-2.  [Messages](https://platform.claude.com/docs/en/api/http/messages)
+2.  [Messages API](https://platform.claude.com/docs/en/api/http/messages)
 
 # Create a Message
 
-Copy page
-
-
-
-API version 2026-10-21
-
-Claude PlatformAmazon BedrockClaude Platform
-
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.
 
 POST/v1/messages
+
+Cloud platform
+
+Cloud platform: Claude Platform
+
+API version
+
+API version: Latest
+
+Stability
+
+Stability: Stable
+
+Streaming
+
+Language
+
+Language: cURL
 
 Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.
 
@@ -8920,128 +9027,6 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
-
-"claude-fable-5-2"
-
-
-
-Built for the most ambitious work in coding, enterprise workflows, and the sciences
-
-"claude-mythos-5-2"
-
-
-
-Built for the most demanding cybersecurity and life sciences research, available through verification programs
-
-"claude-haiku-5-5"
-
-
-
-Fastest model for high-volume, real-time tasks
-
-"claude-sonnet-5-5"
-
-
-
-Efficient model for coding and agents
-
-"claude-fable-5-1"
-
-
-
-Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
-
-"claude-opus-5-5"
-
-
-
-Powerful intelligence for coding, knowledge work, and long-running agents
-
-"claude-mythos-5-1"
-
-
-
-Our most capable model for cybersecurity and biology research, available through trusted access programs
-
-"claude-sonnet-5"
-
-
-
-Efficient model for coding and agents
-
-"claude-fable-5"
-
-
-
-Next generation of intelligence for the hardest knowledge work and coding problems
-
-"claude-mythos-5"
-
-
-
-Most capable model for cybersecurity and biology research
-
-"claude-opus-5"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-8"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-7"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-6"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-sonnet-4-6"
-
-
-
-Best combination of speed and intelligence
-
-"claude-haiku-4-5"
-
-
-
-"claude-haiku-4-5-20251001"
-
-
-
-
-
-"claude-opus-4-5"⁠Deprecated
-
-
-
-Powerful intelligence for long-running agents and coding
-
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
-
-
-
-"claude-opus-4-5-20251101"⁠Deprecated
-
-
-
-Powerful intelligence for long-running agents and coding
-
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
-
-string
-
-
 
 
 
@@ -10230,6 +10215,18 @@ See [models](https://docs.anthropic.com/en/docs/models-overview) for additional 
 
 One of the following:
 
+"claude-opus-5-6"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-sonnet-5-6"
+
+
+
+Efficient model for coding and agents
+
 "claude-fable-5-2"
 
 
@@ -10410,7 +10407,7 @@ The request could enable biological harm, such as dangerous lab methods. Benefic
 
 
 
-The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
 "reasoning_extraction"
 
@@ -10446,19 +10443,20 @@ stop_reason: [StopReason](https://platform.claude.com/docs/en/api/http/messages#
 
 
 
-The reason that we stopped.
+The reason the response stopped.
 
-This may be one the following values:
+Possible values:
 
-- `"end_turn"`: the model reached a natural stopping point
-- `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-- `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-- `"tool_use"`: the model invoked one or more tools
-- `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-- `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-- `"model_context_window_exceeded"`: we exceeded the model's context window
+- `"end_turn"`: The model reached a natural stopping point.
+- `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+- `"stop_sequence"`: The model generated one of your `stop_sequences`.
+- `"tool_use"`: The model called one or more tools.
+- `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+- `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+- `"model_context_window_exceeded"`: The model reached its context window limit.
+- `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+This value is null only in the `message_start` event of a streaming response.
 
 One of the following:
 
@@ -10490,6 +10488,10 @@ One of the following:
 
 
 
+"schema_enforcement_failed"
+
+
+
 
 
 stop_sequence: string or null
@@ -10516,21 +10518,11 @@ For example, `output_tokens` will be non-zero, even for an empty string response
 
 Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
 
-
-
-RawMessageStreamEvent = [RawMessageStartEvent](https://platform.claude.com/docs/en/api/http/messages#raw_message_start_event) or [RawMessageDeltaEvent](https://platform.claude.com/docs/en/api/http/messages#raw_message_delta_event) or [RawMessageStopEvent](https://platform.claude.com/docs/en/api/http/messages#raw_message_stop_event) or 3 more
-
-
-
-One of the following:
-
 ##### Errors
 
 Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
-
-On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
 
 
 
@@ -10571,6 +10563,14 @@ HTTP status 400error_code: "cmek_key_network_blocked"
 
 
 The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+
+
+HTTP status 400error_code: "cmek_not_approved"
+
+
+
+Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 
 
@@ -10790,6 +10790,14 @@ The organization can only send requests that are billed to a customer through Li
 
 
 
+HTTP status 403error_code: "organization_media_urls_disabled"
+
+
+
+An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
+
+
 HTTP status 403error_code: "user_profile_billing_not_authorized"
 
 
@@ -10851,6 +10859,14 @@ HTTP status 429error_code: "ramp_limit_exceeded"
 
 
 The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+
+
+HTTP status 429error_code: "schema_compilation_rate_limit_exceeded"
+
+
+
+The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 
 
@@ -10990,6 +11006,11 @@ Response 200
 }
 ```
 
+- [Headers](#section-headers)
+- [Body](#section-body)
+- [Returns](#section-returns)
+- [Errors](#section-errors)
+
 ##### Response examples
 
 Response 200
@@ -11035,6 +11056,25 @@ Response 200
     },
     "cache_creation_input_tokens": 2051,
     "cache_read_input_tokens": 2051,
+    "inference_geo": "global",
+    "input_tokens": 2095,
+    "output_tokens": 503,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 2,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
+```
+
+Create a Message
+
+[PreviousMessages API](https://platform.claude.com/docs/en/api/http/messages)[NextCount tokens in a Message](https://platform.claude.com/docs/en/api/http/messages/count_tokens)
 
 ---
 
@@ -21404,15 +21444,7 @@ Path: 04-API-Reference/Endpoints/overview.md
 
 # API overview
 
-Copy page
-
-
-
 Understand the Claude API’s available endpoints, authentication headers, client SDKs, pagination, rate limits, and cloud platform access options.
-
-Copy page
-
-
 
 The Claude API is a RESTful API at `https://api.anthropic.com` that lets your own code use Claude models and Claude Managed Agents. For example, your code can send messages to Claude or run agent sessions in managed cloud sandboxes.
 
@@ -21586,7 +21618,7 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-cost.md).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md).
 - **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 
@@ -21614,13 +21646,15 @@ Agents, Sessions, and Environments endpoints
 
 [Client SDKs](../Other/cli-sdks-libraries-overview.md)
 
-Python, TypeScript, C#, Go, Java, PHP, and Ruby
+Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (in beta)
 
 
 
 [Rate limits](rate-limits.md)
 
 Usage tiers, requesting higher limits, and the token bucket algorithm
+
+[NextBeta headers](beta-headers.md)
 
 ---
 
@@ -21631,15 +21665,7 @@ Path: 04-API-Reference/Endpoints/rate-limits.md
 
 # Rate limits
 
-Copy page
-
-
-
 To mitigate misuse and manage capacity on the API, limits are in place on how much an organization can use the Claude API.
-
-Copy page
-
-
 
 
 
@@ -21657,17 +21683,13 @@ The API enforces service-configured limits at the organization level, but you ca
 - Limits are designed to prevent API abuse, while minimizing impact on common customer usage patterns.
 - Limits are defined by **usage tier**. Organizations are placed on a tier automatically based on usage history and account standing and can move to a higher tier over time as they use the API.
 - New organizations and organizations with limited usage history may start in the Evaluation tier, with limits below the standard limits shown on this page while account history is established. These starting limits are part of how Anthropic prevents fraud and abuse, and they increase automatically as your organization builds usage history.
-- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/spending-cost.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
+- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
 - You might hit rate limits over shorter time intervals. For instance, a rate of 60 requests per minute (RPM) might be enforced as 1 request per second. Short bursts of requests can exceed the limit and trigger rate limit errors.
 - The following limits are the standard limits for each tier. If you need higher limits, see [Requesting higher limits](#requesting-higher-limits).
 - The API uses the [token bucket algorithm](https://en.wikipedia.org/wiki/Token_bucket) to do rate limiting. This means that your capacity is continuously replenished up to your maximum limit, rather than being reset at fixed intervals.
 - All limits described here represent maximum allowed usage, not guaranteed minimums. These limits are intended to reduce unintentional overspend and ensure fair distribution of resources among users.
 
 ## Spend limits
-
-
-
-**[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The same monthly spend caps apply, and requests stop at the cap in the same way. Billing and tier increases work differently; see [Spend limits on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#spend-limits).
 
 Each of the Start, Build, and Scale tiers carries a monthly spend cap. The cap is the maximum your organization can spend on the API each calendar month. You can view your organization’s monthly spend cap and set your own limit under [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
 
@@ -21678,6 +21700,11 @@ Each of the Start, Build, and Scale tiers carries a monthly spend cap. The cap i
 | Scale      | \$200,000 USD     |
 
 Organizations on the Custom tier have no monthly spend cap; limits are arranged with their account team.
+
+The caps in the table also apply on the following platforms, even though the Claude Console shows **Custom tier** for every organization there. For what works differently, such as how spend is counted and how to raise the cap, see the section for your platform:
+
+- [Spend limits on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#spend-limits)
+- [Spend limits on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#spend-limits)
 
 ### Reaching your spend cap
 
@@ -21735,6 +21762,8 @@ The rate limits for the Messages API are measured in requests per minute (RPM), 
 
 A sharp increase in usage can also cause 429 errors. See [Ramp limits](#ramp-limits).
 
+OTPM limits apply in real time and count only the tokens that the model generates. Setting a higher `max_tokens` value has no rate limit downside.
+
 ### Cache-aware ITPM
 
 **The API’s default ITPM rate limits count only uncached input tokens.** This makes the rate limits effectively higher than they might initially appear.
@@ -21763,23 +21792,19 @@ For rate limit purposes, only `input_tokens` + `cache_creation_input_tokens` cou
 
 **Example:** With a 2,000,000 ITPM limit and an 80 percent cache hit rate, you could effectively process 10,000,000 total input tokens per minute (2M uncached + 8M cached), because cached tokens don’t count toward your rate limit. Those cached tokens are billed at the [cache read rate](../Guides/build-with-claude-prompt-caching.md#pricing), a fraction of the base input price.
 
-To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/spending-cost.md) page in the Claude Console to tune your caching strategy.
+To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/platform-claude-com-playground.md) page in the Claude Console to tune your caching strategy.
 
-OTPM rate limits are evaluated in real time as output tokens are produced, counting only the actual tokens generated. The `max_tokens` parameter does not factor into OTPM rate limit calculations, so there is no rate limit downside to setting a higher `max_tokens` value.
+### Limits by model and tier
 
-Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some rows cover several models that share one limit; see the notes that follow the tables. You can check your current rate limits and behavior on the [Rate limits](../Other/spending-cost.md) page in the Claude Console, or read the configured limits and set workspace limits programmatically with the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
+Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models in the same row share those limits, including any [limit increase](#requesting-higher-limits) or [workspace rate limit](#setting-lower-limits-for-workspaces). Each model has its own [ramp limit](#ramp-limits), so move heavy traffic between models gradually.
 
-
+Start tierStart tier
 
-Rate limits are shared across all `inference_geo` values. Requests with `inference_geo: "us"` and `inference_geo: "global"` draw from the same rate limit pool.
+Build tierBuild tier
 
-Start tier
+Scale tierScale tier
 
-Build tier
-
-Scale tier
-
-Custom tier
+Custom tierCustom tier
 
 Start tier
 
@@ -21787,10 +21812,10 @@ Start tier
 |----|----|----|----|
 | Claude Fable 5.2 | 4,000 | 500,000 | 100,000 |
 | Claude Fable 5.1 and Claude Fable 5¹ | 4,000 | 500,000 | 100,000 |
-| Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Opus 5 | 1,000 | 2,000,000 | 400,000 |
 | Claude Opus 4.x² | 1,000 | 2,000,000 | 400,000 |
-| Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 5 | 1,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 4.6 | 1,000 | 2,000,000 | 400,000 |
 | Claude Haiku 5.5 | 4,000 | 2,000,000 | 400,000 |
@@ -21802,10 +21827,10 @@ Build tier
 |----|----|----|----|
 | Claude Fable 5.2 | 10,000 | 1,500,000 | 300,000 |
 | Claude Fable 5.1 and Claude Fable 5¹ | 10,000 | 1,500,000 | 300,000 |
-| Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Opus 5 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Opus 4.x² | 5,000 | 5,000,000 | 1,000,000 |
-| Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 5 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 4.6 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Haiku 5.5 | 10,000 | 5,000,000 | 1,000,000 |
@@ -21817,10 +21842,10 @@ Scale tier
 |----|----|----|----|
 | Claude Fable 5.2 | 13,000 | 4,000,000 | 800,000 |
 | Claude Fable 5.1 and Claude Fable 5¹ | 13,000 | 4,000,000 | 800,000 |
-| Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Opus 5 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Opus 4.x² | 10,000 | 10,000,000 | 2,000,000 |
-| Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 5 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 4.6 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Haiku 5.5 | 13,000 | 10,000,000 | 2,000,000 |
@@ -21828,11 +21853,15 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-cost.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
-*^(1 Fable rate limit is a total limit that applies to combined traffic across Claude Fable 5.1 and Claude Fable 5. Claude Fable 5.2 has a separate rate limit and is not part of this combined bucket. Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5 share a separate combined limit.)*
+*^(1 The Claude Fable rows don’t cover Claude Mythos 5.2, Claude Mythos 5.1, or Claude Mythos 5, which share their own set of limits.)*
 
-*^(2 Opus rate limit is a total limit that applies to combined traffic across Claude Opus 4.8, Opus 4.7, Opus 4.6, and Opus 4.5. Claude Opus 4.5 is deprecated on the Claude API. For other platforms, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md). Claude Opus 5.5 and Claude Opus 5 each have a separate rate limit and are not part of this combined bucket.)*
+*^(2 Claude Opus 4.x covers Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Opus 4.5 ([deprecated on the Claude API](../../20-Models/about-claude-model-deprecations.md)).)*
+
+Rate limits are shared across all `inference_geo` values. Requests with `inference_geo: "us"` and `inference_geo: "global"` draw from the same rate limit pool.
+
+To see your current limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. To read your limits or set workspace limits in code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
 ### Ramp limits
 
@@ -21858,13 +21887,13 @@ If you get a 429 from a ramp limit:
 
 The Message Batches API has its own set of rate limits, which are shared across all models. These include a requests per minute (RPM) limit to all API endpoints and a limit on the number of batch requests that can be in the processing queue at the same time. A “batch request” here refers to part of a Message Batch. You can create a Message Batch containing thousands of batch requests, each of which counts toward this limit. A batch request stays in the processing queue until the model has successfully processed it.
 
-Start tier
+Start tierStart tier
 
-Build tier
+Build tierBuild tier
 
-Scale tier
+Scale tierScale tier
 
-Custom tier
+Custom tierCustom tier
 
 Start tier
 
@@ -21886,7 +21915,7 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-cost.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
 ### Managed Agents
 
@@ -21903,17 +21932,17 @@ If you need limits higher than the Scale tier, contact sales through the [Rate l
 
 ### Fast mode rate limits
 
-When you use [fast mode](../Guides/build-with-claude-fast-mode.md) with `speed: "fast"`, dedicated rate limits apply. These limits are separate from standard rate limits. They apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
+[Fast mode](../Guides/build-with-claude-fast-mode.md) requests (`speed: "fast"`) have their own rate limits, separate from standard rate limits. These limits apply to every [model with fast mode](../Guides/build-with-claude-fast-mode.md#feature-availability). Fast mode is in research preview for Claude Opus 5. When you exceed a fast mode rate limit, the API returns a 429 error with a `retry-after` header.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-cost.md) page in the Claude Console. When you exceed your fast mode rate limits, the API returns a `429` error with a `retry-after` header.
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](../Guides/build-with-claude-fast-mode.md#feature-availability).
 
-The response includes `anthropic-fast-*` headers that indicate your fast mode rate limit status. See [Fast mode rate limits](../Guides/build-with-claude-fast-mode.md#rate-limits) for details on these headers.
+To see your limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. To track your usage against them, read the [`anthropic-fast-*` response headers](../Guides/build-with-claude-fast-mode.md#rate-limits).
 
 ### Monitoring your rate limits in the Console
 
-You can monitor your rate limit usage on the [Usage](../Other/spending-cost.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
+You can monitor your rate limit usage on the [Usage](../Other/platform-claude-com-playground.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
 
 In addition to providing token and request charts, the **Usage** page provides two separate rate limit charts. Use these charts to see what headroom you have to grow, identify when you might be hitting peak use, understand what rate limits to request, and learn how to improve your caching rates. The charts visualize a number of metrics for a given rate limit (for example, for each model):
 
@@ -21927,7 +21956,7 @@ In addition to providing token and request charts, the **Usage** page provides t
 
 ## Requesting higher limits
 
-To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/spending-cost.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
+To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
 
 
 
@@ -21937,19 +21966,17 @@ To request higher limits on Claude Models on Google Cloud (Anthropic managed), s
 
 ## Setting lower limits for workspaces
 
-For more about workspaces, see [Workspaces](../Other/manage-claude-workspaces.md).
+To protect workspaces in your organization from overuse, you can set spend and rate limits for each [workspace](../Other/manage-claude-workspaces.md).
 
-To protect workspaces in your organization from potential overuse, you can set custom spend and rate limits for each workspace.
+Say your organization’s limit for a model is 2,000,000 input tokens per minute, and you limit one workspace to 1,500,000. That leaves 500,000 of your organization’s limit for the other workspaces, plus whatever that workspace doesn’t use:
 
-Example: If your organization’s limit is 40,000 input tokens per minute and 8,000 output tokens per minute, you might limit one workspace to 30,000 input tokens per minute. This protects other workspaces from potential overuse and shares resources more evenly across your organization. The other 10,000 input tokens per minute, plus any of the 30,000 that workspace doesn’t use, stay available to other workspaces.
+| Limited workspace uses | Left for other workspaces |
+|------------------------|---------------------------|
+| 1,500,000 (its limit)  | 500,000                   |
+| 1,000,000              | 1,000,000                 |
+| 0                      | 2,000,000                 |
 
-Note:
-
-- A spend limit on the default workspace is not available on [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) or [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
-- A spend limit on the default workspace might not count or stop some usage in that workspace. This includes usage from the Claude Console (such as playground) and from Claude Managed Agents sessions. It also includes Claude Code or Claude Desktop usage when a member signs in with a Claude Console account and uses the default workspace. Your organization’s [spend limit](#setting-your-own-spend-limit) applies to all of this usage.
-- If not set, workspace limits match the organization’s limit.
-- Workspace limits are set for each limiter type (such as requests per minute, input tokens per minute, or output tokens per minute).
-- Organization-wide limits always apply, even if workspace limits add up to more.
+Workspace limits can’t raise your organization’s limits. For the rules and steps, see [Setting workspace limits](../Other/manage-claude-workspaces.md#setting-workspace-limits). Spend limits are not available for the default workspace on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
 
 To read your current organization and workspace rate limits or set workspace rate limits programmatically, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
@@ -21982,6 +22009,8 @@ The following headers are returned:
 | `anthropic-priority-output-tokens-reset` | The time when the Priority Tier output token rate limit is fully replenished, provided in RFC 3339 format. (Priority Tier only) |
 
 The `anthropic-ratelimit-tokens-*` headers display the values for the most restrictive limit currently in effect. For instance, if you have exceeded the workspace per-minute token limit, the headers contain the workspace per-minute token rate limit values. If workspace limits do not apply, the headers return the total tokens remaining, where total is the sum of input and output tokens. To see which workspace a request counted against, read the `anthropic-workspace-id` [response header](overview.md#response-headers), which carries the ID of the workspace that your API key or access token resolved to.
+
+[PreviousOpenTelemetry spans](opentelemetry-spans.md)[NextService tiers](service-tiers.md)
 
 ---
 
@@ -26780,7 +26809,7 @@ The following runtimes are supported:
 - Vercel Edge Runtime.
 - Jest 28 or greater with the `"node"` environment (`"jsdom"` is not supported at this time).
 - Nitro v2.6 or greater.
-- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](../Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
+- Web browsers: disabled by default to avoid exposing your secret API credentials (see [API key best practices](https://support.anthropic.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)). Enable browser support by explicitly setting `dangerouslyAllowBrowser` to `true`.
 
 Note that React Native is not supported at this time.
 
@@ -27618,27 +27647,25 @@ Path: 04-API-Reference/Endpoints/service-tiers.md
 
 # Service tiers
 
-Copy page
-
-
-
 Different tiers of service allow you to balance availability, performance, and predictable costs based on your application’s needs.
 
-Copy page
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-
+Status  
+Legacy
 
-Service tiers
+Models  
+- [Some models](#feature-availability)
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Status](#feature-availability) Legacy
-- [Models](#feature-availability) 
-  - Limited model support; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - Claude API
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -27718,6 +27745,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -27785,33 +27816,30 @@ Priority Tier targets 99.5 percent uptime with prioritized computational resourc
 
 ### Supported models
 
-Priority Tier is supported on all available Claude models except Claude Fable 5.2, Claude Fable 5.1, Claude Haiku 5.5, Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Sonnet 5.
-
-Check the [Models overview](../../20-Models/about-claude-models-overview.md) for more details on available models.
+For the models that support Priority Tier, see [Availability](#feature-availability).
 
 ## Availability
 
-Service tiers
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Legacy
+Legacy
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- Claude Fable 5
-- Claude Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 4.6
-- Claude Haiku 4.5
+- Claude Fable 5
+- Claude Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
+- Claude Sonnet 4.6
+- Claude Haiku 4.5
+
+[PreviousRate limits](rate-limits.md)[NextAWS IAM actions](claude-platform-on-aws-iam-actions.md)
 
 ---
 
@@ -30395,15 +30423,7 @@ Path: 04-API-Reference/Endpoints/supported-regions.md
 
 # Supported regions
 
-Copy page
-
-
-
 Here are the countries, regions, and territories Anthropic can support access from:
-
-Copy page
-
-
 
 - Albania
 - Algeria
@@ -30580,6 +30600,8 @@ Here are the countries, regions, and territories Anthropic can support access fr
 - Vietnam
 - Zambia
 - Zimbabwe
+
+[PreviousIP addresses](ip-addresses.md)[NextTrigger a routine](claude-code-routines-fire.md)
 
 ---
 
@@ -32781,15 +32803,7 @@ Path: 04-API-Reference/Endpoints/versioning.md
 
 # API versions
 
-Copy page
-
-
-
 When making API requests, you must send an `anthropic-version` request header. For example, `anthropic-version: 2026-10-21`. If you are using the [client SDK(opens in new tab)](../Other/cli-sdks-libraries-overview.md), it sets this header for you.
-
-Copy page
-
-
 
 For any given API version, Anthropic preserves:
 
@@ -32832,3 +32846,5 @@ Anthropic recommends using the latest API version whenever possible.
     - Removed unnecessary `data: [DONE]` event.
   - Removed legacy `exception` and `truncated` values in responses.
 - `2023-01-01`: Initial release.
+
+[PreviousGoogle Cloud IAM permissions](claude-models-on-google-cloud-anthropic-managed-iam-permissions.md)[NextMigrating to 2026-10-21](migration-2026-10-21.md)

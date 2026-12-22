@@ -2,21 +2,13 @@
 title: "IAM actions for Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-platform-on-aws-iam-actions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:30:34Z"
+fetched_at: "2026-12-22T06:28:21Z"
 tags: ["api"]
 ---
 
 # IAM actions for Claude Platform on AWS
 
-Copy page
-
-
-
 IAM action reference for controlling access to Claude Platform on AWS through AWS policies.
-
-Copy page
-
-
 
 Claude Platform on AWS uses AWS IAM for access control. Every API route maps to an IAM action in the `aws-external-anthropic` namespace. This page lists all actions, the routes each action authorizes, and the managed policies available for common access patterns. For platform setup and authentication, see [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
 
@@ -207,13 +199,23 @@ These actions manage your organization’s [customer-managed encryption key (CME
 |:---------------------------|:--------------------------------|
 | `ListComplianceActivities` | `GET /v1/compliance/activities` |
 
-
+`ListComplianceActivities` authorizes reading the [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) of the [Compliance API](../Other/manage-claude-compliance-api.md). The feed is the organization-wide audit log that includes access transparency events. The route returns an error until you [set up the Compliance API](../Other/manage-claude-compliance-api-access.md) for your organization.
 
-`ListComplianceActivities` authorizes reading the [Compliance API](../Other/manage-claude-compliance-api.md) [Activity Feed](../Other/manage-claude-compliance-activity-feed.md), the organization-wide audit log that includes access transparency events. The route returns an error until the Compliance API is [enabled for your organization](../Other/manage-claude-compliance-api-access.md); enablement is on request through your Anthropic account team. The `AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, and `AnthropicLimitedAccess` policies’ `List*` wildcards include this action.
+The action is account-scoped, so use `Resource: "*"`. A workspace ARN has no effect. Managed policies with the [`List*` wildcard](#what-the-read-wildcards-grant) include the action.
 
-
+#### Safety Cases
 
-`ListComplianceActivities` is account-scoped, like `ListWorkspaces`. Specifying a workspace ARN on this action has no effect; use `Resource: "*"`.
+These actions authorize the [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access), which your team uses to review messages that automated safety monitoring flagged:
+
+[TABLE]
+
+When you grant these actions, consider the following:
+
+- **Message content:** Only `RevealAccountComplianceReviewItem` authorizes reading the prompts and responses of flagged messages.
+- **Responses:** `RespondToAccountComplianceReviewCase` authorizes responding to a Safety Case, which closes it.
+- **Scope:** The actions are account-scoped, so use `Resource: "*"`. You cannot limit them to the Safety Cases of one workspace or region. Grant them only to principals you trust with all of your organization’s Safety Cases and flagged messages.
+- **Wildcards:** `Get*` and `List*` do not match the actions in an `Allow` or a `Deny` statement.
+- **Managed policies:** Only `AnthropicFullAccess` includes the actions.
 
 ### Telemetry destinations
 
@@ -326,6 +328,11 @@ CloudTrail classifies each action as either a Data event (high-volume, data-plan
 | `POST` | `/v1/organizations/telemetry_destinations/{id}/workspaces/{workspace_id}` | `AddTelemetryDestinationWorkspace` | Management |
 | `DELETE` | `/v1/organizations/telemetry_destinations/{id}/workspaces/{workspace_id}` | `RemoveTelemetryDestinationWorkspace` | Management |
 | `GET` | `/v1/compliance/activities` | `ListComplianceActivities` | Management |
+| `GET` | `/v1/compliance/review/cases` | `RevealAccountComplianceReviewCases` | Management |
+| `GET` | `/v1/compliance/review/cases/{id}` | `RevealAccountComplianceReviewCases` | Management |
+| `POST` | `/v1/compliance/review/cases/{id}/respond` | `RespondToAccountComplianceReviewCase` | Management |
+| `GET` | `/v1/compliance/review/notices` | `RevealAccountComplianceReviewNotices` | Management |
+| `GET` | `/v1/compliance/review/items/{id}` | `RevealAccountComplianceReviewItem` | Management |
 | `POST` | `/v1/agents` | `CreateAgent` | Data |
 | `GET` | `/v1/agents` | `ListAgents` | Data |
 | `GET` | `/v1/agents/{id}` | `GetAgent` | Data |
@@ -418,24 +425,56 @@ AWS provides five managed policies for Claude Platform on AWS. All managed polic
 | `AnthropicFullAccess` | `aws-external-anthropic:*` |
 | `AnthropicReadOnlyAccess` | `Get*`, `List*`, `CallWithBearerToken` |
 | `AnthropicInferenceAccess` | `Get*`, `List*`, `CreateInference`, `CreateBatchInference`, `CancelBatchInference`, `DeleteBatchInference`, `CountTokens`, `CallWithBearerToken` |
-| `AnthropicLimitedAccess` | All `AnthropicInferenceAccess` actions, plus all Claude Managed Agents actions (agents, sessions, environments, vaults, memory stores, webhooks, and self-hosted environment work) |
+| `AnthropicLimitedAccess` | All `AnthropicInferenceAccess` actions, plus all Claude Managed Agents actions (agents, sessions, environments, vaults, memory stores, webhooks, and self-hosted environment work) and [conditional `AssumeConsole`](#policies-for-the-claude-console) |
 | `AnthropicSelfHostedEnvironmentAccess` | `GetEnvironment`, `ProcessEnvironmentWork`, `GetSession`, `UpdateSession`, `GetSkill`, `CallWithBearerToken` |
 
-`AnthropicInferenceAccess` is the narrowest managed policy sufficient to run inference. It covers both synchronous and batch inference and, through the `Get*` and `List*` wildcards, grants read access to every API resource in the namespace, including Claude Managed Agents (CMA) resources (agents, sessions, environments, vaults, memory stores, and webhooks). This includes file content download through `GetFile` (see the [Files](#files) note), skill content download through `GetSkill` (see the [Skills](#skills) note), and memory contents through `GetMemoryStore`. Vault credential secrets and webhook signing secrets are not exposed: those fields are write-only and are never returned by `GetVault` or `GetWebhook` (see [Authenticate with vaults](../Other/managed-agents-vaults.md)). `AnthropicInferenceAccess` does not grant file creation or deletion, skill management, user profile management, workspace mutation, encryption key management, telemetry destination management, or any Claude Managed Agents write action (create, update, archive, delete, process, or rotate). To exclude CMA reads, replace `AnthropicInferenceAccess` with a custom policy that enumerates only the specific non-CMA actions you need.
+### What the read wildcards grant
 
-
+`AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, and `AnthropicLimitedAccess` include the `Get*` and `List*` wildcards. A principal with any of these policies can read every API resource except those under [Safety Cases](#safety-cases). To limit what a principal can read, replace the managed policy with a custom policy that lists only the actions it needs.
 
-`AnthropicReadOnlyAccess`, `AnthropicInferenceAccess`, and `AnthropicLimitedAccess` all carry the `Get*` and `List*` wildcards, which grant read access to all content in the workspace: file bytes, skill content, batch results, session conversation history, and memory contents. The wildcards also grant `GetKey` and `ListKeys`, which read the organization’s registered encryption key configurations (key ARNs and metadata, never key material). They also grant the account-scoped `GetUserProfile` and `ListUserProfiles`, which read user profiles. The `List*` wildcard also grants `ListComplianceActivities`, which reads the organization’s compliance [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) once the Compliance API is enabled for the organization (see [Compliance](#compliance)). It also grants `ListAccountUsage` and `ListAccountCost`, which read the organization’s usage and cost data (see [Usage and cost](#usage-and-cost)). The wildcards also grant `GetAccountTelemetryDestination`, `ListAccountTelemetryDestinations`, and `ListAccountTelemetryDestinationWorkspaces`, which read the organization’s telemetry destinations but never their header values. Vault credential secrets and webhook signing secrets are not exposed; those fields are write-only and are never returned by `GetVault` or `GetWebhook`. If your principal should not read existing content, use a custom policy that enumerates only the actions you need.
+The wildcards grant read access to all content in every workspace:
 
-`AnthropicLimitedAccess` includes all Claude Managed Agents actions in addition to inference actions.
+- [File contents](#files)
+- [Skill contents](#skills)
+- [Batch results](#batch-processing)
+- [Session conversation history](#sessions)
+- [Memory store contents](#memory-stores)
+
+They also grant read access to settings and records, including these:
+
+| Resource | What a principal can read |
+|:---|:---|
+| [Agents](#agents) and [environments](#environments) | Each agent and environment |
+| [Vaults](#vaults) and [webhooks](#webhooks) | Each vault and webhook, but never credential secrets or signing secrets |
+| [User profiles](#user-profiles) | Every user profile in the account |
+| [Encryption keys](#encryption-keys) | Registered key ARNs and metadata, but never key material |
+| [Compliance](#compliance) | The organization’s Activity Feed, if the Compliance API is on |
+| [Telemetry destinations](#telemetry-destinations) | The organization’s destinations, but never their header values |
+| [Usage and cost](#usage-and-cost) | The organization’s usage and cost data |
+
+### Policies for inference
+
+`AnthropicInferenceAccess` is the narrowest managed policy sufficient to run inference. It covers both synchronous and batch inference, and it includes the [read wildcards](#what-the-read-wildcards-grant). It does not grant the following:
+
+- File creation or deletion
+- Skill management
+- User profile management
+- Workspace mutation
+- Encryption key management
+- Telemetry destination management
+- Any Claude Managed Agents write action (create, update, archive, delete, process, or rotate)
+
+To run inference and also use every Claude Managed Agents action, attach `AnthropicLimitedAccess`.
+
+To prevent all model calls, deny both `CreateInference` and `CreateBatchInference`. They are separate actions, so denying one does not block the other.
+
+### Policy for self-hosted sandboxes
 
 `AnthropicSelfHostedEnvironmentAccess` is the narrowest managed policy sufficient to run a [self-hosted sandbox](../Other/managed-agents-self-hosted-sandboxes.md) worker. Attach it to the principal your environment worker authenticates as.
 
+### Policies for the Claude Console
+
 To open the Claude Console, a principal needs `AssumeConsole` (see [Console access](#console-access)). `AnthropicFullAccess` allows it through `aws-external-anthropic:*`. `AnthropicLimitedAccess` allows it only under a condition (see [AnthropicLimitedAccess in the AWS Managed Policy Reference](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AnthropicLimitedAccess.html)). A custom policy can also grant `aws-external-anthropic:AssumeConsole`.
-
-
-
-`CreateInference` and `CreateBatchInference` are separate actions. Denying one does not block the other. If you intend to prevent all model calls, deny both.
 
 ## Example policies
 
@@ -564,3 +603,5 @@ Grants a CI/CD role the actions needed to create and manage workspaces, without 
 - [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md) for setup, authentication, and platform overview
 - [AWS IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) for IAM policy syntax and evaluation logic
 - [AWS CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/) for audit logging configuration
+
+[PreviousService tiers](service-tiers.md)[NextGoogle Cloud IAM permissions](claude-models-on-google-cloud-anthropic-managed-iam-permissions.md)

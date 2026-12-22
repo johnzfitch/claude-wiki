@@ -2,39 +2,46 @@
 title: "Start a session - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/sessions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:02Z"
+fetched_at: "2026-12-22T06:28:58Z"
 tags: ["api", "authentication", "mcp"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Start a session
-
-Copy page
-
-
 
 Create a session to run your agent and start running tasks.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 A session is an agent instance within an environment. Each session references an [agent](managed-agents-agent-setup.md) and an [environment](managed-agents-environments.md) (both created separately), and maintains conversation history across multiple interactions. Sessions follow a two-step lifecycle: first [create the session](#creating-a-session), then [send a user event](#starting-the-session) to start work. You can also collapse both steps into one call with [`initial_events`](#seed-the-session-with-initial-events).
+
+On Amazon Bedrock, most of this page’s samples need changes and some sections don’t apply, so read [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md#what-differs-from-the-other-guides) first.
 
 ## Creating a session
 
@@ -57,6 +64,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -88,6 +99,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -123,6 +138,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -204,6 +223,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -213,7 +236,7 @@ override_session = client.beta.sessions.create(
     agent={
         "type": "agent_with_overrides",
         "id": agent.id,
-        "model": {"id": "claude-sonnet-5-5"},
+        "model": {"id": "claude-sonnet-5-6"},
         "system": None,  # clear the agent's system prompt for this session
     },
     environment_id=environment.id,
@@ -247,6 +270,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -257,7 +284,7 @@ session = client.beta.sessions.create(
         "type": "agent_with_overrides",
         "id": agent.id,
         # Replaces the agent's `model` in full: restate `id`, add `inference_geo` to pin.
-        "model": {"id": "claude-opus-5-5", "inference_geo": "us"},
+        "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
     },
     environment_id=environment.id,
 )
@@ -291,6 +318,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -338,6 +369,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -371,6 +406,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -413,3 +452,5 @@ Send events, stream responses, and interrupt or redirect your session while it r
 [Scheduled deployments](managed-agents-scheduled-deployments.md)
 
 Create and manage deployments with the Claude API: run an agent on a recurring cron schedule and inspect its run history.
+
+[PreviousSecurity model](managed-agents-self-hosted-sandboxes-security.md)[NextSession operations](managed-agents-session-operations.md)

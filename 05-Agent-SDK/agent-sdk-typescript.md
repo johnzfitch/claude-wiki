@@ -2,8 +2,8 @@
 title: "Agent SDK reference - TypeScript - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/typescript"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-20T06:23:09Z"
-last_modified: "Sat, 19 Dec 2026 19:29:33 GMT"
+fetched_at: "2026-12-22T06:26:53Z"
+last_modified: "Tue, 22 Dec 2026 06:10:35 GMT"
 tags: ["agents", "claude-code", "sdk", "typescript"]
 ---
 
@@ -53,6 +53,7 @@ Back to top
   - [Return type: ResolvedSettings](#return-type-resolvedsettings)
   - [Example](#example-5)
   - [matchDeniedModels()](#matchdeniedmodels)
+  - [Alpha functions for session forks, Remote Control, and usage stats](#alpha-fork-remote-control-and-usage-functions)
 - [Types](#types)
   - [Options](#options)
   - [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses)
@@ -358,6 +359,7 @@ If your application bundles the Agent SDK together with its own dependencies, im
 - The same `query()`, `startup()`, `tool()`, `createSdkMcpServer()`, `resolveSettings()`, and `matchDeniedModels()` functions as the root entry
 - The alpha [`prewarm()`](#prewarm) function, in Agent SDK v0.3.314 or later
 - The [`getSessionInfo()`](#getsessioninfo) function, in Agent SDK v0.3.326 or later
+- The [alpha functions for session forks, Remote Control, and usage stats](#alpha-fork-remote-control-and-usage-functions), in Agent SDK v0.3.354 or later
 - The functions that rename, tag, archive, and delete sessions
 - The `AbortError` class, the runtime constants, and every type
 
@@ -827,6 +829,17 @@ function matchDeniedModels(
   deniedModels: readonly string[] | undefined
 ): Promise<{ denied: boolean[]; warnings: string[] }>;
 ```
+
+### [](#alpha-fork-remote-control-and-usage-functions)Alpha functions for session forks, Remote Control, and usage stats
+
+The following alpha functions require Agent SDK v0.3.354 or later:
+
+| Function | Description |
+|:---|:---|
+| `copyTranscriptForFork()` | Copies a session’s transcript for a [fork](agent-sdk-sessions.md#fork-to-explore-alternatives) into a writable stream that your application passes in. Use it in place of [`forkSession()`](#forksession) to keep each message’s UUID |
+| `copySubagentsForFork()` | Copies subagent transcripts from a session to its fork |
+| `loadRemoteControlHost()` | Returns functions for serving local folders over [Remote Control](../02-Claude-Code-CLI/remote-control.md) from your application |
+| `readUsageStats()` | Counts sessions, messages, and tokens from local transcripts the way the [`/stats`](../02-Claude-Code-CLI/commands.md) command does |
 
 ## [](#types)Types
 
@@ -1724,6 +1737,8 @@ type McpStdioServerConfig = {
   command: string;
   args?: string[];
   env?: Record<string, string>;
+  timeout?: number;
+  alwaysLoad?: boolean;
 };
 ```
 
@@ -1734,6 +1749,8 @@ type McpSSEServerConfig = {
   type: "sse";
   url: string;
   headers?: Record<string, string>;
+  timeout?: number;
+  alwaysLoad?: boolean;
 };
 ```
 
@@ -1744,6 +1761,8 @@ type McpHttpServerConfig = {
   type: "http";
   url: string;
   headers?: Record<string, string>;
+  timeout?: number;
+  alwaysLoad?: boolean;
 };
 ```
 
@@ -2064,7 +2083,10 @@ type SDKUserMessageReplay = {
 };
 ```
 
-To receive replays of user turns on the stream, set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }`. These include your app’s own messages, and turns whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`.
+To receive replays of user turns on the stream, set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }`. Replays include these turns:
+
+- Messages that your app sends without `isSynthetic: true`
+- Turns whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`
 
 ### [](#sdkresultmessage)`SDKResultMessage`
 
@@ -2731,7 +2753,7 @@ Leave the other kinds to Claude Code and Anthropic servers. If you set one of th
 |----|----|
 | `human` | Direct input from the end user. If your application forwards what the user typed as a user message, set its `origin` to `{ kind: "human" }`. Without that `origin`, Claude still reads the message as the user’s, but checks that require a human-typed prompt, such as the [`ultracode` workflow keyword](../02-Claude-Code-CLI/workflows.md#ask-for-a-workflow-in-your-prompt), don’t accept the message. |
 | `channel` | Message arriving on a [channel](../02-Claude-Code-CLI/channels.md). `server` is the source MCP server name. |
-| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind with [`fromMode`](#peer-origin-fields). To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
+| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind. To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
 | `task-notification` | Synthetic turn injected for a delivery that arrives without a fresh user prompt, such as a finished background task; see [`SDKTaskNotificationMessage`](#sdktasknotificationmessage) for that arm. A prompt your application [declares as a scheduled run](#declare-a-scheduled-run) carries this kind too. The optional `subkind` marks what raised the notification. See [Task-notification subkinds](#task-notification-subkinds). |
 | `coordinator` | Message from a team coordinator in an [agent team](../09-Agents-Patterns/agent-teams.md). |
 | `auto-continuation` | Synthetic turn injected when the session continues without fresh user input, such as a command result that triggers a follow-up prompt. |
@@ -3030,6 +3052,10 @@ type SessionStartHookInput = BaseHookInput & {
   agent_type?: string;
   model?: string;
   session_title?: string;
+  seconds_since_last_response?: number;
+  context_tokens?: number;
+  prompt_cache_likely_expired?: boolean;
+  estimated_cache_write_usd?: number;
 };
 ```
 
@@ -4064,15 +4090,20 @@ Lists the scheduled cron jobs: durable jobs from `.claude/scheduled_tasks.json` 
 
 ```python
 type ScheduleWakeupInput = {
-  delaySeconds?: number;
-  reason?: string;
-  prompt?: string;
+  delaySeconds?: number; // required unless stop is true
+  reason?: string; // required unless stop is true
+  prompt?: string; // required unless stop is true
   noop?: boolean;
   stop?: boolean;
 };
 ```
 
-Schedules a one-shot wake-up that fires the given prompt after a delay. This tool backs the self-paced `/loop` command. The runtime clamps `delaySeconds` to between 60 and 3600 seconds. The `delaySeconds`, `reason`, `prompt`, and `noop` fields are required unless `stop` is true. `noop: true` reports a wake-up where nothing changed. Setting `stop: true` cancels the pending wakeup and ends the self-paced `/loop`. The `stop` field requires Claude Code v2.1.202 or later. See the [ScheduleWakeup row in the tools reference](../02-Claude-Code-CLI/tools-reference.md).
+Schedules a one-shot wake-up that fires the given prompt after a delay. This tool backs the self-paced `/loop` command. The runtime clamps `delaySeconds` to between 60 and 3600 seconds. The Boolean fields do the following when `true`:
+
+- `noop`: reports a wake-up where nothing changed.
+- `stop`: cancels the pending wakeup and ends any self-paced `/loop`. Requires Claude Code v2.1.202 or later.
+
+See the [ScheduleWakeup row in the tools reference](../02-Claude-Code-CLI/tools-reference.md).
 
 ### [](#remotetrigger)RemoteTrigger
 
@@ -4136,6 +4167,7 @@ type ReportFindingsInput = {
     failure_scenario: string;
     short_summary?: string;
     category?: string;
+    severity?: "important" | "pre_existing" | "nit";
     verdict?: "CONFIRMED" | "PLAUSIBLE";
     outcome?: "fixed" | "skipped" | "no_change_needed";
   }>;
@@ -4145,9 +4177,10 @@ type ReportFindingsInput = {
 Reports code-review findings as a structured list so Claude Code can render them instead of printing them as text. Findings are ordered most-severe first, with at most 32 per call, and the array is empty when none survived. Requires Claude Code v2.1.196 or later. `level` is optional and holds the effort level Claude reports for the review. Claude Code doesn’t compare it with the level the review ran at, so the two can differ. Each finding carries these fields:
 
 - `file`: repo-relative path the finding is in. The optional `line` is the 1-indexed line it anchors to.
-- `summary`: one-sentence statement of the defect. `failure_scenario` describes the concrete inputs and state that lead to the wrong output or crash.
+- `summary`: statement of the defect. `failure_scenario` describes the concrete inputs and state that lead to the wrong output or crash.
 - `short_summary`: optional compressed label of at most 60 characters for compact display. Requires Claude Code v2.1.212 or later.
 - `category`: optional short kebab-case slug of the finding type, such as `correctness` or `test-coverage`. Requires Claude Code v2.1.199 or later.
+- `severity`: optional rating of the finding. Requires Claude Code v2.1.328 or later.
 - `verdict`: set when a verify pass ran; absent on inline-only reviews.
 - `outcome`: set only when re-reporting after applying fixes.
 
@@ -4645,6 +4678,7 @@ type GlobOutput = {
   numFiles: number;
   filenames: string[];
   truncated: boolean;
+  stoppedByMessage?: boolean; // true when a message sent to Claude stopped the search, so results may be incomplete; requires Claude Code v2.1.354 or later
   totalMatches?: number;
   countIsComplete?: boolean;
 };
@@ -4669,10 +4703,16 @@ type GrepOutput = {
   appliedLimit?: number;
   appliedOffset?: number;
   timedOut?: boolean;
+  stoppedByMessage?: boolean;
 };
 ```
 
-Returns search results. The shape varies by `mode`: file list, content with matches, or the number of matching lines per file. When the `multiline` input is `true` and the pattern can match a line break, `count` mode counts matches. In `count` mode, `numFiles` and `numMatches` are totals over the full result set. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. `totalFiles` requires Claude Code v2.1.208 or later and reports the total number of results before `head_limit` and `offset` pagination in `files_with_matches` mode. `totalLines` requires Claude Code v2.1.210 or later and reports the total number of lines before pagination in `content` mode. `timedOut` requires Claude Code v2.1.317 or later and is `true` when the search ran out of time, so results may be incomplete.
+Returns search results. The shape varies by `mode`: file list, content with matches, or the number of matching lines per file. When the `multiline` input is `true` and the pattern can match a line break, `count` mode counts matches. In `count` mode, `numFiles` and `numMatches` are totals over the full result set. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. The output can also include these fields:
+
+- `totalFiles`: the total number of results before pagination, in `files_with_matches` mode. Requires Claude Code v2.1.208 or later.
+- `totalLines`: the total number of lines before pagination, in `content` mode. Requires Claude Code v2.1.210 or later.
+- `timedOut`: when `true`, the search stopped early, so results may be incomplete. Requires Claude Code v2.1.317 or later.
+- `stoppedByMessage`: `true` when a message sent to Claude stopped the search. Requires Claude Code v2.1.354 or later.
 
 ### [](#taskstop-2)TaskStop
 
@@ -5014,6 +5054,7 @@ Returns the job ID, a human-readable schedule, and the next run time. `nextFireA
 ```python
 type CronDeleteOutput = {
   id: string;
+  endedLoopWakeup?: true; // present when the deleted job was a wakeup, such as one that ScheduleWakeup set; requires Claude Code v2.1.321 or later
 };
 ```
 
@@ -5049,11 +5090,16 @@ type ScheduleWakeupOutput = {
   clampedDelaySeconds: number;
   wasClamped: boolean;
   stopped?: boolean;
+  outsideLoop?: boolean;
   cancelledWakeups?: number;
 };
 ```
 
-Returns when the wake-up will fire as an epoch millisecond timestamp, the delay actually used, and whether the requested delay was clamped. The `stopped` field is `true` when the call ended the loop with `stop: true`. It requires Claude Code v2.1.202 or later. The `cancelledWakeups` field counts how many pending wakeups a `stop: true` call cancelled. A value of 0 means nothing was pending, and a recurring `/loop` cron isn’t cancelled by `stop: true`. It requires Claude Code v2.1.206 or later.
+Returns the wakeup’s scheduled time as an epoch millisecond timestamp, the delay used, and whether the requested delay was clamped. The output can also include these fields:
+
+- `stopped`: true when the call used `stop: true` to cancel pending wakeups instead of scheduling one. Requires Claude Code v2.1.202 or later.
+- `outsideLoop`: when true, the call set or cancelled a wakeup that isn’t part of a [`/loop`](../02-Claude-Code-CLI/scheduled-tasks.md#let-claude-choose-the-interval). Requires Claude Code v2.1.354 or later.
+- `cancelledWakeups`: how many pending wakeups a `stop: true` call cancelled. A value of 0 means nothing was pending, and a recurring `/loop` cron isn’t cancelled by `stop: true`. Requires Claude Code v2.1.206 or later.
 
 ### [](#remotetrigger-2)RemoteTrigger
 
@@ -5100,13 +5146,14 @@ type ReportFindingsOutput = {
     failure_scenario: string;
     short_summary?: string;
     category?: string;
+    severity?: "important" | "pre_existing" | "nit";
     verdict?: "CONFIRMED" | "PLAUSIBLE";
     outcome?: "fixed" | "skipped" | "no_change_needed";
   }>;
 };
 ```
 
-Returns the number of findings reported, the `level` value Claude passed, and the findings echoed back for the result body. Requires Claude Code v2.1.196 or later. The echoed `short_summary` field requires Claude Code v2.1.212 or later.
+Returns the number of findings reported, the `level` value Claude passed, and the findings echoed back for the result body. Requires Claude Code v2.1.196 or later.
 
 ### [](#artifact-2)Artifact
 
@@ -5219,6 +5266,7 @@ type ReadMcpResourceDirOutput = {
     name: string;
     mimeType?: string;
   }>;
+  leftOut?: number; // how many children a large listing omits; requires Claude Code v2.1.339 or later
   error?: string;
 };
 ```
@@ -5380,7 +5428,10 @@ Available beta features that can be enabled via the `betas` option. See [Beta he
 type SdkBeta = "context-1m-2025-08-07";
 ```
 
-On the Claude API, the `context-1m-2025-08-07` beta is retired for Claude Sonnet 4.5 and Claude Sonnet 4. If you still pass it with either model, requests that exceed the standard 200K-token context window return an error, so remove it from `betas`. To run a session with a 1M-token context window, set `model` to a model that [runs with the 1M window by default](../02-Claude-Code-CLI/model-config.md#extended-context), such as `claude-sonnet-5-5` or `claude-opus-5-5`. For a model that reaches 1M only through its `[1m]` variant, append the suffix to the model ID, as in `claude-opus-4-6[1m]`.
+To run a session with a [1M-token context window](../02-Claude-Code-CLI/model-config.md#extended-context), set the `model` option to one of the following:
+
+- A model that has that window by default, such as `claude-opus-5-5`. Its sessions [compact near 400K tokens](../02-Claude-Code-CLI/model-config.md#compaction-near-400k-on-a-1m-model) by default
+- The `[1m]` variant of a model that has one, such as `claude-opus-4-6[1m]`
 
 ### [](#slashcommand)`SlashCommand`
 
@@ -5419,7 +5470,7 @@ type ModelInfo = {
 | Field | Type | Description |
 |:---|:---|:---|
 | `value` | `string` | Model identifier to pass in API calls |
-| `resolvedModel` | `string | undefined` | The model ID that this entry’s `value` resolves to, such as `claude-sonnet-5-5` for the `sonnet` alias entry. Requires Claude Code v2.1.197 or later. |
+| `resolvedModel` | `string | undefined` | The model ID that this entry’s `value` resolves to, such as `claude-haiku-5-5` for the `haiku` alias entry. Requires Claude Code v2.1.197 or later. |
 | `displayName` | `string` | Human-readable display name |
 | `description` | `string` | Description of the model’s capabilities |
 | `supportsEffort` | `boolean | undefined` | Whether this model supports effort levels |
@@ -5548,6 +5599,7 @@ type AccountInfo = {
   subscriptionType?: string;
   tokenSource?: string;
   apiKeySource?: string;
+  apiProvider?: string; // API backend, such as "firstParty" or "bedrock"
 };
 ```
 
@@ -5787,6 +5839,8 @@ type SDKStatusMessage = {
   subtype: "status";
   status: "compacting" | null;
   permissionMode?: PermissionMode;
+  compact_result?: "success" | "failed";
+  compact_error?: string;
   uuid: UUID;
   session_id: string;
 };

@@ -2,7 +2,7 @@
 title: "Google Workspace SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917884-google-workspace-sso-setup"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:27:49Z"
+fetched_at: "2026-12-22T06:27:44Z"
 tags: ["enterprise"]
 ---
 

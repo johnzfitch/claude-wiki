@@ -2,8 +2,8 @@
 title: "Orchestrate teams of Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-teams"
 category: "09-Agents-Patterns"
-fetched_at: "2026-12-17T06:20:16Z"
-last_modified: "Thu, 17 Dec 2026 05:37:18 GMT"
+fetched_at: "2026-12-22T06:27:19Z"
+last_modified: "Tue, 22 Dec 2026 06:11:21 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -57,7 +57,7 @@ Agents and parallel work
 
 Copy pageCopy page
 
-Coordinate multiple Claude Code instances working together as a team, with shared tasks, inter-agent messaging, and centralized management.
+Coordinate multiple Claude Code instances working together as a team, with inter-agent messaging and centralized management.
 
 Copy pageCopy page
 
@@ -122,7 +122,7 @@ From there, Claude populates a [shared task list](../02-Claude-Code-CLI/interact
 - **Enter**: open the selected teammate’s transcript and message it directly
 - **Escape**: clear the selection. While you’re viewing a teammate’s transcript, Escape interrupts that teammate’s current turn
 
-An idle teammate’s row stays in the panel while any teammate or subagent is still working, so you can select it to review its transcript or send it more work. Once every agent in the panel is idle, idle rows hide after 30 seconds and reappear on the teammate’s next turn; the teammate stays running and addressable while hidden. When more than three teammates are idle at once, the rows beyond the first three collapse into a single row that counts the collapsed teammates, such as `2 idle agents` when five are idle. Select it and press Enter to expand the collapsed rows, or press Esc to collapse them again. Working teammates, failed teammates, and the teammate you’re viewing always keep their own rows. If you want each teammate in its own split pane, see [Choose a display mode](#choose-a-display-mode).
+An idle teammate’s row stays in the panel while any teammate or subagent is still working, so you can select it to review its transcript or send it more work. Once every agent in the panel is idle, idle rows hide after 30 seconds and reappear on the teammate’s next turn; the teammate stays running and addressable while hidden. When more than three teammates are idle at once, the rows beyond the first three collapse into a single row. That row counts the collapsed teammates, such as `2 idle agents` when five are idle. Select it and press Enter to expand the collapsed rows, or press Esc to collapse them again. Working teammates and the teammate you’re viewing keep their own rows. If you want each teammate in its own split pane, see [Choose a display mode](#choose-a-display-mode).
 
 ## [](#control-your-agent-team)Control your agent team
 
@@ -223,23 +223,19 @@ When that teammate finishes planning, it sends a plan approval request to the le
 Each teammate is a full, independent Claude Code session. You can message any teammate directly to give additional instructions, ask follow-up questions, or redirect their approach.
 
 - **In-process mode**: use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view its session and type to send it a message. Press `x` on a selected teammate to stop it. Press Ctrl+T to toggle the task list.
-- **Split-pane mode**: click into a teammate’s pane to interact with their session directly. Each teammate has a full view of their own terminal.
+- **Split-pane mode**: switch to a teammate’s pane to interact with their session directly.
 
 While you’re viewing an in-process teammate, plain text and [skills](../08-Plugins-Skills/skills.md) go to that teammate, and built-in commands go to the lead’s session, with these safeguards:
 
 - `/compact`, `/clear`, and `/rewind` act on the lead’s conversation, so Claude Code asks you to confirm before running one of them from this view.
 - `/model` and `/fast` set the lead’s model and fast mode, not the teammate’s, so they don’t run from this view. A notice tells you why.
 
-A teammate’s model and fast mode are fixed when it spawns.
-
 ### [](#assign-and-claim-tasks)Assign and claim tasks
 
-The shared task list coordinates work across the team. The lead creates tasks and teammates work through them. Tasks have three states: pending, in progress, and completed. A task can also depend on other tasks and shows as blocked in the task list until they’re completed. Teammates don’t self-claim a blocked task, but you or the lead can still assign it. Agents [without the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) coordinate through messages instead of the shared task list. The lead can assign tasks explicitly, or teammates can self-claim:
+A shared task list coordinates work among [agents that have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability). The lead creates tasks and teammates work through them. Tasks have three states: pending, in progress, and completed. A task can also depend on other tasks and shows as blocked in the task list until they’re completed. You or the lead can assign a blocked task. Agents [without the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) coordinate through messages instead of the shared task list. The lead can assign tasks explicitly, or teammates can self-claim:
 
 - **Lead assigns**: tell the lead which task to give to which teammate
 - **Self-claim**: after finishing a task, a teammate picks up the next unassigned, unblocked task on its own
-
-Task claiming uses file locking to prevent race conditions when multiple teammates try to claim the same task simultaneously.
 
 ### [](#shut-down-teammates)Shut down teammates
 
@@ -275,7 +271,7 @@ An agent team consists of:
 |:---|:---|
 | **Team lead** | The main Claude Code session that spawns teammates and coordinates work |
 | **Teammates** | Separate Claude Code instances that each work on assigned tasks |
-| **Task list** | Shared list of work items that teammates claim and complete |
+| **Task list** | Shared list of work items for [agents that have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) |
 | **Mailbox** | Messaging system for communication between agents |
 
 Each agent’s mailbox is a JSON file at `~/.claude/teams/{team-name}/inboxes/{agent-name}.json`. Claude Code validates every entry when it reads a mailbox file. Entries that don’t match the message format are reported as errors and removed from the file; the valid messages are still delivered. Claude Code reports a message as sent only when the write to the recipient’s mailbox file succeeds, whether the message is plain text or a structured protocol message such as a plan approval or shutdown request. When the write fails, for example because the disk is full or the mailbox directory isn’t writable, the sending agent receives an error and nothing is sent. See [Failed to write to a teammate’s inbox](../02-Claude-Code-CLI/errors.md#failed-to-write-to-a-teammate-inbox) for the error messages and recovery steps. Claude Code manages task dependencies automatically: when a teammate completes a task that other tasks depend on, it unblocks the dependent tasks without any action from you. Teams and tasks are stored locally under a session-derived name. The name is `session-` followed by the first eight characters of the session ID:
@@ -283,7 +279,7 @@ Each agent’s mailbox is a JSON file at `~/.claude/teams/{team-name}/inboxes/{a
 - **Team config**: `~/.claude/teams/{team-name}/config.json`. Claude Code removes the team config directory when the lead’s session exits normally.
 - **Task list**: `~/.claude/tasks/{team-name}/`. This directory stays on disk after the session ends. To change [how long Claude Code keeps it](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically), set [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays).
 
-Claude Code generates both of these automatically at session startup and updates them as teammates join, go idle, or leave. The team config holds runtime state such as session IDs and tmux pane IDs, so don’t edit it by hand or pre-author it: your changes are overwritten on the next state update. To define reusable teammate roles, use [subagent definitions](#use-subagent-definitions-for-teammates) instead. The team config contains a `members` array with each member’s name and agent ID. The lead’s entry always carries the agent type `team-lead`. A teammate’s entry carries whatever agent type the lead named when spawning it, whether a [built-in type](sub-agents.md#built-in-subagents) or a [subagent definition](#use-subagent-definitions-for-teammates), and omits the field when the lead named none. Teammates can read this file to discover other team members. There is no project-level equivalent of the team config. A file like `.claude/teams/teams.json` in your project directory is not recognized as configuration; Claude treats it as an ordinary file.
+Claude Code generates both of these automatically at session startup and updates them as teammates join, go idle, or leave. The team config stores runtime state such as session IDs and tmux pane IDs, so don’t create or edit it yourself. To define reusable teammate roles, use [subagent definitions](#use-subagent-definitions-for-teammates) instead. The team config contains a `members` array with each member’s name and agent ID. The lead’s entry always carries the agent type `team-lead`. A teammate’s entry carries whatever agent type the lead named when spawning it, whether a [built-in type](sub-agents.md#built-in-subagents) or a [subagent definition](#use-subagent-definitions-for-teammates), and omits the field when the lead named none. Teammates can read this file to discover other team members. There is no project-level equivalent of the team config. A file like `.claude/teams/teams.json` in your project directory is not recognized as configuration; Claude treats it as an ordinary file.
 
 ### [](#use-subagent-definitions-for-teammates)Use subagent definitions for teammates
 
@@ -466,7 +462,7 @@ Teammate permission requests bubble up to the lead, which can create friction. P
 
 ### [](#agents-stopping-early)Agents stopping early
 
-Teammates may stop after encountering errors instead of recovering. Check their output by selecting the teammate in the agent panel and pressing Enter in in-process mode, or by clicking the pane in split mode, then either:
+Teammates may stop after encountering errors. Check their output by selecting the teammate in the agent panel and pressing Enter in in-process mode, or by switching to its pane in [split-pane mode](#choose-a-display-mode), then either:
 
 - Give them additional instructions directly
 - Spawn a replacement teammate to continue the work

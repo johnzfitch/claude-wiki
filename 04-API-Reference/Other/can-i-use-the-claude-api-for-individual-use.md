@@ -2,7 +2,7 @@
 title: "Can I use the Claude API for individual use? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8987200-can-i-use-the-claude-api-for-individual-use"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-21T06:27:38Z"
+fetched_at: "2026-12-22T06:29:40Z"
 tags: ["api"]
 ---
 

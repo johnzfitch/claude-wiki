@@ -2,21 +2,16 @@
 title: "Use the console on your server - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/console"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:47Z"
+fetched_at: "2026-12-22T06:27:26Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Use the console on your server
 
-Copy page
-
-
-
 Set up sign-in for the console on your self-hosted Claude Managed Agents server, then create agents and run sessions in a browser.
-
-Copy page
-
-
 
 
 
@@ -88,7 +83,7 @@ To open any other session, such as one that an application started through the A
 
 Your role determines what the console shows, as it does in the API:
 
-- **Administrators** see and change everything on the server.
+- **Administrators** see everything on the server.
 - **People with the `developer` or `user` role** see every environment. Of the agents, sessions, vaults, memory stores, and skills, they see only what they created under their own sign-in.
 
 An agent or session that was created with the server API key, such as the quickstart’s, appears only to administrators. For the full table, see [What each role can do](managed-agents-self-hosted-configure.md#what-each-role-can-do).
@@ -110,3 +105,5 @@ Then, [restart your servers](managed-agents-self-hosted-configuration-reference.
 
 - [Call the API on a self-hosted server](managed-agents-self-hosted-call-the-api.md): Do the same work from your code or the `ant` CLI.
 - [Data and access in self-hosted Claude Managed Agents](managed-agents-self-hosted-data-and-access.md#who-can-reach-the-server): See who can reach the server and its console.
+
+[PreviousCall the API](managed-agents-self-hosted-call-the-api.md)[NextRisk detection](managed-agents-self-hosted-risk-detection.md)

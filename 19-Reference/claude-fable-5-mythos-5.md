@@ -250,7 +250,7 @@ Pricing for both models is \$10 per million input tokens and \$50 per million ou
 We expect demand for Fable 5 to be very high, and difficult to predict. On the Claude API and consumption-based Enterprise plans, Fable 5 is fully available from today. For subscription plans, we’d rather give access sooner than later, so we’re rolling out more conservatively, in stages:
 
 - From today through June 22, Fable 5 is included on Pro, Max, Team, and seat-based Enterprise plans at no extra cost.
-- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans.md). If capacity allows, we’ll extend the included window.
+- On June 23, we’ll remove Fable 5 from those plans. Using it after that will require [usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans). If capacity allows, we’ll extend the included window.
 - After this point—when sufficient capacity allows us to do so—we aim to restore Fable 5 as a standard part of subscription plans. We intend to do this as quickly as we can.
 
 Throughout this period, we’ll communicate any changes ahead of time so users know where things stand.

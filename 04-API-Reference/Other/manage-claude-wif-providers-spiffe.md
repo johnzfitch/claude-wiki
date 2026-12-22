@@ -2,21 +2,16 @@
 title: "Use WIF with SPIFFE - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:56Z"
+fetched_at: "2026-12-22T06:28:16Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with SPIFFE
 
-Copy page
-
-
-
 Authenticate SPIFFE workloads to the Claude API using JWT-SVIDs from SPIRE or any other SPIFFE-conformant issuer.
-
-Copy page
-
-
 
 [SPIFFE](https://spiffe.io/) is the CNCF standard for issuing identity to workloads. [SPIRE](https://spiffe.io/docs/latest/spire-about/) is its open-source reference implementation, and several commercial products also issue SPIFFE-conformant identities. Anthropic federates with any SPIFFE implementation that emits OIDC-compatible JWT-SVIDs. For a list of implementations, see [Commercial software that implements SPIFFE](https://spiffe.io/docs/latest/spiffe-about/overview/#commercial-software-that-implements-spiffe) on the SPIFFE project site.
 
@@ -208,9 +203,9 @@ The SDK can get the JWT-SVID in two ways:
 - **From a file.** spiffe-helper keeps the JWT-SVID in a file, and the SDK reads that file. This takes the least code and works in every SDK language.
 - **From a token provider.** You pass the SDK a token provider that fetches the JWT-SVID from the SPIFFE Workload API, so you don’t need spiffe-helper. This needs a SPIFFE Workload API client library in your application’s language; Python and Go have mature ones. The Java SDK doesn’t accept a token provider, so in Java, use the file.
 
-File-based with spiffe-helper
+File-based with spiffe-helperFile-based with spiffe-helper
 
-Token provider through the SPIFFE Workload API
+Token provider through the SPIFFE Workload APIToken provider through the SPIFFE Workload API
 
 File-based with spiffe-helper
 
@@ -234,6 +229,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -247,7 +246,7 @@ import anthropic
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -294,7 +293,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -366,3 +365,5 @@ Environment variables, validation rules, profile configuration, and error refere
 [Use WIF with Kubernetes](manage-claude-wif-providers-kubernetes.md)
 
 Authenticate to the Claude API from self-managed Kubernetes clusters using projected service account tokens.
+
+[PreviousKubernetes](manage-claude-wif-providers-kubernetes.md)[NextOkta](manage-claude-wif-providers-okta.md)

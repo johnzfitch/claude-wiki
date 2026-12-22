@@ -2,21 +2,13 @@
 title: "API versions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/versioning"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:30:42Z"
+fetched_at: "2026-12-22T06:28:23Z"
 tags: ["api"]
 ---
 
 # API versions
 
-Copy page
-
-
-
 When making API requests, you must send an `anthropic-version` request header. For example, `anthropic-version: 2026-10-21`. If you are using the [client SDK(opens in new tab)](../Other/cli-sdks-libraries-overview.md), it sets this header for you.
-
-Copy page
-
-
 
 For any given API version, Anthropic preserves:
 
@@ -59,3 +51,5 @@ Anthropic recommends using the latest API version whenever possible.
     - Removed unnecessary `data: [DONE]` event.
   - Removed legacy `exception` and `truncated` values in responses.
 - `2023-01-01`: Initial release.
+
+[PreviousGoogle Cloud IAM permissions](claude-models-on-google-cloud-anthropic-managed-iam-permissions.md)[NextMigrating to 2026-10-21](migration-2026-10-21.md)

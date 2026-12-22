@@ -2,8 +2,8 @@
 title: "Claude Ship - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-ship"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:15Z"
-last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
+fetched_at: "2026-12-22T06:26:33Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["agents", "billing", "claude-code"]
 ---
 
@@ -56,7 +56,7 @@ Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues
 
 ### [](#pr-steward-pushes-fixes)PR Steward pushes fixes
 
-[PR Steward](pr-steward.md) works on failing checks, merge conflicts, and review comments from people and from review bots such as Code Review. It pushes commits with its fixes. Steward is designed not to approve or merge pull requests. Use branch protection to require the approvals you want before anything merges. See [Limits on approvals and merges](pr-steward-security.md#limits-on-approvals-and-merges).
+[PR Steward](pr-steward.md) works on failing checks, merge conflicts, and review comments from human reviewers and from review bots such as Code Review. It pushes commits with its fixes. Steward is designed not to approve or merge pull requests. Use branch protection to require the approvals you want before anything merges. See [Limits on approvals and merges](pr-steward-security.md#limits-on-approvals-and-merges).
 
 ### [](#claude-approvals-applies-your-policy)Claude Approvals applies your policy
 

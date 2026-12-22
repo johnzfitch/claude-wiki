@@ -2,29 +2,22 @@
 title: "Claude Haiku 4.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-4-5/overview"
 category: "20-Models"
-fetched_at: "2026-12-14T06:31:03Z"
+fetched_at: "2026-12-22T06:28:25Z"
 tags: ["models"]
 ---
 
-Although Claude Haiku 4.5 is still available, you should consider migrating to Claude Haiku 5.5.
+Although Claude Haiku 4.5 is still available, you should consider migrating to Claude Haiku 5.5. [See Claude Haiku 5.5](models-haiku-5-5-overview.md)
 
-[See Claude Haiku 5.5](models-haiku-5-5-overview.md)
-
-[Models & pricing](about-claude-models-overview.md)Legacy models
+1.  [Build](../04-API-Reference/Other/home.md)
+2.  [Claude models](about-claude-models-overview.md)
 
 # Claude Haiku 4.5Legacy
 
-Copy page
-
-
+Cloud platform: Claude API
 
 claude-haiku-4-5-20251001
 
 [Migrate to Claude Haiku 5.5](models-haiku-5-5-migration-guide.md)
-
-Copy page
-
-
 
 [Announcement(opens in new tab)](../19-Reference/claude-haiku-4-5.md)
 
@@ -40,22 +33,65 @@ Input pricing
 Output pricing  
 \$5/ MTok
 
+Context  
+- 200K tokens
+
+Max output  
+- 64K tokens
+
+Price  
+- \$1 input
+- \$5 output
+
+Per million tokens
+
+Status  
+- ActiveLegacy
+
+Released  
+- October 15, 2025
+
+Retires  
+- Not sooner than October 15, 2026
+
+[Model deprecations](about-claude-model-deprecations.md)[Details](about-claude-model-deprecations.md)
+
+
+
+Although Claude Haiku 4.5 is still available, you should consider migrating to Claude Haiku 5.5. [See Claude Haiku 5.5](models-haiku-5-5-overview.md)
+
+[Announcement(opens in new tab)](../19-Reference/claude-haiku-4-5.md)
+
 ## How it compares to the current lineup
 
-[TABLE]
+| Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
+|----|----|----|----|----|----|----|
+| [Claude Fable 5.2](models-fable-5-2-overview.md) | 1M | 128K | \$8 / \$40 | Adaptive (always on) | `high` | Jun 2026 |
+| [Claude Opus 5.6](models-opus-5-6-overview.md) | 1M | 128K | \$4 / \$20 | Adaptive (always on) | `medium` | Oct 2026 |
+| [Claude Sonnet 5.6](models-sonnet-5-6-overview.md) | 1M | 128K | \$2 / \$10 | Adaptive (always on) | `medium` | Oct 2026 |
+| [Claude Haiku 5.5](models-haiku-5-5-overview.md) | 1M | 128K | From \$0.10 / \$0.50 | Adaptive | `medium` | Jun 2026 |
+| Claude Haiku 4.5Legacy | 200K | 64K | \$1 / \$5 | Extended | — | Feb 2025 |
 
 ## Specifications
 
-### Model IDs
+### Model ID
 
-- Claude API `claude-haiku-4-5-20251001`
-- Claude API alias `claude-haiku-4-5`
-- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-haiku-4-5`
-- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-haiku-4-5-20251001-v1:0`
-- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-haiku-4-5@20251001`
-- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-haiku-4-5`
-- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-haiku-4-5`
-- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-haiku-4-5-20251001`
+- Cloud platform 
+  Cloud platform: Claude API
+- Model ID 
+  claude-haiku-4-5-20251001
+- Alias 
+  claude-haiku-4-5
+
+[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)
+
+- Claude API claude-haiku-4-5-20251001 claude-haiku-4-5
+- Amazon Bedrock anthropic.claude-haiku-4-5
+- Amazon Bedrock (bedrock-runtime) global.anthropic.claude-haiku-4-5-20251001-v1:0
+- Claude Platform on AWS claude-haiku-4-5
+- Claude Models on Google Cloud (Anthropic managed) claude-haiku-4-5-20251001
+- Claude Models on Google Cloud (Google managed) claude-haiku-4-5@20251001
+- Microsoft Foundry claude-haiku-4-5
 
 ### Pricing
 

@@ -2,7 +2,7 @@
 title: "Claude Enterprise | Enterprise AI software and solutions"
 source_url: "https://www.claude.com/solutions/enterprise"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:29:07Z"
+fetched_at: "2026-12-22T06:29:37Z"
 tags: ["case-studies", "enterprise"]
 ---
 
@@ -14,13 +14,24 @@ Help your teams tackle their hardest problems on Claude’s frontier models, wit
 
 [Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
-- 
+- [](#engineering)
 
-- 
+  Engineering10,000 lines of code migrated in 4 days
+- [](#business-teams)
 
-- 
+  Business teamsOn track to redirect 70,000+ labor hours a year
+- [](#cybersecurity)
 
-- 
+  CybersecuritySecurity threats resolved 97% faster
+- [](#life-sciences)
+
+  Life sciencesAbout 5 minutes to answer a real-world evidence question, down from up to 2 months
+- [](#financial-services)
+
+  Financial servicesCall-center handling time down about 30%
+- [](#technology-companies)
+
+  Technology companies1 million custom agent executions in 7 weeks of early access
 
 ## Leading companies use Claude
 

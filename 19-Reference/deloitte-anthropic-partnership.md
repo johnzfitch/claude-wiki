@@ -49,7 +49,7 @@ Deloitte and Anthropic will build AI solutions, including compliance features, t
 
 ### Getting Started
 
-Deloitte clients can contact their account team to discuss deployment options, enterprises can visit our [Enterprise page](../18-Industry-UseCases/enterprise.md) to explore how Claude can transform their operations, and developers can access the Anthropic API at https://www.claude.com/platform/api.
+Deloitte clients can contact their account team to discuss deployment options, enterprises can visit our [Enterprise page](../17-Billing-Plans/pricing-enterprise.md) to explore how Claude can transform their operations, and developers can access the Anthropic API at https://www.claude.com/platform/api.
 
 *Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited (DTTL), its global network of member firms, and their related entities (collectively, the “Deloitte organization”). DTTL (also referred to as “Deloitte Global”) and each of its member firms and related entities are legally separate and independent entities, which cannot obligate or bind each other in respect of third parties. DTTL and each DTTL member firm and related entity is liable only for its own acts and omissions, and not those of each other. DTTL does not provide services to clients. Please see www.deloitte.com/about to learn more.*
 

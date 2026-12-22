@@ -2,33 +2,34 @@
 title: "Fix a thinking block bound to a different conversation - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:45Z"
+fetched_at: "2026-12-22T06:27:40Z"
 tags: ["api"]
 ---
 
+2.  [Preserved thinking](build-with-claude-preserved-thinking.md)
+
 # Fix a thinking block bound to a different conversation
-
-Copy page
-
-
 
 Get a conversation going again after the 400 error that says a thinking block is bound to a different conversation, find what your code changed, and test that the change is gone.
 
-Copy page
+Feature  
+- [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-
+Safeguard of  
+- [Thinking](build-with-claude-thinking.md)
 
-[Preserved thinking](build-with-claude-preserved-thinking.md)
+Models  
+- All latest models
+- [Some other models](build-with-claude-preserved-thinking.md#feature-availability)
 
-- Safeguard of [Thinking](build-with-claude-thinking.md)
-- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
-  - All platforms
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](build-with-claude-preserved-thinking.md#feature-availability)[Details](build-with-claude-preserved-thinking.md#feature-availability)
 
 Sending the same request again can’t work, because your history still holds what your code changed. Send `"drop_block"` to [stop the errors now](#prefix-mismatch-error). The long-term fix is to make your code [append-only](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check).
 
@@ -44,7 +45,7 @@ messages.1.content.0: Invalid `signature` in `thinking` block. The block is boun
 
 “A different conversation” means different content before the block: the [prefix check](build-with-claude-preserved-thinking-prefix-checks.md#prefix-check) doesn’t compare sessions or users. The error message says to remove the block, but [removing only that block isn’t enough](#remove-by-hand). [Other errors](#similar-errors) can look similar.
 
-If the app isn’t yours, start a new conversation and tell its maintainer. If you [removed a secret, personal data, or injected text](build-with-claude-preserved-thinking-change-tools-or-instructions.md#remove-sensitive-content), or your requests [turn thinking off](build-with-claude-thinking.md#turning-thinking-off), [remove the thinking by hand](#remove-by-hand) instead of step 1.
+If the app isn’t yours, start a new conversation and tell its maintainer. If you [removed a secret, personal data, or injected text](build-with-claude-preserved-thinking-change-tools-or-instructions.md#remove-sensitive-content), or your requests [turn thinking off](build-with-claude-thinking-turn-off.md), [remove the thinking by hand](#remove-by-hand) instead of step 1.
 
 1.  1
 
@@ -138,15 +139,16 @@ Use this where you can’t send the setting, or in one of these cases:
 - After you removed a secret, personal data, or injected text, because `"drop_block"` leaves the thinking in your stored history.
 - When thinking is off (`"disabled"` or `"between_tools"`), because `"drop_block"` needs `"adaptive"`, which would turn thinking on and add output tokens.
 
-1.  Remove the block the error names, and every `thinking` and [`redacted_thinking`](build-with-claude-thinking.md#redacted-thinking-blocks) block after it, or the same error then names the next invalid one. But if your history holds `role: "system"` messages, or two messages of the same role in a row, remove every `thinking` and `redacted_thinking` block. The error counts such a message as part of the message before it, so the position it names can be lower than the index in your array. The `path` of an `input_transformations` entry counts every message separately.
+1.  Remove the block the error names, and every `thinking` and [`redacted_thinking`](build-with-claude-thinking-reference-blocks.md#redacted-thinking-blocks) block after it, or the same error then names the next invalid one. But if your history holds `role: "system"` messages, or two messages of the same role in a row, remove every `thinking` and `redacted_thinking` block. The error counts such a message as part of the message before it, so the position it names can be lower than the index in your array. The `path` of an `input_transformations` entry counts every message separately.
 2.  Keep every other block, and send the request again. Don’t put the removed blocks back.
 
 ### Errors that look like this one
 
 These errors don’t say that the block is bound to a different conversation, and setting `prefix_mismatch_behavior` might not clear them:
 
-- A message that stops after “Invalid `signature` in `thinking` block”, says “cannot be modified”, or is about `budget_tokens`: [Troubleshooting thinking](build-with-claude-thinking-troubleshooting.md)
-- A message about `temperature` or a prefilled reply: [Limits and feature compatibility](build-with-claude-thinking.md#limits-and-feature-compatibility)
+- A message that stops after “Invalid `signature` in `thinking` block” or says “cannot be modified”: [Thinking troubleshooting](build-with-claude-thinking-troubleshooting.md)
+- A message about `budget_tokens`: [Extended thinking troubleshooting](build-with-claude-extended-thinking-troubleshooting.md)
+- A message about `temperature` or a prefilled reply: [Other request fields](build-with-claude-thinking-reference-configuration.md#other-request-fields)
 
 ### When you can stop sending `"drop_block"`
 
@@ -198,6 +200,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -215,7 +221,7 @@ messages = []
 for turn, user_turn in enumerate(user_turns, start=1):
     messages.append({"role": "user", "content": user_turn})
     response = client.beta.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=16000,
         thinking={
             "type": "adaptive",
@@ -247,7 +253,7 @@ thinking_dropped messages.1.content.0 prefix_binding_mismatch
 thinking_dropped messages.3.content.0 prefix_binding_mismatch
 ```
 
-With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](#prefix-mismatch-error).
+Claude can skip thinking on a turn, so your counts might be lower. With `"error"` in place of `"drop_block"`, the third request gets [the 400 error](#prefix-mismatch-error).
 
 ### What each `input_transformations` entry means, and which are yours to fix
 
@@ -297,6 +303,8 @@ What preserved thinking is, what a thinking block is tied to, and switching mode
 
 
 
-[Troubleshooting thinking](build-with-claude-thinking-troubleshooting.md)
+[Thinking troubleshooting](build-with-claude-thinking-troubleshooting.md)
 
 Fixes for other thinking errors, such as a signature that doesn’t verify.
+
+[PreviousChange tools or instructions](build-with-claude-preserved-thinking-change-tools-or-instructions.md)[NextText watermark](build-with-claude-text-watermark.md)

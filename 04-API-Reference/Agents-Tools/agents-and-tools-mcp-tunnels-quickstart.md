@@ -1,26 +1,20 @@
 ---
-title: "MCP tunnels quickstart - Claude Platform Docs"
+title: "MCP tunnels quickstart for Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/quickstart"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:34Z"
+fetched_at: "2026-12-22T06:27:26Z"
 tags: ["api", "mcp"]
 ---
 
-# MCP tunnels quickstart
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# MCP tunnels quickstart for Claude Platform
 
 Connect Claude to a private MCP server using a local Docker Compose deployment.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 This quickstart takes you from creating a tunnel to Claude calling a private MCP server through it. It uses Docker Compose with [manual](agents-and-tools-mcp-tunnels-concepts.md#credential-provisioning) credential provisioning, which is the shortest path for local testing. For production deployments, see [Deploy with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md) or [Deploy with Docker Compose](agents-and-tools-mcp-tunnels-deploy-compose.md).
 
@@ -49,8 +43,8 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Set up the deployment directory
 
-    macOS / Linux
-    Windows (PowerShell)
+    macOS / LinuxmacOS / Linux
+    Windows (PowerShell)Windows (PowerShell)
 
     macOS / Linux
 
@@ -80,8 +74,8 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     The proxy terminates [inner TLS](agents-and-tools-mcp-tunnels-concepts.md#components) using a certificate signed by a CA you control. Generate both:
 
-    macOS / Linux
-    Windows (PowerShell)
+    macOS / LinuxmacOS / Linux
+    Windows (PowerShell)Windows (PowerShell)
 
     macOS / Linux
 
@@ -143,8 +137,8 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Write the sample MCP server
 
-    macOS / Linux
-    Windows (PowerShell)
+    macOS / LinuxmacOS / Linux
+    Windows (PowerShell)Windows (PowerShell)
 
     macOS / Linux
 
@@ -194,8 +188,8 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Write the proxy config and compose file
 
-    macOS / Linux
-    Windows (PowerShell)
+    macOS / LinuxmacOS / Linux
+    Windows (PowerShell)Windows (PowerShell)
 
     macOS / Linux
 
@@ -285,8 +279,8 @@ A two-container [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#componen
 
     ### Start it
 
-    macOS / Linux
-    Windows (PowerShell)
+    macOS / LinuxmacOS / Linux
+    Windows (PowerShell)Windows (PowerShell)
 
     macOS / Linux
 
@@ -337,3 +331,5 @@ Hardened single-host deployment, with or without programmatic access.
 [Deploy with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md)
 
 Kubernetes deployment with automatic credential management.
+
+[PreviousArchitecture and components](agents-and-tools-mcp-tunnels-concepts.md)[NextManage in the Console](agents-and-tools-mcp-tunnels-console.md)

@@ -2,8 +2,8 @@
 title: "Speed up responses with fast mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/fast-mode"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:41Z"
-last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
+fetched_at: "2026-12-22T06:27:07Z"
+last_modified: "Tue, 22 Dec 2026 06:18:45 GMT"
 tags: ["claude-code", "search"]
 ---
 
@@ -14,6 +14,7 @@ Back to top
 - [Toggle fast mode](#toggle-fast-mode)
   - [Toggle fast mode while Claude is working](#toggle-fast-mode-while-claude-is-working)
   - [Switch models while fast mode is on](#switch-models-while-fast-mode-is-on)
+  - [Opus 5.6 and fast mode](#opus-5-6-and-fast-mode)
   - [Use fast mode in cloud sessions](#use-fast-mode-in-cloud-sessions)
 - [Understand the cost tradeoff](#understand-the-cost-tradeoff)
   - [See where fast mode spend appears](#see-where-fast-mode-spend-appears)
@@ -44,36 +45,34 @@ Copy pageCopy page
 
 Fast mode for Claude Fable 5.2 and Claude Opus 5.5 is available. Fast mode for Claude Opus 5 is in [research preview](#research-preview).
 
-Fast mode is a high-speed configuration for supported models, making the model up to 2.5x faster at a higher cost per token. Toggle it on with `/fast` when you need speed for interactive work such as rapid iteration or live debugging, and toggle it off when cost matters more than latency. Fast mode uses the same model with a different API configuration that prioritizes speed over cost efficiency, so quality and capabilities stay the same. On the Anthropic API, fast mode is supported on Fable 5.2, Opus 5.5, and Opus 5. For the models on Google Cloud, see the sections for [Agent Platform](#use-fast-mode-on-agent-platform) and [Claude Models on Google Cloud (Anthropic managed)](#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed).
+Fast mode is a high-speed configuration for supported models, making the model up to 2.5x faster at a higher cost per token. Toggle it on with `/fast` when you need speed for interactive work such as rapid iteration or live debugging, and toggle it off when cost matters more than latency. On the Anthropic API, fast mode is supported on Fable 5.2, Opus 5.5, and Opus 5. It isn’t generally available for [Opus 5.6](#opus-5-6-and-fast-mode). On subscription plans, fast mode bills to usage credits only. See [Requirements](#requirements) and [pricing](#understand-the-cost-tradeoff).
 
 Fast mode for Opus 4.8 was deprecated on October 30, 2026, and removed on November 30, 2026. If Opus 4.8 is still your model with fast mode on, the API rejects your requests. Switch to Opus 5.5 or turn fast mode off in your session:
 
-- **To keep fast mode**: use [`/model`](model-config.md#setting-your-model) to switch to [Opus 5.5](model-config.md#model-aliases), which requires Claude Code v2.1.280 or later. Fast mode stays on after the switch. If a new session still starts on Opus 4.8, see [A new session starts on a different model than you picked](model-config.md#a-new-session-starts-on-a-different-model-than-you-picked).
+- **To keep fast mode**: run [`/model claude-opus-5-5`](model-config.md#setting-your-model) to switch to Opus 5.5, which requires Claude Code v2.1.280 or later. If a new session still starts on Opus 4.8, see [A new session starts on a different model than you picked](model-config.md#a-new-session-starts-on-a-different-model-than-you-picked).
 - **To stay on Opus 4.8 at standard speed**: run [`/fast off`](commands.md)
-
-Opus 4.7 doesn’t support fast mode, so switching to it turns fast mode off. Fast mode for Opus 4.7 was deprecated on June 25, 2026, and removed on July 24, 2026. What to know:
-
-- Use `/fast` to toggle on fast mode in the Claude Code CLI. The [VS Code extension](../03-IDE-Integrations/vs-code.md) offers a **Toggle fast mode** command when the selected model supports fast mode. On the Anthropic API, Claude Code saves that toggle to your [`fastMode` setting](#toggle-fast-mode).
-- Anthropic’s fast mode pricing per MTok input/output: \$16/\$80 on Fable 5.2, \$8/\$40 on Opus 5.5, and \$10/\$50 on Opus 5.
-- Available to Claude Code users on subscription plans (Pro/Max/Ultra/Team/Enterprise), on Claude Console, and on Google Cloud [with conditions](#requirements). Team and Enterprise organizations need an Owner to enable it first, and Console organizations need access provisioned first to use it with Opus 5. [Requirements](#requirements) describes both.
-- For Claude Code users on subscription plans (Pro/Max/Ultra/Team/Enterprise), fast mode is available via usage credits only and not included in the subscription rate limits.
 
 ## [](#toggle-fast-mode)Toggle fast mode
 
-On Google Cloud, `/fast` and the `fastMode` setting work differently, so follow the section for [Agent Platform](#use-fast-mode-on-agent-platform) or [Claude Models on Google Cloud (Anthropic managed)](#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed) instead. In the CLI, toggle fast mode in either of these ways:
+On Google Cloud, `/fast` and the `fastMode` setting work differently, so follow the section for [Agent Platform](#use-fast-mode-on-agent-platform) or [Claude Models on Google Cloud (Anthropic managed)](#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed) instead. Toggle fast mode in any of these ways:
 
 - Run `/fast`, press Space to toggle on or off, then press Enter to confirm
-- On a model that supports fast mode, set `"fastMode": true` in your [user settings file](settings.md). If you set it on an unsupported model other than [Opus 4.8](#switch-models-while-fast-mode-is-on), you stay on that model with fast mode off. On Fable 5.2, that setting alone has no effect until you run `/fast` while using Fable 5.2.
+- In the [VS Code extension](../03-IDE-Integrations/vs-code.md), use the **Toggle fast mode** command
+- On a model that supports fast mode, set `"fastMode": true` in your [user settings file](settings.md). On Fable 5.2, that setting alone has no effect until you run `/fast` while using Fable 5.2.
 
-By default on the Anthropic API, fast mode you turn on in an interactive session persists across sessions on a supported model. On Fable 5.2, fast mode persists only if you [turned it on while using Fable 5.2](#switch-models-while-fast-mode-is-on). You can configure fast mode to reset each session. See [require per-session opt-in](#require-per-session-opt-in) for details. Outside a [cloud session](#use-fast-mode-in-cloud-sessions), in [non-interactive mode](headless.md) with the `-p` flag, `/fast` works only in a session launched with fast mode in its [`--settings`](cli-reference.md#cli-flags) value, for example `claude -p --settings '{"fastMode": true}'`; the toggle then applies to that session only and isn’t saved as your default. The `-p` form requires Claude Code v2.1.205 or later. Elsewhere in non-interactive mode, the command reports that fast mode isn’t available. For the best cost efficiency, enable fast mode at the start of a session rather than switching mid-conversation. See [understand the cost tradeoff](#understand-the-cost-tradeoff) for details. When you enable fast mode with `/fast`:
+By default on the Anthropic API, fast mode you turn on in an interactive session persists across sessions on a supported model. On Fable 5.2, fast mode persists only if you [turned it on while using Fable 5.2](#switch-models-while-fast-mode-is-on). You can configure fast mode to reset each session. See [require per-session opt-in](#require-per-session-opt-in) for details. To use `/fast` in [non-interactive mode](headless.md) outside a [cloud session](#use-fast-mode-in-cloud-sessions), start the session with fast mode in its [`--settings`](cli-reference.md#cli-flags) value. If you then toggle fast mode, the change affects that session only. This example runs one prompt on Opus 5.5 in fast mode:
 
-- On the Anthropic API, if your current model doesn’t support fast mode and isn’t [Opus 4.8](#switch-models-while-fast-mode-is-on), Claude Code switches to Opus
-- Fast mode on Fable 5.2 requires Claude Code v2.1.321 or later
+```python
+claude -p "Summarize this project" --model claude-opus-5-5 --settings '{"fastMode": true}'
+```
+
+For the best cost efficiency, enable fast mode at the start of a session rather than switching mid-conversation. See [understand the cost tradeoff](#understand-the-cost-tradeoff) for details. When you enable fast mode with `/fast`:
+
+- On the Anthropic API, Claude Code switches you from most models without fast mode to Opus 5.5 by default
 - You’ll see a confirmation message: “Fast mode ON”
 - A small `↯` icon appears next to the prompt while fast mode is active
-- Run `/fast` again at any time to check whether fast mode is on or off
 
-On the Anthropic API, Opus 5.5 is the fast mode default in Claude Code v2.1.280 and later. Before v2.1.280, fast mode defaulted to Opus 5 from v2.1.219. When you disable fast mode with `/fast` again, you remain on your current model. To switch to a different model, use `/model`.
+When you disable fast mode with `/fast` again, you remain on your current model. To switch to a different model, use `/model`.
 
 ### [](#toggle-fast-mode-while-claude-is-working)Toggle fast mode while Claude is working
 
@@ -83,12 +82,20 @@ You can run `/fast` while Claude is working, and the speed change takes effect f
 
 Fast mode follows your model switches:
 
-- **Switch away**: when you switch to an unsupported model other than Opus 4.8, such as Opus 4.7, Claude Code turns fast mode off.
-- **Switch back**: fast mode comes back on a supported Opus model when your saved preference is on. With [per-session opt-in](#require-per-session-opt-in), run `/fast` instead.
+- **Switch away**: when you switch to most unsupported models, such as Opus 4.7, fast mode turns off.
+- **Switch back**: if fast mode turned off, it comes back on a supported Opus model when your saved preference is on. With [per-session opt-in](#require-per-session-opt-in), run `/fast` instead.
 - **Switch to Opus 4.8 on the Anthropic API**: requests fail while fast mode is on. Fast mode stays on through the switch, or comes back when your saved preference is on and [per-session opt-in](#require-per-session-opt-in) isn’t set. To use Opus 4.8 at standard speed, run `/fast off`.
 - **Switch to Fable 5.2**: fast mode turns off unless you turned it on while using Fable 5.2. To turn it on, run `/fast` on Fable 5.2. Unless you’ve set [per-session opt-in](#require-per-session-opt-in), that choice lasts across sessions on the Anthropic API until you turn fast mode off or turn it on with another model.
 
-Whenever a model switch turns fast mode on or off, Claude Code shows a `Fast mode ON` or `Fast mode OFF` confirmation, and the `↯` icon appears while fast mode is on. This holds whether you switch with `/model`, with [`/config model=<model>`](settings.md), or from a device connected through [Remote Control](remote-control.md).
+### [](#opus-5-6-and-fast-mode)Opus 5.6 and fast mode
+
+On the Anthropic API, including subscription plans, fast mode isn’t generally available for Opus 5.6. With fast mode on, Claude Code uses Opus 5.5 where it can:
+
+- **New sessions**: terminal, VS Code, and Agent SDK sessions start on Opus 5.5 at fast mode pricing until you select Opus 5.6. This applies when your account’s [default model](model-config.md#default-model-setting) or your saved `opus` alias would start you on Opus 5.6.
+- **If you select Opus 5.6**: it runs at standard speed, even though `/fast` shows **ON**. To return to fast mode, run `/model claude-opus-5-5`.
+- **[Background sessions](../09-Agents-Patterns/agent-view.md)**: these don’t switch to Opus 5.5, so Opus 5.6 runs at standard speed.
+
+After a [flagged request](model-config.md#automatic-model-fallback), Claude Code can move your session from Opus 5.6 to a model with fast mode, such as Opus 5. If fast mode is on, later turns can then be billed at fast mode pricing.
 
 ### [](#use-fast-mode-in-cloud-sessions)Use fast mode in cloud sessions
 
@@ -98,11 +105,12 @@ Fast mode works in [cloud sessions](claude-code-on-the-web.md) when it’s avail
 
 Fast mode has higher per-token pricing than standard speed. These are Anthropic’s rates:
 
-| Model     | Input (MTok) | Output (MTok) |
-|-----------|--------------|---------------|
-| Fable 5.2 | \$16         | \$80          |
-| Opus 5.5  | \$8          | \$40          |
-| Opus 5    | \$10         | \$50          |
+| Model | Input (MTok) | Output (MTok) |
+|----|----|----|
+| Fable 5.2 | \$16 | \$80 |
+| Opus 5.6 on [Claude Models on Google Cloud (Anthropic managed)](#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed) | \$8 | \$40 |
+| Opus 5.5 | \$8 | \$40 |
+| Opus 5 | \$10 | \$50 |
 
 Fast mode pricing is flat across the full 1M token context window. For the standard rate to compare against, see the [Claude pricing reference](../17-Billing-Plans/about-claude-pricing.md).
 
@@ -166,35 +174,44 @@ Four organization settings can block turning fast mode on with `/fast`:
 
 Where you enable fast mode depends on which product your organization uses:
 
-- **Console** (API customers): an admin enables it at [**Capabilities \> Claude Code**](../04-API-Reference/Other/spending-cost.md)
+- **Console** (API customers): an admin enables it at [**Capabilities \> Claude Code**](../04-API-Reference/Other/platform-claude-com-playground.md)
 - **Claude AI** (Team and Enterprise): an Owner enables it at [**Organization settings \> Claude Code**](https://claude.ai/admin-settings/claude-code)
 
 Console organizations that use Claude Opus 5 also need provisioned access, as described in [fast mode on the Claude API](../04-API-Reference/Guides/build-with-claude-fast-mode.md). Until your organization has that access, fast mode requests on Opus 5 hit the [fast mode rate limit](#handle-rate-limits) and fall back to standard speed. Another option to disable fast mode entirely is to set `CLAUDE_CODE_DISABLE_FAST_MODE=1`. See [Environment variables](env-vars.md).
 
 ### [](#use-fast-mode-on-agent-platform)Use fast mode on Agent Platform
 
-On [Google Cloud’s Agent Platform](google-vertex-ai.md), you can turn fast mode on for Fable 5.2, with `/fast` in an interactive session or with launch flags in [non-interactive mode](headless.md). Requires Claude Code v2.1.322 or later. Fast mode needs the [region](google-vertex-ai.md#region-configuration) for Fable 5.2 to be `global`, `us`, or `eu`. In another region, `/fast` reports `Fast mode needs Vertex region global, us or eu`, and `claude -p` runs at standard speed. Set the region in your shell before you start Claude Code, for example to `global`:
+On [Google Cloud’s Agent Platform](google-vertex-ai.md), you can turn fast mode on for Opus 5.6 and Fable 5.2. Requires Claude Code v2.1.322 or later for Fable 5.2, and v2.1.354 or later for Opus 5.6. In the Code tab of [Claude Desktop](../16-Mobile-Desktop/desktop.md), Opus 5.6 runs at standard speed on this provider. To use fast mode, run Opus 5.6 or Fable 5.2 in the global [region](google-vertex-ai.md#region-configuration) or the US or EU multi-region. In another region, `/fast` reports `Fast mode needs Vertex region global, us or eu`, and non-interactive sessions run at standard speed. Set the region in your shell before you start Claude Code, for example to `global` for both models:
 
 ```python
+export VERTEX_REGION_CLAUDE_5_6_OPUS=global
 export VERTEX_REGION_CLAUDE_FABLE_5_2=global
 ```
 
 Then turn fast mode on:
 
-- **In an interactive session**: run `/fast`. It switches you to Fable 5.2 from an Opus model or another model without fast mode on Agent Platform. Fast mode isn’t saved as your default.
-- **In non-interactive mode**: pass Fable 5.2 as [`--model`](cli-reference.md#cli-flags) and fast mode in [`--settings`](cli-reference.md#cli-flags), for example `claude -p "Summarize this project" --model claude-fable-5-2 --settings '{"fastMode": true}'`
+- **In an interactive session**: run `/fast` in each session. In the terminal, select Opus 5.6 or Fable 5.2 in `/model` first. From a model without fast mode on Agent Platform, `/fast` switches you to one of the two.
+- **In [non-interactive mode](headless.md)**: pass Opus 5.6 or Fable 5.2 as [`--model`](cli-reference.md#cli-flags) and fast mode in [`--settings`](cli-reference.md#cli-flags), for example:
+
+  ``` shiki
+  claude -p "Summarize this project" --model claude-fable-5-2 --settings '{"fastMode": true}'
+  ```
 
 On Agent Platform, `"fastMode": true` in your user, project, local, or managed settings has no effect. If Agent Platform refuses fast mode, Claude Code falls back to standard speed. An interactive session then shows one of these terminal messages:
 
-- `Using standard speed on Fable 5.2 · fast mode wasn't available`: run `/fast on` to try fast mode again
+- `Using standard speed on <model> · fast mode wasn't available`: run `/fast on` to try fast mode again
 - `Fast mode paused: your cloud provider refused a fast request · trying again in 30m`: Agent Platform answered a fast mode request with a 403 or 404 error. To try sooner, run `/fast on`. Requires Claude Code v2.1.323 or later.
 
 ### [](#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed)Use fast mode on Claude Models on Google Cloud (Anthropic managed)
 
-On [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md), you can turn fast mode on for Opus 5.5 and Fable 5.2. Requires Claude Code v2.1.352 or later. For rates, see [fast mode pricing](../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing). On this provider, fast mode isn’t available in the Code tab of [Claude Desktop](../16-Mobile-Desktop/desktop.md). You can turn fast mode on in the following ways:
+On [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md), you can turn fast mode on for Opus 5.5 and later and for Fable 5.2. Requires Claude Code v2.1.352 or later. For Opus 5.6, use v2.1.354 or later. For rates, see [fast mode pricing](../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing). On this provider, fast mode isn’t available in the Code tab of [Claude Desktop](../16-Mobile-Desktop/desktop.md). You can turn fast mode on in the following ways:
 
 - **In an interactive session**: run `/fast` in each session. It switches you to Opus 5.5 from a model without fast mode on this provider.
-- **In [non-interactive mode](headless.md)**: pass Opus 5.5 or Fable 5.2 as [`--model`](cli-reference.md#cli-flags) and fast mode in [`--settings`](cli-reference.md#cli-flags), for example `claude -p "Summarize this project" --model claude-opus-5-5 --settings '{"fastMode": true}'`
+- **In [non-interactive mode](headless.md)**: pass Opus 5.5 or later, or Fable 5.2, as [`--model`](cli-reference.md#cli-flags) and fast mode in [`--settings`](cli-reference.md#cli-flags), for example:
+
+  ``` shiki
+  claude -p "Summarize this project" --model claude-opus-5-5 --settings '{"fastMode": true}'
+  ```
 
 On this provider, Claude Code ignores `"fastMode": true` when it’s saved in your user, project, local, or managed settings. If you see one of these terminal messages, with your model’s name in the first, your session fell back to standard speed:
 

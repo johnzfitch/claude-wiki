@@ -6466,7 +6466,7 @@ Testing with Claude
 npx cloudflared tunnel --url http://localhost:3001
 ```
 
-Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
+Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
 
 Custom connectors are available on paid Claude plans (Pro, Max, or Team).
 
@@ -7363,7 +7363,7 @@ Apps where people use MCP servers directly, such as chat assistants, IDEs and co
 |----|:--:|:--:|:--:|:--:|:--:|:--:|
 | [Claude (web)](https://claude.ai) |  |  |  |  |  |  |
 | [Claude Desktop](https://claude.ai/download) |  |  |  |  |  |  |
-| [Claude Code](https://claude.com/claude-code) |  |  |  |  |  |  |
+| [Claude Code](https://claude.com/claude-code) |  |  |  |  |  | [Poll, push](../General/mcp.md#mcp-events) |
 | [VS Code GitHub Copilot](https://code.visualstudio.com/) |  |  |  |  |  |  |
 | [Microsoft 365 Copilot](https://www.microsoft.com/microsoft-365-copilot) |  |  |  |  |  |  |
 | [Goose](https://block.github.io/goose/) |  |  |  |  |  |  |
@@ -21557,7 +21557,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](2025-11-25-develop-build-server.md)
 
 
@@ -25079,7 +25079,7 @@ Remote MCP servers function similarly to local MCP servers but are hosted on the
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](draft-develop-build-server.md)
 
 ## [](#connecting-to-a-remote-mcp-server)Connecting to a Remote MCP Server
@@ -41824,7 +41824,7 @@ npx cloudflared tunnel --url http://localhost:3001
 ```
 
 Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it
-as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md)
+as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
 in Claude - click on your profile, go to **Settings**, **Connectors**, and
 finally **Add custom connector**.
 
@@ -42530,7 +42530,7 @@ With [gateway sign-in](../../13-Enterprise-Admin/claude-apps-gateway-config.md#p
 
 The `allowedMcpServers` and `deniedMcpServers` lists filter which configured servers can load. [Some servers skip the allowlist](#servers-that-skip-the-allowlist-check). Both lists also filter servers a user passes with the [`--mcp-config`](../../02-Claude-Code-CLI/cli-reference.md#cli-flags) flag, other than in-process `type: "sdk"` entries. The `--strict-mcp-config` flag doesn’t bypass either list. To make the allowlist authoritative, set `allowedMcpServers` and `allowManagedMcpServersOnly: true` together in a [managed settings source](../../13-Enterprise-Admin/admin-setup.md#decide-how-settings-reach-devices). If you leave the `allowManagedMcpServersOnly` setting off, users can broaden your allowlist from any settings file, including `~/.claude/settings.json`. See [Restrict the allowlist to managed settings only](#restrict-the-allowlist-to-managed-settings-only).
 
-`allowManagedMcpServersOnly` is separate from `allowManagedPermissionRulesOnly`, which locks down [permission rules](../../02-Claude-Code-CLI/permissions.md#managed-settings) only. Setting that flag does not enforce the MCP allowlist.
+Setting the `allowManagedPermissionRulesOnly` key, which governs [permission rules](../../02-Claude-Code-CLI/permissions.md#managed-settings), doesn’t enforce the MCP allowlist.
 
 ### [](#match-servers-by-url-command-or-name)Match servers by URL, command, or name
 
@@ -42926,7 +42926,7 @@ The server appears with a status indicator:
 | `! Needs authentication` | The server is reachable but needs a browser sign-in, or a token passed with `--header`. See [Connect a server that requires sign-in](#connect-a-server-that-requires-sign-in) |
 | `✘ Failed to connect` | Server didn’t respond. See [Troubleshooting](#troubleshooting) |
 | `✘ Connection error` | The connection attempt threw an error. See [Troubleshooting](#troubleshooting) |
-| `` ⏸ Pending approval (run `claude` to approve) `` | A project-scoped server you haven’t approved yet. See [Edit .mcp.json directly](#edit-mcp-json-directly) |
+| `` ⏸ Pending approval (run `claude` here and approve when asked) `` | A project-scoped server you haven’t approved yet. See [Edit .mcp.json directly](#edit-mcp-json-directly) |
 | `⊘ Disabled for this project (re-enable via /mcp)` | A server turned off for this project by the project’s `disabledMcpServers` list. See [Disable a server without removing it](mcp.md#disable-a-server-without-removing-it) |
 | `✘ Blocked by enterprise managed policy` | One of your organization’s policies blocks this server, so Claude Code won’t connect. Ask your administrator which policy. See [Server status](mcp.md#server-status) |
 
@@ -43281,6 +43281,7 @@ Back to top
   - [Tool availability](#tool-availability)
   - [Disable a server without removing it](#disable-a-server-without-removing-it)
   - [MCP client runtimes](#mcp-client-runtimes)
+  - [Compatibility mode](#compatibility-mode)
   - [Dynamic tool updates](#dynamic-tool-updates)
   - [Notification streams on the v2 runtime](#notification-streams-on-the-v2-runtime)
   - [Automatic reconnection](#automatic-reconnection)
@@ -43611,12 +43612,18 @@ When you remove a remote server, Claude Code also deletes the OAuth tokens and c
 
 #### [](#server-status)Server status
 
-`claude mcp add` confirms a successful add by printing an `Added ...` line, which means the configuration was written. If the command prints a `was not saved` message instead, see [MCP server was not saved or removed](../../02-Claude-Code-CLI/errors.md#mcp-server-was-not-saved-or-removed); for a `may not have been saved` message, see [MCP server may not have been saved or removed](../../02-Claude-Code-CLI/errors.md#mcp-server-may-not-have-been-saved-or-removed). `claude mcp list` shows a health status next to each server it lists, such as `✔ Connected`, `! Needs authentication`, or `✘ Failed to connect`. A failure status means Claude Code couldn’t connect to that server, not that the list command failed. The statuses in this list report a configuration decision rather than a connection attempt, so Claude Code prints them without connecting to the server:
+`claude mcp add` confirms a successful add by printing an `Added ...` line, which means the configuration was written. If the command prints a `was not saved` message instead, see [MCP server was not saved or removed](../../02-Claude-Code-CLI/errors.md#mcp-server-was-not-saved-or-removed); for a `may not have been saved` message, see [MCP server may not have been saved or removed](../../02-Claude-Code-CLI/errors.md#mcp-server-may-not-have-been-saved-or-removed). `claude mcp list` shows a health status next to each server it lists, such as `✔ Connected`, `! Needs authentication`, or `✘ Failed to connect`. A failure status means Claude Code couldn’t connect to that server, not that the list command failed. The following statuses report a configuration decision, so `claude mcp get <name>` prints them without connecting to the server, and `claude mcp list` prints all but `Rejected`:
 
-- `` ⏸ Pending approval (run `claude` to approve) ``: a project-scoped server from `.mcp.json` that you haven’t approved yet. Claude Code shows it in both `claude mcp list` and `claude mcp get <name>`. Run `claude` interactively to review and approve it.
-- `✘ Rejected (see disabledMcpjsonServers in settings)`: a `.mcp.json` server that a [`disabledMcpjsonServers`](../../02-Claude-Code-CLI/settings-reference.md#disabledmcpjsonservers) entry rejects. Claude Code shows it only in `claude mcp get <name>`.
-- `⊘ Disabled for this project (re-enable via /mcp)`: a server that the project’s [`disabledMcpServers`](#disable-a-server-without-removing-it) list names. Claude Code shows it in both `claude mcp list` and `claude mcp get <name>`. Turn the server back on from the `/mcp` panel.
-- `✘ Blocked by enterprise managed policy`: a server that one of your organization’s policies refuses. Claude Code shows it in both `claude mcp list` and `claude mcp get <name>`. A server blocked by an allowlist, a denylist, or another restriction in [managed MCP configuration](managed-mcp.md#how-restrictions-appear-to-users) is hidden from both commands rather than shown with this status. Ask your administrator which policy blocks the server.
+- `` ⏸ Pending approval (run `claude` here and approve when asked) ``: a project-scoped server from `.mcp.json` that you haven’t approved yet. Run `claude` in your terminal from the project folder and approve the server when asked.
+- `Rejected (see disabledMcpjsonServers in settings)`: a `.mcp.json` server that a [`disabledMcpjsonServers`](../../02-Claude-Code-CLI/settings-reference.md#disabledmcpjsonservers) entry rejects. If you rejected the server when asked, run this command from the project folder to reset your approvals and rejections of the project’s servers:
+
+  ``` shiki
+  claude mcp reset-project-choices
+  ```
+
+  Then run `claude` there and approve the server.
+- `⊘ Disabled for this project (re-enable via /mcp)`: a server that the project’s [`disabledMcpServers`](#disable-a-server-without-removing-it) list names. Turn the server back on from the `/mcp` panel.
+- `✘ Blocked by enterprise managed policy`: a server that one of your organization’s policies refuses. A server blocked by an allowlist, a denylist, or another restriction in [managed MCP configuration](managed-mcp.md#how-restrictions-appear-to-users) is hidden from both commands rather than shown with this status. Ask your administrator which policy blocks the server.
 
 #### [](#project-server-approvals-and-workspace-trust)Project server approvals and workspace trust
 
@@ -43688,21 +43695,26 @@ Claude Code consults exactly one of the two lists for each server, so neither li
 
 ### [](#mcp-client-runtimes)MCP client runtimes
 
-Claude Code connects to MCP servers through one of two client runtimes. The v1 runtime is built on MCP TypeScript SDK 1.x. The v2 runtime is the same code on [MCP TypeScript SDK 2.0](https://ts.sdk.modelcontextprotocol.io/v2/), which adds MCP protocol revision 2026-07-28. The rest of this page applies to both runtimes, except where a section names the v2 runtime. Claude Code picks a runtime each time you start it and keeps it until you exit. In sessions where it [fetches feature flags](../../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching), it uses the v2 runtime on Claude Code v2.1.232 or later. In the sessions where it doesn’t fetch feature flags, Claude Code uses the v2 runtime by default on Claude Code v2.1.274 or later:
+On v2.1.323 or later, Claude Code connects to MCP servers only through the v2 client runtime. That runtime is built on [MCP TypeScript SDK 2.x](https://ts.sdk.modelcontextprotocol.io/v2/) and supports MCP protocol revision 2026-07-28. On the v2 runtime, outside [compatibility mode](#compatibility-mode), Claude Code:
 
-- Sessions on Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry, unless a host platform that embeds Claude Code sets [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`](../../02-Claude-Code-CLI/env-vars.md)
-- Sessions signed in through a [Claude apps gateway](../../13-Enterprise-Admin/claude-apps-gateway.md)
-- Sessions where you turn off telemetry or feature-flag fetching, for example with `DISABLE_TELEMETRY`
-
-On v2, Claude Code also:
-
-- Asks HTTP, stdio, and claude.ai connector servers whether they support the newer revision and uses it with those that do. That includes the connectors of cloud and [Remote Control](../../02-Claude-Code-CLI/remote-control.md) sessions. Claude Code connects to every other server as v1 does.
-- Receives `list_changed` notifications from servers on the newer revision over a [stream it holds open](#notification-streams-on-the-v2-runtime).
-- Doesn’t register a [channel](#push-messages-with-channels) server that connects on the newer revision, because that revision can’t carry channel messages.
+- Asks HTTP, stdio, and claude.ai connector servers whether they support revision 2026-07-28 and uses it with those that do. Other servers connect with the handshake from before that revision.
 - Fails an [MCP OAuth sign-in](#authenticate-with-remote-mcp-servers) whose authorization response names an unexpected issuer.
 - Sends [MCP OAuth](#authenticate-with-remote-mcp-servers) credentials only to a token endpoint served over HTTPS or at `localhost`, `*.localhost`, `127.0.0.1`, or `::1`. Sign-in fails for a server whose token endpoint uses `http://` anywhere else, such as a device on your local network. See [Refusing to send credentials to non-https token endpoint](../../02-Claude-Code-CLI/errors.md#refusing-to-send-credentials-to-non-https-token-endpoint).
 
-Anthropic can keep a specific server on the earlier protocol, or off that stream, with a feature flag Claude Code fetches. To pick the runtime yourself, set [`MCP_SDK_GENERATION`](../../02-Claude-Code-CLI/env-vars.md) to `v1` or `v2`. To decide whether Claude Code asks servers about the newer revision, set [`MCP_PROTOCOL_NEGOTIATION`](../../02-Claude-Code-CLI/env-vars.md) to `auto` or `legacy`. With that variable unset, Claude Code can skip asking a stdio server for 7 days, for example after the server exits when asked. To have an upgraded server asked sooner, set `auto`.
+Anthropic can keep a specific server on the earlier handshake, or off its [notification stream](#notification-streams-on-the-v2-runtime), with a feature flag that Claude Code fetches. If an upgraded stdio server still connects on the earlier handshake, set [`MCP_PROTOCOL_NEGOTIATION`](../../02-Claude-Code-CLI/env-vars.md) to `auto`. With that variable unset, Claude Code can skip asking a stdio server for 7 days, for example after the server exits when asked. To stop Claude Code from asking servers about revision 2026-07-28, set the variable to `legacy`.
+
+#### [](#compatibility-mode)Compatibility mode
+
+If you start Claude Code v2.1.323 or later with [`MCP_SDK_GENERATION=v1`](../../02-Claude-Code-CLI/env-vars.md), it runs the v2 runtime in compatibility mode. In that mode, Claude Code uses the earlier handshake and weaker sign-in checks:
+
+- Every server connects with the handshake from before protocol revision 2026-07-28, whatever value you set for `MCP_PROTOCOL_NEGOTIATION`
+- Tool calls don’t become [MCP tasks](#mcp-tasks-that-run-on-the-server)
+- An [MCP OAuth sign-in](#authenticate-with-remote-mcp-servers) continues when the authorization response names an unexpected issuer, or names none where the server’s metadata promises one
+- MCP OAuth token requests can go to an `http://` token endpoint that isn’t at `localhost`, `*.localhost`, `127.0.0.1`, or `::1`
+
+With `MCP_SDK_GENERATION=v1` set, a sign-in can complete during an authorization server mix-up attack, and your credentials can cross the network unencrypted. Remove the variable when your servers work without it.
+
+To check whether a session with an MCP server runs in compatibility mode, start it with `claude --debug-file /tmp/claude-debug.log` and search that file for `mcp runtime arm`. In compatibility mode, that line ends with `(source: env_v1_compat)`.
 
 ### [](#dynamic-tool-updates)Dynamic tool updates
 
@@ -43715,12 +43727,7 @@ If a refresh request fails, Claude Code keeps the server’s previously discover
 
 #### [](#notification-streams-on-the-v2-runtime)Notification streams on the v2 runtime
 
-On the [v2 runtime](#mcp-client-runtimes), Claude Code receives `list_changed` notifications from a server on the newer protocol revision over a stream it holds open. When the stream closes, Claude Code reopens it, with two limits:
-
-- **The stream closes again within 10 seconds**: Claude Code reopens it up to three times, then stops for that connection.
-- **The stream stays open longer than 10 seconds, then closes**, as streams to serverless hosts commonly do: after five reopens in an hour, Claude Code waits about six hours before the next one.
-
-Until the stream reopens, you keep the server’s last fetched tools, prompts, and resources. To pick up its changes sooner, reconnect the server from `/mcp`.
+Claude Code receives `list_changed` notifications from a server on [protocol revision 2026-07-28](#mcp-client-runtimes) over a stream it holds open. When the stream closes, Claude Code reopens it. If the stream keeps closing, Claude Code can wait about six hours before the next try, or stop trying for that connection. Until the stream reopens, you keep the server’s last fetched tools, prompts, and resources. To pick up its changes sooner, reconnect the server from `/mcp`.
 
 ### [](#automatic-reconnection)Automatic reconnection
 
@@ -43742,6 +43749,8 @@ When an HTTP or SSE server’s first connection fails with a transient error, su
 - A stdio server’s first connection. To try it again, see [Stdio servers that exit or fail to start](#stdio-servers-that-exit-or-fail-to-start)
 - A WebSocket server’s first connection. To try it again in an interactive terminal session, select **Reconnect** from the server’s menu in `/mcp`
 - An authentication or not-found error, because it requires a configuration change to resolve. When a [`headersHelper`](#use-dynamic-headers-for-custom-authentication) is the server’s only source of the `Authorization` header, Claude Code retries an authentication error anyway, because it re-runs the helper on each attempt and can pick up a fresh credential
+
+If a server needs more than 30 seconds to start, raise [`MCP_TIMEOUT`](../../02-Claude-Code-CLI/env-vars.md), in milliseconds, for example `MCP_TIMEOUT=60000 claude`.
 
 #### [](#stdio-servers-that-exit-or-fail-to-start)Stdio servers that exit or fail to start
 
@@ -43770,20 +43779,7 @@ Whether Claude Code tells Claude about a configured server that failed to connec
 
 ### [](#push-messages-with-channels)Push messages with channels
 
-An MCP server can also push messages directly into your session so Claude can react to external events like CI results, monitoring alerts, or chat messages. See [Channels](../../02-Claude-Code-CLI/channels.md) to use an officially supported channel, or [Channels reference](../../02-Claude-Code-CLI/channels-reference.md) to build your own. On the [v2 runtime](#mcp-client-runtimes), a channel server that negotiates MCP protocol revision 2026-07-28 can’t deliver channel messages, so Claude Code doesn’t register it as a channel. A channel server that doesn’t support that revision connects on the earlier handshake and registers as before. Claude Code asks stdio servers for that revision by default. To keep a stdio channel server on the earlier handshake, set [`MCP_PROTOCOL_NEGOTIATION`](../../02-Claude-Code-CLI/env-vars.md) to `legacy`, which keeps every server on it.
-
-Tips:
-
-- Use the `-s` or `--scope` flag to specify where the configuration is stored:
-  - `local` (default): available only to you in the current project
-  - `project`: shared with everyone in the project via the `.mcp.json` file
-  - `user`: available to you across all projects
-- Set environment variables with `-e` or `--env` flags (for example, `-e KEY=value`)
-- The `--transport` and `--header` flags also accept `-t` and `-H` short forms
-- Configure MCP server startup timeout using the `MCP_TIMEOUT` environment variable (for example, `MCP_TIMEOUT=10000 claude` sets a 10-second timeout)
-- Set a per-server tool execution timeout by adding a `timeout` field in milliseconds to that server’s `.mcp.json` entry, for example `"timeout": 600000` for ten minutes. This overrides the `MCP_TOOL_TIMEOUT` environment variable for that server only
-- For limits on the size of tool output, see [MCP output limits and warnings](#mcp-output-limits-and-warnings)
-- Use `/mcp` to authenticate with remote servers that require OAuth 2.0 authentication
+An MCP server can also push messages directly into your session so Claude can react to external events like CI results, monitoring alerts, or chat messages. See [Channels](../../02-Claude-Code-CLI/channels.md) to use an officially supported channel, or [Channels reference](../../02-Claude-Code-CLI/channels-reference.md) to build your own. On the [v2 runtime](#mcp-client-runtimes) outside [compatibility mode](#compatibility-mode), a channel server that negotiates MCP protocol revision 2026-07-28 can’t deliver channel messages, so Claude Code doesn’t register it as a channel. To keep a channel server on the earlier handshake, set [`MCP_PROTOCOL_NEGOTIATION`](../../02-Claude-Code-CLI/env-vars.md) to `legacy`. Claude Code then stops asking your other servers about that revision too.
 
 ### [](#mcp-events)Subscribe to events from an MCP server
 
@@ -43922,12 +43918,12 @@ MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-cl
 - [Cloud sessions](../../02-Claude-Code-CLI/claude-code-on-the-web.md) you start yourself in Anthropic-hosted environments
 - Claude Code’s [cloud scheduled tasks](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) that you create yourself and run in Anthropic-hosted environments
 - New sessions that you start with the **Cowork** option in the message box and that [run in the cloud](https://support.claude.com/en/articles/15811196-what-to-expect-with-claude-cowork-in-the-cloud)
-- New chats in the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude) on Pro, Max, Ultra, Team, and Enterprise plans
+- New chats in the [unified Claude experience](../../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md) on Pro, Max, Ultra, Team, and Enterprise plans
 
 Not every existing chat has tasks. If a tool that works only as a task fails in a chat or Cowork session, try a new one. If it also fails in the new chat or session, run the tool from a terminal session. Only some accounts get MCP tasks in these other places:
 
 - New chats in the unified Claude experience on the Free plan
-- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
+- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 
@@ -44276,7 +44272,7 @@ For a server in the local, project, or user [scope](#mcp-installation-scopes), t
 - The URL or command line in a server’s `/mcp` detail view
 - `claude mcp list` and `claude mcp get` output
 
-The `/mcp` detail view shows references this way in Claude Code v2.1.268 or later. For a server your organization provides through the `managedMcpServers` setting, these surfaces show [the URL’s host only](managed-mcp.md#what-users-can-see-and-change). To check what `claude mcp list`, `claude mcp get`, and `/mcp` show when a connection fails, see [Server status detail](#server-status-detail).
+For a server your organization provides through the `managedMcpServers` setting, these surfaces show [the URL’s host only](managed-mcp.md#what-users-can-see-and-change). To check what `claude mcp list`, `claude mcp get`, and `/mcp` show when a connection fails, see [Server status detail](#server-status-detail).
 
 ## [](#practical-examples)Practical examples
 
@@ -44722,7 +44718,7 @@ If `/mcp` doesn’t list a connector you added, run `/status` to confirm which a
 1.  Run `/login` to sign in again.
 2.  Reconnect the connector from `/mcp`.
 
-Before v2.1.222, Claude Code marked connectors as needing authentication instead, and authorizing them didn’t resolve it. A server you’ve added in Claude Code takes [precedence](#scope-hierarchy-and-precedence) over a claude.ai connector that points at the same URL. When this happens, `/mcp` lists the connector as hidden and shows how to remove the duplicate if you’d rather use the connector. Some Anthropic-hosted connectors, such as Microsoft 365, Gmail, and Google Calendar, don’t support local OAuth from Claude Code because the upstream identity provider only accepts the redirect URL that claude.ai registered. When a server you added with `claude mcp add` or in `.mcp.json` points at one of these hosts and you sign in to it from `/mcp` or with `claude mcp login`, Claude Code shows [`is Anthropic-hosted and doesn't support local OAuth`](../../02-Claude-Code-CLI/errors.md#anthropic-hosted-and-doesnt-support-local-oauth), directing you to connect the service at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) instead. After you remove your entry with `claude mcp remove <name>` and connect the service on claude.ai, the connector appears in Claude Code automatically.
+A server you’ve added in Claude Code takes [precedence](#scope-hierarchy-and-precedence) over a claude.ai connector that points at the same URL. When this happens, `/mcp` lists the connector as hidden and shows how to remove the duplicate if you’d rather use the connector. Some Anthropic-hosted connectors, such as Microsoft 365, Gmail, and Google Calendar, don’t support local OAuth from Claude Code because the upstream identity provider only accepts the redirect URL that claude.ai registered. When a server you added with `claude mcp add` or in `.mcp.json` points at one of these hosts and you sign in to it from `/mcp` or with `claude mcp login`, Claude Code shows [`is Anthropic-hosted and doesn't support local OAuth`](../../02-Claude-Code-CLI/errors.md#anthropic-hosted-and-doesnt-support-local-oauth), directing you to connect the service at [claude.ai/customize/connectors](https://claude.ai/customize/connectors) instead. After you remove your entry with `claude mcp remove <name>` and connect the service on claude.ai, the connector appears in Claude Code automatically.
 
 ### [](#add-a-connector-from-your-terminal)Add a connector from your terminal
 
@@ -44831,7 +44827,7 @@ Your organization can set per-tool controls on [claude.ai connectors](https://cl
 - **Tool set to `ask`**: Claude Code prompts on every call Claude makes, with the reason `Your organization requires approval for this tool`. The prompt appears even in `acceptEdits`, `auto`, and `bypassPermissions` [permission modes](../../02-Claude-Code-CLI/permissions.md#permission-modes). In the terminal, you can’t save your choice. Matching [allow rules](../../02-Claude-Code-CLI/permissions.md) don’t skip the prompt. In `dontAsk` mode, or a `-p` run with nothing to answer the prompt, Claude Code denies the call instead.
 - **Tool set to `blocked`**: Claude Code filters the tool out before Claude sees it, so it doesn’t appear in Claude’s tool list. In sessions where Claude Code fetches connectors itself, the `/mcp` tool list still shows the tool, marked `turned off by your organization`.
 
-The desktop app and claude.ai chat apply the same `blocked` setting, so Claude can’t use a blocked tool there either, and you can’t withhold a tool from the desktop app’s sessions while keeping it available in chat. The desktop app skips a connector whose tools are all blocked.
+If a tool is set to `ask`, a [cloud scheduled task](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md#permission-prompts-during-a-run) can run without that tool instead of waiting for approval. The desktop app and claude.ai chat apply the same `blocked` setting, so Claude can’t use a blocked tool there either, and you can’t withhold a tool from the desktop app’s sessions while keeping it available in chat. The desktop app skips a connector whose tools are all blocked.
 
 ### [](#send-files-to-a-connector)Send files to a connector
 
@@ -44853,7 +44849,7 @@ File transfers are in beta and have these requirements:
 - **Connector**: one added in claude.ai from the [Anthropic Directory](https://claude.ai/directory). Google Drive, Gmail, and Microsoft 365 use their own file tools instead.
 - **File size**: up to 499 MiB
 
-On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](../../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
+On Team and Enterprise plans, also ask an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) to turn on the **File uploads to connectors** setting at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). If the Owner can’t turn the setting on, see [which organizations can’t use file transfers](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_b21b85d4ad). An Owner can’t block uploads to Google Drive, Gmail, or Microsoft 365 with this setting.
 
 #### [](#approve-files-sent-to-a-connector)Approve files sent to a connector
 
@@ -45211,7 +45207,7 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 - **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
 - **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use. For cloud sessions, set it in server-managed settings, after you check [how they affect your device settings](../../13-Enterprise-Admin/server-managed-settings.md#settings-precedence)
 
-If your Enterprise organization uses [custom roles](../../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
+If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
 
@@ -45239,7 +45235,7 @@ To restrict one connector’s skills, open the connector in [**Organization sett
 - **Restrict to Always ask**: Claude needs approval each time it loads a skill
 - **Restrict to Blocked**: no skill loads, including typed commands
 
-[Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, people can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
+[Per-tool controls](#organization-controls-on-connector-tools) don’t apply to skills. On devices you manage, developers can also sign in with a personal plan, an API key, or a long-lived token, where your organization’s defaults don’t apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](../../13-Enterprise-Admin/server-managed-settings.md#platform-availability):
 
 - **`disableDirectMcpSkills`**: turns off skills from servers other than connectors
 - **[`disableClaudeAiConnectors`](#disable-claude-ai-connectors)**: turns off the connectors Claude Code fetches, including their skills and tools
@@ -45318,7 +45314,11 @@ The following `tools/list` entry asks for one tool to load upfront:
 
 ### [](#configure-tool-search)Configure tool search
 
-Tool search is enabled by default: MCP tools are deferred and discovered on demand. Setting [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](../../02-Claude-Code-CLI/env-vars.md) keeps tool search off. You can’t override it by setting `ENABLE_TOOL_SEARCH` yourself. On Claude Code v2.1.227 or later, your organization can keep tool search on under this variable through [managed settings](../../13-Enterprise-Admin/managed-settings.md). In a session that [gets the HIPAA configuration](../../02-Claude-Code-CLI/hipaa-setup.md#check-how-developers-sign-in-and-connect), tool search is off, and neither `ENABLE_TOOL_SEARCH` nor managed settings turns it back on. [Disable pre-release capabilities](../../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities) covers where the override applies and what the variable strips. Claude Code uses tool search on Claude Opus 4, Claude Sonnet 4, Claude Haiku 4.5, and later models, or Opus 4.5, Sonnet 4.5, Haiku 4.5, and later models on Google Cloud’s Agent Platform. On earlier models, Claude Code loads all MCP tools upfront, and `ENABLE_TOOL_SEARCH=true` doesn’t override this. On Google Cloud’s Agent Platform, Claude Code decides by model generation:
+Tool search is enabled by default: MCP tools are deferred and discovered on demand. Outside the [desktop app](../../16-Mobile-Desktop/desktop.md)’s Code tab, setting [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](../../02-Claude-Code-CLI/env-vars.md) keeps tool search off. You can’t override it by setting `ENABLE_TOOL_SEARCH` yourself. On Claude Code v2.1.227 or later, your organization can keep tool search on under this variable through [managed settings](../../13-Enterprise-Admin/managed-settings.md), depending on how you sign in and connect. [Disable pre-release capabilities](../../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities) covers where the override applies and what the variable strips.
+
+The `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` variable has an exception in the [desktop app](../../16-Mobile-Desktop/desktop.md)’s Code tab. If you set it yourself and sign in to the app with a Claude account, tool search can stay on. To turn tool search off there, also [set](../../16-Mobile-Desktop/desktop.md#set-environment-variables-for-local-sessions) `ENABLE_TOOL_SEARCH` to `false`.
+
+Claude Code uses tool search on Claude Opus 4, Claude Sonnet 4, Claude Haiku 4.5, and later models, or Opus 4.5, Sonnet 4.5, Haiku 4.5, and later models on Google Cloud’s Agent Platform. On earlier models, Claude Code loads all MCP tools upfront, and `ENABLE_TOOL_SEARCH=true` doesn’t override this. On Google Cloud’s Agent Platform, Claude Code decides by model generation:
 
 - **Claude Opus 4.5, Sonnet 4.5, Haiku 4.5, and later**: tool search is on by default, the same as on the Anthropic API.
 - **Earlier Agent Platform models**: Claude Code loads all MCP tools upfront, because their serving stacks reject the required beta header. `ENABLE_TOOL_SEARCH=true` doesn’t override this.
@@ -125340,7 +125340,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](../../14-Connectors/building-custom-connectors-via-remote-mcp-servers.md)
 
 

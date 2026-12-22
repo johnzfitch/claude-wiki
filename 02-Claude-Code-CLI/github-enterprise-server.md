@@ -2,8 +2,8 @@
 title: "Claude Code with GitHub Enterprise Server - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/github-enterprise-server"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:31Z"
-last_modified: "Sat, 19 Dec 2026 05:05:48 GMT"
+fetched_at: "2026-12-22T06:27:26Z"
+last_modified: "Tue, 22 Dec 2026 06:22:01 GMT"
 tags: ["claude-code", "enterprise", "git", "github"]
 ---
 
@@ -114,6 +114,7 @@ An app that the guided setup creates subscribes to `pull_request`, `issue_commen
 
 ### [](#update-an-existing-app)Update an existing app
 
+If your GitHub App is missing any of the [permissions or events](#github-app-permissions), add them in the app’s settings on your GHES instance. GitHub then asks an owner of each installation to approve the new permissions, and the installation keeps its old permissions until they do.
 
 ### [](#manual-setup)Manual setup
 
@@ -152,10 +153,17 @@ Host plugin marketplaces on your GHES instance to distribute internal tooling ac
 |:---|:---|:---|
 | Claude Code CLI and desktop | Claude Code clones the marketplace repository using the machine’s existing git credentials | Git access to your GHES host from their machine |
 | Managed settings (`extraKnownMarketplaces`) | Claude Code registers the entry and clones the repository using the machine’s existing git credentials | Git access to your GHES host from their machine |
-| claude.ai organization plugin settings | An Owner selects the GHES instance as the source; Anthropic’s backend fetches and syncs the repository using the GitHub App from [admin setup](#admin-setup) | Nothing per user once added. The Owner adding it needs their own GitHub Enterprise account connected as an access check, and the GitHub App must be installed on the marketplace repository |
-| claude.ai user settings | Anthropic’s backend fetches the repository using the submitting user’s GitHub Enterprise connection | Their own GitHub Enterprise account connected to Claude |
+| claude.ai organization plugin settings | Anthropic’s backend fetches and syncs the repository using the GitHub App from [admin setup](#admin-setup) | Nothing per user once added |
+| claude.ai user settings | Anthropic’s backend fetches the repository using the submitting user’s GitHub Enterprise connection | Their own GitHub Enterprise account [connected to Claude](#marketplace-add-on-claude-ai-fails-with-a-github-access-error) |
 | Cloud sessions | Cloud sessions clone marketplaces inside the session sandbox. The sandbox can reach your GHES instance only when the session’s repository is on that same instance, and its git credentials are scoped to the session’s repositories | Not reliable for GHES-hosted marketplaces: a different host than the session’s repository is not reachable, and even same-instance installs can fail. Use the CLI, managed settings, or claude.ai instead |
 
+To add a GHES marketplace in the claude.ai organization plugin settings, you need the following:
+
+- The Owner role in your Claude organization, or a Claude Enterprise [custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md) whose **Libraries** permission is **Can manage**
+- Your own GitHub Enterprise account [connected to Claude](#marketplace-add-on-claude-ai-fails-with-a-github-access-error), with read access to the marketplace repository
+- The [GitHub App](#admin-setup) installed on the marketplace repository
+
+When you add the marketplace, select your GHES instance as the source.
 
 ### [](#add-a-ghes-marketplace)Add a GHES marketplace
 
@@ -175,7 +183,7 @@ Claude Code runs git non-interactively and rejects SSH connections to hosts that
 
 ### [](#pre-register-ghes-marketplaces-with-managed-settings)Pre-register GHES marketplaces with managed settings
 
-The `extraKnownMarketplaces` setting pre-registers a marketplace so developers get it without manual setup. It works from [any settings file](settings-reference.md#extraknownmarketplaces), including a repository’s `.claude/settings.json`; managed settings deliver it organization-wide:
+To give developers a GHES marketplace without manual setup, add it to the [`extraKnownMarketplaces` setting](settings-reference.md#extraknownmarketplaces) in [managed settings](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms). Use a full git URL, because the `owner/repo` shorthand resolves to github.com. Prefer HTTPS, because SSH clones fail on machines that don’t already trust your GHES host key. This example registers a marketplace named `internal-tools`:
 
 ```python
 {
@@ -190,12 +198,7 @@ The `extraKnownMarketplaces` setting pre-registers a marketplace so developers g
 }
 ```
 
-Claude Code installs these marketplaces locally: it registers each entry and clones the repository with the machine’s existing git credentials. This path does not go through claude.ai, so the per-user GitHub Enterprise connection is not required. For a successful rollout:
-
-- **Use a full git URL.** The `owner/repo` shorthand always resolves to github.com and cannot reference a GHES host.
-- **Prefer HTTPS URLs.** SSH clones fail on machines that do not already trust your GHES host key. An HTTPS URL with your organization’s standard git credential helper works on any machine with credentials configured.
-- **Confirm each machine can clone from your GHES host.** If a machine lacks credentials, the clone fails without prompting for them, and the `/plugin` **Errors** tab shows why.
-- **Confirm the setting reaches each machine.** A managed settings file only takes effect on machines it’s deployed to, for example through your device management system. See [Deploy managed settings](../13-Enterprise-Admin/managed-settings.md#delivery-mechanisms) for file locations.
+Claude Code clones the repository with each machine’s existing git credentials. If a machine lacks credentials, the clone fails without prompting for them, and the `/plugin` **Errors** tab shows why.
 
 ### [](#allowlist-ghes-marketplaces-in-managed-settings)Allowlist GHES marketplaces in managed settings
 
@@ -223,9 +226,14 @@ A few features behave differently on GHES than on github.com. The [feature table
 
 ## [](#troubleshooting)Troubleshooting
 
+These fixes cover failed clones, marketplace adds, connections, and session starts on GHES.
+
 ### [](#cloud-session-fails-to-clone-repository)Cloud session fails to clone repository
 
-If `claude --cloud` fails with a clone error, verify that an Owner has completed setup for your GHES instance and that the GitHub App is installed on the repository you’re working in. Ask the Owner who connected the instance to confirm that the hostname registered in Claude settings matches the hostname in your git remote. If the session stops with “Authentication failed while accessing the repository”, you may not have connected your own GitHub Enterprise account. Connect it from the repository picker on [claude.ai/code](https://claude.ai/code), then start a new session.
+If a cloud session stops with “Authentication failed while accessing the repository”, you may not have connected your own GitHub Enterprise account. Connect it from the repository picker on [claude.ai/code](https://claude.ai/code), then start a new session. If `claude --cloud` fails with a clone error, ask an Owner of your Claude organization to confirm the following:
+
+- [Admin setup](#admin-setup) is complete, and its GitHub App is installed on the repository you’re working in
+- The hostname in [**Organization settings \> Git providers**](https://claude.ai/admin-settings/source-control#github-enterprise) matches the hostname in your git remote
 
 ### [](#marketplace-add-fails-with-a-policy-error)Marketplace add fails with a policy error
 
@@ -235,21 +243,21 @@ If `/plugin marketplace add` is blocked for your GHES URL, your organization has
 
 If adding a GHES marketplace from your user settings fails with a generic error like “Marketplace couldn’t be added”, check your GitHub Enterprise connection first. This is what appears when your own GitHub Enterprise account is not connected to Claude, even if your organization’s GHES instance is configured and other users are connected. The dialog does not point to the GitHub Enterprise connect flow, and the “Connect to GitHub” option on the Browse tab signs in to github.com, which does not grant access to GHES repositories. Connect your GitHub Enterprise account in one of these places, then add the marketplace again:
 
-- **Repository picker**: on [claude.ai/code](https://claude.ai/code), the repository picker offers a connect option for each configured GHES instance.
-- **Git providers page**: if you’re an Owner, go to the GitHub section of [**Organization settings \> Git providers**](https://claude.ai/admin-settings/source-control) and click **Connect**, or **Add organization** once an account is connected. Select the GHES hostname under **GitHub instance**, then click **Connect**.
+- **Repository picker**: on [claude.ai/code](https://claude.ai/code), open the repository picker and select the connect option for your GHES instance.
+- **Git providers page**: if you’re an Owner, go to the GitHub section of [**Organization settings \> Git providers**](https://claude.ai/admin-settings/source-control) and click the **Connect** or **Add organization** button. Select the GHES hostname in the **GitHub instance** dropdown, then click the **Connect** button.
 
-Alternatively, ask an Owner to add the marketplace in the organization plugin settings, which removes the per-user connection requirement. On other claude.ai surfaces, a “Repository not found. If it’s private, GitHub access is required” error on a GHES marketplace usually indicates the same missing connection. Connect your GitHub Enterprise account through one of the paths above, then try again.
+To use the marketplace without connecting your own account, ask an Owner to add it in the [organization plugin settings](#plugin-marketplaces-on-ghes). On other claude.ai surfaces, a “Repository not found. If it’s private, GitHub access is required” error on a GHES marketplace usually indicates the same missing connection. Connect your GitHub Enterprise account through one of the paths above, then try again.
 
 ### [](#ghes-instance-not-reachable)GHES instance not reachable
 
-If reviews or Anthropic-hosted cloud sessions time out, your GHES instance may not be reachable from Anthropic infrastructure. Confirm your firewall allows inbound connections from Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses). Sessions in a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) reach GHES from inside your network, so when one of them can’t clone, check the runner’s own network path instead. For the repository picker and other hosted pre-session flows, see [Network requirements](#network-requirements).
+If reviews or Anthropic-hosted cloud sessions time out, confirm your firewall allows inbound connections to your GHES instance from Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses). If a session in a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) can’t clone, check that its runner can reach your GHES instance. For the repository picker and other hosted pre-session flows, see [Network requirements](#network-requirements).
 
 ### [](#connection-test-passes-but-a-second-test-fails)Connection test passes but a second test fails
 
-The second test connects to your GHES instance the way Anthropic-hosted cloud sessions do. Whether to check your firewall or try again depends on the message:
+When you test your GHES connection, you may see one of these messages about a second test, which connects the way Anthropic-hosted cloud sessions do:
 
-- **`Connection test passed, but a second test failed.`**: if your instance is behind a firewall, allow all of Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses), because a connection test can pass even when your firewall blocks some of them. You can also try again in a few minutes.
-- **`Connection test passed, but a second test could not run.`**: try again in a few minutes.
+- **`Connection test passed, but a second test failed.`**: if your instance is behind a firewall, allow all of Anthropic’s [outbound IP addresses](../04-API-Reference/Endpoints/ip-addresses.md#outbound-ip-addresses), because the second test can use different addresses than the first
+- **`Connection test passed, but a second test could not run.`**: try again in a few minutes
 
 To test again, open the connection’s **More options** menu in [**Organization settings \> Git providers**](https://claude.ai/admin-settings/source-control#github-enterprise) and select **Test connection**.
 

@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-21T06:27:13Z"
-last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
+fetched_at: "2026-12-22T06:27:34Z"
+last_modified: "Tue, 22 Dec 2026 06:12:14 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -654,11 +654,11 @@ Before v2.1.268, an install that didn’t activate during the install stayed pen
 
 ### [](#a-plugin-doesnt-update-in-the-desktop-app)A plugin doesn’t update in the desktop app
 
-If a plugin you installed stays at an old version in the desktop app, update it from a terminal:
+If a plugin you installed from a marketplace stays at an old version in the desktop app and isn’t [on your claude.ai account](plugins-loading.md#synced-plugins), update it from a terminal:
 
 1.  Open a terminal in the session’s folder. For an [SSH session](../16-Mobile-Desktop/desktop-ssh.md), open that terminal on the SSH host and another on your computer, since the plugin can be on either.
-2.  In each terminal, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin’s name.
-3.  Run `claude plugin update <plugin>` in each terminal whose list shows the plugin
+2.  In each terminal, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin’s name and scopes.
+3.  In each terminal whose list shows the plugin, update it once for each scope, as in `claude plugin update formatter@my-marketplace --scope project`
 4.  Start a new session in the desktop app to load the new version
 
 For automatic updates in [local sessions](../16-Mobile-Desktop/desktop.md#environment-configuration), check [which marketplaces and plugins auto-update](plugins-loading.md#which-marketplaces-and-plugins-auto-update). Settings errors stop auto-update in those sessions, so run [`claude doctor`](../02-Claude-Code-CLI/debug-your-config.md) in a terminal in the session’s folder to find them. After changing auto-update or settings, quit and reopen the desktop app.
@@ -1066,7 +1066,7 @@ A marketplace you added before the policy became more restrictive stops refreshi
 
 ### [](#marketplace-is-not-in-the-allowed-marketplace-list)`Marketplace "<name>" is not in the allowed marketplace list`
 
-The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enterprise policy`, for a marketplace you already have registered. The same managed settings that block a [marketplace source](#marketplace-source-is-blocked-by-enterprise-policy) apply at load time. `strictKnownMarketplaces` doesn’t include this marketplace, or `blockedMarketplaces` names it, so Claude Code stops loading it and its plugins. For the allowlist variant, the guidance line shows the allowed sources, or `Contact your administrator to configure allowed marketplace sources`. For the blocklist variant it reads `This marketplace source is explicitly blocked by your administrator`.
+The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enterprise policy`, for a marketplace you already have registered. The same managed settings that block a [marketplace source](#marketplace-source-is-blocked-by-enterprise-policy) apply at load time. `strictKnownMarketplaces` doesn’t include this marketplace, or `blockedMarketplaces` names it, so Claude Code didn’t load one or more of its plugins. For the allowlist variant, the guidance line shows the allowed sources, or `Contact your administrator to configure allowed marketplace sources`. For the blocklist variant it reads `This marketplace source is explicitly blocked by your administrator`.
 
 ### [](#plugin-is-blocked-by-your-organizations-policy-and-cannot-be-installed)`Plugin "<name>" is blocked by your organization's policy and cannot be installed`
 

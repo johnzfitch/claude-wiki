@@ -2,8 +2,8 @@
 title: "Work with Claude Approvals on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:01Z"
-last_modified: "Sat, 19 Dec 2026 06:24:36 GMT"
+fetched_at: "2026-12-22T06:26:54Z"
+last_modified: "Tue, 22 Dec 2026 06:10:32 GMT"
 tags: ["claude-code"]
 ---
 
@@ -19,6 +19,7 @@ Back to top
   - [Approvals passed or nothing ran](#approvals-passed-or-nothing-ran)
 - [Approvals in observe mode](#approvals-in-observe-mode)
 - [Comment commands for Approvals](#comment-commands-for-approvals)
+  - [Rerun one classifier](#rerun-one-classifier)
 - [Pull requests from Claude, forks, and outside contributors](#pull-requests-from-claude-forks-and-outside-contributors)
   - [Pull requests that Claude opens](#pull-requests-that-claude-opens)
   - [Pull requests from forks and outside contributors](#pull-requests-from-forks-and-outside-contributors)
@@ -63,7 +64,7 @@ With these titles, Approvals is waiting for a person. Outside observe mode, GitH
 | **Waiting on human review from any person (1/2)** | Ask someone with write access to approve. The numbers are the approvals counted so far and the approvals that the policy asks for, and the author usually [counts as one](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts) already. The title can omit “from any person”, or name the people or the team that a rule asks for. If the title names people or a team without “any person”, the numbers count only their approvals |
 | **Claude’s approval still stands; dismiss it** | [Dismiss Claude’s review](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/dismissing-a-pull-request-review), or ask someone who may dismiss reviews on the branch. GitHub didn’t let Approvals dismiss it |
 
-To see **Claude’s approval still stands; dismiss it** less often, ask a repository admin to turn on [**Dismiss stale pull request approvals when new commits are pushed**](approvals-github-rules.md#required-reviews-and-codeowners). GitHub then dismisses everyone’s earlier approvals on most pushes, so people may have to [approve again](approvals-policy.md#earlier-approvals-after-a-new-push).
+To see **Claude’s approval still stands; dismiss it** less often, ask a repository admin to turn on [**Dismiss stale pull request approvals when new commits are pushed**](approvals-github-rules.md#required-reviews-and-codeowners). GitHub then dismisses everyone’s earlier approvals on most pushes, so reviewers may have to [approve again](approvals-policy.md#earlier-approvals-after-a-new-push).
 
 ### [](#approvals-waits-for-code-review-or-a-classifier)Approvals waits for Code Review or a classifier
 
@@ -121,10 +122,20 @@ To use a command, post it as a new comment on the pull request. You need write a
 | Command | What it does |
 |:---|:---|
 | `@claude approvals rerun` | Evaluates the latest commit again. Classifiers can run again, and are billed. Put it alone on the comment’s first line. On a fork’s pull request, [read the change first, then add the latest commit’s full SHA and make that the comment’s only text](#pull-requests-from-forks-and-outside-contributors) |
+| `@claude approvals rerun <classifier>` | Can [rerun one classifier](#rerun-one-classifier). Each run is billed |
 | `@claude approve` | Can count as your approval of the latest commit, for the **Claude Approvals** check. To name a commit, add its full SHA, which a pull request from a fork requires. Make it the comment’s only text |
 | `@claude approvals resolve <ids>` | Can close the findings with those IDs, if the policy’s [`findings`](approvals-policy.md#findings) list names you. Put it alone on the first line, with one to eight finding IDs such as `f-1a2b3c4d` |
 
 Approvals can also act on `@claude approvals rerun` from a GitHub App’s bot account. That comment starts an evaluation, where classifiers can run and are billed, and doesn’t vouch for a [fork’s commit](#pull-requests-from-forks-and-outside-contributors). Comment `@claude approve` on your own pull request when the check’s summary says that you [don’t count as an approval](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts). To withdraw that approval, edit or delete each of your `@claude approve` comments. Approvals doesn’t count an edited comment as an approval, so to approve again, post a new comment.
+
+### [](#rerun-one-classifier)Rerun one classifier
+
+You can rerun [Code Review](code-review.md) or a [custom classifier](approvals-classifiers.md) that your policy uses. Comment `@claude approvals rerun <classifier>` on a non-draft pull request outside [observe mode](#approvals-in-observe-mode). On a fork’s pull request, [vouch for the latest commit first](#pull-requests-from-forks-and-outside-contributors). Put the command alone on the comment’s first line, as in these examples:
+
+- **Code Review**: `@claude approvals rerun claude/code_review`
+- **A custom classifier**: `@claude approvals rerun repo/change_risk`
+
+One comment can start more than one run, such as when `.claude/classifiers/` folders in several subdirectories each define the classifier that you name. Each run is billed. The classifier’s earlier answer can count until the new one arrives, so a pull request with a passing **Claude Approvals** check can merge before the rerun finishes. After [three answers on the same diff](approvals-classifiers.md#when-a-classifier-runs), a custom classifier normally repeats its last answer when you rerun it. To let it run again, push a commit that changes the diff.
 
 ## [](#pull-requests-from-claude-forks-and-outside-contributors)Pull requests from Claude, forks, and outside contributors
 
@@ -146,7 +157,7 @@ On a fork’s pull request, Approvals can wait for a maintainer, meaning someone
 - **Until a maintainer vouches for a commit**: no classifier’s answer counts, Code Review’s included. Where a rule depends on one, the **Claude Approvals** check’s title can read **No classifier result counts on this commit**.
 - **To vouch for a commit**: outside observe mode, if you have write access, read the change. Then comment `@claude approvals rerun` followed by the latest commit’s full SHA, as the comment’s only text. Classifiers can then run for that commit. If you omit the SHA, the command can cover the commit that was latest when you commented.
 - **A pass waits for a maintainer**: this applies outside observe mode, if a rule covers a changed file. On a fork’s pull request, or one opened by a person without write access, the check can pass only after a maintainer other than the opener approves, separately from vouching
-- **A rule with `"!pr/authors"`**: no approval counts toward it on a fork’s pull request, and once someone approves, the check’s title can read **Cannot tell who wrote this change**. The check’s summary says what whoever maintains the policy file can change
+- **A rule with `"!pr/authors"`**: a maintainer who isn’t a [known author](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts) can approve to fill a seat that excludes authors. If the check’s title reads **Cannot tell who wrote this change**, follow the steps in the check’s summary
 
 ## [](#related-resources)Related resources
 

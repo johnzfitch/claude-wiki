@@ -2,7 +2,7 @@
 title: "Team plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12997503-team-plan-billing-faqs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:27:44Z"
+fetched_at: "2026-12-22T06:28:25Z"
 tags: ["api", "billing"]
 ---
 
@@ -17,7 +17,7 @@ Accepted payment methods are credit, debit, or prepaid cards. Other forms of pay
 
 An organization Owner can update your Team plan’s payment method by navigating to **[Organization settings \> Billing](https://claude.ai/admin-settings/billing)**.
 
-**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation)** for details on how to view or update your billing address.
+**Note:** Your billing address determines your tax jurisdiction. See **[Understanding your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation.md)** for details on how to view or update your billing address.
 
 ## How can I change my billing email address?
 
@@ -35,7 +35,7 @@ See **[How is my Team plan bill calculated?](how-is-my-team-plan-bill-calculated
 
 ## Where can I see my monthly API credits?
 
-In the Claude Console. All credits appear on the **[Billing page](../04-API-Reference/Other/spending-cost.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+In the Claude Console. All credits appear on the **[Billing page](../04-API-Reference/Other/platform-claude-com-playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
 
 ## Where can I find the invoice or receipt for my Team plan payment?
 

@@ -2,21 +2,16 @@
 title: "Use WIF with AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/aws"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:40Z"
+fetched_at: "2026-12-22T06:27:18Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with AWS
 
-Copy page
-
-
-
 Authenticate AWS workloads on Lambda, EC2, ECS, or EKS to the Claude API with Workload Identity Federation and STS-issued identity tokens.
-
-Copy page
-
-
 
 AWS workloads can authenticate to the Claude API without static API keys by exchanging an AWS-signed OIDC identity token. The recommended path calls the AWS STS [`GetWebIdentityToken`](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetWebIdentityToken.html) API, which works anywhere the workload has AWS credentials: Lambda, EC2, ECS, and EKS. EKS workloads can alternatively use the [Kubernetes projected-token path](#use-eks-projected-service-account-tokens), which has fewer configuration steps but only works inside a pod.
 
@@ -147,6 +142,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -180,7 +179,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello from AWS"}],
 )
@@ -276,7 +275,7 @@ This path also requires an EKS cluster with an [IAM OIDC provider enabled](https
             sources:
               - serviceAccountToken:
                   audience: https://api.anthropic.com
-                  expirationSeconds: 3600
+                  expirationSeconds: 600
                   path: token
       containers:
         - name: app
@@ -315,8 +314,9 @@ This path also requires an EKS cluster with an [IAM OIDC provider enabled](https
         "namespace": "inference",
         "serviceaccount": { "name": "inference-worker", "uid": "..." }
       },
-      "exp": 1775527120,
-      "iat": 1775523520
+      "exp": 1775524120,
+      "iat": 1775523520,
+      "jti": "..."
     }
     ```
 
@@ -355,7 +355,7 @@ The wizard creates these resources for you. Use the following values whether you
   "target": { "type": "service_account", "service_account_id": "svac_..." },
   "workspace_id": "wrkspc_...",
   "oauth_scope": "workspace:developer",
-  "token_lifetime_seconds": 600
+  "token_lifetime_seconds": 3600
 }
 ```
 
@@ -385,6 +385,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -408,7 +412,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello from EKS"}],
 )
@@ -463,3 +467,5 @@ Lock the rule’s `match` block to the narrowest scope that fits your use case:
 
 - Review the [WIF reference](manage-claude-wif-reference.md) for the full credential precedence, profile configuration, and rule matching reference.
 - For self-managed Kubernetes clusters that aren’t on EKS, see [Use WIF with Kubernetes](manage-claude-wif-providers-kubernetes.md).
+
+[PreviousWIF reference](manage-claude-wif-reference.md)[NextUse WIF with Google Cloud](manage-claude-wif-providers-gcp.md)

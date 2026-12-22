@@ -2,21 +2,13 @@
 title: "User management - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-management"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:40Z"
+fetched_at: "2026-12-22T06:28:46Z"
 tags: ["api"]
 ---
 
 # User management
 
-Copy page
-
-
-
 Manage the people in your Claude Enterprise organization with the Admin API: list members and change roles, send and withdraw invites, manage groups, and read custom roles.
-
-Copy page
-
-
 
 This page covers managing the people in your **Claude Enterprise** (claude.ai) organization programmatically, using the [Admin API endpoints](../Admin/http-beta-organization.md):
 
@@ -38,7 +30,8 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 | [Members](#members) and [invites](#invites) | Available (see the [Admin API](manage-claude-admin-api.md) page) | Available (this page) |
 | [Groups](#groups) | Not available | Available (this page) |
 | [Custom roles](#custom-roles) | Not available | Available, read-only (this page) |
-| [Plugins](manage-claude-plugins-api.md), [project tags](manage-claude-project-tags.md), and [Claude Tag](manage-claude-claude-tag-api.md) | Not available | Available in beta |
+| [Plugins](manage-claude-plugins-api.md), [project tags](manage-claude-project-tags.md), and [Claude Tag](manage-claude-claude-tag-api.md) | Not available | Available. Project tags and Claude Tag are in beta. |
+| [Claude Academy enrollments](manage-claude-academy-enrollments.md) | Not available | Available, except to organizations with HIPAA readiness enabled |
 | [IP allowlist](manage-claude-ip-allowlist-api.md) | Available in beta | Available in beta |
 | [Spend limits](manage-claude-spend-limits-api.md) | Not available | Available |
 | Usage and cost reports | Available through the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](manage-claude-analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |
@@ -94,6 +87,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -198,6 +195,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -234,6 +235,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -273,6 +278,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -309,6 +318,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -366,6 +379,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -494,6 +511,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -553,6 +574,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -589,6 +614,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -627,6 +656,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -667,6 +700,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -725,6 +762,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -764,6 +805,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -816,6 +861,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -854,6 +903,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -901,6 +954,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -959,6 +1016,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1009,6 +1070,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -1063,6 +1128,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -1119,6 +1188,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1157,6 +1230,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -1216,9 +1293,11 @@ for permission in permissions:
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -1309,3 +1388,5 @@ Track token usage and costs for your organization.
 [Spend Limits API](manage-claude-spend-limits-api.md)
 
 Set per-member spend limits and review increase requests.
+
+[PreviousWorkspaces](manage-claude-workspaces.md)[NextPlugins API](manage-claude-plugins-api.md)

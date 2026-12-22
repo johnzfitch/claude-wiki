@@ -2,21 +2,16 @@
 title: "Claude Sonnet 4 system prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4"
 category: "20-Models"
-fetched_at: "2026-12-14T06:31:07Z"
+fetched_at: "2026-12-22T06:29:07Z"
 tags: ["models", "prompting"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [System prompts](release-notes-system-prompts-overview.md)
+
 # Claude Sonnet 4 system prompts
 
-Copy page
-
-
-
 See updates to the core system prompt for Claude Sonnet 4 on [claude.ai(opens in new tab)](https://claude.ai), the [Claude iOS app(opens in new tab)](https://anthropic.com/ios), and the [Claude Android app(opens in new tab)](https://anthropic.com/android).
-
-Copy page
-
-
 
 ## August 5, 2025
 

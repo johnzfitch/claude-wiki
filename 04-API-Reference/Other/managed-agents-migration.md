@@ -2,39 +2,46 @@
 title: "Migration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/migration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:44Z"
+fetched_at: "2026-12-22T06:28:52Z"
 tags: ["agents", "api", "sdk"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Migration
-
-Copy page
-
-
 
 Move an existing agent built on the Messages API or the Claude Agent SDK to Claude Managed Agents.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
 
-Claude Managed Agents replaces your hand-written agent loop with managed infrastructure. This page covers what changes when you migrate from a custom loop built on the [Messages API](../Guides/build-with-claude-working-with-messages.md) or from the [Claude Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md).
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
+
+Claude Managed Agents replaces your hand-written agent loop with managed infrastructure. This page covers what changes when you migrate from a custom loop built on the [Messages API](../Guides/build-with-claude-working-with-messages.md) or from the [Claude Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md). It also covers [moving an agent to a new model](#migrating-between-model-versions).
+
+On Amazon Bedrock, parts of this page don’t apply as written, so read [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md#what-differs-from-the-other-guides) first.
 
 ## From a Messages API agent loop
 
@@ -71,6 +78,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -79,7 +90,7 @@ Python
 messages = [{"role": "user", "content": task}]
 while True:
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=messages,
         tools=tools,
@@ -124,6 +135,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -131,7 +146,7 @@ Python
 ```python
 agent = client.beta.agents.create(
     name="Task Runner",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[{"type": "agent_toolset_20260401"}],
 )
 
@@ -201,7 +216,7 @@ async def get_weather(args: dict) -> dict:
 
 
 options = ClaudeAgentOptions(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system_prompt="You are a concise weather assistant.",
     mcp_servers={
         "weather": create_sdk_mcp_server("weather", "1.0", tools=[get_weather])
@@ -234,6 +249,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -245,7 +264,7 @@ client = Anthropic()
 
 agent = client.beta.agents.create(
     name="weather-agent",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You are a concise weather assistant.",
     tools=[
         {
@@ -337,7 +356,50 @@ The tradeoff for Anthropic running the agent loop is that a few things the SDK h
 
 ## Migrating between model versions
 
-When a new Claude model is released, migrating a Claude Managed Agents integration is typically a one-field change: update `model` on your [agent definition](managed-agents-agent-setup.md), and the change takes effect on the next session you create.
+When a new Claude model is released, update `model` on your [agent definition](managed-agents-agent-setup.md). The change takes effect on the next session you create, except in the [cases that keep the old model](#what-keeps-the-old-model).
+
+### Prepare for the new model
+
+Complete these steps before you update the agent:
+
+1.  **Check your access.** Make sure that your workspace can use the new model, has high enough rate limits for it, and meets any [data retention requirement](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements). Without the required retention, the update can succeed, but sessions report a `session.error` event when they call the model.
+2.  **Review your prompts.** Use the [new model’s prompting guide](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#model-specific-guidance) to draft changes to your agent’s system prompt, its skills, and the messages that you send.
+3.  **Handle refusals.** On a `session.status_idle` event, treat the turn as refused if `stop_details` or `stop_reason` has the type `refusal`. A refusal that gives no details can look like an ordinary end of turn.
+4.  **Check your progress updates.** On [some models](../Guides/build-with-claude-thinking-progress-updates.md), such as Claude Opus 5.5, longer text that the agent writes between tool calls might not reach your client. You get an `agent.thinking` event, which has no text, instead of an `agent.message` event. If you show these updates to users, prompt the agent to keep each one to a short sentence.
+5.  **Test on a copy of the agent.** Give the copy the new model, your draft prompts, and the settings and advisor that you choose in the next two sections. Run your typical tasks on both agents, and compare the results, cost, and latency.
+
+Claude Managed Agents manages `max_tokens`, `thinking`, and the conversation history, so you don’t change those for a new model. For background on how the new model behaves differently, see its [migration guide](../../20-Models/about-claude-models-migration-guide.md).
+
+### Keep the model’s other settings
+
+Besides the model’s ID, the `model` field can hold settings, such as an inference geo pin. An update to a new model replaces the whole `model` value, so it resets each setting that it leaves out:
+
+| Setting | What it does | If you leave it out |
+|----|----|----|
+| `effort` | Sets the model’s effort level. | A default level for the new model applies if that model takes an effort level. That level might differ from the model’s Messages API default. |
+| `speed` | `"fast"` runs the model in [fast mode](../Guides/build-with-claude-fast-mode.md), at premium prices. | It’s `"standard"`. |
+| `inference_geo` | Pins [where inference runs](managed-agents-agent-setup.md#pin-the-inference-geo). | The agent loses its pin. If it [lists other agents](managed-agents-multiagent-orchestration.md#list-the-subagents) that have the same pin, the API returns a 400 error instead, so send the pin in the update. |
+
+[Retrieve the agent](../Endpoints/beta-agents-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. to see its current settings, and send the ones that you want to keep. Choose the effort level again, starting from the [new model’s recommended level](../Guides/build-with-claude-effort.md#recommended-effort-levels). If the new model doesn’t support a setting, the API returns a 400 error and leaves the agent as it is.
+
+### If your agent has an advisor
+
+An [agent’s advisor](managed-agents-multiagent-orchestration.md#give-the-session-an-advisor) is a second model that the agent consults. The two models must form a [valid pair](../Agents-Tools/agents-and-tools-tool-use-advisor-tool.md#model-compatibility) after the update, or the API returns a 400 error.
+
+If the current advisor doesn’t pair with the new model, change the advisor’s model in the same update. What you send depends on the type of the retrieved agent’s `multiagent` block:
+
+- **`multiagent_20261001` type:** Send only the block’s `type` and its `advisor` setting. The agent keeps the block’s other settings.
+- **[`coordinator` type](managed-agents-multiagent-orchestration.md#move-from-the-coordinator-type):** Send the whole block as retrieved, with the advisor’s new model. Each setting that you leave out takes its default.
+
+With some advisor models, the agent reads the full advice but your client sees only a placeholder (see [Result variants](../Agents-Tools/agents-and-tools-tool-use-advisor-tool.md#result-variants)). The new model might pair only with such an advisor. If your code reads the advice, check [how consultations work](managed-agents-multiagent-orchestration.md#how-consultations-work) before you change either model.
+
+### Send the update
+
+Send `model` as an object that holds the new model’s ID and each setting that you chose. Include any prompt or advisor changes in the same update.
+
+If you manage the agent with [`ant apply`](cli-sdks-libraries-cli-apply.md#edit-and-reapply), put the object in the agent’s file. If you update the agent any other way, your next `ant apply` refuses to run. With the [Terraform provider](cli-sdks-libraries-sdks-terraform.md), put the object in the agent’s resource, or your next `terraform apply` changes the model back.
+
+The following samples update the agent that you retrieved, with an effort level and an inference geo pin. Change or remove those settings to match your choices. To keep fast mode on a model that supports it, also set `speed` to `"fast"`.
 
 cURL
 
@@ -357,7 +419,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -376,7 +442,10 @@ agent.md
 ```python
 ---
 name: Task Runner
-model: claude-opus-5-5
+model:
+  id: claude-opus-5-6
+  effort: medium
+  inference_geo: us
 tools:
   - type: agent_toolset_20260401
 ---
@@ -384,13 +453,13 @@ tools:
 You are a task automation agent. Complete the task you are given end to end.
 ```
 
-Most model-level behavior changes documented in the [Migration guides](../../20-Models/about-claude-models-migration-guide.md) do not require action on your side:
+Make this change in the file that you created the agent from. Applying a new file creates a second agent.
 
-- **Request parameter changes** (`max_tokens` defaults, `thinking` configuration) need no action: the Claude Managed Agents runtime handles them. The agent definition does not expose these fields.
-- **Assistant message prefilling** does not exist in the event-based session model, so moving to a model that rejects prefill needs no change from you.
-- **Tool argument JSON escaping** needs no action: the runtime parses the arguments before you receive `agent.custom_tool_use` events. You see structured data, not raw strings.
+### What keeps the old model
 
-The behavior descriptions in those guides (what the model does differently) still apply. The migration steps (how to change your request code) do not.
+Version pins, scheduled deployments, and agents that list this agent keep the old agent version. Move each one to the new version, as [When a model is retired](#when-a-model-is-retired) describes. Repeat this for each agent that you update along the way, because it gets a new version too.
+
+If your code [overrides the model](managed-agents-sessions.md#override-agent-configuration-for-a-session) when it creates a session, set the new model and its settings there too.
 
 ### When a model is retired
 
@@ -404,3 +473,5 @@ Claude Managed Agents doesn’t move your agents to a newer model. Make the foll
 | A scheduled deployment | The next scheduled run fails, and the deployment stops starting sessions. | [Move the deployment](managed-agents-scheduled-deployments.md#failure-behavior) to the new agent version. |
 
 A request that sets a retired model on an agent or in a [session override](managed-agents-sessions.md#override-agent-configuration-for-a-session) also returns a 400 error. An override with a supported model replaces the agent’s retired model for that session.
+
+[PreviousBuild in Console](managed-agents-onboarding.md)[NextReference](managed-agents-reference.md)

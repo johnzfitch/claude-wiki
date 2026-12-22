@@ -2,8 +2,8 @@
 title: "Enterprise deployment overview - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/third-party-integrations"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-11-24T06:25:21Z"
-last_modified: "Tue, 24 Nov 2026 06:08:57 GMT"
+fetched_at: "2026-12-22T06:28:07Z"
+last_modified: "Tue, 22 Dec 2026 06:11:49 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -44,7 +44,7 @@ For a feature-by-feature breakdown of what’s available on each option, see [Fe
 
 - [Claude for Teams or Enterprise](authentication.md#claude-for-teams-or-enterprise)
 - [Anthropic Console](authentication.md#claude-console-authentication)
-- [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), a self-hosted gateway that adds IdP sign-in in front of Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, Microsoft Foundry, or the Anthropic API
+- [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), a self-hosted gateway that adds IdP sign-in in front of your cloud provider or the Anthropic API
 - [Amazon Bedrock](amazon-bedrock.md)
 - [Claude Platform on AWS](claude-platform-on-aws.md)
 - [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md)
@@ -84,7 +84,7 @@ If you deploy through [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Age
 
 Security teams can configure managed permissions for what Claude Code is and is not allowed to do. [Learn more](../13-Enterprise-Admin/security.md). To limit which of these deployment options a managed machine may use, set [`allowedProviders`](settings-reference.md#allowedproviders) in managed settings. For example, `["bedrock"]` allows Amazon Bedrock and nothing else; a Bedrock fleet that also enables the Mantle endpoint lists `"mantle"` too. The entry says which endpoint variables also need a managed `env` pin. Requires Claude Code v2.1.285 or later.
 
-With Desktop signed in to claude.ai, a Cowork session on the user’s machine counts as [`"anthropic"`](settings-reference.md#allowedproviders). If you leave it out of this list in an MDM policy or managed settings file, that session is refused. With it in, sessions sent to Anthropic directly also pass this list.
+With Desktop signed in to claude.ai, a Cowork session [running directly on the user’s machine](../13-Enterprise-Admin/managed-settings.md#where-and-when-a-policy-applies) counts as [`"anthropic"`](settings-reference.md#allowedproviders). If you omit `"anthropic"` from `allowedProviders` in an MDM policy or managed settings file, that session is refused. If you include it, the list also allows sessions sent to Anthropic directly.
 
 ### [](#leverage-mcp-for-integrations)Use MCP for integrations
 
@@ -99,7 +99,7 @@ Once you’ve chosen a deployment option and configured access for your team:
 3.  **Configure permissions**: Review [security settings](../13-Enterprise-Admin/security.md) to define what Claude Code can and cannot do in your environment.
 
 
-Configure auto mode
+Require Bash sandboxing
 
 
 Feature availability

@@ -2,7 +2,7 @@
 title: "Terms of Service Updates | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9190861-terms-of-service-updates"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-21T06:27:47Z"
+fetched_at: "2026-12-22T06:27:56Z"
 tags: ["safety"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Get started with Claude Code in the cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/web-quickstart"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:45Z"
-last_modified: "Fri, 18 Dec 2026 06:23:39 GMT"
+fetched_at: "2026-12-22T06:27:18Z"
+last_modified: "Tue, 22 Dec 2026 06:10:30 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -42,7 +42,7 @@ Run Claude Code in the cloud from your browser or phone. Connect a GitHub reposi
 
 Copy pageCopy page
 
-Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 A cloud session runs Claude Code on cloud infrastructure, Anthropic-managed by default. This quickstart starts one from [claude.ai/code](https://claude.ai/code) in your browser. You can also start one from the Claude mobile app, the Desktop app, or your terminal with `claude --cloud`. Claude clones the [GitHub repository](#connect-github) you select into an isolated virtual machine, makes changes, and pushes a branch for you to review. Sessions persist across devices, so a task you start on your laptop is ready to review from your phone later. Each session counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. Cloud sessions work well for:
 
@@ -87,6 +87,8 @@ Connecting GitHub is a one-time step. If you already use the GitHub CLI, you can
 
 On Team and Enterprise plans, connecting github.com in the browser works only after an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) of your Claude organization turns on the GitHub connector at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Until then, you might see “GitHub access is required for Claude Code cloud sessions” instead of a sign-in button. After the connector is on, reload [claude.ai/code](https://claude.ai/code).
 
+When you connect GitHub in the browser, Claude can also link the GitHub accounts you own to your Claude organization, if they have the [Claude GitHub App](https://github.com/apps/claude) installed. On Team and Enterprise plans, Owners of your Claude organization can [see the linked accounts](../13-Enterprise-Admin/admin-setup.md#connected-github-accounts), including your personal GitHub account. Follow these steps to connect GitHub in the browser:
+
 1
 
 Visit claude.ai/code
@@ -97,9 +99,15 @@ Go to [claude.ai/code](https://claude.ai/code) and sign in with your claude.ai a
 
 Sign in with GitHub
 
-After you sign in, claude.ai/code prompts you to connect GitHub. Follow the prompt, and claude.ai/code sends you to GitHub’s authorization page. Approve the authorization request, and GitHub returns you to claude.ai/code. Cloud sessions work with existing GitHub repositories. To start a new project, [create a repository with a README on GitHub](https://github.com/new) first.With this connection, a session can clone any public repository, but can work in a private repository only when the Claude GitHub App is installed on it. [Install the Claude GitHub App](https://github.com/apps/claude/installations/new) on each GitHub account or organization whose private repositories you want to use. On a GitHub organization, an organization owner may need to approve the installation. Installing it also enables [Auto-fix](claude-code-on-the-web.md#auto-fix-pull-requests), which lets Claude respond to CI failures and review comments on pull requests in those repositories.When you connect, Claude also links the GitHub accounts you own to your Claude organization, if they have the Claude GitHub App installed. On Team and Enterprise plans, Owners of your Claude organization see those accounts in the [connected GitHub accounts list](../13-Enterprise-Admin/admin-setup.md#connected-github-accounts).If onboarding prompts you to install the Claude GitHub App at this point and you’d rather do it later, click **Skip**.
+When claude.ai/code asks you to connect GitHub, continue to GitHub and approve the authorization request.
 
 3
+
+Install the Claude GitHub App
+
+A session can clone any public repository. To work in private repositories, [install the Claude GitHub App](https://github.com/apps/claude/installations/new) on each GitHub account or organization that owns them. A GitHub organization owner may need to approve the installation.If claude.ai/code asks you to install the app and you’d rather do it later, click the **Skip** button.
+
+4
 
 Set up your Default environment
 
@@ -213,21 +221,19 @@ After Claude pushes its changes to a branch, the **Changes** card in the panel b
 
 - To show the panel when it’s hidden, click **Activity panel** or **Show session rail** in the session’s title bar.
   - If you don’t see either button, open the title bar’s **⋯** menu. Select **View options** or **More \> View options**, then select **Show session rail**.
-- You can also [open **Changes** as a pane](../16-Mobile-Desktop/desktop.md#arrange-your-workspace).
-
-The diff compares the session’s changes against its base branch by default. To compare against a different branch, select **Compare against** and pick one. Against the base branch, the diff can [leave out changes that aren’t pushed yet](claude-code-on-the-web.md#troubleshoot-a-missing-file-in-the-diff-view).
+- To compare against another branch or find a missing file, see [Review changes](claude-code-on-the-web.md#review-changes).
 
 2
 
 Leave inline comments
 
-Hover over a line in the diff and click the **+** that appears beside its line number to open a comment box, then type your feedback and press Enter. Comments queue up until you send your next message, then they’re bundled with it. Claude sees “at `src/auth.ts:47`, don’t catch the error here” alongside your main instruction, so you don’t have to describe where the problem is.
+Hover over a line in the diff and click the **+** that appears beside its line number to open a comment box, then type your feedback and press Enter. Send your next message to give Claude the comments. Claude sees each comment with its location.
 
 3
 
 Create a pull request
 
-When the diff looks right, [show the panel again](claude-code-on-the-web.md#review-changes) if the **Changes** card is out of view, then create a pull request or a draft from the card:
+If the **Changes** card is out of view, [show the panel again](claude-code-on-the-web.md#review-changes). Create a pull request or a draft from the card:
 
 - Click **Create PR**. Claude Code creates the pull request with a generated title and description.
 - To open a draft instead, right-click **Create PR**, select **Create draft PR** to change what the button does, then click the button
@@ -242,7 +248,7 @@ The session stays live after the PR is created. Paste CI failure output or revie
 
 ### [](#no-repositories-appear-after-connecting-github)No repositories appear after connecting GitHub
 
-If you connected GitHub in the browser, sessions can clone any public repository, but a private repository appears only when the Claude GitHub App is installed on the account or organization that owns it and the installation’s repository access includes it. [Install the Claude GitHub App](https://github.com/apps/claude/installations/new) there, or ask an organization owner to install or approve it. If you connected with `/web-setup`, sessions reach every repository your `gh` token can access. Run `gh repo view OWNER/REPO` in your shell to check that your GitHub CLI login can see the repository, and run `/web-setup` again if you’ve switched `gh` accounts since connecting.
+If you connected GitHub in the browser, a private repository appears only when the Claude GitHub App has access to it. [Install the app](https://github.com/apps/claude/installations/new) on the account or organization that owns the repository and give the app access to that repository, or ask an organization owner to install or approve it. If you connected with `/web-setup`, sessions reach every repository your `gh` token can access. Run `gh repo view OWNER/REPO` in your shell to check that your GitHub CLI login can see the repository, and run `/web-setup` again if you’ve switched `gh` accounts since connecting.
 
 ### [](#the-page-only-shows-a-github-login-button)The page only shows a GitHub login button
 
@@ -250,7 +256,7 @@ To work in a GitHub repository in a cloud session, [connect your GitHub account]
 
 ### [](#”claude-code-isn’t-available-on-your-account”)”Claude Code isn’t available on your account”
 
-Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 ### [](#/web-setup-says-“not-signed-in-to-claude”)`/web-setup` says “Not signed in to Claude”
 
@@ -295,9 +301,9 @@ This is by design. Closing the tab or navigating away doesn’t stop the session
 
 ## [](#next-steps)Next steps
 
-Now that you can submit and review tasks, these pages cover what comes next: starting cloud sessions from your terminal, scheduling recurring work, and giving Claude standing instructions.
+These pages cover what you can do after your first task:
 
-- [Use Claude Code in the cloud](claude-code-on-the-web.md): the full reference, including teleporting sessions to your terminal, session sharing, and auto-fixing pull requests
+- [Use Claude Code in the cloud](claude-code-on-the-web.md): teleport sessions to your terminal, share sessions, and auto-fix pull requests
 - [Configure cloud environments](cloud-environments.md): network access levels, environment variables, and setup scripts for cloud sessions
 - [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md): automate work on a schedule, via API call, or in response to GitHub events
 - [CLAUDE.md](memory.md): give Claude persistent instructions and context that load at the start of every session

@@ -2,8 +2,8 @@
 title: "Configure cloud environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cloud-environments"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:30Z"
-last_modified: "Sat, 19 Dec 2026 04:41:32 GMT"
+fetched_at: "2026-12-22T06:27:23Z"
+last_modified: "Tue, 22 Dec 2026 06:11:03 GMT"
 tags: ["claude-code"]
 ---
 
@@ -70,7 +70,7 @@ Configure cloud environments for Claude Code cloud sessions: network access leve
 
 Copy pageCopy page
 
-Cloud environments apply to [cloud sessions](claude-code-on-the-web.md), which are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Cloud environments apply to [cloud sessions](claude-code-on-the-web.md), which are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 Each [cloud session](claude-code-on-the-web.md) runs in a cloud environment. You can configure an environment to allow or deny [network access](#access-levels), [set environment variables](#set-environment-variables) for the session, store [network secrets](#add-network-secrets), and run a [setup script](#setup-scripts) before Claude starts working. The same environments apply wherever you start a cloud session:
 
@@ -151,7 +151,7 @@ LOG_LEVEL=debug
 DATABASE_URL=postgres://localhost:5432/myapp
 ```
 
-A session reads the environment’s values into ordinary environment variables that commands Claude runs can read, with exceptions:
+A session reads the environment’s values into ordinary environment variables that commands Claude runs can read, with exceptions such as these:
 
 - **`OTEL_*` variables**: Claude Code keeps these for its own [telemetry export](../13-Enterprise-Admin/monitoring-usage.md#telemetry-from-cloud-sessions-and-claude-tag)
 - **Model provider credentials**: an Anthropic-hosted environment keeps variables such as `ANTHROPIC_API_KEY` from commands
@@ -281,7 +281,7 @@ If you see “Environments are managed by your organization” or “Your organi
 
 ### [](#set-the-environment-a-claude-tag-channel-uses)Set the environment a Claude Tag channel uses
 
-In [Claude Tag](https://claude.com/docs/claude-tag/overview) channels, Claude works as your organization’s shared identity, not as any member, so channel sessions use organization-level environments only, either shared environments or [self-hosted environments](../13-Enterprise-Admin/self-hosted-environments.md). To give a channel a toolchain that isn’t [pre-installed](#installed-tools), such as .NET, an Owner can create a [shared environment](#organization-shared-environments) from the **Cloud environments** admin page with a [setup script](#setup-scripts) that installs it. Point the channel at an environment in one of two ways:
+To give a [Claude Tag](https://claude.com/docs/claude-tag/overview) channel a toolchain that isn’t [pre-installed](#installed-tools), an Owner can create a [shared environment](#organization-shared-environments) whose [setup script](#setup-scripts) installs it. Point the channel at an environment in one of two ways:
 
 - Set a shared or self-hosted environment as the organization’s [default environment](#the-default-environment) at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code).
 - [Pin one to a channel](https://claude.com/docs/claude-tag/admins/troubleshooting#channel-sessions-use-the-wrong-environment-or-can%E2%80%99t-find-one) in the Claude Tag admin settings.
@@ -310,6 +310,7 @@ Whichever level you pick, sessions can still reach these, because each one takes
 - [MCP connectors](#network-access) you enable in your own environments, through Anthropic’s servers
 - The hosts you listed on the environment’s [network secrets](#add-network-secrets), except the [hosts that never get the secret](#requests-that-never-get-the-credential)
   - With the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration) applied, an Owner has to allow the host first
+- Outside the unified HIPAA configuration, domains that your organization allows in the **Everywhere** settings at [**Organization settings \> Claude Tag**](https://claude.ai/admin-settings/claude-tag), through the [agent proxy](#add-network-secrets)
 - The Anthropic API, for Claude Code’s own requests, even at **None**, as noted under [Security and isolation](claude-code-on-the-web.md#security-and-isolation)
 - The Anthropic API, for calls your code makes, except the [blocked calls](#call-the-claude-api)
 
@@ -333,7 +334,7 @@ While the **Allow package managers** checkbox is checked, sessions in this envir
 - **Sessions in this environment open another organization’s public artifacts**: Claude Code fetches those from the host directly, so add it to this list.
 - **You’re configuring the local CLI or a self-hosted runner**: keep the host in that allowlist. See [network access requirements](../13-Enterprise-Admin/network-config.md#network-access-requirements) and the self-hosted [network requirements](../13-Enterprise-Admin/self-hosted-environments-deploy.md#network-requirements).
 
-Outside the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration), each environment has its own allowed-domains list, and there’s no organization-level allowlist that admins can push to every member’s environments. No [server-managed setting](../13-Enterprise-Admin/server-managed-settings.md) adds domains to an environment’s network allowlist either. To give a team one standard list, an Owner can create an [organization-shared environment](#organization-shared-environments) with **Limited** network access and that list. To stop members from using their own lists, an Owner can [turn off personal environments](#turn-off-personal-environments).
+Outside the [unified HIPAA configuration](#network-access-with-the-unified-hipaa-configuration), each environment has its own allowed-domains list. No [server-managed setting](../13-Enterprise-Admin/server-managed-settings.md) adds domains to that list. To give a team one standard list, an Owner can create an [organization-shared environment](#organization-shared-environments) with **Limited** network access and that list. To stop members from using their own lists, an Owner can [turn off personal environments](#turn-off-personal-environments).
 
 ### [](#network-access-with-the-unified-hipaa-configuration)Network access with the unified HIPAA configuration
 
@@ -461,9 +462,9 @@ Cloud sessions start from a fresh clone of your repository. This table shows whi
 |  | Available in cloud sessions | Why |
 |:---|:---|:---|
 | Your repo’s `CLAUDE.md` | Yes | Part of the clone |
-| Your repo’s `.claude/settings.json` hooks, plus `deny` and `ask` permission rules | Yes, in a session with one repository | Part of the clone. For a session with several repositories, see [which settings it reads](settings.md#settings-in-cloud-sessions) |
+| Your repo’s `.claude/settings.json` hooks, plus `deny` and `ask` permission rules | Yes, if the session started with one repository and none was added since, except in [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions and [the sessions that load less](#what-carries-over-from-your-setup) | Part of the clone. For a session with several repositories, see [which settings it reads](settings.md#settings-in-cloud-sessions) |
 | Your repo’s `.claude/settings.json` `allow` rules and [`additionalDirectories`](settings-reference.md#permissions-additionaldirectories) | No, in an Anthropic-hosted environment | These need [workspace trust](permissions.md#project-allow-rules-and-workspace-trust), which the session starts without |
-| Your repo’s `.mcp.json` MCP servers | Yes, in a session with one repository | Part of the clone, found from the session’s working directory. For a self-hosted environment, see [which repository’s settings apply](../13-Enterprise-Admin/self-hosted-environments-configuration.md#repository-settings-in-sessions-with-several-repositories) |
+| Your repo’s `.mcp.json` MCP servers | Yes, if the session started with one repository and none was added since, except in Claude Tag sessions and [the sessions that load less](#what-carries-over-from-your-setup) | Part of the clone, found from the session’s working directory. For a self-hosted environment, see [which repository’s settings apply](../13-Enterprise-Admin/self-hosted-environments-configuration.md#repository-settings-in-sessions-with-several-repositories) |
 | Your repo’s `.claude/rules/` | Yes | Part of the clone |
 | Your repo’s `.claude/skills/`, `.claude/agents/`, `.claude/commands/` | Yes | Part of the clone |
 | Marketplaces declared in your repo’s `.claude/settings.json` | No, in an Anthropic-hosted environment | The session doesn’t add the marketplaces a repository lists under [`extraKnownMarketplaces`](settings-reference.md#extraknownmarketplaces). For a self-hosted environment, see [which repository’s settings apply](../13-Enterprise-Admin/self-hosted-environments-configuration.md#repository-settings-in-sessions-with-several-repositories) |
@@ -471,7 +472,7 @@ Cloud sessions start from a fresh clone of your repository. This table shows whi
 | Your user `~/.claude/CLAUDE.md` | No | Lives on your machine, not in the repo. See [Add personal preferences without committing to the repo](#add-personal-preferences-without-committing-to-the-repo) |
 | Your user `~/.claude/skills/`, `~/.claude/agents/`, `~/.claude/commands/` | No | Live on your machine, not in the repo. Commit them to the repo’s `.claude/` directory instead. Cloud sessions automatically load [skills you enable on claude.ai](../08-Plugins-Skills/skills.md#skills-in-cowork-and-cloud-sessions) |
 | Plugins enabled only in your user settings | No | User-scoped `enabledPlugins` lives in `~/.claude/settings.json` on your machine. To use one, see the **Cloud session** tab under [Install a plugin](../08-Plugins-Skills/discover-plugins.md#install-a-plugin) |
-| MCP servers you added with `claude mcp add` at the default local scope or the user scope | No | At those scopes, the command writes to `~/.claude.json` on your machine. Run `claude mcp add --scope project` from the repository root to write the repo’s [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope), and commit that file. A session with one repository loads it |
+| MCP servers you added with `claude mcp add` at the default local scope or the user scope | No | At those scopes, the command writes to `~/.claude.json` on your machine. Run `claude mcp add --scope project` from the repository root to write the repo’s [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope), and commit that file |
 | Proxy and TLS variables in your repo’s `.claude/settings.json` `env` block, such as `NODE_EXTRA_CA_CERTS` and the [mTLS client certificate variables](../13-Enterprise-Admin/network-config.md#mtls-authentication) | No, in an Anthropic-hosted environment | The hosting environment manages the session’s API connection, so Claude Code ignores these keys |
 | API keys and tokens for services Claude calls | In an Anthropic-hosted environment, as [network secrets](#add-network-secrets) | You add the key once on the environment and the agent proxy attaches it to requests for the hosts you list. A key the agent proxy [can’t attach](#requests-that-never-get-the-credential) stays in an environment variable |
 | Interactive auth like AWS SSO | No | Not supported. SSO requires browser-based login that can’t run in a cloud session |
@@ -639,9 +640,9 @@ Use a setup script to provision the VM itself: toolchains and CLI tools that are
 | **When they run** | Before Claude Code launches, skipped when a [cached environment](#environment-caching) exists | After Claude Code launches, on every session including resumed |
 | **Where they run** | Cloud sessions only | Local and cloud sessions |
 
-If you have SessionStart hooks in your user-level `~/.claude/settings.json`, don’t expect them in the cloud. User-level settings stay on your machine. Which other hooks run depends on where the session runs:
+SessionStart hooks in your user-level `~/.claude/settings.json` stay on your machine. These hooks run in each environment:
 
-- **Anthropic-hosted environment**: Claude Code runs hooks from your organization’s [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) and, outside a [project](claude-projects.md#what-threads-pick-up-from-your-repositories) thread, from the repository. [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions don’t receive server-managed settings, so hooks from server-managed settings don’t run there.
+- **Anthropic-hosted environment**: Claude Code runs hooks from your organization’s [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md). Some sessions don’t receive those settings, such as [Claude Tag](https://claude.com/docs/claude-tag/overview) sessions. For the repository’s hooks, see [What carries over from your setup](#what-carries-over-from-your-setup).
 - **[Self-hosted environment](../13-Enterprise-Admin/self-hosted-environments-configuration.md#permissions-and-tool-approval)**: Claude Code also runs the hooks the operator seeded from the runner host’s `~/.claude/`, and the hooks in the runner image’s managed settings file when that file is one of the [managed sources Claude Code applies](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources).
 
 ### [](#install-dependencies-with-a-sessionstart-hook)Install dependencies with a SessionStart hook

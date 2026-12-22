@@ -2,7 +2,7 @@
 title: "Teach Claude your way of working using skills · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12580051-teach-claude-your-way-of-working-using-skills"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:19Z"
+fetched_at: "2026-12-22T06:28:43Z"
 tags: ["claude-ai", "skills"]
 ---
 

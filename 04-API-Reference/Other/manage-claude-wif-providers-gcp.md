@@ -2,21 +2,16 @@
 title: "Use WIF with Google Cloud - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/gcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:55Z"
+fetched_at: "2026-12-22T06:28:16Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with Google Cloud
 
-Copy page
-
-
-
 Federate Google Cloud workloads (Cloud Run, Cloud Functions, App Engine, GCE, GKE) to the Claude API using Google-signed identity tokens instead of static API keys.
-
-Copy page
-
-
 
 Any Google Cloud compute environment with access to the instance metadata server can request a Google-signed identity token for its attached service account. These environments include Cloud Run, Cloud Functions, App Engine, Compute Engine (GCE), and Google Kubernetes Engine (GKE) with Workload Identity. The token’s issuer is `https://accounts.google.com`, and Anthropic can validate it directly through standard OpenID Connect (OIDC) discovery, with no extra Google Cloud configuration required.
 
@@ -35,9 +30,9 @@ If you use Claude Models on Google Cloud (Anthropic managed), you don’t need t
 
 Google issues identity tokens automatically to any workload with an attached service account. There is nothing to enable on the Google side beyond attaching the right service account, but the steps differ slightly between standard compute and GKE.
 
-Cloud Run, Cloud Functions, App Engine, GCE
+Cloud Run, Cloud Functions, App Engine, GCECloud Run, Cloud Functions, App Engine, GCE
 
-GKE with Workload Identity
+GKE with Workload IdentityGKE with Workload Identity
 
 Cloud Run, Cloud Functions, App Engine, GCE
 
@@ -158,7 +153,7 @@ The wizard creates these resources for you. Use the following values whether you
 
 ## Acquire and use the token
 
-Inside your Google Cloud workload, fetch the identity token from the metadata server, exchange it at `POST /v1/oauth/token`, and use the returned bearer token to call the Claude API. The SDK handles the exchange and refresh loop for you when you supply `identity_token_provider`, as shown in the following examples. Where that option takes a token provider, pass one that returns a fresh identity token from the metadata server.
+Inside your Google Cloud workload, fetch the identity token from the metadata server. Then, exchange it at `POST /v1/oauth/token` and call the Claude API with the returned bearer token. The SDK handles the exchange and refresh loop for you when you supply `identity_token_provider`, as shown in the following examples. Where that option takes a token provider, pass one that returns a fresh identity token from the metadata server.
 
 cURL
 
@@ -177,6 +172,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -208,7 +207,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello from Cloud Run"}],
 )
@@ -250,3 +249,5 @@ Lock the rule’s `match` block to the narrowest scope that fits your use case:
 
 - Read the [Workload Identity Federation](manage-claude-workload-identity-federation.md) page for the full resource model and SDK credential precedence.
 - Add a separate federation rule for each environment (production, staging) so you can revoke one without affecting the others.
+
+[PreviousAWS](manage-claude-wif-providers-aws.md)[NextMicrosoft Entra ID](manage-claude-wif-providers-azure.md)

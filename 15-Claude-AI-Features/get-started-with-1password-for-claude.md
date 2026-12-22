@@ -2,11 +2,13 @@
 title: "Get started with 1Password for Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15936181-get-started-with-1password-for-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:28Z"
+fetched_at: "2026-12-22T06:28:33Z"
 tags: ["agents", "claude-ai"]
 ---
 
 # Get started with 1Password for Claude
+
+Updated today
 
 
 1Password for Claude lets Claude complete browser tasks that require signing in, using logins you've stored in 1Password. 1Password fills the credential directly on the page, so Claude never sees your password or one-time code.
@@ -17,7 +19,7 @@ tags: ["agents", "claude-ai"]
 
 When Claude reaches a login page during a task, it requests the credential from 1Password instead of asking you to type it. 1Password shows you exactly which item Claude is requesting, and you approve, swap, or deny the request in a single prompt confirmed with biometrics.
 
-After you approve, 1Password fills the login directly on the page. Claude knows which login it used, but the password and any one-time code never enter Claude's context, memory, or Anthropic's systems. Access is scoped to the current task and ends when the task is complete.
+After you approve, 1Password fills the login directly on the page. Claude knows which login it used, but the password and any one-time code never enter Claude's context or memory. Access is scoped to the current task and ends when the task is complete.
 
 After filling a login, 1Password checks that no credentials were exposed on the page. If a submission fails, 1Password clears the filled values before returning control.
 
@@ -29,7 +31,7 @@ To use 1Password for Claude outside Claude Duet, you'll need:
 
 - **[Claude Desktop](https://support.claude.com/en/articles/10065433)**
 
-- **[Claude in Chrome](https://support.claude.com/en/articles/12012173)**
+- **[Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**
 
 - A 1Password account (individual, family, or business plan)
 

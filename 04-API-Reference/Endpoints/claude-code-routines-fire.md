@@ -2,27 +2,19 @@
 title: "Trigger a routine through the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/claude-code/routines-fire"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:31:10Z"
+fetched_at: "2026-12-22T06:27:33Z"
 tags: ["api", "authentication", "sdk"]
 ---
 
 # Trigger a routine through the API
 
-Copy page
-
-
-
 Start a Claude Code routine session on demand by sending an authenticated POST request.
-
-Copy page
-
-
 
 
 
 This is an experimental API. Request and response shapes, rate limits, and token semantics might change.
 
-[Claude Code](../../02-Claude-Code-CLI/code-home.md) is Anthropic’s agentic coding tool. [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) runs Claude Code sessions on Anthropic-managed cloud infrastructure at claude.ai/code, and a [routine](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) is a saved configuration there: a prompt, one or more repositories, and connectors, packaged so it can run unattended on a schedule, in response to GitHub events, or when called over HTTP.
+[Claude Code](../../01-Getting-Started/overview.md) is Anthropic’s agentic coding tool. [Claude Code on the web](../../02-Claude-Code-CLI/claude-code-on-the-web.md) runs Claude Code sessions on Anthropic-managed cloud infrastructure at claude.ai/code, and a [routine](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) is a saved configuration there: a prompt, one or more repositories, and connectors, packaged so it can run unattended on a schedule, in response to GitHub events, or when called over HTTP.
 
 This endpoint is the HTTP entry point. POSTing to it starts a new run of an existing routine and returns the resulting session ID and URL. Typical callers are alerting systems, CI pipelines, and internal tools that need to start a Claude Code session programmatically.
 
@@ -184,3 +176,5 @@ This endpoint is not in the SDK. Its token model differs from Claude Platform au
 
 - [Automate work with routines](../../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md) in the Claude Code documentation
 - [Claude API errors](errors.md)
+
+[PreviousSupported regions](supported-regions.md)[NextThinking reference](../Guides/build-with-claude-thinking-reference.md)

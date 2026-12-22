@@ -2,8 +2,8 @@
 title: "Orchestrate subagents at scale with dynamic workflows - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/workflows"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:37Z"
-last_modified: "Sat, 19 Dec 2026 04:41:01 GMT"
+fetched_at: "2026-12-22T06:28:08Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -226,7 +226,7 @@ In `claude -p` and the Agent SDK, the Workflow tool call goes through the same [
 - **A hook**: return `"allow"` for the call from a [`PreToolUse`](../07-Hooks/hooks.md#pretooluse) hook. In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), the workflow doesn’t start on the hook’s approval alone, so use a permission rule or your host’s approval there instead.
 - **Your host**: a [`--permission-prompt-tool`](cli-reference.md#cli-flags) or, with the Agent SDK, a [`canUseTool`](../05-Agent-SDK/agent-sdk-permissions.md) callback approves it.
 
-In the Desktop app, an approval card shows the workflow name, the phase list, and a token-usage caution, with **Once**, **Always**, and **Deny** actions. The progress view appears in the Background tasks side pane. The subagents the workflow spawns use your [permission rules](settings-reference.md#permission-settings), and Claude Code picks their permission mode by the rules under [which permission mode a subagent runs in](../09-Agents-Patterns/sub-agents.md#permission-modes). To avoid prompts on a long run, add the tools the agents need to your allow rules before starting.
+In the Desktop app, you approve the run from a card that shows the workflow name. The progress view appears in the Background tasks side pane. The subagents the workflow spawns use your [permission rules](settings-reference.md#permission-settings), and Claude Code picks their permission mode by the rules under [which permission mode a subagent runs in](../09-Agents-Patterns/sub-agents.md#permission-modes). To avoid prompts on a long run, add the tools the agents need to your allow rules before starting.
 
 ### [](#save-the-workflow-for-reuse)Save the workflow for reuse
 
@@ -248,13 +248,13 @@ To share a workflow across teams or repositories, include it in a [plugin](../08
 
 ### [](#pass-input-to-a-saved-workflow)Pass input to a saved workflow
 
-A saved workflow can accept input through the `args` parameter. The script reads it as a global named `args`. Use this to supply a research question, a list of target paths, or a configuration object at invocation time instead of editing the script for each run. The following prompt runs a saved workflow with a list of issue numbers:
+A saved workflow can accept input through the `args` parameter. The script reads it as a global named `args`. Use this to supply a research question, a list of target paths, or a configuration object at invocation time instead of editing the script for each run. The following command runs a saved workflow with a JSON array of issue numbers, so the script can call array methods on the `args` global:
 
 ```python
-Run /triage-issues on issues 1024, 1025, and 1030
+/triage-issues [1024, 1025, 1030]
 ```
 
-Claude passes the list as structured data, so the script can call array and object methods on `args` directly. If `args` is omitted, the global is `undefined` inside the script.
+If `args` is omitted, the global is `undefined` inside the script.
 
 ## [](#example-workflow-prompts)Example workflow prompts
 

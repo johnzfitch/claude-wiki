@@ -2,21 +2,15 @@
 title: "Stop reasons and fallback - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:27Z"
+fetched_at: "2026-12-22T06:28:00Z"
 tags: ["api"]
 ---
 
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+
 # Stop reasons and fallback
 
-Copy page
-
-
-
 Learn what each stop_reason value means and how to handle truncation, tool use, paused turns, and refusals in your application.
-
-Copy page
-
-
 
 Every Messages API response includes a [`stop_reason`](../Endpoints/messages-create.md#message.stop_reason)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. field that tells you why Claude stopped generating. Check this field to decide whether to use the response as-is, continue the conversation, retry, or fall back to another model.
 
@@ -33,6 +27,7 @@ For the full response schema, see the [Messages API reference](../Endpoints/mess
 | [`pause_turn`](#pause-turn) | A server-tool loop reached its iteration limit. | Send the assistant content back to continue. |
 | [`refusal`](#refusal) | Claude declined to respond. | Read `stop_details` and [retry on a fallback model](build-with-claude-refusals-and-fallback.md). |
 | [`model_context_window_exceeded`](#model-context-window-exceeded) | The response filled the model’s context window. | Treat the response as truncated. |
+| [`schema_enforcement_failed`](#schema-enforcement-failed) | On [models later than Claude 5.5](build-with-claude-structured-outputs-later-models.md), the output never matched your schema. | Discard the response, and don’t run its tool calls. |
 
 ## The stop_reason field
 
@@ -87,6 +82,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -95,7 +94,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -132,6 +131,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -205,6 +206,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -212,7 +215,7 @@ Python
 ```python
 def handle_empty_response(client, messages):
     response = client.messages.create(
-        model="claude-opus-5-5", max_tokens=1024, messages=messages
+        model="claude-opus-5-6", max_tokens=1024, messages=messages
     )
 
     # Check if response is empty
@@ -224,7 +227,7 @@ def handle_empty_response(client, messages):
         messages.append({"role": "user", "content": "Please continue"})
 
         response = client.messages.create(
-            model="claude-opus-5-5", max_tokens=1024, messages=messages
+            model="claude-opus-5-6", max_tokens=1024, messages=messages
         )
 
     return response
@@ -258,6 +261,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -266,7 +273,7 @@ Python
 client = anthropic.Anthropic()
 # Request with limited tokens
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=10,
     messages=[{"role": "user", "content": "Explain quantum physics"}],
 )
@@ -280,6 +287,8 @@ if response.stop_reason == "max_tokens":
 ### Incomplete tool use blocks
 
 If Claude’s response is cut off because it hit the `max_tokens` limit, and the truncated response contains an incomplete tool use block, you’ll need to retry the request with a higher `max_tokens` value to get the full tool use.
+
+Without streaming, on models later than Claude 5.5, the response leaves out a [strict tool call](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) that is cut off and doesn’t match its schema. `content` can then be empty or hold only thinking. For these requests, retry with a higher limit after any `max_tokens` stop. The following example is for tools that aren’t strict.
 
 cURL
 
@@ -299,6 +308,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -311,7 +322,7 @@ if response.stop_reason == "max_tokens":
     if last_block.type == "tool_use":
         # Send the request with higher max_tokens
         response = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=4096,  # Increased limit
             messages=messages,
             tools=tools,
@@ -340,6 +351,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -347,7 +362,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     stop_sequences=["END", "STOP"],
     messages=[{"role": "user", "content": "Generate text until you say END"}],
@@ -383,6 +398,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -408,7 +427,7 @@ def execute_tool(name, tool_input):
 
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[weather_tool],
     messages=[{"role": "user", "content": "What is the weather in San Francisco?"}],
@@ -535,13 +554,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     tools=[{"type": "web_search_20250305", "name": "web_search"}],
     messages=[{"role": "user", "content": "Search for latest AI news"}],
@@ -554,7 +577,7 @@ if response.stop_reason == "pause_turn":
         {"role": "assistant", "content": response.content},
     ]
     continuation = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         messages=messages,
         tools=[{"type": "web_search_20250305", "name": "web_search"}],
@@ -585,6 +608,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -592,7 +619,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "[Unsafe request]"}],
 )
@@ -603,11 +630,11 @@ if response.stop_reason == "refusal":
     # Consider rephrasing or modifying the request
 ```
 
-On a refusal, the [`stop_details`](../Endpoints/messages-create.md#message.stop_details)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. object identifies the policy category that triggered it. The categories and the full refusal response shape are covered in [What a refusal looks like](build-with-claude-refusals-and-fallback.md#refusal-response). `stop_details` is `null` for all stop reasons other than `refusal`.
+On a refusal, the [`stop_details`](../Endpoints/messages-create.md#message.stop_details)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. object identifies the policy category that triggered it. [Refusal categories](build-with-claude-refusals-and-fallback-reference-categories.md) lists the categories, and [Refusals and fallback](build-with-claude-refusals-and-fallback.md#refusal-response) shows the full refusal response shape. `stop_details` is `null` for all stop reasons other than `refusal`.
 
-You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5. [Refusals and fallback](build-with-claude-refusals-and-fallback.md) shows how to set up that retry, server-side or in your client. Claude Haiku 5.5 has no server-side fallback, so set up its retry with [client-side fallback](build-with-claude-refusals-and-fallback.md#client-side-fallback). If you build the retry yourself from any of these models except Claude Haiku 5.5, [Fallback credit](build-with-claude-fallback-credit.md) covers how to avoid paying the prompt-cache cost twice.
+You can usually get a response by retrying the refused request on another Claude model. For a `reasoning_extraction` refusal, change the prompt to [keep reasoning in thinking blocks](build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction) instead.
 
-A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) says.
+To set up the retry, [pick a fallback approach](build-with-claude-refusals-and-fallback.md#picking-a-fallback-approach) that your platform and model support. If you build the retry yourself, [fallback credit](build-with-claude-fallback-credit.md) can save you from paying the prompt-cache cost twice. See [where fallback credit works](build-with-claude-fallback-credit.md#feature-availability).
 
 ### model_context_window_exceeded
 
@@ -633,6 +660,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -642,7 +673,7 @@ client = anthropic.Anthropic()
 
 # Request with maximum tokens to get as much as possible
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=20000,  # Python SDK requires streaming for max_tokens above ~21k
     messages=[
         {"role": "user", "content": "Large input that uses most of context window..."}
@@ -654,6 +685,12 @@ if response.stop_reason == "model_context_window_exceeded":
     print("Response reached model's context window limit")
     # The response is still valid but was limited by context window
 ```
+
+### schema_enforcement_failed
+
+Claude’s output never matched your schema. On models later than Claude 5.5, a request with [structured outputs](build-with-claude-structured-outputs.md) or [strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) can return this stop reason as an HTTP 200 response.
+
+`content` can be empty or cut short. Discard the response, and don’t run its tool calls. You’re billed for the response. For the next steps, an example, and the requests that return an error instead, see [Handling output that never matches a schema](build-with-claude-structured-outputs-output-that-never-matches.md).
 
 ## Best practices for handling stop reasons
 
@@ -674,6 +711,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -700,6 +739,8 @@ def handle_response(response):
             )
 ```
 
+These examples treat any other value as a complete response. On models later than Claude 5.5, add a case for [`schema_enforcement_failed`](#schema-enforcement-failed) if you use structured outputs or strict tools.
+
 ### Handle truncated responses gracefully
 
 When a response is truncated because of token limits or the context window, append a notice so the reader knows the output is incomplete. To continue generating from where the response left off instead, see [Ensuring complete responses](#ensuring-complete-responses).
@@ -717,6 +758,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -756,6 +799,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -770,7 +817,7 @@ def handle_server_tool_conversation(client, user_query, tools, max_requests=5):
 
     for _ in range(max_requests):
         response = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=4096,
             messages=messages,
             tools=tools,
@@ -810,7 +857,7 @@ It’s important to distinguish between `stop_reason` values and actual errors:
 
 - Part of the response body
 - Indicate why generation stopped normally
-- Response contains valid content
+- Response contains valid content, unless the stop reason is [`schema_enforcement_failed`](#schema-enforcement-failed)
 
 ### Errors (failed requests)
 
@@ -836,6 +883,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -845,7 +896,7 @@ client = anthropic.Anthropic()
 
 try:
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": "Hello!"}],
     )
@@ -889,6 +940,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -897,7 +952,7 @@ Python
 client = anthropic.Anthropic()
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 ) as stream:
@@ -932,6 +987,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -942,7 +999,7 @@ def complete_tool_workflow(client, user_query, tools):
 
     while True:
         response = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=1024,
             messages=messages,
             tools=tools,
@@ -974,6 +1031,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -985,7 +1044,7 @@ def get_complete_response(client, prompt, max_attempts=3):
 
     for _ in range(max_attempts):
         response = client.messages.create(
-            model="claude-opus-5-5", messages=messages, max_tokens=4096
+            model="claude-opus-5-6", messages=messages, max_tokens=4096
         )
 
         full_response += next(
@@ -1023,6 +1082,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -1034,7 +1095,7 @@ def get_max_possible_tokens(client, prompt):
     without needing to calculate input token count
     """
     response = client.beta.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         messages=[{"role": "user", "content": prompt}],
         max_tokens=20000,  # Python SDK requires streaming for max_tokens above ~21k
     )
@@ -1084,3 +1145,5 @@ Read `stop_reason` from the `message_delta` event when streaming.
 [Errors](../Endpoints/errors.md)
 
 Handle 4xx and 5xx HTTP errors, which are distinct from stop reasons.
+
+[PreviousStreaming messages](build-with-claude-streaming.md)[NextManaged Agents](../Other/managed-agents-overview.md)

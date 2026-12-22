@@ -2,37 +2,48 @@
 title: "Define outcomes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/define-outcomes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:06Z"
+fetched_at: "2026-12-22T06:27:20Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Sessions](managed-agents-sessions.md)
+
 # Define outcomes
-
-Copy page
-
-
 
 Tell the agent what ‘done’ looks like, and let it iterate until it gets there.
 
-Copy page
+Tests pass**
 
-
+Docs updated**
 
-Outcomes
+No new warningsRetry
 
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 An outcome tells the session what the end result should look like and how to measure its quality. The agent works toward that target, self-evaluating and iterating until the outcome is met.
 
@@ -100,6 +111,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -148,6 +163,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -296,6 +315,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -329,6 +352,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -367,10 +394,7 @@ Upload files and mount them in your sandbox for reading and processing.
 
 ## Availability
 
-Outcomes
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Outcomes are the same across all supported platforms.
@@ -378,65 +402,61 @@ Availability requirements for Outcomes are the same across all supported platfor
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousWebhooks](managed-agents-webhooks.md)[NextAttach and download files](managed-agents-files.md)

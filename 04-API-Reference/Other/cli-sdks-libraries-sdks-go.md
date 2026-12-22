@@ -2,21 +2,15 @@
 title: "Go SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/go"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:51Z"
+fetched_at: "2026-12-22T06:28:36Z"
 tags: ["api", "cli", "sdk"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # Go SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic Go SDK with context-based cancellation and functional options
-
-Copy page
-
-
 
 The Anthropic Go library provides convenient access to the Claude API from applications written in Go.
 
@@ -68,7 +62,7 @@ func main() {
        Messages: []anthropic.MessageParam{
            anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
         },
-       Model: anthropic.ModelClaudeOpus5_5,
+       Model: anthropic.ModelClaudeOpus5_6,
     })
     if err != nil {
         panic(err.Error())
@@ -93,7 +87,7 @@ messages := []anthropic.MessageParam{
 }
 
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-   Model:     anthropic.ModelClaudeOpus5_5,
+   Model:     anthropic.ModelClaudeOpus5_6,
    Messages:  messages,
    MaxTokens: 1024,
 })
@@ -109,7 +103,7 @@ messages = append(messages, anthropic.NewUserMessage(
 ))
 
 message, err = client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-   Model:     anthropic.ModelClaudeOpus5_5,
+   Model:     anthropic.ModelClaudeOpus5_6,
    Messages:  messages,
    MaxTokens: 1024,
 })
@@ -126,7 +120,7 @@ fmt.Printf("%+v\n", message.Content)
 
 ```python
 message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-   Model:     anthropic.ModelClaudeOpus5_5,
+   Model:     anthropic.ModelClaudeOpus5_6,
    MaxTokens: 1024,
    System: []anthropic.TextBlockParam{
         {Text: "Be very serious at all times."},
@@ -147,7 +141,7 @@ fmt.Printf("%+v\n", message.Content)
 content := "What is a quaternion?"
 
 stream := client.Messages.NewStreaming(context.TODO(), anthropic.MessageNewParams{
-   Model:     anthropic.ModelClaudeOpus5_5,
+   Model:     anthropic.ModelClaudeOpus5_6,
    MaxTokens: 1024,
    Messages: []anthropic.MessageParam{
        anthropic.NewUserMessage(anthropic.NewTextBlock(content)),
@@ -218,7 +212,7 @@ func main() {
 
     for {
        message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-           Model:     anthropic.ModelClaudeOpus5_5,
+           Model:     anthropic.ModelClaudeOpus5_6,
            MaxTokens: 1024,
            Messages:  messages,
            Tools:     tools,
@@ -439,7 +433,7 @@ import (
 
 func main() {
     original := anthropic.MessageNewParams{
-        Model:     anthropic.ModelClaudeOpus5_5,
+        Model:     anthropic.ModelClaudeOpus5_6,
         MaxTokens: 1024,
         Messages: []anthropic.MessageParam{
             anthropic.NewUserMessage(anthropic.NewTextBlock("hello")),
@@ -587,7 +581,7 @@ _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
    Messages: []anthropic.MessageParam{
        anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
     },
-   Model: anthropic.ModelClaudeOpus5_5,
+   Model: anthropic.ModelClaudeOpus5_6,
 })
 if err != nil {
     var apierr *anthropic.Error
@@ -631,7 +625,7 @@ client := anthropic.NewClient(
             Messages: []anthropic.MessageParam{
                 anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
          },
-            Model: anthropic.ModelClaudeOpus5_5,
+            Model: anthropic.ModelClaudeOpus5_6,
      },
         option.WithMaxRetries(5),
  )
@@ -673,7 +667,7 @@ defer cancel()
             Messages: []anthropic.MessageParam{
                 anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
          },
-            Model: anthropic.ModelClaudeOpus5_5,
+            Model: anthropic.ModelClaudeOpus5_6,
      },
      // This sets the per-retry timeout
         option.WithRequestTimeout(20*time.Second),
@@ -711,14 +705,26 @@ To set both yourself, wrap the reader with the `anthropic.File()` helper, which 
 ```python
 // A file from the filesystem
 file, err := os.Open("/path/to/file.json")
-anthropic.FileUploadParams{
-   File: anthropic.File(file, "custom-name.json", "application/json"),
+if err != nil {
+    panic(err)
 }
+defer file.Close()
+fileMetadata, err := client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
+   File: anthropic.File(file, "custom-name.json", "application/json"),
+})
+if err != nil {
+    panic(err)
+}
+fmt.Println(fileMetadata.ID)
 
 // A file from a string
-anthropic.FileUploadParams{
+fileMetadata, err = client.Files.Upload(context.TODO(), anthropic.FileUploadParams{
    File: anthropic.File(strings.NewReader("my file contents"), "custom-name.json", "application/json"),
+})
+if err != nil {
+    panic(err)
 }
+fmt.Println(fileMetadata.ID)
 ```
 
 
@@ -833,7 +839,7 @@ message, err := client.Messages.New(
        Messages: []anthropic.MessageParam{
            anthropic.NewUserMessage(anthropic.NewTextBlock("What is a quaternion?")),
         },
-       Model: anthropic.ModelClaudeOpus5_5,
+       Model: anthropic.ModelClaudeOpus5_6,
     },
    option.WithResponseInto(&response),
 )
@@ -921,3 +927,5 @@ Your feedback is welcome; open an [issue](https://github.com/anthropics/anthropi
 - [Go package documentation](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2)
 - [Go API Reference](https://platform.claude.com/docs/en/api/go)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)
+
+[PreviousC#](cli-sdks-libraries-sdks-csharp.md)[NextJava](cli-sdks-libraries-sdks-java.md)

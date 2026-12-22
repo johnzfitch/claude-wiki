@@ -2,36 +2,45 @@
 title: "Accessing GitHub - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/github"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:43Z"
+fetched_at: "2026-12-22T06:28:18Z"
 tags: ["api", "git", "github", "mcp"]
 ---
 
 # Accessing GitHub
 
-Copy page
-
-
-
 Connect your agent to GitHub repositories for cloning, reading, and creating pull requests.
 
-Copy page
+`acme/web-app`Mounted
 
-
+`fix-login`
 
+Fix login redirectOpen
 
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 You can mount a GitHub repository to your session sandbox and connect to the GitHub MCP for making pull requests.
 
@@ -58,7 +67,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -77,7 +90,7 @@ code-reviewer.md
 ```python
 ---
 name: Code Reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 mcp_servers:
   - type: url
     name: github
@@ -115,6 +128,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -184,6 +201,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -207,7 +228,7 @@ resources = [
 
 ## Managing repositories on a running session
 
-After a session is created, you can list its repository resources and rotate their authorization tokens. Each resource has an `id` returned at session creation time (or through `client.beta.sessions.resources.list()`) that you use for updates. Repositories are attached for the lifetime of the session; to change which repositories are mounted, create a new session.
+After you create a session, you can list its repository resources and rotate their authorization tokens. Each resource has an `id` returned at session creation time (or through `client.beta.sessions.resources.list()`) that you use for updates. Repositories are attached for the lifetime of the session; to change which repositories are mounted, create a new session.
 
 cURL
 
@@ -226,6 +247,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -266,6 +291,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -310,9 +339,7 @@ Mount files in the sandbox alongside your repositories
 
 ## Availability
 
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for GitHub access are the same across all supported platforms.
@@ -320,65 +347,61 @@ Availability requirements for GitHub access are the same across all supported pl
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSkills in the API](../Guides/build-with-claude-skills-guide.md)[NextSearch results](../Guides/build-with-claude-search-results.md)

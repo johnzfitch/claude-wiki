@@ -2,7 +2,7 @@
 title: "Microsoft Entra ID SSO/SCIM email mismatch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917829-microsoft-entra-id-sso-scim-email-mismatch"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:27:49Z"
+fetched_at: "2026-12-22T06:28:29Z"
 tags: ["enterprise"]
 ---
 

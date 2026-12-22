@@ -2,21 +2,13 @@
 title: "Compaction overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:24Z"
+fetched_at: "2026-12-22T06:26:57Z"
 tags: ["api"]
 ---
 
 # Compaction overview
 
-Copy page
-
-
-
 Learn what compaction does, how compaction on demand and compaction at a token threshold differ, and which page covers your task.
-
-Copy page
-
-
 
 Compaction replaces the older turns of a conversation with a summary that Claude writes on the server, so you need no summarization code of your own. It keeps a long conversation or agent task inside the context window, and it keeps the active context small, because response quality degrades as a conversation grows.
 
@@ -58,3 +50,5 @@ Find these topics on other pages:
 - Compatibility: each kind has its own beta header, so each page has its own section: [API support for on-demand compaction](build-with-claude-compaction-on-demand.md#availability-feature-support) and [API support for threshold compaction](build-with-claude-compaction-threshold.md#availability-feature-support).
 
 Threshold compaction has its own page: [Compaction at a token threshold](build-with-claude-compaction-threshold.md).
+
+[PreviousMessage threads](build-with-claude-message-threads.md)[NextCompact on demand](build-with-claude-compaction-on-demand.md)

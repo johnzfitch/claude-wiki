@@ -2,21 +2,15 @@
 title: "Troubleshooting tool use - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:39Z"
+fetched_at: "2026-12-22T06:27:51Z"
 tags: ["api", "prompting"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Troubleshooting tool use
 
-Copy page
-
-
-
 Fix the most common tool-use errors with symptom-to-fix diagnostic tables.
-
-Copy page
-
-
 
 Find the symptom or error you see, and then apply the fix listed for it.
 
@@ -46,7 +40,7 @@ Find the symptom or error you see, and then apply the fix listed for it.
 
 | Symptom | Likely cause | Fix |
 |----|----|----|
-| Every request is a cache miss | `tool_choice`, the thinking configuration, or `output_config.effort` varying between requests | Keep `tool_choice` stable or place the `cache_control` breakpoint before the variation point; hold the thinking configuration and effort level constant for the life of a cached conversation. See [Tool use with prompt caching](agents-and-tools-tool-use-tool-use-with-prompt-caching.md) and [Thinking and prompt caching](../Guides/build-with-claude-thinking.md#thinking-and-prompt-caching). |
+| Every request is a cache miss | `tool_choice`, the thinking configuration, or `output_config.effort` varying between requests | Keep `tool_choice` stable or place the `cache_control` breakpoint before the variation point; hold the thinking configuration and effort level constant for the life of a cached conversation. See [Tool use with prompt caching](agents-and-tools-tool-use-tool-use-with-prompt-caching.md) and [Thinking context and caching](../Guides/build-with-claude-thinking-reference-context-and-caching.md#prompt-caching). |
 | Adding a tool mid-conversation breaks cache | Tool prepended to the tools array | Declare the tool with `defer_loading: true` from the first request and let tool search load it inline, instead of adding it to the array later. |
 
 ## Errors at request time
@@ -57,9 +51,10 @@ The Error column shows part of each message, and `...` stands for text that vari
 |----|----|----|
 | `tool_use ids were found without tool_result blocks immediately after` | Missing `tool_result` for some `tool_use` IDs, or `tool_result` is not the first content block in the user message | Return one `tool_result` for every `tool_use` block in the assistant response. Put `tool_result` blocks before any text. See [Handle tool calls](agents-and-tools-tool-use-handle-tool-calls.md) and [Parallel tool use](agents-and-tools-tool-use-parallel-tool-use.md). |
 | `was found without a corresponding ... block` | The follow-up request keeps a waiting server tool from running | See [A server tool call has no result block](#a-server-tool-call-has-no-result-block). |
-| `Unsupported regex feature in pattern field: ...` | A strict tool’s `pattern` uses a regex feature that strict mode can’t compile, such as a backreference, a word boundary, or a large `{n,m}` range | Simplify the pattern. See [JSON Schema limitations](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations). |
-| `Invalid regex in pattern field: ...` | A strict tool’s `pattern` has a lookahead, a lookbehind, or a syntax error | Remove any lookahead or lookbehind and fix any syntax errors. See [JSON Schema limitations](../Guides/build-with-claude-structured-outputs.md#json-schema-limitations). |
-| `All tools have defer_loading: true` | No tools visible to the model | At least one tool must be immediately loaded. The tool search tool itself must never have `defer_loading: true`. |
+| `The block is bound to a different conversation` | On a [model with preserved thinking](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes), you sent a thinking block back after changing the system prompt, the tools, or a message before the block | To continue the conversation, [drop the invalid thinking blocks](../Guides/build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md). To prevent the error, [append updates instead of editing what you already sent](../Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md). |
+| `Unsupported regex feature in pattern field: ...` | A strict tool’s `pattern` uses a regex feature that strict mode can’t compile, such as a backreference, a word boundary, or a large `{n,m}` range | Simplify the pattern. See [JSON Schema limitations](../Guides/build-with-claude-structured-outputs-schema-rules.md#json-schema-limitations). |
+| `Invalid regex in pattern field: ...` | A strict tool’s `pattern` has a lookahead, a lookbehind, or a syntax error | Remove any lookahead or lookbehind and fix any syntax errors. See [JSON Schema limitations](../Guides/build-with-claude-structured-outputs-schema-rules.md#json-schema-limitations). |
+| `At least one tool must have defer_loading=false` | Every tool has `defer_loading: true` | Remove `defer_loading` from at least one tool. Never defer the tool search tool itself. |
 
 ### A server tool call has no result block
 
@@ -70,6 +65,10 @@ A [server tool](agents-and-tools-tool-use-server-tools.md) is still waiting to r
 - **The previous `stop_reason` was `pause_turn`:** You added a user message. Remove it so that the request ends with the paused response as an `assistant` message.
 
 For the full steps, see [When a server tool is still waiting](../Guides/build-with-claude-handling-stop-reasons.md#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](../Guides/build-with-claude-handling-stop-reasons.md#pause-turn).
+
+## The response stops with `schema_enforcement_failed`
+
+Only [models later than Claude 5.5](../Guides/build-with-claude-structured-outputs-later-models.md) return this stop reason. It means that the output didn’t match your [strict tools](agents-and-tools-tool-use-strict-tool-use.md#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](../Guides/build-with-claude-structured-outputs-output-that-never-matches.md).
 
 ## Error: thinking blocks cannot be modified
 
@@ -102,3 +101,5 @@ Run tools and return results in the required message format.
 [Tool reference](agents-and-tools-tool-use-tool-reference.md)
 
 Full directory of Anthropic-provided tools and their version strings.
+
+[PreviousTutorial: Build a tool-using agent](agents-and-tools-tool-use-build-a-tool-using-agent.md)[NextDefine tools](agents-and-tools-tool-use-implement-tool-use.md)

@@ -2,31 +2,33 @@
 title: "Define tools - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:01Z"
+fetched_at: "2026-12-22T06:27:48Z"
 tags: ["api", "cli"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Define tools
-
-Copy page
-
-
 
 Specify tool schemas, write effective descriptions, and control when Claude calls your tools.
 
-Copy page
+`search_tickets`**
 
-
+`set_priority`**
 
-Custom tools
+`assign_owner`
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -119,7 +121,7 @@ To get the best performance out of Claude when using tools, follow these guideli
 - **Consolidate related operations into fewer tools.** Rather than creating a separate tool for every action (`create_pr`, `review_pr`, `merge_pr`), group them into a single tool with an `action` parameter. Fewer, more capable tools reduce selection ambiguity and make your tool surface easier for Claude to navigate.
 - **Use meaningful namespacing in tool names.** When your tools span multiple services or resources, prefix names with the service (for example, `github_list_prs`, `slack_send_message`). This makes tool selection unambiguous as your library grows, and is especially important when using [tool search](agents-and-tools-tool-use-tool-search-tool.md).
 - **Design tool responses to return only high-signal information.** Return semantic, stable identifiers (for example, slugs or UUIDs) rather than opaque internal references, and include only the fields Claude needs to reason about its next step. Bloated responses waste context and make it harder for Claude to extract what matters.
-- **Ask for an explanation, not reasoning.** If a parameter asks Claude why it is making the call, ask for a short explanation or the supporting evidence. A parameter that asks for the model’s thinking or step-by-step reasoning might lead to a `reasoning_extraction` refusal. See [Keep reasoning in thinking blocks](../Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+- **Ask for an explanation, not reasoning.** If a parameter asks Claude why it is making the call, ask for a short explanation or the supporting evidence. A parameter that asks for the model’s thinking or step-by-step reasoning might lead to a `reasoning_extraction` refusal. See [Reasoning extraction](../Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction).
 
 ### Example of a good tool description
 
@@ -198,6 +200,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -206,7 +212,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -254,16 +260,18 @@ Examples are included in the prompt alongside your tool schema, showing Claude c
 
 ### Forcing tool use
 
-In some cases, you might want Claude to use a specific tool to answer the user’s question, even if Claude would otherwise answer directly without calling a tool. You can do this by specifying the tool in the `tool_choice` field of the request.
+Forced tool use makes Claude call a tool even when it could answer directly. To force a call, set the `tool_choice` type to `tool` (a tool that you name) or `any` (a tool that Claude picks).
 
-Not every model and setting supports forced tool use. Where it isn’t supported, `tool_choice: {"type": "any"}` and `tool_choice: {"type": "tool", "name": "..."}` fail, whereas `tool_choice: {"type": "auto"}` (the default) and `tool_choice: {"type": "none"}` still work:
+Use an [alternative to forced tool use](#alternatives-to-forced-tool-use) on the following models, which [return a 400 error](../Endpoints/errors.md#forced-tool-use-not-supported) for both types regardless of thinking settings:
 
-| Model or setting | Restriction | What to use instead |
-|----|----|----|
-| Manual [extended thinking](../Guides/build-with-claude-extended-thinking.md) (`thinking: {type: "enabled"}`) | `any` and `tool` are not supported and result in an error | `auto` or `none`. [Adaptive thinking](../Guides/build-with-claude-thinking.md) itself doesn’t block forced tool use (models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it, but a forced call skips thinking: the response starts with the tool call and has no `thinking` block); the models in the next row reject forced tool use regardless of thinking settings |
-| Claude Fable 5.2, [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md) | `any` and `tool` return a 400 error. See [Forced tool use not supported](../Endpoints/errors.md#forced-tool-use-not-supported) | `auto` with [strict tool use](agents-and-tools-tool-use-strict-tool-use.md) to guarantee schema-valid tool inputs, or [structured outputs](../Guides/build-with-claude-structured-outputs.md) when you need a response in a fixed JSON shape. Prompting still influences which tool `auto` picks. `none` is also supported |
+- Claude Fable 5.2 and Claude Fable 5.1
+- [Claude Mythos 5.2](../../20-Models/models-mythos-5-2-overview.md) and [Claude Mythos 5.1](../../20-Models/models-mythos-5-1-overview.md)
+- Claude Opus 5.6 and Claude Opus 5.5
+- Claude Sonnet 5.6 and Claude Sonnet 5.5
 
-On models that support it, the highlighted lines are the only difference from a standard tool use request:
+Other models accept forced tool use. It works with [adaptive thinking](../Guides/build-with-claude-thinking.md) but returns an error with manual [extended thinking](../Guides/build-with-claude-extended-thinking.md) (`thinking: {type: "enabled"}`).
+
+The following request forces a call to `get_weather` on Claude Opus 5:
 
 cURL
 
@@ -282,6 +290,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -318,30 +330,30 @@ response = client.messages.create(
 print(response)
 ```
 
-When working with the `tool_choice` parameter, there are four possible options:
+A forced response starts with the `tool_use` block. Claude writes no explanation first, even if you ask for one. Anthropic’s testing suggests that this doesn’t reduce performance. Claude also skips thinking, so the response has no `thinking` block.
 
-- `auto` allows Claude to determine whether to call any provided tools. This is the default value when `tools` are provided.
-- `any` tells Claude that it must use one of the provided tools, but doesn’t force a particular tool.
-- `tool` forces Claude to always use a particular tool.
-- `none` prevents Claude from using any tools. This is the default value when no `tools` are provided.
+To guarantee both a tool call and inputs that match your schema, combine `any` with [strict tool use](agents-and-tools-tool-use-strict-tool-use.md) (`strict: true` on your tool definitions).
 
-
+#### Tool choice options
 
-When using [prompt caching](../Guides/build-with-claude-prompt-caching.md#what-invalidates-the-cache), changes to the `tool_choice` parameter will invalidate cached message blocks. Tool definitions and system prompts remain cached, but message content must be reprocessed.
+The `tool_choice` parameter has four options:
+
+- **`auto`:** Claude determines whether to call a tool. This is the default when you provide tools.
+- **`any`:** Claude must call one of the tools, and it picks which.
+- **`tool`:** Claude must call the tool that you name.
+- **`none`:** Claude can’t call tools. This is the default when you provide no tools.
 
 This diagram shows how the `auto`, `any`, and `tool` options work:
 
-When `tool_choice` is `any` or `tool`, the API makes Claude’s response start with a tool call. As a result, Claude doesn’t emit a natural-language response or explanation before `tool_use` content blocks, even if you ask it to.
+With [prompt caching](../Guides/build-with-claude-prompt-caching.md#what-invalidates-the-cache), changing `tool_choice` between requests invalidates the cached messages. Tool definitions and the system prompt stay cached.
 
-Testing has shown that this should not reduce performance. If you would like the model to provide natural language context or explanations while still requesting that the model use a specific tool, you can use `{"type": "auto"}` for `tool_choice` (the default) and add explicit instructions in a `user` message. For example: `What's the weather like in London? Use the get_weather tool in your response.`
+### Alternatives to forced tool use
 
-Forcing a tool also skips thinking on every model that accepts forced tool use: the response starts with the `tool_use` block and has no `thinking` block. To let the model think before it calls the tool, use `auto` with a prompt instruction in the same way.
+Leave `tool_choice` set to `auto`, which works on every model and lets Claude think or explain before it calls a tool. Then, use the approach that fits your goal:
 
-
-
-**Guaranteed tool calls with strict tools**
-
-On models that support forced tool use, combine `tool_choice: {"type": "any"}` with [strict tool use](agents-and-tools-tool-use-strict-tool-use.md) to guarantee both that one of your tools is called and that the tool inputs strictly follow your schema. Set `strict: true` on your tool definitions to enable schema validation.
+- **A call to a specific tool:** Ask for the tool in a `user` message, such as `What's the weather like in London? Use the get_weather tool in your response.` Claude might still answer without calling it, so check the response for a `tool_use` block.
+- **Tool inputs that match your schema:** Use [strict tool use](agents-and-tools-tool-use-strict-tool-use.md).
+- **A response in a fixed JSON shape:** Use [structured outputs](../Guides/build-with-claude-structured-outputs.md).
 
 ### Model responses with tools
 
@@ -391,68 +403,67 @@ Directory of Anthropic-provided tools and optional properties.
 
 ## Availability
 
-Custom tools
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousTroubleshooting tool use](agents-and-tools-tool-use-troubleshooting-tool-use.md)[NextHandle tool calls](agents-and-tools-tool-use-handle-tool-calls.md)

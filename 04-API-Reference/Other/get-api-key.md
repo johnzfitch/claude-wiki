@@ -2,21 +2,16 @@
 title: "Get your Claude API key - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/get-api-key"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:52Z"
+fetched_at: "2026-12-22T06:28:08Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Developer API keys](manage-claude-api-keys.md)
+
 # Get your Claude API key
 
-Copy page
-
-
-
 Create a Developer API key for the Claude API in the Claude Console, store it safely, and set it in your environment.
-
-Copy page
-
-
 
 A Developer API key is a secret that lets your code call Claude. These steps create one in the Claude Console and set it in the `ANTHROPIC_API_KEY` environment variable, which the SDK and the CLI read.
 
@@ -40,13 +35,13 @@ Your role must allow you to create a key. To check which roles can, see [Who can
 
     ### Open the API keys page
 
-    In the Claude Console, open the [API keys](spending-cost.md) page (`platform.claude.com/keys/api-keys`).
+    In the Claude Console, open the [API keys](platform-claude-com-playground.md) page (`platform.claude.com/keys/api-keys`).
 
 3.  3
 
     ### Create a key
 
-    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, name the key and choose its settings:
+    Click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else**. Then, name the key and choose its settings:
 
     - **Expires:** how long the key lasts. You can’t change it later (see [Key expiration](manage-claude-api-keys.md#key-expiration) on the Developer API keys page).
     - **Linked account:** who the key acts as (see [Key types](manage-claude-api-keys.md#key-types) on the Developer API keys page):
@@ -88,3 +83,5 @@ For key types, expiration, and key management with the Admin API, see [Developer
 [Get started with Claude](../../01-Getting-Started/get-started.md)
 
 Make your first request to Claude.
+
+[PreviousDeveloper API keys](manage-claude-api-keys.md)[NextClaude models](../../20-Models/about-claude-models-overview.md)

@@ -2,8 +2,8 @@
 title: "Authentication - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/authentication"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:30Z"
-last_modified: "Fri, 18 Dec 2026 05:52:24 GMT"
+fetched_at: "2026-12-22T06:26:55Z"
+last_modified: "Tue, 22 Dec 2026 06:10:33 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -182,7 +182,7 @@ Everything else about profiles applies to this sign-in, including where it ranks
 You can make developers use an API key when they sign in to Claude Code with Console. On your Claude Console organization’s [Security](../04-API-Reference/Other/playground.md) page, turn off **Allow signing in to apps without an API key**. You need the [Admin role](../04-API-Reference/Other/manage-claude-admin-api.md#organization-roles-and-permissions) in that organization. Before you turn it off, prepare the developers that it affects:
 
 - **Developers who sign in to Claude Code with Console**: on the Security page, check that the **Allow creating new API keys** setting is on. Give each developer a [role that can create API keys](#claude-console-authentication). Developers need both to keep signing in to your Console organization.
-- **People who use other apps**: turning off sign-ins without an API key also stops [`ant auth login`](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md) and signing in to Claude Desktop with a Console account. Have them [use an API key with `ant`](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md#api-key) and [set up Claude Desktop with an API key](https://claude.com/docs/third-party/claude-desktop/claude-api).
+- **Users of other apps**: they won’t be able to use [`ant auth login`](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md) or sign in to Claude Desktop with a Console account. Have them [use an API key with `ant`](../04-API-Reference/Other/cli-sdks-libraries-cli-authentication.md#api-key) and [set up Claude Desktop with an API key](https://claude.com/docs/third-party/claude-desktop/claude-api).
 
 After you turn it off:
 

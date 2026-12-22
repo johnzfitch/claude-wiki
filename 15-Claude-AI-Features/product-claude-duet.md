@@ -2,8 +2,8 @@
 title: "Claude Duet | Proactive AI agent for work"
 source_url: "https://www.claude.com/product/claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:28:31Z"
-last_modified: "Mon, 21 Dec 2026 06:18:32 GMT"
+fetched_at: "2026-12-22T06:29:58Z"
+last_modified: "Tue, 22 Dec 2026 06:17:24 GMT"
 tags: ["agents", "claude-ai"]
 ---
 
@@ -152,7 +152,7 @@ Included with Pro, Max, Ultra, and Team plans. Enterprises can request the priva
 
 ### What is Claude Duet?
 
-Claude Duet is a proactive AI agent for work. It sends you a brief each morning, prepares you for meetings, catches what you might have missed, and starts first drafts of the work you hand over. You give it a goal, and it figures out next steps and tells you when something needs a decision, like a chief of staff would. Claude Duet runs on Claude Opus 5.5 by default, our model known for good judgment.
+Claude Duet is a proactive AI agent for work. It sends you a brief each morning, prepares you for meetings, catches what you might have missed, and starts first drafts of the work you hand over. You give it a goal, and it figures out next steps and tells you when something needs a decision, like a chief of staff would. Claude Duet runs on Claude Opus by default, our model known for sophisticated judgment.
 
 ### How is Claude Duet different from the Claude app?
 

@@ -2,11 +2,13 @@
 title: "How large is the context window on paid Claude plans? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:27:38Z"
+fetched_at: "2026-12-22T06:29:39Z"
 tags: ["billing", "claude-code"]
 ---
 
 # How large is the context window on paid Claude plans?
+
+Updated today
 
 
 This article explains how large the context window is on paid Claude plans (Pro, Max, Ultra, Team, Enterprise) when you chat with Claude, or use Claude Code or Claude Cowork.
@@ -14,6 +16,8 @@ This article explains how large the context window is on paid Claude plans (Pro,
 ## Chatting with Claude
 
 [TABLE]
+
+If chat and Cowork are combined in your account, Claude Sonnet 5.6 and Claude Sonnet 5.5 have a 500K token context window, including in regular chats.
 
 Outside of these models, Claude’s context window size is 200K, meaning it can ingest 200K+ tokens (about 500 pages of text or more) when using a paid Claude plan to chat with Claude.
 

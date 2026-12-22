@@ -2,7 +2,7 @@
 title: "Export your Claude data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9450526-export-your-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-21T06:28:04Z"
+fetched_at: "2026-12-22T06:29:04Z"
 tags: ["enterprise", "safety"]
 ---
 

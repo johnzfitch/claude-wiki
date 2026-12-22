@@ -2,8 +2,8 @@
 title: "Intercept and control agent behavior with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/hooks"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-11T06:22:59Z"
-last_modified: "Fri, 11 Dec 2026 05:00:56 GMT"
+fetched_at: "2026-12-22T06:27:40Z"
+last_modified: "Tue, 22 Dec 2026 06:17:17 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 
@@ -296,9 +296,9 @@ Use the `matcher` pattern to target specific tools whenever possible. With a `'B
 
 Every hook callback receives three arguments:
 
-- **Input data:** a typed object containing event details. Each hook type has its own input shape. For example, `PreToolUseHookInput` includes `tool_name` and `tool_input`, while `NotificationHookInput` includes `message`. See the full type definitions in the [TypeScript](agent-sdk-typescript.md#hookinput) and [Python](agent-sdk-python.md#hookinput) SDK references.
+- **Input data:** a typed object containing event details, such as the tool’s name and input for a `PreToolUse` hook. See the type definitions in the [TypeScript](agent-sdk-typescript.md#hookinput) and [Python](agent-sdk-python.md#hookinput) SDK references.
   - All hook inputs share `session_id`, `cwd`, and `hook_event_name`.
-  - `agent_id` and `agent_type` are populated when the hook fires inside a subagent. In TypeScript, these are on the base hook input and available to all hook types. In Python, they are optional fields on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, and `PermissionRequest`, and required fields on `SubagentStart` and `SubagentStop`.
+  - Hooks on tool calls also receive `agent_id` and `agent_type` when they fire inside a subagent.
 - **Tool use ID** (`str | None` / `string | undefined`): correlates `PreToolUse` and `PostToolUse` events for the same tool call.
 - **Context:** in TypeScript, contains a `signal` property (`AbortSignal`) for cancellation. In Python, this argument is reserved for future use.
 
@@ -448,9 +448,9 @@ const redirectToSandbox: HookCallback = async (input, toolUseID, { signal }) => 
 };
 ```
 
-Pair `updatedInput` with `permissionDecision: 'allow'` to auto-approve the modified input, or `permissionDecision: 'ask'` to show it to the user. If you omit `permissionDecision`, the modified input still applies and flows through the normal permission evaluation. With `'defer'`, `updatedInput` is ignored. Always return a new object rather than mutating the original `tool_input`.
+To show the modified input to the user, pair `updatedInput` with `permissionDecision: 'ask'`. If you omit `permissionDecision`, the modified input still applies and flows through the normal permission evaluation.To change the plan in an `ExitPlanMode` call whose input has a `planFilePath` field, [write that file](../07-Hooks/hooks.md#exitplanmode).
 
-To confirm the redirect, set the prefix to a path you can write to, such as `./sandbox` or `/tmp/sandbox` (macOS doesn’t allow creating a root-level `/sandbox` directory), then ask the agent to write a file: the Write tool’s result in the message stream names the path with your sandbox prefix rather than the one Claude requested.
+To confirm the redirect, replace the `/sandbox` prefix with a path you can write to, such as `/tmp/sandbox`. Then ask the agent to write a file. The Write tool’s result in the message stream names the path with your sandbox prefix.
 
 ### [](#add-context-and-block-a-tool)Add context and block a tool
 
@@ -508,7 +508,7 @@ To confirm the block, register the callback under `PreToolUse` with a `Write|Edi
 
 ### [](#auto-approve-specific-tools)Auto-approve specific tools
 
-By default, the agent may prompt for permission before using certain tools. This example auto-approves read-only filesystem tools (Read, Glob, Grep) by returning `permissionDecision: 'allow'`, letting them run without user confirmation, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths), while leaving all other tools subject to normal permission checks:
+This example returns `permissionDecision: 'allow'` so the Read, Glob, and Grep tools run without user confirmation, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths). It leaves other tools to normal permission checks:
 
 Python
 
@@ -552,7 +552,7 @@ const autoApproveReadOnly: HookCallback = async (input, toolUseID, { signal }) =
 
 ### [](#register-multiple-hooks)Register multiple hooks
 
-When an event fires, the matching hooks run in parallel. For permission decisions, the most restrictive result applies. One hook’s `deny` blocks the tool call. Because completion order is non-deterministic, write each hook to act independently rather than relying on another hook having run first. The example below registers three independent checks, each with an [omitted matcher](../07-Hooks/hooks.md#matcher-patterns). The hook names in it, such as `audit_logger` in Python or `auditLogger` in TypeScript, stand in for callbacks you define:
+When an event fires, the matching hooks run in parallel and can finish in any order, so write each hook to act independently. For permission decisions, the [most restrictive result](../07-Hooks/hooks.md#pretooluse-decision-control) applies. The example below registers three independent checks, each with an [omitted matcher](../07-Hooks/hooks.md#matcher-patterns). The hook names in it, such as `audit_logger` in Python or `auditLogger` in TypeScript, stand in for callbacks you define:
 
 Python
 
@@ -876,11 +876,11 @@ When a `Notification` event fires, the hook posts the notification’s `message`
 
 ### [](#hook-not-firing)Hook not firing
 
+If your callback doesn’t run, check the event name, the matcher, and the turn limit:
+
 - Verify the hook event name is correct and case-sensitive (`PreToolUse`, not `preToolUse`)
-- Check that your matcher pattern matches the tool name exactly
-- Ensure the hook is under the correct event type in `options.hooks`
-- For non-tool hooks that support matchers, like `Notification` and `SubagentStop`, matchers match against different fields, and `Stop` ignores matchers entirely (see [matcher patterns](../07-Hooks/hooks.md#matcher-patterns))
-- Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit
+- Check your matcher against the [value the event filters on](../07-Hooks/hooks.md#matcher-patterns), such as the tool name for `PreToolUse` or the agent type for `SubagentStop`
+- Check whether the agent hit the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit, because hooks may not fire then
 
 ### [](#matcher-not-filtering-as-expected)Matcher not filtering as expected
 
@@ -914,8 +914,9 @@ The first time a `Stop` or `SessionStart` callback times out in the main session
 
 ### [](#tool-blocked-unexpectedly)Tool blocked unexpectedly
 
-- Check all `PreToolUse` hooks for `permissionDecision: 'deny'` returns
-- Add logging to your hooks to see what `permissionDecisionReason` they’re returning
+If a tool call is blocked and you don’t know why, check what your hooks return and match:
+
+- Log the permission decision and reason that each `PreToolUse` hook returns, and look for `'deny'`
 - Verify matcher patterns aren’t too broad: an empty matcher matches all tools
 - If the tool result says a hook `returned updatedInput that failed schema validation` or `returned updatedInput that the tool refused`, fix that hook’s `updatedInput`. Include the unchanged `tool_input` fields, as in [Modify tool input](#modify-tool-input), because `updatedInput` replaces the whole input.
 

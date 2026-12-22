@@ -2,11 +2,13 @@
 title: "Cyber Verification Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604842-cyber-verification-program"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:26Z"
+fetched_at: "2026-12-22T06:29:29Z"
 tags: ["account"]
 ---
 
 # Cyber Verification Program
+
+Updated today
 
 
 This article explains what the Cyber Verification Program (CVP) is, who can join, how to apply, and how to turn on access after you're approved.
@@ -23,7 +25,7 @@ You don’t need CVP for everyday secure development. You can use our generally 
 
 You may need CVP if Claude blocks your security work, such as validating exploits or running authorized penetration tests. Claude Console (API) and Claude Enterprise organizations can apply for any tier. Pro, Max, Ultra, and Team plans are eligible for Defense Access. Individuals, such as independent researchers, open-source maintainers, and bug bounty hunters, can apply for Defense Access.
 
-Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
+Every tier includes Claude Mythos, Opus, and Sonnet models starting with Claude Mythos 5.2, Claude Mythos 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5. CVP adjusts the safeguards on these models based on your tier. Our **[Usage Policy](https://www.anthropic.com/legal/aup)** still applies in full.
 
 ## Access tiers
 
@@ -55,7 +57,7 @@ Defense Access suits most critical infrastructure operators. Operating critical 
 
 ## Data retention
 
-Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization had a data retention exemption for Claude Fable or Claude Mythos models made available to you before December 15, 2026, you can use CVP with legacy zero data retention (ZDR) for internal use. Talk to your account team for more information.
+Data retention is required for everyone enrolled in the program so that we can help monitor and mitigate cyber misuse. If your organization had a data retention exemption for Claude Fable or Claude Mythos models made available to you before December 15, 2026, you can use CVP with legacy zero data retention (ZDR) for internal use. Talk to your account team for more information. If your organization can use Claude Opus 5.6 with ZDR outside the program, that doesn't carry over to CVP on its own.
 
 Once Enterprise Frontier Safeguards (EFS) is generally available, eligible organizations can store data in cloud infrastructure they control. Companies can now apply for EFS using the **[form in the Verification Portal](https://portal.anthropic.com/programs/efs-application)**. Individuals can register their interest using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
 
@@ -105,7 +107,7 @@ You’ll complete identity verification (business verification for organizations
 
 **Red Team Access**
 
-Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
+Ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, no static or long-lived API keys, company-domain accounts, organization-controlled devices, outbound network controls, and background checks.
 
 Then, find the row that describes your situation, and prepare the relevant information. Matching a row doesn’t guarantee approval.
 
@@ -117,7 +119,7 @@ Then, find the row that describes your situation, and prepare the relevant infor
 
 We review every Specialized Access application in depth in collaboration with the US government. This tier is for organizations specifically focusing on red teaming systemically important infrastructure. Most critical infrastructure organizations working on defense do not need Specialized Access. To qualify, you'll need to show that you're authorized to test these types of systems and detail the activities you can't accomplish in the Red Team Access tier.
 
-If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, API keys replaced at least every seven days, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
+If you're applying for Specialized Access, ensure your organization can attest it has the following security controls in place: phishing-resistant MFA, no static or long-lived API keys, company-domain accounts, organization-controlled devices, outbound network controls, and background checks, plus single sign-on and managed devices with malware protection.
 
 #### Evidence that speeds up your review
 
@@ -167,15 +169,9 @@ If you use Claude Platform on AWS, Claude Platform on Google Cloud, Google Cloud
 
 3.  You'll be prompted to link your Cloud Service Provider account with a CLI command, to verify that you are an admin. You can link up to 10 GCP projects or AWS accounts.
 
-4.  Open **Programs** and choose “Cyber Verification Program” from the list of programs.
-
-5.  Click “Apply” and complete the application.
-
-6.  Accept the terms and submit.
-
 Then, follow these steps with your cloud provider account:
 
-1.  Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select “Link account,” and choose your provider.
+1.  Open **[Linked accounts](https://portal.anthropic.com/linked-accounts)**, select "Link account," and choose your provider.
 
 2.  Enter your account details and complete the setup step for your provider:
 
@@ -197,9 +193,9 @@ Then, follow these steps with your cloud provider account:
 
         2.  **Setup step:** Deploy a Claude model in Foundry first, then run the commands shown.
 
-3.  Select “I’ve granted access,” then “Verify.”
+3.  Select "I’ve granted access," then "Verify."
 
-4.  Choose “Cyber Verification Program,” and click “Apply" from the Programs page.
+4.  Choose "Cyber Verification Program," and click "Apply" from the Programs page. Complete the application, accept the terms, and submit.
 
 ### Apply through a third-party platform
 
@@ -207,7 +203,7 @@ Then, follow these steps with your cloud provider account:
 
 2.  Open the link, sign in to the Verification Portal or create an account, and confirm that you would like your account linked.
 
-3.  Choose “Cyber Verification Program,” and click “Apply” from the Programs page.
+3.  Choose "Cyber Verification Program," and click "Apply" from the Programs page.
 
 ### Apply for external use
 

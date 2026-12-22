@@ -45,7 +45,7 @@ For the full steps, see the **[Claude Platform Docs](../04-API-Reference/Other/m
 
 If you manage a Verified connector, people can create an account with you while they connect it to Claude. To link the connector and test sign-up, open your OAuth app in the Console and navigate to **Settings \> Connectors**.
 
-Learn more about **[letting people sign up from your connector](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector)**.
+Learn more about **[letting people sign up from your connector](../04-API-Reference/Other/manage-claude-oauth-apps-sign-in-from-your-connector.md)**.
 
 ## Plan for account changes
 
@@ -55,4 +55,4 @@ Learn more about **[letting people sign up from your connector](https://platform
 
 - You decide how to match and merge accounts. Only treat an email address as verified if Claude marks it as verified.
 
-To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](https://support.claude.com/en/articles/18467110)**.
+To bill customers' Claude usage to their own organization, learn more about **[offering linked billing in your platform](../17-Billing-Plans/offer-linked-billing-in-your-platform-claude-help-center.md)**.

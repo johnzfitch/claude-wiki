@@ -2,7 +2,7 @@
 title: "Manage your active sessions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13124001-managing-your-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:20Z"
+fetched_at: "2026-12-22T06:27:41Z"
 tags: ["claude-ai"]
 ---
 
@@ -31,7 +31,7 @@ Each active session displays the following information:
 
 3.  Scroll to the **Active sessions** section (called **Where you're logged in** in the updated Settings layout).
 
-Apps you allowed to keep access to your name and email address appear under **External apps you signed in to with Claude**, where you can unlink them. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
+Apps you allowed to keep access to your name and email address appear under **External apps you signed in to with Claude**, where you can unlink them. Learn more about **[using your Claude account to sign in to other apps](../21-Account-Support/use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
 
 ## Terminate a session
 

@@ -2,21 +2,15 @@
 title: "Model IDs and versioning - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
 category: "20-Models"
-fetched_at: "2026-12-14T06:30:32Z"
+fetched_at: "2026-12-22T06:27:23Z"
 tags: ["models"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+
 # Model IDs and versioning
 
-Copy page
-
-
-
 How Claude model IDs are structured and versioned, including the dateless format introduced with the Claude 4.6 generation and what it means for stability.
-
-Copy page
-
-
 
 Each Claude model ID identifies a pinned version of the model. When you use a model ID in an API request, the underlying model remains constant for the lifetime of that ID. This guarantee covers model IDs, not the convenience aliases that the Claude API accepts for some earlier models (see [Before the 4.6 generation](#before-the-4-6-generation)).
 
@@ -113,3 +107,5 @@ Occasionally, infrastructure updates produce minor differences in observable beh
 ## Current model IDs
 
 For the current model IDs on every platform, see [Models overview](about-claude-models-overview.md).
+
+[PreviousUpgrade between model versions](about-claude-models-migration-guide.md)[NextModel deprecations](about-claude-model-deprecations.md)

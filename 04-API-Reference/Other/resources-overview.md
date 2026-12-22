@@ -2,21 +2,19 @@
 title: "Model cards - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/resources/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:53Z"
+fetched_at: "2026-12-22T06:27:30Z"
 tags: ["api"]
 ---
 
 # Model cards
 
-Copy page
-
-
-
 Model cards with detailed documentation for Claude models.
 
-Copy page
+
 
-
+[Claude Opus 5.6 and Sonnet 5.6 System Card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
+
+Detailed documentation of Claude Opus 5.6 and Claude Sonnet 5.6.
 
 
 
@@ -38,7 +36,7 @@ Detailed documentation of Claude Sonnet 5.5.
 
 
 
-[Claude Opus 5.5 System Card](../../19-Reference/claude-opus-5-5-system-card.md)
+[Claude Opus 5.5 System Card](../../19-Reference/this-system-card-describes-claude-opus-5-5-the-latest-opus-class-large.md)
 
 Detailed documentation of Claude Opus 5.5.
 
@@ -149,3 +147,5 @@ Detailed documentation of Claude 3 models including the latest 3.5 addendum.
 [Claude 2 Model Card](https://www.anthropic.com/claude-2-model-card)
 
 Detailed documentation of Claude 2 models.
+
+[PreviousAPI credits for subscribers](../About/about-claude-api-credits-for-subscribers.md)[NextGlossary](../About/about-claude-glossary.md)

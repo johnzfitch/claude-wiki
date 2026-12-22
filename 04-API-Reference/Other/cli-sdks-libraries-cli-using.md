@@ -2,21 +2,15 @@
 title: "Using the CLI - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/using"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:33Z"
+fetched_at: "2026-12-22T06:27:45Z"
 tags: ["api", "cli"]
 ---
 
+2.  [CLI](cli-sdks-libraries-cli-quickstart.md)
+
 # Using the CLI
 
-Copy page
-
-
-
 Command structure, output formats, GJSON transforms, request bodies, and debugging for the ant CLI.
-
-Copy page
-
-
 
 This page covers the `ant` CLI’s input and output mechanics that apply across every endpoint. To install and authenticate, see the [CLI quickstart](cli-sdks-libraries-cli-quickstart.md). To chain commands and version-control resources, see [CLI scripting and automation](cli-sdks-libraries-cli-scripting.md).
 
@@ -36,7 +30,7 @@ Resources in beta (including agents, sessions, deployments, and environments) li
 
 ```python
 ant models list
-ant messages create --model claude-opus-5-5 --max-tokens 1024 ...
+ant messages create --model claude-opus-5-6 --max-tokens 1024 ...
 ant beta:agents retrieve --agent-id agent_01...
 ant beta:sessions:events list --session-id session_01...
 ```
@@ -67,7 +61,7 @@ ant beta:sessions:events list --session-id session_01...
 Commands that create or modify resources default to `auto`. List and retrieve commands default to the [interactive explorer](#interactive-explorer) when writing to a terminal, and to indented JSON when piped. Override either default with `--format`:
 
 ```python
-ant models retrieve --model-id claude-opus-5-5 --format yaml
+ant models retrieve --model-id claude-opus-5-6 --format yaml
 ```
 
 
@@ -78,7 +72,7 @@ Output
 
 ```python
 type: model
-id: claude-opus-5-5
+id: claude-opus-5-6
 ...
 ```
 
@@ -109,9 +103,9 @@ Output
 
 
 ```python
-{"id": "agent_011CYm1BLqPX...", "name": "Docs CLI Test Agent", "model": "claude-opus-5-5"}
-{"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-5"}
-{"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-5"}
+{"id": "agent_011CYm1BLqPX...", "name": "Docs CLI Test Agent", "model": "claude-opus-5-6"}
+{"id": "agent_011CYkVwfaEt...", "name": "Coffee Making Assistant", "model": "claude-opus-5-6"}
+{"id": "agent_011CYixHhtUP...", "name": "Coding Assistant", "model": "claude-opus-5-6"}
 ```
 
 What happens when the expression matches nothing depends on what it runs against:
@@ -126,7 +120,7 @@ To capture a single field as an unquoted string (for example, the ID of a newly 
 ```python
 AGENT_ID=$(ant beta:agents create \
   --name "My Agent" \
-  --model '{id: claude-opus-5-5}' \
+  --model '{id: claude-opus-5-6}' \
   --transform id --raw-output)
 ```
 
@@ -138,7 +132,7 @@ AGENT_ID=$(ant beta:agents create \
 
 ## Passing request bodies
 
-The right input mechanism depends on the shape of the data: use **flags** for scalar fields and short structured values, pipe a **stdin** document for nested or multiline bodies, and use **`@file` references** to pull file contents into any string or binary field.
+The right input mechanism depends on the shape of the data. Use **flags** for scalar fields and short structured values. Pass a **stdin** document for nested or multiline bodies. Use **`@file` references** to pull file contents into string or binary fields.
 
 ### Flags
 
@@ -158,7 +152,7 @@ Repeatable flags build arrays. Each `--tool` or `--event` appends one element:
 ```python
 ant beta:agents create \
   --name "Research Agent" \
-  --model '{id: claude-opus-5-5}' \
+  --model '{id: claude-opus-5-6}' \
   --tool '{type: agent_toolset_20260401}' \
   --tool '{type: custom, name: search_docs, description: Search the documentation, input_schema: {type: object, properties: {query: {type: string}}}}'
 ```
@@ -167,21 +161,12 @@ ant beta:agents create \
 
 ### Stdin
 
-Pipe a JSON or YAML document to stdin to supply the full request body. The CLI sends every field of the document, including nested fields that no flag matches. It merges the document’s fields with your flags, and flags take precedence. In this example, `version` is the optimistic-locking token that an earlier `retrieve` returned:
-
-```python
-echo '{"description": "Updated test agent.", "version": 1}' | \
-  ant beta:agents update --agent-id agent_011CYm1BLqPXpQRk5khsSXrs
-```
-
-
-
-Heredocs work the same way and are convenient for multiline YAML. Quote the delimiter (as in `<<'YAML'`) to disable variable expansion inside the body.
+To supply the full request body, pass a JSON or YAML document on stdin. The CLI sends every field of the document, including nested fields that no flag matches. It merges the document’s fields with your flags, and flags take precedence. A heredoc is convenient for multiline YAML. Quote the delimiter (as in `<<'YAML'`) to disable variable expansion inside the body.
 
 ```python
 ant beta:agents create <<'YAML'
 name: Research Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 system: |
   You are a research assistant. Cite sources for every claim.
 tools:
@@ -190,6 +175,8 @@ YAML
 ```
 
 
+
+If another command produces the document, save it to a file, then redirect the file, as in `< body.json`. Don’t pipe it. If the document arrives too late, the CLI can send the request without it and give no warning.
 
 The CLI expands [file references](#file-references), such as `@./notes.txt`, in a stdin document: it reads the files that the document names and sends their contents in the request.
 
@@ -211,7 +198,7 @@ To inline a file’s contents into a string-valued field of a stdin document, pr
 
 ```python
 ant beta:agents create \
-  --name "Researcher" --model '{id: claude-opus-5-5}' <<'YAML'
+  --name "Researcher" --model '{id: claude-opus-5-6}' <<'YAML'
 system: "@./prompts/researcher.txt"
 YAML
 ```
@@ -222,7 +209,7 @@ Structured flag values work the same way. To send a PDF to the Messages API:
 
 ```python
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: [
     {type: document, source: {type: base64, media_type: application/pdf, data: "@./scan.pdf"}},
@@ -306,3 +293,5 @@ Endpoint-specific parameters, request fields, and response schemas
 [CLI authentication options](cli-sdks-libraries-cli-authentication.md)
 
 API keys, headless hosts, multiple workspaces, and named profiles
+
+[PreviousAuthentication options](cli-sdks-libraries-cli-authentication.md)[NextScripting and automation](cli-sdks-libraries-cli-scripting.md)

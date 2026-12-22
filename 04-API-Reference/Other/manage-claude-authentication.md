@@ -2,21 +2,13 @@
 title: "Authentication - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/authentication"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:53Z"
+fetched_at: "2026-12-22T06:27:11Z"
 tags: ["api", "authentication", "cli"]
 ---
 
 # Authentication
 
-Copy page
-
-
-
 Choose how your code authenticates to call Claude: CLI sign-in, Workload Identity Federation, App Attest, or a Developer API key.
-
-Copy page
-
-
 
 Every request to the Claude API carries a credential, which tells the API who is calling, such as you or a service account in your organization. This page helps you choose the credential your code uses to call Claude, for example to send a message. The methods on this page are for accounts and organizations in the Claude Console (`platform.claude.com`).
 
@@ -26,11 +18,15 @@ To manage an organization instead, such as inviting members or reading usage, se
 
 Choose by where your code runs:
 
+
+
 [CLI sign-in](#sign-in-with-the-cli)
 
 On your own computer, as you work
 
 Scoped to one workspace, as you
+
+
 
 [Workload Identity Federation](manage-claude-workload-identity-federation.md)
 
@@ -38,11 +34,15 @@ In CI or on a server or cluster with an identity provider
 
 Scoped to one workspace, as a service account
 
+
+
 [App Attest](manage-claude-app-attest.md)
 
 In an iOS or macOS app
 
 Reaches Messages and token counting in one workspace
+
+
 
 [Developer API key](manage-claude-api-keys.md)
 
@@ -72,9 +72,17 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
 
     ### Install the CLI
 
-    Homebrew (macOS)
-    curl (Linux/WSL)
-    go install
+    curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
+    Homebrew (macOS)Homebrew (macOS)
+    go installgo install
+
+    curl (macOS, Linux, WSL)
+
+    ``` shiki
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+
+    
 
     Homebrew (macOS)
 
@@ -83,25 +91,6 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
     ```
 
     
-
-    curl (Linux/WSL)
-
-    For Linux environments, download the release binary directly.
-
-    ``` shiki
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
     go install
 
@@ -121,7 +110,7 @@ On your own computer, you can sign in with the `ant` CLI instead of creating a k
 
     
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 2.  2
 
@@ -198,11 +187,13 @@ A request sent directly from a browser is a cross-origin (CORS) request. The API
 
 Some organization and workspace settings block browser requests, even with that header. These settings include the following:
 
-- [Zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope)
-- A [customer-managed encryption key](manage-claude-cmek.md) attached to a workspace
+- [Legacy zero data retention (Legacy ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope)
+- [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness)
 
 No Claude Console setting overrides the block. For a blocked request, the API returns a 401 `authentication_error`, even though the credential is valid. The error’s message begins `CORS requests are not allowed for this Organization`.
 
 Both the `anthropic-dangerous-direct-browser-access` header rule and the block apply only to requests that include an `Origin` header. Browsers add that header, and server-side HTTP clients normally don’t.
 
 If your back end passes on requests that start in a browser, have it create a new request to the Claude API. A request forwarded as it is keeps the browser’s `Origin` header, so the API treats it as a request from a browser.
+
+[PreviousIntroduction](home.md)[NextApp Attest](manage-claude-app-attest.md)

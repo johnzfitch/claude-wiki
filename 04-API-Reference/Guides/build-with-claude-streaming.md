@@ -2,29 +2,32 @@
 title: "Streaming messages - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/streaming"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:52Z"
+fetched_at: "2026-12-22T06:28:04Z"
 tags: ["api", "sdk"]
 ---
 
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+
 # Streaming messages
-
-Copy page
-
-
 
 Stream Messages API responses incrementally with server-sent events, including text, tool use, and thinking deltas.
 
-Copy page
+Your order shipped Monday and will 
 
-
+`text_delta " will"`
 
-Message streaming
+`text_delta " and"`
 
-- Feature of [Messages API](build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 When creating a Message, you can set `"stream": true` to incrementally stream the response using [server-sent events](https://developer.mozilla.org/en-US/Web/API/Server-sent%5Fevents/Using%5Fserver-sent%5Fevents) (SSE).
 
@@ -48,6 +51,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -58,7 +63,7 @@ client = anthropic.Anthropic()
 with client.messages.stream(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
@@ -84,6 +89,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -94,7 +101,7 @@ client = anthropic.Anthropic()
 with client.messages.stream(
     max_tokens=128000,
     messages=[{"role": "user", "content": "Write a detailed analysis..."}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 ) as stream:
     message = stream.get_final_message()
 
@@ -103,7 +110,7 @@ for block in message.content:
         print(block.text)
 ```
 
-The `.stream()` call keeps the HTTP connection alive with server-sent events, and then the SDK’s message-accumulation helper, `stream.get_final_message()`, collects all events into the complete `Message` object.
+With the SDK, the `.stream()` call keeps the HTTP connection alive with server-sent events. The SDK’s message-accumulation helper, `stream.get_final_message()`, then collects all events into the complete `Message` object.
 
 ## Event types
 
@@ -111,8 +118,8 @@ Each server-sent event includes a named event type and associated JSON data. Eac
 
 Each stream uses the following event flow:
 
-1.  `message_start`: contains a `Message` object with empty `content`. Under the [`thinking-binding-controls-2026-08-01`](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) beta header, this `Message` object also carries the `input_transformations` array. After a mid-stream [server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback), the final `message_delta` event carries the array again with the serving model’s entries.
-2.  A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event. Each content block has an `index` that corresponds to its index in the final Message `content` array. Some blocks arrive whole, with no deltas: `redacted_thinking` blocks, server tool results such as `web_search_tool_result`, and the `fallback` block at each model boundary of a [server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback).
+1.  `message_start`: contains a `Message` object with empty `content`. Under the [`thinking-binding-controls-2026-08-01`](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) beta header, this `Message` object also carries the `input_transformations` array. After a mid-stream [server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md), the final `message_delta` event carries the array again with the serving model’s entries.
+2.  A series of content blocks, each of which has a `content_block_start`, any number of `content_block_delta` events, and a `content_block_stop` event. Each content block has an `index` that corresponds to its index in the final Message `content` array. Some blocks arrive whole, with no deltas: `redacted_thinking` blocks (unless you [ask for token estimates](build-with-claude-thinking-reference-blocks.md#showing-progress)), server tool results such as `web_search_tool_result`, and the `fallback` block at each model boundary of a [server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md).
 3.  One or more `message_delta` events, indicating top-level changes to the final `Message` object.
 4.  A final `message_stop` event.
 
@@ -179,15 +186,11 @@ data: {"type": "content_block_delta","index": 1,"delta": {"type": "input_json_de
 
 By default, the API buffers each key and value in `input` until it is complete. With tools, there might be delays between streaming events while the model generates a value. Once the API has a complete `input` key and value, it emits them as multiple `content_block_delta` events with chunked partial JSON.
 
+On [models later than Claude 5.5](build-with-claude-structured-outputs-later-models.md), the input of a [strict tool call](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md#streaming-strict-tool-calls) might arrive all at once at the end of the call. The `tool_use` block can also stay open, with no `content_block_stop` event. No block follows an open block. Run tool calls only when the stop reason is `tool_use`.
+
 ### Thinking delta
 
-When using [thinking with streaming enabled](build-with-claude-thinking.md#streaming-thinking), you’ll receive thinking content through `thinking_delta` events. These deltas correspond to the `thinking` field of the `thinking` content blocks.
-
-For thinking content, a special `signature_delta` event is sent just before the `content_block_stop` event. This signature is used to verify the integrity of the thinking block.
-
-When `display: "omitted"` is set on the thinking configuration, no thinking text is streamed. The thinking block opens, receives a `thinking_delta` with an empty `thinking` string and then a single `signature_delta`, and closes. With `display: "updates"` (beta), reasoning blocks stream the same way, and only the [progress updates](build-with-claude-thinking.md#progress-updates) that some models write between tool calls stream `thinking_delta` events that carry text. See [Controlling thinking display](build-with-claude-thinking.md#controlling-thinking-display).
-
-A typical thinking delta looks like:
+When you [stream a response with thinking](build-with-claude-thinking-reference-blocks.md#streaming), `thinking_delta` events carry the text of each thinking block’s `thinking` field:
 
 Thinking delta
 
@@ -198,7 +201,7 @@ event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
 ```
 
-The signature delta looks like:
+Just before `content_block_stop`, a `signature_delta` event carries the signature that the API uses to verify the block’s integrity:
 
 Signature delta
 
@@ -208,6 +211,15 @@ Signature delta
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
 ```
+
+The [thinking display setting](build-with-claude-thinking-reference-configuration.md#display-values) determines what text the thinking deltas carry:
+
+- `"omitted"`: No text. This is the default on Claude 4.7 and later models and Claude Mythos Preview.
+- `"summarized"`: A summary of Claude’s reasoning. Depending on the model, it streams while Claude thinks or [arrives after the reasoning ends](build-with-claude-thinking-reference-blocks.md#summaries-that-dont-stream).
+- `"updates"` (beta): Only the [progress updates](build-with-claude-thinking-progress-updates.md) that some models write between tool calls.
+- `"titles"` (beta): Short [thinking titles](build-with-claude-thinking-titles.md) that say what Claude is working on, at most one in each delta.
+
+With `"omitted"` or `"updates"`, a thinking block that holds reasoning still streams at least one `thinking_delta` with an empty `thinking` string, then its signature. A block that has text can also start with empty deltas.
 
 ## Full HTTP stream response
 
@@ -245,6 +257,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -253,7 +269,7 @@ Python
 client = anthropic.Anthropic()
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     messages=[{"role": "user", "content": "Hello"}],
     max_tokens=256,
 ) as stream:
@@ -267,7 +283,7 @@ Response
 
 ```python
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
+data: {"type": "message_start", "message": {"id": "msg_1nZdL29xx5MUA1yADyHTEsnR8uuvGzszyY", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null, "usage": {"input_tokens": 25, "output_tokens": 1}}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
@@ -316,6 +332,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -443,7 +463,7 @@ data: {"type":"message_stop"}
 
 ### Streaming request with thinking
 
-This request enables thinking with streaming. The `display: "summarized"` setting streams a condensed summary of Claude’s reasoning rather than the full chain of thought.
+This request streams a response with [adaptive thinking](build-with-claude-thinking-adaptive.md). It sets `display: "summarized"` to get a summary of Claude’s reasoning, which [many models omit by default](build-with-claude-thinking-reference-configuration.md#display-defaults-by-model).
 
 cURL
 
@@ -463,6 +483,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -471,13 +495,13 @@ Python
 client = anthropic.Anthropic()
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=20000,
     thinking={"type": "adaptive", "display": "summarized"},
     messages=[
         {
             "role": "user",
-            "content": "What is the greatest common divisor of 1071 and 462?",
+            "content": "Plan a no-downtime move of a 2 TB orders table.",
         }
     ],
 ) as stream:
@@ -491,28 +515,21 @@ with client.messages.stream(
                     print(delta.text, end="", flush=True)
 ```
 
+Claude determines whether to think. When it thinks, the thinking block streams before the text, as in this shortened response:
+
 Response
 
 
 
 ```python
 event: message_start
-data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-5", "stop_reason": null, "stop_sequence": null}}
+data: {"type": "message_start", "message": {"id": "msg_01...", "type": "message", "role": "assistant", "content": [], "model": "claude-opus-5-6", "stop_reason": null, "stop_sequence": null}}
 
 event: content_block_start
 data: {"type": "content_block_start", "index": 0, "content_block": {"type": "thinking", "thinking": "", "signature": ""}}
 
 event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to find the GCD of 1071 and 462 using the Euclidean algorithm.\n\n1071 = 2 × 462 + 147"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n462 = 3 × 147 + 21"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\n147 = 7 × 21 + 0"}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "\nThe remainder is 0, so GCD(1071, 462) = 21."}}
+data: {"type": "content_block_delta", "index": 0, "delta": {"type": "thinking_delta", "thinking": "I need to plan a zero-downtime move of the 2TB orders table, but the database and target aren't specified. I'll state my assumptions and lay out a plan with branches for the likely cases."}}
 
 event: content_block_delta
 data: {"type": "content_block_delta", "index": 0, "delta": {"type": "signature_delta", "signature": "EqQBCgIYAhIM1gbcDa9GJwZA2b3hGgxBdjrkzLoky3dl1pkiMOYds..."}}
@@ -524,7 +541,7 @@ event: content_block_start
 data: {"type": "content_block_start", "index": 1, "content_block": {"type": "text", "text": ""}}
 
 event: content_block_delta
-data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "The greatest common divisor of 1071 and 462 is **21**."}}
+data: {"type": "content_block_delta", "index": 1, "delta": {"type": "text_delta", "text": "# No-downtime move of a 2 TB orders table\n\nI'm assuming Postgres or MySQL..."}}
 
 event: content_block_stop
 data: {"type": "content_block_stop", "index": 1}
@@ -535,6 +552,8 @@ data: {"type": "message_delta", "delta": {"stop_reason": "end_turn", "stop_seque
 event: message_stop
 data: {"type": "message_stop"}
 ```
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, the summary [arrives after the reasoning ends](build-with-claude-thinking-reference-blocks.md#summaries-that-dont-stream), so expect a pause before it. Any `thinking_delta` events during the pause are empty.
 
 ### Streaming request with web search tool use
 
@@ -558,6 +577,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -566,7 +589,7 @@ Python
 client = anthropic.Anthropic()
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 5}],
     messages=[
@@ -583,7 +606,7 @@ Response
 
 ```python
 event: message_start
-data: {"type":"message_start","message":{"id":"msg_01G...","type":"message","role":"assistant","model":"claude-opus-5-5","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":2679,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":3}}}
+data: {"type":"message_start","message":{"id":"msg_01G...","type":"message","role":"assistant","model":"claude-opus-5-6","content":[],"stop_reason":null,"stop_sequence":null,"usage":{"input_tokens":2679,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":3}}}
 
 event: content_block_start
 data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
@@ -695,6 +718,8 @@ For Claude 4.6 and later models, the same capture-and-resume strategy applies, b
 1.  **Use SDK features:** Rely on the SDK’s built-in message accumulation and error handling capabilities.
 2.  **Handle content types:** Be aware that messages can contain multiple content blocks (`text`, `tool_use`, `thinking`). Tool use and thinking blocks cannot be partially recovered. You can resume streaming from the most recent text block.
 
+If a stream with [structured outputs](build-with-claude-structured-outputs-later-models.md#streaming-structured-outputs) or strict tools is interrupted on a model later than Claude 5.5, don’t continue from the partial output. Discard it and send the request again.
+
 ## Next steps
 
 
@@ -723,35 +748,32 @@ Process large volumes of requests asynchronously when you don’t need real-time
 
 ## Availability
 
-Message streaming
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Amazon Bedrock’s `bedrock-runtime` endpoint does not stream plain server-sent events.
@@ -759,31 +781,33 @@ Amazon Bedrock’s `bedrock-runtime` endpoint does not stream plain server-sent 
 Claude Platform on AWS
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousUsing the Messages API](build-with-claude-working-with-messages.md)[NextStop reasons](build-with-claude-handling-stop-reasons.md)

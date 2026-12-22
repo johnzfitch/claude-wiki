@@ -2,21 +2,16 @@
 title: "Use WIF with Okta - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/okta"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:40Z"
+fetched_at: "2026-12-22T06:28:49Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with Okta
 
-Copy page
-
-
-
 Federate Okta service application identities to the Claude API with Workload Identity Federation.
-
-Copy page
-
-
 
 Okta can act as a workload identity provider by issuing OIDC access tokens to a **service application** through the OAuth 2.0 `client_credentials` grant. Your workload authenticates to Okta (typically with `private_key_jwt`, so you store no shared secret) and receives a signed JSON Web Token (JWT). It then exchanges that JWT with Anthropic for a short-lived access token.
 
@@ -112,6 +107,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -149,7 +148,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -179,3 +178,5 @@ Lock the rule’s `match` block to the narrowest scope that fits your use case:
 
 - Review the [WIF reference](manage-claude-wif-reference.md) for the full credential resolution order and profile configuration.
 - See [Rule matching semantics](manage-claude-wif-reference.md#rule-matching-semantics) to match on custom Okta claims with CEL expressions.
+
+[PreviousSPIFFE](manage-claude-wif-providers-spiffe.md)[NextDeveloper API keys](manage-claude-api-keys.md)

@@ -2,7 +2,7 @@
 title: "Understanding your Pro, Max, or Ultra plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:27:37Z"
+fetched_at: "2026-12-22T06:29:31Z"
 tags: ["billing"]
 ---
 
@@ -45,7 +45,7 @@ You can also open any invoice from your account:
 
 **Credits.** For some mid-cycle plan changes, the cost of one cycle of the new plan is less than the remaining value of the current cycle of the old plan. In this case, any excess value from your old plan will be stored as a credit on your account, and will be used automatically to pay towards future invoices.
 
-**Tax.** Tax is calculated from your billing address, which is taken from your payment method’s address. Learn more about **[your billing address and tax calculation](understanding-your-billing-address-and-tax-calculation-claude-help-center.md)**.
+**Tax.** Tax is calculated from your billing address, which is taken from your payment method’s address. Learn more about **[your billing address and tax calculation](https://support.claude.com/en/articles/12997130)**.
 
 **Applied balance.** An "Applied balance" line means a credit already on your account was used to pay part or all of the invoice. It's not a new charge and not a discount on that invoice.
 
@@ -56,7 +56,7 @@ You can also open any invoice from your account:
 
 The name and address on an invoice come from your payment method at the time the invoice was issued. To show a different name, such as a company name, check "Use a different name on invoices" when you add or update your payment method in **[Settings \> Billing](https://claude.ai/settings/billing)**.
 
-You can also add a tax or VAT ID. Learn more about **[adding a tax or VAT ID to your paid Claude account](https://support.claude.com/en/articles/9889408)**.
+You can also add a tax or VAT ID. Learn more about **[adding a tax or VAT ID to your paid Claude account](add-or-update-your-paid-claude-accounts-tax-or-vat-id-claude-help-center.md)**.
 
 For help updating your payment method or other billing details, see **[Paid plan billing FAQs](https://support.claude.com/en/articles/8325618)**.
 

@@ -2,21 +2,19 @@
 title: "Reduce hallucinations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-14T06:31:55Z"
+fetched_at: "2026-12-22T06:29:09Z"
 tags: ["api"]
 ---
 
 # Reduce hallucinations
 
-Copy page
-
-
-
 Minimize hallucinations in Claude’s outputs by allowing uncertainty, grounding responses in direct quotes, and verifying claims with citations.
 
-Copy page
+What’s the refund window?
 
-
+30 days, with the receipt **1**
+
+returns-policy.txt1
 
 Even the most advanced language models, such as Claude, can sometimes generate text that is factually incorrect or inconsistent with the given context. This phenomenon, known as “hallucination,” can undermine the reliability of your AI-driven solutions. This guide explores techniques to minimize hallucinations and ensure Claude’s outputs are accurate and trustworthy.
 
@@ -91,3 +89,5 @@ After drafting, review each claim in your press release. For each claim, find a 
 
 
 Remember, although these techniques significantly reduce hallucinations, they don’t eliminate them entirely. Always validate critical information, especially for high-stakes decisions.
+
+[PreviousReducing latency](test-and-evaluate-strengthen-guardrails-reduce-latency.md)[NextIncrease output consistency](test-and-evaluate-strengthen-guardrails-increase-consistency.md)

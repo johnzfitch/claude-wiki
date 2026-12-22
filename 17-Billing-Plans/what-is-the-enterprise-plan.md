@@ -2,7 +2,7 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:28:11Z"
+fetched_at: "2026-12-22T06:28:46Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["billing", "claude-code", "enterprise"]
 
 The **[Enterprise plan](../18-Industry-UseCases/enterprise.md)** is designed for organizations that need advanced security, compliance controls, and scalable AI across their teams. It includes everything in the **[Team plan](what-is-the-team-plan.md)**, plus additional security and compliance features. Enterprise plan pricing works differently than Team plans: the seat fee covers access only, and all usage is billed separately at API rates.
 
-For more information on Enterprise plan pricing, refer to **[our pricing page](../18-Industry-UseCases/enterprise.md)**.
+For more information on Enterprise plan pricing, refer to **[our pricing page](pricing-enterprise.md)**.
 
 Enterprise plans are available two ways:
 
@@ -149,6 +149,6 @@ For details on how seat management works on your current plan, see **[Purchase a
 
 Some Enterprise organizations are on older seat-based plans that use **Standard** and **Premium** seats with per-seat usage limits, rather than the usage-based model described above. If you see "Standard" and "Premium" seats when you navigate to **[Organization settings \> Members](https://claude.ai/admin-settings/members)**, this section applies to you.
 
-Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
+Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
 
 If you're interested in migrating to the current usage-based model, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.

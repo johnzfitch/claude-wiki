@@ -35,13 +35,13 @@ You register one OAuth app, and both your connector and your product use it. A s
 3.  The user approves the request, and the browser returns to your server.
 4.  Your app receives a signed ID token with those details.
 
-For a sign-in that asks only for those details, the user [doesn’t need a Claude organization](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims#scopes) unless the app is limited to your organization. Approving the sign-in doesn’t let your app use Claude on the user’s behalf or bill them.
+For a sign-in that asks only for those details, the user [doesn’t need a Claude organization](manage-claude-oauth-apps-sign-in-with-claude-scopes-tokens-and-claims.md#scopes) unless the app is limited to your organization. Approving the sign-in doesn’t let your app use Claude on the user’s behalf or bill them.
 
 Signing in with Claude uses [Claude Platform OAuth](manage-claude-oauth-apps-overview.md). Each sign-in is an OpenID Connect (OIDC) authorization code flow with Proof Key for Code Exchange (PKCE), and Anthropic is the OpenID provider.
 
 
 
-[Set up your sign-in app](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup)
+[Set up your sign-in app](manage-claude-oauth-apps-sign-in-with-claude-setup.md)
 
 Register your product as an OAuth app and get its client ID
 
@@ -49,34 +49,34 @@ Register your product as an OAuth app and get its client ID
 
 When someone adds your connector from its listing or from a suggestion in a chat, a dialog box in Claude offers **Continue with Claude**. Your connector’s authorization server, which handles its login, then signs the person in with Claude and creates their account. They return to Claude with the connector connected.
 
-The dialog box stays off for your listing until you [ask Anthropic to turn it on](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#turn-on-the-dialog-box).
+The dialog box stays off for your listing until you [ask Anthropic to turn it on](manage-claude-oauth-apps-sign-in-from-your-connector-test.md#turn-on-the-dialog-box).
 
-For the benefits and what your users see, read [Add Claude as a sign-in option for your connector](https://claude.com/docs/connectors/building/sign-in-with-claude). To build the flow, follow [Let people sign up from your connector](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector).
+For the benefits and what your users see, read [Add Claude as a sign-in option for your connector](https://claude.com/docs/connectors/building/sign-in-with-claude). To build the flow, follow [Let people sign up from your connector](manage-claude-oauth-apps-sign-in-from-your-connector.md).
 
 ## Let people sign in from your product
 
-Add a [Claude sign-in button](manage-claude-oauth-apps-buttons.md#sign-in-with-claude) to your login page. For each click, your app sends the user to Claude, exchanges the returned code for an ID token, and finds or creates their account. For the steps and code samples, follow [How to sign users in](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-flow).
+Add a [Claude sign-in button](manage-claude-oauth-apps-buttons.md#sign-in-with-claude) to your login page. For each click, your app sends the user to Claude, exchanges the returned code for an ID token, and finds or creates their account. For the steps and code samples, follow [How to sign users in](manage-claude-oauth-apps-sign-in-with-claude-flow.md).
 
-To get new ID tokens later, such as to check that the user’s access hasn’t ended, ask for [offline access](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-flow#refresh-token). A sign-in with offline access makes a [sign-in connection](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-connections), which you or the user can end.
+To get new ID tokens later, such as to check that the user’s access hasn’t ended, ask for [offline access](manage-claude-oauth-apps-sign-in-with-claude-flow.md#refresh-token). A sign-in with offline access makes a [sign-in connection](manage-claude-oauth-apps-sign-in-with-claude-connections.md), which you or the user can end.
 
 ## Open your app to any Claude user
 
-A new app starts in testing, where only its test users can sign in. To let other people sign in, you publish the app and Anthropic reviews it. See [Publish the app for review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup#publish-the-app).
+A new app starts in testing, where only its test users can sign in. To let other people sign in, you publish the app and Anthropic reviews it. See [Publish the app for review](manage-claude-oauth-apps-sign-in-with-claude-setup.md#publish-the-app).
 
 ## Considerations
 
 Check these points before you build:
 
-- **Your organization:** You need a Claude Console organization on the first-party Claude API (`api.anthropic.com`). See the [setup requirements](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup#prerequisites).
-- **Your users:** Some people in Claude Enterprise organizations [can’t sign in with Claude](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims#errors), even if they signed up that way earlier. Give every account another way to log in.
-- **Your connector’s reach:** Some people [never see the dialog box](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#when-claude-doesnt-send-the-parameter), such as members of Claude Enterprise organizations and people on the Claude mobile apps.
-- **Your apps:** If a desktop, mobile, or CLI app [waits for the sign-in’s result](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-flow#if-an-app-starts-the-sign-in), don’t let it get the result from your back end, such as by polling. Someone else could sign in as your user.
+- **Your organization:** You need a Claude Console organization on the first-party Claude API (`api.anthropic.com`). See the [setup requirements](manage-claude-oauth-apps-sign-in-with-claude-setup.md#prerequisites).
+- **Your users:** Some people in Claude Enterprise organizations [can’t sign in with Claude](manage-claude-oauth-apps-sign-in-with-claude-scopes-tokens-and-claims.md#errors), even if they signed up that way earlier. Give every account another way to log in.
+- **Your connector’s reach:** Some people [never see the dialog box](manage-claude-oauth-apps-sign-in-from-your-connector-test.md#when-claude-doesnt-send-the-parameter), such as members of Claude Enterprise organizations and people on the Claude mobile apps.
+- **Your apps:** If a desktop, mobile, or CLI app [waits for the sign-in’s result](manage-claude-oauth-apps-sign-in-with-claude-flow.md#if-an-app-starts-the-sign-in), don’t let it get the result from your back end, such as by polling. Someone else could sign in as your user.
 
 ## Reference
 
 
 
-[Sign-in scopes, tokens, and claims](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-scopes-tokens-and-claims)
+[Sign-in scopes, tokens, and claims](manage-claude-oauth-apps-sign-in-with-claude-scopes-tokens-and-claims.md)
 
 The values that sign-in requests and ID tokens use
 
@@ -86,4 +86,4 @@ The values that sign-in requests and ID tokens use
 
 Endpoints, client authentication, and errors
 
-[PreviousLinked billing errors](manage-claude-oauth-apps-linked-billing-errors.md)[NextSetup](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup)
+[PreviousLinked billing errors](manage-claude-oauth-apps-linked-billing-errors.md)[NextSetup](manage-claude-oauth-apps-sign-in-with-claude-setup.md)

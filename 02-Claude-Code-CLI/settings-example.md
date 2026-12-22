@@ -2,8 +2,8 @@
 title: "Example settings files - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-example"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-12T06:21:04Z"
-last_modified: "Sat, 12 Dec 2026 04:36:18 GMT"
+fetched_at: "2026-12-22T06:28:06Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -259,8 +259,9 @@ A `managed-settings.json` file that shows the shape of the managed keys, with on
 
 - `forceLoginMethod` and `forceLoginOrgUUID` pin the login method and organization
 - `availableModels` and `enforceAvailableModels` restrict which models sessions can use
-- `permissions.deny` denies two file reads and `curl` commands [as Claude writes them](permissions.md#bash-rule-limits), and `disableBypassPermissionsMode` removes the bypass permission mode
-- [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly) and [`allowManagedMcpServersOnly`](settings-reference.md#allowmanagedmcpserversonly) make the managed permission and MCP allowlists the only ones that apply
+- `permissions.deny` lists two [file read rules](permissions.md#read-and-edit) and denies `curl` commands [as Claude writes them](permissions.md#bash-rule-limits)
+- `disableBypassPermissionsMode` removes the bypass permission mode
+- The [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly) key limits which permission rules from developers’ settings apply, and [`allowManagedMcpServersOnly`](settings-reference.md#allowmanagedmcpserversonly) makes the managed MCP allowlist the only one that applies
 - `allowedMcpServers` pins the MCP server by URL
 - `strictKnownMarketplaces` allows one plugin marketplace
 - `sandbox` sandboxes commands with a fixed network allowlist and no unsandboxed retry. Its `failIfUnavailable` key [stops Claude Code from starting where the sandbox can’t run](sandbox-admin-config.md#enforce-sandboxing-with-managed-settings), except in an Anthropic-hosted environment
@@ -357,7 +358,7 @@ managed-settings.json
     // Remove the bypass-permissions mode from every session
     "disableBypassPermissionsMode": "disable"
   },
-  // Ignore permission rules from user, project, and local settings
+  // Limit which permission rules from user, project, and local settings apply
   "allowManagedPermissionRulesOnly": true,
   // Only the GitHub MCP server, matched by URL rather than by name, since a user can
   // name any server "github". User-added servers that don't match don't load, including

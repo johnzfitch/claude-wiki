@@ -1,8 +1,8 @@
 ---
 title: "Prompt engineering overview - Claude Platform Docs"
-source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-14T06:30:46Z"
+fetched_at: "2026-11-28T06:36:02Z"
 tags: ["prompting"]
 ---
 

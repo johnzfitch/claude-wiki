@@ -2,33 +2,30 @@
 title: "Create Session - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/beta/sessions/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:30:20Z"
+fetched_at: "2026-12-22T06:27:52Z"
 tags: ["api"]
 ---
 
-Claude PlatformAmazon BedrockClaude Platform
-
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-
-1.  [API reference](http.md)
-2.  [Beta](platform-claude-com-http-beta.md)
+2.  [Managed Agents](https://platform.claude.com/docs/en/api/http/beta/agents)
 3.  [Sessions](https://platform.claude.com/docs/en/api/http/beta/sessions)
 
 # Create Session
 
-Copy page
-
-
-
-API version 2026-10-21
-
-Claude PlatformAmazon BedrockClaude Platform
-
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-
 POST/v1/sessions
 
 Requires `anthropic-beta: ``managed-agents-2026-04-01`. Learn [how to send beta headers](beta-headers.md).
+
+Cloud platform
+
+Cloud platform: Claude Platform
+
+API version
+
+API version: Latest
+
+Language
+
+Language: cURL
 
 ##### Headers
 
@@ -264,93 +261,21 @@ string
 
 
 
+"mcp-client-2026-11-21"
+
+
+
 "platform-efs-attestation-2026-11-05"
+
+
+
+"thinking-display-titles-2026-12-01"
 
 
 
 "user-profiles-billing-2026-10-01"
 
 
-
-
-
-"message-batches-2024-09-24"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"prompt-caching-2024-07-31"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"pdfs-2024-09-25"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"token-counting-2024-11-01"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"token-efficient-tools-2025-02-19"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"files-api-2025-04-14"⁠Deprecated
-
-
-
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/files#migrate-from-files-api-2025-04-14>
-
-
-
-"extended-cache-ttl-2025-04-11"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"skills-2025-10-02"⁠Deprecated
-
-
-
-Sending this value selects the beta response shapes. Removing it moves you to the current shapes, so follow the migration steps: <https://platform.claude.com/docs/en/build-with-claude/skills-guide#migrate-from-skills-2025-10-02>
-
-
-
-"cache-diagnosis-2026-04-07"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
-
-
-
-"ce-user-management-2026-07-13"⁠Deprecated
-
-
-
-This value is no longer needed. Remove it from your requests.
 
 
 
@@ -832,6 +757,10 @@ Response 200
 }
 ```
 
+- [Headers](#section-headers)
+- [Body](#section-body)
+- [Returns](#section-returns)
+
 ##### Response examples
 
 Response 200
@@ -967,3 +896,9 @@ Response 200
     "vlt_011CZkZDLs7fYzm1hXNPeRjv"
   ],
   "deployment_id": "deployment_id"
+}
+```
+
+Create Session
+
+[PreviousGet Queue Statistics](https://platform.claude.com/docs/en/api/http/beta/environments/work/stats)[NextList Sessions](https://platform.claude.com/docs/en/api/http/beta/sessions/list)

@@ -2,21 +2,16 @@
 title: "Inference provider - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:12Z"
+fetched_at: "2026-12-22T06:28:22Z"
 tags: ["api", "bedrock"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Inference provider
 
-Copy page
-
-
-
 Send model calls from your self-hosted Claude Managed Agents server to Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry, or a model gateway that you run, instead of the Claude API.
-
-Copy page
-
-
 
 
 
@@ -41,9 +36,9 @@ The `inference.provider` setting takes these values:
 
 Under every value except `anthropic`, the server needs no Claude API key. It ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`. The one exception is a [model gateway](#model-gateway) whose key you tell the server to read from one of those variables.
 
-Agents name models by their Claude API IDs, such as `claude-opus-5-5`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model.
+Agents name models by their Claude API IDs, such as `claude-opus-5-6`. The server translates the ID, so an agent definition works unchanged under any provider that serves that model. If the model is newer than your server’s release, you might need to [add it to the server’s settings](#use-a-newer-model).
 
-Some tools and agent settings depend on the provider. See [Differences that depend on your inference provider](managed-agents-self-hosted-differences.md#differences-that-depend-on-your-inference-provider).
+Some tools and agent settings depend on the provider. Before you choose one, check [Feature support by inference provider](managed-agents-self-hosted-inference-provider-feature-support.md).
 
 ## Give the server a cloud credential
 
@@ -60,7 +55,7 @@ inference:
   region: us-east-1
   #model_id_prefix: global.anthropic.
   #model_id_overrides:
-  #  claude-opus-5-5: us.anthropic.claude-opus-5-5
+  #  claude-opus-5-6: us.anthropic.claude-opus-5-6
 ```
 
 
@@ -99,7 +94,7 @@ inference:
   foundry:
     resource: my-resource
   #model_id_overrides:
-  #  claude-opus-5-5: team-a-opus
+  #  claude-opus-5-6: team-a-opus
 ```
 
 
@@ -108,7 +103,7 @@ inference:
 
 The credential comes from the server’s environment:
 
-- **A Foundry API key:** Set `ANTHROPIC_FOUNDRY_API_KEY`. In the Compose stack, [pass the variable to the server](managed-agents-self-hosted-configuration-reference.md#pass-a-credential-to-the-compose-stack). On Kubernetes, put it in the `cma-server-upstream` Secret. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Kubernetes: the names of your objects](managed-agents-self-hosted-upgrade.md#object-names).
+- **A Foundry API key:** Set `ANTHROPIC_FOUNDRY_API_KEY`. In the Compose stack, [pass the variable to the server](managed-agents-self-hosted-configuration-reference.md#pass-a-credential-to-the-compose-stack). On Kubernetes, put it in the `cma-server-upstream` Secret. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Earlier object and command names](managed-agents-self-hosted-upgrade-special-cases.md#object-names).
 - **Microsoft Entra ID:** Leave `ANTHROPIC_FOUNDRY_API_KEY` unset. The server then gets a token for a service principal, a workload identity on Azure Kubernetes Service, or a managed identity. The identity needs an Azure role on the Foundry resource that allows calls to its model deployments. For a service principal, set `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, and `AZURE_CLIENT_SECRET`.
 
 A request to Foundry names a deployment, and the server sends the model ID as the deployment name. If a deployment has another name, map it with [`model_id_overrides`](#map-a-model-id-that-differs).
@@ -122,9 +117,17 @@ Your cloud account can have a model under a different ID from the one that the s
 First check which requests your gateway accepts:
 
 - **The same requests as the Claude API, with one long-lived credential:** Keep the default provider. Set `ANTHROPIC_BASE_URL` to the gateway’s address, and set `ANTHROPIC_API_KEY` or `ANTHROPIC_AUTH_TOKEN` to the credential that the gateway expects.
+  - If you use `ANTHROPIC_AUTH_TOKEN`, remove `ANTHROPIC_API_KEY` in the same change. Otherwise, the server sends that key to the gateway instead. The key is in `.env` on Docker Compose. On Kubernetes, it’s in the `cma-server-upstream` Secret. If your server values file has `earlierNames: true`, find the Secret’s name in [Earlier object and command names](managed-agents-self-hosted-upgrade-special-cases.md#object-names).
+  - On Docker Compose, set these variables in `.env`, not in your shell. Your shell’s values override the ones in `.env`, so put `env -u ANTHROPIC_BASE_URL -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN` in front of each `docker compose` command.
 - **The same requests as the Claude API, but with short-lived tokens, a credential in another header, or its own model IDs:** Set `inference.provider` to `gateway` and `inference.gateway.format` to `anthropic-messages`.
 - **Amazon Bedrock’s InvokeModel format:** Set `inference.provider` to `gateway` and `inference.gateway.format` to `bedrock-invoke`.
 - **The `rawPredict` format of Claude Models on Google Cloud (Google managed):** Set `inference.provider` to `gateway` and `inference.gateway.format` to `vertex-raw-predict`.
+
+Before you restart your servers, configure your gateway to handle model calls as follows:
+
+- **Thinking:** In Claude API requests, forward the whole `anthropic-beta` header and the `thinking.block_binding` request field. They let models keep their [earlier thinking](managed-agents-self-hosted-configuration-reference.md#earlier-thinking).
+- **Streaming:** Pass on streamed replies as they arrive, or [long replies can fail](managed-agents-self-hosted-troubleshooting.md#long-replies-fail).
+- **Caching:** Add no [`cache_control` breakpoints](../Guides/build-with-claude-prompt-caching.md) if you keep the default provider. Add at most one if you use the `gateway` provider. If your gateway adds more, some turns can fail.
 
 This sample sets `inference.provider` to `gateway` and `inference.gateway.format` to `bedrock-invoke` for a gateway that takes one long-lived key. Put the key in an environment variable and name the variable, never the value:
 
@@ -136,7 +139,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
       claude-sonnet-5: "us.anthropic.claude-sonnet-5"
   credentials:
     supplier: env
@@ -150,9 +153,10 @@ inference:
 - `model_map` maps each model ID that an agent can name to the ID that the gateway expects. The server refuses a model that has no entry.
 - `send_as` names the header that carries the key. Without it, the server sends `Authorization: Bearer <key>`.
 - In the Compose stack, [pass the variable](managed-agents-self-hosted-configuration-reference.md#pass-a-credential-to-the-compose-stack) to the server.
-- On Kubernetes, the server chart can’t pass a variable of your own. It does pass `ANTHROPIC_AUTH_TOKEN`, which it reads from the `cma-server-upstream` Secret, so use that name:
-  1.  Set `env: { var: ANTHROPIC_AUTH_TOKEN }`.
-  2.  Put the gateway’s key in the `cma-server-upstream` Secret, under the name `ANTHROPIC_AUTH_TOKEN`. With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Kubernetes: the names of your objects](managed-agents-self-hosted-upgrade.md#object-names).
+- On Kubernetes, put the key in the `cma-server-upstream` Secret before you run `helm install` or `helm upgrade`, because a new server pod doesn’t start while the Secret lacks it:
+  - With `earlierNames: true` in your server values file, the Secret has another name. Find it in [Earlier object and command names](managed-agents-self-hosted-upgrade-special-cases.md#object-names).
+  - Store the key under the name that `env` gives. In this sample, that’s `LLM_GATEWAY_KEY`. The server chart then passes that variable to the servers.
+  - The name takes capital letters, digits, and underscores. The chart refuses a name that it or the server uses for something else, such as `HTTPS_PROXY`.
 
 For `format: anthropic-messages`, replace the `gateway` block with this one:
 
@@ -163,13 +167,15 @@ inference:
     format: anthropic-messages
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "corp-claude-opus"
+      claude-opus-5-6: "corp-claude-opus"
       claude-sonnet-5: "corp-claude-sonnet"
 ```
 
 
 
 Here, `url` is the whole URL of the gateway’s Messages route, with no `{model}`.
+
+To keep a model’s earlier thinking with this format, first check that your gateway forwards `anthropic-beta` and `thinking.block_binding`, or turns can fail. Then, set `inference.thinking_binding` to `true`.
 
 For `format: vertex-raw-predict`, replace the `gateway` block with this one:
 
@@ -180,7 +186,7 @@ inference:
     format: vertex-raw-predict
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "claude-opus-5-5"
+      claude-opus-5-6: "claude-opus-5-6"
       claude-sonnet-5: "claude-sonnet-5"
 ```
 
@@ -211,9 +217,9 @@ inference:
 The server then gets each token in two steps. First, it calls an HTTP callback that you build. The callback returns an assertion, a signed statement that’s usually a JSON Web Token (JWT). Then the server exchanges the assertion at your OAuth token endpoint for the access token that it sends to the gateway.
 
 - `auth` is how the server authenticates to the callback. The sample uses a client certificate. To use a bearer token that the server reads from a file, set `auth: { type: bearer_file, token_file: /etc/callback/token }`.
-- `exchange` names your OAuth token endpoint. The server sends that endpoint only `grant_type` and the assertion, with no client ID or secret.
-- If your token endpoint needs more than that, leave out `exchange`. Have your callback get the access token itself and return it in the `assertion` field, which the server then sends to the gateway.
-- On Kubernetes, put the certificate files in a Secret, name it in the chart’s `server.extensionFiles.secretName`, and point `cert_file` and `key_file` at `/run/cma-server/extension-files/`.
+- `exchange` names your OAuth token endpoint. By default, the server sends that endpoint only `grant_type` and the assertion. If the endpoint requires more, add `client_id`, `scope`, `params`, or `auth` to `exchange`. For their values, see [Short-lived gateway tokens](managed-agents-self-hosted-configuration-reference.md#short-lived-gateway-tokens).
+- If those fields aren’t enough, leave out `exchange`. Have your callback get the access token itself and return it in the `assertion` field, which the server then sends to the gateway.
+- On Kubernetes, put the certificate files and any client secret in a Secret and name it in the chart’s `server.extensionFiles.secretName`. Point `cert_file`, `key_file`, and `secret_file` at their paths under `/run/cma-server/extension-files/`.
 
 The server sends the callback a `POST` request with this body:
 
@@ -285,4 +291,25 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 
 The line doesn’t prove that your account has a model enabled. A missing model shows up as a `session.error` on the first turn that uses it.
 
-A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](../Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).
+A gateway that you name in `ANTHROPIC_BASE_URL` might reject the [server-side fallback](../Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) field or header. If every turn fails for that reason, set `inference.model_fallback` to `false` in the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).
+
+## Use a newer model
+
+To use a model that’s newer than your server’s release, follow the row for your provider. If you change a setting, [restart your servers](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file).
+
+| `inference.provider` | What to do |
+|----|----|
+| `anthropic` or `bedrock` | Usually nothing. The server finds the model in the provider’s model list. |
+| `vertex` or `foundry` | Add the model to [`model_id_overrides`](#map-a-model-id-that-differs). If your account uses the Claude API ID, map that ID to itself. |
+| `gateway` | Add the model to [`model_map`](#model-gateway), as you do for every model. |
+
+With `anthropic` or `bedrock`, saving an agent fails with `model is not supported` if the server hasn’t found the model. Check for these causes:
+
+- **The server can’t read the model list:** With `bedrock`, check the [list permissions and `inference.list_models`](#amazon-bedrock). With `anthropic`, a gateway in `ANTHROPIC_BASE_URL` might not serve the list. To use the model without the list, add a [model entry](managed-agents-self-hosted-configuration-reference.md#model-entries).
+- **Amazon Bedrock lists the model under another ID:** For example, the model has no [inference profile](../Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids) whose ID starts with your `model_id_prefix`. [Map the model ID](#map-a-model-id-that-differs).
+
+With any provider, `system.message` events are off by default for a newer model. Before you turn them on, see `system_message_supported` in [Model entries](managed-agents-self-hosted-configuration-reference.md#model-entries).
+
+If you add a model entry, set its `effort_default`. Otherwise, the model can inherit an earlier model’s default effort level.
+
+[PreviousAgent identity and credentials](managed-agents-self-hosted-agent-identity.md)[NextProvider feature support](managed-agents-self-hosted-inference-provider-feature-support.md)

@@ -2,14 +2,14 @@
 title: "Switch to a different Identity Provider (IdP) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:47Z"
+fetched_at: "2026-12-22T06:27:43Z"
 tags: ["claude-ai"]
 ---
 
 # Switch to a different Identity Provider (IdP)
 
 
-If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](get-started-with-centralized-management-claude-help-center.md)**.
+If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
 
 This guide walks you through the process of migrating your Claude or Console organization from one identity provider to another while preserving user access and avoiding disruption.
 

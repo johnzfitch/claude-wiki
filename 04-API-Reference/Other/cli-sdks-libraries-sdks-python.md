@@ -2,21 +2,15 @@
 title: "Python SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:35Z"
+fetched_at: "2026-12-22T06:27:10Z"
 tags: ["api", "python", "sdk"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # Python SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic Python SDK with sync and async client support
-
-Copy page
-
-
 
 The Anthropic Python SDK provides convenient access to the Claude API from Python applications. It supports both synchronous and asynchronous operations, streaming, and integrations with Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Claude Models on Google Cloud (Google managed), and Microsoft Foundry.
 
@@ -77,7 +71,7 @@ message = client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 
 for block in message.content:
@@ -114,7 +108,7 @@ async def main() -> None:
                 "content": "Hello, Claude",
             }
         ],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
     )
     print(message.content)
 
@@ -147,7 +141,7 @@ async def main() -> None:
                     "content": "Hello, Claude",
                 }
             ],
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
         )
         print(message.content)
 
@@ -172,7 +166,7 @@ stream = client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     stream=True,
 )
 for event in stream:
@@ -194,7 +188,7 @@ stream = await client.messages.create(
             "content": "Hello, Claude",
         }
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     stream=True,
 )
 async for event in stream:
@@ -217,7 +211,7 @@ async def main() -> None:
                 "content": "Say hello there!",
             }
         ],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
     ) as stream:
         async for text in stream.text_stream:
             print(text, end="", flush=True)
@@ -252,7 +246,7 @@ You can also count tokens before making a request:
 
 ```python
 count = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     messages=[{"role": "user", "content": "Hello, world"}],
 )
 print(count.input_tokens)  # 10
@@ -296,7 +290,7 @@ def get_weather(location: str) -> str:
 # Use the tool_runner to automatically handle tool calls
 runner = client.beta.messages.tool_runner(
     max_tokens=1024,
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[get_weather],
     messages=[
         {"role": "user", "content": "What is the weather in SF?"},
@@ -326,7 +320,7 @@ client.messages.batches.create(
         {
             "custom_id": "my-first-request",
             "params": {
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "max_tokens": 1024,
                 "messages": [{"role": "user", "content": "Hello, world"}],
             },
@@ -334,7 +328,7 @@ client.messages.batches.create(
         {
             "custom_id": "my-second-request",
             "params": {
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "max_tokens": 1024,
                 "messages": [{"role": "user", "content": "Hi again, friend"}],
             },
@@ -402,24 +396,22 @@ Two of the classes hold more detail on a failure:
 
 ## Request IDs
 
-> For more information on debugging requests, see [Request ID](../Endpoints/errors.md#request-id).
-
-All object responses in the SDK provide a `_request_id` property, which is added from the `request-id` response header so that you can log failing requests and report them back to Anthropic.
+Most methods, such as `client.messages.create()`, return an object with a `_request_id` property. The SDK sets it from the `request-id` response header. Include it when you report a request to Anthropic.
 
 ```python
 message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 print(message._request_id)  # for example, req_018EeWyXxfu5pfWkrYcMdjWG
 ```
 
 
 
-
+Despite the `_` prefix, `_request_id` is public. Unless documented otherwise, other properties, methods, and modules with an `_` prefix are private.
 
-Unlike other properties that use an `_` prefix, the `_request_id` property is public. Unless documented otherwise, all other `_` prefix properties, methods, and modules are private.
+Read `_request_id` on the top-level object. On a nested object or a message built from a stream, reading it raises `AttributeError`. In a `with client.messages.stream(...) as stream` block, read `stream.request_id` instead. For `stream=True`, errors, and other results, see the [Request ID](../Endpoints/errors.md#request-id) section of the API errors page.
 
 ## Retries
 
@@ -439,7 +431,7 @@ client = Anthropic(
 client.with_options(max_retries=5).messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 ```
 
@@ -467,7 +459,7 @@ client = Anthropic(
 client.with_options(timeout=5.0).messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 ```
 
@@ -575,7 +567,7 @@ client = Anthropic(
 client.messages.with_raw_response.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     extra_headers={"anthropic-version": "My-Custom-Value"},
 )
 ```
@@ -608,16 +600,18 @@ data = message.to_dict()
 
 ### Handling null versus missing fields
 
-In responses, you can distinguish between fields that are explicitly `null` versus fields that were not returned (missing):
+A documented response field is `None` when it’s `null` and when the API didn’t return it (missing). To tell the two apart, check `model_fields_set`:
 
 ```python
+client = Anthropic()
+
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello"}],
 )
-if response.my_field is None:
-    if "my_field" not in response.model_fields_set:
+if response.stop_sequence is None:
+    if "stop_sequence" not in response.model_fields_set:
         print("field was not in the response")
     else:
         print("field was null")
@@ -637,7 +631,7 @@ client = Anthropic()
 response = client.messages.with_raw_response.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 
 print(response.headers.get("request-id"))
@@ -653,13 +647,13 @@ These methods return an `APIResponse` object, whose `.http_response` attribute h
 
 ### Streaming response body
 
-The `.with_raw_response` approach eagerly reads the full response body when you make the request. To stream the response body instead, use `.with_streaming_response`, which requires a context manager and only reads the response body once you call `.read()`, `.text()`, `.json()`, `.iter_bytes()`, `.iter_text()`, `.iter_lines()`, or `.parse()`. In the async client, these are async methods.
+To stream the response body yourself, use `.with_streaming_response` as a context manager:
 
 ```python
 with client.messages.with_streaming_response.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 ) as response:
     print(response.headers.get("request-id"))
 
@@ -670,6 +664,16 @@ with client.messages.with_streaming_response.create(
 
 
 The context manager is required so that the response is reliably closed.
+
+`.with_streaming_response` reads the body only when you call a method such as one of these:
+
+- **All at once:** `.read()`, `.text()`, or `.json()`
+- **In pieces:** `.iter_bytes()`, `.iter_text()`, or `.iter_lines()`
+- **As the object that the method returns:** `.parse()`
+
+In the async client, use `async with`, loop over the `iter_` methods with `async for`, and await the others.
+
+By contrast, `.with_raw_response` reads the full body when you make the request, unless the method streams its result, as with `stream=True`. To stream Claude’s output as events, see the [Streaming responses](#streaming-responses) section.
 
 ### Logging
 
@@ -728,7 +732,6 @@ To access undocumented response properties, you can access the extra fields such
 The SDK sends requests with [httpx2](https://httpx2.pydantic.dev), an API-compatible fork of `httpx`. To customize the HTTP client, including proxies and transports, pass your own [httpx2 client](https://httpx2.pydantic.dev/api/#client) as `http_client`:
 
 ```python
-import httpx2
 from anthropic import Anthropic, DefaultHttpxClient
 
 client = Anthropic(
@@ -736,12 +739,13 @@ client = Anthropic(
     base_url="http://my.test.server.example.com:8083",
     http_client=DefaultHttpxClient(
         proxy="http://my.test.proxy.example.com",
-        transport=httpx2.HTTPTransport(local_address="0.0.0.0"),
     ),
 )
 ```
 
 
+
+If you pass both `proxy` and `transport` to `DefaultHttpxClient`, requests go through the proxy and don’t use the transport.
 
 You can also customize the client on a per-request basis by using `with_options()`:
 
@@ -784,7 +788,7 @@ For example, to enable [context editing](../Guides/build-with-claude-context-edi
 client = Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["context-management-2025-06-27"],
@@ -848,3 +852,5 @@ print(anthropic.__version__)
 - [Python API Reference](https://platform.claude.com/docs/en/api/python)
 - [Streaming messages](../Guides/build-with-claude-streaming.md)
 - [Tool use with Claude](../Agents-Tools/agents-and-tools-tool-use-overview.md)
+
+[PreviousMiddleware](cli-sdks-libraries-middleware.md)[NextTypeScript](cli-sdks-libraries-sdks-typescript.md)

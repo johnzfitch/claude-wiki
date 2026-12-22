@@ -2,8 +2,8 @@
 title: "Subagents in the SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/subagents"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-17T06:20:08Z"
-last_modified: "Thu, 17 Dec 2026 05:42:32 GMT"
+fetched_at: "2026-12-22T06:26:49Z"
+last_modified: "Tue, 22 Dec 2026 06:21:29 GMT"
 tags: ["agents", "claude-code", "sdk", "subagents"]
 ---
 
@@ -660,7 +660,7 @@ Claude decides on its own when to spawn a subagent and how many to spawn. Each s
 | Limit | Set it with | Default | What Claude Code does at the limit |
 |:---|:---|:---|:---|
 | Depth | [`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`](../02-Claude-Code-CLI/env-vars.md) | `3` layers of subagents below your main agent. `1` stops your subagents from spawning any of their own | Leaves a subagent at the bottom layer unable to spawn, so it does its delegated work itself. See [nested subagents](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents) |
-| Concurrency | [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) | At least `20` subagents running at once, counting every subagent Claude spawns with the Agent tool | Refuses to spawn another subagent, returning `Concurrent subagent limit reached`, until the running count drops below the limit. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt. See the [concurrent subagent limit](../09-Agents-Patterns/sub-agents.md#concurrent-subagent-limit) |
+| Concurrency | [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) | Up to `64` subagents at once | Refuses to spawn another subagent, returning `Concurrent subagent limit reached`. See [defaults and exceptions](../09-Agents-Patterns/sub-agents.md#concurrent-subagent-limit) |
 | Spend | `maxBudgetUsd` in TypeScript, `max_budget_usd` in Python | No limit. Counts the call’s own spend, subagent requests included | Refuses to spawn more subagents, returning `Budget limit reached`, and stops background subagents that are still running. A turn that reaches the cap ends with the `error_max_budget_usd` result subtype. For how the caps behave across a session, see [turns and budget](agent-sdk-agent-loop.md#turns-and-budget) |
 
 The two SDKs treat the `env` option differently: the TypeScript SDK replaces the subprocess environment with it, so spread `process.env` into it to keep variables like `PATH`, while the Python SDK merges it into the inherited environment. This example turns nesting off, allows at most five subagents at a time, and stops the query once the estimated spend reaches \$5:

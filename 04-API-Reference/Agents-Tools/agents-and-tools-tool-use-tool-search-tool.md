@@ -2,33 +2,38 @@
 title: "Tool search tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:54Z"
+fetched_at: "2026-12-22T06:26:54Z"
 tags: ["api", "mcp", "prompting", "search"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Tool search tool
-
-Copy page
-
-
 
 Scale to hundreds or thousands of tools by letting Claude search your tool catalog and load only the tools it needs.
 
-Copy page
+refund2 of 36 loaded
 
-
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-Tool search tool
+Models  
+- All models
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 The tool search tool lets Claude work with hundreds or thousands of tools by discovering and loading them on demand. Instead of loading all tool definitions into the context window up front, Claude searches your tool catalog (including tool names, descriptions, argument names, and argument descriptions) and loads only the tools it needs.
 
@@ -51,32 +56,7 @@ Share feedback on this feature through the [feedback form](https://forms.gle/Mhc
 
 ## Model compatibility
 
-Both tool search variants are available on the following models:
-
-| Model | Tool versions |
-|----|----|
-| Claude Fable 5.2 (`claude-fable-5-2`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Mythos 5.2 (`claude-mythos-5-2`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Fable 5.1 (`claude-fable-5-1`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Mythos 5.1 (`claude-mythos-5-1`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Fable 5 (`claude-fable-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Mythos 5 (`claude-mythos-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Opus 5.5 (`claude-opus-5-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Opus 5 (`claude-opus-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Sonnet 5.5 (`claude-sonnet-5-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Sonnet 5 (`claude-sonnet-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Haiku 5.5 (`claude-haiku-5-5`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Opus 4.8 (`claude-opus-4-8`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Opus 4.7 (`claude-opus-4-7`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Opus 4.6 (`claude-opus-4-6`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Sonnet 4.6 (`claude-sonnet-4-6`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Opus 4.5 (`claude-opus-4-5-20251101`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-| Claude Haiku 4.5 (`claude-haiku-4-5-20251001`) | `tool_search_tool_regex_20251119`, `tool_search_tool_bm25_20251119` |
-
-Claude Opus 4.1 and earlier models don’t support the tool search tool.
-
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
+Both tool search variants are available on Claude 4.5 and later models.
 
 ## How tool search works
 
@@ -117,6 +97,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -125,7 +109,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     messages=[{"role": "user", "content": "What is the weather in San Francisco?"}],
     tools=[
@@ -244,7 +228,9 @@ The computer use and browser use toolsets (`computer_toolset_20260801` and `brow
 
 Both tool search variants (`regex` and `bm25`) search tool names, descriptions, argument names, and argument descriptions.
 
-Internally, the API excludes deferred tools from the system-prompt prefix. When Claude discovers a deferred tool through tool search, the API appends a `tool_reference` block inline in the conversation, then expands it into the full tool definition before passing it to Claude. The grammar for [strict mode](agents-and-tools-tool-use-strict-tool-use.md) (the rules that constrain tool-call output to match your schemas) builds from the full list of tools, so using `defer_loading` with strict mode doesn’t make the API recompile the grammar.
+Internally, the API excludes deferred tools from the system-prompt prefix. When Claude discovers a deferred tool through tool search, the API appends a `tool_reference` block inline in the conversation, then expands it into the full tool definition before passing it to Claude. The grammar for [strict mode](agents-and-tools-tool-use-strict-tool-use.md) builds from the full list of tools, so using `defer_loading` with strict mode doesn’t make the API recompile the grammar.
+
+What this section says about the grammar describes Claude 5.5 and earlier models. For later models, see [When a call doesn’t match](agents-and-tools-tool-use-strict-tool-use.md#when-a-call-does-not-match) in Strict tool use.
 
 ## Response format
 
@@ -552,39 +538,36 @@ Specify tool schemas, write effective descriptions, and control when Claude call
 
 ## Availability
 
-Tool search tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Available through the InvokeModel API, not the Converse API.
@@ -592,51 +575,50 @@ Available through the InvokeModel API, not the Converse API.
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `tool_search` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Server-side tool run by Anthropic; the tool definitions in the request are searched in memory per call and nothing is stored after the response.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligible
 
-Server-side tool run by Anthropic; the tool definitions in the request are searched in memory per call and nothing is stored after the response.
-
-HIPAANot eligible
+[PreviousAdvisor tool](agents-and-tools-tool-use-advisor-tool.md)[NextMemory tool](agents-and-tools-tool-use-memory-tool.md)

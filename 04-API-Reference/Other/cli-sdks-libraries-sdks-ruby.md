@@ -2,21 +2,15 @@
 title: "Ruby SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/ruby"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:51Z"
+fetched_at: "2026-12-22T06:28:36Z"
 tags: ["api", "sdk"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # Ruby SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic Ruby SDK with Sorbet types, streaming helpers, and connection pooling
-
-Copy page
-
-
 
 The Anthropic Ruby library provides convenient access to the Claude API from any Ruby 3.2.0+ application. It ships with comprehensive types and docstrings in YARD, RBS, and RBI. The standard library’s `net/http` is used as the HTTP transport, with connection pooling through the `connection_pool` gem.
 
@@ -48,7 +42,7 @@ anthropic = Anthropic::Client.new(
 message = anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 
 message.content.each do |block|
@@ -73,7 +67,7 @@ anthropic = Anthropic::Client.new
 stream = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 
 stream.each do |message|
@@ -92,7 +86,7 @@ anthropic = Anthropic::Client.new
 stream = anthropic.messages.stream(
   max_tokens: 1024,
   messages: [{role: :user, content: "Say hello there!"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 
 stream.text.each do |text|
@@ -132,7 +126,7 @@ end
 
 # Automatically handles tool execution loop
 anthropic.beta.messages.tool_runner(
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   max_tokens: 1024,
   messages: [{role: "user", content: "What's 15 * 7?"}],
   tools: [Calculator.new]
@@ -143,7 +137,7 @@ anthropic.beta.messages.tool_runner(
 
 ## Structured outputs
 
-For complete structured outputs documentation including Ruby examples, see [Structured outputs](../Guides/build-with-claude-structured-outputs.md).
+For a first example, see [Structured outputs](../Guides/build-with-claude-structured-outputs.md). For more options, see [Ruby SDK helpers](../Guides/build-with-claude-structured-outputs-sdk-helpers.md#ruby).
 
 ## Handling errors
 
@@ -169,7 +163,7 @@ anthropic = Anthropic::Client.new(
 anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: :"claude-opus-5-5",
+  model: :"claude-opus-5-6",
   request_options: {max_retries: 5}
 )
 ```
@@ -190,7 +184,7 @@ anthropic = Anthropic::Client.new(
 anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: :"claude-opus-5-5",
+  model: :"claude-opus-5-6",
   request_options: {timeout: 5}
 )
 ```
@@ -275,7 +269,7 @@ anthropic = Anthropic::Client.new
 anthropic.messages.create(
   max_tokens: 1024,
   messages: [Anthropic::MessageParam.new(role: "user", content: "Hello, Claude")],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 ```
 
@@ -289,14 +283,14 @@ anthropic = Anthropic::Client.new
 anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 
 # You can also splat a full Params class:
 params = Anthropic::MessageCreateParams.new(
   max_tokens: 1024,
   messages: [Anthropic::MessageParam.new(role: "user", content: "Hello, Claude")],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5
+  model: Anthropic::Model::CLAUDE_OPUS_5_6
 )
 anthropic.messages.create(**params)
 ```
@@ -325,7 +319,7 @@ anthropic = Anthropic::Client.new
 anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: Anthropic::Model::CLAUDE_OPUS_5_5,
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
   service_tier: Anthropic::MessageCreateParams::ServiceTier::AUTO
 )
 
@@ -333,7 +327,7 @@ anthropic.messages.create(
 anthropic.messages.create(
   max_tokens: 1024,
   messages: [{role: "user", content: "Hello, Claude"}],
-  model: :"claude-opus-5-5",
+  model: :"claude-opus-5-6",
   service_tier: :auto
 )
 ```
@@ -383,7 +377,7 @@ message =
   anthropic.messages.create(
     max_tokens: 1024,
     messages: [{role: "user", content: "Hello, Claude"}],
-    model: :"claude-opus-5-5",
+    model: :"claude-opus-5-6",
     request_options: {
       extra_query: {my_query_parameter: value},
       extra_body: {my_body_parameter: value},
@@ -455,3 +449,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 - [YARD documentation](https://gemdocs.org/gems/anthropic)
 - [Ruby API Reference](https://platform.claude.com/docs/en/api/ruby)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)
+
+[PreviousPHP](cli-sdks-libraries-sdks-php.md)[NextRust (beta)](cli-sdks-libraries-sdks-rust.md)

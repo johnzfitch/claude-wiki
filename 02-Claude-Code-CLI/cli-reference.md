@@ -2,8 +2,8 @@
 title: "CLI reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cli-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:23:07Z"
-last_modified: "Sat, 19 Dec 2026 19:29:19 GMT"
+fetched_at: "2026-12-22T06:27:46Z"
+last_modified: "Tue, 22 Dec 2026 06:10:33 GMT"
 tags: ["claude-code", "cli"]
 ---
 

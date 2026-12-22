@@ -2,13 +2,13 @@
 title: "Models \\ Anthropic"
 source_url: "https://www.anthropic.com/news/models"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:29Z"
+fetched_at: "2026-12-22T06:29:25Z"
 tags: ["news-research"]
 ---
 
 # Models
 
-29
+30
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Introducing Claude Opus 5.6 and Claude Sonnet 5.6
+
+  More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.
+
+  Dec 21, 2026
+
+  Dec 21, 2026
+
+  ### Introducing Claude Opus 5.6 and Claude Sonnet 5.6
+
+  More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.
+
   ### Introducing Claude Fable 5.2 and Claude Mythos 5.2
 
   Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
@@ -301,18 +313,6 @@ Description
   ### Claude 3.5 Sonnet
 
   Introducing Claude 3.5 Sonnet—our most intelligent model yet. Sonnet now outperforms competitor models and Claude 3 Opus on key evaluations, at twice the speed.
-
-  ### Claude 3 Haiku: our fastest model yet
-
-  Claude 3 Haiku is the fastest and most affordable model in its intelligence class.
-
-  Mar 13, 2024
-
-  Mar 13, 2024
-
-  ### Claude 3 Haiku: our fastest model yet
-
-  Claude 3 Haiku is the fastest and most affordable model in its intelligence class.
 
 See more
 

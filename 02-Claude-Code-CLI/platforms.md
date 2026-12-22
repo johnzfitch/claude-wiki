@@ -2,8 +2,8 @@
 title: "Platforms and integrations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/platforms"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:19Z"
-last_modified: "Sat, 19 Dec 2026 04:42:04 GMT"
+fetched_at: "2026-12-22T06:26:38Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["claude-code"]
 ---
 
@@ -33,7 +33,7 @@ Claude Code runs the same underlying engine everywhere, but each surface is tune
 
 ## [](#where-to-run-claude-code)Where to run Claude Code
 
-Choose a platform based on how you like to work and where your project lives.
+Choose a platform based on how you like to work and where your project lives. If your code is on a remote machine, run the CLI there or start an [SSH session](../16-Mobile-Desktop/desktop-ssh.md) from Desktop.
 
 | Platform | Best for | What you get |
 |:---|:---|:---|
@@ -69,6 +69,7 @@ Claude Code offers several ways to work when you’re not at your terminal. They
 | [Remote Control](remote-control.md) | Start or drive a session from [claude.ai/code](https://claude.ai/code) or the Claude mobile app | Your machine (CLI, Desktop, or VS Code) | Run [`claude remote-control` or `/remote-control`](remote-control.md#start-a-remote-control-session) | Steering in-progress work from another device |
 | [Channels](channels.md) | Push events from a chat app like Telegram or Discord, or your own server | Your machine (CLI) | [Install a channel plugin](channels.md#quickstart) or [build your own](channels-reference.md) | Reacting to external events like CI failures or chat messages |
 | [Self-hosted environments](../13-Enterprise-Admin/self-hosted-environments.md) | Start a [cloud session](claude-code-on-the-web.md) and pick your organization’s environment | Your organization’s infrastructure | [Deploy runners](../13-Enterprise-Admin/self-hosted-environments-quickstart.md), on Team and Enterprise plans | Cloud sessions that must run inside your network |
+| [SSH sessions](../16-Mobile-Desktop/desktop-ssh.md) | Start a session from the **Code** tab in [Claude Desktop](../16-Mobile-Desktop/desktop.md) and pick your remote machine | A machine that you can log in to with `ssh`, such as a dev box or a cloud VM | [Add an SSH connection](../16-Mobile-Desktop/desktop-ssh.md#connect-to-a-remote-machine-and-start-a-session) | Code on a remote machine, or tasks that [can keep running](../16-Mobile-Desktop/desktop-ssh.md#leave-a-task-running) after you close your laptop |
 | [Scheduled tasks](scheduled-tasks.md) | Set a schedule | [CLI](scheduled-tasks.md), [Desktop](../16-Mobile-Desktop/desktop-scheduled-tasks.md), or [cloud](code-claude-com-web-scheduled-tasks.md) | Pick a frequency | Recurring automation like daily reviews |
 
 If you’re not sure where to start, [install the CLI](../01-Getting-Started/quickstart.md) and run it in a project directory. If you’d rather not use a terminal, [Desktop](../16-Mobile-Desktop/desktop-quickstart.md) gives you the same engine with a graphical interface.
@@ -97,6 +98,7 @@ If you’re not sure where to start, [install the CLI](../01-Getting-Started/qui
 ### [](#remote-access)Remote access
 
 - [Remote Control](remote-control.md): drive a running session from your phone or browser
+- [SSH sessions](../16-Mobile-Desktop/desktop-ssh.md): run Claude Code on a remote machine from the desktop app
 - [Channels](channels.md): push events from chat apps or your own servers into a session
 - [Scheduling options](scheduled-tasks.md#compare-scheduling-options): run prompts on a recurring schedule
 

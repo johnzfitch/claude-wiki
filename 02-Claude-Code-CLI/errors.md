@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:17Z"
-last_modified: "Sun, 20 Dec 2026 21:02:25 GMT"
+fetched_at: "2026-12-22T06:27:54Z"
+last_modified: "Tue, 22 Dec 2026 06:21:07 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -402,6 +402,7 @@ The following table lists error messages and the section or step for each.
 | `the prompt to confirm went unanswered · nothing was sent`, from v2.1.324 | [Usage limits](#the-prompt-to-confirm-went-unanswered) |
 | `Claude stopped here · send a message to be asked again` | [Usage limits](#the-prompt-to-confirm-went-unanswered) |
 | `Claude stopped here because <model> now requires usage credits` | [Usage limits](#the-prompt-to-confirm-went-unanswered) |
+| `Out of usage credits · waiting for auto-reload` | If the request still fails after the wait, [add usage credits](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription). |
 | `Usage limit reached · wrapping up` | [Keep working briefly past a usage limit](interactive-mode.md#keep-working-briefly-past-a-usage-limit) |
 | `Server is temporarily limiting requests` | [Usage limits](#server-is-temporarily-limiting-requests) |
 | `Request rejected (429)` | [Usage limits](#request-rejected-429) |
@@ -416,6 +417,7 @@ The following table lists error messages and the section or step for each.
 | `Your account or API key may still be in the config file. Run claude auth logout.` | [Authentication](#your-account-or-api-key-may-still-be-in-the-config-file) |
 | `Authentication required · Sign in again to continue` | [Authentication](#not-logged-in) |
 | `Couldn't revoke the MCP sign-in for` / `Couldn't revoke <N> MCP sign-ins` | Revoke each sign-in at the service the message names. |
+| `Couldn't finish removing your saved GitLab` | Revoke each token at the service that issued it. |
 | `Sign in again to continue`, on a card in the Code tab | [Wrapper and IDE errors](#claude-code-needs-a-recent-sign-in) |
 | `Sign in again to use Claude Code`, in a banner in the Code tab | [Wrapper and IDE errors](#claude-code-needs-a-recent-sign-in) |
 | `Could not resolve authentication method` | [Authentication](#could-not-resolve-authentication-method) |
@@ -433,6 +435,7 @@ The following table lists error messages and the section or step for each.
 | `Claude Code can't use your Claude subscription` | Follow the fix in the message. |
 | `Scheduled tasks are off for your organization` | [Authentication](#routines-are-disabled-by-your-organizations-policy) |
 | `Routines are off for your organization` | [Authentication](#routines-are-disabled-by-your-organizations-policy) |
+| `Not saved: Claude can’t create or change scheduled tasks while this session is connected to Remote Control` | Follow the fix in the message. |
 | `Remote Control is only available when using Claude via api.anthropic.com` | [Authentication](#remote-control-requires-the-anthropic-api) |
 | `OAuth token refresh failed — run /login to re-authenticate` | [Authentication](#remote-control-couldnt-refresh-your-login) |
 | `JWT refresh failed: no OAuth token — run /login` | [Authentication](#remote-control-couldnt-refresh-your-login) |
@@ -441,7 +444,7 @@ The following table lists error messages and the section or step for each.
 | `OAuth token unavailable — run /login to restore Remote Control` | [Authentication](#remote-control-couldnt-refresh-your-login) |
 | `Signed out of Claude — run /login, then /remote-control` | [Authentication](#remote-control-couldnt-refresh-your-login) |
 | `Remote Control could not renew this computer's connection` | [Authentication](#remote-control-could-not-renew-this-computers-connection) |
-| `signed-in claude.ai account or organization changed on this machine` | [Authentication](#remote-control-stopped-because-the-signed-in-account-changed) |
+| `signed-in claude.ai account or organization changed on this machine` / `Remote Control stopped because Claude Code on the computer running this session` | [Authentication](#remote-control-stopped-because-the-signed-in-account-changed) |
 | `Remote Control stopped — the app running this session is now signed in to a different Claude account` | [Authentication](#remote-control-stopped-because-the-app-running-the-session-signed-out-or-switched-accounts) |
 | `Remote Control stopped — the app running this session is signed out of Claude` | [Authentication](#remote-control-stopped-because-the-app-running-the-session-signed-out-or-switched-accounts) |
 | `Couldn't verify your organization's policy for remote control` | [Troubleshoot Remote Control](remote-control.md#couldnt-verify-your-organizations-policy-for-remote-control) |
@@ -454,8 +457,10 @@ The following table lists error messages and the section or step for each.
 | `The program file this Remote Control started from is gone` | [Troubleshoot Remote Control](remote-control.md#program-file-is-gone) |
 | `Session failed: program not found:` | [Troubleshoot Remote Control](remote-control.md#program-file-is-gone) |
 | `Session failed: spawn error:` followed by an `ENOENT` message | [Troubleshoot Remote Control](remote-control.md#program-file-is-gone) |
+| `Claude Code stopped because of a problem with your sign-in or organization settings`, in a Remote Control session | To find the problem, read the error after `Session failed:` in the terminal that runs `claude remote-control`. |
 | `The answer was not the server's. A proxy may have answered in its place.` | Check that your proxy or network lets [`api.anthropic.com`](../13-Enterprise-Admin/network-config.md#network-access-requirements) through, then run `claude remote-control` again. |
 | `Remote Control disconnected:` followed by a reason that mentions a `share link` | [Remote Control](remote-control.md#what-connected-devices-see) |
+| `may not be saved to your account`, after you change a push notification setting | To confirm that the change was saved, check the setting in the [Claude mobile app](remote-control.md#mobile-push-notifications). |
 | `Remote Control doesn’t show this conversation’s earlier messages on your other devices` / `Earlier messages aren’t shown here because` | Read the earlier messages on the computer that runs the session. |
 | `wasn’t run on your computer` / `weren’t run on your computer`, in a Remote Control session | Follow the fix in the message. |
 | `OAuth token revoked` / `API Error: 401 OAuth` followed by `token has expired` | [Authentication](#oauth-token-revoked-or-expired) |
@@ -490,6 +495,7 @@ The following table lists error messages and the section or step for each.
 | `Programs started in a Claude app session can't use the app's sign-in` | Run `claude auth login` in a terminal on the machine where the `claude` command ran. |
 | `Login reached its time limit · Please run /login` / `Failed to authenticate: this login reached its time limit` | [Authentication](#login-expired) |
 | `Failed to authenticate: your claude.ai login expired` | [After the login expires](authentication.md#after-the-login-expires) |
+| `Expired login` dialog / `Your login expired, so nothing was sent` / `Your login expired. Run /login before you move or fork this session.` / `Session paused: your login expired` | Follow the fix in the message. |
 | `claude.ai login ended · usage now billed to` / `Warning: the claude.ai login on this machine has ended` | [After the login expires](authentication.md#after-the-login-expires) |
 | `The refresh token in CLAUDE_CODE_OAUTH_REFRESH_TOKEN was used for this attempt` | Fix the refusal printed above it, then set [`CLAUDE_CODE_OAUTH_REFRESH_TOKEN`](env-vars.md#variables) to a new token. |
 | `Couldn't finish logging out.` | Delete or empty the credentials file as the message says, then revoke your login if the message gives a link. |
@@ -505,6 +511,7 @@ The following table lists error messages and the section or step for each.
 | `Login expired · Run /login to sign in again, or re-authenticate your Anthropic profile` | [Authentication](#anthropic-profile-login-expired) |
 | `Anthropic profile login expired · Run /login to use your claude.ai account instead, or re-authenticate the profile` | [Authentication](#anthropic-profile-login-expired) |
 | `does not meet scope requirement user:profile` | [Authentication](#oauth-scope-requirement) |
+| `Your organization requires an API key. Create one, or ask your admin.` | At the `/login` prompt, choose **Create an API key** from the [Console sign-in options](authentication.md#sign-in-without-an-api-key). |
 | `claude.ai rejected the session token` / `session token rejected` | [Authentication](#claude-ai-rejected-the-session-token) |
 | `MCP server "<name>" needs you to sign in again (run /mcp to re-authenticate)` | [Authentication](#mcp-server-needs-you-to-sign-in-again) |
 | `rejected the credential from its headersHelper` / `rejected the Authorization header in its config` | [Authentication](#mcp-server-needs-you-to-sign-in-again) |
@@ -516,6 +523,7 @@ The following table lists error messages and the section or step for each.
 | `Couldn't remove the saved sign-in for "<name>"` / `Couldn't confirm the sign-out from "<name>"` | [Authenticate from the command line](../06-MCP-Tools/General/mcp.md#authenticate-from-the-command-line) |
 | `This server's URL is missing or not a valid URL, so sign-in can't start` | [Authentication](#mcp-server-url-is-missing-or-not-a-valid-url) |
 | `This service doesn't accept sign-ins from Claude Code` / `Incompatible auth server: does not support dynamic client registration` | [Use pre-configured OAuth credentials](../06-MCP-Tools/General/mcp.md#use-pre-configured-oauth-credentials) |
+| `Sign-in unavailable (HTTP <status>)` / `Sign-in returned a web page`, from an MCP server sign-in | Follow the fix in the message. |
 | `Issuer mismatch in authorization response (RFC 9207)` | [Authentication](#issuer-mismatch-in-authorization-response) |
 | `Stopped an OAuth request` | [Authentication](#stopped-an-oauth-request) |
 | `Refusing to send credentials to non-https token endpoint` / `from the MCP SDK for <server-url>` | [Authentication](#refusing-to-send-credentials-to-non-https-token-endpoint) |
@@ -583,6 +591,7 @@ The following table lists error messages and the section or step for each.
 | `API Error: an image in the conversation could not be processed and was removed` | [Request errors](#image-was-too-large) |
 | `An image in the conversation exceeds the dimension limit for many-image requests` | [Request errors](#image-was-too-large) |
 | `Unable to resize image` | [Request errors](#unable-to-resize-image) |
+| `This model can’t read images. Switch models to use them.` | [Setting your model](model-config.md#setting-your-model) |
 | `Request rejected as unprocessable by the model` | [Request errors](#request-rejected-as-unprocessable-by-the-model) |
 | `PDF too large` / `PDF is password protected` / `pdftoppm is not installed` | [Request errors](#pdf-errors) |
 | `Extra inputs are not permitted` | [Request errors](#extra-inputs-are-not-permitted) |
@@ -593,7 +602,10 @@ The following table lists error messages and the section or step for each.
 | `tools.N.custom.name: String should have at most 128 characters` | [Request errors](#mcp-tool-name-over-128-characters) |
 | `tool_use.name: String should have at most 200 characters` | [Request errors](#tool-use-name-over-200-characters) |
 | `There's an issue with the selected model` | [Request errors](#theres-an-issue-with-the-selected-model) |
+| `The model ... is not available on your <provider> deployment` | Follow the fix in the message. |
 | `Switched to <fallback> because <model> is not available` | [When a model is not available to your account](model-config.md#when-a-model-is-not-available-to-your-account) |
+| `The requested model is not available from any serving location permitted for this request` | [Microsoft Foundry troubleshooting](microsoft-foundry.md#troubleshooting) |
+| `<model> would run outside your AWS region` | [When a default model would run outside your region](amazon-bedrock.md#when-a-default-model-would-run-outside-your-region) |
 | `Model ... is not a recognized model id` | [Request errors](#model-is-not-a-recognized-model-id) |
 | `Model ... not found` | [Request errors](#model-not-found) |
 | `Couldn't confirm model ... with the API` | [Request errors](#couldnt-confirm-model-with-the-api) |
@@ -602,16 +614,22 @@ The following table lists error messages and the section or step for each.
 | `Auto mode needs a newer version of Claude Code` | [Request errors](#auto-mode-needs-a-newer-version-of-claude-code) |
 | `Claude Code ... does not support this model; version ... or newer is required` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Claude Code ... or later is required for your organization` | [Request errors](#claude-code-does-not-support-this-model) |
+| `Not supported in this version of Claude Code` | [Version requirements under Model aliases](model-config.md#model-aliases) |
 | `Claude Code ... is older than the minimum version required by your organization's policy` | [Request errors](#claude-code-does-not-support-this-model) |
 | `Model ... is restricted by your organization's settings` | [Request errors](#model-is-restricted-by-your-organizations-settings) |
 | `Model ... is not available. Your organization restricts model selection.` | [Request errors](#model-is-restricted-by-your-organizations-settings) |
+| `In order to access this model, your organization or workspace must have data retention enabled` | [Switch to a model available under ZDR](zero-data-retention.md#switch-to-a-model-available-under-zdr) |
+| `data retention mode ... is not available for this model` | [Data retention on Amazon Bedrock](amazon-bedrock.md#data-retention-on-amazon-bedrock) |
+| `Access to this model requires data sharing to be enabled` | [Data sharing on Agent Platform](google-vertex-ai.md#data-sharing-on-agent-platform) |
 | `Couldn't check whether your account can use this model` | [Setting your model](model-config.md#setting-your-model) |
 | `1M context is turned off` | [`CLAUDE_CODE_DISABLE_1M_CONTEXT` variable](model-config.md#turn-off-1m-context) |
 | `Can't switch to the default model` | [Request errors](#cant-switch-to-the-default-model) |
+| `Switched back to ...` with `... is not available to you` | [Claude Code switches back after you pick a model](model-config.md#claude-code-switches-back-after-you-pick-a-model) |
 | `Model switch ... blocked by a PreModelSwitch hook` | [Request errors](#model-switch-was-blocked-by-a-premodelswitch-hook) |
 | `couldn't save it as your default` / `couldn't confirm it was saved as your default` | [Request errors](#couldnt-save-it-as-your-default) |
 | `Advisor is deprecated` / `Advisor turned off` / `The advisor is turned off` | [Advisor tool](advisor.md) |
 | `is less capable than the current main model` / `Advisor will not activate on the main model` / `cannot advise` | [Request errors](#advisor-is-less-capable-than-the-current-main-model) |
+| `<model> runs at standard speed · /fast switches to <model>` / `Staying on <model> for fast mode` | [Opus 5.6 and fast mode](fast-mode.md#opus-5-6-and-fast-mode) |
 | `Fast mode needs Vertex region global, us or eu` | [Use fast mode on Agent Platform](fast-mode.md#use-fast-mode-on-agent-platform) |
 | `thinking.type.enabled is not supported for this model` | [Request errors](#thinking-type-enabled-is-not-supported-for-this-model) |
 | `Effort '<level>' isn't available with thinking turned off on this model` | [Request errors](#effort-isnt-available-with-thinking-turned-off) |
@@ -620,10 +638,13 @@ The following table lists error messages and the section or step for each.
 | `` 'claude-opus-4-8' does not support the `speed` parameter `` | [Fast mode](fast-mode.md) |
 | `max_tokens must be greater than thinking.budget_tokens` | [Request errors](#thinking-budget-exceeds-output-limit) |
 | `Claude's response exceeded the ... output token maximum` | [Request errors](#response-exceeded-the-output-token-maximum) |
+| `The last attempt reached the limit while still thinking` | Lower the [effort level](model-config.md#adjust-effort-level). |
 | `API Error: 400 due to tool use concurrency issues` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `API Error: 400 orphaned tool_result in conversation history` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `API Error: 400 duplicate tool_use ID in conversation history` | [Request errors](#tool-use-or-thinking-block-mismatch) |
 | `Invalid data in redacted_thinking block` | [Request errors](#invalid-data-in-redacted-thinking-block) |
+| `Opus 5.6 has stronger safeguards that can block biology research` | [Setting your model](model-config.md#setting-your-model) |
+| `Claude can't use thinking from another organization` | [Preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md#account-bound-thinking) |
 | `If other sessions work and this one keeps failing, start a new session` | [Retry unchanged, then without earlier thinking](../13-Enterprise-Admin/llm-gateway-protocol.md#retry-unchanged-then-without-earlier-thinking), on the LLM gateway protocol page |
 | `[Unsupported tool content removed]` | [Request errors](#unsupported-tool-content-removed) |
 | `role 'system' must precede an 'assistant' message` | [Request errors](#role-system-must-precede-an-assistant-message) |
@@ -634,9 +655,12 @@ The following table lists error messages and the section or step for each.
 | `Claude Code is unable to respond to this request, which appears to violate our Usage Policy` | [Request errors](#usage-policy-refusal) |
 | `<model>'s safeguards flagged this message` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
 | `<model>'s safeguards flagged this session` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
+| `<model>'s cryptanalysis safeguards flagged this message` | [Fallback for cryptanalysis flags](model-config.md#fallback-for-cryptanalysis-flags) |
 | `The Cyber Verification Program is not available with the data retention setting of this session` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude) |
+| `<model>'s safeguards flagged an image in this session` / `The flag was for an image.` | Follow the fix in the message. |
 | `<model> has safety measures that flagged this message for a cybersecurity topic` | [Request errors](#safety-measures-flagged-a-cybersecurity-topic) |
 | `` Details: `[reasoning_extraction]` `` | [Request errors](#safeguards-flagged-a-request-for-claudes-reasoning) |
+| `` Details: `[cryptanalysis]` `` | [Model configuration](model-config.md#fallback-for-cryptanalysis-flags) |
 | `API Error: Output blocked by content filtering policy` | [Request errors](#output-blocked-by-content-filtering-policy) |
 | `Installation was killed before it could finish (exit code 137)` | [Troubleshoot installation and login](troubleshoot-install.md#installation-was-killed-before-it-could-finish) |
 | `The connection dropped while downloading the update` | [Troubleshoot installation and login](troubleshoot-install.md#the-connection-dropped-while-downloading-the-update) |
@@ -664,6 +688,7 @@ The following table lists error messages and the section or step for each.
 | `Error: Invalid --agents configuration:` | [Command-line errors](#invalid-agents-configuration) |
 | `Error: --agents takes a JSON object, or a file path only with --print (-p)` | [Command-line errors](#invalid-agents-configuration) |
 | `Error: --agents file not found` | [Command-line errors](#invalid-agents-configuration) |
+| `Agent '<name>' loads now that you trust this folder. Run the command again.` / `can't start here, because trust in this folder isn't saved` / `can't start: this folder isn't trusted` | Follow the fix in the message. |
 | `Error: Settings file exceeds the 2MiB limit` | [Command-line errors](#settings-file-exceeds-the-2mib-limit) |
 | `Configuration error in` | [Command-line errors](#configuration-error-in-claude-json) |
 | `Restored <path> from <backup>` / `Claude Code couldn't restore <path>, so this run uses a backup` | [`CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP`](env-vars.md), [Command-line errors](#configuration-error-in-claude-json) |
@@ -675,6 +700,7 @@ The following table lists error messages and the section or step for each.
 | `couldn't be resolved to a real location, so its skills, commands, and agents weren't loaded` | [Command-line errors](#directory-couldnt-be-resolved-to-a-real-location) |
 | `Error: Workspace not trusted` when starting Remote Control | [Command-line errors](#workspace-not-trusted-when-starting-remote-control) |
 | `Error: Workspace not trusted` when running `claude ultrareview` | [Command-line errors](#workspace-not-trusted-when-running-claude-ultrareview) |
+| `Ultrareview could not launch` | Read the reason after the colon. For a sign-in, plan, or provider reason, see [Ultrareview requirements](ultrareview.md#requirements). |
 | `Ultrareview did not start` | [Command-line errors](#ultrareview-did-not-start) |
 | `Remote Control did not start: "<question>" got no answer` | [Command-line errors](#remote-control-did-not-start-got-no-answer) |
 | `` `<flag>` before `remote-control` is not carried over to the sessions Remote Control starts `` | [Command-line errors](#not-carried-over-to-the-sessions-remote-control-starts) |
@@ -712,21 +738,28 @@ The following table lists error messages and the section or step for each.
 | `Claude Code can't read the keyboard here: stdin is not a terminal` | [Command-line errors](#claude-code-cant-read-the-keyboard-here) |
 | `Claude Code can't prompt here: stdin and stdout are both piped or redirected`, from `claude purge` | [Clear local data](claude-directory.md#clear-local-data) |
 | `Couldn't delete 1 item` / `Couldn't delete <N> items`, from `claude purge` | [Finish a failed `claude purge`](claude-directory.md#finish-a-failed-claude-purge) |
+| `Sessions stay for a folder with a similar name`, from `claude purge` | Run [`claude purge <path>`](claude-directory.md#clear-local-data) on the folder named in the message only if that folder is this project’s old path. |
 | `Transcripts stay for sessions in <path>` / `Transcripts may stay for any git worktrees`, from `claude purge` | Check that each worktree belongs to this project, then run [`claude purge <path>`](claude-directory.md#clear-local-data) on it. |
 | `Git would use a repository that Claude Code cannot match to this project or to one you trusted` / `Claude Code cannot tell which repository git would use here` / `This project's git repository isn't trusted` | [Workspace trust](permissions.md#project-allow-rules-and-workspace-trust) |
 | `git could write through a symbolic link in it` | If you made `.git/index` or an entry in `.git/objects` a symlink, replace it with a copy of its target. |
 | `Error: Input contained only whitespace` | [Command-line errors](#input-contained-only-whitespace) |
 | `Blank prompt — the message was only whitespace, so nothing was sent to the model.` | [Command-line errors](#input-contained-only-whitespace) |
 | `Error: stream-json input carried over 256M characters with no newline` | [Command-line errors](#stream-json-input-carried-over-256m-characters-with-no-newline) |
+| `Skill "<name>" is disabled via disableBundledSkills` / `Workflow "<name>" is disabled via disableBundledSkills` | [`disableBundledSkills`](settings-reference.md#disablebundledskills) |
 | `Unknown command: /<name>`, with or without a `Did you mean` suggestion | [Command-line errors](#unknown-command) |
 | `Diff is too large for ultrareview` / `PR #<N> is too large for ultrareview` | [Command-line errors](#diff-is-too-large-for-ultrareview) |
 | `Could not find merge-base with <branch>` | [Command-line errors](#could-not-find-merge-base-with-the-base-branch) |
 | `Your checkout has no branches (detached HEAD only)` | [Command-line errors](#your-checkout-has-no-branches) |
 | `but its shell has moved to`, from `/code-review ultra` or `/ultrareview` | Start a new session in the repository you want reviewed. |
+| `/big-bets needs auto mode` | [Auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) |
+| `/big-bets isn't available on your plan` / `/big-bets isn't available on Standard seats` / `/big-bets isn't available for your account yet` / `/big-bets needs a Max, Ultra, or Enterprise plan, or a Premium Team seat` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#big-bets) |
+| `Ask your admin to turn on /big-bets` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#big-bets) |
+| `Your organization doesn’t allow this upload`, from `/big-bets` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#big-bets) |
+| `/big-bets couldn’t start` / `/big-bets seems to have stopped` / `/big-bets ended without a results link` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#big-bets) |
 | `Ultrareview clones <owner>/<repo> in the cloud with the GitHub account connected to your Claude account, and none is connected` | [Command-line errors](#no-github-account-is-connected-to-your-claude-account) |
 | `Your connected GitHub account can't see <owner>/<repo>` | [Command-line errors](#your-connected-github-account-cant-see-the-repository) |
 | `The GitHub App preflight failed transiently (network or service hiccup) — retry in a moment to start from GitHub instead` | [Command-line errors](#the-github-app-preflight-failed-transiently) |
-| `Not uploading this working tree` with `the upload cannot follow that setting` | [Command-line errors](#the-repository-upload-cant-follow-a-git-setting) |
+| `Not uploading this working tree` with `follow that setting` | [Command-line errors](#the-repository-upload-cant-follow-a-git-setting) |
 | `Not uploading this working tree` with another cause / `Git will not work in this checkout because its folder, or the .git in it, belongs to another user` | [Send local repositories without GitHub](claude-code-on-the-web.md#send-local-repositories-without-github) |
 | `GitHub isn't connected to your Claude account, so this repository can't be cloned in the cloud` | [Command-line errors](#github-isnt-connected-to-your-claude-account) |
 | `Your GitHub CLI token wasn't sent because it expires within hours` | Follow the fix in the message. |
@@ -736,6 +769,7 @@ The following table lists error messages and the section or step for each.
 | `Single sign-on authorization needed` | [Command-line errors](#single-sign-on-authorization-needed) |
 | `Failed to resume the conversation` | [Command-line errors](#failed-to-resume-the-conversation) |
 | `No conversation found with session ID: <session-id>` | [Command-line errors](#no-conversation-found-with-the-session-id) |
+| `This conversation is also open in` followed by `can't see each other's work` | [Branch a session](sessions.md#branch-a-session) |
 | `The original session is still open and keeps its goal` | [Keep Claude working toward a goal](goal.md) |
 | `Windows reported an error (EBADF) when Claude Code read this session's transcript file` | [Command-line errors](#windows-reported-an-error-ebadf) |
 | `Failed to resolve base branch "HEAD"` / `Failed to resolve HEAD in <folder>` | [Run parallel sessions with worktrees](common-workflows.md#run-parallel-sessions-with-worktrees) |
@@ -745,6 +779,7 @@ The following table lists error messages and the section or step for each.
 | `Cannot switch renderers while work is running in the background` | [Command-line errors](#cannot-switch-renderers-in-this-session) |
 | `Can't restart while work is running in the background` | [Command-line errors](#cant-restart-while-work-is-running-or-remote-control-is-connected) |
 | `Can't restart while Remote Control is connected. To use the installed version, exit and start Claude Code again, then run /resume.` | [Command-line errors](#cant-restart-while-work-is-running-or-remote-control-is-connected) |
+| `Can't restart while the editor is open` / `The editor is open. Close it to background this session.` | Follow the fix in the message. |
 | `Claude Code couldn't restart` | [Command-line errors](#claude-code-couldnt-restart) |
 | `Command failed with ENOENT: <command>` with `Executable not found in $PATH` | Install the missing program, or add its folder to your `PATH`. Then start Claude Code again from a shell that finds the program |
 | `Couldn't open Claude Desktop` | [Command-line errors](#couldnt-open-claude-desktop) |
@@ -754,9 +789,12 @@ The following table lists error messages and the section or step for each.
 | `--desktop requires signing in with a Claude account` | [Coming from the CLI?](../16-Mobile-Desktop/desktop.md#coming-from-the-cli) |
 | `Skill usage reports are not available on this connection.` | [Command-line errors](#skill-usage-reports-are-not-available-on-this-connection) |
 | `Custom output styles can't be selected over Remote Control or from a relayed message` | [Command-line errors](#custom-output-styles-cant-be-selected-over-remote-control) |
+| `didn’t start. To run it, type it yourself` / `/subtask only runs when you type it yourself in this session` | Type the command yourself in the terminal or the Claude mobile app. See [Remote Control limitations](remote-control.md#limitations). |
+| `/plan didn't start. Type it yourself in a session that only your account can send to`, in a cloud session | Start a new session at [claude.ai/code](https://claude.ai/code) and type `/plan` there. |
 | `Output styles are saved to local settings (.claude/settings.local.json), which this session doesn't load` | [Command-line errors](#output-styles-are-saved-to-local-settings-which-this-session-doesnt-load) |
 | `/recap only runs when you ask for it yourself in this session` | [Command-line errors](#recap-only-runs-when-you-ask-for-it-yourself) |
 | `/feedback is disabled by your organization's policy`, or the same for `/bug` or `/share` | [Command-line errors](#feedback-is-disabled-by-your-organizations-policy) |
+| `this computer's history stays with an organization's sign-in` | Unset any other [credential or cloud provider setting](authentication.md#authentication-precedence) and any [gateway](../13-Enterprise-Admin/gateways.md) setting. Then sign in to the Claude Enterprise organization whose policy caused the message. |
 | `Couldn't read loop.md` | [Customize the default prompt with loop.md](scheduled-tasks.md#customize-the-default-prompt-with-loop-md) |
 | `Sandbox settings not changed: <path> couldn't be updated` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#sandbox-settings-not-changed) |
 | `Voice mode is turned off by` / `Voice mode is turned on by` | [Settings precedence](settings.md#settings-precedence) |
@@ -783,6 +821,8 @@ The following table lists error messages and the section or step for each.
 | `headersHelper for MCP server '<name>' references ${user_config.*}` | [Plugin errors](#plugin-command-references-user-config) |
 | `Plugin archive integrity check failed` | [Plugin errors](#plugin-archive-integrity-check-failed) |
 | `SHA pin verification failed: submodule` / `Could not confirm that this repository's submodules are on their recorded commits` | [Git submodules in the marketplace repository](../08-Plugins-Skills/plugins-marketplace-reference.md#git-submodules-in-the-marketplace-repository) |
+| `Couldn't finish the checkout. Run with --debug.`, for a plugin or marketplace | Start a session with [`claude --debug-file <path>`](cli-reference.md#cli-flags) and repeat the install or update in `/plugin`. Read the debug log at that path for the cause. |
+| `npm did not load the script that saves it`, for a plugin from npm | Use npm 7 or later on Node.js. If a script wraps npm, change the script to pass on the `NODE_OPTIONS` value that it receives. |
 | `An npm plugin source must name a registry package` | [Plugin troubleshooting](../08-Plugins-Skills/plugins-troubleshooting.md#an-npm-plugin-source-must-name-a-registry-package) |
 | `The packages it lists are not installed` / `The packages it lists were not installed, because` | [Plugin troubleshooting](../08-Plugins-Skills/plugins-troubleshooting.md#the-packages-it-lists-are-not-installed) |
 | `does not load (...), so Claude Code ignores the whole file` | [Plugin troubleshooting](../08-Plugins-Skills/plugins-troubleshooting.md#does-not-load-so-claude-code-ignores-the-whole-file) |
@@ -811,6 +851,7 @@ The following table lists error messages and the section or step for each.
 | `Plugin directory does not exist: <path>` | [Plugin troubleshooting](../08-Plugins-Skills/plugins-troubleshooting.md#plugin-directory-does-not-exist) |
 | `Plugin "<name>" set this session's agent` / `` A plugin's `agent` setting is deprecated `` | [`agent` setting](settings-reference.md#agent) |
 | `Language server "<name>" couldn't start` | [Plugin troubleshooting](../08-Plugins-Skills/plugins-troubleshooting.md#language-server-doesnt-start) |
+| `LSP server '<name>' quit, and its plugin turns restarts off` | [`restartOnCrash` and `maxRestarts` fields](../08-Plugins-Skills/plugins-reference.md#lspservers) |
 | `Skipping connection (recent failure cached; retries automatically in 15 min, or edit the plugin config to retry now)` | [Plugin errors](#skipping-connection-recent-failure-cached) |
 | `Couldn't check this plugin's permissions` | [Review a plugin before you install](../08-Plugins-Skills/plugins-security.md#review-a-plugin-before-you-install) |
 | `won't load as a plugin because your organization's managed settings set "strictPluginOnlyCustomization"` | [Skills-directory plugins blocked by managed settings](../08-Plugins-Skills/plugins-loading.md#skills-directory-plugins-blocked-by-managed-settings) |
@@ -830,6 +871,7 @@ The following table lists error messages and the section or step for each.
 | `No file was sent: the first time that Claude Code sends a file to a connector` | [Approve files sent to a connector](../06-MCP-Tools/General/mcp.md#approve-files-sent-to-a-connector) |
 | `No file was sent: an organization policy doesn't allow sending files to claude.ai connectors` / `Your organization's settings don't allow sending files to connectors` | [Send files to a connector](../06-MCP-Tools/General/mcp.md#send-files-to-a-connector) |
 | `MCP server "<name>" is disabled — re-enable it via /mcp to use its tools` | [Tool errors](#mcp-server-is-disabled) |
+| `MCP server "<name>" has stopped. Call one of its tools or reconnect it.` | [Stdio servers that exit or fail to start](../06-MCP-Tools/General/mcp.md#stdio-servers-that-exit-or-fail-to-start) |
 | `Computer use is disabled by your organization's policy` / `Couldn't verify your organization's policy for computer use` / `Computer use is off because Claude Code couldn’t read your organization’s app list` | If the message names a fix, follow it. For the Team and Enterprise requirements, see [Computer use](computer-use.md). |
 | `MCP server "<name>" tool "<tool>" timed out after <N>s. The server asked the user a question, and no answer came before the time limit.` | [Tool errors](#mcp-tool-call-timed-out-with-the-servers-question-unanswered) |
 | `The tool "<tool>" could not complete because it requires the user to open a URL` | [Respond to MCP elicitation requests](../06-MCP-Tools/General/mcp.md#respond-to-mcp-elicitation-requests) |
@@ -838,14 +880,21 @@ The following table lists error messages and the section or step for each.
 | `would be spawned with zero tools — refusing` | [Tool errors](#agent-would-be-spawned-with-zero-tools) |
 | `File is covered by a Read deny rule in your permission settings` | [Tool errors](#file-is-covered-by-a-read-deny-rule) |
 | `Not run · permission denied` / `<N> actions not run · permission denied` | [Manage permissions](permissions.md#manage-permissions) |
+| `needs approval before the command can run`, in a `claude -p` run | [Auto-approve tools](headless.md#auto-approve-tools) |
+| `needs approval. The path is outside the working directories for this session` | See [Working directories](permissions.md#working-directories). For a `claude -p` run, also see [Auto-approve tools](headless.md#auto-approve-tools). |
 | `<path> is outside <dirs>; the permissions.blockWritesOutsideWorkingDirectories setting blocks writes outside the working directories` | [Tool errors](#setting-blocks-writes-outside-the-working-directories) |
 | `<path>: Writes outside the working directories are blocked (permissions.blockWritesOutsideWorkingDirectories)` | [Tool errors](#setting-blocks-writes-outside-the-working-directories) |
 | `Writes to Claude Code settings files are blocked while permissions.blockWritesOutsideWorkingDirectories is on` | [Tool errors](#writes-to-claude-code-settings-files-are-blocked) |
+| `This edit changes the frontmatter of a protected file`, in auto mode | If the edit keeps failing, edit the [protected file’s](permission-modes.md#protected-paths) frontmatter yourself. |
 | `This call was refused: it, or a script it names, holds or reads the account's email address` | Ask Claude to retry without the address. This refusal isn’t a security boundary |
 | `cannot contain null bytes (\0)` | [Tool errors](#path-cannot-contain-null-bytes) |
 | `Path contains null bytes` | [Tool errors](#path-cannot-contain-null-bytes) |
+| `CLAUDE_ENV_FILE (<path>) contains null bytes` | [Persist environment variables](../07-Hooks/hooks.md#persist-environment-variables) |
+| `Environment variable <name> contains null bytes` | Remove the null bytes from the variable’s value, then restart Claude Code. |
 | `command contains the invisible character U+FEFF (byte order mark) or U+180E (Mongolian vowel separator), and was not run` | [Tool errors](#command-contains-an-invisible-character) |
+| `not run: a file here has the name of this option` | Rerun the command with the fix in the message, such as `./*` in place of `*`. |
 | `This command's variables and substitutions expand to more text than the permission check reads, so it was not run` | Ask Claude to use fewer or shorter variables and substitutions. |
+| `it is too long to hand to PowerShell on Windows` / `on Windows, one this long runs only if it can be checked whole` | Ask Claude to put the long text in a file and run a short command. |
 | `This call was not run. Claude Code could not confirm that the shell is back in the directory`, from v2.1.323 | [Tool errors](#command-approved-before-a-restart-was-not-run) |
 | `File is too large to read as an image (the limit is 128MB)` | [Tool errors](#file-is-too-large-to-read-as-an-image) |
 | `Cannot read this as an image: <path> is a pipe or a device` | [Tool errors](#file-is-too-large-to-read-as-an-image) |
@@ -855,19 +904,26 @@ The following table lists error messages and the section or step for each.
 | `Blocked: standalone sleep <N>` / `Blocked: sleep <N> followed by:`, or the same with `Start-Sleep` | [Monitor tool](tools-reference.md#monitor-tool) |
 | `Permission to use Monitor has been denied: it runs code as Bash does, and a rule denies Bash.` | [Bash rules that deny or prompt for WebSocket watches](tools-reference.md#bash-rules-that-deny-or-prompt-for-websocket-watches) |
 | `Error: this write left the memory index at MEMORY.md at ..., over its ... read limit` | [Tool errors](#memory-index-is-over-its-read-limit) |
+| `Auto-memory’s MEMORY.md is over` / `Auto-memory’s MEMORY.md won’t load in full` | [Auto memory](memory.md#how-it-works) |
 | `Working directory "<dir>" no longer exists, so this command was not run` | [What persists between commands](tools-reference.md#what-persists-between-commands) |
 | `the settings passed with --settings or the SDK's settings option configure the sandbox but failed validation` | [Sandbox settings](settings-reference.md#sandbox-settings) |
 | `Sandbox is required but failed to initialize: <reason>` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#commands-refused-with-sandbox-is-required) |
 | `too long for macOS, which limits their total size` / `one path in the sandbox's rules is longer than macOS accepts` | Follow the fix in the message, such as shortening a path list or removing unused git worktrees. |
 | `Sandbox is required (sandbox.failIfUnavailable) and stopped being available in this session: <reason>` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#commands-refused-with-sandbox-is-required) |
+| `its settings require a command sandbox, and none is available there`, in a cloud session | Set up the [sandbox prerequisites](sandbox-setup.md#set-up-linux-and-wsl2) on the Linux computer that the message names, then restart Claude Code there. |
+| `does not let a cloud session write into a folder that Windows or PowerShell runs code from` | Make the change yourself on the computer that the message names. |
 | `For AWS STS and IAM the sandbox signs only GetCallerIdentity` | See this message’s row in [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#connection-blocked-by-network-allowlist). |
 | `This command matches a sandbox exclusion but ran in the sandbox` | [`sandbox.excludedCommands`](settings-reference.md#sandbox-excludedcommands) |
+| `Sandbox prompt closed` | Ask Claude to try the blocked action again. |
 | `Script execution timed out after 30000ms without yielding`, from a workflow | Ask Claude to fix the part of the [script](workflows.md) that runs for 30 seconds without awaiting anything. |
 | `could not apply the sandbox's protections to this session's worktree` | [Sandbox settings](settings-reference.md#sandbox-settings) |
 | `Cannot create worktree "<name>": git could write outside this repository` | [Claude Code refuses to use a worktree](worktrees.md#claude-code-refuses-to-use-a-worktree) |
+| `Cannot enter worktree` / `Cannot enter an existing worktree` | [EnterWorktree tool behavior](tools-reference.md#enterworktree-tool-behavior) |
 | `The session was not moved: <path> leads to another folder through a symlink` | [Claude Code refuses to use a worktree](worktrees.md#claude-code-refuses-to-use-a-worktree) |
+| `No worktree was made or entered, because this session didn't start with the repository at <path>`, in a self-hosted environment | To work without a worktree, ask Claude to `cd` to the repository. To work in a worktree, ask Claude to run `git worktree add` and `cd` to the new worktree. |
 | `pkill: refusing to run` | [Tool errors](#pkill-pattern-matches-the-claude-code-process) |
 | `Sandbox settings can't be changed here` / `Sandbox settings are overridden by a higher-priority configuration` | [Troubleshoot Bash sandboxing](sandbox-troubleshooting.md#sandbox-settings-overridden) |
+| `Nothing excluded.`, from `/sandbox exclude` | [`sandbox.excludedCommands`](settings-reference.md#sandbox-excludedcommands) |
 | `GH_HOST names a host other than github.com` / `GH_REPO names a host other than github.com` | Ask Claude to pass `--hostname <host>` on the `gh api` command, as in `gh api --hostname ghe.example.com repos/my-org/my-repo/pulls`. For `GH_REPO`, also have Claude replace the command’s `{owner}` and `{repo}` with real names. |
 | `Failed to write to <name>'s inbox — nothing was sent` | [Tool errors](#failed-to-write-to-a-teammate-inbox) |
 | `Failed to write the plan approval request to the lead's inbox — plan not submitted` | [Tool errors](#failed-to-write-to-a-teammate-inbox) |
@@ -884,7 +940,11 @@ The following table lists error messages and the section or step for each.
 | `Refusing to write <path>: its parent-directory symlink resolution changed after permission was checked` / `Refusing to write <path>: it is a symbolic link. Write to the link's target path instead` | [Tool errors](#refusing-after-a-symlink-changed) |
 | `Refusing to write through symlink: <path>` / `Refusing to write into symlinked directory: <path>` | [Tool errors](#refusing-after-a-symlink-changed) |
 | `Refusing to write <path>: where it leads on disk could not be determined` / `Refusing to read <path>: where it leads on disk could not be determined` | [Tool errors](#refusing-after-a-symlink-changed) |
+| `Cannot use '<path>': it is or leads to a device or process file` | Give Claude a path that doesn’t lead into `/proc` or `/dev`. |
 | `Refusing to search <path>: a path one of its Read deny rules is written through changed while the search was being prepared` / `Refusing to search <path>: it could not be opened` | [Tool errors](#refusing-after-a-symlink-changed) |
+| `not read: symlink to a likely secret`, after an `@` mention | If you want Claude to read the file that the symlink points to, add a [`Read` allow rule](permissions.md#read-and-edit) for that file, then mention the symlink again. |
+| `not read: symlink is broken or leaves the project`, after an `@` mention | If the symlink is broken, repair it. Otherwise, ask Claude to read the file that it points to. |
+| `not read: too large`, after an `@` mention | Ask Claude to read the file by its path. |
 | `can't be verified and was not run` / `Claude can't use tools in its working folder` / `Claude couldn't use a tool in its working folder` | If it keeps happening, start a new session in the place the message suggests. |
 | `its permission check expired before it ran (too many concurrent file operations)` / `ripgrep was found only by name on PATH` | [Tool errors](#refusing-after-a-symlink-changed) |
 | `The search failed, so this is not a "no matches" result: matches may exist` | [Tool errors](#the-search-failed) |
@@ -894,13 +954,16 @@ The following table lists error messages and the section or step for each.
 | `Disk full: a test write beside this command's output file` / `Disk quota used up: a test write beside this command's output file` | [Tool errors](#disk-quota-or-temp-filesystem-is-full) |
 | `The command was not started: this computer's disk is full (ENOSPC)` / `the user's disk quota is used up (EDQUOT)` | [Tool errors](#disk-quota-or-temp-filesystem-is-full) |
 | `The sandbox could not create <dir>, a folder it must protect from the command, because the temp disk is full` | Free space on the temp disk or repair it, then have Claude run the command again. |
+| `EIO: the drive did not confirm that it stored the new content` | Check that the drive has free space and is working, then make the change again. |
 | `Your disk quota is full on the filesystem with Claude Code's temp directory <dir> (EDQUOT)` / `The filesystem with Claude Code's temp directory <dir>, or your disk quota on it, is full (ENOSPC)` | [Tool errors](#disk-quota-or-temp-filesystem-is-full) |
 | `Command output was lost: the temp filesystem at <dir> is full` / `is out of inodes` | [Tool errors](#disk-quota-or-temp-filesystem-is-full) |
 | `File is not valid UTF-8` | [Tool errors](#file-is-not-valid-utf-8) |
 | `File has NUL bytes in its first 8 KB` / `File is UTF-16 big-endian (it starts FE FF), which these tools cannot write` | Ask Claude to make the change with a shell command that keeps the file’s encoding. |
 | `File starts with the UTF-16LE byte-order mark (FF FE) but has an odd number of bytes` | Ask Claude to fix the file’s length with a shell command. |
+| `The existing file is too large to overwrite (1GB limit)` / `File is too large to edit` | Ask Claude to change the file with a shell command. |
 | `git is not installed on this Mac. To install it, run xcode-select --install, then try again.` | [Tool errors](#git-is-not-installed-on-this-mac) |
 | `Refusing to apply edits to <path>: a hook is configured for file edits in this session` | [Tool errors](#a-hook-is-configured-for-file-edits) |
+| `their editor did not confirm in time that it had saved their own changes to the file`, after you accept a diff in VS Code | Save the file in VS Code, then ask Claude to make the edit again. |
 | `no longer leads where it did` / `Could not confirm that working directory "<cwd>" is the directory that this command was permission-checked in` | Ask Claude to try again. |
 | `deferred this call, but`, from a `PreToolUse` hook | [Defer a tool call for later](../07-Hooks/hooks.md#defer-a-tool-call-for-later) |
 | `Hook [<name>] exited with code <N>` / `Hook [<name>] ended without an exit code` | [Hook error in output](../07-Hooks/hooks-guide.md#hook-error-in-output) |
@@ -929,7 +992,10 @@ The following table lists error messages and the section or step for each.
 | `is isolated in the worktree <path>, but <reason>. Refusing to run` | [Background session errors](#command-blocked-by-the-worktree-isolation-checks) |
 | `too complex to verify that it stays inside the worktree` | [Background session errors](#command-blocked-by-the-worktree-isolation-checks) |
 | `This session has no saved transcript` | [Background session errors](#this-session-has-no-saved-transcript) |
+| `Can't move to the background. This session isn't fully saved to disk` | Run `/export` to keep a copy of the conversation. Fix the [failing transcript writes](#transcript-writes-are-failing). Run `/compact` to save a summary of the conversation, then move the session to the background. |
 | `Can't open — this session is running in another terminal` | [Background session errors](#this-session-is-running-in-another-terminal) |
+| `running in tmux pane <pane>` / `running in VS Code` / `running in the Claude Desktop app` | [Background session errors](#this-session-is-running-in-another-terminal) |
+| `running in a background agent`, after `/resume` in agent view | Use that [background session](../09-Agents-Patterns/agent-view.md#the-supervisor-process), or stop it and then try again. |
 | `This conversation is already open in another running Claude session` | [Background session errors](#this-session-is-running-in-another-terminal) |
 | `This session's saved conversation is no longer on disk` | [Background session errors](#this-sessions-saved-conversation-is-no-longer-on-disk) |
 | `This forked session could not be started. Fork the conversation again to retry.` | [Background session errors](#this-forked-session-could-not-be-started) |
@@ -937,7 +1003,9 @@ The following table lists error messages and the section or step for each.
 | `kept <id> — its worktree is still at <path>` | [Background session errors](#worktree-has-commits-that-are-not-pushed-anywhere) if the message’s next line mentions unpushed commits, otherwise [What deleting a session removes](../09-Agents-Patterns/agent-view.md#what-deleting-a-session-removes) |
 | `kept <id> — <n> unpushed commits on <branch>` | [Background session errors](#worktree-has-commits-that-are-not-pushed-anywhere) |
 | `kept <id> — worktree has commits that are not pushed anywhere` | [Background session errors](#worktree-has-commits-that-are-not-pushed-anywhere) |
+| `Couldn't remove worktree` | [Clean up worktrees](worktrees.md#clean-up-worktrees) |
 | `Worktree kept at` with `another Claude Code session (...) is running in it` | [Clean up worktrees](worktrees.md#clean-up-worktrees) |
+| `is mounted in the worktree` / `has something mounted at` | Unmount the disk or folder that’s mounted inside the worktree, then try again. |
 | `terminal host process died — press Enter to restart` / `This session's terminal host process died` | [Background session errors](#terminal-host-process-died) |
 | `Session isn't responding` / `Press enter again to restart this session — it isn't responding` | [Background session errors](#session-isnt-responding) |
 | `Session <id> was stopped while the respawn was in flight` | [Background session errors](#session-was-stopped-while-the-respawn-was-in-flight) |
@@ -964,7 +1032,10 @@ The following table lists error messages and the section or step for each.
 | `daemon binary was deleted (upgrade in progress)` | [Manage sessions from the shell](../09-Agents-Patterns/agent-view.md#manage-sessions-from-the-shell) |
 | `Claude Code process exited with code N` | [Wrapper and IDE errors](#claude-code-process-exited-with-code-n) |
 | `This session’s branch or tag couldn’t be found`, in a self-hosted environment | [Self-hosted environment troubleshooting](../13-Enterprise-Admin/self-hosted-environments-deploy.md#no-longer-exists-on-the-remote) |
+| `The runner doesn't allow a setting in` / `The runner can't read`, in a self-hosted environment | See the [`--confine-repo-settings` flag](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags) and [Repository-committed permission rules](../13-Enterprise-Admin/self-hosted-environments-configuration.md#repository-committed-permission-rules). |
+| `requires git >= 2.32, and its version could not be read` / `` git is there, but `git --version` failed ``, in a self-hosted runner’s log | Follow the fix in the message. |
 | `This session’s repository couldn’t be prepared` / `Claude Code couldn’t start in this self-hosted environment` | [Self-hosted environment troubleshooting](../13-Enterprise-Admin/self-hosted-environments-deploy.md#troubleshooting) |
+| `This runner couldn’t reach bitbucket.org over SSH` / `could not reach bitbucket.org over SSH`, in a self-hosted environment | Follow the SSH config steps in the runner’s log, or ask the team that manages the runner to follow them. |
 | `This folder is not trusted, so`, in a self-hosted runner’s log | [`--trust-workspace` flag](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags), [MCP servers](../13-Enterprise-Admin/self-hosted-environments-configuration.md#mcp-servers) |
 | `Not using the self-hosted runner's model access` | [`allowNestedModelAccessUnderForceLogin` setting](settings-reference.md#allownestedmodelaccessunderforcelogin), [`--nested-model-access` flag](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags) |
 | `Subprocess initialization did not complete within 60000ms` | [Wrapper and IDE errors](#subprocess-initialization-did-not-complete-within-60000ms) |
@@ -982,6 +1053,7 @@ The following table lists error messages and the section or step for each.
 | `Claude Code on <host> stopped when its sign-in ended` / `Claude Code on <host> stopped when its sign-in expired`, in an SSH session in the Desktop app | [Task stopped while you were away](../16-Mobile-Desktop/desktop-ssh-troubleshooting.md#limits-while-desktop-is-disconnected) |
 | `<host> doesn’t have this conversation` / `<host> doesn’t have this conversation right now`, in an SSH session in the Desktop app | [Error cards in a session](../16-Mobile-Desktop/desktop-ssh-troubleshooting.md#ssh-session-stops-or-fails-to-start) |
 | `Claude no longer has the earlier messages`, in an SSH session in the Desktop app | Select **Start fresh**, or send your next message, which starts fresh. |
+| `Couldn’t remove <folder>, so Claude still has access to it`, in the Desktop app | If the message doesn’t give a step, see [Add or remove folders in a session](../16-Mobile-Desktop/desktop.md#add-folders-to-a-session). |
 | `Couldn’t create a worktree on <host>`, in an SSH session in the Desktop app | Check the card’s details for the cause, then select **Try again** or send a message. |
 | `Couldn’t start Claude Code on the remote host` / `Claude Code is missing on the remote host`, in an SSH session in the Desktop app | Select **Try again**, or send your message again, to reinstall Claude Code on the remote machine. |
 | `Could not locate the Claude CLI on PATH` | [Wrapper and IDE errors](#could-not-locate-the-claude-cli-on-path) |
@@ -996,25 +1068,29 @@ The following table lists error messages and the section or step for each.
 | `The file backups are still being copied. Nothing was changed. Try again in a moment.` | Select the same point in [`/rewind`](checkpointing.md) again. When you restore code soon after [`/branch`](sessions.md#branch-a-session), Claude Code can still be copying the file backups to the new session. |
 | `Transcript writes are failing (...)` | [Session saving warnings](#transcript-writes-are-failing) |
 | `Transcript saving is off — CLAUDE_CODE_SKIP_PROMPT_HISTORY is set` | [Session saving warnings](#transcript-saving-is-off-skip-prompt-history) |
+| `Can't save this conversation` / `Can't save conversation to <folder>` | To keep a copy of the conversation, run [`/export`](commands.md) before you exit. If a file or broken symlink blocks the folder path that the message shows, move the file or repair the symlink. |
 | `Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker` | [Session saving warnings](#transcript-saving-is-off-child-session-marker) |
 | `Claude Code's fullscreen renderer didn't finish starting last time on this machine` / `Claude Code's fullscreen renderer has repeatedly failed to start on this machine` | [Fullscreen rendering](fullscreen.md#fullscreen-renderer-didnt-finish-starting) |
 | `Claude Code exited after an unrecoverable interface error (...)` | [Configuration warnings](#exited-after-an-unrecoverable-interface-error) |
 | `Agent descriptions are over the 15.0k-token limit` | [Configuration warnings](#agent-descriptions-are-over-the-15000-token-limit) |
 | `agent descriptions are too long` | [Configuration warnings](#agent-descriptions-are-over-the-15000-token-limit) |
 | `declares type "claudeai-proxy", which only claude.ai connectors use` | Remove the entry from your MCP config. See [Use MCP servers from claude.ai](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai). |
+| `Debug log not written to <path>` | Follow the fix in the message, such as restarting with a different `--debug-file` path. |
 | `hook needs quotes around a path with a space` | [Configuration warnings](#hook-needs-quotes-around-a-path-with-a-space) |
 | `Instruction file not loaded` | [Configuration warnings](#instruction-file-not-loaded) |
 | `~/.claude/CLAUDE.md and ~/.claude/rules no longer load here because CLAUDE_CONFIG_DIR is set` / `~/.claude/CLAUDE.md no longer loads` | Add `@~/.claude/CLAUDE.md` to the `CLAUDE.md` file in your [`CLAUDE_CONFIG_DIR`](env-vars.md#variables) directory, and make that directory’s `rules` folder a symlink to `~/.claude/rules` to keep your rules. |
 | `Not loaded: rename <path>, then restart — its name uses "<name>", a name reserved for the skills synced from your claude.ai account` | [Configuration warnings](#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) |
 | `N skill or command names refused: run with --debug to see which ([names]), rename, then restart` | [Configuration warnings](#skill-or-command-name-refused) |
 | `Ignoring N permissions.allow entries from ... this workspace has not been trusted` | [Configuration warnings](#workspace-has-not-been-trusted) |
+| `set your own sign-in in your shell or ~/.claude/settings.json` | [Variables Claude Code ignores in `env`](settings-reference.md#variables-claude-code-ignores-in-env) |
 | `Two Claude Code config files exist: this run uses <path>, not <path>` | [Configuration warnings](#two-claude-code-config-files-exist) |
-| `a settings change wasn't saved` | Make `~/.claude/settings.json` and the project’s `.claude/settings.local.json` writable, then make the change again. If another tool generates the file, see [A change is lost in new sessions](settings.md#a-change-you-made-in-claude-code-is-lost-in-new-sessions). If a file isn’t valid, see [Fix a broken settings file](settings.md#fix-a-broken-settings-file). |
+| `a settings change wasn't saved` / `couldn't turn on <plugin>` | Make `~/.claude/settings.json` and the project’s `.claude/settings.local.json` writable, then make the change again. If another tool generates the file, see [A change is lost in new sessions](settings.md#a-change-you-made-in-claude-code-is-lost-in-new-sessions). If a file isn’t valid, see [Fix a broken settings file](settings.md#fix-a-broken-settings-file). |
 | `Turned off <rule> for now, but couldn't delete it from the settings file` | Remove the rule from the [settings file](settings.md#edit-a-settings-file) that lists it. |
 | `Make this change again later: <path> could not be updated, so it applies to this session only` | [Configuration warnings](#make-this-change-again-later) |
 | `is a network path, which cannot be added as a working directory` | [Configuration warnings](#working-directory-is-a-network-path) |
 | `Remote managed settings failed to load (<cause>)` | [Configuration warnings](#remote-managed-settings-failed-to-load) |
 | `Your organization requires remote managed settings to load, but they could not be loaded` | [Enforce fail-closed startup](../13-Enterprise-Admin/server-managed-settings.md#enforce-fail-closed-startup) |
+| `Settings from another organization were refused` | Follow the fix in the message. |
 | `Remote managed settings are still loading` | [Configuration warnings](#remote-managed-settings-failed-to-load) |
 | `Remote managed settings did not load` | [Configuration warnings](#remote-managed-settings-failed-to-load) |
 | `Claude Code couldn't load your organization's settings` / `Claude Code couldn't reach Anthropic to load your organization's settings` / `requires them before a session can start` | [Configuration warnings](#couldnt-load-your-organizations-settings) |
@@ -1030,7 +1106,9 @@ The following table lists error messages and the section or step for each.
 | `Your organization's managed settings allow Claude Code to use no API provider at all` | [Configuration warnings](#managed-settings-dont-allow-this-api-provider) |
 | `Your organization's managed settings (allowedProviders) leave no sign-in you can use here` | [`allowedProviders`](settings-reference.md#allowedproviders) |
 | `MCP server <name> is blocked by enterprise managed policy` | [Configuration warnings](#mcp-server-is-blocked-by-enterprise-managed-policy) |
+| `blocked by an unexpected stop earlier in this session (reconnect via /mcp)` | [Stdio servers that exit or fail to start](../06-MCP-Tools/General/mcp.md#stdio-servers-that-exit-or-fail-to-start) |
 | `"<name>" is a reserved MCP server name and was not loaded` | [Configuration warnings](#mcp-server-name-is-reserved) |
+| `Server "<name>" isn't used: anyone on this machine may have written <file>` | Follow the fix in the message. |
 | `Managed MCP server "<name>" was ignored` / `Managed MCP server was ignored` | [What a managed server entry can contain](../06-MCP-Tools/General/managed-mcp.md#what-an-entry-can-contain) |
 | `Managed settings document could not be parsed as a JSON object; none of its settings are in effect. Fix or remove it.` | [Configuration warnings](#managed-settings-document-could-not-be-parsed) |
 | `Your organization's policy could not be read, so this session cannot run a turn.` | Send the error to your administrator. |
@@ -1047,10 +1125,15 @@ The following table lists error messages and the section or step for each.
 | `"teammateMode" must be one of "auto", "tmux", "iterm2", "in-process"` | [`teammateMode`](settings-reference.md#teammatemode) |
 | `The approved plan was saved to <path>, which this session uses from now on` / `The approved plan could not be saved to <path>` | [`plansDirectory`](settings-reference.md#plansdirectory) |
 | `API Error: ANTHROPIC_FOUNDRY_RESOURCE must be a Foundry resource name` | [Configuration warnings](#anthropic-foundry-resource-must-be-a-foundry-resource-name) |
+| `... isn't a valid region name · using ... instead` | Region variables for [Amazon Bedrock](amazon-bedrock.md#3-configure-claude-code) or [Google Cloud’s Agent Platform](google-vertex-ai.md#4-configure-claude-code) |
+| `AWS region ... can't run ...` | [Pin model versions on Amazon Bedrock](amazon-bedrock.md#4-pin-model-versions) |
+| `AWS region ... can't use ANTHROPIC_BEDROCK_REGION_PREFIX=...` | [Cross-region inference profile prefixes](amazon-bedrock.md#cross-region-inference-profile-prefixes) |
+| `No Vertex region is set for ...` | Region variables for [Google Cloud’s Agent Platform](google-vertex-ai.md#4-configure-claude-code) |
 | `headersHelper not run — this workspace has no persisted trust` | [Configuration warnings](#headershelper-not-run) |
 | `Invalid permission rule "..." was skipped: Malformed Tool(content) rule` | [Configuration warnings](#malformed-tool-content-rule) |
 | `matches no tool · check for typos` / `matches no known tool — check for typos` | [Configuration warnings](#matches-no-tool) |
 | `lets <tool> run without asking only in the working directories` / `adds nothing to <tool>'s default` | [Allow a file tool outside the working directories](permissions.md#allow-a-file-tool-outside-the-working-directories) |
+| `The parentheses need a parameter and a value` / `reads <letter> as a parameter name, not a drive` | Follow the fix in the message. |
 | `... is not matched by file permission checks` | [Configuration warnings](#is-not-matched-by-file-permission-checks) |
 | `Write(<path>) never matches · use Edit(<path>)` / `Glob(<path>) never matches · use Read(<path>)` | [Configuration warnings](#is-not-matched-by-file-permission-checks) |
 | `... has a * in a variable's value` / `allows any command at the * in its value · use an exact value` | [Wildcard patterns](permissions.md#wildcard-patterns) |
@@ -1059,6 +1142,7 @@ The following table lists error messages and the section or step for each.
 | `Denying Bash also turns off the PowerShell tool, so Claude has neither` | [Configuration warnings](#denying-bash-also-turns-off-the-powershell-tool) |
 | `defaultMode ignored · CLAUDE_CODE_SUBPROCESS_ENV_SCRUB set` / `permissions.defaultMode doesn't apply while CLAUDE_CODE_SUBPROCESS_ENV_SCRUB is set` | [Manage permissions](permissions.md#manage-permissions) |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT is set, but the 200K limit isn't enforced` | [Configuration warnings](#the-200k-limit-isnt-enforced) |
+| `[1m] is in ... but not in ... · context is 200k tokens where it's missing` | The `[1m]` suffix in [Pin models for third-party deployments](model-config.md#pin-models-for-third-party-deployments) |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" reads as <N> tokens, so Claude Code treats it as the 100k minimum` | [Values and warnings for `CLAUDE_CODE_AUTO_COMPACT_WINDOW`](model-config.md#claude_code_auto_compact_window-values) |
 | `CLAUDE_CODE_AUTO_COMPACT_WINDOW="<value>" isn't a usable size, so Claude Code ignores it` | [Values and warnings for `CLAUDE_CODE_AUTO_COMPACT_WINDOW`](model-config.md#claude_code_auto_compact_window-values) |
 | `Model "<model>" isn't recognized · context assumed to be <N> tokens` / `Claude Code doesn't recognize the model "<model>", so it assumes a context window of <N> tokens` | [Correct the window for a gateway or custom model ID](model-config.md#correct-the-window-for-a-gateway-or-custom-model-id) |
@@ -1134,7 +1218,7 @@ You can tune retry behavior with these environment variables:
 |:---|:---|:---|
 | [`CLAUDE_CODE_MAX_RETRIES`](env-vars.md) | 10 | Number of retry attempts, capped at 15. Lower it to surface failures faster in scripts. With `CLAUDE_CODE_RETRY_WATCHDOG` set on v2.1.199 or later, the cap doesn’t apply, and the default for transient errors other than capacity errors is 300. |
 | [`CLAUDE_CODE_RETRY_WATCHDOG`](env-vars.md) | unset | Set to `1` in unattended sessions such as CI jobs to keep retrying `429` and `529` capacity errors past `CLAUDE_CODE_MAX_RETRIES`. For exceptions, see [When the retry watchdog stops retrying](#when-the-retry-watchdog-stops-retrying). For fast mode requests, see [Handle rate limits](fast-mode.md#handle-rate-limits). |
-| [`CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS`](env-vars.md) | unset | Maximum time in milliseconds that each API request spends waiting out `429` and `529` errors when `CLAUDE_CODE_RETRY_WATCHDOG` is set. When unset, the wait has no limit. Requires Claude Code v2.1.295 or later. |
+| [`CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS`](env-vars.md) | unset | Maximum time in milliseconds that each API request spends waiting out `429` and `529` capacity errors when `CLAUDE_CODE_RETRY_WATCHDOG` is set. When unset, the wait has no limit. Requires Claude Code v2.1.295 or later. |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | no cap | With `CLAUDE_CODE_RETRY_WATCHDOG` set, the longest time in milliseconds one request waits for your plan’s [usage limit](#youve-hit-your-session-limit), such as the session or weekly limit, to reset. When the reset is further away than this cap, the request fails at once, unless usage credits have room or the API couldn’t check them. In those cases it’s retried, and fails if the cap passes before it succeeds. Requires Claude Code v2.1.301 or later. |
 | [`CLAUDE_CODE_RETRY_WATCHDOG_USAGE_LIMIT_RECHECK_MS`](env-vars.md) | unset | Minimum interval in milliseconds between checks of whether a [usage limit](#youve-hit-your-session-limit) was already lifted, while a request waits for that limit to reset with `CLAUDE_CODE_RETRY_WATCHDOG` set. When a check finds the limit lifted, the request goes out at once. Give plain digits from `60000` to `10800000`. When unset or outside that range, no checks are made. For when Claude Code skips these checks, see the [environment variables reference](env-vars.md). Requires Claude Code v2.1.305 or later. |
 | `CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS` | no cap | With `CLAUDE_CODE_RETRY_WATCHDOG` set, the longest time in milliseconds a subagent’s request waits for a per-model [weekly limit](#youve-hit-your-session-limit) such as the Opus limit to reset. On a Fable model, the cap also covers the session and weekly limits. The request fails or retries as the `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` row describes. If you set both variables, the lower cap applies. Requires Claude Code v2.1.336 or later. |
@@ -1872,7 +1956,7 @@ Before v2.1.238, Claude Code sent the app the `run /login` messages listed under
 
 ### [](#oauth-token-revoked-or-expired)OAuth token revoked or expired
 
-Your saved login is no longer valid. A revoked token means you signed out everywhere or an admin removed access; an expired token means the automatic refresh failed mid-session. Both messages report a rejection the API returned for a request Claude Code sent. When the saved login has already been cleared after a failed refresh, see [Login expired](#login-expired) instead. If you authenticate with a long-lived token in [`CLAUDE_CODE_OAUTH_TOKEN`](env-vars.md), you see the same messages when that token expires or is revoked.
+Your saved login is no longer valid. When the saved login has already been cleared after a failed refresh, see [Login expired](#login-expired) instead. If you authenticate with a long-lived token in [`CLAUDE_CODE_OAUTH_TOKEN`](env-vars.md), you see the same messages when that token expires or is revoked.
 
 ```python
 OAuth token revoked · Please run /login
@@ -2246,9 +2330,7 @@ Issuer mismatch in authorization response (RFC 9207): expected "https://auth.exa
 
 - Try the sign-in again from `/mcp`
 - If the error repeats, report it to the server operator. The fix is server-side: the authorization server must return the same issuer in the `iss` parameter that it advertises in its metadata
-- To connect while the server is being fixed, start Claude Code with [`MCP_SDK_GENERATION=v1`](env-vars.md), whose [runtime](../06-MCP-Tools/General/mcp.md#mcp-client-runtimes) doesn’t run this check. This removes a protection against mix-up attacks, so prefer the server-side fix
-
-Before v2.1.232, Claude Code used the v2 runtime only in a gradual rollout or when you set `MCP_SDK_GENERATION=v2`.
+- To connect while the server is being fixed, start Claude Code with [`MCP_SDK_GENERATION=v1`](env-vars.md), which [turns this check off](../06-MCP-Tools/General/mcp.md#compatibility-mode), and sign in again. You then lose a protection against mix-up attacks for every server, and token requests can go over plain HTTP, so prefer the server-side fix
 
 ### [](#stopped-an-oauth-request)Stopped an OAuth request
 
@@ -2265,7 +2347,14 @@ Stopped an OAuth request: https://auth.example.com redirected it more than 5 tim
 
 ### [](#refusing-to-send-credentials-to-non-https-token-endpoint)Refusing to send credentials to non-https token endpoint
 
-On the [v2 runtime](../06-MCP-Tools/General/mcp.md#mcp-client-runtimes), Claude Code sends an [MCP OAuth](../06-MCP-Tools/General/mcp.md#authenticate-with-remote-mcp-servers) token request only to a token endpoint served over HTTPS or at `localhost`, `*.localhost`, `127.0.0.1`, or `::1`. This message means the server’s token endpoint uses `http://` at another address, so Claude Code stopped before sending the request. That happens after the browser sign-in, so the browser step succeeds first, and again whenever Claude Code refreshes the server’s token. In its full form, the message comes from the MCP SDK and quotes the token endpoint it refused. In the debug log, it follows `Error during auth completion:` for a sign-in or `Token refresh failed:` for a refresh. In your shell, `claude mcp login <name>` prints it after `Couldn't complete authentication for "<name>":`, and in a session, `/mcp` shows it under the server’s menu:
+On the [v2 runtime](../06-MCP-Tools/General/mcp.md#mcp-client-runtimes), Claude Code by default sends an [MCP OAuth](../06-MCP-Tools/General/mcp.md#authenticate-with-remote-mcp-servers) token request only to a token endpoint served over HTTPS or at these addresses:
+
+- `localhost`
+- `*.localhost`
+- `127.0.0.1`
+- `::1`
+
+This message means the server’s token endpoint uses `http://` at another address, so Claude Code stopped before sending the request. That happens after the browser sign-in, so the browser step succeeds first, and again whenever Claude Code refreshes the server’s token. At sign-in, `claude mcp login <name>` prints the message after `Couldn't complete authentication for "<name>":`, and `/mcp` shows it under the server’s menu:
 
 ```python
 Refusing to send credentials to non-https token endpoint 'http://192.168.1.50:8123/oauth/token'. OAuth token requests MUST use TLS (localhost / *.localhost / 127.0.0.1 / ::1 are exempt).
@@ -2274,7 +2363,7 @@ Refusing to send credentials to non-https token endpoint 'http://192.168.1.50:81
 Claude Code treats a server URL that has a query string or a long random-looking path segment as possibly secret. For such a server, it redacts the sign-in errors the MCP SDK raises before it shows or logs them. This error then shows `from the MCP SDK for` and the redacted server URL. Other errors from the MCP SDK take the same shape for such a server. The redacted message can be this error only when the server’s token endpoint uses `http://` at an address other than `localhost`, `*.localhost`, `127.0.0.1`, or `::1`. **What to do:**
 
 - Serve that token endpoint over HTTPS, for example by putting the server behind a reverse proxy or tunnel that terminates TLS and configuring the server to advertise the `https://` address
-- To connect without changing the server, start Claude Code with [`MCP_SDK_GENERATION=v1`](env-vars.md), whose [runtime](../06-MCP-Tools/General/mcp.md#mcp-client-runtimes) doesn’t apply this rule and sends the token request over plain HTTP. That choice lasts until you exit and applies to every server. The v1 runtime also skips the [issuer check](#issuer-mismatch-in-authorization-response), so prefer serving the endpoint over HTTPS
+- To connect without changing the server, start Claude Code with [`MCP_SDK_GENERATION=v1`](env-vars.md), so that the token request [can go over plain HTTP](../06-MCP-Tools/General/mcp.md#compatibility-mode), and sign in again. Credentials can then cross the network unencrypted, and a sign-in to any of your servers can continue past the [issuer check](#issuer-mismatch-in-authorization-response), so prefer serving the endpoint over HTTPS
 
 Before v2.1.348, Claude Code also refused an `http://` token endpoint at `*.localhost`.
 
@@ -2886,13 +2975,14 @@ Unable to resize image — could not verify image dimensions are within the 2000
 Unable to resize image — it is a CMYK JPEG, which Claude Code cannot decode, and at …px it is over the 2000x2000px limit, so it cannot be sent. Re-save it as an RGB PNG or JPEG and try again.
 Unable to resize image — it is an animated WebP whose first frame Claude Code cannot decode, and at …px it is over the 2000x2000px limit, so it cannot be sent. Save its first frame as a PNG or JPEG and try again.
 Unable to resize image — its pixels could not be decoded (the file may be damaged, or use an encoding Claude Code cannot read), and it is over the … API limit (… raw, … base64), so it cannot be sent. Re-save it as a PNG or JPEG and try again.
+Unable to resize image — the file is incomplete, damaged or 0 pixels wide or high. If it is still being written, read it again later. If not, get a new copy.
 ```
 
 Claude Code normally resizes large images automatically. These errors mean the image couldn’t be decoded or resized to fit within the API limits. The error you see can name a different pixel limit, such as `2576x2576px` where these examples say `2000x2000px`. **What to do:**
 
 - If the message asks you to convert the image, convert it to PNG, JPEG, GIF, or WebP and attach it again. Claude Code can verify dimensions for these formats from the file header, without decoding the image.
 - If the message reports a dimension or size limit, resize or recompress the image below that limit before attaching.
-- If the message names a cause, such as a CMYK JPEG, an animated WebP, or a possibly damaged file, re-save the image in the format the message suggests and attach it again.
+- If the message names a cause, such as a CMYK JPEG, an animated WebP, or a possibly damaged file, follow the fix in the message.
 
 ### [](#request-rejected-as-unprocessable-by-the-model)Request rejected as unprocessable by the model
 
@@ -3135,7 +3225,7 @@ Your organization admin has disabled this model in the claude.ai admin console, 
 Model "claude-opus-4-8" is restricted by your organization's settings. Using claude-sonnet-4-6 instead.
 ```
 
-Typing `/model <name>` for a restricted model is rejected and the session keeps its current model. For a model disabled in the admin console, the rejection reads `Model '<name>' is restricted by your organization's settings. Run /model to choose a different model.` For a model that managed settings exclude, it reads `Model '<name>' is not available. Your organization restricts model selection.` A notice prefixed with an agent, skill, or command name means the restriction applied to that [subagent’s requested model](../09-Agents-Patterns/sub-agents.md#choose-a-model): the subagent runs on the substituted model and your session’s model is unchanged. Before v2.1.223, Claude Code showed the notice only for subagents launched with the Agent tool. Claude Code treats a model family alias, one of `opus`, `sonnet`, `haiku`, or `fable`, as a request for that family rather than for its newest version. On the Anthropic API and on [Claude Platform on AWS](claude-platform-on-aws.md), a restricted family alias resolves to the newest version of the family that your organization’s settings permit, and the substitution notice names that version. Claude Code rejects `/model <alias>` only when every version of the family is restricted. Before v2.1.205, a family alias was substituted or rejected based on its newest version alone, even when an older version of the same family was allowed. **What to do:**
+Typing `/model <name>` for a restricted model is rejected and the session keeps its current model. For a model disabled in the admin console, the rejection reads `Model '<name>' is restricted by your organization's settings. Run /model to choose a different model.` For a model that managed settings exclude, it reads `Model '<name>' is not available. Your organization restricts model selection.` If the notice starts with a [subagent](../09-Agents-Patterns/sub-agents.md#choose-a-model), skill, or command name, only that one runs on the replacement model. Your session keeps its model. Claude Code treats a model family alias, one of `opus`, `sonnet`, `haiku`, or `fable`, as a request for that family rather than for its newest version. On the Anthropic API and on [Claude Platform on AWS](claude-platform-on-aws.md), a restricted family alias resolves to the newest version of the family that your organization’s settings permit, and the substitution notice names that version. Claude Code rejects `/model <alias>` only when every version of the family is restricted. Before v2.1.205, a family alias was substituted or rejected based on its newest version alone, even when an older version of the same family was allowed. **What to do:**
 
 - Run `/model` to pick from the models your organization allows. Restricted models are hidden from the picker.
 - If the restricted model was set in `--model`, `ANTHROPIC_MODEL`, the `model` field of a settings file, or the `model` frontmatter of a [subagent](../09-Agents-Patterns/sub-agents.md#choose-a-model), skill, or command, remove or update that value so the notice doesn’t recur
@@ -3374,7 +3464,12 @@ The model’s safety measures flagged content in the conversation as a cybersecu
 API Error: Opus 4.8's safeguards flagged this message. Our intentionally broad safeguards allow us to deliver more capabilities faster, but can sometimes flag legitimate cybersecurity work. Send feedback with /feedback or learn more: https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude
 ```
 
-If the message includes the line `` Details: `[reasoning_extraction]` ``, see [Safeguards flagged a request for Claude’s reasoning](#safeguards-flagged-a-request-for-claudes-reasoning). This message links to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude), which grants access for legitimate cybersecurity work. Models with [automatic model fallback](model-config.md#automatic-model-fallback) print a different message; on Opus 5.5 and Sonnet 5.5 it opens with `<model>'s safeguards flagged this session`. That section also covers when Claude Code switches models instead. On [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), and [Microsoft Foundry](microsoft-foundry.md), a cybersecurity flag produces the [Usage Policy refusal](#usage-policy-refusal) message instead. **What to do:**
+If the message includes one of these lines, see the section for that flag:
+
+- `` Details: `[reasoning_extraction]` ``: [Safeguards flagged a request for Claude’s reasoning](#safeguards-flagged-a-request-for-claudes-reasoning)
+- `` Details: `[cryptanalysis]` ``: [Fallback for cryptanalysis flags](model-config.md#fallback-for-cryptanalysis-flags)
+
+This message links to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude), which grants access for legitimate cybersecurity work. Models with [automatic model fallback](model-config.md#automatic-model-fallback) print a different message; on Opus 5.5 and Sonnet 5.5 it opens with `<model>'s safeguards flagged this session`. That section also covers when Claude Code switches models instead. On [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), and [Microsoft Foundry](microsoft-foundry.md), a cybersecurity flag produces the [Usage Policy refusal](#usage-policy-refusal) message instead. **What to do:**
 
 - If your work requires this content, apply for access through the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)
 - If your request wasn’t about a cybersecurity topic, run `/feedback` to report the false positive
@@ -4127,7 +4222,7 @@ Claude Code suggests the closest command name or alias that the menu lists in th
 - A command that exists but isn’t available in this session because a requirement isn’t met, such as your platform, plan, or authentication method. See the entry for [`/web-setup`](web-quickstart.md#web-setup-shows-no-commands-match-or-unknown-command), [`/schedule`](code-claude-com-web-scheduled-tasks.md#schedule-returns-unknown-command), or [`/auto-mode-setup`](auto-mode-config.md#auto-mode-setup-returns-unknown-command). Some commands answer with their own message when your organization’s policy disables them, such as [`Cloud sessions are disabled by your organization's policy`](#cloud-sessions-are-disabled-by-your-organizations-policy)
 - A command from a [plugin](../08-Plugins-Skills/plugins.md) or [MCP server](../06-MCP-Tools/General/mcp.md#use-mcp-prompts-as-commands) that isn’t installed or connected in this session
 
-Claude Code answers an unmatched `/` name this way only in an interactive terminal session. In every other session, it sends the prompt to Claude as a normal message instead, with a note that the command didn’t run and a list of commands Claude can run in the session. Those sessions include:
+Claude Code answers an unmatched `/` name this way only in an interactive terminal session. In every other session, it sends the prompt to Claude as a normal message instead, with a note that the command didn’t run. Those sessions include:
 
 - `-p` runs
 - [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md) applications
@@ -4234,7 +4329,7 @@ Before v2.1.251, Claude Code ended the message with `Please set up GitHub on htt
 You started a [cloud session that uploads your local repository](claude-code-on-the-web.md#send-local-repositories-without-github), or an [ultrareview](ultrareview.md) of a branch, and the upload can’t follow one of the git settings that decide which attribute rules apply to your files. If the upload went ahead and missed a rule, a file that git transforms before storing it, such as one a clean filter encrypts, could reach the cloud as it is on disk. Claude Code refuses the upload instead, and nothing is uploaded:
 
 ```python
-Not uploading this working tree: core.ignoreCase (which decides whether .gitattributes patterns match file names regardless of letter case) is set in <file>, and the upload cannot follow that setting, so a file git would change before storing it (to encrypt it, for example) could be uploaded as it is on disk. Move the core.ignoreCase line into this repository’s .git/config or directly into your ~/.gitconfig, then retry.
+Not uploading this working tree: core.ignoreCase (which decides whether .gitattributes patterns match file names regardless of letter case) is set in <file>. The upload can’t follow that setting, so a file git changes before storing it (to encrypt it, for example) could be uploaded unchanged. Move the core.ignoreCase line into this repository’s .git/config or directly into your ~/.gitconfig, then retry.
 ```
 
 The message names the setting and where it’s set, and ends with the fix for the case you hit. The same refusal appears for `core.attributesFile` and `attr.tree`, each with its own fix. The message can name a config file that your git configuration pulls in through an `include` or `includeIf` directive, even when that directive’s condition doesn’t apply to this repository. **What to do:**
@@ -5523,12 +5618,12 @@ Can't open — this session is running in another terminal
 This conversation is already open in another running Claude session — use that one, or close it and try again
 ```
 
-- **`running in another terminal`**: a process other than a background session holds the conversation, for example a `claude -p` run, or a terminal where you resumed it with `claude --resume` or `/resume`. The row also shows `Open in a terminal`.
+- **`this session is running in`**: a process other than a background session has the conversation open, for example a `claude -p` run or a terminal where you resumed it. The row also shows `Open in a terminal`.
 - **`already open in another running Claude session`**: another [background session](../09-Agents-Patterns/agent-view.md#the-supervisor-process) holds it.
 
 **What to do:**
 
-- For `running in another terminal`: continue in that terminal, or exit that process or let it finish, and then try again
+- For `this session is running in`: continue the conversation where it’s running. To open the session from agent view, exit the process that has the conversation open or let it finish, and then try again.
 - For `already open in another running Claude session`: use that session, or stop it and then try again
 
 Before v2.1.248, only the `already open in another running Claude session` refusal existed: a conversation resumed in a terminal didn’t count as open, and opening the row started a second Claude Code process writing to the same conversation.
@@ -5698,7 +5793,7 @@ On some accounts the message says `daemon` in place of `background service`. On 
 Claude Code couldn’t run its own binary to start the [background service](../09-Agents-Patterns/agent-view.md#the-supervisor-process) that hosts background sessions. On an npm installation, this usually means `npm install -g @anthropic-ai/claude-code` was replacing the binary at that moment, whether you ran it or the [auto-updater](../01-Getting-Started/setup.md#auto-updates) did. The error appears when you open a session from [agent view](../09-Agents-Patterns/agent-view.md):
 
 ```python
-Couldn't start the background service — spawn background service: EACCES: permission denied, posix_spawn '/usr/local/lib/node_modules/@anthropic-ai/claude-code/bin/claude'
+Couldn't start the background service: spawn background service: EACCES: permission denied, posix_spawn '/usr/local/lib/node_modules/@anthropic-ai/claude-code/bin/claude'
 ```
 
 When you start a session with `/background` or `claude --bg`, the same reason appears inside `Couldn't reach the background service (...)`. During the same reinstall window the error can name another code instead, such as `ENOENT` or `ENOEXEC`, or `EUNKNOWN` or `EPERM` on Windows; an `EUNKNOWN` that persists across retries has a [different cause](#eunknown-when-starting-a-background-session). On an npm installation, Claude Code waits for the reinstall to finish and retries on its own: up to ten seconds, and up to two minutes while an npm install of Claude Code is visibly still running on the machine, which covers another Claude Code process downloading an update. When the install outlasts that wait, the failure names the update instead of the bare error code:
@@ -5720,7 +5815,7 @@ The process Claude Code started as the [background service](../09-Agents-Pattern
 Couldn't reach the background service (background service exited before it became reachable (exit code N): <the service's first error line>) — run 'claude daemon status'
 ```
 
-When you open a session from [agent view](../09-Agents-Patterns/agent-view.md), the same reason follows `Couldn't start the background service —`. When the service printed nothing before exiting, the message says `nothing on stderr` instead. Claude Code reports the failure with the service’s error line. Before v2.1.246, the failure surfaced only after a 45-second wait, as `background service did not become reachable within 45s`, without the service’s error line. Two quoted reasons have known causes:
+When you open a session from [agent view](../09-Agents-Patterns/agent-view.md), the same reason follows `Couldn't start the background service`. When the service printed nothing before exiting, the message says `nothing on stderr` instead. Claude Code reports the failure with the service’s error line. Before v2.1.246, the failure surfaced only after a 45-second wait, as `background service did not become reachable within 45s`, without the service’s error line. Two quoted reasons have known causes:
 
 - `Error: claude native binary not installed.`: an npm install was replacing the Claude Code binary at that moment, so the service ran npm’s placeholder instead. Retry after the install finishes; if the line persists with no install running, [complete the npm install](troubleshoot-install.md#native-binary-not-found-after-npm-install). Before v2.1.257, a macOS npm self-update produced this failure on every start during the install window.
 - `nothing on stderr` with exit code 1, on every start, on Windows: `daemon.lock` names a process that Claude Code can neither signal nor prove is gone, so each new service concludes another one holds the lock and exits. A lock whose writer Claude Code can prove is gone is replaced on its own and doesn’t produce this failure. When the failure repeats on every start, delete `~/.claude/daemon.lock`, then open the session or dispatch again. Before v2.1.257, such a lock blocked every start until you deleted the file.
@@ -5944,7 +6039,7 @@ Transcript writes are failing (disk full — ENOSPC) · recent messages may not 
 The warning appears at different points depending on the error:
 
 - On the first failure for conditions that don’t clear on their own: a full disk, an exceeded disk quota, a read-only filesystem, a path over the filesystem’s length limit, or, on macOS and Linux, a permission error
-- After repeated failures spanning at least a minute for everything else, including permission errors on Windows, where an antivirus scan can fail a single write that then succeeds on retry
+- After repeated failures spanning at least a minute for most other errors, including permission errors on Windows
 
 Before v2.1.217, Claude Code dropped the failing writes without a warning, and a later `--resume` missing recent messages was the first sign. **What to do:**
 

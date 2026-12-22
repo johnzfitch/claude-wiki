@@ -221,7 +221,7 @@ To set up workspaces, follow these steps:
 
     ### Turn on 30-day retention
 
-    This step is only for organizations with a [Legacy ZDR arrangement](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope). In other organizations, workspaces have standard data retention, and accepting the terms doesn’t change that. Contact your account team to get ZDR, and then return to this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](spending-cost.md) page in the Claude Console.
+    This step is only for organizations with a [Legacy ZDR arrangement](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope). In other organizations, workspaces have standard data retention, and accepting the terms doesn’t change that. Contact your account team to get ZDR, and then return to this step. If you aren’t sure which applies to you, check the new workspace’s setting on the [Data retention](platform-claude-com-playground.md) page in the Claude Console.
 
     Have an organization admin [turn on 30-day retention](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) for the workspace that serves end customers who aren’t eligible.
 
@@ -243,7 +243,7 @@ To set up workspaces, follow these steps:
 
 Before you move eligible traffic, check your setup:
 
-1.  Have an organization admin open the [Data retention](spending-cost.md) page in the Claude Console. If the page has a dropdown menu at the top, select each workspace there.
+1.  Have an organization admin open the [Data retention](platform-claude-com-playground.md) page in the Claude Console. If the page has a dropdown menu at the top, select each workspace there.
 2.  Confirm that the workspace for end customers who aren’t eligible has standard data retention, and that the one for eligible end customers doesn’t. A wrong setting doesn’t return an error.
 3.  Send one request through the workspace for eligible end customers to a model that your terms cover. Until access is on, the request returns a `404` or `400` error. For the `400` error, see [Model-specific data retention requirements](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
 

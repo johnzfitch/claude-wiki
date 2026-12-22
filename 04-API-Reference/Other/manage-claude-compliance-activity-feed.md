@@ -2,21 +2,15 @@
 title: "Query the Activity Feed - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:54Z"
+fetched_at: "2026-12-22T06:27:15Z"
 tags: ["api"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Query the Activity Feed
 
-Copy page
-
-
-
 Retrieve, filter, and paginate your organization’s Compliance API Activity Feed.
-
-Copy page
-
-
 
 
 
@@ -249,10 +243,9 @@ Some activities belong to a member’s account rather than to one organization, 
 - Account deletion: `account_deleted`
 - Trusted devices: `trusted_device_enrolled`, `trusted_device_credential_rotated`, `trusted_device_revoked`
 - Step-up verification: `step_up_authentication_succeeded`, `step_up_authentication_failed`, `step_up_credential_enrolled`
-- Consents: `user_consent_recorded`, `user_consent_revoked`
 - Changes to personal settings: `claude_user_settings_updated`
 
-Some `user_consent_recorded` and `claude_user_settings_updated` activities have an `organization_id`. Those belong to that organization, and this section does not apply to them. SSO sign-in activities (`sso_login_*`) are not on this list.
+Some `claude_user_settings_updated` activities have an `organization_id`. Those belong to that organization, and this section does not apply to them. SSO sign-in activities (`sso_login_*`) are not on this list.
 
 Until about 17:00 UTC on November 13, 2026, the feed could also record these activities for members on other domains. Those activities stay in the feed.
 
@@ -260,11 +253,17 @@ Only a [key for the parent organization](manage-claude-compliance-api-access.md#
 
 To record these activities for members on other domains, verify those domains.
 
+The feed returns placeholders for some details of these activities if they were recorded for a member on a domain you have not verified. The `ip_address` is `0.0.0.0` and the `user_agent` is `UNKNOWN`. In `claude_user_settings_updated`, each `previous_value` and `current_value` is `null`. Verifying the domain restores most of these details.
+
 
 
 If your parent organization requires SSO, a newly verified domain requires it too, for the same products. Everyone with an email address on that domain, member or not, must then sign in with SSO. In that case, anyone who is not set up in your identity provider cannot sign in.
 
 To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
+
+## Consent activities
+
+The feed returns consent activities (`user_consent_recorded`, `user_consent_revoked`) only when they have an `organization_id`, regardless of when they were recorded.
 
 ## Microsoft Purview sensitivity labels (MIP labels)
 
@@ -287,3 +286,5 @@ Choose a polling or batch consumption pattern and plan SIEM correlation.
 [Handle Compliance API errors](manage-claude-compliance-errors.md)
 
 The full error catalog.
+
+[PreviousSet up the Compliance API](manage-claude-compliance-api-access.md)[NextChats, files, and projects](manage-claude-compliance-content-data.md)

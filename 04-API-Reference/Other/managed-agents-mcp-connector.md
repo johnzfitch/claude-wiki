@@ -2,37 +2,51 @@
 title: "MCP connector - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/mcp-connector"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:58Z"
+fetched_at: "2026-12-22T06:28:01Z"
 tags: ["agents", "api", "authentication", "mcp"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Agents](managed-agents-agent-setup.md)
+
 # MCP connector
-
-Copy page
-
-
 
 Connect MCP servers to your agents for access to external tools and data sources.
 
-Copy page
+
 
-
+`crm`12 tools
 
-[Managed Agents](managed-agents-overview.md)
+`issues`8 tools
 
+`calendar`5 tools
+
+Feature  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 Claude Managed Agents supports connecting [Model Context Protocol (MCP)](https://modelcontextprotocol.io) servers to your agents. This gives the agent access to external tools, data sources, and services through a standardized protocol.
 
@@ -43,7 +57,7 @@ MCP configuration is split across two steps:
 
 This separation keeps secrets out of reusable agent definitions while letting each session authenticate with its own credentials.
 
-On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md).
+On Amazon Bedrock, AgentCore Gateways replace server URLs and the default permission policy differs, so read [Claude Managed Agents for Amazon Bedrock](managed-agents-amazon-bedrock.md#what-differs-from-the-other-guides) first.
 
 ## Declare MCP servers on the agent
 
@@ -69,7 +83,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -88,7 +106,7 @@ github-assistant.md
 ```python
 ---
 name: GitHub Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 mcp_servers:
   - type: url
     name: github
@@ -221,6 +239,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -237,14 +259,25 @@ Credentials are matched by URL, so the vault must contain a credential whose `mc
 
 ### Handle connection and authentication failures
 
-Session creation does not validate MCP connectivity or credentials. It does check each declared server’s host against the environment’s networking. With `limited` networking, session creation fails with a 400 error when a host is not allowed, as described under [Provide authentication at session creation](#provide-authentication-at-session-creation). If an MCP server is unreachable or rejects the supplied credential, the session still starts, and you can still interact with it. The session emits a [`session.error`](managed-agents-reference.md#event-types) event with the `mcp_server_name` of the affected server and a `retry_status`:
+Session creation does not validate MCP connectivity or credentials. It does check each declared server’s host against the environment’s networking. With `limited` networking, session creation fails with a 400 error when a host is not allowed, as described under [Provide authentication at session creation](#provide-authentication-at-session-creation). It also fails [when your organization turns off the MCP connector](#when-your-organization-turns-off-the-mcp-connector). If an MCP server is unreachable or rejects the supplied credential, the session still starts, and you can still interact with it. The session emits a [`session.error`](managed-agents-reference.md#event-types) event with the `mcp_server_name` of the affected server and a `retry_status`:
 
 | Error type | Meaning |
 |----|----|
-| `mcp_connection_failed_error` | The MCP server could not be reached (network error, timeout, or non-authentication HTTP failure). |
+| `mcp_connection_failed_error` | The MCP server could not be reached (network error, timeout, or non-authentication HTTP failure), or [your organization turned off the MCP connector](#when-your-organization-turns-off-the-mcp-connector). |
 | `mcp_authentication_failed_error` | Authentication with the MCP server failed: the server rejected the credential from the attached vault, the server required authentication when no matching credential was configured, or an OAuth token refresh failed. |
 
 You can decide whether to block further interaction on this error, trigger a credential rotation, or let the session continue without the affected server’s tools. The connection is retried on the next `session.status_idle` to `session.status_running` transition.
+
+## When your organization turns off the MCP connector
+
+An organization admin can [turn off the MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md#turn-off-the-mcp-connector-for-your-organization) in the Claude Console. With it off:
+
+- Creating a session whose agent has MCP servers fails.
+- [Updating a session](managed-agents-session-operations.md#updating-the-agent-configuration) to add an MCP server fails.
+- Existing sessions continue without their MCP tools. At the start of each turn, the session emits an `mcp_connection_failed_error` for each MCP server.
+- [Validating an MCP OAuth credential](managed-agents-vaults.md#diagnose-an-o-auth-refresh-failure) in a vault fails.
+
+This Console setting is not available on Amazon Bedrock.
 
 ## Next steps
 
@@ -265,3 +298,5 @@ Send events, stream responses, and interrupt or redirect your session while it r
 [Supported MCP server types](managed-agents-reference.md#supported-mcp-server-types)
 
 Transport requirements for remote MCP servers.
+
+[PreviousWeb tool restrictions](managed-agents-tools-web-restrictions.md)[NextSkills](managed-agents-skills.md)

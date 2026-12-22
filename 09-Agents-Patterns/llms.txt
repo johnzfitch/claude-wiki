@@ -59,7 +59,7 @@ Agents and parallel work
 
 Copy pageCopy page
 
-Coordinate multiple Claude Code instances working together as a team, with shared tasks, inter-agent messaging, and centralized management.
+Coordinate multiple Claude Code instances working together as a team, with inter-agent messaging and centralized management.
 
 Copy pageCopy page
 
@@ -124,7 +124,7 @@ From there, Claude populates a [shared task list](../02-Claude-Code-CLI/interact
 - **Enter**: open the selected teammate’s transcript and message it directly
 - **Escape**: clear the selection. While you’re viewing a teammate’s transcript, Escape interrupts that teammate’s current turn
 
-An idle teammate’s row stays in the panel while any teammate or subagent is still working, so you can select it to review its transcript or send it more work. Once every agent in the panel is idle, idle rows hide after 30 seconds and reappear on the teammate’s next turn; the teammate stays running and addressable while hidden. When more than three teammates are idle at once, the rows beyond the first three collapse into a single row that counts the collapsed teammates, such as `2 idle agents` when five are idle. Select it and press Enter to expand the collapsed rows, or press Esc to collapse them again. Working teammates, failed teammates, and the teammate you’re viewing always keep their own rows. If you want each teammate in its own split pane, see [Choose a display mode](#choose-a-display-mode).
+An idle teammate’s row stays in the panel while any teammate or subagent is still working, so you can select it to review its transcript or send it more work. Once every agent in the panel is idle, idle rows hide after 30 seconds and reappear on the teammate’s next turn; the teammate stays running and addressable while hidden. When more than three teammates are idle at once, the rows beyond the first three collapse into a single row. That row counts the collapsed teammates, such as `2 idle agents` when five are idle. Select it and press Enter to expand the collapsed rows, or press Esc to collapse them again. Working teammates and the teammate you’re viewing keep their own rows. If you want each teammate in its own split pane, see [Choose a display mode](#choose-a-display-mode).
 
 ## [](#control-your-agent-team)Control your agent team
 
@@ -225,23 +225,19 @@ When that teammate finishes planning, it sends a plan approval request to the le
 Each teammate is a full, independent Claude Code session. You can message any teammate directly to give additional instructions, ask follow-up questions, or redirect their approach.
 
 - **In-process mode**: use the up and down arrow keys in the agent panel to select a teammate, then press Enter to view its session and type to send it a message. Press `x` on a selected teammate to stop it. Press Ctrl+T to toggle the task list.
-- **Split-pane mode**: click into a teammate’s pane to interact with their session directly. Each teammate has a full view of their own terminal.
+- **Split-pane mode**: switch to a teammate’s pane to interact with their session directly.
 
 While you’re viewing an in-process teammate, plain text and [skills](../08-Plugins-Skills/skills.md) go to that teammate, and built-in commands go to the lead’s session, with these safeguards:
 
 - `/compact`, `/clear`, and `/rewind` act on the lead’s conversation, so Claude Code asks you to confirm before running one of them from this view.
 - `/model` and `/fast` set the lead’s model and fast mode, not the teammate’s, so they don’t run from this view. A notice tells you why.
 
-A teammate’s model and fast mode are fixed when it spawns.
-
 ### [](#assign-and-claim-tasks)Assign and claim tasks
 
-The shared task list coordinates work across the team. The lead creates tasks and teammates work through them. Tasks have three states: pending, in progress, and completed. A task can also depend on other tasks and shows as blocked in the task list until they’re completed. Teammates don’t self-claim a blocked task, but you or the lead can still assign it. Agents [without the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) coordinate through messages instead of the shared task list. The lead can assign tasks explicitly, or teammates can self-claim:
+A shared task list coordinates work among [agents that have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability). The lead creates tasks and teammates work through them. Tasks have three states: pending, in progress, and completed. A task can also depend on other tasks and shows as blocked in the task list until they’re completed. You or the lead can assign a blocked task. Agents [without the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) coordinate through messages instead of the shared task list. The lead can assign tasks explicitly, or teammates can self-claim:
 
 - **Lead assigns**: tell the lead which task to give to which teammate
 - **Self-claim**: after finishing a task, a teammate picks up the next unassigned, unblocked task on its own
-
-Task claiming uses file locking to prevent race conditions when multiple teammates try to claim the same task simultaneously.
 
 ### [](#shut-down-teammates)Shut down teammates
 
@@ -277,7 +273,7 @@ An agent team consists of:
 |:---|:---|
 | **Team lead** | The main Claude Code session that spawns teammates and coordinates work |
 | **Teammates** | Separate Claude Code instances that each work on assigned tasks |
-| **Task list** | Shared list of work items that teammates claim and complete |
+| **Task list** | Shared list of work items for [agents that have the Task tools](../02-Claude-Code-CLI/tools-reference.md#task-tool-availability) |
 | **Mailbox** | Messaging system for communication between agents |
 
 Each agent’s mailbox is a JSON file at `~/.claude/teams/{team-name}/inboxes/{agent-name}.json`. Claude Code validates every entry when it reads a mailbox file. Entries that don’t match the message format are reported as errors and removed from the file; the valid messages are still delivered. Claude Code reports a message as sent only when the write to the recipient’s mailbox file succeeds, whether the message is plain text or a structured protocol message such as a plan approval or shutdown request. When the write fails, for example because the disk is full or the mailbox directory isn’t writable, the sending agent receives an error and nothing is sent. See [Failed to write to a teammate’s inbox](../02-Claude-Code-CLI/errors.md#failed-to-write-to-a-teammate-inbox) for the error messages and recovery steps. Claude Code manages task dependencies automatically: when a teammate completes a task that other tasks depend on, it unblocks the dependent tasks without any action from you. Teams and tasks are stored locally under a session-derived name. The name is `session-` followed by the first eight characters of the session ID:
@@ -285,7 +281,7 @@ Each agent’s mailbox is a JSON file at `~/.claude/teams/{team-name}/inboxes/{a
 - **Team config**: `~/.claude/teams/{team-name}/config.json`. Claude Code removes the team config directory when the lead’s session exits normally.
 - **Task list**: `~/.claude/tasks/{team-name}/`. This directory stays on disk after the session ends. To change [how long Claude Code keeps it](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically), set [`cleanupPeriodDays`](../02-Claude-Code-CLI/settings-reference.md#cleanupperioddays).
 
-Claude Code generates both of these automatically at session startup and updates them as teammates join, go idle, or leave. The team config holds runtime state such as session IDs and tmux pane IDs, so don’t edit it by hand or pre-author it: your changes are overwritten on the next state update. To define reusable teammate roles, use [subagent definitions](#use-subagent-definitions-for-teammates) instead. The team config contains a `members` array with each member’s name and agent ID. The lead’s entry always carries the agent type `team-lead`. A teammate’s entry carries whatever agent type the lead named when spawning it, whether a [built-in type](sub-agents.md#built-in-subagents) or a [subagent definition](#use-subagent-definitions-for-teammates), and omits the field when the lead named none. Teammates can read this file to discover other team members. There is no project-level equivalent of the team config. A file like `.claude/teams/teams.json` in your project directory is not recognized as configuration; Claude treats it as an ordinary file.
+Claude Code generates both of these automatically at session startup and updates them as teammates join, go idle, or leave. The team config stores runtime state such as session IDs and tmux pane IDs, so don’t create or edit it yourself. To define reusable teammate roles, use [subagent definitions](#use-subagent-definitions-for-teammates) instead. The team config contains a `members` array with each member’s name and agent ID. The lead’s entry always carries the agent type `team-lead`. A teammate’s entry carries whatever agent type the lead named when spawning it, whether a [built-in type](sub-agents.md#built-in-subagents) or a [subagent definition](#use-subagent-definitions-for-teammates), and omits the field when the lead named none. Teammates can read this file to discover other team members. There is no project-level equivalent of the team config. A file like `.claude/teams/teams.json` in your project directory is not recognized as configuration; Claude treats it as an ordinary file.
 
 ### [](#use-subagent-definitions-for-teammates)Use subagent definitions for teammates
 
@@ -468,7 +464,7 @@ Teammate permission requests bubble up to the lead, which can create friction. P
 
 ### [](#agents-stopping-early)Agents stopping early
 
-Teammates may stop after encountering errors instead of recovering. Check their output by selecting the teammate in the agent panel and pressing Enter in in-process mode, or by clicking the pane in split mode, then either:
+Teammates may stop after encountering errors. Check their output by selecting the teammate in the agent panel and pressing Enter in in-process mode, or by switching to its pane in [split-pane mode](#choose-a-display-mode), then either:
 
 - Give them additional instructions directly
 - Spawn a replacement teammate to continue the work
@@ -1100,10 +1096,9 @@ Outside a git repository, sessions write to the working directory directly and a
 
 - **Commit and push**: Claude commits without asking, and pushes the branch when the repository has a remote.
 - **Draft pull request**: Claude opens one when the task calls for it, and the [`#N` label](#pull-request-status) appears on the row.
-- **Never**: pushing to `main` or `master`, force-pushing, and merging.
 - **Your git instructions take precedence**: if the task, `CLAUDE.md`, or [memory](../02-Claude-Code-CLI/memory.md) says you handle committing or pushing yourself, Claude leaves git to you.
 
-A session editing a checkout it didn’t isolate itself still asks before committing or switching branches. This applies when isolation is set to `"none"`, when the worktree move failed, or when the session started inside a worktree that already existed. Whatever the task, Claude ends the job with a report saying what it did and where the work is: a path, a branch, a pull request, or the answer itself.
+Whatever the task, Claude ends the job with a report saying what it did and where the work is: a path, a branch, a pull request, or the answer itself.
 
 #### [](#what-deleting-a-session-removes)What deleting a session removes
 
@@ -1250,7 +1245,12 @@ Every background session has a short ID you can use from the shell. The ID is pr
 
 ### [](#list-sessions-as-json)List sessions as JSON
 
-`claude agents --json` prints active sessions as a JSON array and exits: every live session, plus background sessions that are still working or blocked even when their process has exited. Add `--all` to also include completed background sessions, and `--cwd <path>` to limit the list to sessions started under that directory. Each entry describes one session:
+`claude agents --json` prints these sessions as a JSON array and exits:
+
+- Sessions with a running process. If you share `~/.claude` between several machines or containers, a running session [can be missing](../02-Claude-Code-CLI/claude-directory.md#cleaned-up-automatically).
+- Background sessions in the `working` or `blocked` state that have no running process.
+
+Add `--all` to also include completed background sessions, and `--cwd <path>` to limit the list to sessions started under that directory. Each entry describes one session:
 
 | Field | Present | Description |
 |:---|:---|:---|
@@ -1358,7 +1358,7 @@ When [transcript cleanup](../02-Claude-Code-CLI/settings-reference.md#cleanupper
 
 These messages mean another Claude Code process on this machine has the stopped session’s saved conversation open, so agent view and `claude attach` won’t open the session:
 
-- `Can't open — this session is running in another terminal`: another process has the conversation open, such as a `claude -p` run or a terminal where you resumed it. Continue in that terminal, or exit that process or let it finish, then open the session again.
+- `Can't open — this session is running in`: another process has the conversation open, such as a `claude -p` run or a terminal where you resumed it. Continue the conversation where it’s running. Otherwise, exit that process or let it finish, then open the session again.
 - `This conversation is already open in another running Claude session`: another background session has the conversation open. Use that session, or stop it and open this session again.
 
 Claude Code saves a reply you typed with the refused attempt, except one prefixed with `!` or `/`, and sends it the next time the session starts.
@@ -18402,7 +18402,7 @@ Claude Code includes additional helper agents for specific tasks.
 |:---|:---|:---|
 | claude | None of its own; follows the [model order](#choose-a-model) when Claude spawns it as a subagent | When a task doesn’t fit a more specialized agent. A catch-all with every tool [available to subagents](#available-tools). Also the default agent for a dispatched [background session](agent-view.md); [which permission mode it starts in](agent-view.md#permission-mode-model-and-effort) depends on how the session was started |
 | statusline-setup | Sonnet | When you run `/statusline` to configure your status line |
-| claude-code-guide | Haiku | When you ask questions about Claude Code features |
+| claude-code-guide | Haiku. The agent can switch if the [default Haiku](../02-Claude-Code-CLI/model-config.md#model-aliases) isn’t available in your cloud provider account or [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) and you haven’t [pinned one](../02-Claude-Code-CLI/model-config.md#pin-models-for-third-party-deployments). It can then use the [`CLAUDE_CODE_SUBAGENT_MODEL`](#choose-a-model) variable’s value, or else your conversation’s model | When you ask questions about Claude Code features |
 | web-fetch | Haiku, or the model of the conversation that starts it [when it can’t use Haiku](../02-Claude-Code-CLI/tools-reference.md#which-model-the-web-fetch-subagent-runs-on) | When Claude reads a web page in a [session that uses this subagent](../02-Claude-Code-CLI/tools-reference.md#web-fetch-subagent) |
 
 Built-in subagents are registered by default in interactive sessions. You can restrict them with a deny rule or an environment variable:
@@ -18927,8 +18927,8 @@ Subagent memory is part of [auto memory](../02-Claude-Code-CLI/memory.md#auto-me
 ##### Persistent memory tips
 
 - `project` is the recommended default scope. It makes subagent knowledge shareable via version control.
-- Ask the subagent to consult its memory before starting work: “Review this PR, and check your memory for patterns you’ve seen before.”
-- Ask the subagent to update its memory after completing a task: “Now that you’re done, save what you learned to your memory.”
+- [@-mention the subagent](#invoke-subagents-explicitly) and ask it to consult its memory before starting work: `@agent-code-reviewer Review this PR, and check your memory for patterns you've seen before.`
+- In the prompt that starts the task, ask the subagent to update its memory: `@agent-code-reviewer Review this PR, then save what you learned to your memory.`
 - Include memory instructions directly in the subagent’s markdown file so it proactively maintains its own knowledge base:
 
   ``` shiki
@@ -19285,12 +19285,16 @@ With this value, your subagents can delegate to a second layer of their own, and
 
 ### [](#concurrent-subagent-limit)Concurrent subagent limit
 
-By default, at least 20 subagents can run at once in a session. At the limit, spawning another with the Agent tool fails with `Concurrent subagent limit reached`, and the error tells Claude not to retry. Spawning succeeds again when the running count drops below the limit. To change the limit, set [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) to any positive whole number. Requires Claude Code v2.1.217 or later. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt from the limit. The limit blocks only subagents Claude spawns with the Agent tool, but other runs occupy the same slots:
+Claude Code limits how many subagents Claude can run at once in a session. From v2.1.349, the default on your machine depends on its memory:
 
-- An in-session fork you start with [`/subtask`](#fork-the-current-conversation) takes a slot while it runs and is never blocked by the limit.
-- [Resuming a subagent](#resume-subagents) that already finished takes a fresh slot without checking the limit, so resumes can push the running count past it.
+- **More than 4 GB**: 64 subagents
+- **4 GB or less**: 32 subagents
 
-Agents that other features run, such as [workflow](../02-Claude-Code-CLI/workflows.md) agents and [agent team](agent-teams.md) teammates, follow their own limits instead. There’s no limit on the total number of subagents Claude can spawn over a session.
+If you see `Concurrent subagent limit reached`, Claude can start more subagents after running ones finish. To change the limit, set [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) to a positive whole number. Some runs work differently:
+
+- **[`/subtask`](#fork-the-current-conversation) forks and [resumed subagents](#resume-subagents)**: count toward the limit but aren’t blocked by it
+- **[Ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) sessions**: exempt from the limit
+- **[Workflow](../02-Claude-Code-CLI/workflows.md) agents and [agent team](agent-teams.md) teammates**: don’t count toward the limit
 
 ### [](#manage-subagent-context)Manage subagent context
 

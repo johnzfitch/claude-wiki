@@ -2,21 +2,16 @@
 title: "Prompting Claude Fable 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-14T06:30:50Z"
+fetched_at: "2026-12-22T06:27:03Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Fable 5](../20-Models/models-fable-5-overview.md)
+
 # Prompting Claude Fable 5
 
-Copy page
-
-
-
 Behavioral differences and prompting patterns for Claude Fable 5 and Claude Mythos 5, covering effort, instruction following, long runs, memory, and scaffolding changes.
-
-Copy page
-
-
 
 This guide covers the prompting and scaffolding patterns specific to Claude Fable 5 and Claude Mythos 5. For the model’s specifications, pricing, and availability, see [Claude Fable 5](../20-Models/models-fable-5-overview.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 
@@ -26,7 +21,7 @@ Claude Fable 5 has several behavioral differences from Claude Opus 4.8 that migh
 
 
 
-For how thinking works on Claude Fable 5 and Claude Mythos 5 (adaptive thinking only, summarized-only thinking output, no extended thinking budgets), see [Thinking](../04-API-Reference/Guides/build-with-claude-thinking.md#configuring-thinking). For the `refusal` stop reason and fallback handling, see [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md).
+For how thinking works on Claude Fable 5 and Claude Mythos 5 (adaptive thinking only, summarized-only thinking output, no extended thinking budgets), see [Thinking types by model](../04-API-Reference/Guides/build-with-claude-thinking-reference-configuration.md#thinking-types-by-model). For the `refusal` stop reason and fallback handling, see [Refusals and fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md).
 
 Claude Fable 5 runs safety classifiers that target offensive cybersecurity techniques (such as building exploits, malware, or attack tooling), biology and life sciences content (such as lab methods or molecular mechanisms), and extraction of the model’s summarized thinking. Benign cybersecurity work and beneficial life sciences tasks might also trigger these safeguards. To re-route declined requests automatically, configure [server-side or client-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md) to Claude Opus 4.8.
 
@@ -216,5 +211,5 @@ Do not route narration or internal reasoning through `send_to_user`; over-callin
 - **Start at the top of your difficulty range.** Pick a task harder than what you’d assign to prior models, and have Claude Fable 5 scope it, ask clarifying questions, and carry it out.
 - **Make self-verification explicit in long-run prompts.** Separate, fresh-context verifier subagents tend to outperform self-critique. For long-running tasks, instruct: `Establish a method for checking your own work at an interval of [X] as you build. Run this every [X interval], verifying your work with subagents against the specification.`
 - **Refactor existing prompts and skills.** Skills developed for prior models are often too prescriptive for Claude Fable 5 and can degrade output quality. Review and consider removing older instructions if default performance is better. Claude Fable 5 also does a good job of updating skills as it works, based on what it learns from the current task.
-- **Don’t instruct Claude to reproduce its reasoning in the response.** Prompts, skills, or harness instructions that tell the model to echo, transcribe, or explain its internal reasoning as response text might trigger the [`reasoning_extraction` refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response) on Claude Fable 5. Server-side fallback with `fallbacks: "default"` doesn’t retry requests declined with `reasoning_extraction`; that refusal is returned to you. Audit existing skills and system prompts for reflection or show-your-thinking instructions when migrating. If your application needs reasoning visibility, read the structured `thinking` blocks from [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) instead, and use a [send-to-user tool](#create-a-send-to-user-tool) to surface progress during long runs. You can still ask for a short explanation of the answer or a summary of the actions taken; see [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+- **Don’t instruct Claude to reproduce its reasoning in the response.** Prompts, skills, or harness instructions that tell the model to echo, transcribe, or explain its internal reasoning as response text might trigger the [`reasoning_extraction` refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md) on Claude Fable 5. Server-side fallback with `fallbacks: "default"` doesn’t retry requests declined with `reasoning_extraction`; that refusal is returned to you. Audit existing skills and system prompts for reflection or show-your-thinking instructions when migrating. If your application needs reasoning visibility, read the structured `thinking` blocks from [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) instead, and use a [send-to-user tool](#create-a-send-to-user-tool) to surface progress during long runs. You can still ask for a short explanation of the answer or a summary of the actions taken; see [Reasoning extraction](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction).
 - **Create a send-to-user tool.** For long, asynchronous agents, a client-side tool delivers messages to the user verbatim without ending the turn. See [Create a send-to-user tool](#create-a-send-to-user-tool).

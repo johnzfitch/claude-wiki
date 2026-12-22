@@ -2,36 +2,48 @@
 title: "Self-hosted sandboxes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:45Z"
+fetched_at: "2026-12-22T06:28:20Z"
 tags: ["api", "authentication", "mcp"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+
 # Self-hosted sandboxes
-
-Copy page
-
-
 
 Run Claude Managed Agents sessions in self-hosted sandboxes, keeping tool execution, files, and network egress in your own infrastructure.
 
-Copy page
+
 
-
+Your infrastructure
 
-Self-hosted sandboxes
+\$ ./build.sh
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Self-hosted sandboxes move the agent’s tool execution from Anthropic-managed cloud sandboxes into infrastructure you control, while Anthropic keeps running the agent. To learn what that means and decide whether it fits your agent, see [Choosing an agent environment](managed-agents-choosing-an-environment.md).
 
@@ -87,10 +99,12 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     Java
     PHP
     Ruby
+    Rust
     Terraform
 
-    CLI
+    LanguageCLI
 
+    CLI
     
 
     ``` shiki
@@ -129,9 +143,17 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     Run this on the worker host.
 
-    Homebrew (macOS)
-    curl (Linux/WSL)
-    go install
+    curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
+    Homebrew (macOS)Homebrew (macOS)
+    go installgo install
+
+    curl (macOS, Linux, WSL)
+
+    ``` shiki
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+
+    
 
     Homebrew (macOS)
 
@@ -140,25 +162,6 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     ```
 
     
-
-    curl (Linux/WSL)
-
-    For Linux environments, download the release binary directly.
-
-    ``` shiki
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
     go install
 
@@ -178,7 +181,7 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
     Check the installation:
 
@@ -194,8 +197,8 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     Create the working directory, then start the worker with `--workdir` set to it. Without the flag, the worker uses the current directory.
 
-    Linux
-    macOS
+    LinuxLinux
+    macOSmacOS
 
     Linux
 
@@ -236,9 +239,11 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -265,9 +270,11 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -300,8 +307,8 @@ On macOS, the worker’s bash tool runs the system Bash 3.2 at `/bin/bash`, even
 
     On the worker host, read the file the agent wrote:
 
-    Linux
-    macOS
+    LinuxLinux
+    macOSmacOS
 
     Linux
 
@@ -428,59 +435,53 @@ Shared responsibility model for self-hosted sandbox environments.
 
 ## Availability
 
-Self-hosted sandboxes
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Note  
 You write your own worker, which calls the Environments Work endpoints.
@@ -489,16 +490,15 @@ You write your own worker, which calls the Environments Work endpoints.
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousCalls that fail](managed-agents-limited-sandbox-api-calls-rejected-calls.md)[NextDeploy workers](managed-agents-self-hosted-sandboxes-workers.md)

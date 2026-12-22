@@ -2,37 +2,46 @@
 title: "Fast mode - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/fast-mode"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:47Z"
+fetched_at: "2026-12-22T06:27:00Z"
 tags: ["api"]
 ---
 
 # Fast mode
 
-Copy page
-
-
-
 Get up to 2.5x higher output tokens per second from supported Claude models.
 
-Copy page
+Output tokens per second
 
-
+Fast
 
-Fast mode
+Standard
 
-- [Models](#feature-availability) 
-  - Claude Fable 5.2Includes Mythos
-  - Claude Opus 5.5
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Models on Google CloudAnthropic managed
-  - Claude Models on Google CloudGoogle managed
-  - Microsoft Foundry
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+**Up to 2.5×**
+
+Models  
+- Claude Fable 5.2Includes Mythos
+- Claude Opus 5.6
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Google Cloud
+- Microsoft Foundry
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+Pricing  
+- [See rates](#pricing)
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -44,19 +53,21 @@ Set `speed: "fast"` on the request.
 
 Set `speed` on the agent’s model object, for example `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in. Fast mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast mode is in research preview on Claude Opus 5.
+Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in.
+
+Fast mode is available for Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. For Claude Opus 5.6, it’s available on Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed). It’s in research preview for Claude Opus 5. [Availability](#feature-availability) lists the platforms for each model.
 
 ## How fast mode works
 
 Fast mode runs the same model with a faster inference configuration. There is no change to intelligence or capabilities.
 
 - Up to 2.5x higher output tokens per second compared to standard speed
-- Speed benefits are focused on output tokens per second (OTPS), not time to first token (TTFT)
-- Compatible with [streaming](build-with-claude-streaming.md), where the OTPS gain is most visible
+- Speed benefits apply to output tokens per second (OTPS), not time to first token (TTFT)
+- Compatible with [Streaming messages](build-with-claude-streaming.md), where the OTPS gain is most visible
 
 ## Basic usage
 
-Fast mode works only on supported models. See [Availability](#feature-availability) for details, including which models need a beta header.
+Choose a model that [Availability](#feature-availability) lists for your platform, and check there whether it needs a beta header. Then, set the speed on your request:
 
 cURL
 
@@ -75,6 +86,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -97,10 +112,12 @@ for block in response.content:
         print(block.text)
 ```
 
+### Fast mode on Microsoft Foundry
+
 On [Claude in Microsoft Foundry](build-with-claude-claude-in-microsoft-foundry.md), fast mode has its own model IDs, and the deployment sets the speed. Send fast mode requests to a deployment of the fast mode model, and leave out `speed`:
 
 | Model             | Fast mode model ID       |
-|:------------------|:-------------------------|
+|-------------------|--------------------------|
 | Claude Fable 5.2  | `claude-fable-5-2-fast`  |
 | Claude Mythos 5.2 | `claude-mythos-5-2-fast` |
 | Claude Opus 5.5   | `claude-opus-5-5-fast`   |
@@ -113,6 +130,8 @@ Fast mode has a dedicated rate limit that is separate from standard rate limits.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale [usage tiers](../Endpoints/rate-limits.md). You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](#feature-availability).
+
 The response includes headers that indicate your fast mode rate limit status:
 
 | Header | Description |
@@ -124,7 +143,7 @@ The response includes headers that indicate your fast mode rate limit status:
 | `anthropic-fast-output-tokens-remaining` | Remaining fast mode output tokens |
 | `anthropic-fast-output-tokens-reset` | Time when the fast mode output token limit resets |
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-cost.md) page in the Claude Console.
+To see your fast mode rate limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 Fast mode also has its own [ramp limits](../Endpoints/rate-limits.md#ramp-limits). After a sharp increase in fast mode usage, requests can return a `429` error even while you’re under your fast mode rate limit.
 
@@ -149,6 +168,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -208,7 +231,7 @@ If you’d prefer to fall back to standard speed rather than wait for fast mode 
 
 Falling back from fast to standard speed results in a [prompt cache](build-with-claude-prompt-caching.md) miss. Requests at different speeds do not share cached prefixes.
 
-If Claude refuses a fast mode request, [Fallback for fast mode requests](build-with-claude-refusals-and-fallback.md#falling-back-from-fast-mode) shows how to fall back at standard speed.
+If Claude refuses a fast mode request, [Fallback with fast mode](build-with-claude-refusals-and-fallback-reference-fast-mode.md) shows how to fall back at standard speed.
 
 Because setting `max_retries` to `0` also disables retries for other transient errors (overloaded, internal server errors), the following examples resend the request after those errors.
 
@@ -225,6 +248,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -271,78 +296,66 @@ message = create_message_with_fast_fallback(
 
 ## Pricing
 
-Fast mode is priced at a multiplier on standard rates across the full context window, including requests over 200k input tokens. On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. See [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing).
+Fast mode is priced at a multiplier on standard rates across the full context window, including requests over 200k input tokens:
 
 | Model             | Input           | Output          |
 |-------------------|-----------------|-----------------|
 | Claude Fable 5.2  | \$16 USD / MTok | \$80 USD / MTok |
 | Claude Mythos 5.2 | \$16 USD / MTok | \$80 USD / MTok |
+| Claude Opus 5.6   | \$8 USD / MTok  | \$40 USD / MTok |
 | Claude Opus 5.5   | \$8 USD / MTok  | \$40 USD / MTok |
 | Claude Opus 5     | \$10 USD / MTok | \$50 USD / MTok |
 
-Fast mode pricing stacks with other pricing modifiers:
+[Prompt caching multipliers](../../17-Billing-Plans/about-claude-pricing.md#prompt-caching) and the [data residency multiplier](../../17-Billing-Plans/about-claude-pricing.md#data-residency-pricing) apply on top of fast mode prices. For complete pricing details, see the [Pricing](../../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing) page.
 
-- [Prompt caching multipliers](../../17-Billing-Plans/about-claude-pricing.md#prompt-caching) apply on top of fast mode pricing.
-- [Data residency](../Other/manage-claude-data-residency.md) multipliers apply on top of fast mode pricing.
-
-For complete pricing details, see the [Pricing](../../17-Billing-Plans/about-claude-pricing.md#fast-mode-pricing) page.
+On Claude Models on Google Cloud (Google managed), Google Cloud sets fast mode prices. For those prices, see [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing).
 
 ## Availability
 
-Fast mode is available only on the following models. If your model doesn’t support fast mode, you can migrate to one that does, such as Claude Opus 5.5. See the [Claude Opus 5.5 migration guide](../../20-Models/models-opus-5-5-migration-guide.md).
+To access fast mode on Claude Opus 5, contact your account manager.
 
-To access fast mode on Claude Opus 5, contact your account manager or [join the waitlist](https://claude.com/fast-mode).
-
-Fast mode
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
-APIs  
-- Messages API
-- Managed AgentsOnly with Claude Opus 5.5, Claude Opus 5
+Messages API  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.5
+- Claude Opus 5Research preview, requires `fast-mode-2026-02-01`
 
-Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
-- Claude Opus 5.5
-- 
-  Claude Opus 5
-  Research preview,
-  requires
-  fast-mode-2026-02-01
-  on Messages API
+Managed Agents  
+- Claude Opus 5.5
+- Claude Opus 5Research preview
 
 Claude Models on Google Cloud (Anthropic managed)
 
-APIs  
-- Messages API
-- Managed AgentsOnly with Claude Opus 5.5
+Messages API  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6, Opus 5.5
 
-Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
-- Claude Opus 5.5
+Managed Agents  
+- Claude Opus 5.6, Opus 5.5
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
 
 Microsoft Foundry (hosted on Azure)
 
 API  
-- Messages API
+- Messages API
 
 Model  
-- Claude Opus 5.5
+- Claude Opus 5.5
 
 Note  
 On Microsoft Foundry, fast mode has its own model IDs, which end in `-fast`. Send requests to a deployment of the fast mode model, and leave out `speed`.
@@ -350,11 +363,11 @@ On Microsoft Foundry, fast mode has its own model IDs, which end in `-fast`. Sen
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2
-- Claude Mythos 5.2
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
 
 Note  
 On Microsoft Foundry, fast mode has its own model IDs, which end in `-fast`. Send requests to a deployment of the fast mode model, and leave out `speed`.
@@ -363,17 +376,14 @@ On Microsoft Foundry, fast mode has its own model IDs, which end in `-fast`. Sen
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `speed: "fast"`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
-
-Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting.
-
-HIPAAEligible
+HIPAA  
+Eligible
 
 ## Next steps
 
@@ -398,3 +408,5 @@ Control how many tokens Claude uses when responding with the effort parameter, t
 [Streaming messages](build-with-claude-streaming.md)
 
 Stream Messages API responses incrementally with server-sent events, including text, tool use, and extended thinking deltas.
+
+[PreviousBuild an orchestration mode](build-with-claude-mid-conversation-effort-example.md)[NextPrompt caching](build-with-claude-prompt-caching.md)

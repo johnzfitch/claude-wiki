@@ -2,21 +2,15 @@
 title: "How tool use works - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:52Z"
+fetched_at: "2026-12-22T06:27:49Z"
 tags: ["agents", "api", "cli"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # How tool use works
 
-Copy page
-
-
-
 Understand the tool use loop, where tools run, and when to use tools instead of prose.
-
-Copy page
-
-
 
 This page explains the concepts behind tool use: where tools run, how the agentic loop works, and when tool use is the right approach. For hands-on guidance, start with the [Build a tool-using agent](agents-and-tools-tool-use-build-a-tool-using-agent.md) tutorial or the [Define tools](agents-and-tools-tool-use-implement-tool-use.md) guide.
 
@@ -60,7 +54,7 @@ The canonical shape is a `while` loop keyed on `stop_reason`:
 4.  Send a new request containing the original messages, the assistant’s response, and a user message with the `tool_result` blocks.
 5.  Repeat from step 2 while `stop_reason` is `"tool_use"`.
 
-In practice this reads as: while `stop_reason == "tool_use"`, run the tools and continue the conversation. The loop exits on any other stop reason (`"end_turn"`, `"max_tokens"`, `"stop_sequence"`, or `"refusal"`), which means Claude has either produced a final answer or stopped for another reason that your application should handle.
+In practice, this reads as: while `stop_reason == "tool_use"`, run the tools and continue the conversation. The loop exits on any other stop reason, such as `"end_turn"`, `"max_tokens"`, `"stop_sequence"`, or `"refusal"`. At that point, Claude has either produced a final answer or stopped for another reason that your application should handle.
 
 [Async tools](agents-and-tools-tool-use-async-tools.md) are an optional way to handle a slow user-defined tool. Answer the call with a `tool_result` block before the tool finishes, and send its output later. If you use them, change this loop as [Make tool calls async](agents-and-tools-tool-use-make-tool-calls-async.md) describes.
 
@@ -112,3 +106,5 @@ Schema specification, descriptions, and `tool_choice`.
 [Tool reference](agents-and-tools-tool-use-tool-reference.md)
 
 Directory of Anthropic-provided tools.
+
+[PreviousTool use](agents-and-tools-tool-use-overview.md)[NextTutorial: Build a tool-using agent](agents-and-tools-tool-use-build-a-tool-using-agent.md)

@@ -2,7 +2,7 @@
 title: "Bringing memory to teams | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/memory"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:08Z"
+fetched_at: "2026-12-22T06:28:19Z"
 tags: ["news-research"]
 ---
 
@@ -56,7 +56,7 @@ Memory introduces new safety considerations and we've designed the feature to be
 
 ### Getting started
 
-To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](../15-Claude-AI-Features/importing-and-exporting-your-memory-from-claude.md).
+To see memory in action, enable the feature in Settings, and let Claude generate memory with your past chats at initial set-up. Ask Claude questions like “what were we working on last week?” to see what Claude remembers across your existing chats and connected tools. If you would like to bring your memory details over from a different AI tool or export your memory from Claude for backup or migration, you can [follow these instructions](https://support.anthropic.com/en/articles/12123587-importing-and-exporting-your-memory-from-claude).
 
 Great work builds over time. With memory, each conversation with Claude improves the next.
 
@@ -65,6 +65,15 @@ Great work builds over time. With memory, each conversation with Claude improves
 Explore more product news and best practices for teams building with Claude.
 
 [Explore all resources](https://www.anthropic.com/resources)
+
+
+Article Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
 
 
 Article Dec 17, 2026
@@ -106,14 +115,5 @@ Article Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-
-
-Article Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise
 
 View more

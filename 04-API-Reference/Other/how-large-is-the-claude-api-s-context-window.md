@@ -2,7 +2,7 @@
 title: "Models overview - Claude Platform Docs"
 source_url: "https://support.claude.com/en/articles/8606395-how-large-is-the-claude-api-s-context-window"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-21T06:28:07Z"
+fetched_at: "2026-12-22T06:29:02Z"
 tags: ["api", "prompting"]
 ---
 
@@ -24,7 +24,7 @@ Out
 
 1 / 4
 
-**Opus 5.5**
+**Opus 5.6**
 
 Speed  
 
@@ -36,7 +36,7 @@ Out
 
 2 / 4
 
-**Sonnet 5.5**
+**Sonnet 5.6**
 
 Speed  
 
@@ -62,7 +62,7 @@ From \$0.50
 
 ## Latest models
 
-If you’re unsure which model to use, start with [Claude Opus 5.5](https://support.claude.com/docs/en/models/opus-5-5/overview) for most workloads. Use [Claude Fable 5.2](https://support.claude.com/docs/en/models/fable-5-2/overview) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
+If you’re unsure which model to use, start with [Claude Opus 5.6](https://support.claude.com/docs/en/models/opus-5-6/overview) for most workloads. Use [Claude Fable 5.2](https://support.claude.com/docs/en/models/fable-5-2/overview) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, and tool use. If your organization uses zero data retention, check the [data retention requirements](https://support.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
 [TABLE]
 
@@ -70,7 +70,7 @@ Once you’ve picked a model, [learn how to make your first API call](https://su
 
 ## All models
 
-Older models might still be available, but where possible, you should default to the [latest models](#latest-models-comparison). To move to a newer model, see the [migration guides](https://support.claude.com/docs/en/about-claude/models/migration-guide). For retirement dates, see [model deprecations](https://support.claude.com/docs/en/about-claude/model-deprecations).
+Older models might still be available, but where possible, you should default to the [latest models](#latest-models-comparison). To move to a newer model, see [Migration guides](https://support.claude.com/docs/en/about-claude/models/migration-guide). For retirement dates, see [Model deprecations](https://support.claude.com/docs/en/about-claude/model-deprecations).
 
 [TABLE]
 
@@ -97,8 +97,6 @@ The API reference lists the List Models endpoint’s parameters and full respons
 Current Claude models excel at reasoning, coding, multilingual tasks, long-context handling, honesty, and image processing. For general and model-specific prompting guidance, see [Prompting best practices](https://support.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
 
 Claude’s engaging responses suit applications that need rich, human-like interactions. If you prefer shorter responses, use [prompt engineering](https://support.claude.com/docs/en/build-with-claude/prompt-engineering) to guide the model toward the length you want.
-
-When migrating from a previous model generation, you might notice larger improvements in overall performance. If you’re on Claude Opus 5 or earlier, see the [Claude Opus 5.5 migration guide](https://support.claude.com/docs/en/models/opus-5-5/migration-guide).
 
 ## Get started with Claude
 

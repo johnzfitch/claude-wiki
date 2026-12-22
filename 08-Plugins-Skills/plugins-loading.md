@@ -2,8 +2,8 @@
 title: "Plugin loading reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/loading"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-21T06:27:11Z"
-last_modified: "Sun, 20 Dec 2026 22:06:30 GMT"
+fetched_at: "2026-12-22T06:27:13Z"
+last_modified: "Tue, 22 Dec 2026 06:10:36 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -383,7 +383,7 @@ To decide whether a marketplace auto-updates, Claude Code uses the first of thes
 
 If you set the [environment variable](../02-Claude-Code-CLI/env-vars.md) `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, auto-update is off for every marketplace and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`. Auto-update also skips a plugin whose marketplace entry declares a `headersHelper` command. See [when the `/plugin` **Errors** tab lists such a plugin](plugins-host-marketplace.md#installs-and-updates-that-refuse-the-command-instead-of-asking).
 
-If a plugin you installed stays at an old version in the desktop app, [update it from a terminal](plugins-troubleshooting.md#a-plugin-doesnt-update-in-the-desktop-app).
+If a plugin you installed from a marketplace stays at an old version in the desktop app, see [A plugin doesn’t update in the desktop app](plugins-troubleshooting.md#a-plugin-doesnt-update-in-the-desktop-app).
 
 #### [](#updates-during-a-running-session)Updates during a running session
 

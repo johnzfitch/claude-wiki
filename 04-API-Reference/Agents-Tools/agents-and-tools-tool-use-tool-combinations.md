@@ -2,21 +2,15 @@
 title: "Tool combinations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:03Z"
+fetched_at: "2026-12-22T06:28:19Z"
 tags: ["agents", "api", "search"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Tool combinations
 
-Copy page
-
-
-
 Common Anthropic tool pairings for research agents, coding agents, and long-running agents.
-
-Copy page
-
-
 
 Anthropic-provided tools are designed to work together. Common agent patterns pair tools that cover complementary stages of a workflow: one tool gathers or discovers, another processes or acts. The following combinations are starting points, not prescriptions. Mix them to fit your task.
 
@@ -130,3 +124,5 @@ Full catalog of Anthropic-provided tools with type strings and parameters.
 [Tool use overview](agents-and-tools-tool-use-overview.md)
 
 How tool use works and when to use Anthropic tools versus defining your own.
+
+[PreviousManage tool context](agents-and-tools-tool-use-manage-tool-context.md)[NextTool use with prompt caching](agents-and-tools-tool-use-tool-use-with-prompt-caching.md)

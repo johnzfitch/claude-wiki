@@ -2,8 +2,8 @@
 title: "Self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-19T06:26:16Z"
-last_modified: "Sat, 19 Dec 2026 06:24:37 GMT"
+fetched_at: "2026-12-22T06:27:15Z"
+last_modified: "Tue, 22 Dec 2026 06:10:30 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -37,7 +37,7 @@ Self-hosted environments are in public beta on Team and Enterprise plans and are
 
 A self-hosted environment executes Claude Code cloud sessions on infrastructure your organization operates. A [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md) is any session that runs somewhere other than the developer’s machine. Developers start them from claude.ai, the mobile and desktop apps, the terminal with [`claude --cloud`](../02-Claude-Code-CLI/claude-code-on-the-web.md#from-terminal-to-cloud), and [cloud scheduled tasks](../02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md). By default, cloud sessions execute on Anthropic’s infrastructure. In a self-hosted environment, those same sessions execute inside your network. The developer experience is otherwise the same apart from the differences in [Availability and limitations](#availability-and-limitations) and the deploy page’s [known issues](self-hosted-environments-deploy.md#known-issues-and-limitations).
 
-- If your team doesn’t use cloud sessions, there’s nothing here to configure: sessions in a terminal or IDE always run on the developer’s own machine
+- If your team runs Claude Code only on developers’ own machines, there’s nothing here to configure
 - To run Claude Code on your own always-on machine and drive it from other devices, use [Remote Control](../02-Claude-Code-CLI/remote-control.md), which is also available on Pro, Max, and Ultra plans
 - When you’re ready to set up, go straight to the [quickstart](self-hosted-environments-quickstart.md); to review the security posture first, start with [Deploy to production](self-hosted-environments-deploy.md)
 
@@ -69,6 +69,7 @@ Check these before planning a rollout:
   - **GitHub Enterprise Server**: see its [network requirements](../02-Claude-Code-CLI/github-enterprise-server.md#network-requirements).
   - **Another git host**: see the [requirements for starting a session with `--environment`](self-hosted-environments-deploy.md#start-a-session-on-a-repository-outside-github).
 - **Billing**: sessions in a self-hosted environment consume your organization’s Claude Code usage the same way sessions in Anthropic-hosted environments do.
+- **Ultrareview**: Claude Code refuses to start [ultrareview](../02-Claude-Code-CLI/ultrareview.md#requirements) while the **Allow self-hosted environments** setting is on.
 
 ## [](#why-self-host)Why self-host
 

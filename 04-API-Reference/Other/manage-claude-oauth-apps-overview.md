@@ -45,7 +45,7 @@ Your back end can authenticate its requests to `auth.claude.com` with a token fr
 
 Start with the task you have now. To build a Linked billing integration, [set up your app](manage-claude-oauth-apps-linked-billing-set-up-your-app.md), [link and bill a test customer](manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md), and then [test and publish your app](manage-claude-oauth-apps-linked-billing-test-and-publish.md). Until your app is live, only its test users can link it, so first [add your test customer’s approver](manage-claude-oauth-apps-linked-billing-test-and-publish.md#add-test-users).
 
-To support signing in with Claude, [set up your app for sign-in](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup), and then let people [sign up from your connector](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector) or [sign in from your product](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-flow). To open the app to any Claude user, [publish it for review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-setup#publish-the-app).
+To support signing in with Claude, [set up your app for sign-in](manage-claude-oauth-apps-sign-in-with-claude-setup.md), and then let people [sign up from your connector](manage-claude-oauth-apps-sign-in-from-your-connector.md) or [sign in from your product](manage-claude-oauth-apps-sign-in-with-claude-flow.md). To open the app to any Claude user, [publish it for review](manage-claude-oauth-apps-sign-in-with-claude-setup.md#publish-the-app).
 
 [Linked billing](platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md)
 

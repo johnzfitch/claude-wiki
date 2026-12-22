@@ -2,8 +2,8 @@
 title: "Claude Code gateway compatibility guide - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-protocol"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-19T06:26:10Z"
-last_modified: "Sat, 19 Dec 2026 04:47:36 GMT"
+fetched_at: "2026-12-22T06:27:08Z"
+last_modified: "Tue, 22 Dec 2026 06:12:52 GMT"
 tags: ["api", "claude-code", "cli", "enterprise", "prompting"]
 ---
 
@@ -92,7 +92,12 @@ Microsoft Foundry and the [Claude Platform on AWS](../02-Claude-Code-CLI/claude-
 
 ### [](#optional-endpoints-and-startup-traffic)Optional endpoints and startup traffic
 
-Token-counting endpoints are the only optional ones: when they’re absent, Claude Code falls back to a character-based estimate of context usage. Match on the path, not the full URL:
+The token-counting endpoints are optional. If you omit them, Claude Code estimates context usage from character counts. On a [Claude apps gateway](claude-apps-gateway.md), Claude Code can respond to a `501` from token counting by sending a billed model request to get the count. It sends the billed request in these sessions:
+
+- Sessions signed in through `/login`
+- Claude Desktop sessions, when the gateway policy has [`code` settings](claude-apps-gateway-config.md#choose-cli-or-code)
+
+Match on the path, not the full URL:
 
 - Inference requests post to `/v1/messages?beta=true`
 - The Google Cloud’s Agent Platform method suffixes attach to the publisher model path, as in `/projects/{project}/locations/{location}/publishers/anthropic/models/{model}:streamRawPredict`
@@ -136,11 +141,11 @@ This table compares the three connection methods. It omits [Microsoft Foundry](.
 
 | Behavior | Amazon Bedrock or Agent Platform format | Anthropic Messages format | Claude apps gateway sign-in |
 |:---|:---|:---|:---|
-| Model IDs in requests by default | The provider’s form, such as `us.anthropic.claude-opus-4-8` on Amazon Bedrock | Anthropic IDs, such as `claude-opus-4-8` | Anthropic IDs |
+| Model IDs in requests by default | The provider’s form, such as `us.anthropic.claude-opus-4-8` on Amazon Bedrock | Anthropic IDs, such as `claude-opus-4-8` | Anthropic IDs, or the provider’s ID for a model that the gateway lists only by that ID. Before v2.1.354, Anthropic IDs |
 | `anthropic-beta` values sent | The subset Amazon Bedrock and Agent Platform accept | The full set described under [feature pass-through](#feature-pass-through), unless the developer sets [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](#disable-pre-release-capabilities) | The subset Amazon Bedrock and Agent Platform accept |
 | Request fields for a model ID Claude Code doesn’t recognize, such as a gateway alias | Thinking with a fixed budget rather than adaptive reasoning, and no effort or context management fields. Claude Code still sends [mid-conversation system messages](#feature-pass-through) | Everything current Claude models accept on the Claude API, including adaptive reasoning, effort, and context management, which an Amazon Bedrock or Agent Platform upstream can reject | Same as the Amazon Bedrock or Agent Platform format |
 | One-hour [prompt cache TTL](../02-Claude-Code-CLI/prompt-caching.md#choose-the-ttl-yourself) when a developer opts in | Requested through the `ttl` field in `cache_control`, with no beta value | Requested through the `ttl` field plus an `extended-cache-ttl` value in `anthropic-beta`, which you must forward | Requested through the `ttl` field, with no beta value. See [One-hour prompt cache](claude-apps-gateway-config.md#one-hour-prompt-cache) |
-| Model for [background tasks](../17-Billing-Plans/costs.md#background-token-usage) unless `ANTHROPIC_DEFAULT_HAIKU_MODEL` pins one | The default Sonnet model, or the main model once one is selected, as the [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md#4-pin-model-versions) and [Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md#5-pin-model-versions) pages describe | The main model, or the default Haiku model when `ANTHROPIC_API_KEY` or `apiKeyHelper` supplies an Anthropic Console key and `ANTHROPIC_AUTH_TOKEN` is unset | The default Haiku model, or the main model when an [`availableModels`](../02-Claude-Code-CLI/settings-reference.md#availablemodels) list omits the default Haiku model or [`deniedModels`](../02-Claude-Code-CLI/settings-reference.md#deniedmodels) lists it. Before v2.1.295, the main model |
+| Model for background tasks, such as session titles, unless `ANTHROPIC_DEFAULT_HAIKU_MODEL` pins one | The default Sonnet model, or the main model once one is selected, as the [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md#4-pin-model-versions) and [Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md#5-pin-model-versions) pages describe | The main model, or the default Haiku model when `ANTHROPIC_API_KEY` or `apiKeyHelper` supplies an Anthropic Console key and `ANTHROPIC_AUTH_TOKEN` is unset | Haiku 4.5 if the gateway offers it and the [`availableModels`](../02-Claude-Code-CLI/settings-reference.md#availablemodels) and [`deniedModels`](../02-Claude-Code-CLI/settings-reference.md#deniedmodels) settings allow it, or else the newest Haiku that the gateway offers and those settings allow. With no such Haiku, the main model. From v2.1.295 through v2.1.353, Haiku 4.5 or else the main model |
 
 For the features each connection supports and the telemetry it sends to Anthropic by default, see [Feature availability](../02-Claude-Code-CLI/feature-availability.md#availability-by-model-provider) and [Default behaviors by API provider](data-usage.md#default-behaviors-by-api-provider).
 
@@ -246,7 +251,7 @@ Capabilities that add body fields pair them with a beta header, and the pair tra
 | [Effort set per turn](../02-Claude-Code-CLI/prompt-caching.md#changing-effort-level) | On models such as Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and Fable 5.1, a beta header pairs with `output_config.effort` on `role: "system"` entries. An entry is a system message or one with empty content | `400` with `messages.N: system content must contain at least one block` when your gateway strips the field from an empty entry | Forward both, or set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](#disable-pre-release-capabilities), for example in the `env` block of [managed settings](managed-settings.md), to stop the field and the empty entries |
 | [Server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) in auto mode | The `anthropic-beta` value that asks for the review, currently `dangerous-tool-use-2026-09-03`, pairs with the `safeguards` body field. The review comes back in the response’s `safeguard_results` field | Claude Code can fall back to its own classifier requests when the pair or results are removed, tool-use IDs are rewritten, or a `400` names the value or field. [That fallback ends on February 16, 2027](../17-Billing-Plans/auto-mode-classifier-billing.md#when-the-fallback-ends), in Claude Code v2.1.345 or later. From v2.1.319, `ANTHROPIC_BASE_URL` sessions with [feature-flag fetching](../02-Claude-Code-CLI/env-vars.md#features-that-need-feature-flag-fetching) turned off by a variable can already have no fallback. Cut-short or unreadable responses end in [denials with no verdict](../02-Claude-Code-CLI/errors.md#the-server-returned-no-safety-verdict) | Forward the header and the field unchanged. If your gateway allows `anthropic-beta` values by name, allow that value and still forward the field. Return responses and streaming events unchanged, including `safeguard_results` and tool-use IDs |
 | [Prompt caching](../02-Claude-Code-CLI/prompt-caching.md) | No beta pairing. Claude Code attaches `cache_control` markers to `system` blocks and to `messages` entries, including `role: "system"` entries appended mid-conversation | No error: the conversation bills as uncached input on every turn, visible as high `input_tokens` with little or no cache activity in `usage` | Forward `cache_control` unchanged wherever it appears, and don’t convert block-form `system` or message content to plain strings |
-| [Token counting](../04-API-Reference/Guides/build-with-claude-token-counting.md) | No beta pairing; uses the `count_tokens` endpoint | No error: Claude Code falls back to a character-based estimate, so `/context` shows approximate counts | Expose the endpoint for exact token counts |
+| [Token counting](../04-API-Reference/Guides/build-with-claude-token-counting.md) | No beta pairing; uses the `count_tokens` endpoint | No error: Claude Code falls back to a character-based estimate, so `/context` shows approximate counts. On a Claude apps gateway, Claude Code can [send a billed request to get the count](#optional-endpoints-and-startup-traffic) instead | Expose the endpoint for exact token counts |
 
 The `ANTHROPIC_DEFAULT_*_MODEL_SUPPORTED_CAPABILITIES` [variables](../02-Claude-Code-CLI/model-config.md) declare model capabilities only in the provider configurations: `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, `CLAUDE_CODE_USE_FOUNDRY`, and [`CLAUDE_CODE_USE_MANTLE`](../02-Claude-Code-CLI/amazon-bedrock.md#use-the-mantle-endpoint). They have no effect behind an `ANTHROPIC_BASE_URL` gateway.
 
@@ -328,7 +333,7 @@ When your gateway or its upstream rejects pre-release `anthropic-beta` values or
 - The beta tool schema fields, such as `strict` and `defer_loading`. The standard `name`, `description`, `input_schema`, and `cache_control` tool fields stay
 - The structured-output `output_config.format` field. Requires Claude Code v2.1.287 or later
 - The `output_config.task_budget` field
-- [MCP tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search), so every MCP tool loads upfront unless your organization keeps it on through managed settings
+- [MCP tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search), so every MCP tool loads upfront, except where [tool search stays on](../06-MCP-Tools/General/mcp.md#configure-tool-search)
 
 The variable doesn’t strip every `anthropic-beta` value. What it leaves in place includes:
 

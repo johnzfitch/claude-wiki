@@ -2,7 +2,7 @@
 title: "Claude for nonprofits partnership guide for all users · Claude Academy"
 source_url: "https://support.claude.com/en/articles/12923901-claude-for-nonprofits-partnership-guide-for-all-users"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-19T06:27:22Z"
+fetched_at: "2026-12-22T06:29:21Z"
 tags: ["claude-ai"]
 ---
 
@@ -43,7 +43,7 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 ### Key resources[](#key-resources-2)
 
 - [Use case library(opens in new tab)](https://support.claude.com/all?kind=use-case)
-- [MCP connector directory(opens in new tab)](../14-Connectors/connectors.md)
+- [MCP connector directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md)
 
 ### Recommended actions[](#recommended-actions-2)
 

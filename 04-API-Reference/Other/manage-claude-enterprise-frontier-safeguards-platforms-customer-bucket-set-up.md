@@ -47,7 +47,7 @@ Set the customer’s user profile when you connect the bucket. You can’t add i
 
 Before you connect the bucket, read [what your customer can see](manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket.md#what-your-customer-can-see). During the beta, talk to your Anthropic account team before you attach a customer’s bucket or register their key. The attach can affect whether Transcripts and Safety Cases arrive in your organization’s buckets, including your own.
 
-With **Organization** selected at the top of the Claude Console’s [Data retention](spending-cost.md) page, follow **Connect storage** under **Storage destinations**. For a customer’s bucket, the dialog box needs two more things:
+With **Organization** selected at the top of the Claude Console’s [Data retention](platform-claude-com-playground.md) page, follow **Connect storage** under **Storage destinations**. For a customer’s bucket, the dialog box needs two more things:
 
 - Select **Use this storage destination exclusively for one of your customers** and their user profile. If the checkbox doesn’t appear, cancel and [register the bucket with the Admin API](#api-register).
 - At **Create in AWS****Create in Google Cloud**, give your customer what the step shows.
@@ -187,7 +187,7 @@ Accept only letters, digits, `:`, `/`, `.`, `-`, and `_` in the key values that 
 
 Anthropic doesn’t check who owns a key, and whoever owns it controls the encryption of your customer’s data. First, confirm that the AWS account, Google Cloud project, or Azure tenant in the values your customer sends back is theirs. Use your own records or a contact you already trust.
 
-Follow **Add key** under **Encryption keys** on the [Data retention](spending-cost.md) page, and select **Use this key exclusively for one of your customers**. If that checkbox doesn’t appear, close the dialog box and [add the key with the Admin API](#api-key).
+Follow **Add key** under **Encryption keys** on the [Data retention](platform-claude-com-playground.md) page, and select **Use this key exclusively for one of your customers**. If that checkbox doesn’t appear, close the dialog box and [add the key with the Admin API](#api-key).
 
 [Create and validate the external key](manage-claude-cmek-admin-api.md#create-validate-attach), and also set `user_profile_id`. Stop before the attach step.
 

@@ -2,35 +2,40 @@
 title: "Files API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/files"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:25Z"
+fetched_at: "2026-12-22T06:28:25Z"
 tags: ["api", "billing", "rag"]
 ---
 
 # Files API
 
-Copy page
-
-
-
 Upload files once, reference them by file_id in Messages requests, and download outputs created by skills or the code execution tool.
 
-Copy page
+report.pdfUploaded once
 
-
+`file_id: file_01…`Request 1
 
-Files API
+`file_id: file_01…`Request 2
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Microsoft FoundryHosted on Anthropic
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft FoundryHosted on Anthropic
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -95,6 +100,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -225,13 +234,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -335,6 +348,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -347,7 +364,7 @@ with open("document.txt") as f:
     text_content = f.read()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -399,6 +416,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -437,6 +458,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -468,6 +493,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -497,6 +526,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -603,6 +636,7 @@ The table also gives each SDK’s namespace names and where the beta namespace t
 | Java | `client.files()` | `client.beta().files()` | 2.59.0 | `.addBeta()` |
 | PHP | `$client->files` | `$client->beta->files` (classes in `Anthropic\Beta`) | 0.45.0 | `betas` |
 | Ruby | `client.files` | `client.beta.files` | 1.67.0 | `betas` |
+| Rust | `client.files()` | `client.beta().files()` | 0.1.0, the first release | `.add_beta()` |
 
 For a Files feature that’s in beta, use the beta namespace and pass the feature’s beta as the table shows. For example, under a Managed Agents beta header, `scope_id` limits a file list to the files of one session. To use `scope_id`, see [Listing and downloading session files](../Other/managed-agents-files.md#listing-and-downloading-session-files).
 
@@ -675,57 +709,55 @@ Process and analyze visual input and generate text and code from images.
 
 ## Availability
 
-Files API
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/files`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleFiles retained until explicitly deleted or they reach their configured expiration. [Learn more](build-with-claude-files.md#data-retention)
 
-Files retained until explicitly deleted or they reach their configured expiration. [Learn more](build-with-claude-files.md#data-retention)
+HIPAA  
+Not eligible
 
-HIPAANot eligible
+[PreviousReleases](../Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-releases.md)[NextPDF support](build-with-claude-pdf-support.md)

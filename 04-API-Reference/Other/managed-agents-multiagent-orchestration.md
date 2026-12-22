@@ -2,37 +2,48 @@
 title: "Multiagent orchestration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:44Z"
+fetched_at: "2026-12-22T06:28:19Z"
 tags: ["agents", "api", "subagents"]
 ---
 
 # Multiagent orchestration
 
-Copy page
-
-
-
 Coordinate multiple agents within a single session.
 
-Copy page
+
 
-
+Researcher**
 
-Multiagent orchestration
+Writer
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Advisor
+
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Multiagent orchestration lets one agent coordinate with others to complete complex work. Agents can act in parallel with their own isolated context, which helps improve output quality and can also improve time to completion.
 
@@ -155,7 +166,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -174,7 +189,7 @@ engineering-lead.md
 ```python
 ---
 name: Engineering Lead
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
 multiagent:
@@ -255,6 +270,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -297,7 +316,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -316,7 +339,7 @@ lead.md
 ```python
 ---
 name: lead
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
 multiagent:
@@ -367,6 +390,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -430,7 +457,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -449,7 +480,7 @@ contract-reviewer.md
 ```python
 ---
 name: Contract Reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -483,7 +514,7 @@ To let a workflow use agents you’ve already created, list them in `workflows.p
         { "type": "agent", "id": "agent_01HqR2k7vXbZ9mNpL3wYcT" }
       ]
     },
-    "advisor": { "type": "enabled", "model": "claude-opus-5-5" }
+    "advisor": { "type": "enabled", "model": "claude-opus-5-6" }
   }
 }
 ```
@@ -559,7 +590,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -583,7 +618,7 @@ multiagent:
   type: multiagent_20261001
   advisor:
     type: enabled
-    model: claude-opus-5-5
+    model: claude-opus-5-6
 ---
 
 You implement backend features end to end. Consult the advisor before major backend design decisions.
@@ -649,7 +684,7 @@ For example, this block gives an agent two subagents and an advisor:
         { "type": "agent", "id": "agent_01HqR2k7vXbZ9mNpL3wYcT" }
       ]
     },
-    "advisor": { "type": "enabled", "model": "claude-opus-5-5" }
+    "advisor": { "type": "enabled", "model": "claude-opus-5-6" }
   }
 }
 ```
@@ -671,43 +706,38 @@ The update doesn’t change sessions that already exist. To use the new block, c
 
 ## Availability
 
-Multiagent orchestration
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Note  
 On Amazon Bedrock, the agent’s `multiagent` block takes only the `coordinator` type. The `multiagent_20261001` type and advisor models are not available.
@@ -715,49 +745,46 @@ On Amazon Bedrock, the agent’s `multiagent` block takes only the `coordinator`
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSession budgets](managed-agents-budgets.md)[NextSession threads](managed-agents-session-threads.md)

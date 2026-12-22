@@ -2,21 +2,13 @@
 title: "Beta headers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/beta-headers"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:29:56Z"
+fetched_at: "2026-12-22T06:27:33Z"
 tags: ["api"]
 ---
 
 # Beta headers
 
-Copy page
-
-
-
 Access experimental features before they become part of the standard API with the `anthropic-beta` header or the SDK’s `betas` parameter.
-
-Copy page
-
-
 
 Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
 
@@ -60,6 +52,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -68,7 +64,7 @@ Python
 client = Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     betas=["context-management-2025-06-27"],
@@ -110,7 +106,14 @@ With the SDK, list each feature (for example, `betas=["feature1", "feature2"]`).
 
 ### Beta features on other platforms
 
-Beta names are the same on every platform that accepts them, but not every platform accepts every beta. [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md), and [Claude Models on Google Cloud (Google managed)](../Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) take beta names in the `anthropic-beta` header, as the Claude API does. To send several betas, put their names in one header, separated by commas: Claude Models on Google Cloud (Google managed) reads only one `anthropic-beta` header and ignores the rest, so betas in the others don’t take effect.
+Beta names are the same on every platform that accepts them, but not every platform accepts every beta. These platforms take beta names in the `anthropic-beta` header, as the Claude API does:
+
+- [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md)
+- [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md)
+- [Claude Models on Google Cloud (Google managed)](../Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md)
+- [Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md)
+
+To send several betas, put their names in one header, separated by commas. Claude Models on Google Cloud (Google managed) reads only one `anthropic-beta` header and ignores the rest, so betas in the other headers don’t take effect.
 
 On Amazon Bedrock, where beta names go depends on the API you call:
 
@@ -127,9 +130,11 @@ Some beta APIs are scoped to specific endpoints and require a feature-specific b
 | `/v1/tunnels` | `mcp-tunnels-2026-06-22` |
 | `/v1/memory_stores` and sub-resources | `agent-memory-2026-07-22` |
 
-The SDK’s `client.beta` namespace adds these headers automatically. Add them yourself only when making raw HTTP requests. See the [Managed Agents overview](../Other/managed-agents-overview.md), [Using agent memory](../Other/managed-agents-memory.md), and the [MCP tunnels reference](../Agents-Tools/agents-and-tools-mcp-tunnels-reference.md#tunnels-api) for details.
+The SDK’s `client.beta` namespace adds these headers automatically. Add them yourself only when making raw HTTP requests. See the [Claude Managed Agents overview](../Other/managed-agents-overview.md), [Using agent memory](../Other/managed-agents-memory.md), and the [MCP tunnels reference](../Agents-Tools/agents-and-tools-mcp-tunnels-reference.md#tunnels-api) for details.
 
 Endpoint-specific headers that apply to the same endpoint aren’t always combinable. On memory store endpoints, `agent-memory-2026-07-22` replaces `managed-agents-2026-04-01`: sending both on the same request returns a `400` error. The SDK sends the correct header for each endpoint automatically.
+
+On [Claude Managed Agents for Amazon Bedrock](../Other/managed-agents-amazon-bedrock.md), memory store endpoints take `managed-agents-2026-04-01` instead.
 
 ### Version naming conventions
 
@@ -169,3 +174,5 @@ Understand the HTTP status codes, error response shape, and request IDs the Clau
 [API overview](overview.md)
 
 Explore the Claude API’s features, including the APIs in beta.
+
+[PreviousAPI overview](overview.md)[NextClaude API errors](errors.md)

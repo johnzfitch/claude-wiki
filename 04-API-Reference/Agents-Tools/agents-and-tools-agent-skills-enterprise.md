@@ -2,21 +2,15 @@
 title: "Skills for enterprise - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:33Z"
+fetched_at: "2026-12-22T06:27:25Z"
 tags: ["api", "enterprise", "security", "skills"]
 ---
 
+2.  [Skills](agents-and-tools-agent-skills-overview.md)
+
 # Skills for enterprise
 
-Copy page
-
-
-
 Governance, security review, evaluation, and organizational guidance for deploying Agent Skills at enterprise scale.
-
-Copy page
-
-
 
 This guide is for enterprise admins and architects who need to govern Agent Skills across an organization. It covers how to vet, evaluate, deploy, and manage Skills at scale. For authoring guidance, see [Skill authoring best practices](agents-and-tools-agent-skills-best-practices.md). For architecture details, see [Agent Skills](agents-and-tools-agent-skills-overview.md).
 
@@ -232,3 +226,5 @@ Authoring guidance for Skill creators
 [Using Agent Skills with the API](../Guides/build-with-claude-skills-guide.md)
 
 Upload and manage Skills programmatically
+
+[PreviousBest practices](agents-and-tools-agent-skills-best-practices.md)[NextSkills in the API](../Guides/build-with-claude-skills-guide.md)

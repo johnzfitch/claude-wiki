@@ -2,7 +2,8 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-20T06:23:54Z"
+fetched_at: "2026-12-22T06:30:36Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["api", "plugins", "skills"]
 ---
 
@@ -127,6 +128,8 @@ Finances
 
 Health and exercise data
 
+Languages
+
 Law
 
 Logs and errors
@@ -175,7 +178,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2181
+Show all 2247
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -299,7 +302,7 @@ Add Shopify in Claude (opens in new tab)
 
 ## Trending
 
-Show all 4
+Show all 3
 
 ### [Intuit Accountant Suite](https://www.claude.com/marketplace/plugins/intuit-accountant-suite-connector)
 
@@ -312,23 +315,14 @@ Categorize, reconcile, close and report on QuickBooks client books, built for ac
 
 Add Intuit Accountant Suite in Claude (opens in new tab)
 
-### [Shopping by Supraise](https://www.claude.com/marketplace/plugins/shopping)
+### [Modal](https://www.claude.com/marketplace/plugins/modal)
 
 Anthropic verified
 
-Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+Train models, build agents, and serve AI applications at scale on Modal
 
 
-Add Shopping by Supraise in Claude (opens in new tab)
-
-### [Rampify](https://www.claude.com/marketplace/plugins/rampify)
-
-Anthropic verified
-
-SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
-
-
-Add Rampify in Claude (opens in new tab)
+Add Modal in Claude (opens in new tab)
 
 ### [Taskaid](https://www.claude.com/marketplace/plugins/taskaid-connector)
 
@@ -341,7 +335,7 @@ Add Taskaid in Claude (opens in new tab)
 
 ## Plugins with skills
 
-Show all 701
+Show all 764
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -397,15 +391,6 @@ Streamline engineering workflows — standups, code review, architecture decisio
 
 Add Engineering in Claude (opens in new tab)
 
-### [Vercel](https://www.claude.com/marketplace/plugins/vercel)
-
-Anthropic verified
-
-Build and deploy web apps and agents
-
-
-Add Vercel in Claude (opens in new tab)
-
 ### [Canva](https://www.claude.com/marketplace/plugins/canva)
 
 Anthropic verified
@@ -414,6 +399,15 @@ Create, edit, review, resize, and brand-check Canva designs with the Canva MCP s
 
 
 Add Canva in Claude (opens in new tab)
+
+### [Vercel](https://www.claude.com/marketplace/plugins/vercel)
+
+Anthropic verified
+
+Build and deploy web apps and agents
+
+
+Add Vercel in Claude (opens in new tab)
 
 ### [Telegram](https://www.claude.com/marketplace/plugins/telegram)
 
@@ -424,14 +418,14 @@ Telegram channel for Claude Code — messaging bridge with built-in access contr
 
 Add Telegram in Claude (opens in new tab)
 
-### [Data](https://www.claude.com/marketplace/plugins/data)
+### [Unity](https://www.claude.com/marketplace/plugins/unity)
 
 Anthropic verified
 
-Write SQL, explore datasets, and generate insights faster. Build visualizations and dashboards, and turn raw data into clear stories for stakeholders.
+Unity's official plugin for Claude Code, with curated skills for game development, monetization, and performance optimization.
 
 
-Add Data in Claude (opens in new tab)
+Add Unity in Claude (opens in new tab)
 
 ### [Slack](https://www.claude.com/marketplace/plugins/slack)
 
@@ -442,154 +436,154 @@ Slack AI tools for users and developers: interact with your workspace via the Sl
 
 Add Slack in Claude (opens in new tab)
 
-### [Unity](https://www.claude.com/marketplace/plugins/unity)
+### [Adobe](https://www.claude.com/marketplace/plugins/adobe-for-creativity)
 
 Anthropic verified
 
-Unity's official plugin for Claude Code, with curated skills for game development, monetization, and performance optimization.
+Brings together Adobe Creative Cloud tools for images, vectors, design, and video. Edit multiple assets at once, adapt for different platforms, and complete multi-step creative workflows for polished results.
 
 
-Add Unity in Claude (opens in new tab)
+Add Adobe in Claude (opens in new tab)
 
 ## New plugins
 
-Show all 228
+Show all 262
 
-### [CoSens](https://www.claude.com/marketplace/plugins/cosens)
-
-Anthropic verified
-
-New
-
-CoSens Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.
-
-
-Add CoSens in Claude (opens in new tab)
-
-### [ANJU Singapore Property Search](https://www.claude.com/marketplace/plugins/anju-singapore-property-search)
+### [DynamicWhere.ex](https://www.claude.com/marketplace/plugins/dynamicwhere-ex)
 
 Anthropic verified
 
 New
 
-Search, compare and check Singapore homes for sale and for rent on ANJU (anjuspace.com) from a conversation: HDB flats, condos, executive condos and landed houses. Teaches Claude to set ANJU's search filters from your request (plain-words search only when the filters can't express it), show how ANJU read it, and use ANJU's tools to compare homes, check HDB price history, what's nearby and commute times.
+Helps Claude write correct C# and JSON for DynamicWhere.ex, the .NET library for dynamic filtering, sorting, paging, joins and grouping on Entity Framework Core. Holds the complete API reference, split by topic, so Claude reads only what a task needs: queries, field-level policies, errors and the reflection cache.
 
 
-Add ANJU Singapore Property Search in Claude (opens in new tab)
+Add DynamicWhere.ex in Claude (opens in new tab)
 
-### [AI School by MakeBox](https://www.claude.com/marketplace/plugins/ai-school-by-makebox)
-
-Anthropic verified
-
-New
-
-AI School by MakeBox as an MCP App: a personal learning path and practical lessons on AI assistants, agents, Codex, coding agents, MCP and SaaS, with project scaffolding, reviewed answers and requests to a human teacher.
-
-
-Add AI School by MakeBox in Claude (opens in new tab)
-
-### [Email Template Design – Automations.app](https://www.claude.com/marketplace/plugins/email-template-design-automations-app)
+### [Deepline](https://www.claude.com/marketplace/plugins/deepline)
 
 Anthropic verified
 
 New
 
-Build reusable, responsive HTML email templates for newsletters, launches, ecommerce, and transactional messages. Includes 13 template design, accessibility, QA, and export skills. No account is required to create or export HTML.
+Find prospects, enrich work contacts and automate GTM workflows. Track account signals like hiring, funding and company news. Plan comparisons may promote Deepline’s paid plans. Your sending platform’s unsubscribe rules apply to outreach.
 
 
-Add Email Template Design – Automations.app in Claude (opens in new tab)
+Add Deepline in Claude (opens in new tab)
 
-### [TikTok Ads Optimizer - Automations.app](https://www.claude.com/marketplace/plugins/tiktok-ads-optimizer-automations-app)
-
-Anthropic verified
-
-New
-
-Audit TikTok Ads campaigns, diagnose Pixel and Events API, plan Spark Ads and creative tests, and review Smart+, budgets, targeting, and catalog performance. Includes 11 read-only agent skills.
-
-
-Add TikTok Ads Optimizer - Automations.app in Claude (opens in new tab)
-
-### [Instagram Insights – Automations.app](https://www.claude.com/marketplace/plugins/instagram-insights-automations-app)
+### [Aqua](https://www.claude.com/marketplace/plugins/aqua)
 
 Anthropic verified
 
 New
 
-Analyze Instagram Insights for professional accounts: Reels, Stories, carousels, reach, engagement, retention, and follower growth. Nine read-only skills for reporting and experiments from authorized exports or data already available in your host.
+AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow that takes a new project from idea, or an existing codebase, to shipped features: adaptation of existing code or stack research, deployment setup and cold start, toolkit and agents, then a feature loop built on GitHub Spec Kit, Ponytail and security skills.
 
 
-Add Instagram Insights – Automations.app in Claude (opens in new tab)
+Add Aqua in Claude (opens in new tab)
 
-### [Reddit Ads Optimizer – Automations.app](https://www.claude.com/marketplace/plugins/reddit-ads-optimizer-automations-app)
-
-Anthropic verified
-
-New
-
-Audit Reddit Ads, review community and keyword targeting, draft transparent Reddit ad creative, and diagnose Reddit Pixel, Conversions API, attribution, CPA, and budget pacing with nine read-only skills.
-
-
-Add Reddit Ads Optimizer – Automations.app in Claude (opens in new tab)
-
-### [LinkedIn Ads Optimizer – Automations.app](https://www.claude.com/marketplace/plugins/linkedin-ads-optimizer-automations-app)
+### [Descript](https://www.claude.com/marketplace/plugins/descript-descriptinc)
 
 Anthropic verified
 
 New
 
-Audit LinkedIn Ads in Campaign Manager for B2B pipeline, Lead Gen Forms, targeting, creative, objectives, Insight Tag, Conversions API, attribution, budgets and experiments. Includes 12 evidence-first, read-only skills. No account writes, uploads or spend.
+Descript is a video and podcast editor you direct from Claude. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand.
 
 
-Add LinkedIn Ads Optimizer – Automations.app in Claude (opens in new tab)
+Add Descript in Claude (opens in new tab)
 
-### [Dx Winforms](https://www.claude.com/marketplace/plugins/dx-winforms)
-
-Anthropic verified
-
-New
-
-DevExpress WinForms skills: Data Grid, Tree List, Pivot Grid, Property Grid, Charts, Scheduler, AI Chat, Data Editors, Loading Indicators, Layout Management, Ribbon and Bars, Accordion, Tab Control, MVVM Framework.
-
-
-Add Dx Winforms in Claude (opens in new tab)
-
-### [Dx Reporting](https://www.claude.com/marketplace/plugins/dx-reporting)
+### [Google Docs Skills - Automations.app](https://www.claude.com/marketplace/plugins/google-docs-skills-automations-app)
 
 Anthropic verified
 
 New
 
-DevExpress XtraReports skills for .NET, ASP.NET Core, Blazor, WinForms, WPF, and Visual Studio designer code patterns: runtime report creation, web and desktop viewer/designer integration, safe \*.Designer.cs edits, report storage, customization, and export (PDF, XLSX, DOCX, and more).
+12 Google Docs skills for briefs, SOPs, templates, meeting notes, client reports, tabs, review, sharing, accessibility, and read-only Docs API planning.
 
 
-Add Dx Reporting in Claude (opens in new tab)
+Add Google Docs Skills - Automations.app in Claude (opens in new tab)
 
-### [Dx Xaf](https://www.claude.com/marketplace/plugins/dx-xaf)
-
-Anthropic verified
-
-New
-
-DevExpress XAF (eXpressApp Framework) skills: business model, business logic, controllers, views, editors, filtering, appearance, validation, security, reports, and performance for EF Core and XPO.
-
-
-Add Dx Xaf in Claude (opens in new tab)
-
-### [Video Editor AI](https://www.claude.com/marketplace/plugins/video-editor-ai)
+### [Ahrefs Skills - Automations.app](https://www.claude.com/marketplace/plugins/ahrefs-skills-automations-app)
 
 Anthropic verified
 
 New
 
-Clip editing studio: trim and edit a video from your MegaScenes library with cuts, transitions and effects, saved as a finished MP4. No generative media model in the initial renderer.
+Twelve read-only Agent Skills for Ahrefs SEO research, Site Explorer, Keywords Explorer, Site Audit, Rank Tracker, backlink analysis, content gaps, and reporting.
 
 
-Add Video Editor AI in Claude (opens in new tab)
+Add Ahrefs Skills - Automations.app in Claude (opens in new tab)
+
+### [Meta Ads Skills - Automations.app](https://www.claude.com/marketplace/plugins/meta-ads-skills-automations-app)
+
+Anthropic verified
+
+New
+
+Twelve AI agent skills for cross-platform Meta advertising: Business Portfolio, Facebook and Instagram placements, creative QA, Meta Pixel and Conversions API, catalog ads, lead quality, attribution, and experiments.
+
+
+Add Meta Ads Skills - Automations.app in Claude (opens in new tab)
+
+### [Semrush Skills - Automations.app](https://www.claude.com/marketplace/plugins/semrush-skills-automations-app)
+
+Anthropic verified
+
+New
+
+Plan Semrush SEO workflows for keyword research, competitor analysis, technical audits, rank tracking, backlinks, content optimization, reporting, and API cost review.
+
+
+Add Semrush Skills - Automations.app in Claude (opens in new tab)
+
+### [Data Studio Skills - Automations.app](https://www.claude.com/marketplace/plugins/data-studio-skills-automations-app)
+
+Anthropic verified
+
+New
+
+Build and audit Google Data Studio (formerly Looker Studio) dashboards with skills for GA4, Search Console, Google Sheets, BigQuery, calculated fields, blends, filters, and secure report sharing.
+
+
+Add Data Studio Skills - Automations.app in Claude (opens in new tab)
+
+### [HubSpot Skills - Automations.app](https://www.claude.com/marketplace/plugins/hubspot-skills-automations-app)
+
+Anthropic verified
+
+New
+
+Agent Skills for HubSpot CRM, lifecycle stages, audience segmentation, marketing email, campaigns, workflows, sales pipelines, Service Hub tickets, and revenue reporting.
+
+
+Add HubSpot Skills - Automations.app in Claude (opens in new tab)
+
+### [Power BI Skills - Automations.app](https://www.claude.com/marketplace/plugins/power-bi-skills-automations-app)
+
+Anthropic verified
+
+New
+
+Agent Skills for Power BI semantic models, DAX, Power Query, refresh, security, report design, performance, governance, and marketing analytics.
+
+
+Add Power BI Skills - Automations.app in Claude (opens in new tab)
+
+### [WhatsApp Business Skills - Automations.app](https://www.claude.com/marketplace/plugins/whatsapp-business-skills-automations-app)
+
+Anthropic verified
+
+New
+
+Plan and optimize WhatsApp Business messaging with skills for Cloud API readiness, templates, opt-in, customer support, WhatsApp Flows, click-to-WhatsApp ads, ecommerce, reporting, and deliverability.
+
+
+Add WhatsApp Business Skills - Automations.app in Claude (opens in new tab)
 
 ## All plugins
 
-2181 plugins
+2247 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -809,17 +803,6 @@ Schedule posts, analyze, and manage social media with AI
 
 Add Metricool Social Media Management in Claude (opens in new tab)
 
-### [Asana](https://www.claude.com/marketplace/plugins/asana-connector)
-
-Anthropic verified
-
-Auto-connect
-
-Connect to Asana to coordinate tasks, projects, and goals
-
-
-Add Asana in Claude (opens in new tab)
-
 ### [Dropbox](https://www.claude.com/marketplace/plugins/dropbox-connector)
 
 Anthropic verified
@@ -830,5 +813,16 @@ Search, organize, and take action on your Dropbox content
 
 
 Add Dropbox in Claude (opens in new tab)
+
+### [Asana](https://www.claude.com/marketplace/plugins/asana-connector)
+
+Anthropic verified
+
+Auto-connect
+
+Connect to Asana to coordinate tasks, projects, and goals
+
+
+Add Asana in Claude (opens in new tab)
 
 [View more](https://www.claude.com/marketplace/plugins?page=2)

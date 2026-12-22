@@ -2,7 +2,7 @@
 title: "Healthcare | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/healthcare"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:27:06Z"
+fetched_at: "2026-12-22T06:26:47Z"
 tags: ["case-studies"]
 ---
 

@@ -2,7 +2,7 @@
 title: "About the Development Partner Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11174108-about-the-development-partner-program"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:36Z"
+fetched_at: "2026-12-22T06:28:17Z"
 tags: ["claude-ai"]
 ---
 
@@ -43,7 +43,7 @@ If you are an admin and are authorized by your organization to enter into agreem
 
 To opt out of the Development Partner Program:
 
-1.  From your Claude Console account, go to the **[Data privacy](../04-API-Reference/Other/spending-cost.md)** page. If a **Data controls** page opens instead, scroll down.
+1.  From your Claude Console account, go to the **[Data privacy](../04-API-Reference/Other/platform-claude-com-playground.md)** page. If a **Data controls** page opens instead, scroll down.
 
 2.  Find **Join our Development Partner Program to help improve Claude**.
 

@@ -2,21 +2,15 @@
 title: "Get started with Agent Skills in the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:48Z"
+fetched_at: "2026-12-22T06:28:12Z"
 tags: ["agents", "api", "skills"]
 ---
 
+2.  [Skills](agents-and-tools-agent-skills-overview.md)
+
 # Get started with Agent Skills in the API
 
-Copy page
-
-
-
 Learn how to use Agent Skills to create documents with the Claude API in under 10 minutes.
-
-Copy page
-
-
 
 This tutorial shows you how to use Agent Skills to create a PowerPoint presentation. You’ll learn how to enable Skills, make a request, and access the generated file.
 
@@ -44,9 +38,17 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
 
     ### Install the CLI
 
-    Homebrew (macOS)
-    curl (Linux/WSL)
-    go install
+    curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
+    Homebrew (macOS)Homebrew (macOS)
+    go installgo install
+
+    curl (macOS, Linux, WSL)
+
+    ``` shiki
+    curl -fsSL https://platform.claude.com/install/ant.sh | sh
+    ```
+
+    
 
     Homebrew (macOS)
 
@@ -55,25 +57,6 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
     ```
 
     
-
-    curl (Linux/WSL)
-
-    For Linux environments, download the release binary directly.
-
-    ``` shiki
-    VERSION=2.19.0
-    OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-    case $(uname -m) in
-      x86_64) ARCH=amd64 ;;
-      aarch64) ARCH=arm64 ;;
-    esac
-    curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-      | sudo tar -xz -C /usr/local/bin ant
-    ```
-
-    
-
-    You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
     go install
 
@@ -93,7 +76,7 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
 
     
 
-    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+    On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 2.  4
 
@@ -133,11 +116,19 @@ You need a [client SDK](../Other/cli-sdks-libraries-overview.md) for your langua
 
 To run the CLI examples, install the CLI:
 
-Homebrew (macOS)
+curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
 
-curl (Linux/WSL)
+Homebrew (macOS)Homebrew (macOS)
 
-go install
+go installgo install
+
+curl (macOS, Linux, WSL)
+
+```python
+curl -fsSL https://platform.claude.com/install/ant.sh | sh
+```
+
+
 
 Homebrew (macOS)
 
@@ -146,25 +137,6 @@ brew install anthropics/tap/ant
 ```
 
 
-
-curl (Linux/WSL)
-
-For Linux environments, download the release binary directly.
-
-```python
-VERSION=2.19.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-```
-
-
-
-You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
 go install
 
@@ -184,7 +156,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 
 
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 ## Agent Skills overview
 
@@ -220,6 +192,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -259,6 +235,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -266,7 +246,7 @@ Python
 ```python
 # Create a message with the PowerPoint Skill
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     container={
         "skills": [{"type": "anthropic", "skill_id": "pptx", "version": "latest"}]
@@ -320,6 +300,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -371,13 +355,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -412,13 +400,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     container={
         "skills": [{"type": "anthropic", "skill_id": "docx", "version": "latest"}]
@@ -453,13 +445,17 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     container={
         "skills": [{"type": "anthropic", "skill_id": "pdf", "version": "latest"}]
@@ -505,3 +501,5 @@ Learn about Skills in Claude Code.
 [Agent Skills Cookbook](https://platform.claude.com/cookbook/skills-notebooks-01-skills-introduction)
 
 Explore example Skills and implementation patterns.
+
+[PreviousAgent Skills](agents-and-tools-agent-skills-overview.md)[NextBest practices](agents-and-tools-agent-skills-best-practices.md)

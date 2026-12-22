@@ -2,7 +2,7 @@
 title: "Claude builds interactive visuals right in your conversation | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/claude-builds-visuals"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:03Z"
+fetched_at: "2026-12-22T06:27:31Z"
 tags: ["claude-ai"]
 ---
 
@@ -45,6 +45,15 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
+
+
 Article Dec 17, 2026
 
 ### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
@@ -84,14 +93,5 @@ Article Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-
-
-Article Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise
 
 View more

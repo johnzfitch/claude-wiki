@@ -2,8 +2,8 @@
 title: "Control MCP server access for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-17T06:20:33Z"
-last_modified: "Thu, 17 Dec 2026 05:42:28 GMT"
+fetched_at: "2026-12-22T06:28:00Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code", "mcp"]
 ---
 
@@ -265,7 +265,7 @@ With [gateway sign-in](../../13-Enterprise-Admin/claude-apps-gateway-config.md#p
 
 The `allowedMcpServers` and `deniedMcpServers` lists filter which configured servers can load. [Some servers skip the allowlist](#servers-that-skip-the-allowlist-check). Both lists also filter servers a user passes with the [`--mcp-config`](../../02-Claude-Code-CLI/cli-reference.md#cli-flags) flag, other than in-process `type: "sdk"` entries. The `--strict-mcp-config` flag doesn’t bypass either list. To make the allowlist authoritative, set `allowedMcpServers` and `allowManagedMcpServersOnly: true` together in a [managed settings source](../../13-Enterprise-Admin/admin-setup.md#decide-how-settings-reach-devices). If you leave the `allowManagedMcpServersOnly` setting off, users can broaden your allowlist from any settings file, including `~/.claude/settings.json`. See [Restrict the allowlist to managed settings only](#restrict-the-allowlist-to-managed-settings-only).
 
-`allowManagedMcpServersOnly` is separate from `allowManagedPermissionRulesOnly`, which locks down [permission rules](../../02-Claude-Code-CLI/permissions.md#managed-settings) only. Setting that flag does not enforce the MCP allowlist.
+Setting the `allowManagedPermissionRulesOnly` key, which governs [permission rules](../../02-Claude-Code-CLI/permissions.md#managed-settings), doesn’t enforce the MCP allowlist.
 
 ### [](#match-servers-by-url-command-or-name)Match servers by URL, command, or name
 

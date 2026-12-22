@@ -2,8 +2,8 @@
 title: "Connect to MCP servers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mcp-quickstart"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-10T06:25:09Z"
-last_modified: "Thu, 10 Dec 2026 05:23:25 GMT"
+fetched_at: "2026-12-22T06:28:00Z"
+last_modified: "Tue, 22 Dec 2026 06:12:13 GMT"
 tags: ["claude-code", "mcp"]
 ---
 
@@ -91,7 +91,7 @@ The server appears with a status indicator:
 | `! Needs authentication` | The server is reachable but needs a browser sign-in, or a token passed with `--header`. See [Connect a server that requires sign-in](#connect-a-server-that-requires-sign-in) |
 | `✘ Failed to connect` | Server didn’t respond. See [Troubleshooting](#troubleshooting) |
 | `✘ Connection error` | The connection attempt threw an error. See [Troubleshooting](#troubleshooting) |
-| `` ⏸ Pending approval (run `claude` to approve) `` | A project-scoped server you haven’t approved yet. See [Edit .mcp.json directly](#edit-mcp-json-directly) |
+| `` ⏸ Pending approval (run `claude` here and approve when asked) `` | A project-scoped server you haven’t approved yet. See [Edit .mcp.json directly](#edit-mcp-json-directly) |
 | `⊘ Disabled for this project (re-enable via /mcp)` | A server turned off for this project by the project’s `disabledMcpServers` list. See [Disable a server without removing it](mcp.md#disable-a-server-without-removing-it) |
 | `✘ Blocked by enterprise managed policy` | One of your organization’s policies blocks this server, so Claude Code won’t connect. Ask your administrator which policy. See [Server status](mcp.md#server-status) |
 

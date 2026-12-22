@@ -2,8 +2,8 @@
 title: "Claude Code on mobile - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-11T06:24:03Z"
-last_modified: "Fri, 11 Dec 2026 05:00:54 GMT"
+fetched_at: "2026-12-22T06:26:38Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["claude-code", "desktop", "mobile"]
 ---
 
@@ -52,7 +52,9 @@ Sign in with the same claude.ai account you use for Claude Code, and the same or
 
 Open the Code tab
 
-Tap **Code** in the app’s navigation to reach your sessions, or open [claude.ai/code/new](https://claude.ai/code/new) on your phone to start a new Code session in the app. If you don’t see the Code tab, your plan or organization may not include these features; see [availability by subscription plan](../02-Claude-Code-CLI/feature-availability.md#availability-by-subscription-plan).
+Tap **Code** in the app’s navigation to reach your sessions, or open [claude.ai/code/new](https://claude.ai/code/new) on your phone to start a new Code session in the app. If the tabs show only icons, Code is the square with `< >` inside.If you don’t see the Code tab, your plan or organization may not include these features; see [availability by subscription plan](../02-Claude-Code-CLI/feature-availability.md#availability-by-subscription-plan).
+
+If you see **Not available in this app** or **Not available in a mobile browser**, ask an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) whether your organization [restricts access to the Claude mobile apps](../13-Enterprise-Admin/restrict-access-to-claude-mobile-apps.md).
 
 ## [](#work-from-your-phone)Work from your phone
 
@@ -64,11 +66,11 @@ From the app you can start cloud sessions, open a project, or drive a Claude Cod
 | [Projects](../02-Claude-Code-CLI/claude-projects.md) | A conversation where Claude coordinates parallel threads of work and reports back | You have a stream of related work rather than one task and want to see which threads finished or need you. |
 | [Remote Control](../02-Claude-Code-CLI/remote-control.md) | A Claude Code session running on your computer | The work needs your local filesystem, tools, or MCP servers. |
 
-If your computer will be off, use cloud sessions or a project, which run in the cloud and continue with your laptop closed. Remote Control needs your machine on with Claude Code or the Desktop app running. If your machine sleeps during a Remote Control session, Claude Code reconnects when the machine comes back online. For more options, see [work when you are away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal).
+If your computer will be off, use cloud sessions or a project. Remote Control needs your machine on with Claude Code or the Desktop app running. For more options, see [work when you are away from your terminal](../02-Claude-Code-CLI/platforms.md#work-when-you-are-away-from-your-terminal).
 
 ### [](#start-and-monitor-cloud-sessions)Start and monitor cloud sessions
 
-Cloud sessions run tasks on cloud infrastructure, Anthropic-managed by default, so a session continues after you put your phone away. With [GitHub connected](../02-Claude-Code-CLI/web-quickstart.md#connect-github), select a repository and branch from the Code tab, then describe the task and submit it. A cloud session you start on your laptop is ready to review from your phone, and one you start from your phone is waiting when you’re back at your desk. Open a session in the app to check progress, answer Claude’s questions, or steer it in a new direction. You can also tell Claude to [watch a pull request](../02-Claude-Code-CLI/claude-code-on-the-web.md#auto-fix-pull-requests) and fix CI failures or review comments as they arrive. To connect GitHub and set up your environment, follow the [cloud quickstart](../02-Claude-Code-CLI/web-quickstart.md), and see [Use Claude Code in the cloud](../02-Claude-Code-CLI/claude-code-on-the-web.md) for everything cloud sessions can do.
+To start a cloud session with [GitHub connected](../02-Claude-Code-CLI/web-quickstart.md#connect-github), select a repository and branch from the Code tab, then describe the task and submit it. Open a session in the app to check progress, answer Claude’s questions, or steer it in a new direction. You can also tell Claude to [watch a pull request](../02-Claude-Code-CLI/claude-code-on-the-web.md#auto-fix-pull-requests) and fix CI failures or review comments as they arrive. To start a [voice call](desktop.md#talk-to-claude-in-a-voice-call), tap the voice button next to the microphone if you see it in the empty message box.
 
 ### [](#continue-a-local-session-with-remote-control)Continue a local session with Remote Control
 

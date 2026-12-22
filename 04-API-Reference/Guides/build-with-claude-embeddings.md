@@ -2,21 +2,13 @@
 title: "Embeddings - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/embeddings"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:24Z"
+fetched_at: "2026-12-22T06:27:38Z"
 tags: ["api"]
 ---
 
 # Embeddings
 
-Copy page
-
-
-
 Text embeddings are numerical representations of text that let you measure semantic similarity. This guide introduces embeddings, their applications, and how to use embedding models for tasks such as search, recommendations, and anomaly detection.
-
-Copy page
-
-
 
 ## Before implementing embeddings
 
@@ -385,3 +377,5 @@ resized_embd = embd_normalize(np.array(embd)[:, :short_dim]).tolist()
 ## Pricing
 
 For the most up-to-date pricing details, see [Model pricing](https://www.mongodb.com/docs/voyageai/management/billing/#model-pricing) in the MongoDB documentation.
+
+[PreviousCoordinates and bounding boxes](build-with-claude-vision-coordinates.md)[NextMultilingual support](build-with-claude-multilingual-support.md)

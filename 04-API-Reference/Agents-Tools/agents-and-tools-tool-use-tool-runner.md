@@ -2,33 +2,38 @@
 title: "Tool runner (SDK) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:33Z"
+fetched_at: "2026-12-22T06:27:31Z"
 tags: ["api", "sdk"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Tool runner (SDK)
-
-Copy page
-
-
 
 Use the SDK’s tool runner to handle the agentic loop, error wrapping, and type safety automatically.
 
-Copy page
+Claude
 
-
+Runner
 
-Tool runner
+Your tools
 
+The SDK runs the loop
+
+Status  
 Beta
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 The tool runner handles the agentic loop, error wrapping, and type safety so you don’t have to. When you need human-in-the-loop approval, custom logging, or conditional execution, use the [manual loop](agents-and-tools-tool-use-handle-tool-calls.md) instead.
 
@@ -47,19 +52,21 @@ Define tools using the SDK helpers, then use the tool runner to run them.
 
 Depending on the SDK’s tool signature, a tool returns its result as a string or as content blocks (text, image, or document blocks), so a tool can return multimodal results. A returned string becomes a single text content block. To return structured data, such as a JSON object or a number, encode it as a string first.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -99,7 +106,7 @@ def calculate_sum(a: int, b: int) -> str:
 
 
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[get_weather, calculate_sum],
     messages=[
@@ -127,19 +134,21 @@ You can end the loop at any iteration with a `break` statement. The runner loops
 
 If you don’t need intermediate messages, you can get the final message directly:
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -149,7 +158,7 @@ Use `runner.until_done()` to get the final message.
 client = anthropic.Anthropic()
 # ...
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[get_weather, calculate_sum],
     messages=[
@@ -178,6 +187,21 @@ Within the loop, you can read each response message and modify the runner’s st
     - **If you did not modify message history:** If the message contains tool calls, the runner appends the assistant message and the tool results, then continues. If there are no tool calls, the loop exits.
     - **If you modified message history:** The runner skips its automatic append and uses your state unchanged. See [Taking over message history](#taking-over-message-history).
 
+### When output never matches its schema
+
+On [models later than Claude 5.5](../Guides/build-with-claude-structured-outputs-later-models.md), a request with a strict tool or a JSON output format can stop with [`schema_enforcement_failed`](../Guides/build-with-claude-structured-outputs-output-that-never-matches.md). Unless your code changes the messages in that turn, the runner exits the loop, so check the stop reason of the final message. With a JSON output format, the runner can raise a parse error instead. To retry, start a new runner without that turn.
+
+The runner doesn’t run the tool calls of the failed turn, except in these cases:
+
+- SDK versions released before August 26, 2026, can run them, even an unfinished call. Use the [latest version of your SDK](../Other/cli-sdks-libraries-overview.md#latest-versions).
+- In Python and TypeScript, `generate_tool_call_response()` runs them. Call it only when the stop reason is `tool_use`.
+- In TypeScript and PHP, the runner runs them if you add the turn as the last message with `pushMessages()` or `setMessagesParams()`. Leave that turn out.
+- In Python and TypeScript, a complete call can run before the turn stops if you turn on `run_tools_eagerly`. Leave it off for tools with side effects.
+
+If you run a call in your own code, first check that the stop reason is `tool_use`.
+
+Where [message threads](../Guides/build-with-claude-message-threads.md) are available, the runner uses one by default. Some streams there end with an API error instead of this stop reason. See [After output that never matches](../Guides/build-with-claude-message-threads.md#after-output-that-never-matches) in Message threads. To run without a thread, see [Other helper methods](../Guides/build-with-claude-message-threads.md#sdk-helper-more) on the same page.
+
 ### Taking over message history
 
 By default, the runner manages conversation state for you: after each tool-call turn, it appends the assistant message and any tool results to its own message history. You take over message history when you want to retry a turn (discard the response and resend), inject a follow-up message, or build the tool result yourself.
@@ -186,19 +210,21 @@ You take over by modifying the runner’s messages from inside the loop body. Th
 
 When you take over for an iteration, the runner does not append the assistant message or tool results from that turn. You become responsible for keeping the conversation valid. Append the assistant message and a tool result yourself if you want the turn to count. Modify state only conditionally, so that the loop can still exit when there are no tool calls. To bound the loop, pass `max_iterations`.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -206,7 +232,7 @@ Use `generate_tool_call_response()` to inspect or compute the tool result. Calli
 
 ```python
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     max_iterations=10,
     tools=[get_weather],
@@ -214,6 +240,9 @@ runner = client.beta.messages.tool_runner(
 )
 
 for message in runner:
+    if message.stop_reason != "tool_use":
+        continue
+
     tool_response = runner.generate_tool_call_response()
     if tool_response is not None:
         # append_messages() flags state as modified, so the runner skips its
@@ -237,6 +266,20 @@ for message in runner:
 ```
 
 
+
+### Changing the request mid-loop
+
+During the loop, you can change the output token limit. Depending on your SDK, you can also [append messages or retry a turn](#taking-over-message-history) and [edit a tool result](#modifying-tool-results) before it’s first sent. To shorten the history, [compact the conversation](#automatic-context-management).
+
+On models that support [mid-conversation system messages and tool changes](../Guides/build-with-claude-mid-conversation-system-messages.md), you can also do the following:
+
+- **Change instructions:** [Take over the message history](#taking-over-message-history) and [append a system message](../Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md#new-instructions) after the turn’s tool results.
+- **Add or remove tools:** Call the runner’s `add_tools()` or `remove_tools()` helper. Both need a runner created with the `inline-tools-2026-09-15` beta, on a [platform that accepts it](../Guides/build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes).
+
+Avoid editing what the runner already sent. An edit can fail for two reasons:
+
+- **Message threads:** The runner uses a [message thread](../Guides/build-with-claude-message-threads.md) by default where threads are available. On a thread, you can’t edit the system prompt, the tools, or the [fixed parameters](../Guides/build-with-claude-message-threads.md#what-to-send). To lift this limit, [create the runner without a thread](../Guides/build-with-claude-message-threads.md#sdk-helper-more).
+- **Preserved thinking:** On [models with preserved thinking](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes), editing the system prompt, the tools, or an earlier message invalidates the thinking blocks after it. The next request can get a 400 error, even if you didn’t ask for thinking.
 
 ### Compacting long conversations
 
@@ -269,19 +312,21 @@ The Go, Ruby, C#, and PHP SDKs don’t read `ANTHROPIC_LOG`. Outside Python, no 
 
 By default, the tool runner passes tool errors back to Claude, which can then respond appropriately. However, you might want to detect errors and handle them differently, for example, to stop execution early or implement custom error handling.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -289,14 +334,16 @@ Python
 client = anthropic.Anthropic()
 # ...
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[my_tool],
     messages=[{"role": "user", "content": "Run my_tool with the query 'hello'."}],
 )
 
 for message in runner:
-    tool_response = runner.generate_tool_call_response()
+    tool_response = None
+    if message.stop_reason == "tool_use":
+        tool_response = runner.generate_tool_call_response()
 
     if tool_response is not None:
         # tool_response is a dict: {"role": "user", "content": [...]}
@@ -323,19 +370,21 @@ Call `runner.generate_tool_call_response()` in the loop to get the tool results 
 
 You can modify tool results before they’re sent back to Claude. This is useful for adding metadata such as `cache_control` to enable [prompt caching](../Guides/build-with-claude-prompt-caching.md) on tool results, or for transforming the tool output.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -343,7 +392,7 @@ Python
 client = anthropic.Anthropic()
 # ...
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[search_documents],
     messages=[
@@ -355,7 +404,9 @@ runner = client.beta.messages.tool_runner(
 )
 
 for message in runner:
-    tool_response = runner.generate_tool_call_response()
+    tool_response = None
+    if message.stop_reason == "tool_use":
+        tool_response = runner.generate_tool_call_response()
 
     if tool_response is not None:
         # tool_response is a dict: {"role": "user", "content": [...]}
@@ -385,19 +436,21 @@ Adding `cache_control` to tool results is particularly useful when tools return 
 
 Enable streaming to process each turn’s response incrementally. Each iteration yields a stream object that you can iterate for events.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -407,7 +460,7 @@ Set `stream=True` and use `get_final_message()` to get the accumulated message.
 client = anthropic.Anthropic()
 # ...
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[calculate_sum],
     messages=[{"role": "user", "content": "What is 15 + 27?"}],
@@ -431,7 +484,7 @@ print(runner.until_done())
 
 [Strict tool use](agents-and-tools-tool-use-strict-tool-use.md)
 
-Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+Enforce JSON Schema compliance on Claude’s tool inputs.
 
 [Handle tool calls](agents-and-tools-tool-use-handle-tool-calls.md)
 
@@ -451,87 +504,86 @@ Specify tool schemas, write effective descriptions, and control when Claude call
 
 ## Availability
 
-Tool runner
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousStrict tool use](agents-and-tools-tool-use-strict-tool-use.md)[NextServer tools](agents-and-tools-tool-use-server-tools.md)

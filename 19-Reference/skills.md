@@ -2,7 +2,8 @@
 title: "Introducing Agent Skills | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/skills"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:09Z"
+fetched_at: "2026-12-22T06:30:00Z"
+last_modified: "Tue, 22 Dec 2026 06:18:37 GMT"
 tags: ["agents", "news-research", "skills"]
 ---
 
@@ -30,7 +31,7 @@ Contents
 3.  [Getting started](#getting-started)
 4.  [What's next](#what-s-next)
 
-***Update:** We've added [organization-wide management for skills](https://www.anthropic.com/resources/articles/organization-skills-and-directory), a [directory](../14-Connectors/connectors.md) featuring partner-built skills, and published [Agent Skills](https://agentskills.io) as an open standard for cross-platform portability. (December 18, 2025)*
+***Update:** We've added [organization-wide management for skills](https://www.anthropic.com/resources/articles/organization-skills-and-directory), a [directory](../04-API-Reference/Other/partners-mcp.md) featuring partner-built skills, and published [Agent Skills](https://agentskills.io) as an open standard for cross-platform portability. (December 18, 2025)*
 
 Claude can now use *Skills* to improve how it performs specific tasks. Skills are folders that include instructions, scripts, and resources that Claude can load when needed.
 
@@ -140,6 +141,15 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.anthropic.com/resources)
 
 
+Article Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
+
+
 Article Dec 17, 2026
 
 ### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
@@ -179,14 +189,5 @@ Article Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-
-
-Article Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise
 
 View more

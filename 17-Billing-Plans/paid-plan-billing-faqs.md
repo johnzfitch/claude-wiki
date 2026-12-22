@@ -2,14 +2,14 @@
 title: "Paid plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:27:38Z"
+fetched_at: "2026-12-22T06:29:01Z"
 tags: ["api", "billing"]
 ---
 
 # Paid plan billing FAQs
 
 
-This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](https://support.claude.com/en/articles/8325617)**.
+This article covers Pro, Max, and Ultra subscriptions purchased on the web. If you subscribed through Claude for iOS or Claude for Android, your payment is handled by the Apple App Store or Google Play, and you'll manage your payment method and receipts through your app store account. To cancel or manage an app store subscription, see **[Cancel your Pro, Max, and Ultra subscription](cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
 
 ## Where can I find the invoice or receipt for my Pro, Max, or Ultra plan payment?
 
@@ -86,4 +86,4 @@ If you've paid for a Pro, Max, or Ultra plan but are not seeing this reflected i
 
 ## Where can I see my monthly API credits?
 
-In the Claude Console. All credits appear on the **[Billing page](../04-API-Reference/Other/spending-cost.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+In the Claude Console. All credits appear on the **[Billing page](../04-API-Reference/Other/platform-claude-com-playground.md)** in your linked Console organization, with their amount and expiry date. Usage is never charged to your Claude plan. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.

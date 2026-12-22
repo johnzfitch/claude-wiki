@@ -2,7 +2,7 @@
 title: "Share artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:28:05Z"
+fetched_at: "2026-12-22T06:29:05Z"
 tags: ["claude-ai"]
 ---
 
@@ -17,7 +17,7 @@ Artifacts start private to you, and nothing is shared until you share it. You ca
 
 \*For docs, slides, and sheets. Your account must be at least 30 days old.
 
-On Team and Enterprise plans, an owner decides whether users can share artifacts outside your organization. On Team plans, email invitations outside your organization start on. External sharing starts off, unless you created your Team by upgrading a Pro, Max, or Ultra account in place. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_fd0c095985)**.
+On Team and Enterprise plans, an owner decides whether users can share artifacts outside your organization. On Team plans, email invitations outside your organization start on. External sharing starts off, unless you created your Team by upgrading a Pro, Max, or Ultra account in place. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_fd0c095985)**.
 
 **Note:** Live artifacts, which are Cowork artifacts made before August 19, 2026, have their own sharing rules. Learn more about **[using live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -157,7 +157,7 @@ People don't need a Claude account to get an invitation email. If someone didn't
 
 ### What people see when they open your artifact
 
-- **Viewers use their own access.** An **[artifact that pulls from connected apps](what-are-artifacts-and-how-do-i-use-them.md#h_1a161da210)** uses the viewer's connections, not yours. If a viewer can't access a data source, that part of the artifact shows an error instead of your data. The exception is a Claude Data dashboard shared with live sharing, which shows people in your organization results from your connection. Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**[.](https://support.claude.com/en/articles/17454700)
+- **Viewers use their own access.** An **[artifact that pulls from connected apps](what-are-artifacts-and-how-do-i-use-them.md#h_1a161da210)** uses the viewer's connections, not yours. If a viewer can't access a data source, that part of the artifact shows an error instead of your data. The exception is a Claude Data dashboard shared with live sharing, which shows people in your organization results from your connection. Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**[.](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)
 
 - **Stored information can be shared.** Some artifacts save information that everyone who opens them can see, like items in a shared tracker. Before you enter sensitive information, check whether the **[artifact uses shared storage](what-are-artifacts-and-how-do-i-use-them.md#h_135477d2e6)**.
 
@@ -171,7 +171,7 @@ People don't need a Claude account to get an invitation email. If someone didn't
 
 To stop sharing an artifact, open it, click "Share," and under **Who has access**, choose "Only you" (Pro, Max, and Ultra) or "Only people invited" (Team and Enterprise). To remove someone you added, open their access level and select "Remove." Deleting the chat where you made the artifact may not stop sharing it. To be sure, delete the artifact.
 
-On Team and Enterprise plans, owners can also remove outside access to individual artifacts. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans#h_929aa51571)**.
+On Team and Enterprise plans, owners can also remove outside access to individual artifacts. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_929aa51571)**.
 
 ### When an artifact's creator leaves your organization
 
@@ -185,7 +185,7 @@ Legacy artifacts aren't listed there. Only the creator can unshare a legacy arti
 
 ## Open an artifact you were invited to
 
-1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#147a7b39667164786d397778756170715479757d783a757a607c667b647d773a777b79)). It shows the email address of the person who invited you and what access you'll have.
+1.  Open the email from Claude ([\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#ec8283c19e899c8095c18f808d998889ac818d8580c28d8298849e839c858fc28f8381)). It shows the email address of the person who invited you and what access you'll have.
 
 2.  Click "View invitation" and sign in to Claude in a web browser. If you're not sure which plan the artifact's owner has, ask the person who invited you.
 
@@ -265,4 +265,4 @@ If the person who created a chat artifact leaves your organization, see **When a
 
 ## Learn more
 
-Learn more about **[creating and working with artifacts](https://support.claude.com/en/articles/9487310)**. For organization settings that control sharing, see the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**. For Claude Code, see the **[artifacts documentation on Claude Code Docs](../02-Claude-Code-CLI/artifacts.md)**.
+Learn more about **[creating and working with artifacts](https://support.claude.com/en/articles/9487310)**. For organization settings that control sharing, see the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**. For Claude Code, see the **[artifacts documentation on Claude Code Docs](../02-Claude-Code-CLI/artifacts.md)**.

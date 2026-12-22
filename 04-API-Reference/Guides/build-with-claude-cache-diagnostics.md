@@ -2,34 +2,42 @@
 title: "Cache diagnostics - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:21Z"
+fetched_at: "2026-12-22T06:27:36Z"
 tags: ["api"]
 ---
 
+2.  [Prompt caching](build-with-claude-prompt-caching.md)
+
 # Cache diagnostics
-
-Copy page
-
-
 
 Diagnose unexpected prompt cache misses by comparing consecutive requests and identifying exactly where the prompt prefix diverged.
 
-Copy page
 
-
+Current
 
-Cache diagnostics
+Prefix changed at system prompt
 
-- Feature of [Prompt caching](build-with-claude-prompt-caching.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Models on Google CloudAnthropic managed
-- [Data handling](#feature-data-handling) ZDRQualifiedZDR eligible (qualified)HIPAANot HIPAA eligible
+Feature of  
+- [Prompt caching](build-with-claude-prompt-caching.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Google CloudAnthropic managed
+
+ZDR  
+- Eligible[With conditions](#feature-data-handling)
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 [Prompt caching](build-with-claude-prompt-caching.md) cuts latency and cost significantly, but only when the beginning of your prompt is byte-for-byte identical to a recent request. A reordered tool, a timestamp interpolated into your system prompt, or an edit to an earlier message can silently invalidate the cache. Without cache diagnostics, the only signal is `usage.cache_read_input_tokens` dropping to zero, with no indication of what changed.
 
@@ -65,6 +73,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -76,7 +88,7 @@ SYSTEM = "You are an AI assistant analyzing a large document. <document>...</doc
 
 # Turn 1: opt in with previous_message_id=None
 r1 = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system=SYSTEM,
@@ -86,7 +98,7 @@ r1 = client.beta.messages.create(
 
 # Turn 2: reference the previous response id
 r2 = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system=SYSTEM,
@@ -129,6 +141,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -136,7 +152,7 @@ Python
 ```python
 # Turn 2: stream, referencing the previous response id
 with client.beta.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system=SYSTEM,
@@ -185,6 +201,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -203,7 +223,7 @@ for turn, user_message in enumerate(
     messages.append({"role": "user", "content": user_message})
 
     response = client.beta.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         cache_control={"type": "ephemeral"},
         system=SYSTEM,
@@ -310,10 +330,7 @@ The API stores a fingerprint only for requests that include the `diagnostics` ob
 
 ## Availability
 
-Cache diagnostics
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Cache diagnostics are the same across all supported platforms.
@@ -321,35 +338,34 @@ Availability requirements for Cache diagnostics are the same across all supporte
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `diagnostics`
 
-Zero data retentionEligible (qualified)
+Zero data retention  
+Eligible (qualified)Restrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Your prompts and Claude’s outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request. [Learn more](build-with-claude-cache-diagnostics.md#data-retention)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligible
 
-Your prompts and Claude’s outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request. [Learn more](build-with-claude-cache-diagnostics.md#data-retention)
-
-HIPAANot eligible
+[PreviousPrompt caching](build-with-claude-prompt-caching.md)[NextBatch processing](build-with-claude-batch-processing.md)

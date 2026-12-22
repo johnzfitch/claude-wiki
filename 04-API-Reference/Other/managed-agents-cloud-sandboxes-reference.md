@@ -2,37 +2,45 @@
 title: "Cloud sandbox reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:57Z"
+fetched_at: "2026-12-22T06:28:00Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+
 # Cloud sandbox reference
-
-Copy page
-
-
 
 Pre-installed packages, databases, and utilities available in cloud sandboxes.
 
-Copy page
+Feature  
+- [Cloud sandboxes](managed-agents-environments.md)
 
-
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
 
-[Cloud sandboxes](managed-agents-environments.md)
-
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](managed-agents-environments.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-environments.md#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-environments.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-environments.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-environments.md#feature-availability)[Details](managed-agents-environments.md#feature-availability)
 
 Cloud sandboxes run as isolated Linux containers on Anthropic-managed infrastructure. They come pre-installed with a comprehensive set of programming languages, databases, and utilities. The agent can use these immediately without any installation steps.
 
@@ -40,18 +48,27 @@ These specifications apply to `cloud` environments. Self-hosted sandboxes run on
 
 ## Programming languages
 
-| Language | Version                     | Package manager      |
-|----------|-----------------------------|----------------------|
-| Python   | 3.10, 3.11, 3.12, and 3.13  | pip, uv, poetry      |
-| Node.js  | 20, 21, and 22 (default)    | npm, yarn, pnpm, bun |
-| Go       | 1.24 (default) and 1.25     | Go modules           |
-| Rust     | Stable toolchain (rustup)   | cargo                |
-| Java     | OpenJDK 21                  | maven, gradle        |
-| Ruby     | 3.1, 3.2, and 3.3 (default) | bundler, gem         |
-| PHP      | 8.3                         | composer             |
-| C/C++    | GCC 13 and Clang            | make, cmake, ninja   |
+| Language | Version                              | Package manager      |
+|----------|--------------------------------------|----------------------|
+| Python   | 3.10, 3.11 (default), 3.12, and 3.13 | pip, uv, Poetry      |
+| Node.js  | 22 (default) and 24                  | npm, Yarn, pnpm, Bun |
+| Go       | 1.27                                 | Go modules           |
+| Rust     | Stable toolchain (rustup)            | Cargo                |
+| Java     | OpenJDK 21                           | Maven, Gradle        |
+| Ruby     | 3.1, 3.2, and 3.3 (default)          | Bundler, RubyGems    |
+| PHP      | 8.3                                  | Composer             |
+| C/C++    | GCC 13 and Clang                     | make, CMake, Ninja   |
 
-Common Python data and document libraries, including NumPy, pandas, Matplotlib, openpyxl, python-docx, python-pptx, and pypdf, are installed for the `python3` interpreter.
+The `python3`, `node`, and `ruby` commands run the versions marked as default. The other listed versions are also installed:
+
+- **Python:** Run another version by its own command, such as `python3.12`.
+- **Node.js:** Switch the current shell to Node.js 24 with `source use-node-24`.
+- **Ruby:** Switch the current shell by sourcing that version’s `use-ruby-*` script, which is on `PATH`.
+
+Common Python libraries are installed only for the default `python3` interpreter. They include:
+
+- **Data:** NumPy, pandas, and Matplotlib
+- **Documents:** openpyxl, python-docx, python-pptx, and pypdf
 
 ## Databases
 
@@ -102,10 +119,14 @@ The sandbox sets `PLAYWRIGHT_BROWSERS_PATH` to `/opt/pw-browsers`, so the pre-in
 
 ## Sandbox specifications
 
-| Property | Value |
-|----|----|
-| Operating system | Ubuntu 24.04 LTS |
-| Architecture | x86_64 (amd64) |
-| Memory | Up to 8 GB |
-| Disk space | Up to 10 GB |
-| Network | API-created environments default to [`unrestricted` networking](managed-agents-environments.md#networking); sandboxes provisioned through Claude Studio default to `limited` |
+| Property         | Value                                                |
+|------------------|------------------------------------------------------|
+| Operating system | Ubuntu 24.04 LTS                                     |
+| Architecture     | x86_64 (amd64)                                       |
+| Memory           | Up to 8 GB                                           |
+| Disk space       | Up to 10 GB                                          |
+| Network          | `unrestricted` or `limited`, set on each environment |
+
+For what each network mode allows and the defaults, see [Networking in Cloud environment setup](managed-agents-environments.md#networking).
+
+[PreviousChoosing an agent environment](managed-agents-choosing-an-environment.md)[NextClaude API restrictions](managed-agents-limited-sandbox-api-calls.md)

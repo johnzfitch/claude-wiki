@@ -129,7 +129,7 @@ The system prompt Claude Opus 5.5 uses on claude.ai and the Claude apps.
 
 
 
-[System card](../19-Reference/claude-opus-5-5-system-card.md)
+[System card](../19-Reference/this-system-card-describes-claude-opus-5-5-the-latest-opus-class-large.md)
 
 Safety evaluations and deployment decisions for Claude Opus 5.5.
 

@@ -2,8 +2,8 @@
 title: "How Claude Code works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/how-claude-code-works"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:24Z"
-last_modified: "Wed, 16 Dec 2026 05:21:50 GMT"
+fetched_at: "2026-12-22T06:27:07Z"
+last_modified: "Tue, 22 Dec 2026 06:10:34 GMT"
 tags: ["agents", "claude-code"]
 ---
 
@@ -99,17 +99,18 @@ An execution environment is the machine where Claude edits files and runs comman
 
 ### [](#execution-environments)Execution environments
 
-Claude Code runs in three environments, each with different tradeoffs for where your code executes.
+Claude Code can run in these environments, each with different tradeoffs for where your code executes.
 
 | Environment | Where code runs | Use case |
 |----|----|----|
 | **Local** | Your machine | Default. Full access to your files, tools, and environment |
 | **Cloud** | Anthropic-managed VMs, or [self-hosted environments](../13-Enterprise-Admin/self-hosted-environments.md) your organization operates | Offload tasks, work on repos you don’t have locally |
+| **SSH** | A remote machine that you can log in to over SSH, such as a dev box or your own VM | Work on the code on that machine from the desktop app, in an [SSH session](../16-Mobile-Desktop/desktop-ssh.md) |
 | **Remote Control** | Your machine, controlled from a browser | Use the web UI while execution and your files stay local |
 
 ### [](#interfaces)Interfaces
 
-You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). See [Use Claude Code everywhere](code-home.md#use-claude-code-everywhere) for the list.
+You can access Claude Code through the terminal, the [desktop app](../16-Mobile-Desktop/desktop.md), [IDE extensions](../03-IDE-Integrations/vs-code.md), [claude.ai/code](https://claude.ai/code), [Remote Control](remote-control.md), and [CI/CD pipelines](github-actions.md). See [Use Claude Code everywhere](../01-Getting-Started/overview.md#use-claude-code-everywhere) for the list.
 
 ## [](#work-with-sessions)Work with sessions
 

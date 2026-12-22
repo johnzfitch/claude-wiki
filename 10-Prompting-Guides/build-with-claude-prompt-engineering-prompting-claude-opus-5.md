@@ -2,21 +2,16 @@
 title: "Prompting Claude Opus 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-14T06:31:29Z"
+fetched_at: "2026-12-22T06:28:30Z"
 tags: ["agents", "prompting", "subagents"]
 ---
 
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Opus 5](../20-Models/models-opus-5-overview.md)
+
 # Prompting Claude Opus 5
 
-Copy page
-
-
-
 Behavioral differences and prompting patterns for Claude Opus 5, covering response verbosity, agentic narration, task scoping, subagent delegation, self-correction, and output artifacts when thinking is disabled.
-
-Copy page
-
-
 
 This guide covers the prompting patterns specific to Claude Opus 5. For the model’s specifications, see [Claude Opus 5](../20-Models/models-opus-5-overview.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 
@@ -36,7 +31,7 @@ Compared with Claude Opus 4.8, the improvements most relevant to prompting are:
 
 ## Response length and verbosity
 
-Claude Opus 5’s default user-facing responses run longer than prior Opus models’. The [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) controls how much the model [thinks](../04-API-Reference/Guides/build-with-claude-thinking-steering-and-cost.md) rather than how much it says: lowering effort can reduce thinking volume without reliably shortening the visible response. To control response length, prompt for it explicitly.
+Claude Opus 5’s default user-facing responses run longer than prior Opus models’. The [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) controls how much the model [thinks](../04-API-Reference/Guides/build-with-claude-thinking-adaptive.md) rather than how much it says: lowering effort can reduce thinking volume without reliably shortening the visible response. To control response length, prompt for it explicitly.
 
 A short conciseness instruction is effective. For example, for a user-facing multi-turn product:
 
@@ -134,4 +129,4 @@ Instructions that call out thinking tags by name are less effective than the gen
 
 ## Reasoning in the response
 
-Prompts, skills, and tool descriptions that ask Claude Opus 5 to write its thinking or reasoning, verbatim or in a fixed format, might be declined with the `reasoning_extraction` [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response). Ask for a short explanation of the answer or a summary of the actions taken instead, and, if you need the reasoning, keep thinking on and read the [summarized thinking](../04-API-Reference/Guides/build-with-claude-thinking.md#summarized-thinking) blocks (`display: "summarized"`). See [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+Prompts, skills, and tool descriptions that ask Claude Opus 5 to write its thinking or reasoning, verbatim or in a fixed format, might be declined with the `reasoning_extraction` [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md). Ask for a short explanation of the answer or a summary of the actions taken instead, and, if you need the reasoning, keep thinking on and read the [summarized thinking](../04-API-Reference/Guides/build-with-claude-thinking-reference-blocks.md#summaries) blocks (`display: "summarized"`). See [Reasoning extraction](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction).

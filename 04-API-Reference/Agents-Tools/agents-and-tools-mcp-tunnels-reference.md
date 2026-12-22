@@ -1,26 +1,20 @@
 ---
-title: "MCP tunnels reference - Claude Platform Docs"
+title: "MCP tunnels reference for Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/reference"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:24Z"
+fetched_at: "2026-12-22T06:26:47Z"
 tags: ["api", "mcp"]
 ---
 
-# MCP tunnels reference
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# MCP tunnels reference for Claude Platform
 
 Proxy configuration fields, the Tunnels REST API, certificate requirements, and the setup component.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 ## Proxy configuration
 
@@ -59,6 +53,8 @@ The previous Admin API surface at `/v1/organizations/tunnels` (beta header `mcp-
 
 
 All MCP tunnels endpoints require a bearer token with the `workspace:manage_tunnels` scope obtained through [Workload Identity Federation](../Other/manage-claude-workload-identity-federation.md). Admin API keys are not accepted.
+
+The token and headers in this section are for Claude Platform. A tunnel in Claude Enterprise has its own [tunnel credentials](agents-and-tools-mcp-tunnels-claude-enterprise-limits.md#tunnel-credentials).
 
 Required headers on every request:
 
@@ -125,3 +121,5 @@ Issues a new server certificate signed by the stored CA. Makes no API calls.
 | `--renew-before` | Skip renewal if the existing certificate has more than this duration remaining. | `0` (always renew) |
 
 Setting `--renew-before=720h` makes the command a no-op when more than 30 days of validity remain, so it’s safe to run on a fixed schedule.
+
+[PreviousTroubleshoot MCP tunnels on Claude Platform](agents-and-tools-mcp-tunnels-troubleshooting.md)[NextClaude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md)

@@ -1,16 +1,49 @@
 ---
 title: "Home \\ Anthropic"
-source_url: "https://www-cdn.anthropic.com/package.json"
+source_url: "https://www-cdn.anthropic.com/ads.txt"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:25Z"
+fetched_at: "2026-12-22T06:29:51Z"
 tags: ["news-research"]
 ---
 
 # AI research and products that put safety at the frontier. AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
 
-## Introducing Claude Conjectures
+## Claude Opus 5.6   and Sonnet 5.6
 
-[Learn more](https://www-cdn.anthropic.com/conjectures)
+More intelligent models for coding, analysis, and visual work.
+
+[Read more](https://www-cdn.anthropic.com/claude-opus-5-6-and-sonnet-5-6)[Try Claude](https://claude.ai/)
+
+[Announcements](https://www-cdn.anthropic.com/news/announcements)
+
+Dec 21, 2026
+
+### [Introducing Opus 5.6 and Sonnet 5.6](https://www-cdn.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.
+
+Model Details  
+[Opus](https://www-cdn.anthropic.com/claude/opus)
+
+[Sonnet](https://www-cdn.anthropic.com/claude/sonnet)
+
+System Card  
+[View](https://www-cdn.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)
+
+[Read announcement](https://www-cdn.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+
+[Science](https://www-cdn.anthropic.com/science)
+
+Dec 17, 2026
+
+### [Introducing Claude Conjectures](https://www-cdn.anthropic.com/conjectures)
+
+An open catalog of promising biology ideas our scientists found with Claude, plus up to \$100 million in grants to help researchers explore them.
+
+Catalog  
+[Explore](https://conjectures.claude.com/)
+
+[Read announcement](https://www-cdn.anthropic.com/conjectures)
 
 [Announcements](https://www-cdn.anthropic.com/news/announcements)
 
@@ -29,38 +62,6 @@ System Card
 [View](https://www-cdn.anthropic.com/claude-fable-5-2-mythos-5-2-system-card)
 
 [Read announcement](https://www-cdn.anthropic.com/claude-fable-and-mythos-5-2)
-
-[Announcements](https://www-cdn.anthropic.com/news/announcements)
-
-Sep 22, 2026
-
-### [Introducing Claude Opus 5.5](https://www-cdn.anthropic.com/claude-opus-5-5)
-
-Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
-
-Model Details  
-[Opus](https://www-cdn.anthropic.com/claude/opus)
-
-System Card  
-[View](https://www-cdn.anthropic.com/document/claude-opus-5-5-system-card)
-
-[Read announcement](https://www-cdn.anthropic.com/claude-opus-5-5)
-
-[Announcements](https://www-cdn.anthropic.com/news/announcements)
-
-Sep 28, 2026
-
-### [Introducing Claude Sonnet 5.5](https://www-cdn.anthropic.com/claude-sonnet-5-5)
-
-Claude Sonnet 5.5 is a clear upgrade over Claude Sonnet 5, runs 30%+ faster, and costs up to 30% less for most work.
-
-Model Details  
-[Sonnet](https://www-cdn.anthropic.com/claude/sonnet)
-
-System Card  
-[View](https://www-cdn.anthropic.com/document/claude-sonnet-5-5-system-card)
-
-[Read announcement](https://www-cdn.anthropic.com/claude-sonnet-5-5)
 
 
 Learn more

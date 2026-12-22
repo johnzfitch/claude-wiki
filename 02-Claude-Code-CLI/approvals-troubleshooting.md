@@ -2,8 +2,8 @@
 title: "Troubleshoot Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:22Z"
-last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
+fetched_at: "2026-12-22T06:27:42Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -120,7 +120,7 @@ Then read the title of the **Claude Approvals** check. These next steps apply to
 | **A classifier definition is not valid**, or **This change breaks a policy file** where a policy file names the classifier | Fix the definition in this pull request. The refusal messages are under **Policy files in this change** |
 | **A classifier’s definition cannot be used** | Fix the definition on the default branch. A pull request that changes it shows why it’s refused |
 | **Cannot evaluate: classifier outside advisory** | With a policy file in a subdirectory, some custom classifiers [belong only under `advisory`](approvals-policy.md#policy-files-in-subdirectories). Move the classifier there |
-| **repo/change_risk reached its run limit**, with your classifier’s name, or **A classifier reached its run limit** | Push a change to the diff. Or comment `@claude approvals rerun` for one more run, which can drop every classifier’s result, passing ones too |
+| **repo/change_risk reached its run limit**, with your classifier’s name, or **A classifier reached its run limit** | Push a change to the diff, or comment `@claude approvals rerun` to try again. A rerun can discard every classifier’s result, passing ones too |
 
 ## [](#related-resources)Related resources
 

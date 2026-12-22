@@ -2,8 +2,8 @@
 title: "Rewind file changes with checkpointing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/file-checkpointing"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-16T06:21:11Z"
-last_modified: "Wed, 16 Dec 2026 05:19:59 GMT"
+fetched_at: "2026-12-22T06:26:30Z"
+last_modified: "Tue, 22 Dec 2026 06:21:30 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -177,7 +177,7 @@ The lead example under [Implement checkpointing](#implement-checkpointing) also 
 
 Capture checkpoint UUID and session ID
 
-With the `replay-user-messages` option set, the user message for each prompt that starts a turn has a UUID that serves as a checkpoint. User messages that carry tool results have a UUID too, but it isn’t a checkpoint.For most use cases, capture the first user message UUID (`message.uuid`); rewinding to it restores the tracked files to their original state. To store multiple checkpoints and rewind to intermediate states, see [Multiple restore points](#multiple-restore-points).Capturing the session ID (`message.session_id`) is optional; you only need it if you want to rewind later, after the stream completes. If you’re calling `rewindFiles()` immediately while still processing messages (as the example in [Checkpoint before risky operations](#checkpoint-before-risky-operations) does), you can skip capturing the session ID.
+With the `replay-user-messages` option set, each [replayed prompt](agent-sdk-typescript.md#sdkusermessagereplay) that your app sends to start a turn has a UUID that serves as a checkpoint. User messages that carry tool results have a UUID too, but it isn’t a checkpoint.For most use cases, capture the first user message UUID (`message.uuid`); rewinding to it restores the tracked files to their original state. To store multiple checkpoints and rewind to intermediate states, see [Multiple restore points](#multiple-restore-points).Capturing the session ID (`message.session_id`) is optional; you only need it if you want to rewind later, after the stream completes. If you’re calling `rewindFiles()` immediately while still processing messages (as the example in [Checkpoint before risky operations](#checkpoint-before-risky-operations) does), you can skip capturing the session ID.
 
 3
 

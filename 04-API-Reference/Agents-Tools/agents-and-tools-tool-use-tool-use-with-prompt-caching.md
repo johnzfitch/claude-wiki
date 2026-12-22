@@ -2,21 +2,15 @@
 title: "Tool use with prompt caching - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:04Z"
+fetched_at: "2026-12-22T06:28:20Z"
 tags: ["api", "prompting"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Tool use with prompt caching
 
-Copy page
-
-
-
 Cache tool definitions across turns and understand what invalidates your cache.
-
-Copy page
-
-
 
 This page covers prompt caching for tool definitions: where to place `cache_control` breakpoints, how `defer_loading` preserves your cache, and what invalidates it. For general prompt caching, see [Prompt caching](../Guides/build-with-claude-prompt-caching.md).
 
@@ -68,6 +62,8 @@ You can start a conversation with a small set of always-loaded tools (cached), l
 
 `defer_loading` also acts independently of grammar construction for [strict mode](agents-and-tools-tool-use-strict-tool-use.md). The grammar builds from the full list of tools regardless of which tools are deferred, so prompt caching and grammar caching are both preserved when tools load dynamically.
 
+What this section says about the grammar describes Claude 5.5 and earlier models. For later models, see [When a call doesn’t match](agents-and-tools-tool-use-strict-tool-use.md#when-a-call-does-not-match) in Strict tool use.
+
 ## What invalidates your cache
 
 The cache follows a prefix hierarchy (`tools` → `system` → `messages`), so a change at one level invalidates that level and everything after it:
@@ -79,12 +75,18 @@ The cache follows a prefix hierarchy (`tools` → `system` → `messages`), so a
 | Changing `tool_choice` | Messages cache |
 | Changing `disable_parallel_tool_use` | Messages cache |
 | Toggling images present/absent | Messages cache |
-| Changing thinking parameters | Messages cache always; tool and system caches too on models that render the thinking configuration ahead of them (see [Thinking and prompt caching](../Guides/build-with-claude-thinking.md#thinking-and-prompt-caching)) |
-| Changing `output_config.effort` | Can invalidate the messages cache, and on some models the tool and system caches too (see [Thinking and prompt caching](../Guides/build-with-claude-thinking.md#thinking-and-prompt-caching)); sending the default explicitly equals omitting it |
+| Changing thinking parameters | Messages cache always; tool and system caches too on models that render the thinking configuration ahead of them (see [Thinking context and caching](../Guides/build-with-claude-thinking-reference-context-and-caching.md#prompt-caching)) |
+| Changing `output_config.effort` | Can invalidate the messages cache, and on some models the tool and system caches too (see [Thinking context and caching](../Guides/build-with-claude-thinking-reference-context-and-caching.md#prompt-caching)); sending the default explicitly equals omitting it |
 
 
 
 If you need to vary `tool_choice` mid-conversation, consider placing cache breakpoints before the variation point.
+
+### Changes that can also cause a 400 error
+
+On [models with preserved thinking](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes), editing the tools, the system prompt, or an earlier message also invalidates the thinking blocks after the edit. For example, if you modify a tool definition or add the web search tool, a request that sends those blocks back can get a 400 error. To avoid the error, [change tools or instructions by appending a message](../Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md).
+
+Changing `tool_choice` or the effort level [leaves thinking blocks valid](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#what-doesnt-count), even when it invalidates the cache.
 
 ## Server tool results are cached automatically
 
@@ -127,3 +129,5 @@ Load tools on demand without breaking your cache.
 [Tool reference](agents-and-tools-tool-use-tool-reference.md)
 
 Browse all available tools and their parameters.
+
+[PreviousTool combinations](agents-and-tools-tool-use-tool-combinations.md)[NextProgrammatic tool calling](agents-and-tools-tool-use-programmatic-tool-calling.md)

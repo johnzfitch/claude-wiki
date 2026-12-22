@@ -1,26 +1,20 @@
 ---
-title: "Deploy MCP tunnels with Helm - Claude Platform Docs"
+title: "Deploy MCP tunnels for Claude Platform with Helm - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-helm"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:50Z"
+fetched_at: "2026-12-22T06:28:14Z"
 tags: ["api", "mcp"]
 ---
 
-# Deploy MCP tunnels with Helm
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# Deploy MCP tunnels for Claude Platform with Helm
 
 Install the tunnel stack on a Kubernetes cluster using the Anthropic Helm chart.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 The Anthropic Helm chart installs the [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#components) as a single Deployment and attaches it to your tunnel: one the chart’s setup hook creates for you, or an existing tunnel you created in the [Claude Console](agents-and-tools-mcp-tunnels-console.md#create-a-tunnel).
 
@@ -33,7 +27,7 @@ You need:
   - **[Programmatic access](agents-and-tools-mcp-tunnels-concepts.md#credential-provisioning) (recommended).** The [setup component](agents-and-tools-mcp-tunnels-concepts.md#components) authenticates through Workload Identity Federation, fetches the tunnel token, generates a CA, registers it with Anthropic, and stores everything in a Secret. You need a federation rule scoped to `workspace:manage_tunnels`.
   - **[Manual](agents-and-tools-mcp-tunnels-concepts.md#credential-provisioning).** Skip programmatic access. You’ll [get the tunnel token from the Console](agents-and-tools-mcp-tunnels-console.md#get-the-connection-details), generate a CA and server certificate yourself, [register the CA in the Console](agents-and-tools-mcp-tunnels-console.md#add-a-ca-certificate), and supply the credentials to the cluster as Secrets.
 - **A Kubernetes cluster** you can deploy to with `helm` and `kubectl`. The **Without programmatic access** tab also uses `openssl` (1.1.1 or later).
-- **Outbound network connectivity** from the cluster to `api.anthropic.com` (443 TCP) and the [tunnel edge](agents-and-tools-mcp-tunnels-concepts.md#components) (7844 TCP and UDP). See the full [network requirements](agents-and-tools-mcp-tunnels-overview.md#network-requirements).
+- **Outbound network connectivity** from the cluster to `api.anthropic.com` (443 TCP) and the [tunnel edge](agents-and-tools-mcp-tunnels-concepts.md#components) (7844 TCP and UDP). See the full [network requirements](agents-and-tools-mcp-tunnels-claude-platform-overview.md#network-requirements).
 - **One or more MCP servers** running and reachable from the cluster on the addresses you’ll configure under `gateway.config.routes`. If you don’t have one yet, [use the sample server](#optional-use-a-sample-mcp-server).
 
 ## Optional: Use a sample MCP server
@@ -104,9 +98,9 @@ The Install steps that follow note where to add the corresponding route.
 
 ## Install
 
-With programmatic access
+With programmatic accessWith programmatic access
 
-Without programmatic access
+Without programmatic accessWithout programmatic access
 
 With programmatic access
 
@@ -381,7 +375,7 @@ In this mode (`setup.enabled: false`) the chart makes no API calls; the setup co
 
 ## Verify the deployment
 
-Verify end to end from Anthropic’s side: use `https://<route>.<your-tunnel-domain>/<path>` in a Managed Agent session or a Messages API request, where `<route>` is a key from `gateway.config.routes` and `<path>` is whatever the upstream MCP server serves at. With the [sample MCP server](#optional-use-a-sample-mcp-server), that’s `https://echo.<your-tunnel-domain>/mcp`. See [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers) for the request shapes.
+Verify end to end from Anthropic’s side: use `https://<route>.<your-tunnel-domain>/<path>` in a Managed Agent session or a Messages API request, where `<route>` is a key from `gateway.config.routes` and `<path>` is whatever the upstream MCP server serves at. With the [sample MCP server](#optional-use-a-sample-mcp-server), that’s `https://echo.<your-tunnel-domain>/mcp`. See [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers) for the request shapes.
 
 If that fails, check the pod logs (`kubectl -n mcp-tunnel logs deploy/mcp-tunnel -c mcp-proxy` and `-c cloudflared`) and consult [Troubleshooting](agents-and-tools-mcp-tunnels-troubleshooting.md).
 
@@ -485,7 +479,7 @@ The proxy hot-reloads the certificate from the Secret mount.
 
 
 
-[Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers)
+[Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers)
 
 Attach an upstream MCP server to a Managed Agent or the Messages API.
 
@@ -500,3 +494,5 @@ Hardening guidance, credential rotation, and breach response.
 [Troubleshooting](agents-and-tools-mcp-tunnels-troubleshooting.md)
 
 Diagnose connectivity, TLS, and routing issues.
+
+[PreviousManage in the Console](agents-and-tools-mcp-tunnels-console.md)[NextDeploy with Docker Compose](agents-and-tools-mcp-tunnels-deploy-compose.md)

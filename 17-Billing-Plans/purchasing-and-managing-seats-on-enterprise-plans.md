@@ -2,7 +2,7 @@
 title: "Purchase and manage seats on Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:27:40Z"
+fetched_at: "2026-12-22T06:29:24Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["billing", "claude-code", "enterprise"]
 
 This article covers how to add seats, manage your seat allocation, and handle member access on Enterprise plans. For pricing and billing details, see **[How am I billed for my Enterprise plan?](https://support.claude.com/en/articles/11526368-usage-based-enterprise-plans)**
 
-**Permissions note:** Of the built-in roles, only Owners and Primary Owners can purchase seats and access **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Org members with a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)** that has the Billing permission set to "Can manage" can also purchase seats. Admins and above can reassign seat types for members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. To check your role, click your name or initials in the lower left corner—your role is listed next to your organization's plan type.
+**Permissions note:** Of the built-in roles, only Owners and Primary Owners can purchase seats and access **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**. Org members with a **[custom role](manage-custom-roles-on-enterprise-plans.md)** that has the Billing permission set to "Can manage" can also purchase seats. Admins and above can reassign seat types for members in **[Organization settings \> Members](https://claude.ai/admin-settings/members)**. To check your role, click your name or initials in the lower left corner—your role is listed next to your organization's plan type.
 
 For information on adding and removing members from your organization, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750-managing-members-on-team-and-enterprise-plans)**.
 
@@ -219,7 +219,7 @@ If all your Premium seats are assigned and you need to move one user to Premium 
 
 ### Billing and usage credits
 
-Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.
+Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
 
 For specific information about seat-based Enterprise pricing, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
 

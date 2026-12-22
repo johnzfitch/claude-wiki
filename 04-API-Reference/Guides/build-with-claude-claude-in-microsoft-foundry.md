@@ -2,21 +2,13 @@
 title: "Claude in Microsoft Foundry - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:44Z"
+fetched_at: "2026-12-22T06:27:56Z"
 tags: ["api", "authentication", "billing", "sdk"]
 ---
 
 # Claude in Microsoft Foundry
 
-Copy page
-
-
-
 Access Claude models through Microsoft Foundry with Azure-native endpoints and authentication.
-
-Copy page
-
-
 
 This guide shows you how to set up Claude in Microsoft Foundry and make API calls to it. You can use one of Anthropic’s client SDKs or direct HTTP requests. When you access Claude in Microsoft Foundry, you pay for Claude usage through the Azure Marketplace. [API model IDs and deployments](#api-model-ids-and-deployments) lists the available models. Features such as the [1M-token context window](build-with-claude-context-windows.md) are also available. You manage costs through your Azure subscription.
 
@@ -39,6 +31,8 @@ For deployments hosted on Azure, Anthropic processes prompts and completions on 
 
 Anthropic acts as an independent processor for Microsoft. Customers using Claude through Microsoft Foundry are subject to Anthropic’s [data use terms](https://www.anthropic.com/legal). Anthropic provides its safety and data commitments.
 
+If you have data retention or HIPAA requirements, see [Data handling on Claude in Microsoft Foundry](../Other/manage-claude-microsoft-foundry-data-handling.md) before you send data.
+
 ## Prerequisites
 
 Before you start, ensure you have:
@@ -52,19 +46,21 @@ Before you start, ensure you have:
 
 Anthropic’s [client SDKs](../Other/cli-sdks-libraries-overview.md) support Foundry through a platform-specific package or client class. The examples on this page also show requests with cURL and the `ant` CLI. To set up the CLI, see [CLI quickstart](../Other/cli-sdks-libraries-cli-quickstart.md).
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -93,13 +89,14 @@ To restrict network access, you can [add your resource to a private network](htt
 
 ### Creating Foundry deployments
 
-After creating your resource, deploy a Claude model to make it available for API calls. These steps describe the new Foundry portal (the **New Foundry** toggle is on):
+After creating your resource, deploy a Claude model to make it available for API calls.
+
+Before you deploy Claude Opus 5.6, check its [data retention requirement](#models-that-require-data-retention). That model is [hosted on Anthropic](#hosting-options) only. If you need Azure hosting or a US Data Zone deployment, choose a [model hosted on Azure](#api-model-ids-and-deployments).
+
+To deploy a model in the new Foundry portal (the **New Foundry** toggle is on), follow these steps:
 
 1.  Sign in to the Foundry portal. From the portal homepage, select **Discover** in the upper-right navigation, then **Models** in the left pane to open the model catalog.
-2.  Search for and select a Claude model (for example, `claude-opus-5-5`
-    ⁠
-    
-    ). Each model appears once in the catalog regardless of how many hosting options it supports.
+2.  Search for and select a Claude model (for example, `claude-opus-5-6`). Each model appears once in the catalog regardless of how many hosting options it supports.
 3.  On the model card, select **Deploy**, then **Custom settings** to open the deployment settings pane. If you select **Default settings** instead, the deployment is automatically configured as Hosted on Azure for models available in both hosting options.
 4.  On your first Claude deployment, review the Azure Marketplace terms, select an industry, and select **Agree and Proceed** to accept the terms and subscribe to the Azure Marketplace offer.
 5.  Configure the deployment:
@@ -138,7 +135,7 @@ The SDK’s Foundry client requires an API key and either a resource name or bas
 
 The `resource` and `base_url` parameters are mutually exclusive. Provide either the resource name (which the SDK uses to construct the URL as `https://{resource}.services.ai.azure.com/anthropic/`) or the full base URL directly.
 
-**Example using API key:**
+The following example authenticates with an API key. Replace any `{resource}` or `example-resource` with your resource name. If you chose a custom deployment name, use it in place of the model ID.
 
 cURL
 
@@ -158,6 +155,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -172,7 +173,7 @@ client = AnthropicFoundry(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -191,7 +192,7 @@ Entra ID authentication lets you manage access with Azure RBAC, integrate with y
 2.  Obtain an access token from Entra ID.
 3.  Use the token in the `Authorization: Bearer {TOKEN}` header.
 
-**Example using Entra ID:**
+The following example authenticates with an Entra ID token. Replace any `{resource}` or `example-resource` with your resource name. If you chose a custom deployment name, use it in place of the model ID.
 
 cURL
 
@@ -210,6 +211,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -232,7 +237,7 @@ client = AnthropicFoundry(
 
 # Make request
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -262,7 +267,8 @@ On Microsoft Foundry, all [available models](#api-model-ids-and-deployments) hav
 - Compliance API
 - Models API
 - Message Batches API
-- Server-side fallback (the [`fallbacks` parameter](build-with-claude-refusals-and-fallback.md#server-side-fallback); use the [client-side fallback pattern](build-with-claude-refusals-and-fallback.md#client-side-fallback) instead)
+- Server-side fallback (the [`fallbacks` parameter](build-with-claude-refusals-and-fallback-server-side-fallback.md); use the [client-side fallback](build-with-claude-refusals-and-fallback-client-side-fallback.md) pattern instead)
+- [Signing in with Claude](../Other/manage-claude-oauth-apps-sign-in-with-claude.md) (create your app in an organization on the first-party Claude API instead)
 - User profile endpoints (`/v1/user_profiles`; [create profiles on the Claude API](../Other/manage-claude-user-profiles.md#before-you-begin) instead)
 
 ### Additional features not supported when hosted on Azure
@@ -276,6 +282,23 @@ The following features are available for deployments hosted on Anthropic but are
 - [Files API](build-with-claude-files.md)
 
 Requests that use these features against a deployment hosted on Azure return a `400 Bad Request` error by design. Claude Code detects deployments hosted on Azure and automatically adapts its feature set.
+
+Deployments hosted on Azure also replace [images from MCP tools](../Agents-Tools/agents-and-tools-mcp-connector.md#mcp-tool-images) with text, without an error.
+
+## Legacy zero data retention and HIPAA readiness
+
+You can request two data handling arrangements:
+
+- **[Legacy zero data retention (Legacy ZDR)](../Other/manage-claude-microsoft-foundry-data-handling.md#legacy-zero-data-retention):** Available to eligible customers, on request and subject to Anthropic’s approval.
+- **[HIPAA readiness](../Other/manage-claude-microsoft-foundry-data-handling.md#hipaa-readiness):** Use this arrangement if your organization handles protected health information (PHI). Claude in Microsoft Foundry is an eligible service if you meet the requirements.
+
+For the requirements and whom to ask, see [Data handling on Claude in Microsoft Foundry](../Other/manage-claude-microsoft-foundry-data-handling.md).
+
+### Models that require data retention
+
+[Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
+
+To use these models from an Azure subscription that has Legacy ZDR, see [Legacy zero data retention on Foundry](../Other/manage-claude-microsoft-foundry-data-handling.md#legacy-zero-data-retention).
 
 ## API responses
 
@@ -297,12 +320,14 @@ The following Claude models are available through Foundry:
 | Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5-1` |  | ✓ |
 | Claude Fable 5 | `claude-fable-5` |  | ✓ |
 | Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `claude-mythos-5` |  | ✓ |
+| Claude Opus 5.6 | `claude-opus-5-6` |  | ✓ |
 | Claude Opus 5.5 | `claude-opus-5-5` | ✓ | ✓ |
 | Claude Opus 5 | `claude-opus-5` | ✓ | ✓ |
 | Claude Opus 4.8 | `claude-opus-4-8` | ✓ | ✓ |
 | Claude Opus 4.7 | `claude-opus-4-7` |  | ✓ |
 | Claude Opus 4.6 | `claude-opus-4-6` |  | ✓ |
 | Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-5` |  | ✓ |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | ✓ | ✓ |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | ✓ | ✓ |
 | Claude Sonnet 5 | `claude-sonnet-5` | ✓ | ✓ |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |  | ✓ |
@@ -314,8 +339,6 @@ By default, deployment names match the model IDs shown in the preceding table. H
 
 
 [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md) is a research preview available to invited customers on Microsoft Foundry.
-
-Let Claude Code migrate your code to a newer model
 
 /claude-api migrate this project to the latest Claude Opus model
 
@@ -383,15 +406,12 @@ Foundry does not include Anthropic’s standard rate limit headers (`anthropic-r
 
 **Error:** `Model not found` or `Deployment not found`
 
-- **Solution:** Verify you’re using the correct deployment name. If you haven’t created a custom deployment, use the default model ID (for example, `claude-opus-5-5`
-  ⁠
-  
-  ).
-- **Solution:** Ensure the model/deployment is available in your Azure region.
+- **Solution:** Check that you’ve [deployed the model](#creating-foundry-deployments) and that `model` is your deployment name. The default name is the model ID (for example, `claude-opus-5-6`).
+- **Solution:** Check that the model or deployment is available in your Azure region.
 
 **Error:** `Invalid model parameter`
 
-- **Solution:** The `model` parameter should contain your deployment name, which can be customized in the Foundry portal. Verify the deployment exists and is properly configured.
+- **Solution:** Set `model` to your deployment name. In the Foundry portal, check that the deployment exists and is configured correctly.
 
 ## Next steps
 
@@ -436,3 +456,5 @@ View Anthropic’s per-model pricing details.
 [Azure portal](https://portal.azure.com/)
 
 Manage your Azure resources.
+
+[PreviousClaude Platform on AWS](build-with-claude-claude-platform-on-aws.md)[NextClaude Models on Google Cloud](build-with-claude-claude-models-on-google-cloud-overview.md)

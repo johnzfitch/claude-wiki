@@ -29,7 +29,7 @@ For [signing in with Claude](manage-claude-oauth-apps-sign-in-with-claude.md), p
 - Link your Claude account
 - Link your Claude identity
 
-The `href`, `/auth/claude` in the sample, points to your back end’s [route that starts the sign-in](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-with-claude-flow#start-the-sign-in). For how you may use the Claude name and logo, see the [Linked Identity Terms](https://www.anthropic.com/legal/linked-identity-terms). The sample needs the [button CSS](#copy-the-html-and-css).
+The `href`, `/auth/claude` in the sample, points to your back end’s [route that starts the sign-in](manage-claude-oauth-apps-sign-in-with-claude-flow.md#start-the-sign-in). For how you may use the Claude name and logo, see the [Linked Identity Terms](https://www.anthropic.com/legal/linked-identity-terms). The sample needs the [button CSS](#copy-the-html-and-css).
 
 ### Sample HTML for the sign-in button
 

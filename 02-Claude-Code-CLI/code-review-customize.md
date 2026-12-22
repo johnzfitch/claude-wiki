@@ -2,16 +2,16 @@
 title: "Customize Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-customize"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:44Z"
-last_modified: "Sat, 19 Dec 2026 20:19:57 GMT"
-tags: ["claude-code"]
+fetched_at: "2026-12-22T06:27:24Z"
+last_modified: "Tue, 22 Dec 2026 06:13:59 GMT"
+tags: ["agents", "claude-code"]
 ---
 
 ## On this page
 
 Back to top
 
-- [Use CLAUDE.md for project-wide rules](#use-claude-md-for-project-wide-rules)
+- [Use CLAUDE.md or AGENTS.md for project-wide rules](#use-claude-md-for-project-wide-rules)
 - [Use REVIEW.md for review-only rules](#use-review-md-for-review-only-rules)
   - [When a subdirectory REVIEW.md doesn’t apply](#when-a-subdirectory-review-md-doesnt-apply)
   - [Example REVIEW.md](#example-review-md)
@@ -36,18 +36,18 @@ Tune what Code Review flags on your pull requests with REVIEW.md and CLAUDE.md: 
 
 Copy pageCopy page
 
-You can change what [Code Review](code-review.md) flags on your repository by committing instructions to it. This is how you cut nit volume, stop comments on generated files, or add a rule your team cares about. Put them in one of two files:
+You can change what [Code Review](code-review.md) flags on your repository by committing instructions to it. This is how you cut nit volume, stop comments on generated files, or add a rule your team cares about. Put the instructions in one of these files:
 
-- **`CLAUDE.md`**: [project instructions](memory.md) that Claude Code reads for every task, reviews included. Code Review reads them as project context and flags changes that violate them.
+- **`CLAUDE.md`**: [project instructions](memory.md) that Claude Code reads for every task, reviews included. Code Review also reads [`AGENTS.md` files](#use-claude-md-for-project-wide-rules).
 - **`REVIEW.md`**: instructions for reviews alone. Use it to say what your team wants flagged, at what severity, and what to skip.
 
 Add `REVIEW.md` at your repository root and merge it. Then [protect your default branch](#which-branch-review-md-is-read-from).
 
 To change how thorough reviews are or when they run, ask an Owner to change the [review level](code-review-setup.md#set-the-default-review-level) or the [**Review runs** setting](code-review-setup.md#set-when-reviews-run).
 
-## [](#use-claude-md-for-project-wide-rules)Use CLAUDE.md for project-wide rules
+## [](#use-claude-md-for-project-wide-rules)Use CLAUDE.md or AGENTS.md for project-wide rules
 
-Put project-wide rules in your repository’s `CLAUDE.md` files, which Code Review reads as project context. When a change clearly breaks one of their rules, Code Review can flag it at whichever [severity level](code-review-pull-requests.md#severity-levels) fits the issue. A review reads the `CLAUDE.md` at your repository root and the `CLAUDE.md` files in the parent directories of each changed file. A subdirectory’s `CLAUDE.md` is read when the pull request changes a file under that path.
+Put project-wide rules in your repository’s `CLAUDE.md` or [`AGENTS.md`](memory.md#agents-md) files. When a change clearly breaks one of their rules, Code Review can flag it at whichever [severity level](code-review-pull-requests.md#severity-levels) fits the issue. A review reads the `CLAUDE.md` at your repository root and the `CLAUDE.md` files in the parent directories of each changed file. You can put an `AGENTS.md` in the same directories, with or without a `CLAUDE.md` there.
 
 ## [](#use-review-md-for-review-only-rules)Use REVIEW.md for review-only rules
 
@@ -175,13 +175,14 @@ Protect the [branch that `REVIEW.md` is read from](#which-branch-review-md-is-re
 
 #### [](#write-a-skill-line-that-code-review-includes)Write a skill line that Code Review includes
 
-Use a folder name without spaces. A line with a space in its path stays in `REVIEW.md` as plain text, and the check run doesn’t report it as a skipped include. For Code Review to include the skill from an `@` line, follow these rules:
+For Code Review to include the skill from an `@` line, follow these rules:
 
 - **Path**: write the path as `.claude/skills/<folder>/SKILL.md` from the repository root, with the skill’s folder directly under `skills/`. Unlike a file name at the root, a path of this form that matches no file is skipped and counted.
 - **Source**: to use guidance from any other file under `.claude/`, or from a [bundled, personal, or plugin skill](../08-Plugins-Skills/skills.md#where-skills-live), copy it into a file beside `REVIEW.md`
 - **File**: commit `SKILL.md` as a regular text file. If the file or a folder in its path is a symbolic link, replace the link with a copy.
 - **Size**: keep `SKILL.md` at 30,000 bytes or less, frontmatter included
 - **Count**: write at most eight skill lines. If you repeat a line, it counts again toward the eight.
+- **Folder name**: use a name without spaces. A line with a space in its path stays in `REVIEW.md` as plain text, and the check run doesn’t report it as a skipped include.
 - **Blocks in `REVIEW.md`**: keep the `@` line out of code fences. Close every HTML comment and every `<pre>`, `<script>`, `<style>`, or `<textarea>` block above it.
 
 When Code Review skips a skill line for breaking the File, Size, Count, or Blocks rule, the check run’s [message about skipped include lines](code-review-troubleshooting.md#the-check-run-mentions-review-md) counts it. The message appears only when the review applies `REVIEW.md` from a protected branch.
@@ -215,7 +216,7 @@ Where a rule depends on one of those characters, state it in words too.
 
 ### [](#which-branch-review-md-is-read-from)Which branch REVIEW.md is read from
 
-Code Review reads `REVIEW.md` from the pull request’s base branch or from the default branch, never from the pull request’s own changes. To change review behavior, merge the `REVIEW.md` change first. Keep `REVIEW.md` on your default branch and protect that branch. When a review reads the copy on a protected default branch, the first row of the table below, it honors these instructions from the root file:
+Code Review reads `REVIEW.md` from the pull request’s base branch or from the default branch, never from the pull request’s own changes. To change review behavior, merge the `REVIEW.md` change first. Keep `REVIEW.md` on your default branch and protect that branch. When a review reads the copy on a protected default branch, it honors these instructions from the root file:
 
 - Lowering a finding’s severity
 - Excluding paths, files, or classes of issue

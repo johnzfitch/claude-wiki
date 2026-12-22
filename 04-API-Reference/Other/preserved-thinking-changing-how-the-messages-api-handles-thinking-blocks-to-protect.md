@@ -2,16 +2,16 @@
 title: "Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-21T06:27:56Z"
+fetched_at: "2026-12-22T06:28:54Z"
 tags: ["api"]
 ---
 
 # Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation
 
-November 9, 2026
+Updated today
 
 
-We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. On Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, new API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.
+We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. With preserved thinking, affected API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. Which API accounts this applies to depends on the model. See **[Who will this impact?](#h_db6dad3a6a)** for the full list.
 
 Modifying this prior context has legitimate applications, which we continue to support using the adjustments outlined below. However, such modifications are also a common and **[publicly documented technique](https://arxiv.org/abs/2608.09867)** for industrial-scale illicit distillation, which is prohibited by our **[Usage Policy](https://www.anthropic.com/legal/aup)** and Terms of Service.
 
@@ -61,13 +61,13 @@ Preserved thinking applies to these models and accounts:
 
 This covers Claude Platform organizations, Amazon Bedrock accounts, Google Cloud Vertex AI projects, and Microsoft Foundry projects.
 
-We took a phased approach to enforcement, starting with new accounts, where we see the highest concentration of distillation-related abuse. On Claude Fable 5.2 and Claude Mythos 5.2, preserved thinking applies to all API accounts.
+We took a phased approach to enforcement, starting with new accounts, where we see the highest concentration of distillation-related abuse. For some models, it now applies to all API accounts, as shown in the table above.
 
 If you use Claude Code, Claude Cowork, or Claude.ai, there's nothing you need to change; those products handle thinking blocks for you.
 
 ## Thinking can only be read by the account that created it
 
-On Claude Mythos 5.2, Claude Fable 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, a thinking block can only be read by the account that created it, or by an account linked to it.
+On all models in the table above except Claude Fable 5.1 and Claude Opus 5.5, a thinking block can only be read by the account that created it, or by an account linked to it.
 
 Thinking blocks can contain private information. Because they are encrypted, that information isn't visible when you inspect a transcript. This check helps keep a shared or leaked transcript from exposing the reasoning inside it. It also makes it harder for distillers to move harvested transcripts to new accounts after we ban the account that produced them.
 

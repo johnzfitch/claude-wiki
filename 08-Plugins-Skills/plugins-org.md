@@ -2,8 +2,8 @@
 title: "Manage Claude Code plugins for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/org"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:39Z"
-last_modified: "Thu, 17 Dec 2026 05:36:20 GMT"
+fetched_at: "2026-12-22T06:28:04Z"
+last_modified: "Tue, 22 Dec 2026 06:12:14 GMT"
 tags: ["claude-code", "containers", "plugins"]
 ---
 
@@ -186,7 +186,9 @@ For fleets with no outbound git access, combine a seed with `directory` or `file
 The managed `strictKnownMarketplaces` allowlist and `blockedMarketplaces` blocklist decide which marketplace sources plugins may come from. A marketplace’s source is the git repository, URL, or local path that Claude Code fetches it from. Both lists match the source of the marketplace a plugin comes from, not the plugin’s own entry inside that marketplace. For the common lockdown, which allows the official marketplace and your own, see [Allow the official marketplace and your own](#allow-the-official-marketplace-and-your-own). Pair it with [`disableSideloadFlags`](#control-matrix) so users can’t load plugins from a local directory or URL either. Both lists apply before anything downloads and again at session start:
 
 - **Before a download**: the lists apply when a user adds a marketplace and on every install, update, refresh, and auto-update.
-- **At session start**: the lists apply again to plugins that are already installed, so an installed plugin whose marketplace source no longer matches doesn’t load. `/plugin` lists it with `Marketplace "<name>" is not in the allowed marketplace list` or `Marketplace "<name>" is blocked by enterprise policy`.
+- **At session start**: Claude Code checks installed marketplace plugins again. When a list stops one from loading, `/plugin` shows an error such as one of these:
+  - `Marketplace "<name>" is not in the allowed marketplace list`
+  - `Marketplace "<name>" is blocked by enterprise policy`
 
 Where the two lists are enforced depends on where you set them:
 

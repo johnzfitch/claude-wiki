@@ -2,7 +2,7 @@
 title: "Visuals that appear as you study with Claude · Claude Academy"
 source_url: "https://www.claude.com/resources/tutorials/imagine-with-claude-student-guide"
 category: "01-Getting-Started"
-fetched_at: "2026-12-19T06:26:25Z"
+fetched_at: "2026-12-22T06:27:15Z"
 tags: ["getting-started"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Courses · Claude Academy"
 source_url: "https://www.claude.com/resources/courses"
 category: "01-Getting-Started"
-fetched_at: "2026-12-21T06:27:05Z"
+fetched_at: "2026-12-22T06:26:46Z"
 tags: ["api", "getting-started"]
 ---
 
@@ -55,6 +55,13 @@ Courses on working with AI, building with Claude, and the Model Context Protocol
 ·9 lessons · 1 quiz·1 hr·Completion badge
 
 ·9 lessons · 1 quiz·1 hr
+
+
+### Build an MCP server
+
+·13 lessons · 1 quiz·2.5 hr·Completion badge
+
+·13 lessons · 1 quiz·2.5 hr
 
 
 ### Introduction to Model Context Protocol
@@ -139,6 +146,13 @@ Courses on working with AI, building with Claude, and the Model Context Protocol
 ·9 lessons · 1 quiz·1.5 hr·Completion badge
 
 ·9 lessons · 1 quiz·1.5 hr
+
+
+### Give Claude the right context
+
+·11 lessons · 1 quiz·2 hr·Completion badge
+
+·11 lessons · 1 quiz·2 hr
 
 
 ### Introduction to evals

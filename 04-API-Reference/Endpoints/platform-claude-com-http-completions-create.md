@@ -644,7 +644,7 @@ Assistant:\` conversational turns. For example:
 
     Assistant:"
 
-See [prompt validation](../Guides/build-with-claude-working-with-messages.md) and our guide to [prompt design](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) for more details.
+See [prompt validation](../Guides/build-with-claude-working-with-messages.md) and our guide to [prompt design](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) for more details.
 
 minLength1
 

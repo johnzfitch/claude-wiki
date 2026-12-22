@@ -16,7 +16,7 @@ Inference hooks are available only to Claude Enterprise organizations. Configuri
 
 Inference hooks let a Claude Enterprise organization route governed prompts through an AI security server, an HTTPS service that the organization or its security vendor operates, before inference runs. In beta, the server can also check some uploaded files: their details and, if an Owner turns on **Send file content**, the whole file. When a user submits a prompt, Anthropic sends the conversation transcript to your AI security server and waits for an allow or deny verdict; a denied request never reaches the model. Security and compliance teams use Inference hooks to enforce data policies inline, and developers build the AI security server that evaluates each request.
 
-Because the hook runs on Anthropic’s servers, after the request leaves the client and before the model runs, it applies to every governed request uniformly, across all Claude products in your organization, with nothing to install or deploy on user devices. [File checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks), which are in beta, run on Anthropic’s servers too, but they cover only some uploads on claude.ai.
+Because the hook runs on Anthropic’s servers, after the request leaves the client and before the model runs, it applies to every governed request uniformly, across all Claude products in your organization, with nothing to install or deploy on user devices. [File checks](manage-claude-inference-hooks-file-checks.md), which are in beta, run on Anthropic’s servers too, but they cover only some uploads on claude.ai.
 
 There are three hook events. `prompt` fires once for each governed inference request, before inference starts. `tool_call` fires when Claude’s response contains tool calls, before any of them runs, in organizations that have **Validate tool calls** on. Both need **Check prompts and tool calls**, which is on by default; see [Choose what to check](manage-claude-inference-hooks-configuration.md#choose-what-to-check). `file` fires for a file that a file check covers, before the file is stored, in organizations that have **Check files** on.
 
@@ -73,7 +73,7 @@ The steps depend on the app:
 ## Current limitations
 
 - Prompt frames can hold an attachment’s metadata and extracted text, with no raw file or image bytes. So, prompt checks don’t inspect image-only content, for example a screenshot of a document.
-- File checks don’t cover every upload or every way that content reaches Claude; see [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover).
+- File checks don’t cover every upload or every way that content reaches Claude; see [What a file check doesn’t cover](manage-claude-inference-hooks-file-checks.md#what-a-file-check-doesnt-cover).
 - The transcript might hold only the parts of a document that Claude reads as text.
 - System prompts are never sent. Content that a user provides outside a message, such as saved preferences, project instructions, project documents, or selected code, might not be inspected.
 - Verdicts are allow or deny. Rewriting or redacting a prompt is not supported.
@@ -85,7 +85,7 @@ The steps depend on the app:
 
 Inference hooks are available to Claude Enterprise organizations. Configuring them requires the `organization:manage` permission, which only the Owner and Primary owner roles hold.
 
-One hook governs conversations across all Claude products in your Claude Enterprise organization, including, but not limited to, claude.ai, Cowork, Claude Code, Claude for Microsoft 365, Claude Tag, and Claude in Chrome, whether they run on the web, in the desktop or mobile apps, in the CLI, or in Slack. Inference hooks are not available on Amazon Bedrock or Google Cloud. File checks cover less than this; see [What a file check covers](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-covers).
+One hook governs conversations across all Claude products in your Claude Enterprise organization, including, but not limited to, claude.ai, Cowork, Claude Code, Claude for Microsoft 365, Claude Tag, and Claude in Chrome, whether they run on the web, in the desktop or mobile apps, in the CLI, or in Slack. Inference hooks are not available on Amazon Bedrock or Google Cloud. File checks cover less than this; see [What a file check covers](manage-claude-inference-hooks-file-checks.md#what-a-file-check-covers).
 
 Governed requests are the inference requests behind the user’s conversation or session. System prompts and tool definitions are never included in what is sent. In voice mode, prompts and tool calls are sent to your endpoint too, though a small share of tool calls isn’t, so don’t rely on Inference hooks as your only control for voice. If your endpoint denies a request in voice mode, the voice call usually ends with a general error message, and your deny reason isn’t shown.
 
@@ -130,7 +130,7 @@ Use Inference hooks to stop a request before it reaches the model, and the [Comp
 
 Allow Inference hooks for your organization, set up and test your AI security server, choose what to check and how failures are handled, and enforce verdicts.
 
-[File checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)
+[File checks (beta)](manage-claude-inference-hooks-file-checks.md)
 
 Check files that members upload on claude.ai, and learn what a file check covers and what it doesn’t.
 

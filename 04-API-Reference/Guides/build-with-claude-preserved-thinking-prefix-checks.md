@@ -2,33 +2,34 @@
 title: "Prefix checks on thinking blocks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:50Z"
+fetched_at: "2026-12-22T06:27:03Z"
 tags: ["api", "prompting"]
 ---
 
+2.  [Preserved thinking](build-with-claude-preserved-thinking.md)
+
 # Prefix checks on thinking blocks
-
-Copy page
-
-
 
 What the prefix check compares, which models run it, what happens when a request fails it, and how to handle the 400 error and the case with no error.
 
-Copy page
+Feature  
+- [Preserved thinking](build-with-claude-preserved-thinking.md)
 
-
+Safeguard of  
+- [Thinking](build-with-claude-thinking.md)
 
-[Preserved thinking](build-with-claude-preserved-thinking.md)
+Models  
+- All latest models
+- [Some other models](build-with-claude-preserved-thinking.md#feature-availability)
 
-- Safeguard of [Thinking](build-with-claude-thinking.md)
-- [Models](build-with-claude-preserved-thinking.md#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](build-with-claude-preserved-thinking.md#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](build-with-claude-preserved-thinking.md#feature-availability) 
-  - All platforms
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](build-with-claude-preserved-thinking.md#feature-availability)[Details](build-with-claude-preserved-thinking.md#feature-availability)
 
 Each request that sends thinking blocks back to a [model with preserved thinking](#outcomes) gets a prefix check. A prefix check fails if `system`, `tools`, or an earlier message changed after Claude produced a block. It also fails if a thinking block between others was left out or moved.
 
@@ -40,7 +41,7 @@ You have nothing to change if one of these is true:
 
 - Claude Code, claude.ai, or Claude Managed Agents manages your conversation history.
 - The Claude Agent SDK manages the history, and the system prompt you give the SDK stays the same.
-- Your code follows [the three habits of an append-only integration](#prefix-check), and nothing rewrites its requests on the way.
+- Your code follows [the three habits of an append-only integration](#prefix-check), and nothing rewrites its requests on the way. With the MCP connector, your code must also [pin each server’s tool list](../Agents-Tools/agents-and-tools-mcp-connector.md#pin-mcp-tool-list).
 - You call no [model with preserved thinking](#outcomes).
 
 If your requests pass through a library, proxy, or gateway, [compare what it sends with what you sent](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#find-the-change-details). If you run one, see [Libraries, proxies, and gateways](build-with-claude-preserved-thinking-change-tools-or-instructions.md#libraries-proxies-gateways) for what to pass through.
@@ -73,34 +74,41 @@ Other causes, such as skipping thinking blocks whose text is empty or rebuilding
 
 ## What each model does when the prefix check fails
 
-On the Claude API and [some cloud platforms](build-with-claude-preserved-thinking.md#feature-availability), the result of failing the prefix check with [`prefix_mismatch_behavior`](#preserved-thinking-controls) unset depends on the model:
+The following models have preserved thinking. They run the prefix check on the Claude API and [some cloud platforms](build-with-claude-preserved-thinking.md#feature-availability). Unless you [choose a behavior](#preserved-thinking-controls) with `prefix_mismatch_behavior`, the result of a failed check depends on the model you send the request to:
 
 | Model with preserved thinking | Result                                    |
-|:------------------------------|:------------------------------------------|
+|-------------------------------|-------------------------------------------|
 | Claude Fable 5.2              | 400 error                                 |
 | Claude Mythos 5.2             | 400 error                                 |
 | Claude Mythos 5.1             | 400 error                                 |
+| Claude Opus 5.6               | 400 error                                 |
+| Claude Sonnet 5.6             | 400 error                                 |
 | Claude Fable 5.1              | [Possible 400 error](#possible-400-error) |
 | Claude Opus 5.5               | [Possible 400 error](#possible-400-error) |
 | Claude Sonnet 5.5             | [Possible 400 error](#possible-400-error) |
 | Claude Haiku 5.5              | [Possible 400 error](#possible-400-error) |
 
-Where the table says “Possible 400 error,” there are two cases: a request that fails the prefix check might get a 400 error or no error. When no error is returned, the failing blocks reach the model. Claude reads them like any other input, you’re billed for them, and Claude works from reasoning about content that has since changed.
-
-On those models, you can [check which case a request gets](#check-which-case), but [handle both cases](#handle-either-outcome).
-
-On two platforms, the 400 error on those models depends on when the account or project first used any Claude model on that platform:
-
-- **Amazon Bedrock:** applies to AWS accounts that first used Claude on Bedrock on or after August 31, 2026
-- **Claude Models on Google Cloud (Google managed):** applies to Google Cloud projects that first used Claude there on or after August 31, 2026
-
-On those models, accounts and projects that first used Claude on those platforms before that date can get either case.
+The Message Batches API is an exception. [Batch items](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#batches) that leave `prefix_mismatch_behavior` unset get no error, and the API can drop the failing blocks.
 
 
 
 Code that follows [the three habits of an append-only integration](#prefix-check) doesn’t cause prefix check failures.
 
-[Message Batches items](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#batches) that leave `prefix_mismatch_behavior` unset get no error, and the API can drop the failing blocks.
+### Models with a possible 400 error
+
+On a model marked “Possible 400 error,” there are two cases for a request that fails the prefix check:
+
+- **A 400 error:** The API rejects the request.
+- **No error:** The failing blocks reach the model like any other input, and you’re billed for them. Claude works from reasoning about content that has since changed.
+
+You can [check which case a request gets](#check-which-case), but write your code to [handle both cases](#handle-either-outcome).
+
+On two platforms, the 400 error on these models depends on when your account or project first used any Claude model there:
+
+- **Amazon Bedrock:** The error applies to AWS accounts that first used Claude on Bedrock on or after August 31, 2026.
+- **Claude Models on Google Cloud (Google managed):** The error applies to Google Cloud projects that first used Claude there on or after August 31, 2026.
+
+Accounts and projects that first used Claude on those platforms before that date can get either case.
 
 ## Handle both cases
 
@@ -171,6 +179,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -179,7 +191,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     thinking={
         "type": "adaptive",
@@ -257,3 +269,5 @@ Recover a failing conversation, find what your code changes, and test that it’
 [Preserved thinking](build-with-claude-preserved-thinking.md)
 
 What preserved thinking is, what a thinking block is tied to, and switching models or accounts.
+
+[PreviousPreserved thinking](build-with-claude-preserved-thinking.md)[NextChange tools or instructions](build-with-claude-preserved-thinking-change-tools-or-instructions.md)

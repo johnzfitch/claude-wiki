@@ -2,8 +2,8 @@
 title: "Debug your configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/debug-your-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:16Z"
-last_modified: "Thu, 17 Dec 2026 05:36:27 GMT"
+fetched_at: "2026-12-22T06:27:05Z"
+last_modified: "Tue, 22 Dec 2026 06:10:32 GMT"
 tags: ["claude-code", "hooks", "mcp"]
 ---
 
@@ -58,7 +58,7 @@ Settings merge across managed, user, project, and local scopes. Managed settings
 
 Run `/mcp` to see your servers and their connection status. A server can be defined correctly but still not provide tools for a few common reasons:
 
-- Project-scoped servers in `.mcp.json` require a one-time approval. If you dismissed the prompt, the server stays disabled. To see the prompt again, run `claude mcp reset-project-choices` and restart Claude Code.
+- In an interactive terminal session, project-scoped servers in `.mcp.json` can require a one-time approval. If `/mcp` shows the server as pending approval, restart Claude Code and approve the server when asked. If you rejected the server when asked, run `claude mcp reset-project-choices`, then restart Claude Code and approve it.
 - A server that fails to start shows as failed in `/mcp`. Relative file paths in `command` or `args` are a frequent cause, since they resolve against the directory you launched Claude Code from rather than the location of `.mcp.json`.
 - A server that shows as connected but lists zero tools has started successfully but isn’t returning a tool list. Select **Reconnect** from `/mcp`. If the count stays at zero, run `claude --debug=mcp` and read the server’s stderr in the debug log at `~/.claude/debug/<session-id>.txt`.
 
@@ -179,7 +179,7 @@ Most configuration surprises trace back to a small set of location and syntax ru
 | Cleanup logic never runs at session end | No `SessionEnd` hook configured | Add a `SessionEnd` hook in `settings.json`. See the [hook events list](../07-Hooks/hooks.md#hook-events). |
 | MCP servers in `.mcp.json` never load | File is under `.claude/`, or its servers sit under a top-level `servers` key, as in VS Code’s `mcp.json`, instead of `mcpServers` | Project MCP config goes at the repository root as `.mcp.json`, not inside `.claude/`, with servers under the `mcpServers` key. See [MCP configuration](../06-MCP-Tools/General/mcp.md). |
 | MCP servers added under `mcpServers` in `settings.json` never appear | `settings.json` does not read an `mcpServers` key | Define project servers in `.mcp.json` at the repository root, or run `claude mcp add --scope user` for user-scoped servers. See [MCP configuration](../06-MCP-Tools/General/mcp.md). |
-| Project MCP server added but doesn’t appear | The one-time approval prompt was dismissed | Project-scoped servers require approval. Run `claude mcp reset-project-choices`, restart Claude Code, and approve the server. |
+| Project MCP server added but its tools don’t appear | You haven’t approved the server, or you rejected it when asked | Approve the server. See [Check MCP servers](#check-mcp-servers). |
 | MCP server fails to start from some directories | `command` or `args` uses a relative file path | Use absolute paths for local scripts. Executables on your `PATH` like `npx` or `uvx` work as-is. |
 | MCP server starts without expected environment variables | The server’s config entry doesn’t set them, and they aren’t in the environment Claude Code passes to stdio servers: its own environment, minus the [variables it strips from subprocesses](../13-Enterprise-Admin/monitoring-usage.md#administrator-configuration) | Set per-server `env` inside the server’s `.mcp.json` entry, which doesn’t depend on the launch environment or workspace trust. |
 | `Bash(rm *)` deny rule doesn’t block `/bin/rm` or `find -delete` | Bash rules match the literal command string, not the underlying executable; see [what a Bash rule doesn’t match](permissions.md#bash-rule-limits) | Use a [PreToolUse hook](../07-Hooks/hooks-guide.md). |

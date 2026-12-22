@@ -2,8 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.anthropic.com/product"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:28:30Z"
-last_modified: "Mon, 21 Dec 2026 06:25:48 GMT"
+fetched_at: "2026-12-22T06:28:19Z"
+last_modified: "Tue, 22 Dec 2026 06:17:12 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -248,7 +248,7 @@ Learn more
 - [Quick answers or long tasks](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) — Ask something quick, or hand off a long, complex task that keeps working after you close your laptop.
 - [Parallel tasks](product-cowork.md) — Run several tasks with Claude at the same time.
 - Frontier intelligence — Access to Claude’s latest models for reasoning, coding, and writing.
-- [Scheduled tasks](schedule-recurring-tasks-in-claude-cowork.md) — Set up work Claude runs again on a schedule you choose.
+- [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) — Set up work Claude runs again on a schedule you choose.
 - [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
 - [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
@@ -260,7 +260,7 @@ Learn more
 - [Connected apps](https://claude.com/marketplace/plugins) — Connect the apps you already use, including interactive MCP apps.
 - [Files and folders](https://academy.claude.com/use-cases/organize-files-by-whats-in-them) — Work with the files and folders already on your desktop.
 - [Browser use](https://claude.com/claude-in-chrome) — Browse and act on the web through Claude in Chrome and the built-in browser.
-- [Computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) — See and use your screen (beta).
+- [Computer use](let-claude-use-your-computer-in-cowork.md) — See and use your screen (beta).
 
 ### Make it yours
 
@@ -270,7 +270,7 @@ Learn more
 
 ### Stay in control
 
-- [Permissions control](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) — Turn on permissions settings so Claude shows its plan and waits for your approval. Redirect or stop anytime.
+- [Permissions control](use-claude-cowork-safely.md) — Turn on permissions settings so Claude shows its plan and waits for your approval. Redirect or stop anytime.
 - [Access controls](../22-Safety-Policy/manage-claude-s-tool-access.md) — Claude is designed to work in the folders and tools you allow, and by default asks before permanently deleting files.
 - [Administrative tools for Team and Enterprise](https://academy.claude.com/tutorials/claude-enterprise-administrator-guide) — Admins set access by team, manage spend limits, and control tool permissions by department. Activity streams to your SIEM through OpenTelemetry.
 - [Cloud providers](https://claude.com/platform/api) — Use a Claude account, or your own cloud provider: Access Claude through Amazon Bedrock, Gemini Enterprise Agent Platform, or Microsoft Foundry.
@@ -286,7 +286,7 @@ Learn more
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
 - [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) — Keep context, instructions, and files organized by project.
-- [Instructions for Claude](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) — Set preferences that apply across every conversation.
+- [Instructions for Claude](understanding-claude-s-personalization-features.md) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.
 
@@ -359,7 +359,7 @@ Claude Cowork and chat are now integrated within Claude.ai. Everything is where 
 
 What apps does Claude work with?
 
-Claude connects with many tools, databases, and applications to do more relevant work through connectors. Visit the [Connectors page](../14-Connectors/connectors.md) to see if the service you want to use is available.
+Claude connects with many tools, databases, and applications to do more relevant work through connectors. Visit the [Connectors page](../04-API-Reference/Other/partners-mcp.md) to see if the service you want to use is available.
 
 What kind of files can Claude read, create, edit, and analyze?
 

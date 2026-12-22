@@ -1,26 +1,20 @@
 ---
-title: "Troubleshoot MCP tunnels - Claude Platform Docs"
+title: "Troubleshoot MCP tunnels on Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/troubleshooting"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:00Z"
+fetched_at: "2026-12-22T06:27:47Z"
 tags: ["api", "authentication", "mcp", "oauth"]
 ---
 
-# Troubleshoot MCP tunnels
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# Troubleshoot MCP tunnels on Claude Platform
 
 Diagnose connectivity, TLS, IP validation, and OAuth routing issues in a tunnel stack.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 A request through the tunnel can fail at one of three layers; diagnose them in order: the outbound connection to the [tunnel edge](agents-and-tools-mcp-tunnels-concepts.md#components), the [inner TLS](agents-and-tools-mcp-tunnels-concepts.md#components) from Anthropic to your [proxy](agents-and-tools-mcp-tunnels-concepts.md#components), then routing and IP validation toward the [upstream MCP server](agents-and-tools-mcp-tunnels-concepts.md#components).
 
@@ -34,7 +28,7 @@ A request through the tunnel can fail at one of three layers; diagnose them in o
 | Proxy logs `IP validation failed: <ip> is not a private address` | Upstream MCP server resolves outside RFC1918. | See [Upstream IP validation](#upstream-ip-validation). |
 | Proxy exits with `cannot unmarshal !!seq into map[string]string` | `routes` is a YAML list. | Use `routes: { name: http://host:port }`. |
 | Proxy exits with `open /data/tls.key: permission denied` | The key is `0600`; the proxy container runs non-root. | `chmod 644 data/tls.key`. |
-| `curl https://<proxy>:8080` fails with `wrong version number` | Expected; the listener is plaintext WebSocket. TLS occurs inside the WS stream. | Verify through a [Managed Agent or the Messages API](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers) instead. |
+| `curl https://<proxy>:8080` fails with `wrong version number` | Expected; the listener is plaintext WebSocket. TLS occurs inside the WS stream. | Verify through a [Managed Agent or the Messages API](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers) instead. |
 
 The following sections cover failures that need more than a one-line fix.
 
@@ -130,7 +124,7 @@ See the [certificate requirements](agents-and-tools-mcp-tunnels-reference.md#cer
 
 ## Upstream IP validation
 
-For SSRF protection, the proxy only dials addresses in the RFC1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) by default. Only IPv4 is supported for the proxy-to-upstream connection. (The cloudflared-to-edge egress range in [Network requirements](agents-and-tools-mcp-tunnels-overview.md#network-requirements) is a different hop.)
+For SSRF protection, the proxy only dials addresses in the RFC1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) by default. Only IPv4 is supported for the proxy-to-upstream connection. (The cloudflared-to-edge egress range in [Network requirements](agents-and-tools-mcp-tunnels-claude-platform-overview.md#network-requirements) is a different hop.)
 
 If the proxy logs `IP validation failed: <ip> is not a private address`, the upstream hostname resolved outside that set. On Kubernetes, some managed distributions allocate the Service CIDR outside RFC1918; if `kubectl get svc kubernetes -n default -o jsonpath='{.spec.clusterIP}'` returns an address outside the private ranges, look up your cluster’s Service CIDR and add it.
 
@@ -152,3 +146,5 @@ upstream:
 
 
 Avoid `0.0.0.0/0` outside of local testing; it disables SSRF protection entirely.
+
+[PreviousMCP tunnels security on Claude Platform](agents-and-tools-mcp-tunnels-security.md)[NextMCP tunnels reference for Claude Platform](agents-and-tools-mcp-tunnels-reference.md)

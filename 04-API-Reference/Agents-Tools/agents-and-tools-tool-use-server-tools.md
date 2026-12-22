@@ -2,21 +2,23 @@
 title: "Server tools - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:38Z"
+fetched_at: "2026-12-22T06:27:50Z"
 tags: ["api", "cli"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Server tools
-
-Copy page
-
-
 
 Work with tools that Anthropic runs: server_tool_use blocks, pause_turn continuation, mixed server and client tool turns, and domain filtering.
 
-Copy page
+Anthropic
 
-
+
+
+
+
+`web_search_tool_result`**
 
 Server-executed tools share these mechanics: the `server_tool_use` block, `pause_turn` continuation, turns that mix server and client tools, Zero Data Retention (ZDR) eligibility, and domain filtering. For individual tools, see the [Tool reference](agents-and-tools-tool-use-tool-reference.md).
 
@@ -61,6 +63,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -70,7 +76,7 @@ client = anthropic.Anthropic()
 
 # Initial request with web search
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -94,7 +100,7 @@ if response.stop_reason == "pause_turn":
 
     # Send the continuation request
     continuation = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         messages=messages,
         tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 10}],
@@ -245,6 +251,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -274,7 +284,7 @@ messages = [
 ]
 
 response = client.messages.create(
-    model="claude-opus-5-5", max_tokens=4096, tools=tools, messages=messages
+    model="claude-opus-5-6", max_tokens=4096, tools=tools, messages=messages
 )
 
 tool_results = [
@@ -292,7 +302,7 @@ if response.stop_reason == "tool_use" and tool_results:
     # A server_tool_use block with no result block in this response is not finished; its result arrives in a later response.
     # Send back only the client tool_result blocks, with the same tools.
     continuation = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         tools=tools,
         messages=[
@@ -426,3 +436,5 @@ Run Python and Bash code in a sandboxed container to analyze data, generate file
 [Tool search tool](agents-and-tools-tool-use-tool-search-tool.md)
 
 Discover and load tools on demand.
+
+[PreviousTool runner (SDK)](agents-and-tools-tool-use-tool-runner.md)[NextWeb search tool](agents-and-tools-tool-use-web-search-tool.md)

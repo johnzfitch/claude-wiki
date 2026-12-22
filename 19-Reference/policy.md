@@ -2,13 +2,13 @@
 title: "Policy \\ Anthropic"
 source_url: "https://www.anthropic.com/news/policy"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:29Z"
+fetched_at: "2026-12-22T06:29:03Z"
 tags: ["news-research"]
 ---
 
 # Policy
 
-52
+54
 
 ARTICLES
 
@@ -26,6 +26,30 @@ Title
 Description
 
 
+  ### Piloting a speed limit on AI self-improvement
+
+  What we learned from holding a new frontier model back from capabilities research for 14 days.
+
+  Dec 21, 2026
+
+  Dec 21, 2026
+
+  ### Piloting a speed limit on AI self-improvement
+
+  What we learned from holding a new frontier model back from capabilities research for 14 days.
+
+  ### Updating Claude’s constitution
+
+  We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.
+
+  Dec 21, 2026
+
+  Dec 21, 2026
+
+  ### Updating Claude’s constitution
+
+  We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.
+
   ### Policy principles for embedding independent evaluators in frontier AI companies
 
   Seven principles for laws that would embed independent evaluators inside frontier AI companies, covering access, independence, public reporting, and government action.
@@ -285,30 +309,6 @@ Description
   ### Anthropic Signs White House Pledge to America's Youth: Investing in AI Education
 
   Anthropic signs White House pledge investing in AI education for America's youth, supporting AI students and educators nationwide.
-
-  ### Updating restrictions of sales to unsupported regions
-
-  To account for this reality and better align with our commitment to ensuring that transformative AI capabilities advance democratic interests, we are strengthening our regional restrictions.
-
-  Sep 4, 2025
-
-  Sep 4, 2025
-
-  ### Updating restrictions of sales to unsupported regions
-
-  To account for this reality and better align with our commitment to ensuring that transformative AI capabilities advance democratic interests, we are strengthening our regional restrictions.
-
-  ### Updates to Consumer Terms and Privacy Policy
-
-  Claude Free, Pro, and Max users can now opt in to having conversations used to improve models, with a five-year retention period for participants.
-
-  Aug 28, 2025
-
-  Aug 28, 2025
-
-  ### Updates to Consumer Terms and Privacy Policy
-
-  Claude Free, Pro, and Max users can now opt in to having conversations used to improve models, with a five-year retention period for participants.
 
 See more
 

@@ -2,23 +2,15 @@
 title: "Set up CMEK with Google Cloud KMS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-google-cloud-kms"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:53Z"
+fetched_at: "2026-12-22T06:27:14Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # Set up CMEK with Google Cloud KMS
 
-Copy page
-
-
-
 Create a Google Cloud KMS key, give Anthropic access to it, and put it to use in Claude Platform, Claude Enterprise, or Claude Models on Google Cloud (Anthropic managed).
-
-Copy page
-
-
-
-Let Claude Code set up this feature for you
 
 /claude-api help me configure a customer-managed encryption key with Google Cloud KMS
 
@@ -31,6 +23,7 @@ Let Claude Code set up this feature for you
 In Claude:
 
 - Customer-managed encryption keys (CMEK) are [turned on for your organization](manage-claude-cmek.md#availability).
+- The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys).
 - You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](spending-rate-limits.md) in the Claude Console or from the **Organization and access** page under **Organization settings** in claude.ai. Whoever creates the key needs it.
 - You’re an Organization Admin on Claude Platform, or an Owner or Primary Owner on Claude Enterprise.
 - On Claude Platform, you have a workspace that [retains data](manage-claude-cmek-data-retention.md#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
@@ -63,9 +56,9 @@ You can use any Cloud KMS location. For the lowest latency, use `us-east5` or `u
 
 To use a key you already have, [add the organization label](#organization-label) first.
 
-Google Cloud Console
+Google Cloud ConsoleGoogle Cloud Console
 
-gcloud CLI
+gcloud CLIgcloud CLI
 
 Google Cloud Console
 
@@ -234,9 +227,9 @@ To script this part on Claude Platform, [use the Admin API](manage-claude-cmek-a
 
 On Claude Models on Google Cloud (Anthropic managed), follow the steps in the **Claude Platform** tab.
 
-Claude Platform
+Claude PlatformClaude Platform
 
-Claude Enterprise
+Claude EnterpriseClaude Enterprise
 
 Claude Platform
 
@@ -244,7 +237,7 @@ Claude Platform
 
     ### Open the encryption key settings
 
-    In the Claude Console, open [Encryption keys](spending-cost.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+    In the Claude Console, open [Encryption keys](platform-claude-com-playground.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
 
 2.  2
 
@@ -314,3 +307,5 @@ Adding the key [turns off or changes some features](manage-claude-cmek-coverage-
     The check can take up to 30 seconds. When **Encryption key configured.** appears, click **Done**. If **The encryption key couldn’t be added.** appears instead, [find the cause and retry](manage-claude-cmek-troubleshooting.md#claude-ai-add-fails).
 
     Your key protects data written from then on. Tell your users [which features changed](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
+
+[PreviousAWS KMS](manage-claude-cmek-aws-kms.md)[NextAzure Key Vault](manage-claude-cmek-azure-key-vault.md)

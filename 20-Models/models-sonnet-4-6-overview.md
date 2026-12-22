@@ -2,29 +2,22 @@
 title: "Claude Sonnet 4.6 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/sonnet-4-6/overview"
 category: "20-Models"
-fetched_at: "2026-12-14T06:31:05Z"
+fetched_at: "2026-12-22T06:28:07Z"
 tags: ["models"]
 ---
 
-Although Claude Sonnet 4.6 is still available, you should consider migrating to Claude Sonnet 5.5.
+Although Claude Sonnet 4.6 is still available, you should consider migrating to Claude Sonnet 5.6. [See Claude Sonnet 5.6](models-sonnet-5-6-overview.md)
 
-[See Claude Sonnet 5.5](models-sonnet-5-5-overview.md)
-
-[Models & pricing](about-claude-models-overview.md)Legacy models
+1.  [Build](../04-API-Reference/Other/home.md)
+2.  [Claude models](about-claude-models-overview.md)
 
 # Claude Sonnet 4.6Legacy
 
-Copy page
-
-
+Cloud platform: Claude API
 
 claude-sonnet-4-6
 
-[Migrate to Claude Sonnet 5.5](models-sonnet-5-5-migration-guide.md#migrating-from-claude-sonnet-4-6)
-
-Copy page
-
-
+[Migrate to Claude Sonnet 5.6](models-sonnet-5-6-migration-guide.md#migrating-from-claude-sonnet-4-6)
 
 [Announcement(opens in new tab)](../19-Reference/claude-sonnet-4-6.md)
 
@@ -40,20 +33,62 @@ Input pricing
 Output pricing  
 \$15/ MTok
 
+Context  
+- 1M tokens
+
+Max output  
+- 128K tokens
+
+Price  
+- \$3 input
+- \$15 output
+
+Per million tokens
+
+Status  
+- ActiveLegacy
+
+Released  
+- February 17, 2026
+
+Retires  
+- Not sooner than February 17, 2027
+
+[Model deprecations](about-claude-model-deprecations.md)[Details](about-claude-model-deprecations.md)
+
+
+
+Although Claude Sonnet 4.6 is still available, you should consider migrating to Claude Sonnet 5.6. [See Claude Sonnet 5.6](models-sonnet-5-6-overview.md)
+
+[Announcement(opens in new tab)](../19-Reference/claude-sonnet-4-6.md)
+
 ## How it compares to the current lineup
 
-[TABLE]
+| Model | Context | Max output | Price / MTok | Thinking | Default effort | Knowledge cutoff |
+|----|----|----|----|----|----|----|
+| [Claude Fable 5.2](models-fable-5-2-overview.md) | 1M | 128K | \$8 / \$40 | Adaptive (always on) | `high` | Jun 2026 |
+| [Claude Opus 5.6](models-opus-5-6-overview.md) | 1M | 128K | \$4 / \$20 | Adaptive (always on) | `medium` | Oct 2026 |
+| [Claude Sonnet 5.6](models-sonnet-5-6-overview.md) | 1M | 128K | \$2 / \$10 | Adaptive (always on) | `medium` | Oct 2026 |
+| Claude Sonnet 4.6Legacy | 1M | 128K | \$3 / \$15 | Adaptive (extended deprecated) | `high` | Aug 2025 |
+| [Claude Haiku 5.5](models-haiku-5-5-overview.md) | 1M | 128K | From \$0.10 / \$0.50 | Adaptive | `medium` | Jun 2026 |
 
 ## Specifications
 
-### Model IDs
+### Model ID
 
-- Claude API `claude-sonnet-4-6`
-- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-sonnet-4-6`
-- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-sonnet-4-6`
-- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-sonnet-4-6`
-- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-sonnet-4-6`
-- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-sonnet-4-6`
+- Cloud platform 
+  Cloud platform: Claude API
+- Model ID 
+  claude-sonnet-4-6
+
+[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)
+
+- Claude API claude-sonnet-4-6
+- Amazon Bedrock (bedrock-runtime) global.anthropic.claude-sonnet-4-6
+- Claude Platform on AWS claude-sonnet-4-6
+- Claude Models on Google Cloud (Anthropic managed) claude-sonnet-4-6
+- Claude Models on Google Cloud (Google managed) claude-sonnet-4-6
+- Microsoft Foundry claude-sonnet-4-6
 
 ### Pricing
 
@@ -86,13 +121,13 @@ Output pricing
 
 ## Resources
 
-[Migrate to Claude Sonnet 5.5](models-sonnet-5-5-migration-guide.md#migrating-from-claude-sonnet-4-6)
+[Migrate to Claude Sonnet 5.6](models-sonnet-5-6-migration-guide.md#migrating-from-claude-sonnet-4-6)
 
-What changes when moving from Claude Sonnet 4.6 to Claude Sonnet 5.5.
+What changes when moving from Claude Sonnet 4.6 to Claude Sonnet 5.6.
 
 
 
-[Claude Sonnet 5.5](models-sonnet-5-5-overview.md)
+[Claude Sonnet 5.6](models-sonnet-5-6-overview.md)
 
 The current Sonnet model: overview, specs, and resources.
 

@@ -1,9 +1,8 @@
 ---
 title: "Claude on AWS | Claude by Anthropic"
-source_url: "https://www.claude.com/partners/claude-on-aws"
+source_url: "https://www.claude.com/partners/amazon-bedrock"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-21T06:29:04Z"
-last_modified: "Mon, 21 Dec 2026 06:19:42 GMT"
+fetched_at: "2026-12-22T06:30:35Z"
 tags: ["api", "bedrock", "enterprise"]
 ---
 

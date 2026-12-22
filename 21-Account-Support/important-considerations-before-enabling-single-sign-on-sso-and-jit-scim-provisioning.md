@@ -2,7 +2,7 @@
 title: "Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:24Z"
+fetched_at: "2026-12-22T06:29:10Z"
 tags: ["account", "authentication"]
 ---
 

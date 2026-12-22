@@ -2,7 +2,7 @@
 title: "Set up single sign-on (SSO) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:37Z"
+fetched_at: "2026-12-22T06:28:46Z"
 tags: ["account", "cli"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["account", "cli"]
 
 Single sign-on is available for Team plans, Enterprise plans, and Console organizations.
 
-If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](../15-Claude-AI-Features/get-started-with-centralized-management-claude-help-center.md)**.
+If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
 
 This guide covers the steps to configure SSO for Team and Enterprise plans, and Claude Console organizations.
 

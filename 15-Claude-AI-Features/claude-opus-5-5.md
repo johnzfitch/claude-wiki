@@ -25,7 +25,7 @@ Here are some of the improvements you can expect from Opus 5.5:
 
 **Performance.** Opus 5.5 is a major step up from Opus 5. It’s the new leading model, and early testers saw large jumps in performance on their most complex work. One tester completed a 680,000-line code migration in less than a day—work that would have taken an engineering team weeks. It’s good at finding and fixing inefficiencies in software: when we asked it to cut load times across every page of a web app, Opus 5.5 succeeded 39 of 40 times, while Opus 5 made smaller improvements that also altered the app’s behavior. A different tester had several Claude models build a game from a single prompt; Opus 5.5 scored higher than any other model on the strength of its graphics and polish.
 
-**Safety.** Opus 5.5 achieves the best scores of any model to date on our automated behavioral audit, our alignment suite that tests Claude across thousands of simulated scenarios. It is much less likely than recent models to take hard-to-reverse actions or act outside the boundaries it’s been given, and it’s more resistant than Opus 5 to prompt injection. We’ve also broadened our alignment testing to cover longer tasks, impossible tasks, and scenarios modeled on real incidents, though it still has limits. Full details of our evaluation are available in the [Opus 5.5 System Card](../19-Reference/claude-opus-5-5-system-card.md).
+**Safety.** Opus 5.5 achieves the best scores of any model to date on our automated behavioral audit, our alignment suite that tests Claude across thousands of simulated scenarios. It is much less likely than recent models to take hard-to-reverse actions or act outside the boundaries it’s been given, and it’s more resistant than Opus 5 to prompt injection. We’ve also broadened our alignment testing to cover longer tasks, impossible tasks, and scenarios modeled on real incidents, though it still has limits. Full details of our evaluation are available in the [Opus 5.5 System Card](../19-Reference/this-system-card-describes-claude-opus-5-5-the-latest-opus-class-large.md).
 
 Because Opus 5.5 is comparable to Claude Mythos 5.1 in biology and cybersecurity, we’re deploying it with safeguards similar to those on Claude Fable 5.1. Vetted organizations can apply today to our [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md) to use Opus 5.5 for biology research. In the coming weeks we will also be expanding access to our [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude-opus-and-sonnet), and verified cybersecurity practitioners will be able to use Opus 5.5 for their work.
 
@@ -455,13 +455,13 @@ Claude Opus 5.5 is now available on all platforms, including Amazon Web Services
 - [Blog](https://claude.com/blog)
 - [Claude partner network](../04-API-Reference/Other/partners.md)
 - [Community](https://claude.com/community)
-- [Connectors](../14-Connectors/connectors.md)
+- [Connectors](../04-API-Reference/Other/partners-mcp.md)
 - [Courses](https://academy.claude.com)
 - [Customer stories](../18-Industry-UseCases/customers.md)
 - [Developer blog](https://claude.dev)
 - [Engineering at Anthropic](https://www.anthropic.com/engineering)
 - [Events](https://www.anthropic.com/events)
-- [Plugins](../14-Connectors/connectors.md)
+- [Plugins](../04-API-Reference/Other/partners-mcp.md)
 - [Powered by Claude](../04-API-Reference/Other/partners-powered-by-claude.md)
 - [Service partners](../04-API-Reference/Other/partners-services.md)
 - [Tutorials](https://claude.com/resources/tutorials)

@@ -2,21 +2,13 @@
 title: "Workspaces - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/workspaces"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:41Z"
+fetched_at: "2026-12-22T06:28:50Z"
 tags: ["api"]
 ---
 
 # Workspaces
 
-Copy page
-
-
-
 Organize API keys, manage team access, and control costs with workspaces.
-
-Copy page
-
-
 
 Workspaces provide a way to organize your API usage within an organization. Use workspaces to separate different projects, environments, or teams while maintaining centralized billing and administration.
 
@@ -37,13 +29,13 @@ Key characteristics:
 
 ### Claude Code workspace
 
-When a member of your organization first signs in to [Claude Code](../../02-Claude-Code-CLI/code-home.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
+When a member of your organization first signs in to [Claude Code](../../01-Getting-Started/overview.md) with their Claude Console account, Anthropic automatically creates a **Claude Code** workspace in the organization and adds that member to it. Every subsequent member who signs in to Claude Code is added the same way.
 
 The Claude Code workspace keeps Claude Code traffic separate from your other API workloads:
 
 - Claude Code mints a per-user API key in this workspace at sign-in. You cannot create keys in it manually from the Console.
 - A Claude Code key stops working if its owner is removed from the workspace or organization, unlike a workspace key.
-- Claude Code usage is rate-limited separately, and admins can cap its share of the organization’s limits under [Rate limits in the Claude Console](spending-cost.md).
+- Claude Code usage is rate-limited separately, and admins can cap its share of the organization’s limits under [Rate limits in the Claude Console](platform-claude-com-playground.md).
 - It is the only workspace that supports per-user monthly spend limits.
 
 
@@ -215,6 +207,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -247,6 +243,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -281,6 +281,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -319,6 +323,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -356,6 +364,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -392,6 +404,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -472,6 +488,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -480,7 +500,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.with_raw_response.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -515,13 +535,13 @@ You can set custom spend and rate limits for each workspace to protect against o
 Workspace limits can keep a workspace below your organization’s limits, but they can’t raise those limits:
 
 - **Spend limits:** Cap monthly spending for a workspace. To set these, go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`). Under **Workspace limits**, select the workspace from the dropdown menu. Then click **Set limit** or **Adjust limit** next to **Monthly spend limit**. If Anthropic bills your organization directly, you can also set up email alerts for when spending reaches an amount you choose: click **Add notification** or **Edit** next to **Email notifications**.
-- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](spending-cost.md), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
+- **Rate limits:** Limit requests per minute, input tokens per minute, or output tokens per minute. To set these, go to [Rate limits in the Claude Console](platform-claude-com-playground.md), select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
-
+Workspace limits follow these rules:
 
-- A spend limit on the default workspace is not available on [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) or [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
 - If not set, workspace limits match the organization’s limits.
 - Organization-wide limits always apply, even if workspace limits add up to more.
+- Spend limits are not available for the default workspace on [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#spend-limits) or [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#spend-limits).
 
 A spend limit on the default workspace might not count or stop some usage in that workspace. This includes usage from the Claude Console (such as playground) and from Claude Managed Agents sessions. It also includes Claude Code or Claude Desktop usage when a member signs in with a Claude Console account and uses the default workspace. Your organization’s [spend limit](../Endpoints/rate-limits.md#setting-your-own-spend-limit) applies to all of this usage.
 
@@ -548,6 +568,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -672,3 +696,5 @@ Personal keys are archived when their user is removed from the organization. If 
 - [Admin API reference](../Endpoints/organization.md)
 - [Rate limits](../Endpoints/rate-limits.md)
 - [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) and the legacy [Usage and Cost API](manage-claude-usage-cost-api.md)
+
+[PreviousAdmin API](manage-claude-admin-api.md)[NextUser management](manage-claude-user-management.md)

@@ -2,8 +2,8 @@
 title: "Use Claude Code with a screen reader - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/accessibility"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-10T06:24:55Z"
-last_modified: "Thu, 10 Dec 2026 06:23:34 GMT"
+fetched_at: "2026-12-22T06:26:48Z"
+last_modified: "Tue, 22 Dec 2026 06:10:30 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -67,7 +67,8 @@ The table lists each accessibility option, whether you set it as a flag, an envi
 | [`axScreenReader`](settings-reference.md#axscreenreader) | Setting | Screen reader mode for every session when `true`. |
 | [`CLAUDE_AX_STARTUP_QUIET_MS`](env-vars.md#variables) | Environment variable | How long Claude Code waits after the confirmation line before it draws the first prompt in screen reader mode. Requires Claude Code v2.1.217 or later. |
 | [`CLAUDE_AX_PREPARK_MS`](env-vars.md#variables) | Environment variable | When you set it, how many milliseconds Claude Code holds the terminal cursor at the start of the current line before writing a new or changed line in screen reader mode. Requires Claude Code v2.1.233 or later. |
-| [`CLAUDE_CODE_ACCESSIBILITY`](env-vars.md#variables) | Environment variable | A terminal cursor that stays visible for screen magnifiers such as macOS Zoom when you set it to `1`. The cursor follows the input caret and, on Claude Code v2.1.218 or later, the highlighted row in menus and panels such as `/config` and `/plugin`. |
+| [`CLAUDE_AX_ANNOUNCEMENT_HOLD_MS`](env-vars.md#variables) | Environment variable | How many milliseconds the screen stops updating after you approve a plan in screen reader mode, so your screen reader can announce the new permission mode. Requires Claude Code v2.1.288 or later. |
+| [`CLAUDE_CODE_ACCESSIBILITY`](env-vars.md#variables) | Environment variable | A terminal cursor that stays visible for screen magnifiers such as macOS Zoom when you set it to `1`. The cursor follows the input caret and the highlighted row in menus and panels such as `/config` and `/plugin`. |
 | [`prefersReducedMotion`](settings-reference.md#prefersreducedmotion) | Setting | Reduced or no spinners, shimmer, and other animations when `true`. |
 | [`theme`](settings-reference.md#theme) | Setting | The interface colors, including the colorblind-friendly `dark-daltonized` and `light-daltonized` themes. You can also pick one with [`/theme`](commands.md#all-commands). |
 | [`preferredNotifChannel`](settings-reference.md#preferrednotifchannel) | Setting | With the value `"terminal_bell"`, a terminal bell outside screen reader mode when Claude is waiting on you. |

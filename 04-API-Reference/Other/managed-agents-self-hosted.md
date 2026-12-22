@@ -2,21 +2,15 @@
 title: "Self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:10Z"
+fetched_at: "2026-12-22T06:27:24Z"
 tags: ["agents", "api", "security"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Self-hosted Claude Managed Agents
 
-Copy page
-
-
-
 Host the Claude Managed Agents service and its sandboxes on your own infrastructure. Learn who hosts each part, when to choose this option, and where to start.
-
-Copy page
-
-
 
 
 
@@ -37,7 +31,7 @@ Self-hosted sandboxes move the first part to you. Self-hosted Managed Agents ext
 | [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md) | You | Anthropic | Anthropic |
 | Self-hosted Managed Agents | You | You | Anthropic, or a provider that you choose |
 
-On these pages, the hosted service is the service as Anthropic runs it, and your server is the service as you run it, with its own database. Both have the same API, so the SDK and the `ant` CLI work with your server, and the rest of the Managed Agents documentation applies. [Differences from the hosted service](managed-agents-self-hosted-differences.md) lists the exceptions.
+On these pages, the hosted service is the service as Anthropic runs it. Your server is the service as you run it, with its own database. Both have the same API, so the SDK and the `ant` CLI work with your server, and the rest of the Managed Agents documentation applies. [Differences from the hosted service](managed-agents-self-hosted-differences.md) lists the main exceptions.
 
 
 
@@ -75,6 +69,8 @@ The agent’s `bash` tool is a real shell with the worker process’s permission
 
 The self-hosted sandboxes [Security model](managed-agents-self-hosted-sandboxes-security.md) applies here, with two differences. What that page assigns to Anthropic is your responsibility, including securing the server, hosting memory stores, and detecting unusual usage. That page also suggests a separate workspace and environment for each trust boundary. Here, each trust level needs its own deployment, as [Multitenancy](managed-agents-self-hosted-data-and-access.md#multitenancy) explains.
 
+With dynamic workflows, agents write scripts that run in your server’s own process, outside any sandbox. Workflows are on by default, so review [how workflows run on your server](managed-agents-self-hosted-dynamic-workflows.md#how-it-works).
+
 ## The three credentials
 
 | Credential | Who holds it | What it authenticates |
@@ -96,3 +92,5 @@ Each release’s archive includes an operator guide for that version, `operator-
 ## License
 
 The server software is licensed under the [Software License Agreement: Claude Managed Agents Server](https://www.anthropic.com/legal/self-hosted-managed-agents-license).
+
+[PreviousDreams](managed-agents-dreams.md)[NextGet started with self-hosted Claude Managed Agents](managed-agents-self-hosted-quickstart.md)

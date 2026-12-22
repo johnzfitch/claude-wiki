@@ -2,37 +2,50 @@
 title: "Define your agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/agent-setup"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:57Z"
+fetched_at: "2026-12-22T06:28:00Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Define your agent
-
-Copy page
-
-
 
 Create a reusable, versioned agent configuration.
 
-Copy page
+Support agentv3
 
-
+model: "claude-…"
 
-Agent configurations
+system: "Triage tickets"
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+tools: 4 skills: 2
+
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 An agent is a reusable, versioned configuration that defines persona and capabilities. It bundles the model, system prompt, tools, MCP servers, and skills that shape how Claude behaves during a session.
 
@@ -45,7 +58,7 @@ On Amazon Bedrock, some of what this page describes works differently: see [Clau
 | Field | Description |
 |----|----|
 | `name` | Required. A human-readable name for the agent. |
-| `model` | Required. The Claude model that powers the agent (see [Models overview](../../20-Models/about-claude-models-overview.md)). Accepts a model ID string (for example, `"claude-opus-5-5"`) or an object (for example, `{"id": "claude-opus-5-5", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
+| `model` | Required. The Claude model that powers the agent (see [Models overview](../../20-Models/about-claude-models-overview.md)). Accepts a model ID string (for example, `"claude-opus-5-6"`) or an object (for example, `{"id": "claude-opus-5-6", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
 | `system` | A [system prompt](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#give-claude-a-role) that defines the agent’s behavior and persona. The system prompt is distinct from [user messages](managed-agents-reference.md#event-types), which should describe the work to be done. |
 | `tools` | The tools available to the agent. Combines [pre-built agent tools](managed-agents-tools.md), [MCP tools](managed-agents-mcp-connector.md), and [custom tools](managed-agents-tools.md#custom-tools). |
 | `mcp_servers` | [MCP servers](managed-agents-mcp-connector.md) that provide standardized third-party capabilities. |
@@ -80,7 +93,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -99,7 +116,7 @@ coding-assistant.md
 ```python
 ---
 name: Coding Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
 ---
@@ -109,7 +126,7 @@ You are a helpful coding agent.
 
 [`ant apply`](cli-sdks-libraries-cli-apply.md) creates the agent from `coding-assistant.md`, prints its ID, and records it in `claude-lock.json`. Commit `claude-lock.json` so the next `ant apply` updates this agent instead of creating a second one.
 
-The response echoes your configuration and adds `id`, `type`, `version`, `created_at`, `updated_at`, and `archived_at` fields, and fills in `model` fields you omit, such as `effort`, with their defaults. The `version` starts at 1 and increments each time an update changes the agent.
+The response echoes your configuration and fills in defaults for the `model` fields you omit, such as `effort`. It also adds the agent’s `id`, `type`, `version`, and timestamps. The `version` starts at 1 and increments each time an update changes the agent.
 
 ```python
 {
@@ -117,7 +134,7 @@ The response echoes your configuration and adds `id`, `type`, `version`, `create
   "type": "agent",
   "name": "Coding Assistant",
   "model": {
-    "id": "claude-opus-5-5",
+    "id": "claude-opus-5-6",
     "effort": { "type": "medium" },
     "speed": "standard"
   },
@@ -146,13 +163,11 @@ The response echoes your configuration and adds `id`, `type`, `version`, `create
 
 The `default_config` on the toolset shows its default [permission policy](managed-agents-permission-policies.md), `always_allow`, which applies unless you configure one.
 
-
+### Set effort and speed
 
-To use [fast mode](../Guides/build-with-claude-fast-mode.md), pass `model` as an object, such as `{"id": "claude-opus-5-5", "speed": "fast"}`. See [Availability of fast mode](../Guides/build-with-claude-fast-mode.md#feature-availability) for the models that support it on Claude Managed Agents.
+To set the [effort level](../Guides/build-with-claude-effort.md#effort-levels), pass `model` as an object, such as `{"id": "claude-opus-5-6", "effort": "high"}`. The `effort` field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`.
 
-
-
-To set the model’s effort level, pass `model` as an object, for example: `{"id": "claude-opus-5-5", "effort": "high"}`. The `effort` field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`. See [Effort levels](../Guides/build-with-claude-effort.md#effort-levels) for what each level does.
+To use [fast mode](../Guides/build-with-claude-fast-mode.md), choose a [model that supports it](../Guides/build-with-claude-fast-mode.md#feature-availability) on Claude Managed Agents. Then, set `speed` in the model object, as in `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
 ### Pin the inference geo
 
@@ -178,7 +193,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -198,7 +217,7 @@ geo-pinned-assistant.md
 ---
 name: Geo-pinned assistant
 model:
-  id: claude-opus-5-5
+  id: claude-opus-5-6
   inference_geo: us
 ---
 
@@ -237,7 +256,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -256,7 +279,7 @@ coding-assistant.md
 ```python
 ---
 name: Coding Assistant
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
 ---
@@ -285,6 +308,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -342,6 +369,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguageCLI
+
 CLI
 
 
@@ -359,7 +390,7 @@ code-reviewer.md
 ```python
 ---
 name: Code Reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
 metadata:
@@ -404,6 +435,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -434,6 +469,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -473,10 +512,7 @@ Event types, self-hosted worker CLI flags, supported MCP server types, rate limi
 
 ## Availability
 
-Agent configurations
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Agent configurations are the same across all supported platforms.
@@ -484,81 +520,76 @@ Availability requirements for Agent configurations are the same across all suppo
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousGet started with Claude Managed Agents](managed-agents-quickstart.md)[NextTools](managed-agents-tools.md)

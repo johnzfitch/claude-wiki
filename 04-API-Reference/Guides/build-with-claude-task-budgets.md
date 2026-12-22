@@ -2,42 +2,47 @@
 title: "Task budgets - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/task-budgets"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:31Z"
+fetched_at: "2026-12-22T06:28:05Z"
 tags: ["api"]
 ---
 
 # Task budgets
 
-Copy page
-
-
-
 Give Claude an advisory token budget for the full agentic loop to help the model self-regulate on long agentic tasks.
 
-Copy page
+**30k**
 
-
+Read the code**
 
-Task budgets
+Write the fix**
 
+Wrap up
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
 Beta
 
-- Feature of [Messages API](build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Claude Models on Google CloudGoogle managed
-  - Microsoft Foundry
-- [Beta header](#feature-availability) 
-  - 
-    Copy`task-budgets-2026-03-13`
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google Cloud
+- Microsoft Foundry
+
+Header  
+- 
+  Copy`task-budgets-2026-03-13`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Task budgets let you tell Claude how many tokens it has for a full agentic loop, including thinking, tool calls, tool results, and output. The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.
 
@@ -73,6 +78,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -81,7 +90,7 @@ Python
 client = anthropic.Anthropic()
 
 with client.beta.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=128000,
     output_config={
         "effort": "high",
@@ -265,6 +274,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -289,7 +300,7 @@ For loops that resend the full uncompacted history on every request, omit `remai
 
 ## Changing the budget mid-conversation
 
-`task_budget` is a request-level setting. To change the budget partway through a task, for example to extend it when the user broadens the request, set a new `task_budget` in `output_config` on the next request. Keep the caching consequence in mind: the budget value participates in the rendered prompt, so a changed value does not match cache entries created under the old one (see [Feature support](#feature-support)).
+You can change the budget partway through a task, such as when the user asks for more work. On the next request, set a new `task_budget` in the top-level `output_config`. The budget is part of the rendered prompt, so a changed value doesn’t match cache entries created under the old one (see [Prompt caching](build-with-claude-prompt-caching.md)).
 
 ## Task budgets are advisory, not enforced
 
@@ -332,6 +343,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -340,7 +355,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {"role": "user", "content": "Review the codebase and propose a refactor plan."}
@@ -351,39 +366,22 @@ response = client.messages.create(
 print(response.usage.output_tokens)
 ```
 
-Run this across a representative set of tasks and record the distribution. Start with the p99 of your per-task token spend to understand how providing the model with a task budget might modify the model’s behavior, then test up or down as needed.
+Start with a budget at the 99th percentile of your per-task token spend. Check how Claude’s behavior changes, and then adjust the budget up or down.
 
-The minimum accepted `task_budget.total` is **20,000 tokens** on every model that supports task budgets (see [Feature support](#feature-support)). Smaller values return a 400 error.
+The minimum accepted `task_budget.total` is **20,000 tokens** on every [supported model](#feature-availability). Smaller values return a 400 error.
 
 ## Interaction with other parameters
 
 - **`max_tokens`:** Orthogonal to task budgets. `max_tokens` is a hard per-request cap on generated tokens, whereas `task_budget` is an advisory cap across the full agentic loop (potentially spanning many requests). At `xhigh` or `max` effort, set `max_tokens` to at least 64k to give Claude room to think and act on each request.
 - **[Effort](build-with-claude-effort.md):** Effort controls how deeply Claude reasons about each step. Task budgets control how much total work Claude does across an agentic loop. The two are complementary: effort tunes depth, and task budgets tune breadth.
-- **[Adaptive thinking](build-with-claude-thinking.md):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
+- **[Adaptive thinking](build-with-claude-thinking-adaptive.md):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
 - **[Prompt caching](build-with-claude-prompt-caching.md):** The budget-countdown marker is injected server-side on each request, so it does not match across requests. If your client decrements `task_budget.remaining` on each follow-up request, the changed value invalidates any cache prefix that contains it. To preserve caching, set the budget once on the initial request and let the model self-regulate against the server-side countdown rather than mutating the budget client-side.
 
 ## Feature support
 
-| Model             | Support                                     |
-|-------------------|---------------------------------------------|
-| Claude Fable 5.2  | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Mythos 5.2 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Fable 5.1  | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Mythos 5.1 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 5.5   | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 5     | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Fable 5    | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Mythos 5   | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Sonnet 5.5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Sonnet 5   | Not supported                               |
-| Claude Haiku 5.5  | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 4.8   | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 4.7   | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 4.6   | Not supported                               |
-| Claude Sonnet 4.6 | Not supported                               |
-| Claude Haiku 4.5  | Not supported                               |
+Use task budgets through the Messages API with a [supported model](#feature-availability) and the `task-budgets-2026-03-13` [beta header](../Endpoints/beta-headers.md).
 
-Task budgets are not supported on [Claude Code](../../02-Claude-Code-CLI/code-home.md) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](#feature-support).
+Task budgets aren’t available in [Claude Code](../../01-Getting-Started/overview.md), [Cowork](https://claude.com/docs/cowork/overview), or [Claude Managed Agents](../Other/managed-agents-overview.md). To cap spend in Managed Agents, use [session budgets](../Other/managed-agents-budgets.md).
 
 ## Next steps
 
@@ -395,7 +393,7 @@ Control how thoroughly Claude reasons about each step of an agentic loop.
 
 
 
-[Adaptive thinking](build-with-claude-thinking.md)
+[Adaptive thinking](build-with-claude-thinking-adaptive.md)
 
 Let Claude determine when and how much to use extended thinking.
 
@@ -413,131 +411,156 @@ Reduce cost and latency on repeated prompts by caching prompt prefixes.
 
 ## Availability
 
-Task budgets
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta header  
-Requires
+- 
+  Copy`task-budgets-2026-03-13`
 
-task-budgets-2026-03-13
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5, Mythos Preview
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5, Mythos Preview
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta header  
-Requires
+- 
+  Copy`task-budgets-2026-03-13`
 
-task-budgets-2026-03-13
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Beta header  
-Requires
+- 
+  Copy`task-budgets-2026-03-13`
 
-task-budgets-2026-03-13
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`task-budgets-2026-03-13`
 
-task-budgets-2026-03-13
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`task-budgets-2026-03-13`
 
-task-budgets-2026-03-13
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`task-budgets-2026-03-13`
 
-task-budgets-2026-03-13
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5
+
+[PreviousToken counting](build-with-claude-token-counting.md)[NextSession budgets](../Other/managed-agents-budgets.md)

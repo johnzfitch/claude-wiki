@@ -2,21 +2,13 @@
 title: "API overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/overview"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:31:21Z"
+fetched_at: "2026-12-22T06:28:22Z"
 tags: ["api", "authentication", "cli", "sdk"]
 ---
 
 # API overview
 
-Copy page
-
-
-
 Understand the Claude API’s available endpoints, authentication headers, client SDKs, pagination, rate limits, and cloud platform access options.
-
-Copy page
-
-
 
 The Claude API is a RESTful API at `https://api.anthropic.com` that lets your own code use Claude models and Claude Managed Agents. For example, your code can send messages to Claude or run agent sessions in managed cloud sandboxes.
 
@@ -190,7 +182,7 @@ The API enforces rate limits and spend limits to prevent misuse and manage capac
 
 To check or raise your limits:
 
-- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/spending-cost.md).
+- **View rate limits:** Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md).
 - **View spend limits:** Go to [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits).
 - **Request higher limits:** See [Requesting higher limits](rate-limits.md#requesting-higher-limits).
 
@@ -218,10 +210,12 @@ Agents, Sessions, and Environments endpoints
 
 [Client SDKs](../Other/cli-sdks-libraries-overview.md)
 
-Python, TypeScript, C#, Go, Java, PHP, and Ruby
+Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (in beta)
 
 
 
 [Rate limits](rate-limits.md)
 
 Usage tiers, requesting higher limits, and the token bucket algorithm
+
+[NextBeta headers](beta-headers.md)

@@ -2,21 +2,15 @@
 title: "CLI authentication options - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/authentication"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:33Z"
+fetched_at: "2026-12-22T06:27:45Z"
 tags: ["api", "authentication", "cli"]
 ---
 
+2.  [CLI](cli-sdks-libraries-cli-quickstart.md)
+
 # CLI authentication options
 
-Copy page
-
-
-
 Authenticate the ant CLI with interactive sign-in, API keys, named profiles, and Workload Identity Federation.
-
-Copy page
-
-
 
 The `ant` CLI supports several credential sources. The [CLI quickstart](cli-sdks-libraries-cli-quickstart.md#authentication) covers the one-command sign-in (`ant auth login`). This page covers every option in full.
 
@@ -107,13 +101,13 @@ The `unset` and `export` commands changed environment variables only in the shel
 
 ## API key
 
-The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](spending-cost.md).
+The CLI also reads your API key from the `ANTHROPIC_API_KEY` environment variable. Get a key from the [Claude Console](platform-claude-com-playground.md).
 
-zsh
+zshzsh
 
-bash
+bashbash
 
-Windows
+WindowsWindows
 
 zsh
 
@@ -154,7 +148,7 @@ CLI
 ```python
 ant messages create \
   --workspace-id wrkspc_01... \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -270,3 +264,5 @@ Version control for API resources, scripting patterns, and use from Claude Code
 [Workload Identity Federation](manage-claude-workload-identity-federation.md)
 
 Non-interactive authentication for CI, servers, and containers
+
+[PreviousCLI](cli-sdks-libraries-cli-quickstart.md)[NextUsing the CLI](cli-sdks-libraries-cli-using.md)

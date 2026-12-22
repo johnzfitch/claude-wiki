@@ -2,21 +2,13 @@
 title: "Tool use with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:31Z"
+fetched_at: "2026-12-22T06:27:29Z"
 tags: ["api"]
 ---
 
 # Tool use with Claude
 
-Copy page
-
-
-
 Connect Claude to external tools and APIs. See where tools run, when Claude calls them, and which tool fits your task.
-
-Copy page
-
-
 
 Tool use (also called function calling) lets Claude call functions that you define or that Anthropic provides. Claude determines when to call a tool based on the user’s request and the tool’s description. It then returns a structured call that your application runs (client tools) or that Anthropic runs (server tools).
 
@@ -40,6 +32,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -47,7 +43,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     tools=[{"type": "web_search_20260209", "name": "web_search"}],
     messages=[{"role": "user", "content": "What is the latest on the Mars rover?"}],
@@ -81,6 +77,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -108,7 +108,7 @@ messages = [{"role": "user", "content": "What's the weather in San Francisco?"}]
 
 # Claude replies with a tool_use block naming the tool and its arguments.
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     # Ask for at most one tool call in each turn.
@@ -130,7 +130,7 @@ messages += [
     },
 ]
 followup = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=tools,
     tool_choice={"type": "auto", "disable_parallel_tool_use": True},
@@ -167,9 +167,9 @@ To require a tool call rather than rely on prompting, set [`tool_choice`](agents
 
 
 
-**Guarantee schema conformance with strict tool use**
+**Follow your schema with strict tool use**
 
-Add `strict: true` to your custom tool definitions to ensure Claude’s tool calls always match your schema exactly. See [Strict tool use](agents-and-tools-tool-use-strict-tool-use.md).
+Add `strict: true` to your custom tool definitions to make Claude’s tool calls follow your schema. See [Strict tool use](agents-and-tools-tool-use-strict-tool-use.md).
 
 Each server tool’s page describes its own trigger boundary in more detail.
 
@@ -333,3 +333,5 @@ A guided walkthrough from a single tool call to a production-ready agentic loop.
 [Tool reference](agents-and-tools-tool-use-tool-reference.md)
 
 Directory of Anthropic-provided tools and reference for optional tool definition properties.
+
+[PreviousTroubleshooting structured outputs](../Guides/build-with-claude-structured-outputs-troubleshooting.md)[NextHow tool use works](agents-and-tools-tool-use-how-tool-use-works.md)

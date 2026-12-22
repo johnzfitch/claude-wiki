@@ -191,7 +191,7 @@ The list in Organization settings doesn't apply to these setups, which have thei
 
 - **Add-ins that use a third-party platform,** for example through Amazon Bedrock, Google Cloud Vertex AI, Azure AI Foundry, an API key, or a gateway: see **[Use Claude for M365 with third-party platforms](https://claude.com/docs/office-agents/third-party-platforms#admin-feature-controls)**.
 
-Local MCP servers and desktop extensions that people add themselves in Claude Desktop aren't covered either. To stop them for people signed in to your organization, turn off “Allow local MCP servers” and choose “Block all desktop extensions” in **Organization settings \> Plugins \> Connectors** (beta). A policy on the computer can override these settings. See **[Manage Claude Desktop from Organization settings](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_21135034c8)**.
+Local MCP servers and desktop extensions that people add themselves in Claude Desktop aren't covered either. To stop them for people signed in to your organization, turn off “Allow local MCP servers” and choose “Block all desktop extensions” in **Organization settings \> Plugins \> Connectors** (beta). A policy on the computer can override these settings. See **[Manage Claude Desktop from Organization settings](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md#h_21135034c8)**.
 
 ## Troubleshooting
 

@@ -2,21 +2,25 @@
 title: "Ticket routing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing"
 category: "04-API-Reference/About"
-fetched_at: "2026-12-14T06:30:23Z"
+fetched_at: "2026-12-22T06:26:46Z"
 tags: ["api", "prompting"]
 ---
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Ticket routing
-
-Copy page
-
-
 
 Classify customer support tickets by intent, urgency, and other criteria with Claude, then evaluate and improve the routing.
 
-Copy page
+My order still hasn’t shipped
 
-
+
+
+Order tracking**
+
+Refund or exchange
+
+Support, feedback
 
 This guide shows how to route customer support tickets with Claude. It covers why Claude suits the task, how to write and deploy a classification prompt, and how to evaluate and improve it.
 
@@ -276,6 +280,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -347,7 +355,7 @@ Here are the key components of this prompt:
 
 Because each part of the response sits in its own XML tags, you can use regular expressions to extract the summary and the intent separately. Then, you can act on each part on its own, such as using only the intent to decide who gets the ticket.
 
-The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](../Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](../Guides/build-with-claude-thinking.md#summarized-thinking). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
+The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](../Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](../Guides/build-with-claude-thinking-reference-blocks.md#summaries). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
 
 ### Deploy your prompt
 
@@ -372,6 +380,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -467,6 +479,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -522,7 +538,7 @@ Here is a breakdown of the edits:
 
 - The `classify_support_request()` function now takes the `actual_intent` from the test cases and compares it against Claude’s intent classification to assess whether they match.
 - The function extracts usage statistics for the API call to calculate cost based on input and output tokens used.
-- A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](../Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
+- A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](../Guides/build-with-claude-refusals-and-fallback-pricing.md).
 
 ### Run your evaluation
 
@@ -537,7 +553,7 @@ Having these thresholds allows you to tell at scale, and with impartial empirici
 
 ## Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
 
 ### Use a taxonomic hierarchy for cases with 20+ intent categories
 
@@ -608,3 +624,5 @@ Visit the classification recipe for more example code and detailed eval guidance
 [Claude Console](https://platform.claude.com/dashboard)
 
 Start building and evaluating your workflow on the Claude Console.
+
+[PreviousCommon use cases](about-claude-use-case-guides-overview.md)[NextCustomer support agent](about-claude-use-case-guides-customer-support-chat.md)

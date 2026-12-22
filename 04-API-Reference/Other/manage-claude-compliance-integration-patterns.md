@@ -2,21 +2,15 @@
 title: "Design your compliance integration - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-integration-patterns"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:37Z"
+fetched_at: "2026-12-22T06:28:12Z"
 tags: ["api"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Design your compliance integration
 
-Copy page
-
-
-
 Choose between polling and cursor-driven Activity Feed consumption, correlate Compliance API events with your SIEM, and plan retention.
-
-Copy page
-
-
 
 
 
@@ -206,3 +200,5 @@ The chat, file, and project endpoints, including hard delete.
 [Retrieve session transcripts](manage-claude-compliance-sessions.md)
 
 List the sessions your users run in Claude apps and agents, such as Cowork and Claude Code, and retrieve their transcripts.
+
+[PreviousOrganizations, users, roles, groups, and settings](manage-claude-compliance-org-data.md)[NextSecurity posture in the Compliance API](manage-claude-compliance-security-posture-overview.md)

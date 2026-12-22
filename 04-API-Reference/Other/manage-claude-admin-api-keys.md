@@ -2,21 +2,13 @@
 title: "Admin API keys and tokens - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/admin-api-keys"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:36Z"
+fetched_at: "2026-12-22T06:28:09Z"
 tags: ["api", "enterprise"]
 ---
 
 # Admin API keys and tokens
 
-Copy page
-
-
-
 Get the credential a program uses to manage your Claude Console or Claude Enterprise organization: an Admin API key or a token with the org:admin scope.
-
-Copy page
-
-
 
 **Is this the key you need?** Admin API keys and tokens manage an organization. To call Claude instead, for example to send a message, see [Authentication](manage-claude-authentication.md).
 
@@ -42,7 +34,7 @@ An Admin API key can’t call Claude. The Claude Console calls a Developer API k
 
 ## Claude Console organizations
 
-An individual Console account can’t create an Admin API key. To use the Admin API, set up an organization, as the Admin API page’s [Availability](manage-claude-admin-api.md#availability) section describes. In an organization, use one of two credentials to manage the whole organization:
+An individual Console account can’t create an Admin API key. To use the Admin API, set up an organization, as the Admin API page’s [Admin API availability](manage-claude-admin-api.md#availability) section describes. In an organization, use one of two credentials to manage the whole organization:
 
 - **A Console Admin API key** fits either an automated job with no [identity provider](manage-claude-authentication.md#workload-identity-federation) or a tool that takes only a key. The key is a stored secret that belongs to the organization, not to a person. See [Create a key for a Claude Console organization](#create-a-key-for-a-claude-console-organization).
 - **A token with the `org:admin` scope** fits either a person at a terminal or an automated job whose platform has an identity provider. The token is short-lived and acts as a person or a service account. With only this scope, it can’t call Claude. See [Get an access token with the `org:admin` scope](#get-a-token-with-the-org-admin-scope).
@@ -63,14 +55,14 @@ Before you start:
 
     ### Open Admin keys settings
 
-    Sign in to the Claude Console and go to the [Admin keys](spending-cost.md) page (`platform.claude.com/keys/admin-keys`).
+    Sign in to the Claude Console and go to the [Admin keys](platform-claude-com-playground.md) page (`platform.claude.com/keys/admin-keys`).
 
 2.  2
 
     ### Create the key
 
     
-    A key that you create while the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) is available to your organization can also read that organization’s flagged messages and respond to its Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
+    A key that you create while the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) is available to your organization can also read and respond to that organization’s Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
 
     Click **Create admin key**, name the key, select a [key expiration](manage-claude-api-keys.md#key-expiration), and click **Add**.
 
@@ -92,10 +84,9 @@ A Console Admin API key manages the Claude Console organization it was created i
 | [Rate Limits API](manage-claude-rate-limits-api.md) | Read your organization’s rate limits and set workspace limits |
 | [Claude Code Analytics API](manage-claude-claude-code-analytics-api.md) | Report on Claude Code productivity |
 | [Compliance API Activity Feed](manage-claude-compliance-activity-feed.md) | Read organization-wide activity events |
+| [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) | Read and respond to Safety Cases if you create the key while that API is available |
 
 A Console Admin API key can also read and replace the IP allowlist through endpoints that are in beta. See [Manage the IP allowlist with the Admin API](manage-claude-ip-allowlist-api.md).
-
-A key that you create while the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) is available to your organization also reaches that API.
 
 ## Get an access token with the `org:admin` scope
 
@@ -108,11 +99,19 @@ A person needs the admin role to sign in with the `org:admin` scope. For the rol
 
 You need the latest version of the `ant` CLI. To check yours, compare the output of `ant --version` with the newest release on the CLI’s [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases). To install the latest version, use one of these methods:
 
-Homebrew (macOS)
+curl (macOS, Linux, WSL)curl (macOS, Linux, WSL)
 
-curl (Linux/WSL)
+Homebrew (macOS)Homebrew (macOS)
 
-go install
+go installgo install
+
+curl (macOS, Linux, WSL)
+
+```python
+curl -fsSL https://platform.claude.com/install/ant.sh | sh
+```
+
+
 
 Homebrew (macOS)
 
@@ -121,25 +120,6 @@ brew install anthropics/tap/ant
 ```
 
 
-
-curl (Linux/WSL)
-
-For Linux environments, download the release binary directly.
-
-```python
-VERSION=2.19.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-```
-
-
-
-You can find all releases on the [GitHub releases page](https://github.com/anthropics/anthropic-cli/releases).
 
 go install
 
@@ -159,7 +139,7 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 
 
 
-On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the Linux steps. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
+On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/windows/wsl/install) with the curl command. If you sign in with the CLI inside WSL, also run your code there so that it finds your sign-in.
 
 Unlike a usual sign-in, which works in one workspace, an admin sign-in can make changes across your organization.
 
@@ -270,7 +250,7 @@ A key that you create in claude.ai is for your organization only. For a key that
 
 ## Keys under Centralized Management
 
-To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
+To create a key that works across all organizations under your parent organization, your parent organization must be enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md) and include a Claude Enterprise organization. Otherwise, create a key in each organization. Existing keys from claude.ai or the Claude Console that work across all organizations keep that access.
 
 Create and delete these keys on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys), under **Identity and access**. The role you need depends on the key’s scopes:
 
@@ -298,5 +278,7 @@ An Enterprise Admin API key doesn’t expire. To replace a key of either kind, f
 1.  **Create a new key.** Follow this page’s steps for your kind of organization. To replace a key that reads other organizations too, see [Keys under Centralized Management](#keys-under-centralized-management).
 2.  **Switch your program to the new key.** Check that its calls succeed.
 3.  **Delete the old key.** Where you delete it depends on its kind:
-    - **Console Admin API key:** Delete it on the [Admin keys](spending-cost.md) page in the Claude Console.
+    - **Console Admin API key:** Delete it on the [Admin keys](platform-claude-com-playground.md) page in the Claude Console.
     - **Enterprise Admin API key:** Delete it on the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**).
+
+[PreviousAdministering Claude](manage-claude-administering-claude.md)[NextEnterprise key scopes](manage-claude-enterprise-admin-api-key-scopes.md)

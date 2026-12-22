@@ -2,21 +2,13 @@
 title: "Define success criteria and build evaluations - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-14T06:31:54Z"
+fetched_at: "2026-12-22T06:29:08Z"
 tags: ["api", "evaluation"]
 ---
 
 # Define success criteria and build evaluations
 
-Copy page
-
-
-
 Define measurable success criteria for your LLM application and build evaluations to test it, from exact match checks to LLM-based grading.
-
-Copy page
-
-
 
 Building a successful LLM-based application starts with clearly defining your success criteria and then designing evaluations to measure performance against them. This cycle is central to prompt engineering.
 
@@ -148,6 +140,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -172,7 +166,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -255,7 +249,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -298,6 +292,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -326,7 +322,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -370,6 +366,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -396,7 +394,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -412,7 +410,7 @@ def evaluate_likert(model_output, target_tone):
 
     # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": tone_prompt}],
     )
@@ -452,6 +450,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -479,7 +479,7 @@ client = anthropic.Anthropic()
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -503,7 +503,7 @@ def evaluate_binary(model_output, query_contains_phi):
 
     # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": binary_prompt}],
     )
@@ -547,6 +547,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -601,7 +603,7 @@ client = anthropic.Anthropic()
 
 def get_completion(conversation: list):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=conversation,
     )
@@ -620,7 +622,7 @@ def evaluate_ordinal(model_output, conversation):
 
     # Generally best practice to evaluate with a different model from the one used to generate the evaluated output
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": ordinal_prompt}],
     )
@@ -684,6 +686,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -701,7 +705,7 @@ def build_grader_prompt(answer, rubric):
 
 def grade_completion(output, golden_answer):
     grader_message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[
             {"role": "user", "content": build_grader_prompt(output, golden_answer)}
@@ -733,7 +737,7 @@ eval_data = [
 
 def get_completion(prompt: str):
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": prompt}],
     )
@@ -763,3 +767,5 @@ Brainstorm success criteria for your use case with Claude on claude.ai.
 [Evals recipe](https://platform.claude.com/cookbook/misc-building-evals)
 
 More code examples of human-, code-, and LLM-graded evals.
+
+[PreviousCommerce agent](../About/about-claude-use-case-guides-commerce-agents.md)[NextOptimizing for cost and intelligence](../../20-Models/about-claude-models-optimizing-for-cost-and-intelligence.md)

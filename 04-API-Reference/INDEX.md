@@ -1,6 +1,6 @@
 # API Reference
 
-2456 pages. The full text of every page is in [llms.txt](llms.txt).
+2483 pages. The full text of every page is in [llms.txt](llms.txt).
 
 ## About
 
@@ -526,7 +526,6 @@
 - [Advisor tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-advisor-tool.md) — Pair a faster executor model with a higher-intelligence advisor model that provides strategic guidance mid-generation.
 - [Agent Skills - Claude Platform Docs](Agents-Tools/agents-and-tools-agent-skills-overview.md) — Agent Skills are modular capabilities that extend Claude’s functionality. Each Skill packages instructions, metadata, and optional resources (scripts…
 - [Apply a change to an MCP tunnel in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-apply-a-change.md) — Deploy edited values or config files to a running MCP tunnel, and avoid a gap on a single Docker Compose host.
-- [Architecture and components - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-concepts.md) — Canonical names for the parts of an MCP tunnel deployment, the two credential-provisioning modes, and the connection model.
 - [Async tool errors - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-async-tool-errors.md) — Find the fix and the cause of 400 errors that a Messages API request with async tools can return.
 - [Async tools - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-async-tools.md) — Answer a slow tool call on the Messages API right away, let Claude keep working, and send the tool’s result when it’s ready.
 - [Async tools with other features - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-async-tools-with-other-features.md) — Check whether a Messages API feature works with async tools, and which rules apply when it does.
@@ -541,8 +540,8 @@
 - [Computer use tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) — Give Claude screenshot, mouse, and keyboard control of a desktop environment with the computer use tool, the computertoolset20260801 client toolset.
 - [Define tools - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md) — Specify tool schemas, write effective descriptions, and control when Claude calls your tools.
 - [Define tools - Claude Platform Docs](Agents-Tools/platform-claude-com-agents-and-tools-tool-use-implement-tool-use.md) — Specify tool schemas, write effective descriptions, and control when Claude calls your tools.
-- [Deploy MCP tunnels with Docker Compose - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-deploy-compose.md) — Install the MCP tunnel stack on a VM using Docker Compose.
-- [Deploy MCP tunnels with Helm - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-deploy-helm.md) — Install the tunnel stack on a Kubernetes cluster using the Anthropic Helm chart.
+- [Deploy MCP tunnels for Claude Platform with Docker Compose - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-deploy-compose.md) — Install the MCP tunnel stack on a VM using Docker Compose.
+- [Deploy MCP tunnels for Claude Platform with Helm - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-deploy-helm.md) — Install the tunnel stack on a Kubernetes cluster using the Anthropic Helm chart.
 - [Fine-grained tool streaming - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md) — Stream tool inputs without server-side JSON buffering for latency-sensitive applications.
 - [Get started with Agent Skills in the API - Claude Platform Docs](Agents-Tools/agents-and-tools-agent-skills-quickstart.md) — Learn how to use Agent Skills to create documents with the Claude API in under 10 minutes.
 - [Handle async tool output safely - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-handle-async-tool-output-safely.md) — Keep a risky step from running on a fake result or before its approval when tool calls are async.
@@ -553,6 +552,7 @@
 - [Manage tool context - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-manage-tool-context.md) — Choose among tool search, programmatic tool calling, prompt caching, and context editing to manage context bloat.
 - [Manage tunnels in the Claude Console - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-console.md) — Create tunnels, register CA certificates, retrieve the tunnel token, and attach tunneled MCP servers to agents from the Claude Console.
 - [MCP connector - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-connector.md) — Connect to remote MCP servers directly from the Messages API without an MCP client, and allowlist, denylist, or configure individual tools.
+- [MCP tunnel architecture on Claude Platform - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-concepts.md) — Canonical names for the parts of an MCP tunnel deployment, the two credential-provisioning modes, and the connection model.
 - [MCP tunnel certificate requirements in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-certificate-requirements.md) — 3.  Your own certificates
 - [MCP tunnel expiry and renewal in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-maintain.md) — Track when a tunnel’s tokens and certificates expire, and check that the server certificate renews.
 - [MCP tunnel limits and credentials in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-limits.md) — The credentials that a tunnel uses, its maximums, and the limits that MCP servers must fit.
@@ -563,13 +563,13 @@
 - [MCP tunnel setup repairs in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-repairs.md) — Steps to run setup again or with a new token, revoke an unused CA, and switch to a CA that setup added.
 - [MCP tunnel stack configuration in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-configuration.md) — Proxy settings, Helm chart values, upgrade options, registries and images, install names, and Argo CD behavior for the tunnel stack.
 - [MCP tunnel troubleshooting in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-troubleshooting.md) — Fix MCP tunnel problems: token and setup errors, a tunnel client that won’t connect, stalled rollouts, routing and certificate failures, and OAuth errors.
-- [MCP tunnels - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-overview.md) — Securely connect Claude to MCP servers running in your private network without opening inbound ports or exposing services to the public internet.
+- [MCP tunnels - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-overview.md) — Use MCP servers inside your private network with Claude Platform or Claude Enterprise.
 - [MCP tunnels in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-overview.md) — Let your organization’s members use your private MCP servers from claude.ai.
 - [MCP tunnels on Claude Platform - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-platform-overview.md) — Call your private MCP servers from Claude Managed Agents or the Messages API.
 - [MCP tunnels on several clusters or hosts in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-several-installs.md) — Serve one tunnel from more than one cluster or host, and add or remove an install.
-- [MCP tunnels quickstart - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-quickstart.md) — Connect Claude to a private MCP server using a local Docker Compose deployment.
-- [MCP tunnels reference - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-reference.md) — Proxy configuration fields, the Tunnels REST API, certificate requirements, and the setup component.
-- [MCP tunnels security - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-security.md) — Hardening guidance, credential rotation, breach response, and teardown for MCP tunnel deployments.
+- [MCP tunnels quickstart for Claude Platform - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-quickstart.md) — Connect Claude to a private MCP server using a local Docker Compose deployment.
+- [MCP tunnels reference for Claude Platform - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-reference.md) — Proxy configuration fields, the Tunnels REST API, certificate requirements, and the setup component.
+- [MCP tunnels security on Claude Platform - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-security.md) — Hardening guidance, credential rotation, breach response, and teardown for MCP tunnel deployments.
 - [Memory tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-memory-tool.md) — Let Claude store and retrieve information across conversations by implementing the memory tool’s file operations in your application.
 - [Not Found - Claude Platform Docs](Agents-Tools/agents-and-tools-fine-grained-tool-streaming.md) — The requested page could not be found. These pages are close:
 - [Not Found - Claude Platform Docs](Agents-Tools/agents-and-tools-how-tool-use-works.md) — The requested page could not be found. These pages are close:
@@ -593,7 +593,7 @@
 - [Set up OAuth sign-in through an MCP tunnel in Claude Enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-claude-enterprise-oauth.md) — Make OAuth sign-in work for MCP servers reached through an MCP tunnel when the authorization server is private or blocks Anthropic.
 - [Skill authoring best practices - Claude Platform Docs](Agents-Tools/agents-and-tools-agent-skills-best-practices.md) — Learn how to write effective Skills that Claude can discover and use successfully.
 - [Skills for enterprise - Claude Platform Docs](Agents-Tools/agents-and-tools-agent-skills-enterprise.md) — Governance, security review, evaluation, and organizational guidance for deploying Agent Skills at enterprise scale.
-- [Strict tool use - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) — Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+- [Strict tool use - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) — Enforce JSON Schema compliance on Claude’s tool inputs.
 - [Text editor tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md) — Give Claude the Anthropic-defined text editor tool to view, create, and edit files, and handle its view, strreplace, create, and insert commands.
 - [Tool combinations - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-tool-combinations.md) — Common Anthropic tool pairings for research agents, coding agents, and long-running agents.
 - [Tool reference - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-tool-reference.md) — Directory of Anthropic-provided server tools, client tools, and client toolsets, plus reference for optional tool definition properties.
@@ -601,7 +601,7 @@
 - [Tool search tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md) — Scale to hundreds or thousands of tools by letting Claude search your tool catalog and load only the tools it needs.
 - [Tool use with Claude - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-overview.md) — Connect Claude to external tools and APIs. See where tools run, when Claude calls them, and which tool fits your task.
 - [Tool use with prompt caching - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-tool-use-with-prompt-caching.md) — Cache tool definitions across turns and understand what invalidates your cache.
-- [Troubleshoot MCP tunnels - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-troubleshooting.md) — Diagnose connectivity, TLS, IP validation, and OAuth routing issues in a tunnel stack.
+- [Troubleshoot MCP tunnels on Claude Platform - Claude Platform Docs](Agents-Tools/agents-and-tools-mcp-tunnels-troubleshooting.md) — Diagnose connectivity, TLS, IP validation, and OAuth routing issues in a tunnel stack.
 - [Troubleshooting tool use - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-troubleshooting-tool-use.md) — Fix the most common tool-use errors with symptom-to-fix diagnostic tables.
 - [Tutorial: Build a tool-using agent - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-build-a-tool-using-agent.md) — A guided walkthrough from a single tool call to a production-ready agentic loop.
 - [Web fetch tool - Claude Platform Docs](Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md) — Fetch and read content from specific URLs to augment Claude’s context with live web content.
@@ -1542,7 +1542,7 @@
 - [Create a Memory Store - Claude API Reference](Endpoints/beta-memory-stores-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create a Message - Claude API Reference](Endpoints/beta-messages-create.md) — Claude PlatformAmazon BedrockClaude Platform
 - [Create a Message - Claude API Reference](Endpoints/http-beta-messages-create.md) — Count tokens in a Message
-- [Create a Message - Claude API Reference](Endpoints/messages-create.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Create a Message - Claude API Reference](Endpoints/messages-create.md) — Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.
 - [Create a Message Batch - Claude API Reference](Endpoints/beta-messages-batches-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create a Message Batch - Claude API Reference](Endpoints/messages-batches-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create a Text Completion - Claude API Reference](Endpoints/http-completions-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
@@ -1550,7 +1550,7 @@
 - [Create a Vault - Claude API Reference](Endpoints/beta-vaults-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Action URL - Claude API Reference](Endpoints/beta-user-profiles-action-urls-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Action URL - Claude API Reference](Endpoints/user-profiles-action-urls-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Create Agent - Claude API Reference](Endpoints/beta-agents-create.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Create Agent - Claude API Reference](Endpoints/beta-agents-create.md) — Requires anthropic-beta: managed-agents-2026-04-01. Learn how to send beta headers.
 - [Create Deployment - Claude API Reference](Endpoints/beta-deployments-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Enrollment URL - Claude API Reference](Endpoints/http-beta-user-profiles-create-enrollment-url.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Enrollment URL - Claude API Reference](Endpoints/platform-claude-com-http-beta-user-profiles-create-enrollment-url.md) — Include beta APIsThe API you’re viewing is only available in beta
@@ -1564,7 +1564,7 @@
 - [Create RBAC Group - Claude API Reference](Endpoints/organization-rbac-groups-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Service Account - Claude API Reference](Endpoints/organization-service-accounts-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Service Account Workspace Member - Claude API Reference](Endpoints/organization-workspaces-service-accounts-add.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [Create Session - Claude API Reference](Endpoints/beta-sessions-create.md) — Claude PlatformAmazon BedrockClaude Platform
+- [Create Session - Claude API Reference](Endpoints/beta-sessions-create.md) — Requires anthropic-beta: managed-agents-2026-04-01. Learn how to send beta headers.
 - [Create Skill - Claude API Reference](Endpoints/http-beta-skills-create.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Create Skill - Claude API Reference](Endpoints/platform-claude-com-http-beta-skills-create.md) — Count tokens in a Message
 - [Create Skill - Claude API Reference](Endpoints/skills-create-skill.md) — Count tokens in a Message
@@ -1722,7 +1722,7 @@
 - [Increase Requests - Claude API Reference](Endpoints/organization-spend-limits-increase-requests.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Installation Settings - Claude API Reference](Endpoints/organization-plugins-installation-settings.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Invites - Claude API Reference](Endpoints/organization-invites.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-- [IP addresses - Claude Platform Docs](Endpoints/ip-addresses.md) — Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
+- [IP addresses - Claude Platform Docs](Endpoints/ip-addresses.md) — Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice. Some traffic uses other addresses.
 - [Issuers - Claude API Reference](Endpoints/organization-federation-issuers.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Items - Claude API Reference](Endpoints/beta-compliance-review-items.md) — cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
 - [Java SDK](Endpoints/sdks-java.md) — Install and configure the Anthropic Java SDK with builder patterns and async support
@@ -2025,7 +2025,7 @@
 - [API and data retention - Claude Platform Docs](Guides/build-with-claude-api-and-data-retention.md) — Learn about how Anthropic's APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
 - [Batch processing - Claude Platform Docs](Guides/build-with-claude-batch-processing.md) — Process large volumes of Messages requests asynchronously with the Message Batches API, cutting costs by 50 percent and increasing throughput.
 - [Build an agent that thinks across tool calls - Claude Platform Docs](Guides/build-with-claude-thinking-examples-think-with-tools-across-turns.md) — Build a small inventory agent that reasons between tool calls and keeps its reasoning from one turn to the next.
-- [Build an orchestration mode - Claude Platform Docs](Guides/build-with-claude-mid-conversation-effort-example.md) — Build a session-level mode that grants standing consent for multiagent fan-out, switched on and off with mid-conversation system messages.
+- [Build an orchestration mode - Claude Platform Docs](Guides/build-with-claude-mid-conversation-effort-example.md) — 2.  Mid-conversation changes
 - [Cache diagnostics - Claude Platform Docs](Guides/build-with-claude-cache-diagnostics.md) — Diagnose unexpected prompt cache misses by comparing consecutive requests and identifying exactly where the prompt prefix diverged.
 - [Change tools or instructions without failing the prefix check - Claude Platform Docs](Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md) — Send an instruction, tool, reminder, or summary, resume a saved conversation, or pass on other people’s requests, so that Claude keeps its earlier thinking.
 - [Citations - Claude Platform Docs](Guides/build-with-claude-citations.md) — Ground Claude’s responses in your source documents. Citations return the exact passages that support each claim, so you can verify answers and surface sources…
@@ -2057,12 +2057,12 @@
 - [Coordinates and bounding boxes - Claude Platform Docs](Guides/build-with-claude-vision-coordinates.md) — How Claude resizes images, and how to work with the pixel coordinates it returns for bounding boxes, points, and UI elements.
 - [Effort - Claude Platform Docs](Guides/build-with-claude-effort.md) — Control how many tokens Claude uses when responding with the effort parameter, trading off between response thoroughness and token efficiency.
 - [Embeddings - Claude Platform Docs](Guides/build-with-claude-embeddings.md) — Text embeddings are numerical representations of text that let you measure semantic similarity. This guide introduces embeddings, their applications, and how…
-- [Extended thinking - Claude Platform Docs](Guides/build-with-claude-extended-thinking.md) — Configure manual extended thinking with a fixed budgettokens budget on Claude models that support it, and migrate to adaptive thinking.
+- [Extended thinking - Claude Platform Docs](Guides/build-with-claude-extended-thinking.md) — A deprecated setting for earlier models. Set a fixed thinking budget with budgettokens where adaptive thinking isn’t available.
 - [Extended thinking migration - Claude Platform Docs](Guides/build-with-claude-extended-thinking-migration.md) — Move requests that set budgettokens to adaptive thinking and effort.
 - [Extended thinking reference - Claude Platform Docs](Guides/build-with-claude-extended-thinking-reference.md) — Budget rules, model support, interleaving, turn structure, and caching for extended thinking.
 - [Extended thinking troubleshooting - Claude Platform Docs](Guides/build-with-claude-extended-thinking-troubleshooting.md) — Fix errors about budgettokens and “enabled”, and thinking that’s missing between tool calls.
 - [Extracting data with structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-extract-data.md) — Extract invoice fields from unstructured text into JSON that matches a schema.
-- [Fallback credit - Claude Platform Docs](Guides/build-with-claude-fallback-credit.md) — Avoid paying the prompt-cache cost twice when you retry a refused request on another model.
+- [Fallback credit - Claude Platform Docs](Guides/build-with-claude-fallback-credit.md) — Fallback credit is in betaSend the fallback-credit-2026-07-01 beta on the first request and on the retry.
 - [Fallback credit pricing - Claude Platform Docs](Guides/build-with-claude-fallback-credit-pricing.md) — 2.  Refusals and fallback
 - [Fallback credit redemption - Claude Platform Docs](Guides/build-with-claude-fallback-credit-redemption.md) — 2.  Refusals and fallback
 - [Fallback credit troubleshooting - Claude Platform Docs](Guides/build-with-claude-fallback-credit-troubleshooting.md) — 2.  Refusals and fallback
@@ -2073,6 +2073,7 @@
 - [Files API - Claude Platform Docs](Guides/build-with-claude-files.md) — Upload files once, reference them by fileid in Messages requests, and download outputs created by skills or the code execution tool.
 - [Fix a thinking block bound to a different conversation - Claude Platform Docs](Guides/build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md) — Get a conversation going again after the 400 error that says a thinking block is bound to a different conversation, find what your code changed, and test that…
 - [Formatting API responses with structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-format-api-responses.md) — Generate an API-ready response body in JSON that matches a schema.
+- [Handling output that never matches a schema - Claude Platform Docs](Guides/build-with-claude-structured-outputs-output-that-never-matches.md) — Detect the schemaenforcementfailed stop reason, recover from it, and test your handling.
 - [Interleaved thinking - Claude Platform Docs](Guides/build-with-claude-thinking-interleaved.md) — Claude thinks between tool calls, so that each step builds on what the last result showed.
 - [Message threads - Claude Platform Docs](Guides/build-with-claude-message-threads.md) — Give long-running agents a faster time to first token, especially in long conversations, by sending only the new messages on each request.
 - [Mid-conversation system messages and tool changes - Claude Platform Docs](Guides/build-with-claude-mid-conversation-system-messages.md) — Change system instructions or tool availability partway through a conversation without invalidating the cached prefix that came before them.
@@ -2089,7 +2090,7 @@
 - [Recovering from a rejected fallback credit retry - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples-recovering-from-a-rejected-fallback.md) — 2.  Refusals and fallback
 - [Refusal categories - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference-categories.md) — 2.  Refusals and fallback
 - [Refusal responses - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference-responses.md) — 2.  Refusals and fallback
-- [Refusals and fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback.md) — How Claude Fable models, Claude Opus models, Claude Sonnet 5.5, and Claude Haiku 5.5 return classifier refusals and how to retry refused requests on a fallback…
+- [Refusals and fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback.md) — What a declined request looks like, and how to get an answer from another model.
 - [Refusals and fallback examples - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples.md) — 2.  Refusals and fallback
 - [Refusals and fallback pricing - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-pricing.md) — 2.  Refusals and fallback
 - [Refusals and fallback reference - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-reference.md) — Look up the fields, rules, and limits of refusals, fallback, and fallback credit.
@@ -2108,12 +2109,13 @@
 - [Streaming a response with server-side fallback - Claude Platform Docs](Guides/build-with-claude-refusals-and-fallback-examples-streaming-a-response-with-server-side.md) — 2.  Refusals and fallback
 - [Streaming messages - Claude Platform Docs](Guides/build-with-claude-streaming.md) — Stream Messages API responses incrementally with server-sent events, including text, tool use, and thinking deltas.
 - [Streaming thinking summaries - Claude Platform Docs](Guides/build-with-claude-thinking-examples-streaming-thinking-summaries.md) — Show a summary of Claude’s thinking as it arrives, and then the answer.
-- [Structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs.md) — Get validated JSON results from agent workflows
+- [Structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs.md) — Get responses from Claude as JSON that follows your schema.
+- [Structured outputs on later models - Claude Platform Docs](Guides/build-with-claude-structured-outputs-later-models.md) — How schemas, streaming, early stops, and billing differ for structured outputs on models later than Claude 5.5.
 - [Structured outputs schema rules - Claude Platform Docs](Guides/build-with-claude-structured-outputs-schema-rules.md) — The JSON Schema features that structured outputs support, property order, complexity limits, and schema caching.
 - [Structured outputs SDK helpers - Claude Platform Docs](Guides/build-with-claude-structured-outputs-sdk-helpers.md) — How the SDKs transform schemas for structured outputs, and the schema options in Java, PHP, and Ruby.
 - [Task budgets - Claude Platform Docs](Guides/build-with-claude-task-budgets.md) — Give Claude an advisory token budget for the full agentic loop to help the model self-regulate on long agentic tasks.
 - [Text watermark - Claude Platform Docs](Guides/build-with-claude-text-watermark.md) — What Anthropic’s text watermark leaves unchanged, where to find the models and platforms it covers, and which sampling parameters to omit if you rely on it.
-- [Thinking - Claude Platform Docs](Guides/build-with-claude-thinking.md) — Understand how Claude’s thinking works: turn it on, read thinking output, steer thinking depth with effort, and use thinking with tools, caching, and streaming.
+- [Thinking - Claude Platform Docs](Guides/build-with-claude-thinking.md) — Let Claude reason through a problem before it answers, and choose how much of that reasoning you see.
 - [Thinking blocks - Claude Platform Docs](Guides/build-with-claude-thinking-reference-blocks.md) — The thinking and redacted thinking blocks in a response, their summaries and signatures, how they stream, and how to send them back.
 - [Thinking configuration - Claude Platform Docs](Guides/build-with-claude-thinking-reference-configuration.md) — The thinking field, what each model does with each value, display defaults, and the limits that apply with thinking.
 - [Thinking context and caching - Claude Platform Docs](Guides/build-with-claude-thinking-reference-context-and-caching.md) — Which earlier thinking blocks each model keeps, how thinking counts against the context window, and what invalidates the prompt cache.
@@ -2122,10 +2124,11 @@
 - [Thinking in tool and multi-turn workflows - Claude Platform Docs](Guides/build-with-claude-thinking-tool-workflows.md) — Walk through a complete two-turn tool-use round trip that preserves thinking blocks correctly, and see how interleaved thinking changes the flow.
 - [Thinking pricing - Claude Platform Docs](Guides/build-with-claude-thinking-pricing.md) — How thinking tokens are billed, where the response reports them, and how to limit what thinking costs.
 - [Thinking reference - Claude Platform Docs](Guides/build-with-claude-thinking-reference.md) — Look up the fields, rules, and limits of thinking.
+- [Thinking titles - Claude Platform Docs](Guides/build-with-claude-thinking-titles.md) — Thinking titles are in betaSend the thinking-display-titles-2026-12-01 beta with each request.
+- [Thinking troubleshooting - Claude Platform Docs](Guides/build-with-claude-thinking-troubleshooting.md) — Fix empty or missing thinking blocks, cut-off answers, lost cache hits, and errors about thinking blocks.
 - [Thinking with tool use - Claude Platform Docs](Guides/build-with-claude-thinking-reference-tool-use.md) — How thinking works in a tool loop, with the blocks to send back, changes during a turn, tool choice, and where thinking appears.
 - [Token counting - Claude Platform Docs](Guides/build-with-claude-token-counting.md) — Count the tokens in a message before you send it to Claude. Use token counts to manage rate limits and costs, make model routing decisions, and fit prompts to…
 - [Troubleshooting structured outputs - Claude Platform Docs](Guides/build-with-claude-structured-outputs-troubleshooting.md) — Fix responses that don’t match your schema, unexpected values, and schema errors.
-- [Troubleshooting thinking - Claude Platform Docs](Guides/build-with-claude-thinking-troubleshooting.md) — Diagnose and fix thinking failures: configuration 400 errors, empty or missing thinking blocks, maxtokens stops, and cache misses.
 - [Turn off thinking - Claude Platform Docs](Guides/build-with-claude-thinking-turn-off.md) — Get an answer with no up-front thinking, on the models that allow it.
 - [Turn off thinking troubleshooting - Claude Platform Docs](Guides/build-with-claude-thinking-turn-off-troubleshooting.md) — Fix errors about “disabled” and “betweentools”, and output problems when thinking is off.
 - [Usage and Cost API - Claude Platform Docs](Guides/build-with-claude-usage-cost-api.md) — Programmatically access your organization's API usage and cost data with the Usage & Cost Admin API.
@@ -2146,10 +2149,10 @@
 - [Admin API - Claude Platform Docs](Other/manage-claude-admin-api.md) — Manage organization members, workspaces, invites, and API keys programmatically with the Admin API, using an Admin API key, an org:admin OAuth token, or a…
 - [Admin API keys and tokens - Claude Platform Docs](Other/manage-claude-admin-api-keys.md) — Get the credential a program uses to manage your Claude Console or Claude Enterprise organization: an Admin API key or a token with the org:admin scope.
 - [Administering Claude - Claude Platform Docs](Other/manage-claude-administering-claude.md) — Find out which kind of Claude organization you have, how its parts fit together, and where to start managing it.
-- [Agent identity and credentials - Claude Platform Docs](Other/managed-agents-self-hosted-agent-identity.md) — Have your self-hosted Claude Managed Agents server sign a short-lived token that names each agent, keep vault credentials in your secret manager, and keep…
+- [Agent identity and credentials - Claude Platform Docs](Other/managed-agents-self-hosted-agent-identity.md) — 3.  Self-hosted Managed Agents
 - [Analytics APIs - Claude Platform Docs](Other/manage-claude-analytics-api.md) — Understand which analytics API and API key your organization needs, then provision access to Claude Code productivity metrics or Claude Enterprise engagement…
 - [API and data retention - Claude Platform Docs](Other/manage-claude-api-and-data-retention.md) — Learn about how Anthropic’s APIs and associated features retain data, including information about zero data retention (ZDR) and HIPAA-ready API access.
-- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
+- [API key best practices: keep your keys safe and secure | Claude Help Center](Other/api-key-best-practices-keep-your-keys-safe-and-secure.md) — API keys enable access to the Claude API, but they can pose significant security risks if not handled properly. Your API key is a digital key to your account…
 - [API Safeguards Tools | Claude Help Center](Other/api-safeguards-tools.md) — Whether you are just starting the process of setting up safeguards for your API deployment of Claude, or your deployment is already running, here are some…
 - [API usage primer for Claude - Claude Platform Docs](Other/claude-api-primer.md) — This guide is designed to give Claude the basics of using the Claude API. It gives explanation and examples of model IDs/the basic messages API, tool use…
 - [App Attest for iOS and macOS apps - Claude Platform Docs](Other/manage-claude-app-attest.md) — Let genuine installations of your iOS or macOS app call the Claude API without shipping an API key or running a proxy, using Apple’s App Attest service.
@@ -2160,6 +2163,7 @@
 - [Async tools in Claude Managed Agents - Claude Platform Docs](Other/managed-agents-async-tools.md) — Let the agent keep working and respond to your messages while its tool calls run.
 - [Async tools with other session features - Claude Platform Docs](Other/managed-agents-async-tools-features.md) — Check whether a Claude Managed Agents feature works with async tools, and which rules apply when it does.
 - [Attestation retention and encryption - Claude Platform Docs](Other/manage-claude-compliance-security-posture-attestation-retention.md) — Look up what Anthropic stores when someone attests on the Security posture page, for how long, and how your data-handling settings apply.
+- [Audit Claude Tag settings - Claude Platform Docs](Other/manage-claude-claude-tag-api-audit.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
 - [Authenticate the Terraform provider - Claude Platform Docs](Other/cli-sdks-libraries-sdks-terraform-authentication.md) — Give the Terraform provider a credential in a pipeline or at a terminal, and use more than one identity.
 - [Authenticate with vaults - Claude Platform Docs](Other/managed-agents-vaults.md) — Register per-user credentials when creating sessions.
 - [Authentication - Claude Platform Docs](Other/manage-claude-authentication.md) — Choose how your code authenticates to call Claude: CLI sign-in, Workload Identity Federation, App Attest, or a Developer API key.
@@ -2168,12 +2172,14 @@
 - [Build in Console - Claude Platform Docs](Other/managed-agents-onboarding.md) — Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API.
 - [C# SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-csharp.md) — Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
 - [Caching | Claude Platform](Other/usage-cache.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
-- [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — Point the official SDK, cURL, or the ant CLI at your self-hosted Claude Managed Agents server, start a session, and read the agent’s reply. Then connect…
+- [Call the API on a self-hosted server - Claude Platform Docs](Other/managed-agents-self-hosted-call-the-api.md) — 3.  Self-hosted Managed Agents
 - [Can I use the Claude API for individual use? | Claude Help Center](Other/can-i-use-the-claude-api-for-individual-use.md) — Yes, individuals and hobbyists are welcome to use the Claude API. However, please note that use of the API is subject to our Commercial Terms of Service…
+- [Change Claude Tag settings - Claude Platform Docs](Other/manage-claude-claude-tag-api-settings.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
 - [Check stored Security posture events against current results - Claude Platform Docs](Other/manage-claude-compliance-security-posture-check-events-against-results.md) — Once a day, compare the attestation activities your SIEM has stored with the endpoint’s current results and decide which mismatches need a person.
 - [Check which end customers are eligible - Claude Platform Docs](Other/manage-claude-user-profiles-check-eligibility.md) — Find out which end customers meet Anthropic’s eligibility criteria for zero data retention, from criteria in writing or the eligibility list.
 - [Choosing an agent environment - Claude Platform Docs](Other/managed-agents-choosing-an-environment.md) — Decide whether Claude Managed Agents tools and code run in an Anthropic-managed cloud environment or a self-hosted sandbox, and see what changes if you switch.
 - [Classify Claude Enterprise usage and cost with project tags - Claude Platform Docs](Other/manage-claude-project-tags.md) — Track spend by cost center or any other category. Tag claude.ai projects through the Admin API, and reports group your Claude Enterprise usage and cost by…
+- [Claude Academy enrollment fields and rules - Claude Platform Docs](Other/manage-claude-academy-enrollments-fields-and-rules.md) — 2.  Claude Academy enrollments
 - [Claude API calls that fail from limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls-rejected-calls.md) — 4.  Claude API restrictions
 - [Claude API restrictions in limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls.md) — Check whether the Claude API rejects calls from your limited cloud sandboxes, how the errors look, and what to do about them.
 - [Claude buttons - Claude Platform Docs](Other/manage-claude-oauth-apps-branding-samples.md) — 2.  Claude Platform OAuth
@@ -2185,7 +2191,17 @@
 - [Claude Partner Network Directory](Other/partners-services.md) — Find a Claude certified consulting partner or system integrator to help you build your AI strategy and successfully implement Claude.
 - [Claude Platform](Other/platform-claude-com-playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Claude Platform OAuth - Claude Platform Docs](Other/manage-claude-oauth-apps-overview.md) — Let your users sign in or pay for usage with their Claude account.
+- [Claude Tag Activity Feed events - Claude Platform Docs](Other/manage-claude-claude-tag-api-activity-feed-events.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
 - [Claude Tag API - Claude Platform Docs](Other/manage-claude-claude-tag-api.md) — Manage Claude Tag in Slack for your Claude Enterprise organization from your own systems: read and change settings on Slack channels and workspaces, see which…
+- [Claude Tag API rules and limits - Claude Platform Docs](Other/manage-claude-claude-tag-api-rules-and-limits.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag API troubleshooting - Claude Platform Docs](Other/manage-claude-claude-tag-api-troubleshooting.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag Bundle rules and limits - Claude Platform Docs](Other/manage-claude-claude-tag-api-bundle-rules-and-limits.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag Bundles - Claude Platform Docs](Other/manage-claude-claude-tag-api-bundles.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag channel and workspace rules - Claude Platform Docs](Other/manage-claude-claude-tag-api-channel-rules.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag read-only mode - Claude Platform Docs](Other/manage-claude-claude-tag-api-read-only-mode.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag read-only mode rules - Claude Platform Docs](Other/manage-claude-claude-tag-api-read-only-mode-rules.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag setting values and inheritance - Claude Platform Docs](Other/manage-claude-claude-tag-api-setting-values.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
+- [Claude Tag Terraform rules - Claude Platform Docs](Other/manage-claude-claude-tag-api-terraform-rules.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
 - [CLI authentication options - Claude Platform Docs](Other/cli-sdks-libraries-cli-authentication.md) — Authenticate the ant CLI with interactive sign-in, API keys, named profiles, and Workload Identity Federation.
 - [CLI quickstart - Claude Platform Docs](Other/cli-sdks-libraries-cli-quickstart.md) — Install the ant command-line tool, authenticate, and send your first request to the Claude API.
 - [CLI scripting and automation - Claude Platform Docs](Other/cli-sdks-libraries-cli-scripting.md) — Version-control API resources as files with ant apply, chain ant CLI commands in scripts, operate on resources from Claude Code, and authenticate curl calls…
@@ -2195,30 +2211,29 @@
 - [Compliance API - Claude Platform Docs](Other/manage-claude-compliance-api.md) — Programmatic access to your organization’s Claude activity, chats, files, projects, sessions in Claude apps, and users for compliance, audit, and governance.
 - [Compliance API FAQ - Claude Platform Docs](Other/manage-claude-compliance-faq.md) — Answers to common questions about Compliance API access, scopes, retention, and integration.
 - [Compliance | Claude Platform](Other/playground.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
-- [Configuration reference - Claude Platform Docs](Other/managed-agents-self-hosted-configuration-reference.md) — See where the settings of a self-hosted Claude Managed Agents server go, and look up each setting’s key, environment variable, default, and purpose.
+- [Configuration reference - Claude Platform Docs](Other/managed-agents-self-hosted-configuration-reference.md) — 3.  Self-hosted Managed Agents
 - [Configure Inference hooks - Claude Platform Docs](Other/manage-claude-inference-hooks-configuration.md) — Connect your AI security server, control enforcement and rollout, and, in beta, check uploaded files and their Microsoft Purview sensitivity labels (MIP…
 - [Connect to a Managed Agents session from your terminal - Claude Platform Docs](Other/cli-sdks-libraries-cli-sessions-connect.md) — Attach the ant CLI to a Claude Managed Agents session to follow its transcript live, send messages, allow or deny tool calls, or open the session viewer in…
 - [Container reference](Other/managed-agents-cloud-containers.md) — Pre-installed packages, databases, and utilities available in cloud containers.
-- [Cost | Claude Platform](Other/spending-cost.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Create user profiles and attribute requests - Claude Platform Docs](Other/manage-claude-user-profiles-attribute-requests.md) — Create a user profile for each end customer and send its ID on every request for them. A safety restriction or ban can then apply to that one user profile.
 - [Custom tools in self-hosted sandboxes - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-custom-tools.md) — 4.  Self-hosted sandboxes
 - [Customer eligibility rules for Enterprise Frontier Safeguards - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-eligibility-rules.md) — 2.  Enterprise Frontier Safeguards
 - [Customer-held bucket lookup, linked workspaces, and setup files - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket-setup-files.md) — 2.  Enterprise Frontier Safeguards
 - [Customer-managed encryption keys - Claude Platform Docs](Other/manage-claude-cmek.md) — Use a key you hold in your own cloud to encrypt data that Claude stores.
 - [Customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md) — 2.  Enterprise Frontier Safeguards
-- [Data and access in self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-data-and-access.md) — What self-hosted Claude Managed Agents sends outside your network, where its log, traces, and metrics go, how long data is kept, who can reach the server, and…
+- [Data and access in self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-data-and-access.md) — 3.  Self-hosted Managed Agents
 - [Data handling on Claude in Microsoft Foundry - Claude Platform Docs](Other/manage-claude-microsoft-foundry-data-handling.md) — Data use terms, account identifiers, retention settings, legacy zero data retention, and HIPAA readiness for calls to Claude through Microsoft Foundry.
 - [Data residency - Claude Platform Docs](Other/manage-claude-data-residency.md) — Manage where model inference runs and where data is stored with geographic controls.
 - [Define outcomes](Other/managed-agents-output-patterns.md) — Tell the agent what 'done' looks like, and let it iterate until it gets there.
 - [Define outcomes - Claude Platform Docs](Other/managed-agents-define-outcomes.md) — Tell the agent what ‘done’ looks like, and let it iterate until it gets there.
 - [Define your agent - Claude Platform Docs](Other/managed-agents-agent-setup.md) — Create a reusable, versioned agent configuration.
-- [Deploy on Kubernetes - Claude Platform Docs](Other/managed-agents-self-hosted-kubernetes.md) — Install the self-hosted Claude Managed Agents server and its sandboxes on a Kubernetes cluster with the two Helm charts in the release archive, then run a…
+- [Deploy on Kubernetes - Claude Platform Docs](Other/managed-agents-self-hosted-kubernetes.md) — 3.  Self-hosted Managed Agents
 - [Deploy self-hosted workers - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-workers.md) — 4.  Self-hosted sandboxes
 - [Design your compliance integration - Claude Platform Docs](Other/manage-claude-compliance-integration-patterns.md) — Choose between polling and cursor-driven Activity Feed consumption, correlate Compliance API events with your SIEM, and plan retention.
 - [Detect changes in Security posture - Claude Platform Docs](Other/manage-claude-compliance-security-posture-detect-changes.md) — Start from sample detection rules for Security posture activities in your SIEM: accepted risks, controls attested as Failed, unexpected editors, bursts of…
 - [Develop an Inference hooks integration - Claude Platform Docs](Other/manage-claude-inference-hooks-endpoint.md) — Build the AI security server that receives signed Inference hooks requests, verifies them, and returns allow or deny verdicts.
 - [Developer API keys - Claude Platform Docs](Other/manage-claude-api-keys.md) — Compare the types of Developer API key, use a key, select a workspace, and manage expiration.
-- [Differences from the hosted service - Claude Platform Docs](Other/managed-agents-self-hosted-differences.md) — See which features only self-hosted Claude Managed Agents has, which hosted features it doesn’t have, which behave differently, and which need a server setting…
+- [Differences from the hosted service - Claude Platform Docs](Other/managed-agents-self-hosted-differences.md) — 3.  Self-hosted Managed Agents
 - [Dreams - Claude Platform Docs](Other/managed-agents-dreams.md) — Let Claude review past sessions to curate an agent’s memory and surface new insights.
 - [Dynamic workflows for self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-dynamic-workflows.md) — See where workflow scripts run on your server, limit what a run spends, end a run, or turn dynamic workflows off.
 - [Email - Claude Platform Docs](Other/managed-agents-self-hosted-email.md) — 3.  Self-hosted Managed Agents
@@ -2232,10 +2247,11 @@
 - [Errors in sessions with async tools - Claude Platform Docs](Other/managed-agents-async-tools-errors.md) — Find the fix and the cause of errors that you can get in a session with async tools.
 - [Examples of promptable and non-promptable offerings - Claude Platform Docs](Other/manage-claude-user-profiles-promptable-offerings-examples.md) — 3.  Promptable offerings
 - [Feature support by inference provider - Claude Platform Docs](Other/managed-agents-self-hosted-inference-provider-feature-support.md) — Check which inference providers support web tools, inference regions, model fallback, and fast mode in self-hosted Claude Managed Agents.
+- [File checks (beta) - Claude Platform Docs](Other/manage-claude-inference-hooks-file-checks.md) — Check files that members upload on claude.ai with your AI security server before they’re stored.
 - [Files API for self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-files.md) — Give your server a file store so that clients can give files to an agent and download the files that it writes.
 - [Get Enterprise Frontier Safeguards for your internal organization - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-internal-organization.md) — 2.  Enterprise Frontier Safeguards
 - [Get started with Claude Managed Agents - Claude Platform Docs](Other/managed-agents-quickstart.md) — Create your first autonomous agent.
-- [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-quickstart.md) — Start self-hosted Claude Managed Agents on one machine with Docker Compose and run a first session in a sandbox container.
+- [Get started with self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-quickstart.md) — 3.  Self-hosted Managed Agents
 - [Get your Claude API key - Claude Platform Docs](Other/get-api-key.md) — Create a Developer API key for the Claude API in the Claude Console, store it safely, and set it in your environment.
 - [Git repositories for self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-git-repositories.md) — Choose which Git hosts your agents can clone from and which branches they can push to.
 - [Go SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-go.md) — Install and configure the Anthropic Go SDK with context-based cancellation and functional options
@@ -2248,6 +2264,7 @@
 - [How CMEK works - Claude Platform Docs](Other/manage-claude-cmek-how-it-works.md) — 2.  Encryption keys (CMEK)
 - [How do I get access to Claude in Amazon Bedrock? | Claude Help Center](Other/how-do-i-get-access-to-claude-in-amazon-bedrock.md) — Get started with Claude in Amazon Bedrock by visiting the Amazon Bedrock console. For a step-by-step walkthrough on how to request Claude model access in the…
 - [How the Terraform provider behaves - Claude Platform Docs](Other/cli-sdks-libraries-sdks-terraform-behavior.md) — Facts to look up about the Anthropic Terraform provider: where it finds credentials, what destroy does, and what state holds.
+- [How to sign users in - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-with-claude-flow.md) — 2.  Sign users in with Claude
 - [How user profiles work - Claude Platform Docs](Other/manage-claude-user-profiles-how-user-profiles-work.md) — User profiles let Anthropic tell your customers’ traffic apart from yours and from each other, with no identifying information required. Learn when you need…
 - [How will I be billed for Claude API use? | Anthropic Help Center](Other/how-will-i-be-billed-for-claude-api-use.md) — Note: If you have received access to the Claude Console on or after 2/13/24, you will pay via our prepaid billing process. Refer to this article for more…
 - [Human Review and Access Transparency - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md) — Turn off Anthropic Human Review and check your record of Anthropic’s access to your data.
@@ -2256,17 +2273,18 @@
 - [I'm getting an API connection error. How can I fix it? | Claude Help Center](Other/i-m-getting-an-api-connection-error-how-can-i-fix-it.md) — This error usually indicates an issue on your end, potentially related to your firewall, network, or VPN. Try these steps:
 - [Include chat and session tags in a report - Claude Platform Docs](Other/manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md) — 2.  Usage and Cost Analytics API
 - [Inference hooks - Claude Platform Docs](Other/manage-claude-inference-hooks.md) — Send governed prompts and tool calls, and, in beta, details of some uploaded files, to your organization’s AI security server for an allow or deny verdict…
-- [Inference provider - Claude Platform Docs](Other/managed-agents-self-hosted-inference-provider.md) — Send model calls from your self-hosted Claude Managed Agents server to Amazon Bedrock, Claude Models on Google Cloud (Google managed), Microsoft Foundry, or a…
+- [Inference provider - Claude Platform Docs](Other/managed-agents-self-hosted-inference-provider.md) — 3.  Self-hosted Managed Agents
 - [Inspect sessions and track usage - Claude Platform Docs](Other/managed-agents-session-observability.md) — Inspect a session in the Claude Console, read its token usage and list cost, and debug unexpected agent behavior.
 - [Intro to Claude - Claude Platform Docs](Other/welcome.md) — Claude on cloud platforms
 - [Investigate a flagged agent - Claude Platform Docs](Other/managed-agents-self-hosted-risk-detection-investigate-a-flagged-agent.md) — 3.  Self-hosted Managed Agents
-- [Invite members to the Claude Console | Claude Help Center](Other/invite-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
+- [Invite members to the Claude Console | Claude Help Center](Other/inviting-members-to-the-claude-console.md) — The instructions in this article apply to your overall Console organization. If you are working within a specific Console Workspace, see this article: Create…
 - [IP allowlisting - Claude Platform Docs](Other/manage-claude-ip-allowlist.md) — Secure your organization by limiting access to specific IP addresses that you trust.
 - [Java SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-java.md) — Install and configure the Anthropic Java SDK with builder patterns and async support
 - [Keep a pause through a database restore - Claude Platform Docs](Other/managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md) — 3.  Self-hosted Managed Agents
 - [Legal summarization](Other/build-use-case-legal-summarization.md) — This guide walks through how to leverage Claude's advanced natural language processing capabilities to efficiently summarize legal documents, extracting key…
 - [Let end customers apply for zero data retention - Claude Platform Docs](Other/manage-claude-user-profiles-end-customer-applications.md) — Send end customers a link to apply to Anthropic for zero data retention (ZDR) and move their traffic after Anthropic approves them.
 - [Let people sign in with Claude - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-with-claude.md) — Let your users sign up for or sign in to your application with Claude, from your connector or your homepage.
+- [Let people sign up from your connector - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-from-your-connector.md) — 2.  Sign users in with Claude
 - [Limit an AWS KMS key to specific workspaces - Claude Platform Docs](Other/manage-claude-cmek-aws-kms-workspaces.md) — 2.  Encryption keys (CMEK)
 - [Link a cloud account - Claude Platform Docs](Other/manage-claude-linked-cloud-accounts-setup.md) — 2.  Linked cloud accounts
 - [Link and bill a customer - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-link-and-bill-a-customer.md) — Send a customer to approve your OAuth app, save the connection, and bill Claude API requests to their Claude organization.
@@ -2280,13 +2298,14 @@
 - [Manage a Claude Tag Bundle's plugins - Claude Platform Docs](Other/manage-claude-claude-tag-bundle-plugins.md) — Find plugin IDs, then read and replace the plugins that a Claude Tag Bundle loads.
 - [Manage a Claude Tag Bundle's repositories - Claude Platform Docs](Other/manage-claude-claude-tag-bundle-repositories.md) — Read and replace the GitHub repositories that a Claude Tag Access bundle lets Claude write to or only read.
 - [Manage a session with async tools - Claude Platform Docs](Other/managed-agents-async-tools-manage.md) — Send a message, get a report, end work early, or reconnect while a session’s tool calls run.
+- [Manage Claude Tag with Terraform - Claude Platform Docs](Other/manage-claude-claude-tag-api-terraform.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
 - [Manage customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-external-storage-manage.md) — 2.  Enterprise Frontier Safeguards
 - [Manage customers on Enterprise Frontier Safeguards - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-manage-customers.md) — 2.  Enterprise Frontier Safeguards
 - [Manage linked customers - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-manage-customers.md) — Check and manage linked customers: see their usage, unlink them or link them again, and move them to another organization or off their API key.
 - [Manage resources as code with ant apply - Claude Platform Docs](Other/cli-sdks-libraries-cli-apply.md) — Declare agents, environments, skills, memory stores, deployments, and vaults as files in your repository and keep the API’s resources in sync with them using…
 - [Manage the IP allowlist with the Admin API - Claude Platform Docs](Other/manage-claude-ip-allowlist-api.md) — Read and replace your organization’s IP allowlist from the systems that manage your networks.
 - [Manage user profiles - Claude Platform Docs](Other/manage-claude-user-profiles-manage-profiles.md) — Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer’s details change, and delete a user profile.
-- [Manage WIF with the Admin API - Claude Platform Docs](Other/manage-claude-wif-admin-api.md) — Create and manage Workload Identity Federation service accounts, issuers, and rules programmatically for infrastructure-as-code and CI workflows.
+- [Manage WIF with the Admin API - Claude Platform Docs](Other/manage-claude-wif-admin-api.md) — 3.  Workload Identity Federation
 - [Map Security posture events to OCSF - Claude Platform Docs](Other/manage-claude-compliance-security-posture-ocsf-mapping.md) — Map each Security posture activity in the Compliance API to its Open Cybersecurity Schema Framework (OCSF) class and attributes before you store it.
 - [MCP connector](Other/agents-mcp-connector.md) — Claude's Model Context Protocol (MCP) connector feature enables you to connect to remote MCP servers directly from the Messages API without a separate MCP…
 - [MCP connector](Other/managed-agents-custom-mcp-servers.md) — Connect MCP servers to your agents for access to external tools and data sources.
@@ -2309,6 +2328,7 @@
 - [Offer Enterprise Frontier Safeguards on Amazon Bedrock - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-amazon-bedrock.md) — 2.  Enterprise Frontier Safeguards
 - [Offer Enterprise Frontier Safeguards on Claude Models on Google Cloud (Google managed) - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-claude-on-google-cloud.md) — 2.  Enterprise Frontier Safeguards
 - [Offer Enterprise Frontier Safeguards to your customers - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms.md) — 2.  Enterprise Frontier Safeguards
+- [Offer zero data retention to your end customers - Claude Platform Docs](Other/manage-claude-user-profiles-offer-zero-data-retention.md) — Accept the terms, check which end customers are eligible, and split traffic into workspaces so you can offer them zero data retention (ZDR).
 - [Onboard a customer to Enterprise Frontier Safeguards - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-onboard.md) — 2.  Enterprise Frontier Safeguards
 - [OpenAI SDK compatibility - Claude Platform Docs](Other/cli-sdks-libraries-libraries-openai-sdk.md) — Anthropic provides a compatibility layer that lets you use the OpenAI SDK to test the Claude API. With a few code changes, you can evaluate Anthropic model…
 - [OpenTelemetry tracing for the Claude API - Claude Platform Docs](Other/manage-claude-opentelemetry.md) — Trace your Messages API requests, tool uses, and Managed Agents sessions with OpenTelemetry spans from the Anthropic SDK and the Claude API.
@@ -2332,9 +2352,11 @@
 - [Python SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-python.md) — Install and configure the Anthropic Python SDK with sync and async client support
 - [Query the Activity Feed - Claude Platform Docs](Other/manage-claude-compliance-activity-feed.md) — Retrieve, filter, and paginate your organization’s Compliance API Activity Feed.
 - [Rate Limits API - Claude Platform Docs](Other/manage-claude-rate-limits-api.md) — Programmatically read your organization’s API rate limits and set workspace rate limits with the Rate Limits API.
+- [Read Claude Academy enrollments with the Admin API - Claude Platform Docs](Other/manage-claude-academy-enrollments.md) — List which members of your Claude Enterprise organization took which Claude Academy courses. Read what changed since your last run.
 - [Reference - Claude Platform Docs](Other/managed-agents-reference.md) — Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents.
 - [Refused saves on the Security posture page - Claude Platform Docs](Other/manage-claude-compliance-security-posture-refused-saves.md) — Learn why the Security posture page refuses to save an attestation and what to do first for each message.
 - [Remote MCP servers](Other/agents-remote-mcp-servers.md) — Several companies have deployed remote MCP servers that developers can connect to via the Anthropic MCP connector API. These servers expand the capabilities…
+- [Remove a channel from Claude Tag - Claude Platform Docs](Other/manage-claude-claude-tag-api-remove-a-channel.md) — BetaThe Claude Tag API is available to Claude Enterprise organizations only.
 - [Report usage and cost by project and project tag - Claude Platform Docs](Other/manage-claude-usage-cost-analytics-api-projects-and-project-tags.md) — Track spend by project or cost code. Break down Claude Enterprise usage and cost by claude.ai project or by project tag.
 - [Requirements for promptable and non-promptable offerings - Claude Platform Docs](Other/manage-claude-user-profiles-promptable-offerings-requirements.md) — Which end customers each kind of offering can serve, how many user profiles each kind needs, and the organization rule that applies to both.
 - [Restore a database backup - Claude Platform Docs](Other/managed-agents-self-hosted-restore-a-backup.md) — Replace the database of a self-hosted Claude Managed Agents deployment with a backup and start the release that the backup came from.
@@ -2365,7 +2387,7 @@
 - [SDK middleware - Claude Platform Docs](Other/cli-sdks-libraries-middleware.md) — Intercept and modify the SDK’s requests and responses.
 - [SDKs, CLI, and libraries - Claude Platform Docs](Other/cli-sdks-libraries-overview.md) — Official tools for building with the Claude API: client SDKs, the ant CLI, the Terraform provider, and framework-specific libraries.
 - [Secure your Managed Agents deployment - Claude Platform Docs](Other/managed-agents-secure-deployment.md) — The settings that limit what your agents can reach and do, and that protect your Claude API credentials, most important first.
-- [Security model - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-security.md) — Shared responsibility model for self-hosted sandbox environments.
+- [Security model - Claude Platform Docs](Other/managed-agents-self-hosted-sandboxes-security.md) — 4.  Self-hosted sandboxes
 - [Security posture events reference - Claude Platform Docs](Other/manage-claude-compliance-security-posture-events-reference.md) — Look up the Activity Feed activities that record changes on the Security posture page: their fields and values, an example of each, and what the feed does not…
 - [Security posture in the Compliance API - Claude Platform Docs](Other/manage-claude-compliance-security-posture-overview.md) — Understand what the Compliance API exposes about the Security posture page (Security Center) in claude.ai and where to start.
 - [Security posture results reference - Claude Platform Docs](Other/manage-claude-compliance-security-posture-results-reference.md) — Look up the Compliance API endpoint that returns an organization’s current Security posture results: the request, the response fields, what each status means…
@@ -2383,10 +2405,11 @@
 - [Session threads - Claude Platform Docs](Other/managed-agents-session-threads.md) — 2.  Multiagent orchestration
 - [Session tracing](Other/managed-agents-observability.md) — Monitor and debug your sessions using the Console timeline and raw event views.
 - [Set up a customer's own bucket and key - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket-set-up.md) — 2.  Enterprise Frontier Safeguards
+- [Set up and publish your sign-in app - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-with-claude-setup.md) — 2.  Sign users in with Claude
 - [Set up CMEK on Claude Platform on AWS - Claude Platform Docs](Other/manage-claude-cmek-claude-platform-on-aws.md) — 2.  Encryption keys (CMEK)
-- [Set up CMEK with AWS KMS - Claude Platform Docs](Other/manage-claude-cmek-aws-kms.md) — Create an AWS KMS key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
-- [Set up CMEK with Azure Key Vault - Claude Platform Docs](Other/manage-claude-cmek-azure-key-vault.md) — Create an Azure Key Vault key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
-- [Set up CMEK with Google Cloud KMS - Claude Platform Docs](Other/manage-claude-cmek-google-cloud-kms.md) — Create a Google Cloud KMS key, give Anthropic access to it, and put it to use in Claude Platform, Claude Enterprise, or Claude Models on Google Cloud…
+- [Set up CMEK with AWS KMS - Claude Platform Docs](Other/manage-claude-cmek-aws-kms.md) — 2.  Encryption keys (CMEK)
+- [Set up CMEK with Azure Key Vault - Claude Platform Docs](Other/manage-claude-cmek-azure-key-vault.md) — 2.  Encryption keys (CMEK)
+- [Set up CMEK with Google Cloud KMS - Claude Platform Docs](Other/manage-claude-cmek-google-cloud-kms.md) — 2.  Encryption keys (CMEK)
 - [Set up customer-owned storage - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-external-storage.md) — 2.  Enterprise Frontier Safeguards
 - [Set up Enterprise Frontier Safeguards on Claude Models on Google Cloud (Anthropic managed) - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-claude-models-on-google-cloud.md) — 2.  Enterprise Frontier Safeguards
 - [Set up Enterprise Frontier Safeguards on Claude Platform - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-setup-console.md) — 2.  Enterprise Frontier Safeguards
@@ -2397,7 +2420,9 @@
 - [Set up the Compliance API - Claude Platform Docs](Other/manage-claude-compliance-api-access.md) — Enable the Compliance API for your organization, then create a Compliance Access Key (with scoped permissions) or an Admin API key, and learn which to use.
 - [Set up your app for Linked billing - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-set-up-your-app.md) — Register your product as an OAuth app in the Claude Console and give your back end an identity that can bill your customers with Linked billing.
 - [Set up your organization to offer Enterprise Frontier Safeguards - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-set-up.md) — 2.  Enterprise Frontier Safeguards
-- [Single sign-on - Claude Platform Docs](Other/managed-agents-self-hosted-configure.md) — Let people and services call your self-hosted Claude Managed Agents server with tokens from your identity provider.
+- [Sign-in connections - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-with-claude-connections.md) — 2.  Sign users in with Claude
+- [Sign-in scopes, tokens, and claims - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-with-claude-scopes-tokens-and-claims.md) — 2.  Sign users in with Claude
+- [Single sign-on - Claude Platform Docs](Other/managed-agents-self-hosted-configure.md) — 3.  Self-hosted Managed Agents
 - [Skills - Claude Platform Docs](Other/managed-agents-skills.md) — Attach pre-built or custom skills to an agent in Claude Managed Agents to give it reusable, filesystem-based expertise for domain-specific workflows.
 - [Skills | Claude Platform](Other/spending-rate-limits.md) — Create agents and applications with frontier Claude models and managed agent infrastructure.
 - [Special cases for self-hosted upgrades - Claude Platform Docs](Other/managed-agents-self-hosted-upgrade-special-cases.md) — Look up the extra upgrade work for particular Kubernetes, Docker Compose, database, sign-in, and network setups of self-hosted Claude Managed Agents.
@@ -2408,6 +2433,7 @@
 - [Subscribe to webhooks - Claude Platform Docs](Other/managed-agents-webhooks.md) — Get notified when major events occur without polling.
 - [Terraform provider - Claude Platform Docs](Other/cli-sdks-libraries-sdks-terraform.md) — Install the Anthropic Terraform provider, sign in, and apply a first configuration.
 - [Test and publish your app - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-test-and-publish.md) — Add test users, publish your Linked billing app so that any eligible customer can link it, and change the app once customers depend on it.
+- [Test and turn on sign-up from your connector - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-from-your-connector-test.md) — 2.  Sign users in with Claude
 - [Tools](Other/managed-agents-tool-use.md) — Configure tools available to your agent.
 - [Tools - Claude Platform Docs](Other/managed-agents-tools.md) — Configure tools available to your agent.
 - [Troubleshoot Claude API calls from limited sandboxes - Claude Platform Docs](Other/managed-agents-limited-sandbox-api-calls-troubleshooting.md) — 4.  Claude API restrictions
@@ -2418,32 +2444,33 @@
 - [Turn on risk detection for your agents - Claude Platform Docs](Other/managed-agents-self-hosted-risk-detection-setup.md) — 3.  Self-hosted Managed Agents
 - [TypeScript SDK - Claude Platform Docs](Other/cli-sdks-libraries-sdks-typescript.md) — Install and configure the Anthropic TypeScript SDK for Node.js, Deno, Bun, and browser environments
 - [Understanding your Claude API invoices | Claude Help Center](Other/understanding-your-claude-api-invoices.md) — This article explains the invoices and receipts you'll receive for Claude API and Console usage, where to find them, and how to read the line items on them.
-- [Upgrade self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-upgrade.md) — Upgrade a self-hosted Claude Managed Agents deployment on Kubernetes or Docker Compose, and roll back if the new release doesn’t work.
+- [Upgrade self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-upgrade.md) — 3.  Self-hosted Managed Agents
 - [Uploading" PDFs to Claude Via the API](Other/claude-cookbooks-misc-pdf-upload-summarization.md) — ::: {.cell .markdown id="pOwrbbrDBmn"}
 - [Usage & Cost Admin API Cookbook](Other/claude-cookbooks-observability-usage-cost-api.md) — ::: {#9610be80 .cell .markdown id="9610be80"}
 - [Usage and Cost Analytics API - Claude Platform Docs](Other/manage-claude-usage-cost-analytics-api.md) — Query token usage and cost for your Claude Console or Claude Enterprise organization by model, workspace, API key, actor, and more.
-- [Usage and Cost API - Claude Platform Docs](Other/manage-claude-usage-cost-api.md) — The legacy Admin API usage and cost report endpoints for Claude Console organizations. For new integrations, use the Usage and Cost Analytics API.
+- [Usage and Cost API (legacy) - Claude Platform Docs](Other/manage-claude-usage-cost-api.md) — 2.  Usage and Cost Analytics API
 - [Use a customer's own bucket and key - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-customer-bucket.md) — 2.  Enterprise Frontier Safeguards
 - [Use a customer-managed key - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md) — 2.  Encryption keys (CMEK)
 - [Use a separate credential for each customer - Claude Platform Docs](Other/manage-claude-oauth-apps-linked-billing-credential-for-each-customer.md) — Call Claude with each customer’s own OAuth access token, so that code you don’t fully control can bill only that customer.
 - [Use async tools safely - Claude Platform Docs](Other/managed-agents-async-tools-safety.md) — Keep a risky step from running before its approval in a session with async tools.
 - [Use one user profile for your whole application - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-platforms-whole-application.md) — 2.  Enterprise Frontier Safeguards
-- [Use the console on your server - Claude Platform Docs](Other/managed-agents-self-hosted-console.md) — Set up sign-in for the console on your self-hosted Claude Managed Agents server, then create agents and run sessions in a browser.
+- [Use the console on your server - Claude Platform Docs](Other/managed-agents-self-hosted-console.md) — 3.  Self-hosted Managed Agents
 - [Use the Cyber Verification Program with Enterprise Frontier Safeguards - Claude Platform Docs](Other/manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md) — Find where you can use the Cyber Verification Program with Enterprise Frontier Safeguards, and what it needs on your platform or with Legacy ZDR.
 - [Use user profiles on a cloud platform - Claude Platform Docs](Other/manage-claude-user-profiles-platforms.md) — Where to create user profiles, what to link first, and how to send a user profile ID on each cloud platform that offers Claude.
-- [Use WIF with AWS - Claude Platform Docs](Other/manage-claude-wif-providers-aws.md) — Authenticate AWS workloads on Lambda, EC2, ECS, or EKS to the Claude API with Workload Identity Federation and STS-issued identity tokens.
-- [Use WIF with GitHub Actions - Claude Platform Docs](Other/manage-claude-wif-providers-github-actions.md) — Authenticate GitHub Actions workflows to the Claude API with short-lived identity tokens instead of long-lived API keys.
-- [Use WIF with Google Cloud - Claude Platform Docs](Other/manage-claude-wif-providers-gcp.md) — Federate Google Cloud workloads (Cloud Run, Cloud Functions, App Engine, GCE, GKE) to the Claude API using Google-signed identity tokens instead of static API…
-- [Use WIF with Kubernetes - Claude Platform Docs](Other/manage-claude-wif-providers-kubernetes.md) — Authenticate to the Claude API from self-managed Kubernetes clusters using projected service account tokens.
-- [Use WIF with Microsoft Entra ID - Claude Platform Docs](Other/manage-claude-wif-providers-azure.md) — Federate Azure managed identities and Entra Workload Identity with the Claude API so your Azure workloads can call Claude without static API keys.
-- [Use WIF with Okta - Claude Platform Docs](Other/manage-claude-wif-providers-okta.md) — Federate Okta service application identities to the Claude API with Workload Identity Federation.
-- [Use WIF with SPIFFE - Claude Platform Docs](Other/manage-claude-wif-providers-spiffe.md) — Authenticate SPIFFE workloads to the Claude API using JWT-SVIDs from SPIRE or any other SPIFFE-conformant issuer.
+- [Use WIF with AWS - Claude Platform Docs](Other/manage-claude-wif-providers-aws.md) — 3.  Workload Identity Federation
+- [Use WIF with GitHub Actions - Claude Platform Docs](Other/manage-claude-wif-providers-github-actions.md) — 3.  Workload Identity Federation
+- [Use WIF with Google Cloud - Claude Platform Docs](Other/manage-claude-wif-providers-gcp.md) — 3.  Workload Identity Federation
+- [Use WIF with Kubernetes - Claude Platform Docs](Other/manage-claude-wif-providers-kubernetes.md) — 3.  Workload Identity Federation
+- [Use WIF with Microsoft Entra ID - Claude Platform Docs](Other/manage-claude-wif-providers-azure.md) — 3.  Workload Identity Federation
+- [Use WIF with Okta - Claude Platform Docs](Other/manage-claude-wif-providers-okta.md) — 3.  Workload Identity Federation
+- [Use WIF with SPIFFE - Claude Platform Docs](Other/manage-claude-wif-providers-spiffe.md) — 3.  Workload Identity Federation
 - [User management - Claude Platform Docs](Other/manage-claude-user-management.md) — Manage the people in your Claude Enterprise organization with the Admin API: list members and change roles, send and withdraw invites, manage groups, and read…
 - [User profiles - Claude Platform Docs](Other/manage-claude-user-profiles.md) — User profiles let Anthropic tell your customers’ traffic apart without requiring you to disclose identifying information. Then, a restriction or ban can apply…
 - [Using agent memory - Claude Platform Docs](Other/managed-agents-memory.md) — Give your agents persistent memory that survives across sessions using memory stores.
 - [Using the CLI - Claude Platform Docs](Other/cli-sdks-libraries-cli-using.md) — Command structure, output formats, GJSON transforms, request bodies, and debugging for the ant CLI.
 - [Using the Wolfram Alpha LLM API as a Tool with Claude](Other/claude-cookbooks-third-party-wolframalpha-using-llm-api.md) — In this recipe, we\'ll show you how to integrate the Wolfram Alpha LLM
 - [Verify Access Transparency events with the transparency log - Claude Platform Docs](Other/manage-claude-access-transparency-log.md) — Use signed checkpoints and Merkle proofs from the Compliance API to verify that no Access Transparency event was removed or altered after it was committed to…
+- [Verify ID token signatures - Claude Platform Docs](Other/manage-claude-oauth-apps-sign-in-with-claude-id-token-signatures.md) — 2.  Sign users in with Claude
 - [Web tools for self-hosted Claude Managed Agents - Claude Platform Docs](Other/managed-agents-self-hosted-web-tools.md) — Turn on web search and web fetch for your agents and limit which sites they can read.
 - [What CMEK covers on Claude Enterprise - Claude Platform Docs](Other/manage-claude-cmek-coverage-claude-enterprise.md) — 2.  Encryption keys (CMEK)
 - [What CMEK covers on Claude Platform - Claude Platform Docs](Other/manage-claude-cmek-coverage-claude-platform.md) — 2.  Encryption keys (CMEK)
@@ -2456,7 +2483,7 @@
 - [Where can I go for Claude API support and assistance? | Claude Help Center](Other/where-can-i-go-for-claude-api-support-and-assistance.md) — For our API users, we currently maintain three main resources:
 - [Where do I find Claude in Amazon Bedrock documentation? | Claude Help Center](Other/where-do-i-find-claude-in-amazon-bedrock-documentation.md) — Visit the Claude in Amazon Bedrock user guide.
 - [Where is the Claude API supported? | Claude Help Center](Other/where-is-the-claude-api-supported.md) — We support using the Claude API in a number of locations. Please check our website in the future for updates.
-- [WIF reference - Claude Platform Docs](Other/manage-claude-wif-reference.md) — Environment variables, validation rules, profile configuration, and error reference for Workload Identity Federation.
+- [WIF reference - Claude Platform Docs](Other/manage-claude-wif-reference.md) — 3.  Workload Identity Federation
 - [Workflow runs - Claude Platform Docs](Other/managed-agents-workflow-runs.md) — 2.  Multiagent orchestration
 - [Workload authorization grants - Claude Platform Docs](Other/managed-agents-self-hosted-workload-authorization-grants.md) — 3.  Self-hosted Managed Agents
 - [Workload authorization grants - Claude Platform Docs](Other/managed-agents-workload-authorization-grants.md) — Let an agent call an OAuth-protected MCP server as itself, with no secret for you to store.
@@ -2469,7 +2496,6 @@
 
 - [Define success criteria and build evaluations - Claude Platform Docs](Test-Evaluate/test-and-evaluate-develop-tests.md) — Define measurable success criteria for your LLM application and build evaluations to test it, from exact match checks to LLM-based grading.
 - [Define your success criteria - Claude API Docs](Test-Evaluate/test-and-evaluate-define-success.md) — Building a successful LLM-based application starts with clearly defining your success criteria. How will you know when your application is good enough to…
-- [Handle streaming refusals - Claude Platform Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-handle-streaming-refusals.md) — Detect and handle refusal stop reasons in streaming responses, and retry refused requests on a fallback model.
 - [Increase output consistency - Claude Platform Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-increase-consistency.md) — Make Claude’s outputs more consistent by specifying exact formats, prefilling responses, constraining with examples, and grounding answers in retrieval.
 - [Keep Claude in character with role prompting and prefilling - Claude API Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-keep-claude-in-character.md) — This guide provides actionable tips to keep Claude in character, even during long, complex interactions.
 - [Mitigate jailbreaks and prompt injections - Claude Platform Docs](Test-Evaluate/platform-claude-com-test-and-evaluate-strengthen-guardrails-mitigate-jailbreaks.md) — Defend your application against jailbreaks and prompt injection with input screening, hardened system prompts, and safe handling of untrusted tool content.
@@ -2477,4 +2503,5 @@
 - [Reduce hallucinations - Claude Platform Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md) — Minimize hallucinations in Claude’s outputs by allowing uncertainty, grounding responses in direct quotes, and verifying claims with citations.
 - [Reduce prompt leak - Claude Platform Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-prompt-leak.md) — Reduce the risk of prompt leaks by separating context from user queries, filtering Claude’s outputs, and auditing prompts, without degrading task performance.
 - [Reducing latency - Claude Platform Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-latency.md) — Reduce Claude’s response latency by choosing a faster model such as Claude Haiku 5.5, trimming prompt and output tokens, and streaming responses.
+- [Streaming refusals - Claude Platform Docs](Test-Evaluate/test-and-evaluate-strengthen-guardrails-handle-streaming-refusals.md) — 2.  Refusals and fallback
 - [Using the Evaluation Tool](Test-Evaluate/test-and-evaluate-eval-tool.md) — The Claude Console features an Evaluation tool that allows you to test your prompts under various scenarios.

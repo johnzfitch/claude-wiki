@@ -2,31 +2,35 @@
 title: "Parallel tool use - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:53Z"
+fetched_at: "2026-12-22T06:26:52Z"
 tags: ["api"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Parallel tool use
-
-Copy page
-
-
 
 Enable, format, and disable parallel tool calls, with message-history guidance and troubleshooting.
 
-Copy page
+One response, three calls
 
-
+weather
 
-Parallel tool use
+flights
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+hotels
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed AgentsBeta
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 By default, Claude may call multiple tools in a single response. This page covers how to run those calls, how to format the message history so parallelism keeps working, and how to disable parallel tool use when you need to. For the single-call flow, see [Handle tool calls](agents-and-tools-tool-use-handle-tool-calls.md).
 
@@ -79,6 +83,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -129,7 +137,7 @@ messages = [
 # Make initial request
 print("Requesting parallel tool calls...")
 response = client.messages.create(
-    model="claude-opus-5-5", max_tokens=1024, messages=messages, tools=tools
+    model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools
 )
 
 # Check for parallel tool calls
@@ -172,7 +180,7 @@ messages.extend(
 # Get final response
 print("\nGetting final response...")
 final_response = client.messages.create(
-    model="claude-opus-5-5", max_tokens=1024, messages=messages, tools=tools
+    model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools
 )
 
 final_text = next(
@@ -262,6 +270,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -270,7 +282,7 @@ Python
 client = Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -301,7 +313,9 @@ print(response.content)
 
 ### Exactly one tool call
 
-When the `tool_choice` type is `any` or `tool`, setting `disable_parallel_tool_use: true` means Claude calls exactly one tool. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5 don’t support these `tool_choice` types (see [Forcing tool use](agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use)). The following example uses `any`. The same field works with `tool`:
+When the `tool_choice` type is `any` or `tool`, setting `disable_parallel_tool_use` to `true` means Claude calls exactly one tool. [Models without forced tool use](agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use) return a 400 error for these types. On those models, allow [at most one tool call](#at-most-one-tool-call) instead.
+
+The following example uses `any` on Claude Opus 5, which supports forced tool use:
 
 cURL
 
@@ -320,6 +334,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -418,6 +436,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -463,67 +485,66 @@ Specify tool schemas, write effective descriptions, and control when Claude call
 
 ## Availability
 
-Parallel tool use
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents Beta
+- Messages API
+- Managed AgentsBeta
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents Beta
+- Messages API
+- Managed AgentsBeta
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents Beta
+- Messages API
+- Managed AgentsBeta
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousHandle tool calls](agents-and-tools-tool-use-handle-tool-calls.md)[NextAsync tools](agents-and-tools-tool-use-async-tools.md)

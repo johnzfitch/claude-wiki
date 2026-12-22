@@ -2,8 +2,8 @@
 title: "Tools reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/tools-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:28Z"
-last_modified: "Fri, 18 Dec 2026 05:38:18 GMT"
+fetched_at: "2026-12-22T06:27:42Z"
+last_modified: "Tue, 22 Dec 2026 06:17:06 GMT"
 tags: ["agents", "claude-code", "git", "hooks", "search"]
 ---
 
@@ -25,6 +25,7 @@ Back to top
   - [Raise the time limit for background commands](#raise-the-time-limit-for-background-commands)
   - [Foreground commands that move to the background](#foreground-commands-that-move-to-the-background)
   - [Memory limit on Linux and WSL](#memory-limit-on-linux-and-wsl)
+  - [Read-only commands on Windows](#read-only-commands-on-windows)
 - [Edit tool behavior](#edit-tool-behavior)
   - [Protect read-only files in Perforce](#protect-read-only-files-in-perforce)
   - [Non-UTF-8 files](#non-utf-8-files)
@@ -103,6 +104,7 @@ Claude Code has access to a set of built-in tools that help it understand and mo
 | `Glob` | Finds files based on pattern matching. Absent by default on macOS, Linux, and WSL. See [Glob tool behavior](#glob-tool-behavior) |
 | `Grep` | Searches for patterns in file contents. Absent by default on macOS, Linux, and WSL. See [Grep tool behavior](#grep-tool-behavior) |
 | `ListAgents` | Lists the agents and sessions Claude can message with `SendMessage`. Backs the `/list-agents` command. See [which sessions Claude can reach](cross-session-messaging.md#see-which-sessions-claude-can-reach). Appears only in sessions where [cross-session messaging is enabled](cross-session-messaging.md#availability) |
+| `ListConnectors` | Lists installed [claude.ai connectors](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai). [Cloud sessions](claude-code-on-the-web.md) only |
 | `ListMcpResourcesTool` | Lists resources exposed by connected [MCP servers](../06-MCP-Tools/General/mcp.md). Excludes [MCP Apps UI resources](../06-MCP-Tools/General/mcp.md#reference-mcp-resources), which are pages for a host application to render |
 | `ListPlugins` | Lists the [plugins enabled for your claude.ai account](../08-Plugins-Skills/plugins-loading.md#synced-plugins). Requires a [cloud session](claude-code-on-the-web.md) or the [desktop app](../16-Mobile-Desktop/desktop.md). Not available on [third-party providers](third-party-integrations.md) |
 | `ListSkills` | Lists the [skills enabled for your claude.ai account](../08-Plugins-Skills/skills.md#how-synced-skills-behave). Available in the same sessions as `ListPlugins` |
@@ -115,10 +117,12 @@ Claude Code has access to a set of built-in tools that help it understand and mo
 | `PushNotification` | Sends a desktop notification from a local session, and a phone push with [Remote Control](remote-control.md) or in a [cloud session](claude-code-on-the-web.md). Push delivery runs through Anthropic-hosted infrastructure, which is not accessible from Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry |
 | `Read` | Reads the contents of files. In Manual mode, asks before reading most files outside your [working directories](permissions.md#working-directories). See [Read tool behavior](#read-tool-behavior) |
 | `ReadMcpResourceTool` | Reads a specific MCP resource by URI |
+| `ReadNotifications` | Reads [MCP events](../06-MCP-Tools/General/mcp.md#mcp-events) and the notifications queued for a [cloud](claude-code-on-the-web.md) or [Remote Control](remote-control.md) session |
 | `RemoteTrigger` | Creates, updates, runs, and lists [cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md), formerly routines, on claude.ai. Backs the `/schedule` command. Creating, changing, or running a task needs permission on Claude Code v2.1.317 or later. The [`RemoteTrigger` input reference](../05-Agent-SDK/agent-sdk-typescript.md#remotetrigger) documents its actions and the organization policies that remove the tool. Requires a Pro, Max, Ultra, Team, or Enterprise plan. Not available on Amazon Bedrock, Claude Platform on AWS, Google Cloud’s Agent Platform, or Microsoft Foundry |
 | `REPL` | Runs the JavaScript that Claude writes in [Code Mode](code-mode.md). Available only when Code Mode is on. For how Claude Code checks the tool calls in that code, see [Permission checks](code-mode.md#permission-checks) |
 | `ReportFindings` | Reports code-review findings as a structured list, with a file, summary, and failure scenario per finding, so Claude Code can render them. Claude calls it when active code-review instructions tell it to. Claude can also give a finding an optional `category` slug, such as `correctness` or `test-coverage` |
 | `ScheduleWakeup` | Reschedules the next iteration of a [self-paced `/loop`](scheduled-tasks.md#let-claude-choose-the-interval). Claude calls this at the end of each iteration to pick when the next one runs, between one minute and one hour out. To end the loop instead, Claude calls it with `stop: true`, which cancels the pending wakeup. The pending wakeup appears in `session_crons` in [Stop hook input](../07-Hooks/hooks.md#stop-input) |
+| `SearchMcpRegistry` | Searches for claude.ai connectors by keyword. Cloud sessions only |
 | `SearchPlugins` | Searches your claude.ai plugin catalog. Available in the same sessions as `ListPlugins` |
 | `SearchSkills` | Searches claude.ai skills. Available in the same sessions as `ListPlugins` |
 | `SendFeedback` | Removed on December 7, 2026. Previously drafted feedback reports for you to review and send. See [SendFeedback tool behavior](#sendfeedback-tool-behavior) |
@@ -127,6 +131,7 @@ Claude Code has access to a set of built-in tools that help it understand and mo
 | `ShareOnboardingGuide` | Uploads `ONBOARDING.md` and returns a share link teammates can open in Claude Code. Called from `/team-onboarding` after the guide is written. Available to claude.ai subscribers on Team and Enterprise plans |
 | `Skill` | Executes a [skill](../08-Plugins-Skills/skills.md#control-who-invokes-a-skill). Can ask for your approval before running a skill that sets `allowed-tools`, `disallowed-tools`, or `hooks`, or a [skill from an MCP server](../06-MCP-Tools/General/mcp.md#approvals-for-mcp-skills) |
 | `SubagentHandback` | Delivers a subagent’s final report to whichever conversation receives that subagent’s result. Provided only in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode), to most subagents other than [forks](../09-Agents-Patterns/sub-agents.md#fork-the-current-conversation). The classifier reviews the report before it’s delivered. Requires Claude Code v2.1.271 or later |
+| `SuggestConnectors` | Suggests connectors from `SearchMcpRegistry` results. Cloud sessions only |
 | `SuggestPluginInstall` | Shows a [card of suggested plugins](claude-code-on-the-web.md#plugin-suggestions-in-the-conversation) you can add. Available in the same sessions as `ListPlugins` |
 | `SuggestSkills` | Shows a card of claude.ai skills you can add. Available in the same sessions as `ListPlugins` |
 | `TaskCreate` | Creates a new task in the task list. Provided by default only on the models listed under [Task tool availability](#task-tool-availability), and on other models when you opt in |
@@ -200,7 +205,12 @@ A question Claude asks in a [background session](../09-Agents-Patterns/agent-vie
 
 ## [](#bash-tool-behavior)Bash tool behavior
 
-The Bash tool runs each command in a separate process.
+The Bash tool lets Claude run shell commands, such as builds, tests, and `git` commands. Separate commands don’t share a shell process, so only [some state persists between them](#what-persists-between-commands). You can change the limits on commands and how they run:
+
+- If a command times out or its output is cut off, check the [timeout and output limits](#timeout-and-output-limits)
+- For a long-running process such as a dev server, Claude can start a [background command](#background-commands)
+- To cap the memory that commands can use, set a [memory limit on Linux and WSL](#memory-limit-on-linux-and-wsl)
+- If you audit the processes that Claude Code starts, see how it runs [read-only commands on Windows](#read-only-commands-on-windows)
 
 ### [](#what-persists-between-commands)What persists between commands
 
@@ -290,6 +300,10 @@ Whatever you list, these rules apply:
 - **Variable unset**: Claude Code takes the set of other capped kinds from configuration Anthropic delivers from the server, and that set can change over time, so set the variable when you need a set that doesn’t change
 - **Permission-gating hooks**: even with every kind capped, Claude Code excludes from the cap a hook that can block or change the outcome of an action, and any MCP server that such a hook calls, so the kernel killing a permission-gating hook can’t allow the action it was blocking
 
+### [](#read-only-commands-on-windows)Read-only commands on Windows
+
+On Windows, some read-only Bash commands, such as `cat notes.txt | grep TODO`, can run inside Claude Code without starting the programs they name. If your security or audit tools need these commands to run in [Git Bash](../01-Getting-Started/setup.md#set-up-on-windows), set the [`CLAUDE_CODE_DISABLE_IN_PROCESS_SHELL_READS`](env-vars.md#variables) environment variable to `1`.
+
 ## [](#edit-tool-behavior)Edit tool behavior
 
 The Edit tool performs exact string replacement. It takes an `old_string` and a `new_string` and replaces the first with the second. These checks must pass for an edit to apply. Before any of them, a path matched by a [`Read` deny rule](permissions.md#tool-specific-permission-rules) is refused, including creating a new file there.
@@ -331,7 +345,7 @@ General frustration, profanity, or a task going badly don’t qualify, and neith
 
 The EnterWorktree tool creates an isolated [git worktree](worktrees.md) and switches into it. Given a `path`, it switches into an existing worktree instead of creating a new one.
 
-- **Which worktrees `path` can name**: on first entry the target may be a worktree of the current repository. In a repository that holds other repositories, it may also be a worktree of a repository nested inside it.
+- **Which worktrees `path` can name**: on first entry the target may be a worktree of the current repository. In a repository that contains other repositories, it may also be a worktree of a repository nested inside it. On v2.1.352 or later, a [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) can refuse a nested repository.
 - **Paths outside `.claude/worktrees/`**: Claude Code asks for your approval before Claude enters a worktree there, since the session’s working directory and write access move to that location.
 - **From inside a worktree**: from within a worktree session, only the `path` form is available and the target must be under `.claude/worktrees/` of the session’s repository. The same holds for a subagent with a pinned working directory, such as [`isolation: worktree`](../09-Agents-Patterns/sub-agents.md#supported-frontmatter-fields).
 - **When the tool is missing**: once [`permissions.blockWritesOutsideWorkingDirectories`](settings-reference.md#permissions-blockwritesoutsideworkingdirectories) is on, Claude Code removes `EnterWorktree` and `ExitWorktree` or refuses calls to them. To keep working in worktrees, see [Claude has no `EnterWorktree` tool](worktrees.md#claude-has-no-enterworktree-tool).
@@ -598,8 +612,8 @@ The following table has fixes for a fetch that’s blocked or denied, and for a 
 | A fetch fails for a domain you allowed | The URL also has to pass the [WebFetch domain safety check](../13-Enterprise-Admin/data-usage.md#webfetch-domain-safety-check), unless you turn the check off with [`skipWebFetchPreflight`](settings-reference.md#skipwebfetchpreflight). See [WebFetch domain safety check failed](errors.md#webfetch-domain-safety-check-failed). |
 | In auto mode, a fetch is blocked and you see no prompt | Add an allow rule for the domain. If the classifier blocked the fetch, you can also open `/permissions` in the terminal and [approve the fetch](auto-mode-config.md#review-denials) under the **Recently blocked** tab so Claude can retry. |
 | In `claude -p` or the Agent SDK, a fetch is denied | These runs [start in Manual mode](permission-modes.md#which-mode-a-non-interactive-run-starts-in), and a call that needs approval is denied. Add an allow rule or start in auto mode. |
-| A rule in your own settings file has no effect | If your organization sets [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly), Claude Code ignores the rule. Ask your administrator to add it to managed settings. |
-| Prompts continue after you add the domain to the sandbox’s [`allowedDomains`](settings-reference.md#sandbox-network-alloweddomains) | WebFetch doesn’t read that list, so add a WebFetch allow rule |
+| A rule in your own settings file has no effect | If your organization sets [`allowManagedPermissionRulesOnly`](settings-reference.md#allowmanagedpermissionrulesonly), Claude Code ignores the rule for `WebFetch` calls. Ask your administrator to add it to managed settings. |
+| Permission prompts continue after you add the domain to the sandbox’s [`allowedDomains`](settings-reference.md#sandbox-network-alloweddomains) | That list doesn’t approve fetches, so add a WebFetch allow rule |
 | No prompt for a domain you didn’t allow | Claude Code skips the prompt for a built-in set of preapproved documentation domains, and in `auto` and `bypassPermissions` modes. To require the prompt anyway, add an `ask` rule for the domain. Sandboxed Bash commands don’t inherit the preapproved set. |
 | A claude.ai artifact link brings another prompt | See [Read an artifact shared with you](artifacts.md#read-an-artifact-shared-with-you) |
 
@@ -685,7 +699,7 @@ WebFetch sets a `User-Agent` header beginning with `Claude-User`, and an `Accept
 
 WebSearch runs a query against Anthropic’s [web search](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-search-tool.md) backend and returns result titles and URLs. It doesn’t fetch the result pages. To read a page Claude finds in search results, it follows up with [WebFetch](#webfetch-tool-behavior). The tool may issue up to eight backend searches per call. Claude can scope results with `allowed_domains` to include only certain hosts, or `blocked_domains` to exclude them. The two lists can’t be combined in a single call. When the search request hits an overloaded API, Claude Code retries it with backoff; a call that still fails returns an error result. WebSearch permission rules take no specifier. A bare `WebSearch` entry in `allow` or `deny` is the only form. The search backend is not configurable. To search with a different provider, add an [MCP server](../06-MCP-Tools/General/mcp.md) that exposes a search tool.
 
-WebSearch is available on the Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md), and Microsoft Foundry. On Google Cloud’s Agent Platform it works with Opus 4, Sonnet 4, Haiku 4.5, and later models. Amazon Bedrock doesn’t expose the server-side web search tool.
+WebSearch is available on the Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md), and Microsoft Foundry. On Google Cloud’s Agent Platform it works with Opus 4, Sonnet 4, Haiku 4.5, and later models. WebSearch isn’t available on Amazon Bedrock.
 
 ### [](#session-search-limit)Session search limit
 

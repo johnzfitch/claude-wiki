@@ -2,8 +2,7 @@
 title: "Claude Science (beta) | Claude by Anthropic"
 source_url: "https://www.claude.com/product/claude-science"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:29:05Z"
-last_modified: "Mon, 21 Dec 2026 06:17:48 GMT"
+fetched_at: "2026-12-22T06:29:35Z"
 tags: ["claude-ai", "search"]
 ---
 
@@ -185,7 +184,7 @@ Prasad Shirvalkar, Associate Professor of Neurosurgery and Anesthesiology, UCSF
 
 Connectors bring your internal APIs, ELNs, and bespoke pipelines into the workflow, so Claude works with the tools your lab already runs.
 
-[Explore connectors](../14-Connectors/connectors.md)
+[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
 
 ## Claude Science resources
 

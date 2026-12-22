@@ -2,21 +2,23 @@
 title: "Reducing latency - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-14T06:31:09Z"
+fetched_at: "2026-12-22T06:28:35Z"
 tags: ["api"]
 ---
 
 # Reducing latency
 
-Copy page
-
-
-
 Reduce Claude’s response latency by choosing a faster model such as Claude Haiku 5.5, trimming prompt and output tokens, and streaming responses.
 
-Copy page
+Seconds per taskQuality held
 
-
+Before
+
+Prefetch
+
+Shorter
+
+Faster
 
 Latency refers to the time it takes for the model to process a prompt and generate an output. Latency can be influenced by various factors, such as the size of the model, the complexity of the prompt, and the underlying infrastructure supporting the model and point of interaction.
 
@@ -62,6 +64,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -138,3 +144,5 @@ Stream Messages API responses incrementally with server-sent events, including t
 [Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md)
 
 Run `/claude-api latency-optimize` in Claude Code to measure where your application waits for the Claude API, and to test changes that shorten the wait without lowering output quality.
+
+[PreviousOptimizing for cost and intelligence](../../20-Models/about-claude-models-optimizing-for-cost-and-intelligence.md)[NextReduce hallucinations](test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md)

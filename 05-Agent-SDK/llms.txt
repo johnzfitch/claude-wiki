@@ -2765,7 +2765,7 @@ The lead example under [Implement checkpointing](#implement-checkpointing) also 
 
 Capture checkpoint UUID and session ID
 
-With the `replay-user-messages` option set, the user message for each prompt that starts a turn has a UUID that serves as a checkpoint. User messages that carry tool results have a UUID too, but it isn’t a checkpoint.For most use cases, capture the first user message UUID (`message.uuid`); rewinding to it restores the tracked files to their original state. To store multiple checkpoints and rewind to intermediate states, see [Multiple restore points](#multiple-restore-points).Capturing the session ID (`message.session_id`) is optional; you only need it if you want to rewind later, after the stream completes. If you’re calling `rewindFiles()` immediately while still processing messages (as the example in [Checkpoint before risky operations](#checkpoint-before-risky-operations) does), you can skip capturing the session ID.
+With the `replay-user-messages` option set, each [replayed prompt](agent-sdk-typescript.md#sdkusermessagereplay) that your app sends to start a turn has a UUID that serves as a checkpoint. User messages that carry tool results have a UUID too, but it isn’t a checkpoint.For most use cases, capture the first user message UUID (`message.uuid`); rewinding to it restores the tracked files to their original state. To store multiple checkpoints and rewind to intermediate states, see [Multiple restore points](#multiple-restore-points).Capturing the session ID (`message.session_id`) is optional; you only need it if you want to rewind later, after the stream completes. If you’re calling `rewindFiles()` immediately while still processing messages (as the example in [Checkpoint before risky operations](#checkpoint-before-risky-operations) does), you can skip capturing the session ID.
 
 3
 
@@ -3593,9 +3593,9 @@ Use the `matcher` pattern to target specific tools whenever possible. With a `'B
 
 Every hook callback receives three arguments:
 
-- **Input data:** a typed object containing event details. Each hook type has its own input shape. For example, `PreToolUseHookInput` includes `tool_name` and `tool_input`, while `NotificationHookInput` includes `message`. See the full type definitions in the [TypeScript](agent-sdk-typescript.md#hookinput) and [Python](agent-sdk-python.md#hookinput) SDK references.
+- **Input data:** a typed object containing event details, such as the tool’s name and input for a `PreToolUse` hook. See the type definitions in the [TypeScript](agent-sdk-typescript.md#hookinput) and [Python](agent-sdk-python.md#hookinput) SDK references.
   - All hook inputs share `session_id`, `cwd`, and `hook_event_name`.
-  - `agent_id` and `agent_type` are populated when the hook fires inside a subagent. In TypeScript, these are on the base hook input and available to all hook types. In Python, they are optional fields on `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, and `PermissionRequest`, and required fields on `SubagentStart` and `SubagentStop`.
+  - Hooks on tool calls also receive `agent_id` and `agent_type` when they fire inside a subagent.
 - **Tool use ID** (`str | None` / `string | undefined`): correlates `PreToolUse` and `PostToolUse` events for the same tool call.
 - **Context:** in TypeScript, contains a `signal` property (`AbortSignal`) for cancellation. In Python, this argument is reserved for future use.
 
@@ -3745,9 +3745,9 @@ const redirectToSandbox: HookCallback = async (input, toolUseID, { signal }) => 
 };
 ```
 
-Pair `updatedInput` with `permissionDecision: 'allow'` to auto-approve the modified input, or `permissionDecision: 'ask'` to show it to the user. If you omit `permissionDecision`, the modified input still applies and flows through the normal permission evaluation. With `'defer'`, `updatedInput` is ignored. Always return a new object rather than mutating the original `tool_input`.
+To show the modified input to the user, pair `updatedInput` with `permissionDecision: 'ask'`. If you omit `permissionDecision`, the modified input still applies and flows through the normal permission evaluation.To change the plan in an `ExitPlanMode` call whose input has a `planFilePath` field, [write that file](../07-Hooks/hooks.md#exitplanmode).
 
-To confirm the redirect, set the prefix to a path you can write to, such as `./sandbox` or `/tmp/sandbox` (macOS doesn’t allow creating a root-level `/sandbox` directory), then ask the agent to write a file: the Write tool’s result in the message stream names the path with your sandbox prefix rather than the one Claude requested.
+To confirm the redirect, replace the `/sandbox` prefix with a path you can write to, such as `/tmp/sandbox`. Then ask the agent to write a file. The Write tool’s result in the message stream names the path with your sandbox prefix.
 
 ### [](#add-context-and-block-a-tool)Add context and block a tool
 
@@ -3805,7 +3805,7 @@ To confirm the block, register the callback under `PreToolUse` with a `Write|Edi
 
 ### [](#auto-approve-specific-tools)Auto-approve specific tools
 
-By default, the agent may prompt for permission before using certain tools. This example auto-approves read-only filesystem tools (Read, Glob, Grep) by returning `permissionDecision: 'allow'`, letting them run without user confirmation, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths), while leaving all other tools subject to normal permission checks:
+This example returns `permissionDecision: 'allow'` so the Read, Glob, and Grep tools run without user confirmation, apart from reads from [network paths](../02-Claude-Code-CLI/permissions.md#network-paths). It leaves other tools to normal permission checks:
 
 Python
 
@@ -3849,7 +3849,7 @@ const autoApproveReadOnly: HookCallback = async (input, toolUseID, { signal }) =
 
 ### [](#register-multiple-hooks)Register multiple hooks
 
-When an event fires, the matching hooks run in parallel. For permission decisions, the most restrictive result applies. One hook’s `deny` blocks the tool call. Because completion order is non-deterministic, write each hook to act independently rather than relying on another hook having run first. The example below registers three independent checks, each with an [omitted matcher](../07-Hooks/hooks.md#matcher-patterns). The hook names in it, such as `audit_logger` in Python or `auditLogger` in TypeScript, stand in for callbacks you define:
+When an event fires, the matching hooks run in parallel and can finish in any order, so write each hook to act independently. For permission decisions, the [most restrictive result](../07-Hooks/hooks.md#pretooluse-decision-control) applies. The example below registers three independent checks, each with an [omitted matcher](../07-Hooks/hooks.md#matcher-patterns). The hook names in it, such as `audit_logger` in Python or `auditLogger` in TypeScript, stand in for callbacks you define:
 
 Python
 
@@ -4173,11 +4173,11 @@ When a `Notification` event fires, the hook posts the notification’s `message`
 
 ### [](#hook-not-firing)Hook not firing
 
+If your callback doesn’t run, check the event name, the matcher, and the turn limit:
+
 - Verify the hook event name is correct and case-sensitive (`PreToolUse`, not `preToolUse`)
-- Check that your matcher pattern matches the tool name exactly
-- Ensure the hook is under the correct event type in `options.hooks`
-- For non-tool hooks that support matchers, like `Notification` and `SubagentStop`, matchers match against different fields, and `Stop` ignores matchers entirely (see [matcher patterns](../07-Hooks/hooks.md#matcher-patterns))
-- Hooks may not fire when the agent hits the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit
+- Check your matcher against the [value the event filters on](../07-Hooks/hooks.md#matcher-patterns), such as the tool name for `PreToolUse` or the agent type for `SubagentStop`
+- Check whether the agent hit the [`max_turns`](agent-sdk-python.md#claudeagentoptions) limit, because hooks may not fire then
 
 ### [](#matcher-not-filtering-as-expected)Matcher not filtering as expected
 
@@ -4211,8 +4211,9 @@ The first time a `Stop` or `SessionStart` callback times out in the main session
 
 ### [](#tool-blocked-unexpectedly)Tool blocked unexpectedly
 
-- Check all `PreToolUse` hooks for `permissionDecision: 'deny'` returns
-- Add logging to your hooks to see what `permissionDecisionReason` they’re returning
+If a tool call is blocked and you don’t know why, check what your hooks return and match:
+
+- Log the permission decision and reason that each `PreToolUse` hook returns, and look for `'deny'`
 - Verify matcher patterns aren’t too broad: an empty matcher matches all tools
 - If the tool result says a hook `returned updatedInput that failed schema validation` or `returned updatedInput that the tool refused`, fix that hook’s `updatedInput`. Include the unchanged `tool_input` fields, as in [Modify tool input](#modify-tool-input), because `updatedInput` replaces the whole input.
 
@@ -4725,7 +4726,7 @@ This page covers MCP configuration for the Agent SDK. To add MCP servers to the 
 
 ## [](#quickstart)Quickstart
 
-This example connects to the [Claude Code documentation](../02-Claude-Code-CLI/code-home.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
+This example connects to the [Claude Code documentation](../01-Getting-Started/overview.md) MCP server using [HTTP transport](#http%2Fsse-servers) and uses [`allowedTools`](#allow-mcp-tools) with a wildcard to permit all tools from the server.
 
 TypeScript
 
@@ -6769,7 +6770,7 @@ The Agent SDK, the CLI, the Client SDK, and Managed Agents differ in who runs th
 | You want to | Use | What you get |
 |----|----|----|
 | Embed Claude Code’s agent in your own Python or TypeScript application, in a process you operate | **Agent SDK** | A library that runs the Claude Code binary, with Claude Code’s [capabilities](#capabilities), such as built-in tools, permissions, sessions, and hooks. |
-| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../02-Claude-Code-CLI/code-home.md) | The terminal interface, built for daily interactive use. |
+| Do interactive development or run one-off tasks from a terminal | [**Claude Code CLI**](../01-Getting-Started/overview.md) | The terminal interface, built for daily interactive use. |
 | Call the Claude API directly from your own code | [**Client SDK**](../04-API-Reference/Other/cli-sdks-libraries-overview.md) | Direct access to the Claude API from any of the client SDK languages. You write the tool loop yourself, or let the client SDK’s beta [tool runner](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-runner.md) drive it. |
 | Have Anthropic host the agent, configured through the Claude API | [**Managed Agents**](../04-API-Reference/Other/managed-agents-overview.md) | A hosted agent harness that runs the agent loop, with sessions in an Anthropic-managed cloud sandbox or a [self-hosted sandbox](../04-API-Reference/Other/managed-agents-self-hosted-sandboxes.md) on your own infrastructure. Use it from the [SDK for your language](../04-API-Reference/Other/managed-agents-quickstart.md#install-the-sdk), the `ant` CLI, or the REST API. |
 
@@ -9197,9 +9198,10 @@ Literal type for SDK beta features.
 SdkBeta = Literal["context-1m-2025-08-07"]
 ```
 
-Use with the `betas` field in `ClaudeAgentOptions` to enable beta features.
+Use with the `betas` field in `ClaudeAgentOptions` to enable beta features. To run a session with a [1M-token context window](../02-Claude-Code-CLI/model-config.md#extended-context), set the `model` field to one of the following:
 
-On the Claude API, the `context-1m-2025-08-07` beta is retired for Claude Sonnet 4.5 and Claude Sonnet 4. If you still pass it with either model, requests that exceed the standard 200K-token context window return an error, so remove it from `betas`. To run a session with a 1M-token context window, set `model` to a model that [runs with the 1M window by default](../02-Claude-Code-CLI/model-config.md#extended-context), such as `claude-sonnet-5-5` or `claude-opus-5-5`. For a model that reaches 1M only through its `[1m]` variant, append the suffix to the model ID, as in `claude-opus-4-6[1m]`.
+- A model that has that window by default, such as `claude-opus-5-5`. Its sessions [compact near 400K tokens](../02-Claude-Code-CLI/model-config.md#compaction-near-400k-on-a-1m-model) by default
+- The `[1m]` variant of a model that has one, such as `claude-opus-4-6[1m]`
 
 ### [](#mcpsdkserverconfig)`McpSdkServerConfig`
 
@@ -10741,6 +10743,7 @@ The output takes one of the following shapes depending on what Claude read. Chec
     "truncated": bool,  # Whether the results were truncated at the 100-file limit
     "totalMatches": int | None,  # Optional total number of matching files before truncation; a lower bound when countIsComplete is False
     "countIsComplete": bool | None,  # Optional; whether totalMatches is exact
+    "stoppedByMessage": bool | None,  # True when a message sent to Claude stopped the search; requires Claude Code v2.1.354 or later
 }
 ```
 
@@ -10784,7 +10787,8 @@ The output takes one of the following shapes depending on what Claude read. Chec
     "totalLines": int | None,  # Optional total before head_limit and offset, in content mode
     "appliedLimit": int | None,  # Present when head_limit truncated the result
     "appliedOffset": int | None,  # Present when an offset was applied
-    "timedOut": bool | None,  # True when the search ran out of time, so results may be incomplete
+    "timedOut": bool | None,  # When True, the search stopped early, so results may be incomplete
+    "stoppedByMessage": bool | None,  # True when a message sent to Claude stopped the search; requires Claude Code v2.1.354 or later
 }
 ```
 
@@ -16088,7 +16092,7 @@ Claude decides on its own when to spawn a subagent and how many to spawn. Each s
 | Limit | Set it with | Default | What Claude Code does at the limit |
 |:---|:---|:---|:---|
 | Depth | [`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH`](../02-Claude-Code-CLI/env-vars.md) | `3` layers of subagents below your main agent. `1` stops your subagents from spawning any of their own | Leaves a subagent at the bottom layer unable to spawn, so it does its delegated work itself. See [nested subagents](../09-Agents-Patterns/sub-agents.md#let-subagents-spawn-their-own-subagents) |
-| Concurrency | [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) | At least `20` subagents running at once, counting every subagent Claude spawns with the Agent tool | Refuses to spawn another subagent, returning `Concurrent subagent limit reached`, until the running count drops below the limit. Sessions with [ultracode](../02-Claude-Code-CLI/model-config.md#adjust-effort-level) active are exempt. See the [concurrent subagent limit](../09-Agents-Patterns/sub-agents.md#concurrent-subagent-limit) |
+| Concurrency | [`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`](../02-Claude-Code-CLI/env-vars.md) | Up to `64` subagents at once | Refuses to spawn another subagent, returning `Concurrent subagent limit reached`. See [defaults and exceptions](../09-Agents-Patterns/sub-agents.md#concurrent-subagent-limit) |
 | Spend | `maxBudgetUsd` in TypeScript, `max_budget_usd` in Python | No limit. Counts the call’s own spend, subagent requests included | Refuses to spawn more subagents, returning `Budget limit reached`, and stops background subagents that are still running. A turn that reaches the cap ends with the `error_max_budget_usd` result subtype. For how the caps behave across a session, see [turns and budget](agent-sdk-agent-loop.md#turns-and-budget) |
 
 The two SDKs treat the `env` option differently: the TypeScript SDK replaces the subprocess environment with it, so spread `process.env` into it to keep variables like `PATH`, while the Python SDK merges it into the inherited environment. This example turns nesting off, allows at most five subagents at a time, and stops the query once the estimated spend reaches \$5:
@@ -16639,19 +16643,13 @@ Tool search enables your agent to work with hundreds or thousands of tools by dy
 - **Context efficiency:** Tool definitions can consume large portions of the context window (50 tools can use 10-20K tokens), leaving less room for actual work.
 - **Tool selection accuracy:** Tool selection accuracy degrades with more than 30-50 tools loaded at once.
 
-
-[​](#how-tool-search-works)
-
-How tool search works
+## [](#how-tool-search-works)How tool search works
 
 Tool search is on by default, with the exceptions listed in [Configure tool search](#configure-tool-search). When it is active, tool definitions are withheld from the context window. The agent receives a summary of available tools and searches for relevant ones when the task requires a capability not already loaded. Up to five of the most relevant tools are loaded into context by default, where they stay available for subsequent turns until the SDK compacts the messages where the agent discovered them. After that compaction, the agent searches for those tools again when it next needs them. Tool search adds one extra round-trip each time Claude searches for tools, but for large tool sets this is offset by smaller context on every turn. With fewer than ~10 tools whose definitions fit comfortably in the context window, loading everything upfront is typically faster. For details on the underlying API mechanism, see [Tool search in the API](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md).
 
 Tool search isn’t supported on Microsoft Foundry [deployments hosted on Azure](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options), which reject it server-side: the SDK detects the rejection and loads tool definitions upfront for that deployment instead. [`ENABLE_TOOL_SEARCH`](#configure-tool-search) can’t override this, since the rejection comes from the deployment itself.
 
-
-[​](#configure-tool-search)
-
-Configure tool search
+## [](#configure-tool-search)Configure tool search
 
 Tool search is on by default. For models on the SDK’s unsupported-model list, the SDK loads tool definitions upfront instead, and no `ENABLE_TOOL_SEARCH` value overrides that. On Google Cloud’s Agent Platform, the SDK decides by model generation:
 
@@ -16672,7 +16670,7 @@ You control whether and when tool definitions are deferred with the `ENABLE_TOOL
 | `auto:N` | Same as `auto` with a custom percentage. `auto:5` activates when those definitions reach 5% of the context window. Lower values activate sooner. |
 | `false` | Tool search is off. All tool definitions are loaded into context on every turn. |
 
-Setting [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](../02-Claude-Code-CLI/env-vars.md) keeps tool search off. You can’t override it by setting `ENABLE_TOOL_SEARCH` yourself. On Claude Code v2.1.227 or later, your organization can keep tool search on under this variable through [managed settings](../13-Enterprise-Admin/managed-settings.md). In a session that [gets the HIPAA configuration](../02-Claude-Code-CLI/hipaa-setup.md#check-how-developers-sign-in-and-connect), tool search is off, and neither `ENABLE_TOOL_SEARCH` nor managed settings turns it back on. [Disable pre-release capabilities](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities) covers where the override applies and what the variable strips. Tool search applies to all registered tools, whether they come from remote MCP servers or [custom SDK MCP servers](agent-sdk-custom-tools.md). When you use `auto`, the SDK counts every definition that tool search can defer toward one combined threshold: each MCP tool that isn’t marked [`alwaysLoad`](../06-MCP-Tools/General/mcp.md#exempt-a-server-from-deferral), from any server, plus the built-in tools that load on demand. The SDK loads core built-in tools such as Bash, Read, and Edit upfront and doesn’t count them toward the threshold. A [mod](../08-Plugins-Skills/plugins-mods-reference.md#tools) in one of your plugins can also defer a tool or load it upfront, which changes that count. Set the value in the `env` option on `query()`. In TypeScript, `env` replaces the subprocess environment, so spread `...process.env` to keep inherited variables. In Python, `env` is merged on top of the inherited environment. This example connects to a remote MCP server that exposes many tools, pre-approves all of them with a wildcard, and uses `auto:5` so tool search activates when the definitions it can defer reach 5% of the context window:
+Setting [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](../02-Claude-Code-CLI/env-vars.md) keeps tool search off. You can’t override it by setting `ENABLE_TOOL_SEARCH` yourself. On Claude Code v2.1.227 or later, your organization can keep tool search on under this variable through [managed settings](../13-Enterprise-Admin/managed-settings.md), depending on how you sign in and connect. [Disable pre-release capabilities](../13-Enterprise-Admin/llm-gateway-protocol.md#disable-pre-release-capabilities) covers where the override applies and what the variable strips. Tool search applies to all registered tools, whether they come from remote MCP servers or [custom SDK MCP servers](agent-sdk-custom-tools.md). When you use `auto`, the SDK counts every definition that tool search can defer toward one combined threshold: each MCP tool that isn’t marked [`alwaysLoad`](../06-MCP-Tools/General/mcp.md#exempt-a-server-from-deferral), from any server, plus the built-in tools that load on demand. The SDK loads core built-in tools such as Bash, Read, and Edit upfront and doesn’t count them toward the threshold. A [mod](../08-Plugins-Skills/plugins-mods-reference.md#tools) in one of your plugins can also defer a tool or load it upfront, which changes that count. Set the value in the `env` option on `query()`. In TypeScript, `env` replaces the subprocess environment, so spread `...process.env` to keep inherited variables. In Python, `env` is merged on top of the inherited environment. This example connects to a remote MCP server that exposes many tools, pre-approves all of them with a wildcard, and uses `auto:5` so tool search activates when the definitions it can defer reach 5% of the context window:
 
 TypeScript
 
@@ -16747,10 +16745,7 @@ asyncio.run(main())
 
 To run this example, replace `https://tools.example.com/mcp` with the URL of your own MCP server. On success the result text prints to the console. Because this is a single-shot `query()` call, the SDK raises after yielding an error result, so the example wraps the loop in a try block. To see why a run failed, check the result message’s `subtype`, such as `error_during_execution`, inside the loop. For more on result messages, see [Handle the result](agent-sdk-agent-loop.md#handle-the-result).
 
-
-[​](#optimize-tool-discovery)
-
-Optimize tool discovery
+## [](#optimize-tool-discovery)Optimize tool discovery
 
 The search mechanism matches queries against tool names and descriptions. Names like `search_slack_messages` surface for a wider range of requests than `query_slack`. Descriptions with specific keywords (“Search Slack messages by keyword, channel, or date range”) match more queries than generic ones (“Query Slack”). You can also add a system prompt section listing available tool categories. This gives the agent context about what kinds of tools are available to search for. Pass the text in the `systemPrompt` option of `query()` in TypeScript, or `system_prompt` in Python. Use the `claude_code` preset with `append`, which adds your text to the preset’s prompt instead of replacing it:
 
@@ -16780,25 +16775,25 @@ options = ClaudeAgentOptions(
 
 For the full set of system prompt options, see [Modifying system prompts](agent-sdk-modifying-system-prompts.md).
 
-
-[​](#limits)
-
-Limits
+## [](#limits)Limits
 
 - **Maximum tools:** 10,000 tools in your catalog
 - **Search results:** returns up to five most relevant tools per search by default
 - **Model support:** Opus 4, Sonnet 4, Haiku 4.5, and later models, or Opus 4.5, Sonnet 4.5, Haiku 4.5, and later models on Google Cloud’s Agent Platform. On earlier models the SDK loads tool definitions upfront, as [Configure tool search](#configure-tool-search) describes.
 
-
-[​](#related-documentation)
-
-Related documentation
+## [](#related-documentation)Related documentation
 
 - [Tool search in the API](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-tool-search-tool.md): Full API documentation for tool search, including custom implementations
 - [Connect MCP servers](agent-sdk-mcp.md): Connect to external tools via MCP servers
 - [Custom tools](agent-sdk-custom-tools.md): Build your own tools with SDK MCP servers
 - [TypeScript SDK reference](agent-sdk-typescript.md): Full API reference
 - [Python SDK reference](agent-sdk-python.md): Full API reference
+
+
+Connect to external tools with MCP
+
+
+Subagents in the SDK
 
 ---
 
@@ -17413,6 +17408,7 @@ Back to top
   - [Return type: ResolvedSettings](#return-type-resolvedsettings)
   - [Example](#example-5)
   - [matchDeniedModels()](#matchdeniedmodels)
+  - [Alpha functions for session forks, Remote Control, and usage stats](#alpha-fork-remote-control-and-usage-functions)
 - [Types](#types)
   - [Options](#options)
   - [Handle slow or stalled API responses](#handle-slow-or-stalled-api-responses)
@@ -17718,6 +17714,7 @@ If your application bundles the Agent SDK together with its own dependencies, im
 - The same `query()`, `startup()`, `tool()`, `createSdkMcpServer()`, `resolveSettings()`, and `matchDeniedModels()` functions as the root entry
 - The alpha [`prewarm()`](#prewarm) function, in Agent SDK v0.3.314 or later
 - The [`getSessionInfo()`](#getsessioninfo) function, in Agent SDK v0.3.326 or later
+- The [alpha functions for session forks, Remote Control, and usage stats](#alpha-fork-remote-control-and-usage-functions), in Agent SDK v0.3.354 or later
 - The functions that rename, tag, archive, and delete sessions
 - The `AbortError` class, the runtime constants, and every type
 
@@ -18187,6 +18184,17 @@ function matchDeniedModels(
   deniedModels: readonly string[] | undefined
 ): Promise<{ denied: boolean[]; warnings: string[] }>;
 ```
+
+### [](#alpha-fork-remote-control-and-usage-functions)Alpha functions for session forks, Remote Control, and usage stats
+
+The following alpha functions require Agent SDK v0.3.354 or later:
+
+| Function | Description |
+|:---|:---|
+| `copyTranscriptForFork()` | Copies a session’s transcript for a [fork](agent-sdk-sessions.md#fork-to-explore-alternatives) into a writable stream that your application passes in. Use it in place of [`forkSession()`](#forksession) to keep each message’s UUID |
+| `copySubagentsForFork()` | Copies subagent transcripts from a session to its fork |
+| `loadRemoteControlHost()` | Returns functions for serving local folders over [Remote Control](../02-Claude-Code-CLI/remote-control.md) from your application |
+| `readUsageStats()` | Counts sessions, messages, and tokens from local transcripts the way the [`/stats`](../02-Claude-Code-CLI/commands.md) command does |
 
 ## [](#types)Types
 
@@ -19084,6 +19092,8 @@ type McpStdioServerConfig = {
   command: string;
   args?: string[];
   env?: Record<string, string>;
+  timeout?: number;
+  alwaysLoad?: boolean;
 };
 ```
 
@@ -19094,6 +19104,8 @@ type McpSSEServerConfig = {
   type: "sse";
   url: string;
   headers?: Record<string, string>;
+  timeout?: number;
+  alwaysLoad?: boolean;
 };
 ```
 
@@ -19104,6 +19116,8 @@ type McpHttpServerConfig = {
   type: "http";
   url: string;
   headers?: Record<string, string>;
+  timeout?: number;
+  alwaysLoad?: boolean;
 };
 ```
 
@@ -19424,7 +19438,10 @@ type SDKUserMessageReplay = {
 };
 ```
 
-To receive replays of user turns on the stream, set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }`. These include your app’s own messages, and turns whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`.
+To receive replays of user turns on the stream, set the [`extraArgs` option](#options) to `{ "replay-user-messages": null }`. Replays include these turns:
+
+- Messages that your app sends without `isSynthetic: true`
+- Turns whose [`origin`](#sdkmessageorigin) kind is `peer` or `channel`
 
 ### [](#sdkresultmessage)`SDKResultMessage`
 
@@ -20091,7 +20108,7 @@ Leave the other kinds to Claude Code and Anthropic servers. If you set one of th
 |----|----|
 | `human` | Direct input from the end user. If your application forwards what the user typed as a user message, set its `origin` to `{ kind: "human" }`. Without that `origin`, Claude still reads the message as the user’s, but checks that require a human-typed prompt, such as the [`ultracode` workflow keyword](../02-Claude-Code-CLI/workflows.md#ask-for-a-workflow-in-your-prompt), don’t accept the message. |
 | `channel` | Message arriving on a [channel](../02-Claude-Code-CLI/channels.md). `server` is the source MCP server name. |
-| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind with [`fromMode`](#peer-origin-fields). To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
+| `peer` | Message from another Claude Code agent: an in-process [teammate](../09-Agents-Patterns/agent-teams.md) or [subagent](agent-sdk-subagents.md), or a [cross-session peer](../02-Claude-Code-CLI/cross-session-messaging.md), another of your Claude Code sessions. The [desktop app](../16-Mobile-Desktop/desktop.md#work-across-sessions), which relays such messages between your sessions, declares this kind. To relay another agent’s output from your own application, set `isSynthetic` and `client_composed` instead. See [Peer origin fields](#peer-origin-fields) for the per-field semantics and the trust model. |
 | `task-notification` | Synthetic turn injected for a delivery that arrives without a fresh user prompt, such as a finished background task; see [`SDKTaskNotificationMessage`](#sdktasknotificationmessage) for that arm. A prompt your application [declares as a scheduled run](#declare-a-scheduled-run) carries this kind too. The optional `subkind` marks what raised the notification. See [Task-notification subkinds](#task-notification-subkinds). |
 | `coordinator` | Message from a team coordinator in an [agent team](../09-Agents-Patterns/agent-teams.md). |
 | `auto-continuation` | Synthetic turn injected when the session continues without fresh user input, such as a command result that triggers a follow-up prompt. |
@@ -20390,6 +20407,10 @@ type SessionStartHookInput = BaseHookInput & {
   agent_type?: string;
   model?: string;
   session_title?: string;
+  seconds_since_last_response?: number;
+  context_tokens?: number;
+  prompt_cache_likely_expired?: boolean;
+  estimated_cache_write_usd?: number;
 };
 ```
 
@@ -21424,15 +21445,20 @@ Lists the scheduled cron jobs: durable jobs from `.claude/scheduled_tasks.json` 
 
 ```python
 type ScheduleWakeupInput = {
-  delaySeconds?: number;
-  reason?: string;
-  prompt?: string;
+  delaySeconds?: number; // required unless stop is true
+  reason?: string; // required unless stop is true
+  prompt?: string; // required unless stop is true
   noop?: boolean;
   stop?: boolean;
 };
 ```
 
-Schedules a one-shot wake-up that fires the given prompt after a delay. This tool backs the self-paced `/loop` command. The runtime clamps `delaySeconds` to between 60 and 3600 seconds. The `delaySeconds`, `reason`, `prompt`, and `noop` fields are required unless `stop` is true. `noop: true` reports a wake-up where nothing changed. Setting `stop: true` cancels the pending wakeup and ends the self-paced `/loop`. The `stop` field requires Claude Code v2.1.202 or later. See the [ScheduleWakeup row in the tools reference](../02-Claude-Code-CLI/tools-reference.md).
+Schedules a one-shot wake-up that fires the given prompt after a delay. This tool backs the self-paced `/loop` command. The runtime clamps `delaySeconds` to between 60 and 3600 seconds. The Boolean fields do the following when `true`:
+
+- `noop`: reports a wake-up where nothing changed.
+- `stop`: cancels the pending wakeup and ends any self-paced `/loop`. Requires Claude Code v2.1.202 or later.
+
+See the [ScheduleWakeup row in the tools reference](../02-Claude-Code-CLI/tools-reference.md).
 
 ### [](#remotetrigger)RemoteTrigger
 
@@ -21496,6 +21522,7 @@ type ReportFindingsInput = {
     failure_scenario: string;
     short_summary?: string;
     category?: string;
+    severity?: "important" | "pre_existing" | "nit";
     verdict?: "CONFIRMED" | "PLAUSIBLE";
     outcome?: "fixed" | "skipped" | "no_change_needed";
   }>;
@@ -21505,9 +21532,10 @@ type ReportFindingsInput = {
 Reports code-review findings as a structured list so Claude Code can render them instead of printing them as text. Findings are ordered most-severe first, with at most 32 per call, and the array is empty when none survived. Requires Claude Code v2.1.196 or later. `level` is optional and holds the effort level Claude reports for the review. Claude Code doesn’t compare it with the level the review ran at, so the two can differ. Each finding carries these fields:
 
 - `file`: repo-relative path the finding is in. The optional `line` is the 1-indexed line it anchors to.
-- `summary`: one-sentence statement of the defect. `failure_scenario` describes the concrete inputs and state that lead to the wrong output or crash.
+- `summary`: statement of the defect. `failure_scenario` describes the concrete inputs and state that lead to the wrong output or crash.
 - `short_summary`: optional compressed label of at most 60 characters for compact display. Requires Claude Code v2.1.212 or later.
 - `category`: optional short kebab-case slug of the finding type, such as `correctness` or `test-coverage`. Requires Claude Code v2.1.199 or later.
+- `severity`: optional rating of the finding. Requires Claude Code v2.1.328 or later.
 - `verdict`: set when a verify pass ran; absent on inline-only reviews.
 - `outcome`: set only when re-reporting after applying fixes.
 
@@ -22005,6 +22033,7 @@ type GlobOutput = {
   numFiles: number;
   filenames: string[];
   truncated: boolean;
+  stoppedByMessage?: boolean; // true when a message sent to Claude stopped the search, so results may be incomplete; requires Claude Code v2.1.354 or later
   totalMatches?: number;
   countIsComplete?: boolean;
 };
@@ -22029,10 +22058,16 @@ type GrepOutput = {
   appliedLimit?: number;
   appliedOffset?: number;
   timedOut?: boolean;
+  stoppedByMessage?: boolean;
 };
 ```
 
-Returns search results. The shape varies by `mode`: file list, content with matches, or the number of matching lines per file. When the `multiline` input is `true` and the pattern can match a line break, `count` mode counts matches. In `count` mode, `numFiles` and `numMatches` are totals over the full result set. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. `totalFiles` requires Claude Code v2.1.208 or later and reports the total number of results before `head_limit` and `offset` pagination in `files_with_matches` mode. `totalLines` requires Claude Code v2.1.210 or later and reports the total number of lines before pagination in `content` mode. `timedOut` requires Claude Code v2.1.317 or later and is `true` when the search ran out of time, so results may be incomplete.
+Returns search results. The shape varies by `mode`: file list, content with matches, or the number of matching lines per file. When the `multiline` input is `true` and the pattern can match a line break, `count` mode counts matches. In `count` mode, `numFiles` and `numMatches` are totals over the full result set. Before v2.1.208, a `head_limit` or `offset` that truncated the listed entries also truncated those totals. The output can also include these fields:
+
+- `totalFiles`: the total number of results before pagination, in `files_with_matches` mode. Requires Claude Code v2.1.208 or later.
+- `totalLines`: the total number of lines before pagination, in `content` mode. Requires Claude Code v2.1.210 or later.
+- `timedOut`: when `true`, the search stopped early, so results may be incomplete. Requires Claude Code v2.1.317 or later.
+- `stoppedByMessage`: `true` when a message sent to Claude stopped the search. Requires Claude Code v2.1.354 or later.
 
 ### [](#taskstop-2)TaskStop
 
@@ -22374,6 +22409,7 @@ Returns the job ID, a human-readable schedule, and the next run time. `nextFireA
 ```python
 type CronDeleteOutput = {
   id: string;
+  endedLoopWakeup?: true; // present when the deleted job was a wakeup, such as one that ScheduleWakeup set; requires Claude Code v2.1.321 or later
 };
 ```
 
@@ -22409,11 +22445,16 @@ type ScheduleWakeupOutput = {
   clampedDelaySeconds: number;
   wasClamped: boolean;
   stopped?: boolean;
+  outsideLoop?: boolean;
   cancelledWakeups?: number;
 };
 ```
 
-Returns when the wake-up will fire as an epoch millisecond timestamp, the delay actually used, and whether the requested delay was clamped. The `stopped` field is `true` when the call ended the loop with `stop: true`. It requires Claude Code v2.1.202 or later. The `cancelledWakeups` field counts how many pending wakeups a `stop: true` call cancelled. A value of 0 means nothing was pending, and a recurring `/loop` cron isn’t cancelled by `stop: true`. It requires Claude Code v2.1.206 or later.
+Returns the wakeup’s scheduled time as an epoch millisecond timestamp, the delay used, and whether the requested delay was clamped. The output can also include these fields:
+
+- `stopped`: true when the call used `stop: true` to cancel pending wakeups instead of scheduling one. Requires Claude Code v2.1.202 or later.
+- `outsideLoop`: when true, the call set or cancelled a wakeup that isn’t part of a [`/loop`](../02-Claude-Code-CLI/scheduled-tasks.md#let-claude-choose-the-interval). Requires Claude Code v2.1.354 or later.
+- `cancelledWakeups`: how many pending wakeups a `stop: true` call cancelled. A value of 0 means nothing was pending, and a recurring `/loop` cron isn’t cancelled by `stop: true`. Requires Claude Code v2.1.206 or later.
 
 ### [](#remotetrigger-2)RemoteTrigger
 
@@ -22460,13 +22501,14 @@ type ReportFindingsOutput = {
     failure_scenario: string;
     short_summary?: string;
     category?: string;
+    severity?: "important" | "pre_existing" | "nit";
     verdict?: "CONFIRMED" | "PLAUSIBLE";
     outcome?: "fixed" | "skipped" | "no_change_needed";
   }>;
 };
 ```
 
-Returns the number of findings reported, the `level` value Claude passed, and the findings echoed back for the result body. Requires Claude Code v2.1.196 or later. The echoed `short_summary` field requires Claude Code v2.1.212 or later.
+Returns the number of findings reported, the `level` value Claude passed, and the findings echoed back for the result body. Requires Claude Code v2.1.196 or later.
 
 ### [](#artifact-2)Artifact
 
@@ -22579,6 +22621,7 @@ type ReadMcpResourceDirOutput = {
     name: string;
     mimeType?: string;
   }>;
+  leftOut?: number; // how many children a large listing omits; requires Claude Code v2.1.339 or later
   error?: string;
 };
 ```
@@ -22740,7 +22783,10 @@ Available beta features that can be enabled via the `betas` option. See [Beta he
 type SdkBeta = "context-1m-2025-08-07";
 ```
 
-On the Claude API, the `context-1m-2025-08-07` beta is retired for Claude Sonnet 4.5 and Claude Sonnet 4. If you still pass it with either model, requests that exceed the standard 200K-token context window return an error, so remove it from `betas`. To run a session with a 1M-token context window, set `model` to a model that [runs with the 1M window by default](../02-Claude-Code-CLI/model-config.md#extended-context), such as `claude-sonnet-5-5` or `claude-opus-5-5`. For a model that reaches 1M only through its `[1m]` variant, append the suffix to the model ID, as in `claude-opus-4-6[1m]`.
+To run a session with a [1M-token context window](../02-Claude-Code-CLI/model-config.md#extended-context), set the `model` option to one of the following:
+
+- A model that has that window by default, such as `claude-opus-5-5`. Its sessions [compact near 400K tokens](../02-Claude-Code-CLI/model-config.md#compaction-near-400k-on-a-1m-model) by default
+- The `[1m]` variant of a model that has one, such as `claude-opus-4-6[1m]`
 
 ### [](#slashcommand)`SlashCommand`
 
@@ -22779,7 +22825,7 @@ type ModelInfo = {
 | Field | Type | Description |
 |:---|:---|:---|
 | `value` | `string` | Model identifier to pass in API calls |
-| `resolvedModel` | `string | undefined` | The model ID that this entry’s `value` resolves to, such as `claude-sonnet-5-5` for the `sonnet` alias entry. Requires Claude Code v2.1.197 or later. |
+| `resolvedModel` | `string | undefined` | The model ID that this entry’s `value` resolves to, such as `claude-haiku-5-5` for the `haiku` alias entry. Requires Claude Code v2.1.197 or later. |
 | `displayName` | `string` | Human-readable display name |
 | `description` | `string` | Description of the model’s capabilities |
 | `supportsEffort` | `boolean | undefined` | Whether this model supports effort levels |
@@ -22908,6 +22954,7 @@ type AccountInfo = {
   subscriptionType?: string;
   tokenSource?: string;
   apiKeySource?: string;
+  apiProvider?: string; // API backend, such as "firstParty" or "bedrock"
 };
 ```
 
@@ -23147,6 +23194,8 @@ type SDKStatusMessage = {
   subtype: "status";
   status: "compacting" | null;
   permissionMode?: PermissionMode;
+  compact_result?: "success" | "failed";
+  compact_error?: string;
   uuid: UUID;
   session_id: string;
 };
@@ -23805,11 +23854,11 @@ Surface Claude’s approval requests and clarifying questions to users, then ret
 
 Copy pageCopy page
 
-While working on a task, Claude sometimes needs to check in with users. It might need permission before deleting files, or need to ask which database to use for a new project. Your application needs to surface these requests to users so Claude can continue with their input. Claude requests user input in two situations: when it needs **permission to use a tool** (like deleting files or running commands), and when it has **clarifying questions** (via the `AskUserQuestion` tool). Both trigger your `canUseTool` callback, which pauses execution until you return a response. This is different from normal conversation turns where Claude finishes and waits for your next message. For clarifying questions, Claude generates the questions and options. Your role is to present them to users and return their selections. You can’t add your own questions to this flow; if you need to ask users something yourself, do that separately in your application logic. The callback can stay pending indefinitely. Execution remains paused until your callback returns. If a user might take longer to respond than your process can reasonably stay running, register a [`PreToolUse` hook](agent-sdk-hooks.md) that returns the [`defer` decision](../07-Hooks/hooks.md#defer-a-tool-call-for-later) instead of waiting in the callback, so the process can exit and resume later from the persisted session. This guide shows you how to detect each type of request and respond appropriately.
+While working on a task, Claude sometimes needs to check in with users. It might need permission before deleting files, or need to ask which database to use for a new project. Your application needs to surface these requests to users so Claude can continue with their input.
 
 ## [](#detect-when-claude-needs-input)Detect when Claude needs input
 
-Pass a `canUseTool` callback in your query options. The callback fires whenever Claude needs user input, receiving the tool name and input as arguments:
+To receive Claude’s approval requests and questions, pass a `canUseTool` callback in your query options. This example registers a callback whose arguments include the tool name and input:
 
 Python
 
@@ -23839,14 +23888,15 @@ const handleToolRequest: CanUseTool = async (toolName, input, options) => {
 const options = { canUseTool: handleToolRequest };
 ```
 
-The callback fires in two cases:
+To tell requests apart, check the tool name that your callback receives, for example:
 
-1.  **Tool needs approval**: Claude makes a call that the [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) hasn’t already approved or denied. Check `tool_name` for the tool (for example, `"Bash"`, `"Write"`).
-2.  **Claude asks a question**: Claude calls the `AskUserQuestion` tool. Check if `tool_name == "AskUserQuestion"` to handle it differently. If you specify a `tools` array, include `AskUserQuestion` for this to work. For more information, see [Handle clarifying questions](#handle-clarifying-questions).
+- **A tool such as `"Bash"` or `"Write"`**: Claude made a call that the [permission flow](agent-sdk-permissions.md#how-permissions-are-evaluated) hasn’t already approved or denied. See [Handle tool approval requests](#handle-tool-approval-requests).
+- **`"AskUserQuestion"`**: Claude is asking the user a question. See [Handle clarifying questions](#handle-clarifying-questions).
+- **`"SandboxNetworkAccess"`**: a [sandboxed command](../02-Claude-Code-CLI/sandboxing.md) needs network access. To see which host it needs, read the `host` field from the input argument.
 
 **An earlier step can allow or deny a call before `canUseTool` runs.** The [permission evaluation flow](agent-sdk-permissions.md#how-permissions-are-evaluated) checks deny rules, the permission mode, and allow rules before your callback.To check calls that run without your callback, such as file reads inside your [working directories](../02-Claude-Code-CLI/permissions.md#working-directories), use a [`PreToolUse` hook](agent-sdk-hooks.md), which can allow, deny, or modify them.
 
-You can also use the [`PermissionRequest` hook](agent-sdk-hooks.md#available-hooks) to send external notifications (Slack, email, push) when Claude is waiting for approval.
+A tool call that needs approval or an answer waits until your callback returns. If a user might take longer to respond than your process can reasonably stay running, register a [`PreToolUse` hook](agent-sdk-hooks.md) that returns the [`defer` decision](../07-Hooks/hooks.md#defer-a-tool-call-for-later) instead. Once the turn ends with the `tool_deferred` stop reason, the process can exit and resume later from the persisted session. To send external notifications when a tool call is waiting for approval, use the [`PermissionRequest` hook](agent-sdk-hooks.md#available-hooks).
 
 ## [](#handle-tool-approval-requests)Handle tool approval requests
 
@@ -24200,11 +24250,7 @@ For a complete change of direction (not just a nudge), use [streaming input](age
 
 ## [](#handle-clarifying-questions)Handle clarifying questions
 
-When Claude needs more direction on a task with multiple valid approaches, it calls the `AskUserQuestion` tool. This triggers your `canUseTool` callback with `toolName` set to `AskUserQuestion`. The input contains Claude’s questions as multiple-choice options, which you display to the user and return their selections.
-
-Clarifying questions are especially common in [`plan` mode](agent-sdk-permissions.md#plan-mode-plan), where Claude explores the codebase and asks questions before proposing a plan. This makes plan mode ideal for interactive workflows where you want Claude to gather requirements before making changes.
-
-The following steps show how to handle clarifying questions:
+When Claude needs more direction on a task with multiple valid approaches, it calls the `AskUserQuestion` tool. This triggers your `canUseTool` callback with `toolName` set to `AskUserQuestion`. The input contains Claude’s questions as multiple-choice options, which you display to the user and return their selections. The following steps show how to handle clarifying questions:
 
 1
 
@@ -24311,7 +24357,7 @@ See [Question format](#question-format) for full field descriptions.
 
 Collect answers from the user
 
-Present the questions to the user and collect their selections. How you do this depends on your application: a terminal prompt, a web form, a mobile dialog, etc.
+Present the questions to the user and collect their selections.
 
 5
 
@@ -24455,7 +24501,7 @@ Claude’s predefined options won’t always cover what users want. To let users
 
 ### [](#complete-example)Complete example
 
-Claude asks clarifying questions when it needs user input to proceed. For example, when asked to help decide on a tech stack for a mobile app, Claude might ask about cross-platform vs native, backend preferences, or target platforms. These questions help Claude make decisions that match the user’s preferences rather than guessing. This example handles those questions in a terminal application. Here’s what happens at each step:
+This example handles Claude’s clarifying questions in a terminal application with the following steps:
 
 1.  **Route the request**: The `canUseTool` callback checks if the tool name is `"AskUserQuestion"` and routes to a dedicated handler
 2.  **Display questions**: The handler loops through the `questions` array and prints each question with numbered options
@@ -24627,6 +24673,7 @@ main();
 
 - **Subagents**: `AskUserQuestion` is not currently available in subagents spawned via the Agent tool
 - **Question limits**: each `AskUserQuestion` call supports 1-4 questions with 2-4 options each
+- **Your own questions**: Claude generates the questions and options. To ask users something yourself, ask from your application logic
 
 ## [](#other-ways-to-get-user-input)Other ways to get user input
 
@@ -24640,8 +24687,6 @@ Use [streaming input](agent-sdk-streaming-vs-single-mode.md) when you need to:
 - **Provide additional context**: add information Claude needs without waiting for it to ask
 - **Build chat interfaces**: let users send follow-up messages during long-running operations
 
-Streaming input is ideal for conversational UIs where users interact with the agent throughout execution, not just at approval checkpoints.
-
 ### [](#custom-tools)Custom tools
 
 Use [custom tools](agent-sdk-custom-tools.md) when you need to:
@@ -24649,8 +24694,6 @@ Use [custom tools](agent-sdk-custom-tools.md) when you need to:
 - **Collect structured input**: build forms, wizards, or multi-step workflows that go beyond `AskUserQuestion`’s multiple-choice format
 - **Integrate external approval systems**: connect to existing ticketing, workflow, or approval platforms
 - **Implement domain-specific interactions**: create tools tailored to your application’s needs, like code review interfaces or deployment checklists
-
-Custom tools give you full control over the interaction, but require more implementation work than using the built-in `canUseTool` callback.
 
 ## [](#related-resources)Related resources
 

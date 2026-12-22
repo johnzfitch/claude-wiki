@@ -2,21 +2,13 @@
 title: "Reduce prompt leak - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak"
 category: "04-API-Reference/Test-Evaluate"
-fetched_at: "2026-12-14T06:31:19Z"
+fetched_at: "2026-12-22T06:28:13Z"
 tags: ["api", "prompting"]
 ---
 
 # Reduce prompt leak
 
-Copy page
-
-
-
 Reduce the risk of prompt leaks by separating context from user queries, filtering Claude’s outputs, and auditing prompts, without degrading task performance.
-
-Copy page
-
-
 
 Prompt leaks can expose sensitive information that you expect to be “hidden” in your prompt. Although no method is foolproof, the following strategies can significantly reduce the risk.
 
@@ -86,3 +78,5 @@ Based on the provided financials for AcmeCorp, their EBITDA is $35 million. This
 - **Audit regularly:** Periodically review your prompts and Claude’s outputs for potential leaks.
 
 Remember, the goal is not just to prevent leaks but to maintain Claude’s performance. Overly complex leak-prevention can degrade results. Balance is key.
+
+[PreviousMitigate jailbreaks](test-and-evaluate-strengthen-guardrails-mitigate-jailbreaks.md)

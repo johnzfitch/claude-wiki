@@ -2,8 +2,8 @@
 title: "All settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:53Z"
-last_modified: "Sat, 19 Dec 2026 19:29:43 GMT"
+fetched_at: "2026-12-22T06:27:39Z"
+last_modified: "Tue, 22 Dec 2026 06:11:21 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise", "git", "hooks", "mcp"]
 ---
 
@@ -35,7 +35,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`allowedProviders`](#allowedproviders) | Limit which [API providers](third-party-integrations.md) a machine may use | Authentication and providers | Managed |
 | [`allowManagedHooksOnly`](#allowmanagedhooksonly) | Run only the [hooks](../07-Hooks/hooks.md) your organization deploys | Hooks and automation | Managed |
 | [`allowManagedMcpServersOnly`](#allowmanagedmcpserversonly) | Make the managed [MCP](../06-MCP-Tools/General/mcp.md) allowlist the only one that applies | MCP | Managed |
-| [`allowManagedPermissionRulesOnly`](#allowmanagedpermissionrulesonly) | Make [managed settings](../13-Enterprise-Admin/managed-settings.md) the only settings source of [permission rules](permissions.md#managed-settings) | Permission settings | Managed |
+| [`allowManagedPermissionRulesOnly`](#allowmanagedpermissionrulesonly) | Limit which [permission rules](permissions.md#managed-settings) from developers’ settings apply | Permission settings | Managed |
 | [`allowMobileSimulatorToolsOutsideSandbox`](#allowmobilesimulatortoolsoutsidesandbox) | Let Claude use the [desktop](../16-Mobile-Desktop/desktop.md) iOS Simulator pane where managed settings require the sandbox | Tools | Managed |
 | [`allowNestedModelAccessUnderForceLogin`](#allownestedmodelaccessunderforcelogin) | Allow [`--nested-model-access`](../13-Enterprise-Admin/self-hosted-environments-reference.md#runner-cli-flags) on a self-hosted runner host that restricts login | Authentication and providers | Managed |
 | [`alwaysThinkingEnabled`](#alwaysthinkingenabled) | Turn [extended thinking](model-config.md#extended-thinking) off for every session | Model and responses | Any file |
@@ -59,7 +59,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`autoMode.classifyAllShell`](#automode-classifyallshell) | Send every shell command through the [auto mode classifier](permission-modes.md#what-the-classifier-blocks-by-default), even ones a narrow allow rule matches | Permission settings | User or managed |
 | [`autoScrollEnabled`](#autoscrollenabled) | [Follow new output](fullscreen.md#auto-follow) to the bottom in fullscreen rendering | Interface and terminal | Any file |
 | [`autoUpdatesChannel`](#autoupdateschannel) | Follow the stable [release channel](../01-Getting-Started/setup.md#configure-release-channel) instead of latest | Updates and versioning | Any file |
-| [`availableModels`](#availablemodels) | [Restrict which models](model-config.md#restrict-model-selection) people can pick | Model and responses | Any file |
+| [`availableModels`](#availablemodels) | [Restrict which models](model-config.md#restrict-model-selection) users can pick | Model and responses | Any file |
 | [`availableModelsMatch`](#availablemodelsmatch) | Make each `availableModels` model ID entry [permit only the version it names](model-config.md#block-specific-models-or-versions) | Model and responses | Managed |
 | [`awaySummaryEnabled`](#awaysummaryenabled) | Turn off the [session recap](interactive-mode.md#session-recap) shown when you come back to the terminal | Remote, desktop, and notifications | Any file |
 | [`awsAuthRefresh`](#awsauthrefresh) | Refresh expired [Bedrock credentials](amazon-bedrock.md#advanced-credential-configuration) in `.aws` with your own command | Authentication and providers | Any file |
@@ -101,7 +101,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`disabledMcpjsonServers`](#disabledmcpjsonservers) | Reject specific servers from a project’s [`.mcp.json`](../06-MCP-Tools/General/mcp.md#project-scope) | MCP | Any file |
 | [`disableMobileSimulatorTools`](#disablemobilesimulatortools) | Block Claude’s tools in the [desktop](../16-Mobile-Desktop/desktop.md) iOS Simulator pane | Tools | Managed |
 | [`disableRemoteControl`](#disableremotecontrol) | Turn off [Remote Control](remote-control.md) | Remote, desktop, and notifications | Any file |
-| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in HTML files that people open in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
+| [`disableRemotePreviewScripts`](#disableremotepreviewscripts) | Turn off scripts in HTML files that developers open in the [desktop](../16-Mobile-Desktop/desktop.md#preview-html-files-in-ssh-and-wsl-sessions) app’s SSH and WSL sessions | Remote, desktop, and notifications | Managed |
 | [`disableSideloadFlags`](#disablesideloadflags) | Reject the CLI flags that sideload [plugins](../08-Plugins-Skills/plugins.md), [subagents](../09-Agents-Patterns/sub-agents.md), and [MCP servers](../06-MCP-Tools/General/mcp.md) | Enterprise and managed settings | Managed |
 | [`disableSkillShellExecution`](#disableskillshellexecution) | Stop [skills](../08-Plugins-Skills/skills.md) and custom commands from running inline shell | Plugins and skills | Any file |
 | [`disableWindowsBashCommandSplit`](#disablewindowsbashcommandsplit) | On Windows, stop Claude Code from splitting a long [Bash command](tools-reference.md#bash-tool-behavior) into multiple arguments | Enterprise and managed settings | Managed |
@@ -121,7 +121,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`extraKnownMarketplaces`](#extraknownmarketplaces) | Register [marketplaces](../08-Plugins-Skills/plugins.md) for a repository or an organization | Plugins and skills | Any file |
 | [`fallbackModel`](#fallbackmodel) | Name [backup models](model-config.md#fallback-model-chains) for when the primary is overloaded | Model and responses | Any file |
 | [`fastMode`](#fastmode) | Turn [fast mode](fast-mode.md) on for sessions where it’s available | Model and responses | Any file |
-| [`fastModePerSessionOptIn`](#fastmodepersessionoptin) | Require people to turn [fast mode](fast-mode.md) on each session | Model and responses | Any file |
+| [`fastModePerSessionOptIn`](#fastmodepersessionoptin) | Require developers to turn [fast mode](fast-mode.md) on each session | Model and responses | Any file |
 | [`feedbackDrafts`](#feedbackdrafts) | Removed on December 7, 2026, together with [Claude-drafted feedback](tools-reference.md#sendfeedback-tool-behavior) | Privacy and telemetry | User or managed |
 | [`feedbackSurveyRate`](#feedbacksurveyrate) | Change how often the [session quality survey](../13-Enterprise-Admin/data-usage.md#session-quality-surveys) appears | Privacy and telemetry | Any file |
 | [`fileCheckpointingEnabled`](#filecheckpointingenabled) | Turn off or on the file snapshots that [`/rewind`](checkpointing.md) restores | Memory and context | Any file |
@@ -214,6 +214,7 @@ Every key below links to its entry. Scope lists the [files](settings.md#settings
 | [`sandbox.filesystem.allowManagedReadPathsOnly`](#sandbox-filesystem-allowmanagedreadpathsonly) | Honor `allowRead` entries only from [managed settings](sandbox-admin-config.md#keep-developers-from-widening-the-policy) | Sandbox settings | Managed |
 | [`sandbox.filesystem.allowRead`](#sandbox-filesystem-allowread) | Re-open reading inside a region that [`denyRead`](#sandbox-filesystem-denyread) blocks or that’s hidden by default | Sandbox settings | Any file |
 | [`sandbox.filesystem.allowWrite`](#sandbox-filesystem-allowwrite) | Add paths [sandboxed](sandboxing.md) commands can write to | Sandbox settings | Any file |
+| [`sandbox.filesystem.ask`](#sandbox-filesystem-ask) | List paths to approve before [sandboxed](sandboxing.md) commands use them | Sandbox settings | Any file |
 | [`sandbox.filesystem.denyRead`](#sandbox-filesystem-denyread) | Block [sandboxed](sandboxing.md) commands from reading specific paths | Sandbox settings | Any file |
 | [`sandbox.filesystem.denyWrite`](#sandbox-filesystem-denywrite) | Block [sandboxed](sandboxing.md) commands from writing to specific paths | Sandbox settings | Any file |
 | [`sandbox.filesystem.disabled`](#sandbox-filesystem-disabled) | Turn off filesystem isolation while keeping network isolation | Sandbox settings | User or managed |
@@ -332,7 +333,7 @@ settings.json
 
 ### [](#availablemodels)`availableModels`
 
-Restrict which models people can select for the main session, [subagents](../09-Agents-Patterns/sub-agents.md), [skills](../08-Plugins-Skills/skills.md), and the [advisor](advisor.md). A managed list constrains `/model`, `--model`, and the `model` key in a developer’s own files; a model outside it can’t be selected. With the default prefix matching, this doesn’t touch the Default option on its own; pair it with [`enforceAvailableModels`](#enforceavailablemodels) for that.
+Restrict which models people can select for the main session, [subagents](../09-Agents-Patterns/sub-agents.md), [skills](../08-Plugins-Skills/skills.md), and the [advisor](advisor.md). A managed list constrains `/model`, `--model`, and the `model` key in a developer’s own files. With the default prefix matching, the Default option can still resolve to a model outside the list. To restrict the Default option too, see [`enforceAvailableModels`](#enforceavailablemodels).
 
 - **Scope**: [`Any file`](#scopes). Deploy it in managed settings to enforce it for an organization.
 - **Type**: array of model aliases or IDs
@@ -423,11 +424,11 @@ To set a default effort level for every model, add the `effortLevel` key to proj
 
 ### [](#enforceavailablemodels)`enforceAvailableModels`
 
-The `/model` picker has a **Default** option, and [`default` model setting](model-config.md#default-model-setting) describes the model it resolves to. An [`availableModels`](#availablemodels) allowlist limits the models you can name, but with the default [prefix matching](#availablemodelsmatch) it doesn’t remap your account type’s default, so **Default** can still resolve to a model outside the list. This key closes that gap. Requires Claude Code v2.1.175 or later. When your organization deploys any managed settings, Claude Code reads this key from the managed source alone and ignores it in your other files. For how this key applies to the startup model checks, see [Amazon Bedrock](amazon-bedrock.md#when-your-organization-enforces-a-model-allowlist) and [Google Cloud’s Agent Platform](google-vertex-ai.md#when-your-organization-enforces-a-model-allowlist).
+The `/model` picker has a **Default** option, and [`default` model setting](model-config.md#default-model-setting) describes the model it resolves to. An [`availableModels`](#availablemodels) allowlist limits the models you can name, but with the default [prefix matching](#availablemodelsmatch), **Default** can still resolve to a model outside the list. To restrict **Default** too, set this key to `true`. When your organization deploys any managed settings, Claude Code reads this key from the managed source alone and ignores it in your other files. For how this key applies to the startup model checks, see [Amazon Bedrock](amazon-bedrock.md#when-your-organization-enforces-a-model-allowlist) and [Google Cloud’s Agent Platform](google-vertex-ai.md#when-your-organization-enforces-a-model-allowlist).
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: Boolean
-  - `true`: when **Default** would resolve to a model outside `availableModels`, Claude Code resolves it to the first available model in the list
+  - `true`: a non-empty `availableModels` list [applies to **Default** too](model-config.md#enforce-the-allowlist-for-the-default-model)
   - `false`: this key doesn’t change how **Default** resolves
 - **Default**: `false`
 
@@ -442,11 +443,11 @@ settings.json
 }
 ```
 
-This key has no effect when `availableModels` is unset or empty. See [Enforce the allowlist for the Default model](model-config.md#enforce-the-allowlist-for-the-default-model). Requires Claude Code v2.1.175 or later.
+This key has no effect when `availableModels` is unset or empty. See [Enforce the allowlist for the Default model](model-config.md#enforce-the-allowlist-for-the-default-model). For [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions, see [Start sessions on a model the policy allows](../13-Enterprise-Admin/claude-apps-gateway-config.md#start-sessions-on-a-model-the-policy-allows) instead. Requires Claude Code v2.1.175 or later.
 
 ### [](#fallbackmodel)`fallbackModel`
 
-Name backup models for Claude Code to try, in order, when your primary model is overloaded or unavailable. Claude Code switches to the next available backup model for the rest of the turn and shows a notice. A switch means one turn with a cold [prompt cache](prompt-caching.md#switching-models) on the fallback model; your next message tries the primary model first again.
+Name backup models for Claude Code to try, in order, when your primary model is overloaded or unavailable. Claude Code switches to the next available backup model for the rest of the turn. A switch means one turn with a cold [prompt cache](prompt-caching.md#switching-models) on the fallback model; your next message tries the primary model first again.
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: array of model aliases or IDs; `"default"` expands to the default model
@@ -839,7 +840,7 @@ Decide what Claude can do without asking, the default permission mode for new se
 
 ### [](#allowmanagedpermissionrulesonly)`allowManagedPermissionRulesOnly`
 
-Make managed settings the only settings source of permission rules. Claude Code then ignores `allow`, `ask`, and `deny` rules in user, project, local, and `--settings` files, ignores `--allowedTools`, hides the always-allow choices in permission prompts, and stops saving new rules. When [parent settings from an embedding host](../13-Enterprise-Admin/managed-settings.md#let-an-embedding-host-add-policy) apply, Claude Code treats them as part of the managed tier. It drops their `allow` rules and `additionalDirectories`, and keeps their `deny` and `ask` rules except `Read` and `Edit` rules whose pattern starts with `!`. A host can’t carve paths out of the managed rules with a `!` rule, whether or not you set this key. `--disallowedTools` rules and the current session’s `deny` and `ask` rules still apply, including after Claude Code reloads settings mid-session. They only restrict, so they can’t widen what the managed rules grant. Before v2.1.257, Claude Code dropped those command-line and session rules at the first settings reload. For what a `!` pattern in a `--disallowedTools` or session rule can carve out, see [Read and Edit rules](permissions.md#read-and-edit). When you set this key, Claude Code v2.1.282 or later also ignores the [`allowed-tools`](../08-Plugins-Skills/skills.md#pre-approve-tools-for-a-skill) frontmatter in skills and `.claude/commands/` files from these sources:
+Limit which permission rules apply from user, project, local, and `--settings` files and from `--allowedTools`. The key covers allow, ask, and deny rules, so move the ones you rely on into managed settings. When the sandbox is on, a developer’s `Edit` and `WebFetch(domain:...)` allow rules in those files can still widen what shell commands can write to and connect to. For the settings you can lock, see [Limit which sandbox settings developers can change](sandbox-admin-config.md#keep-developers-from-widening-the-policy). When [parent settings from an embedding host](../13-Enterprise-Admin/managed-settings.md#let-an-embedding-host-add-policy) apply, Claude Code treats them as part of the managed tier. It drops their `allow` rules and `additionalDirectories`, and keeps their `deny` and `ask` rules except `Read` and `Edit` rules whose pattern starts with `!`. A host can’t carve paths out of the managed rules with a `!` rule, whether or not you set this key. `--disallowedTools` rules and the current session’s `deny` and `ask` rules still apply, including after Claude Code reloads settings mid-session. They only restrict, so they can’t widen what the managed rules grant. Before v2.1.257, Claude Code dropped those command-line and session rules at the first settings reload. For what a `!` pattern in a `--disallowedTools` or session rule can carve out, see [Read and Edit rules](permissions.md#read-and-edit). When you set this key, Claude Code v2.1.282 or later also ignores the [`allowed-tools`](../08-Plugins-Skills/skills.md#pre-approve-tools-for-a-skill) frontmatter in skills and `.claude/commands/` files from these sources:
 
 - A repository’s `.claude/` directory
 - Your `~/.claude/skills/` and `~/.claude/commands/` directories, including [skills synced from claude.ai](../08-Plugins-Skills/skills.md#where-synced-skills-load)
@@ -855,7 +856,7 @@ Skills from managed settings and bundled skills keep their `allowed-tools`. `@in
 
 - **Scope**: [`Managed`](#scopes)
 - **Type**: Boolean
-  - `true`: managed settings become the only settings source of permission rules
+  - `true`: Claude Code limits which permission rules from user, project, local, and `--settings` files apply
   - `false`: Claude Code applies permission rules from user, project, local, and `--settings` files in addition to the managed ones
 - **Default**: unset, so Claude Code applies permission rules from user, project, and local settings and from `--settings`, in addition to the managed ones
 
@@ -934,7 +935,7 @@ settings.json
 Control which tools Claude can use without asking, which ones prompt, and which ones are blocked. Also set the default [permission mode](permission-modes.md) for new sessions. Every `permissions.*` key below nests under this object.
 
 - **Scope**: [`Any file`](#scopes)
-- **Type**: object with `allow`, `ask`, `deny`, `additionalDirectories`, `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories`, `defaultMode`, `denyInsteadOfPrompting`, `disableBypassPermissionsMode`, and `disableAutoMode`
+- **Type**: object with keys such as `allow`, `ask`, `deny`, `additionalDirectories`, `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories`, `defaultMode`, `denyInsteadOfPrompting`, `disableBypassPermissionsMode`, and `disableAutoMode`
 - **Default**: unset
 
 This example approves `npm run` commands without asking, prompts before `git push`, blocks reads of `.env`, and starts sessions in `acceptEdits`:
@@ -1029,7 +1030,7 @@ settings.json
 
 ### [](#permissions-deny)`permissions.deny`
 
-List the tool uses Claude Code blocks. Use it for files that hold API keys, secrets, or environment values: Claude Code excludes matching files from file discovery and search results, denies reads of them, and blocks the [Edit and Write tools](permissions.md#read-and-edit) on the matching paths. Read and Edit deny rules apply to Claude’s built-in file tools and to [some Bash commands](permissions.md#what-read-and-edit-rules-cover), such as `cat .env`. These rules aren’t a complete block. For example, they don’t apply to a script that opens files itself or to a command that reads files without naming them, such as `grep -r pattern .`. For OS-level enforcement, [enable the sandbox](sandboxing.md).
+List the tool uses Claude Code blocks. Use it for files that hold API keys, secrets, or environment values: Claude Code excludes matching files from file discovery and search results, denies reads of them, and blocks the [Edit and Write tools](permissions.md#read-and-edit) on the matching paths. Read and Edit deny rules apply to Claude’s built-in file tools and to [some Bash commands](permissions.md#what-read-and-edit-rules-cover), such as `cat .env`. Other commands can still reach matching files unless the sandbox blocks them. These include a script that opens files itself and a command that reads files without naming them, such as `grep -r pattern .`. For OS-level enforcement, [enable the sandbox](sandboxing.md).
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: array of permission rule strings
@@ -1466,10 +1467,10 @@ Control which paths sandboxed commands can read and write. By default they can r
 - Directories you add with `--add-dir`, `/add-dir`, or `permissions.additionalDirectories`
 - `/tmp/claude` and `~/.npm/_logs`
 
-Widen or narrow that access with the four path lists, or switch the filesystem layer off with `disabled`.
+Widen or narrow that access with the arrays of paths under **Type**, or turn filesystem isolation off with the `disabled` key.
 
 - **Scope**: [`Any file`](#scopes)
-- **Type**: object with `allowWrite`, `denyWrite`, `denyRead`, and `allowRead` arrays, plus the `allowManagedReadPathsOnly` and `disabled` Booleans
+- **Type**: object with `allowWrite`, `denyWrite`, `denyRead`, `allowRead`, and `ask` arrays, plus the `allowManagedReadPathsOnly` and `disabled` Booleans
 - **Default**: unset, so the default read and write limits apply
 
 This example lets sandboxed commands write to a build directory and your kubeconfig, and hides your PostgreSQL password file:
@@ -1497,7 +1498,7 @@ When you edit a list during a session, Claude Code [applies the change to the ru
 
 #### [](#sandbox-path-prefixes)Sandbox path prefixes
 
-Paths in `allowWrite`, `denyWrite`, `denyRead`, `allowRead`, and [`credentials.files`](#sandbox-credentials-files) resolve by their prefix:
+Paths in the `sandbox.filesystem` lists and in [`credentials.files`](#sandbox-credentials-files) resolve by their prefix:
 
 | Prefix | Meaning | Example |
 |:---|:---|:---|
@@ -1509,12 +1510,12 @@ The `//path` prefix for absolute paths also works. If you use single-slash `/pat
 
 ##### Where wildcards work in sandbox paths
 
-The wildcards `*`, `?`, and `**` work in all four `sandbox.filesystem` path lists on macOS and in fewer places on Linux and WSL2:
+The wildcards `*`, `?`, and `**` work in the following path lists on macOS and in fewer places on Linux and WSL2:
 
 | `sandbox.filesystem` list | What works on Linux and WSL2 | Example that doesn’t work on Linux and WSL2 | What to write instead |
 |:---|:---|:---|:---|
-| `denyRead`, `allowRead` | A trailing `/**` works, so `~/build/**` covers the same directory as `~/build`. Any other wildcard works only after the first directory name of the entry’s [full path](#sandbox-path-prefixes). | `/**/*.pem` in `denyRead` covers nothing, so it blocks no reads | `/srv/**/*.pem`, with one entry for each top-level directory |
-| `allowWrite`, `denyWrite` | Only a trailing `/**` works, so `~/build/**` covers the same directory as `~/build` | `./src/*` covers only a file or directory in `src` that is itself named `*`, and nothing when there is none | `./src`, which covers everything under `src`, or one entry for each path |
+| `denyRead`, `allowRead`, and [`ask`](#sandbox-filesystem-ask) for reads | A trailing `/**` works, so `~/build/**` covers the same directory as `~/build`. Any other wildcard works only after the first directory name of the entry’s [full path](#sandbox-path-prefixes). | `/**/*.pem` in `denyRead` covers nothing, so it blocks no reads | `/srv/**/*.pem`, with one entry for each top-level directory |
+| `allowWrite`, `denyWrite`, and `ask` for writes | Only a trailing `/**` works, so `~/build/**` covers the same directory as `~/build` | `./src/*` covers only a file or directory in `src` that is itself named `*`, and nothing when there is none | `./src`, which covers everything under `src`, or one entry for each path |
 
 In `~/keys/*.pem`, the wildcard comes after the first directory name, which is `home` for a home directory of `/home/alice`:
 
@@ -1610,7 +1611,7 @@ settings.json
 }
 ```
 
-Claude Code merges entries across every settings scope the session loads. When [`filesystem.disabled`](#sandbox-filesystem-disabled) is `true`, Claude Code doesn’t enforce these entries.
+Claude Code merges entries across every settings scope the session loads. When [`filesystem.disabled`](#sandbox-filesystem-disabled) is `true`, Claude Code doesn’t enforce these entries. On Linux and WSL2, your working directory and the paths you grant write access to stay readable if they’re at or inside a listed path.
 
 ### [](#sandbox-filesystem-allowread)`sandbox.filesystem.allowRead`
 
@@ -1635,7 +1636,50 @@ settings.json
 }
 ```
 
-Claude Code resolves a `.` entry to the project root in project settings and to `~/.claude` in user settings. Claude Code merges entries across the settings files the session loads unless [`allowManagedReadPathsOnly`](#sandbox-filesystem-allowmanagedreadpathsonly) is set, and excludes entries from repository settings while the [`permissions.blockReadsOutsideWorkingDirectories`](#sandboxed-commands-under-the-block) setting is on. If managed settings or `--settings` include [certain keys](sandbox-admin-config.md#repository-settings-under-an-admin-required-sandbox) or a read deny, such as a `denyRead` entry, Claude Code can also exclude a repository’s `allowRead` entries.
+Claude Code resolves a `.` entry to the project root in project settings and to `~/.claude` in user settings. Claude Code merges entries across the settings files the session loads unless [`allowManagedReadPathsOnly`](#sandbox-filesystem-allowmanagedreadpathsonly) is set, and excludes entries from repository settings while the [`permissions.blockReadsOutsideWorkingDirectories`](#sandboxed-commands-under-the-block) setting is on. Claude Code can also exclude a repository’s `allowRead` entries in these cases:
+
+- Managed settings or `--settings` include [certain keys](sandbox-admin-config.md#repository-settings-under-an-admin-required-sandbox) or a read deny, such as a `denyRead` entry.
+- An [`ask`](#sandbox-filesystem-ask) entry in your user settings blocks reads. Claude Code then excludes some entries, such as those at or inside the blocked path.
+
+### [](#sandbox-filesystem-ask)`sandbox.filesystem.ask`
+
+List paths that you want to approve before sandboxed commands use them. If a blocked command’s error names the path, you see a permission prompt after Claude finishes responding. Requires Claude Code v2.1.354 or later.
+
+- **Scope**: [`Any file`](#scopes)
+- **Type**: array of path strings, using the [sandbox path prefixes](#sandbox-path-prefixes), or objects with a `path` field and these optional fields:
+  - `access`: `"write"` to block only writes
+  - `reason`: text to show in the permission prompt, ignored in project and local settings
+  - `yesLasts`: `"session"` to remove the choice to save your approval for later sessions
+- **Default**: unset
+
+This example for your user settings blocks access to `~/Notes` and write access to `~/Reports` until you allow each path:
+
+settings.json
+
+```python
+{
+  "sandbox": {
+    "filesystem": {
+      "ask": [
+        "~/Notes",
+        { "path": "~/Reports", "access": "write", "yesLasts": "session" }
+      ]
+    }
+  }
+}
+```
+
+Your approval lasts for the current session. If the permission prompt offers **always**, choose it to save an allow rule that you can delete in [`/permissions`](permissions.md#manage-permissions). What your approval allows depends on where the entry is:
+
+- **User settings, managed settings, or `--settings`**: reads, plus writes as with [`allowWrite`](#sandbox-filesystem-allowwrite)
+- **Project or local settings**: the access that commands would have without the entry
+
+Access to a listed path doesn’t depend on your approval in these cases:
+
+- **Not blocked**: cases include Claude’s [file tools](permissions.md#read-and-edit), [commands outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox), and reads that an applied [`allowRead`](#sandbox-filesystem-allowread) entry at or inside the path allows
+- **Readable on Linux and WSL2**: the session’s starting folder or an added [working directory](permissions.md#working-directories), if it’s at or inside the path
+- **Still blocked after you approve**: access that [`denyRead`](#sandbox-filesystem-denyread) and [`denyWrite`](#sandbox-filesystem-denywrite) entries or `Read` and `Edit` deny rules block
+- **Blocked with no permission prompt**: cases include `claude -p` runs and entries from the [Enterprise Admin Console](https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code) or [parent settings](../13-Enterprise-Admin/managed-settings.md#let-an-embedding-host-add-policy)
 
 ### [](#sandbox-filesystem-allowmanagedreadpathsonly)`sandbox.filesystem.allowManagedReadPathsOnly`
 
@@ -1695,7 +1739,13 @@ settings.json
 }
 ```
 
-With the layer off, Claude Code doesn’t enforce `denyRead` entries, `credentials.files` `deny` entries, `mask` entries that fell back to `deny`, or the list of [locations hidden by default](sandbox-reference.md#credentials-hidden-by-default). `credentials.envVars` entries and applied `mask` entries keep working.
+With filesystem isolation off, Claude Code doesn’t enforce the following limits:
+
+- `denyRead`, `denyWrite`, and [`ask`](#sandbox-filesystem-ask) entries
+- Deny entries in `credentials.files`, including `mask` entries that fell back to denying
+- The list of [locations hidden by default](sandbox-reference.md#credentials-hidden-by-default)
+
+`credentials.envVars` entries and applied `mask` entries keep working.
 
 ### [](#sandbox-ignoreviolations)`sandbox.ignoreViolations`
 
@@ -2345,7 +2395,7 @@ Deny sandboxed commands access to hosts outside the allowlist instead of prompti
 - **Scope**: [`User or managed`](#scopes), and `--settings`. A repository can’t turn it on or off.
 - **Type**: Boolean
   - `true`: Claude Code denies sandboxed commands access to hosts outside the allowlist
-  - `false`: Claude Code allows, prompts for, or refuses a host outside the allowlist [by permission mode](sandbox-reference.md#hosts-outside-your-allowed-domains), unless another trusted settings file sets `true`
+  - `false`: Claude Code allows, asks you about, or refuses a host outside the allowlist [by permission mode](sandbox-reference.md#hosts-outside-your-allowed-domains), unless a setting such as [`allowManagedDomainsOnly`](#sandbox-network-allowmanageddomainsonly) refuses it first
 - **Default**: `false`
 
 settings.json
@@ -2364,11 +2414,11 @@ In-process tools such as `WebFetch` still follow their [permission rules](sandbo
 
 ### [](#sandbox-network-allowmanageddomainsonly)`sandbox.network.allowManagedDomainsOnly`
 
-Lock the network allowlist to what managed settings define. Claude Code then honors only `allowedDomains` and `WebFetch(domain:...)` allow rules from managed settings, ignores domains from user, project, local, and `--settings` settings, and blocks a non-allowed domain automatically instead of prompting.
+Lock the network allowlist to what managed settings define. The sandbox then honors only managed allow entries, such as `allowedDomains` and `WebFetch(domain:...)` allow rules, and blocks a non-allowed domain automatically. By default, the `WebFetch` tool doesn’t read this key, so its own [permission rules](permissions.md#webfetch) still apply.
 
 - **Scope**: [`Managed`](#scopes)
 - **Type**: Boolean
-  - `true`: Claude Code honors only `allowedDomains` and `WebFetch(domain:...)` allow rules from managed settings and blocks a non-allowed domain instead of prompting
+  - `true`: the sandbox honors only managed allow entries and blocks a non-allowed domain automatically
   - `false`: domains from other settings files can merge into the allowlist
 - **Default**: `false`
 
@@ -2671,7 +2721,7 @@ Have Claude Code snapshot the files Claude edits so [`/rewind`](checkpointing.md
 - **Scope**: [`Any file`](#scopes)
 - **Type**: Boolean
   - `true`: Claude Code snapshots the files Claude edits so `/rewind` can restore them
-  - `false`: Claude Code doesn’t snapshot files, so `/rewind` can’t restore them
+  - `false`: in an interactive terminal session, Claude Code doesn’t snapshot files, so `/rewind` can’t restore them
 - **Default**: `true`
 - **Per-session overrides**: [`CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING`](env-vars.md) turns checkpointing off for one session; whichever of the two turns it off, the other can’t turn it back on
 
@@ -2683,7 +2733,17 @@ settings.json
 }
 ```
 
-In a `-p` run or an Agent SDK session, Claude Code ignores this key unless your organization’s [managed settings](../13-Enterprise-Admin/managed-settings.md) set it to `false`, and then checkpointing stays off. That exception requires Claude Code v2.1.331 or later. Without that `false`, turn checkpointing on with the SDK’s `enableFileCheckpointing` option, or with `CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true` in a bare `-p` run. See [File checkpointing in the Agent SDK](../05-Agent-SDK/agent-sdk-file-checkpointing.md).
+In a `-p` run or an Agent SDK session, Claude Code ignores this key unless your organization’s [managed settings](../13-Enterprise-Admin/managed-settings.md) set it to `false`, and then checkpointing stays off. That exception requires Claude Code v2.1.331 or later. Without that `false`, turn checkpointing on with the SDK’s `enableFileCheckpointing` option, or with `CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true` in a bare `-p` run. See [File checkpointing in the Agent SDK](../05-Agent-SDK/agent-sdk-file-checkpointing.md). To stop snapshots in the VS Code extension’s chat panel or the desktop app’s Code tab, use `CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING` instead of this key. The variable also stops them in the terminal. Add the variable to the [`env`](#env) block of your user settings on the machine where the session runs:
+
+~/.claude/settings.json
+
+```python
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_FILE_CHECKPOINTING": "1"
+  }
+}
+```
 
 ### [](#idlecompaction)`idleCompaction`
 
@@ -4825,9 +4885,9 @@ A denied server stays blocked even if it matches an [`allowedMcpServers`](#allow
 
 ### [](#desktopmcpserverslistscope)`desktopMcpServersListScope`
 
-Choose where the desktop app checks the [MCP servers people add to it](../06-MCP-Tools/General/managed-mcp.md#local-servers-in-claude-desktop) against your managed [`allowedMcpServers`](#allowedmcpservers) and [`deniedMcpServers`](#deniedmcpservers) lists. Requires Claude Desktop v6.28899.2 or later.
+Choose where the desktop app checks the [MCP servers that users add to it](../06-MCP-Tools/General/managed-mcp.md#local-servers-in-claude-desktop) against your managed [`allowedMcpServers`](#allowedmcpservers) and [`deniedMcpServers`](#deniedmcpservers) lists. Requires Claude Desktop v6.28899.2 or later.
 
-- **Scope**: [`Managed`](#scopes). Set it, with the same value, in each source that holds your lists, apart from a [Claude apps gateway policy](../13-Enterprise-Admin/claude-apps-gateway-config.md#what-goes-in-cli), and nowhere else
+- **Scope**: [`Managed`](#scopes). Set it, with the same value, in each source that contains your lists, apart from a [Claude apps gateway policy](../13-Enterprise-Admin/claude-apps-gateway-config.md#what-goes-in-cli), and nowhere else
 - **Type**: string
   - `"code"`: both lists, in local Code tab sessions
   - `"all"`: both lists, in local Code tab sessions. Also in Chat and Cowork, for servers in `claude_desktop_config.json` but not desktop extensions. In Claude Desktop v7.37095.0 or later, also in SSH sessions
@@ -4905,7 +4965,7 @@ settings.json
 }
 ```
 
-Claude Code writes this key to `.claude/settings.local.json` when you reject a server in the approval dialog. `claude mcp get <name>` shows a rejected server as `✘ Rejected (see disabledMcpjsonServers in settings)`. Rejection takes precedence over [`enabledMcpjsonServers`](#enabledmcpjsonservers) and [`enableAllProjectMcpServers`](#enableallprojectmcpservers).
+When you reject a server in the approval dialog, Claude Code writes this key to `.claude/settings.local.json`, and the server’s [status](../06-MCP-Tools/General/mcp.md#server-status) shows as rejected. Rejection takes precedence over [`enabledMcpjsonServers`](#enabledmcpjsonservers) and [`enableAllProjectMcpServers`](#enableallprojectmcpservers).
 
 ### [](#enableallprojectmcpservers)`enableAllProjectMcpServers`
 
@@ -5682,7 +5742,7 @@ Use this key when your refresh flow writes to `.aws`; use [`awsCredentialExport`
 
 ### [](#awscredentialexport)`awsCredentialExport`
 
-Run your own command that prints AWS credentials as JSON, so Claude Code can call [Amazon Bedrock](amazon-bedrock.md) with credentials that don’t live in your `.aws` directory. Claude Code accepts the `aws sts` output shape and the flat `aws configure export-credentials` shape, and scopes the credentials to its own Bedrock client, so the shell commands Claude runs still see your ambient credentials.
+Run your own command that prints AWS credentials as JSON, so Claude Code can call [Amazon Bedrock](amazon-bedrock.md) with credentials that don’t live in your `.aws` directory. Claude Code accepts the `aws sts` output shape and the flat `aws configure export-credentials` shape, and scopes the credentials to its own Bedrock client. The shell commands Claude runs can still see your ambient credentials.
 
 - **Scope**: [`Any file`](#scopes)
 - **Type**: string, a shell command line
@@ -5755,7 +5815,7 @@ Restrict which kind of account people can log in with: `"claudeai"` for claude.a
   - `"claudeai"`: claude.ai sign-in
   - `"console"`: Claude Console sign-in. For Claude Desktop’s own sign-in, see [Restrict sign-in to Claude Console](../16-Mobile-Desktop/desktop.md#restrict-sign-in-to-claude-console).
   - `"gateway"`: Claude Code sends people to a cloud gateway instead of a first-party login
-- **Default**: unset, so people pick a login method
+- **Default**: unset, so developers pick a login method
 
 settings.json
 
@@ -5773,7 +5833,7 @@ Set the gateway URL the `/login` Cloud gateway screen connects to, so people rea
 
 - **Scope**: [`User or managed`](#scopes). Read from a managed source on the machine: `managed-settings.json`, the macOS plist or Windows HKLM registry, or a policy helper. On a machine with none of those, Claude Code v2.1.295 or later also reads it from [user settings](../13-Enterprise-Admin/claude-apps-gateway.md#set-the-gateway-url-in-user-settings). Claude Code ignores it in HKCU and server-managed settings.
 - **Type**: string, a full URL including the scheme
-- **Default**: unset, so the Cloud gateway screen shows an error telling people to contact their IT administrator
+- **Default**: unset, so the Cloud gateway screen shows an error telling developers to contact their IT administrator
 
 managed-settings.json
 
@@ -5902,7 +5962,7 @@ Set the refresh interval with [`CLAUDE_CODE_OTEL_HEADERS_HELPER_DEBOUNCE_MS`](en
 
 ## [](#updates-and-versioning)Updates and versioning
 
-Choose an update channel and, for organizations, pin the versions people can run. See [Update Claude Code](../01-Getting-Started/setup.md#update-claude-code).
+Choose an update channel. If you manage Claude Code for an organization, you can also pin the versions that developers can run. See [Update Claude Code](../01-Getting-Started/setup.md#update-claude-code).
 
 ### [](#autoupdateschannel)`autoUpdatesChannel`
 
@@ -6148,7 +6208,7 @@ managed-settings.json
 }
 ```
 
-Usage by Project is [self-reported](../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md#h_b16fc7dd98): people can choose the Project, and Anthropic doesn’t check that their work belongs to it. If Claude Code sends a Project that someone can’t open in claude.ai, their usage might be reported with no Project. To stop people from choosing a different Project with their settings files or `--settings`, set `attributionProject` in managed settings. They can still choose one by setting [`CLAUDE_CODE_ATTRIBUTION_PROJECT`](env-vars.md#variables) before they start Claude Code.
+Usage by Project is [self-reported](../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md#h_b16fc7dd98): developers can choose the Project, and Anthropic doesn’t check that their work belongs to it. If Claude Code sends a Project that someone can’t open in claude.ai, their usage might be reported with no Project. To stop developers from choosing a different Project with their settings files or `--settings`, set `attributionProject` in managed settings. They can still choose one by setting [`CLAUDE_CODE_ATTRIBUTION_PROJECT`](env-vars.md#variables) before they start Claude Code.
 
 ### [](#cleanupperioddays)`cleanupPeriodDays`
 
@@ -6495,7 +6555,10 @@ managed-settings.json
 }
 ```
 
-Once an admin source turns the chain on, HKCU policy joins it on WSL only when HKCU also sets the key to `true`. That copy doesn’t turn the chain on by itself. A Windows source that contains only this key, set to `true` or `false`, doesn’t count as a policy source, so a lower-priority source still supplies the policy. This key has no effect on native Windows. Claude Code reads `true` and `false` with or without quotes and reads `null` as removing the key. An admin-controlled Windows source that holds any other value counts as a [present admin document](../13-Enterprise-Admin/managed-settings.md#present-admin-documents) with the chain turned on: neither `/etc/claude-code` nor HKCU applies, and a startup warning names the key. An HKLM value or Windows-folder file that exists but can’t be read also keeps `/etc/claude-code` from applying whether or not the chain is on. Requires Claude Code v2.1.282 or later.
+Once an admin source turns the chain on, HKCU policy joins it on WSL only when HKCU also sets the key to `true`. A Windows source that contains only this key, set to `true` or `false`, doesn’t count as a policy source, so a lower-priority source still supplies the policy. This key has no effect on native Windows. Claude Code reads `true` and `false` with or without quotes and reads `null` as removing the key. Requires Claude Code v2.1.282 or later. On those versions, Claude Code also skips `/etc/claude-code` in these cases:
+
+- **An admin-controlled Windows source sets this key to a value other than `true`, `false`, or `null`**: it counts as a [present admin document](../13-Enterprise-Admin/managed-settings.md#present-admin-documents) with the chain turned on. Claude Code skips HKCU too, and a startup warning names the key.
+- **A managed settings file under `C:\Program Files\ClaudeCode\` exists but can’t be read, or the HKLM value is too large to read**: the skip applies with the chain on or off.
 
 ## [](#global-config-settings)Global config settings
 

@@ -78,7 +78,7 @@ Work backward from target properties to candidate structures, validate them with
 
 Work across your literature databases, research platforms, and productivity tools in one place.
 
-[Explore connectors](../14-Connectors/connectors.md)
+[Explore connectors](../04-API-Reference/Other/partners-mcp.md)
 
 ## Products and programs to support scientists
 
@@ -159,7 +159,7 @@ Apply for credits
 
 When a project outgrows existing capacity, apply for extra usage credits through the AI for Science program.
 
-\*Extra [usage limits](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax and may change at Anthropic’s discretion.
+\*Extra [usage limits](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax and may change at Anthropic’s discretion.
 
 Promotional pricing is not guaranteed, given limited availability. Final pricing confirmed after verification at sign up.
 
@@ -378,7 +378,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -503,7 +503,7 @@ No. Claude does not train on your conversations, uploaded files, or research dat
 
 ## Developers
 
-- [Developer docs](../02-Claude-Code-CLI/code-home.md)
+- [Developer docs](../01-Getting-Started/overview.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)

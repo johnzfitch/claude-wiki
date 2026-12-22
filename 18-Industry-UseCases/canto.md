@@ -2,7 +2,7 @@
 title: "Voice of the CEO Q & A with Wain Kellum of Canto | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/canto"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:28:05Z"
+fetched_at: "2026-12-22T06:30:06Z"
 tags: ["agents", "case-studies"]
 ---
 

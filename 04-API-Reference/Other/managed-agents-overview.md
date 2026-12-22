@@ -2,37 +2,45 @@
 title: "Claude Managed Agents overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/overview"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:08Z"
+fetched_at: "2026-12-22T06:27:23Z"
 tags: ["agents", "api"]
 ---
 
 # Claude Managed Agents overview
 
-Copy page
-
-
-
 Pre-built, configurable agent harness that runs in managed infrastructure. Best for long-running tasks and asynchronous work.
 
-Copy page
+
 
-
+Agent loop**
 
-Managed Agents
+Sandbox**
 
+Session state**
+
+Status  
 Beta
 
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Anthropic offers two ways to build with Claude, each suited to different use cases:
 
@@ -139,7 +147,7 @@ Claude Managed Agents is in beta. All Managed Agents endpoints require the `mana
 
 To get started, you need:
 
-1.  A [Claude API key](spending-cost.md) from the Claude Console.
+1.  A [Claude API key](platform-claude-com-playground.md) from the Claude Console.
 2.  The `managed-agents-2026-04-01` beta header on all requests.
 3.  Access to Claude Managed Agents (enabled by default for all API accounts).
 
@@ -151,10 +159,7 @@ See [Rate limits](managed-agents-reference.md#rate-limits) and [Branding guideli
 
 ## Availability
 
-Managed Agents
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Managed Agents are the same across all supported platforms.
@@ -162,69 +167,64 @@ Availability requirements for Managed Agents are the same across all supported p
 Claude API
 
 Status  
-Beta
+Beta
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousStop reasons](../Guides/build-with-claude-handling-stop-reasons.md)[NextGet started with Claude Managed Agents](managed-agents-quickstart.md)

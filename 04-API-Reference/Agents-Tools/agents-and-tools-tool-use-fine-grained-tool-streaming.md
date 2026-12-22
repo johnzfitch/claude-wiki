@@ -2,32 +2,41 @@
 title: "Fine-grained tool streaming - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:37Z"
+fetched_at: "2026-12-22T06:27:29Z"
 tags: ["api"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Fine-grained tool streaming
-
-Copy page
-
-
 
 Stream tool inputs without server-side JSON buffering for latency-sensitive applications.
 
-Copy page
+write_fileStreaming
 
-
+{ "path": "notes.md",
 
-Fine-grained tool streaming
+"text": "Meeting no▍
 
-- Feature of [Message streaming](../Guides/build-with-claude-streaming.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Feature of  
+- [Message streaming](../Guides/build-with-claude-streaming.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Fine-grained tool streaming delivers a tool’s input to your client as Claude generates it, without server-side buffering or JSON validation. Skipping the buffering step reduces the time to the first fragment of a large parameter, such as a document or a block of code, and the fragments arrive through the same [Streaming messages](../Guides/build-with-claude-streaming.md) events as standard tool use.
 
@@ -61,6 +70,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -70,7 +83,7 @@ client = anthropic.Anthropic()
 
 with client.messages.stream(
     max_tokens=65536,
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "name": "make_file",
@@ -121,13 +134,15 @@ Complete tool input: {"filename": "poem.txt", "lines_of_text": ["The Wanderer's 
 
 Without `eager_input_streaming`, the API buffers and validates each parameter value before streaming it back, so nothing prints for a large parameter until Claude has finished generating it. With it, fragments arrive from the moment Claude starts the parameter, and they are typically longer, with fewer mid-word breaks.
 
+On [models later than Claude 5.5](../Guides/build-with-claude-structured-outputs-later-models.md), the input of a [strict tool](agents-and-tools-tool-use-strict-tool-use.md) can arrive in larger parts or all at once at the end of the call. This happens even with fine-grained streaming on. The call’s block can stay open with its input cut short, so run the tool only when the stop reason is `tool_use`. Don’t send an open block back in your next request. See [Streaming strict tool calls](agents-and-tools-tool-use-strict-tool-use.md#streaming-strict-tool-calls).
+
 ## Accumulating tool input deltas
 
 The accumulation contract is the same as for standard tool-use streaming, so this section applies with and without `eager_input_streaming`. See [Input JSON delta](../Guides/build-with-claude-streaming.md#input-json-delta) in Streaming messages for the event format. Fine-grained tool streaming changes what you can assume about the result: the server streams fragments without validating them, so the accumulated string might not be valid JSON.
 
 When a `tool_use` content block streams, the initial `content_block_start` event contains `input: {}` (an empty object). This is a placeholder. The actual input arrives as a series of `input_json_delta` events, each carrying a `partial_json` string fragment. To assemble the full input, concatenate these fragments and parse the result when the block closes.
 
-Where your SDK provides an accumulator helper (as the Python, TypeScript, Go, Java, and Ruby tabs in the previous example do), it handles this for you. Use the manual pattern when your SDK has no helper or when you want full control over how the input is assembled.
+Where your SDK provides an accumulator helper, it handles this for you. Use the manual pattern when your SDK has no helper or when you want full control over how the input is assembled.
 
 The accumulation contract:
 
@@ -157,6 +172,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -167,7 +186,7 @@ client = anthropic.Anthropic()
 tool_inputs: dict[int, str] = {}  # index -> accumulated JSON string
 
 with client.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -203,7 +222,7 @@ with client.messages.stream(
 
 
 
-Reacting to fragments and assembling them are separate concerns. The first example reacts to each fragment as it arrives and still hands assembly to the SDK in the tabs that use an accumulator helper. Use the manual pattern when you are not using an accumulator helper or when you want full control over assembly.
+Reacting to fragments and assembling them are separate concerns. The first example reacts to each fragment as it arrives and, where it uses an accumulator helper, leaves assembly to the SDK.
 
 ## Handling invalid JSON in tool responses
 
@@ -234,6 +253,8 @@ Return the wrapper, serialized to a string, as the `content` of a [tool result](
 
 Build the wrapper with your JSON library rather than by concatenating strings, so quotes and other special characters in the invalid input are escaped correctly.
 
+This section doesn’t apply to a [strict tool call whose block stays open](agents-and-tools-tool-use-strict-tool-use.md#streaming-strict-tool-calls). Leave that call out of your next request.
+
 ## Next steps
 
 
@@ -260,10 +281,7 @@ Directory of Anthropic-provided tools and reference for optional tool definition
 
 ## Availability
 
-Fine-grained tool streaming
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Fine-grained tool streaming are the same across all supported platforms.
@@ -271,69 +289,70 @@ Availability requirements for Fine-grained tool streaming are the same across al
 Claude API
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-HIPAAEligible
+[PreviousProgrammatic tool calling](agents-and-tools-tool-use-programmatic-tool-calling.md)[NextMCP](agents-and-tools-mcp-connector.md)

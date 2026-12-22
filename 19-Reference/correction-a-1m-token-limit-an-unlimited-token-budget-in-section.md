@@ -2,7 +2,7 @@
 title: "●​ Correction: “a 1M token limit” -> “an unlimited token budget” in section…"
 source_url: "https://www-cdn.anthropic.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:27:51Z"
+fetched_at: "2026-12-22T06:28:00Z"
 tags: ["news-research"]
 ---
 

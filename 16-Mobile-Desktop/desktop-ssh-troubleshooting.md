@@ -2,8 +2,8 @@
 title: "Troubleshoot SSH sessions in Claude Desktop - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ssh-troubleshooting"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-18T06:26:33Z"
-last_modified: "Fri, 18 Dec 2026 05:38:11 GMT"
+fetched_at: "2026-12-22T06:26:34Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["api", "claude-code", "desktop", "hooks", "mcp"]
 ---
 
@@ -198,8 +198,18 @@ Rerun the same `ssh` command with `-v -S none` added, and don’t enter a passwo
 
 If an SSH server or your own key uses an old encryption method, you see the warning `Claude may stop connecting to <host>` or the error `Incompatible SSH server`. To see which method it is, select **Details** in the warning or **View details** in the error. Make the change for that method, then quit and reopen Claude Desktop:
 
-- **`SSH key exchange`, or `no matching key exchange method`**: update OpenSSH on the server, or on the jump host if the text says `jump host`. If its `sshd_config` has a `KexAlgorithms` line, add `ecdh-sha2-nistp521`, which Claude Desktop accepts, and reload `sshd`.
-- **`SSH key type ssh-dss (DSA)`**: create an Ed25519 key with `ssh-keygen -t ed25519`, and add its public key to `~/.ssh/authorized_keys` on the server. Set the connection’s **SSH key (optional)** field to the new private key’s path, then remove the DSA key from your SSH agent with `ssh-add -d` and that key’s path.
+- **`SSH key exchange`, or `no matching key exchange method`**: update OpenSSH on the server, or on the jump host if the text says `jump host`. Check that machine’s `sshd_config` and the files in `/etc/ssh/sshd_config.d/`. Add `ecdh-sha2-nistp521`, which Claude Desktop accepts, to each `KexAlgorithms` line whose list doesn’t start with `-`. If you edited any, reload `sshd`.
+- **`SSH key type ssh-dss (DSA)`**: your SSH agent signs in with a DSA key. Add a new key, and leave the DSA key where it is, including in the agent, which may have your only copy. In PowerShell on your Windows computer:
+  1.  To create a key, run `ssh-keygen -t ecdsa -b 384` and accept the default file name. If it asks whether to overwrite a file, enter `n`, and use your existing `id_ecdsa` key for the next steps.
+  2.  To load the key into the SSH agent, run `ssh-add`.
+  3.  To add the key to each Linux or macOS server that you reach with the DSA key, run this command. Replace `<host>` with the connection’s **SSH host** value. If the connection has an **SSH port** value, add `-p <port>` before the host. On a Windows server, add the line in `id_ecdsa.pub` to the account’s `authorized_keys` file instead.
+
+      ``` shiki
+      cat ~/.ssh/id_ecdsa.pub | ssh -o PubkeyAcceptedKeyTypes=+ssh-dss <host> "(echo; cat) >> .ssh/authorized_keys"
+      ```
+  4.  To check the new key, run `ssh <host>`, with the same `-p <port>` if you used it in step 3. If you’re signed in without entering your account’s password, the key works.
+
+  The warning may stay until Claude Desktop ends support for DSA keys. From then on, it uses the new key.
 - **`no matching` followed by `host key type`, `cipher`, or `MAC`**: ask the server’s administrator to update its SSH server
 
 ### [](#failure-after-login)Remote setup failure after SSH login
@@ -337,7 +347,15 @@ Set the [proxy and CA variables](../13-Enterprise-Admin/network-config.md) in `~
 - `The connection from <host> to the API failed`
 - `Claude Code on <host> couldn’t verify the API connection’s certificate`
 
-By default, proxy and CA variables that you set in `/etc/profile`, `~/.profile`, `~/.bash_profile`, `~/.zprofile`, or `~/.zshrc` don’t reach Claude Code in an SSH session. Keep any keys already in `settings.json` when you add the variables under `env`. For the CA certificate file, use [`NODE_EXTRA_CA_CERTS`](../13-Enterprise-Admin/network-config.md#custom-ca-certificates). This example sets a proxy and a CA file:
+An SSH session can start without the proxy and CA variables that you set in these files:
+
+- `/etc/profile`
+- `~/.profile`
+- `~/.bash_profile`
+- `~/.zprofile`
+- `~/.zshrc`
+
+Keep any keys already in `settings.json` when you add the variables. This example sets a proxy and a [CA certificate file](../13-Enterprise-Admin/network-config.md#custom-ca-certificates):
 
 ```python
 {

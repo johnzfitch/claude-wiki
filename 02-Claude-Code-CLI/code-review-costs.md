@@ -2,8 +2,8 @@
 title: "Code Review costs and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-costs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-15T06:24:41Z"
-last_modified: "Tue, 15 Dec 2026 01:07:08 GMT"
+fetched_at: "2026-12-22T06:27:46Z"
+last_modified: "Tue, 22 Dec 2026 06:10:34 GMT"
 tags: ["claude-code"]
 ---
 
@@ -73,7 +73,7 @@ Code Review has no monthly spend limit of its own, including on a trial of your 
 - **Organization spend limit**: your organization’s overall monthly spend limit for usage credits. Raise it on the same page.
 - **Usage credits balance**: your organization’s balance of usage credits. Add credits on the same page.
 
-Code Review also skips reviews once what’s left is less than the expected cost of one review. When a review is skipped, developers see a [comment on the PR](code-review-troubleshooting.md#review-didn%E2%80%99t-run-and-the-pr-shows-a-budget-message) that names the cause and links to the usage settings. To monitor spend, use the [analytics dashboard](#view-usage).
+Code Review also skips reviews once what’s left is less than the expected cost of one review. In these cases, developers see a [comment on the PR](code-review-troubleshooting.md#review-didn%E2%80%99t-run-and-the-pr-shows-a-budget-message). To monitor spend, use the [analytics dashboard](#view-usage).
 
 ## [](#view-usage)View usage
 

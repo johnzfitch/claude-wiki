@@ -2,8 +2,8 @@
 title: "Require Bash sandboxing for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-admin-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:22Z"
-last_modified: "Fri, 18 Dec 2026 05:40:40 GMT"
+fetched_at: "2026-12-22T06:27:34Z"
+last_modified: "Tue, 22 Dec 2026 06:22:01 GMT"
 tags: ["claude-code"]
 ---
 
@@ -155,6 +155,7 @@ Developers can add entries to the following keys, on top of your managed entries
 
 - `excludedCommands`
 - [`filesystem.allowWrite`](settings-reference.md#sandbox-filesystem-allowwrite)
+- [`filesystem.ask`](settings-reference.md#sandbox-filesystem-ask)
 - [`network.allowUnixSockets`](settings-reference.md#sandbox-network-allowunixsockets)
 - [`network.allowMachLookup`](settings-reference.md#sandbox-network-allowmachlookup)
 - [`ignoreViolations`](settings-reference.md#sandbox-ignoreviolations)

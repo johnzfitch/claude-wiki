@@ -2,30 +2,40 @@
 title: "Text editor tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:54Z"
+fetched_at: "2026-12-22T06:26:53Z"
 tags: ["api"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Text editor tool
-
-Copy page
-
-
 
 Give Claude the Anthropic-defined text editor tool to view, create, and edit files, and handle its view, str_replace, create, and insert commands.
 
-Copy page
+`config.py`
 
-
+retries = 3
 
-Text editor tool
+\- timeout = 5
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+\+ timeout = 30
+
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Claude can use an Anthropic-schema text editor tool to view and modify text files, helping you debug, fix, and improve your code or other text documents. This allows Claude to directly interact with your files, providing hands-on assistance rather than just suggesting changes.
 
@@ -68,6 +78,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -76,7 +90,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {
@@ -299,6 +313,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -307,7 +325,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[{"type": "text_editor_20250728", "name": "str_replace_based_edit_tool"}],
     messages=[
@@ -330,7 +348,7 @@ Output
 ```python
 {
   "id": "msg_01XAbCDeFgHiJkLmNoPQrStU",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "tool_use",
   "role": "assistant",
   "content": [
@@ -371,6 +389,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -379,7 +401,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[{"type": "text_editor_20250728", "name": "str_replace_based_edit_tool"}],
     messages=[
@@ -433,7 +455,7 @@ Output
 ```python
 {
   "id": "msg_01VwXyZAbCdEfGhIjKlMnO",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "tool_use",
   "role": "assistant",
   "content": [
@@ -476,6 +498,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -484,7 +510,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[{"type": "text_editor_20250728", "name": "str_replace_based_edit_tool"}],
     messages=[
@@ -534,7 +560,7 @@ Output
 ```python
 {
   "id": "msg_01IjKlMnOpQrStUvWxYzAb",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "stop_reason": "end_turn",
   "role": "assistant",
   "content": [
@@ -571,9 +597,9 @@ The tool type is `type: "text_editor_20250728"` for Claude 4 and later models.
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -621,9 +647,9 @@ The tool type is `type: "text_editor_20250728"` for Claude 4 and later models.
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -770,6 +796,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -802,6 +830,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -809,7 +839,7 @@ Python
 ```python
 def safe_replace(file_path, old_text, new_text):
     """Replace text only if there's exactly one match."""
-    with open(file_path, "r") as f:
+    with open(file_path, "r", encoding="utf-8") as f:
         content = f.read()
 
     count = content.count(old_text)
@@ -819,7 +849,8 @@ def safe_replace(file_path, old_text, new_text):
         return f"Error: Found {count} matches"
     else:
         new_content = content.replace(old_text, new_text)
-        with open(file_path, "w") as f:
+        # Write ? for invalid Unicode, since an error here would leave the file empty
+        with open(file_path, "w", encoding="utf-8", errors="replace") as f:
             f.write(new_content)
         return "Successfully replaced text"
 ```
@@ -841,6 +872,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -917,10 +950,7 @@ Run shell commands with Claude.
 
 ## Availability
 
-Text editor tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Text editor tool are the same across all supported platforms.
@@ -928,71 +958,70 @@ Availability requirements for Text editor tool are the same across all supported
 Claude API
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `text_editor` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Client-side tool run in your environment.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-Client-side tool run in your environment.
-
-HIPAAEligible
+[PreviousBash tool](agents-and-tools-tool-use-bash-tool.md)[NextComputer use tool](agents-and-tools-tool-use-computer-use-tool.md)

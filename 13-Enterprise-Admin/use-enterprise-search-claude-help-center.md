@@ -2,7 +2,7 @@
 title: "Use enterprise search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12489464"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:27:33Z"
+fetched_at: "2026-12-22T06:28:43Z"
 tags: ["enterprise", "search"]
 ---
 
@@ -308,7 +308,7 @@ Yes. Search queries within the project count toward your plan's standard usage l
 
 - Best for everyday knowledge access
 
-For more guidance, see **[When should I use web search, extended thinking, and Research?](../15-Claude-AI-Features/when-should-i-use-web-search-extended-thinking-and-research-claude-help-center.md)**
+For more guidance, see **[When should I use web search, extended thinking, and Research?](https://support.claude.com/en/articles/11095361)**
 
 ### What data can Claude access in my search project?
 

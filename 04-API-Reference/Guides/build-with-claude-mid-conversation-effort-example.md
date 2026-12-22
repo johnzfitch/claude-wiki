@@ -2,21 +2,15 @@
 title: "Build an orchestration mode - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:48Z"
+fetched_at: "2026-12-22T06:27:01Z"
 tags: ["agents", "api", "subagents"]
 ---
 
+2.  [Mid-conversation changes](build-with-claude-mid-conversation-system-messages.md)
+
 # Build an orchestration mode
 
-Copy page
-
-
-
 Build a session-level mode that grants standing consent for multiagent fan-out, switched on and off with mid-conversation system messages.
-
-Copy page
-
-
 
 An orchestration mode is a session-level switch: when it is on, the model puts maximum thoroughness behind every substantive request, scouting the task itself and then fanning work out to parallel subagents by default. When it is off, the same orchestration tool goes back to per-request opt-in.
 
@@ -52,6 +46,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -72,7 +70,7 @@ import anthropic
 
 client = anthropic.Anthropic()
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 EFFORT = "xhigh"
 
 SYSTEM_PROMPT = (
@@ -113,6 +111,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -152,6 +154,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -257,6 +263,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -334,6 +344,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -419,6 +433,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -480,6 +498,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -578,6 +600,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -705,6 +731,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -768,3 +798,5 @@ Defining tools, handling tool calls, and tool results.
 [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md)
 
 The Anthropic-defined bash tool this example runs locally.
+
+[PreviousMid-conversation changes](build-with-claude-mid-conversation-system-messages.md)[NextFast mode](build-with-claude-fast-mode.md)

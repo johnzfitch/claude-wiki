@@ -2,7 +2,7 @@
 title: "AI agents | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/agents"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:27:06Z"
+fetched_at: "2026-12-22T06:27:15Z"
 tags: ["agents", "case-studies"]
 ---
 
@@ -141,9 +141,9 @@ Claude Code is an agentic tool. Developers work with Claude directly from their 
 
 - 
 
-  > “Developers want agents that can take on real software work and finish it. In our testing across GitHub Copilot CLI and VS Code, Claude Opus 5.5 used among the fewest tokens and steps we measured. In VS Code, it solved more terminal tasks than Opus 5 in less than half the steps. More than making individual tasks more efficient, it’s making developers’ bigger projects more achievable.”
+  > “An example of a long, multi-step task we’d give Claude Opus 5.6 is a credit committee review. In one of our eval tasks, from a one-line prompt, Opus 5.6 read a loan’s full amendment chain, including an amendment filed only as an exhibit. It caught where the company’s filings disagreed with the credit agreement, details Opus 5.5 missed.”
 
-  Mario Rodriguez, Chief Product Officer
+  Joseph Renner, Applied Research
 
 ## AI agent resources
 

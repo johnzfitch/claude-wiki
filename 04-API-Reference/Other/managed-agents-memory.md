@@ -2,37 +2,49 @@
 title: "Using agent memory - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/memory"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:08Z"
+fetched_at: "2026-12-22T06:27:22Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Using agent memory
-
-Copy page
-
-
 
 Give your agents persistent memory that survives across sessions using memory stores.
 
-Copy page
+
 
-
+Monday’s sessionWrite
 
-Memory stores
+Tuesday’s sessionRead
 
+Today’s sessionRead
+
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - Varies; see details
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- [Varies](#feature-availability)
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Each Managed Agents session starts with a fresh context by default. When a session ends, any state the agent built up is gone. Memory stores let the agent carry information across sessions: user preferences, project conventions, prior mistakes, and domain context.
 
@@ -72,7 +84,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -118,7 +134,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguagePython
 
 Python
 
@@ -161,6 +181,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -232,6 +256,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -269,6 +297,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -304,6 +336,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -341,6 +377,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -377,6 +417,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -410,6 +454,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -427,7 +475,7 @@ See the [Delete a memory](../Endpoints/beta-memory-stores-memories-delete.md)Pre
 
 Every mutation to a memory creates an immutable **memory version** (`memver_...`). Use the version endpoints to audit who changed what and when, to inspect or restore a prior snapshot, and to scrub sensitive content out of history with redact.
 
-Versions belong to the store (not the individual memory) and are not deleted when the memory itself is deleted, so the audit trail also covers deleted memories, subject to the retention described later. Versions are retained for 30 days after they are written; however, the recent versions of a live memory are always kept regardless of age, so memories that change infrequently might retain history beyond 30 days. The live `client.beta.memory_stores.memories.retrieve()` call always returns the latest version; the version endpoints give you the retained history.
+Versions belong to the store, not the individual memory. Deleting a memory doesn’t delete its versions, so the audit trail also covers deleted memories. Each version is kept for 30 days after it’s written. However, the recent versions of a live memory are always kept, whatever their age. So, memories that change infrequently might retain history beyond 30 days. The live `client.beta.memory_stores.memories.retrieve()` call always returns the latest version. The version endpoints give you the retained history.
 
 There is no dedicated restore endpoint; to roll back, retrieve the version you want and write its `content` back with `client.beta.memory_stores.memories.update()` (or `client.beta.memory_stores.memories.create()` if the parent memory has been deleted, provided the version you want is still retained).
 
@@ -454,6 +502,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -494,6 +546,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -531,6 +587,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -571,6 +631,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -604,6 +668,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -630,27 +698,23 @@ When a store reaches its 10,000-memory limit, writes to new memories fail: both 
 
 ## Availability
 
-Memory stores
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-agent-memory-2026-07-22
+- 
+  Copy`agent-memory-2026-07-22`
 
 Models  
-- All models
+- All models
 
 Note  
 Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
@@ -658,18 +722,17 @@ Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Note  
 On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
@@ -677,18 +740,17 @@ On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` bet
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-agent-memory-2026-07-22
+- 
+  Copy`agent-memory-2026-07-22`
 
 Models  
-- All models
+- All models
 
 Note  
 On Claude Platform on AWS, sessions on self-hosted environments can’t attach memory stores. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
@@ -696,18 +758,17 @@ On Claude Platform on AWS, sessions on self-hosted environments can’t attach m
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-agent-memory-2026-07-22
+- 
+  Copy`agent-memory-2026-07-22`
 
 Models  
-- All models
+- All models
 
 Note  
 On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported for sessions on self-hosted environments. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
@@ -716,16 +777,15 @@ On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t sup
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousAccept workload authorization grants](managed-agents-accept-workload-authorization-grants.md)[NextDreams](managed-agents-dreams.md)

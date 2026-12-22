@@ -2,31 +2,31 @@
 title: "Vision - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/vision"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:32Z"
+fetched_at: "2026-12-22T06:27:44Z"
 tags: ["api"]
 ---
 
 # Vision
 
-Copy page
-
-
-
 Send images to Claude through the API and learn which limits and costs apply.
 
-Copy page
+JanFebMarApr
 
-
+signups.png
 
-Vision (images)
+Signups doubled in April.
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 This guide describes how to send images to Claude, the limits and costs that apply, and where to find guidance for [coordinate-based workflows](build-with-claude-vision-coordinates.md).
 
@@ -74,6 +74,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -84,7 +88,7 @@ image1_media_type = "image/png"
 
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -126,6 +130,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -133,7 +141,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -182,6 +190,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -195,7 +207,7 @@ with open("vision-example.jpg", "rb") as f:
 
 # Use the uploaded file in a message
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -238,6 +250,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -248,7 +264,7 @@ image2_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPA
 
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -340,7 +356,7 @@ The following table shows the downsized resolution and visual-token cost for sev
 
 When an image is downsized, Claude scales it to the largest size that fits the tier’s limits while preserving its aspect ratio. This caps the token cost. For the precise rule and a reference implementation, see [How Claude resizes and pads images](build-with-claude-vision-coordinates.md#how-claude-resizes-and-pads-images).
 
-To estimate cost, multiply the token count by the [per-token price of the model](../../17-Billing-Plans/pricing.md) you’re using. For example, at Claude Haiku 4.5’s \$1 USD per million input tokens (standard tier), the 1000×1000 image costs about \$1.30 USD per thousand images. At Claude Opus 5.5’s \$4 USD per million (high-resolution tier), the same image costs about \$5.18 USD per thousand and the 4K image about \$19.14 USD per thousand.
+To estimate cost, multiply the token count by the [per-token price of the model](../../17-Billing-Plans/pricing.md) you’re using. For example, Claude Haiku 4.5 (standard tier) costs \$1 USD per million input tokens, so 1,000 images at 1000x1000 px cost about \$1.30 USD. Claude Opus 5.6 (high-resolution tier) costs \$4 USD per million input tokens, so the same images cost about \$5.18 USD. At 3840x2160 px, 1,000 images cost about \$19.14 USD on that model.
 
 High-resolution images can use up to roughly three times more visual tokens than the same image on a standard-tier model. If you don’t need the additional fidelity that high resolution provides for computer use, screenshot understanding, and dense documents, downsample images before sending to control token costs. To minimize latency and to simplify [coordinate-based workflows](build-with-claude-vision-coordinates.md), prefer resizing images before uploading them.
 
@@ -377,6 +393,22 @@ Always carefully review and verify Claude’s image interpretations, especially 
 
 ------------------------------------------------------------------------
 
+## Turn off images and PDFs by URL
+
+An organization admin can turn off **Allow images and PDFs by URL** on the [**Capabilities**](../Other/settings-workspaces.md) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+- A Messages API request that includes an image or PDF with a `url` source fails with the error code `organization_media_urls_disabled`.
+- In a [message batch](build-with-claude-batch-processing.md), each such request gets an `errored` result.
+- In a [Claude Managed Agents](../Other/managed-agents-overview.md) session, the agent continues without any image or PDF that has a `url` source, including one sent before the setting was turned off. The agent doesn’t get a dropped file back when the setting is turned on again, so send it again in a new message.
+
+Base64-encoded and `file_id` sources keep working.
+
+The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
+The **Capabilities** page has separate settings for [web search](../Agents-Tools/agents-and-tools-tool-use-web-search-tool.md), [web fetch](../Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md), and the [MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md#turn-off-the-mcp-connector-for-your-organization).
+
+------------------------------------------------------------------------
+
 ## FAQ
 
 ### What image file types does Claude support?
@@ -385,7 +417,7 @@ JPEG, PNG, GIF, and WebP. See [Supported formats](#supported-formats).
 
 ### Can Claude read image URLs?
 
-Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](#url-based-image-example).
+Yes. Use the `url` source type instead of `base64` in the `image` content block. See the [URL-based image example](#url-based-image-example). An organization admin can [turn off images by URL](#turn-off-images-and-pdfs-by-url).
 
 ### Is there a limit to the image file size I can upload?
 
@@ -439,42 +471,39 @@ See the Messages API documentation, including example API calls involving images
 
 ## Availability
 
-Vision (images)
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 APIs  
-- Messages API
+- Messages API
 
 Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
 
-- Managed Agents
+- Managed Agents
 
 Base64 sources only.
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
@@ -482,28 +511,28 @@ Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower tot
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Only base64 image sources. A lower [request size limit](../Endpoints/overview.md#request-size-limits) than the Claude API’s.
@@ -511,7 +540,9 @@ Only base64 image sources. A lower [request size limit](../Endpoints/overview.md
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousText watermark](build-with-claude-text-watermark.md)[NextCoordinates and bounding boxes](build-with-claude-vision-coordinates.md)

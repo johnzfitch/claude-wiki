@@ -1,9 +1,9 @@
 ---
 title: "Plugins overview - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/plugins"
+source_url: "https://code.claude.com/docs/en/plugins/overview"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-21T06:27:10Z"
-last_modified: "Sun, 20 Dec 2026 21:03:38 GMT"
+fetched_at: "2026-12-22T06:27:33Z"
+last_modified: "Tue, 22 Dec 2026 06:10:31 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -120,7 +120,7 @@ The same plugin format also installs on claude.ai and in Cowork, where a differe
 
 ## [](#next-steps)Next steps
 
-Most people start by installing a plugin from Anthropic’s official marketplace, which Claude Code adds the first time you start an interactive terminal session. Run `/plugin` in a terminal session to browse it, or follow [Install and manage plugins](discover-plugins.md), which also covers the desktop app and VS Code. To see what’s in that marketplace before you open Claude Code, browse [Claude Marketplace](https://claude.com/marketplace/plugins) on the web. To build your own, [Create a plugin](plugins-create.md) starts with an empty directory and ends with a working plugin. Once you’ve installed or built a plugin, these pages cover what comes next:
+Start by [installing a plugin](discover-plugins.md) from Anthropic’s official marketplace, which Claude Code adds the first time you start an interactive terminal session. To see what’s available, run `/plugin` in a terminal session or browse [Claude Marketplace](https://claude.com/marketplace/plugins) on the web. To build your own, [Create a plugin](plugins-create.md) starts with an empty directory and ends with a working plugin. Once you’ve installed or built a plugin, these pages cover what comes next:
 
 - **Share what you built**: [Publish and distribute a plugin](plugins-publish.md), through your own marketplace or [Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory)
 - **Check whether it works and is used**: [Test plugins with evals](plugin-evals.md) and [Measure plugin cost and usage](plugins-measure.md)

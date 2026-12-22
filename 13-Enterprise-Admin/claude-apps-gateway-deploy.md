@@ -2,8 +2,8 @@
 title: "Claude apps gateway deployment and operations - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-deploy"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:27:13Z"
-last_modified: "Fri, 18 Dec 2026 05:48:02 GMT"
+fetched_at: "2026-12-22T06:27:22Z"
+last_modified: "Tue, 22 Dec 2026 06:10:32 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -27,6 +27,7 @@ Back to top
 - [Operations](#operations)
   - [Logs](#logs)
   - [Set the operational log level](#set-the-operational-log-level)
+  - [Spot other programs using a developer’s gateway token](#spot-other-programs-using-a-developer%E2%80%99s-gateway-token)
   - [Write operational logs as JSON](#write-operational-logs-as-json)
   - [Health](#health)
   - [Concurrent upstream requests](#concurrent-upstream-requests)
@@ -205,7 +206,7 @@ Once the gateway is serving traffic, day-to-day operation is reading its logs, p
 
 A Claude apps gateway writes two streams to stderr:
 
-- **Audit events**: single-line JSON per security-relevant event. Pipe stderr to your log aggregator. The events emitted include `config.load`, `session.mint`, `session.refresh`, `device.authorize`, `device.verify`, `device.callback`, `auth.denied`, `access.denied`, `access.public_client`, `inference`, `managed.serve`, `desktop_bootstrap.serve`, `desktop_bootstrap.denied`, `spend.blocked`, `admin.denied`, `admin.limit.upsert`, and `admin.limit.delete`. Fields vary by event:
+- **Audit events**: single-line JSON per security-relevant event. Pipe stderr to your log aggregator. The events emitted include `config.load`, `session.mint`, `session.refresh`, `device.authorize`, `device.verify`, `device.callback`, `device.token`, `auth.denied`, `access.denied`, `access.public_client`, `inference`, `managed.serve`, `desktop_bootstrap.serve`, `desktop_bootstrap.denied`, `spend.blocked`, `admin.denied`, `admin.limit.upsert`, and `admin.limit.delete`. Fields vary by event:
   - Successful mint and refresh events carry `sub`, `email`, `client_ip`, and the result
   - `auth.denied` and `access.denied` carry the reason and client IP, plus the request path for `auth.denied`, since no user identity exists at those denials. Two `access.denied` reasons change what the event carries:
     - `xff_unparseable`: the event also carries the `X-Forwarded-For` entry that couldn’t be read
@@ -224,6 +225,15 @@ A Claude apps gateway writes two streams to stderr:
 #### [](#set-the-operational-log-level)Set the operational log level
 
 To change how much the operational log records, set the `CLAUDE_GATEWAY_LOG_LEVEL` environment variable to `debug`, `info`, `warn`, or `error`. The default is `info`. The gateway emits audit events at every level. At `debug`, each sign-in and refresh also logs the names, not the values, of the claims in the id_token, plus the names of the userinfo claims when `userinfo_fallback` supplied any, so you can diagnose `email_claim` and `groups_claim` settings without logging PII.
+
+#### [](#spot-other-programs-using-a-developer’s-gateway-token)Spot other programs using a developer’s gateway token
+
+To look for a program other than Claude Code that’s using a developer’s gateway token, check the `user_agent` field in that developer’s `inference` audit events. Claude Code and Claude Desktop send a value that starts with `claude-cli/` or contains `Claude/`, so any other value points to another program. Requires Claude Code v2.1.340 or later on the gateway server. A program can send the same value as Claude Code, and [the gateway can’t verify which program is signing in](claude-apps-gateway.md#other-gateway-implementations). In the same `inference` events, these fields can also point to another program:
+
+- `client_ip`: look for an address that’s unusual for the developer.
+- `request_id_from_client`: look for `true`, because the gateway generates the request ID for requests from Claude Code and Claude Desktop.
+
+To reject most other programs, turn on the [`require_loaded_settings`](claude-apps-gateway-config.md#reject-most-programs-other-than-claude-code) setting.
 
 #### [](#write-operational-logs-as-json)Write operational logs as JSON
 
@@ -356,13 +366,21 @@ This section answers the questions a security review asks: what data flows throu
 
 ### [](#data-flow)Data flow
 
+This table shows where each kind of data goes:
+
 | Data | Path | Sent to Anthropic by the gateway |
 |----|----|----|
-| Inference (prompts, completions) | CLI → gateway → your upstream | Only if the Anthropic API is a configured upstream |
+| Inference (prompts, completions) | CLI → gateway → your upstream | Depends on your upstreams, as described after this table |
 | Telemetry (OTLP metrics, plus [opt-in logs and traces](claude-apps-gateway-config.md#telemetry)) | CLI → gateway → your collector | Never |
 | Identity (email, groups, sub) | IdP → gateway → CLI; the CLI stamps it on OTLP exports. If you turn on [`forward_user_identity`](claude-apps-gateway-config.md#per-user-identity-headers-for-a-proxy-you-run), the gateway also sends the developer’s email and IdP subject as headers to your proxy | Never |
 | Managed settings | Your gateway YAML → CLI | Never |
 | Audit log | Gateway stderr → your aggregator | Never |
+
+To see whether model requests, including prompts, reach Anthropic, check which [upstreams](claude-apps-gateway-config.md#upstreams) you configure.
+
+- Anthropic processes requests sent to the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry.
+- On Google Cloud’s Agent Platform, [some Claude models](../15-Claude-AI-Features/compare-cloud-providers.md) also require you to turn on sharing prompts and responses with Anthropic.
+- On both Agent Platform and Amazon Bedrock, Covered Models, such as Claude Fable and Mythos models, require [at least 30 days of data retention](../15-Claude-AI-Features/covered-models.md) by default.
 
 ### [](#threat-model-summary)Threat model summary
 
@@ -394,8 +412,10 @@ The `user_code` a developer types into the `/device` verification page is 8 char
 
 ### [](#compliance-posture)Compliance posture
 
-- **Data residency**: the gateway’s own data plane sends nothing to Anthropic unless the Anthropic API is a configured upstream; when it is, your existing data-handling agreement applies to the inference path. Telemetry, audit, identity, and settings go only to the destinations you configure.
-- **Host-process traffic**: the host process is the Claude Code CLI. `claude gateway` runs under the same third-party rules as Amazon Bedrock and Google Cloud’s Agent Platform deployments and sends nothing to Anthropic. Before v2.1.227, the host process sent startup telemetry such as product version and platform, which setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` in the container environment turned off. Those releases also sent one `HEAD` request at boot, with no body or credentials, to `/api/hello` on `https://api.anthropic.com`, or on `ANTHROPIC_BASE_URL` when the environment set it, unless the environment also set a proxy variable such as `HTTPS_PROXY` or an mTLS client certificate. They ignored the response, so blocking that request at the egress firewall didn’t affect the gateway.
+- **Data residency**: [Data flow](#data-flow) shows where each kind of data goes. When the Anthropic API is a configured upstream, your existing data-handling agreement applies to the inference path.
+- **Host-process traffic**: the host process is the Claude Code CLI. `claude gateway` runs under the same third-party rules as Amazon Bedrock and Google Cloud’s Agent Platform deployments and doesn’t send telemetry to Anthropic. Before v2.1.227, the host process sent:
+  - **Startup telemetry**, such as product version and platform. Setting `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` in the container environment turned it off.
+  - **One `HEAD` request at boot**, with no body or credentials, to `/api/hello` on `https://api.anthropic.com`, or on `ANTHROPIC_BASE_URL` when the environment set it. The host process skipped this request when the environment set a proxy variable such as `HTTPS_PROXY` or an mTLS client certificate. It ignored the response, so blocking the request at the egress firewall didn’t affect the gateway.
 - **Client analytics**: the CLI disables its own usage analytics and error reporting while signed in to a gateway. Before the first sign-in, the CLI still sends startup events to Anthropic, including on machines whose managed settings force gateway sign-in. To keep those off too, deliver [`DISABLE_TELEMETRY`](managed-settings.md#turn-telemetry-off-for-your-organization) in the same [client-side managed settings](claude-apps-gateway-config.md#client-side-managed-settings) that force gateway sign-in.
 - **Error reporting**: the CLI turns error reporting off whenever its model requests go to any endpoint other than Anthropic’s first-party API, such as Amazon Bedrock or a custom `ANTHROPIC_BASE_URL`.
 - **Client machines**: developers’ CLIs still send WebFetch hostname checks and version checks to Anthropic unless `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` and `skipWebFetchPreflight: true` are set. [Plugin marketplace requests](#plugin-marketplace-requests) have their own off switches. See [data usage](data-usage.md).
@@ -452,16 +472,7 @@ If a developer sees `couldn't load your organization's managed settings` after a
 
 These errors appear when the gateway starts or connects to Postgres:
 
-| Symptom | Cause | Fix |
-|----|----|----|
-| Boot exits with a config validation error naming `store.postgres_url` | No Postgres configured | Set `store.postgres_url`. For local development, use a throwaway container: `docker run --rm -p 127.0.0.1:5432:5432 -e POSTGRES_HOST_AUTH_METHOD=trust postgres`. |
-| Boot exits: `store.postgres_url in <path> is not a URL the gateway can read`, or before v2.1.290 a bare `Invalid URL` or `URI error` | The URL can’t be parsed, for example because it lists more than one host or its password has an unencoded `/`, `?`, `#`, or `%` | Name [one host](#postgres), and move the password into [`store.password`](claude-apps-gateway-config.md#store) |
-| Boot exits: `requires the native binary` | Running under Node instead of the native binary | Install Claude Code with one of the [standalone install methods](../01-Getting-Started/setup.md) |
-| Boot exits with an OIDC discovery error after `config.load` | `oidc.issuer` unreachable, or TLS chain not trusted | Check the issuer is reachable from the pod and serves `/.well-known/openid-configuration`. Set `ca_cert_pem` for private PKI. If the pod reaches the IdP only through a forward proxy, set [`oidc.use_proxy: true`](claude-apps-gateway-config.md#idp-requests-through-a-forward-proxy); on versions before v2.1.227, give the pod a direct route to each of the IdP’s endpoints instead. If the pod also can’t resolve the IdP’s hostname, or the proxy refuses `CONNECT` to an IP address, see [Proxy-only egress](claude-apps-gateway-config.md#proxy-only-egress), which requires v2.1.277 or later. |
-| Boot exits with a Postgres permission error | The database role lacks DDL rights on its schema | Grant the role `CREATE` on the gateway’s schema. If the error is `must be owner of table`, also make the role the owner of [the gateway’s tables](#postgres). |
-| Log: `remaining connection slots are reserved` or `sorry, too many clients already`, from PostgreSQL. It shows in running replicas’ `postgres connection closed` warnings, or in a new replica’s boot log. | The replicas ask for more connections than the database has left for the gateway, and PostgreSQL refuses the extra ones | Make the total fit, as [Size the connection pool](#size-the-connection-pool) describes |
-| Log: `could not connect to Postgres at boot, attempt 1 of 3`, with a reason other than `remaining connection slots are reserved` | The database wasn’t reachable yet when the gateway started, for example on a cold instance whose network is still coming up | If the gateway then finishes booting, no action is needed. If it exits with `could not connect to Postgres`, check `store.postgres_url`, including that it names one host, and the network path to the database. If the attempts time out rather than being refused, raise [`store.connect_timeout_seconds`](claude-apps-gateway-config.md#store) to give each one longer. |
-| Log: `Postgres <version> is below the supported floor` | The database runs a PostgreSQL version older than your gateway version supports. The gateway keeps running. | Upgrade the database. On PostgreSQL 11, 12, or 13, you can instead upgrade the gateway to meet the [PostgreSQL requirement](claude-apps-gateway.md#prerequisites). |
+[TABLE]
 
 ### [](#sign-in-callback-and-session-errors)Sign-in callback and session errors
 
@@ -492,16 +503,7 @@ These errors come from OIDC scopes, the browser, or the redirect back to the gat
 
 These errors affect requests from signed-in developers:
 
-| Symptom | Cause | Fix |
-|----|----|----|
-| Every Amazon Bedrock request returns 502; log shows `Could not load credentials from any providers` | On EC2, IMDSv2’s default hop limit of 1 blocks the instance-metadata request from inside the container | Raise the hop limit with `aws ec2 modify-instance-metadata-options --instance-id <id> --http-put-response-hop-limit 2`, or set it in the launch template. The change applies to every container on the instance, so prefer ECS task roles where available, or apply it on a dedicated gateway instance. |
-| Log: a warning that contains `upstream <name>: Google issued an access token that expires in <N>s`, on an upstream whose Google credentials file has type `external_account` | Requests succeed until that access token expires, then fail unless the token `credential_source` points to was renewed first. | If a process writes that token to a file, have it write a new one more than five minutes before the old one expires |
-| At peak load, responses are slow to start or appear to hang, or fail with a 502 `all upstreams failed` while the upstream is healthy | A replica has more requests open than it sends upstream at once, so the extra requests wait inside the gateway. The log shows a warning that contains `client requests are open`. | Add replicas, or raise the limit on each replica. See [Concurrent upstream requests](#concurrent-upstream-requests). |
-| On an upstream other than `provider: anthropic`, a turn with a long thinking pause fails. The proxy in front of the gateway logs one or two requests, each open for about 12.5 minutes, then a run of `504` errors | Claude Code ended a stream that had delivered its first response event and then carried only keepalive pings | Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for your developers. See [Long thinking ends in proxy timeouts](#long-thinking-ends-in-proxy-timeouts). |
-| On `provider: anthropic`, a turn with a long thinking pause fails. The proxy logs one or two requests, each open for about 20 minutes, then `502` or `504` errors | Claude Code ended a stream that had delivered its first response event and then carried only keepalive pings. It re-sent the request without streaming. Each reply takes longer than the gateway’s `timeouts.upstream_ttfb_ms` wait or the proxy’s timeout. | Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS` for your developers. See [Long thinking on an Anthropic API upstream](#long-thinking-on-an-anthropic-api-upstream). |
-| A developer’s requests fail with `API Error: 400 you aren't in a group that can use this gateway. Ask your administrator to add you to one` | Every upstream has a [`groups` list](claude-apps-gateway-config.md#what-happens-when-a-developer-is-in-no-listed-group), and the developer’s session carries none of the listed groups. | Add the developer to a listed group in your IdP, or list an upstream with no `groups` last to serve everyone else. The gateway reads groups again at the developer’s next token refresh. If the IdP omitted groups and its userinfo endpoint returns them, set [`oidc.userinfo_fallback: true`](claude-apps-gateway-config.md#oidc). |
-| A `400` that starts with a field path, such as `tools.0.model:`, and contains `is not in your role's availableModels allowlist`, `is blocked by your role's deniedModels denylist`, `is not in the operator's model allowlist`, or `refused by this gateway:` | The gateway refused that field’s model or value | To allow the model, edit the list the message names in the [`managed`](claude-apps-gateway-config.md#managed) policy that sets the developer’s list. For `deniedModels`, edit every policy that applies. For the operator’s allowlist, edit [`models`](claude-apps-gateway-config.md#models). For `refused by this gateway:`, have the developer fix the request field at that path. |
-| Audit log shows `auth.denied` with `reason: invalid_token` on `/v1/logs` or `/v1/metrics` | You set [`otelHeadersHelper`](../02-Claude-Code-CLI/settings-reference.md#otelheadershelper) in a machine’s managed settings. In a Claude Desktop session on that machine, Claude Code sends the `Authorization` header from the helper to the gateway’s telemetry relay in place of the session token. Where Claude Desktop bundles Claude Code before v2.1.307, the same denial appears if you set an `Authorization` header in `OTEL_EXPORTER_OTLP_HEADERS` or a per-signal form in those settings. | Remove the helper from those settings. Where Claude Desktop bundles Claude Code before v2.1.307, remove the variable. |
+[TABLE]
 
 ### [](#certificate-errors)Certificate errors
 

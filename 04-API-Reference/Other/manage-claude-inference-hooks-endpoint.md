@@ -16,7 +16,7 @@ Build the AI security server that receives signed Inference hooks requests, veri
 
 Inference hooks are available only to Claude Enterprise organizations.
 
-An Inference hooks integration is an AI security server: an HTTPS service that Anthropic calls. For each governed request, your server receives a signed `POST` carrying the conversation transcript and responds with an allow or deny verdict. With [file checks](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks) on, it receives a file frame in the same way. This page documents the protocol for building that server: the request and verdict schemas, signature verification, and the operational contract.
+An Inference hooks integration is an AI security server: an HTTPS service that Anthropic calls. For each governed request, your server receives a signed `POST` carrying the conversation transcript and responds with an allow or deny verdict. With [file checks](manage-claude-inference-hooks-file-checks.md) on, it receives a file frame in the same way. This page documents the protocol for building that server: the request and verdict schemas, signature verification, and the operational contract.
 
 To turn Inference hooks on and point them at your endpoint, see [Configure Inference hooks](manage-claude-inference-hooks-configuration.md). To learn what Inference hooks are and when to use them, see the [Inference hooks overview](manage-claude-inference-hooks.md).
 
@@ -246,7 +246,7 @@ The protocol defines the fields on this page. It doesn’t define which values a
 
 ## The file frame
 
-When a member uploads a file that a [file check](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks) covers, Anthropic sends a file frame before the file is stored or reaches Claude. The frame goes to the same endpoint as the other frames, with the same headers and signature, and one verdict decides that upload. File checks are in beta, and only organizations with **Check files** on receive file frames. **Test connection** doesn’t send one.
+When a member uploads a file that a [file check](manage-claude-inference-hooks-file-checks.md) covers, Anthropic sends a file frame before the file is stored or reaches Claude. The frame goes to the same endpoint as the other frames, with the same headers and signature, and one verdict decides that upload. File checks are in beta, and only organizations with **Check files** on receive file frames. **Test connection** doesn’t send one.
 
 It differs from the prompt frame in these ways:
 
@@ -412,7 +412,7 @@ Anthropic reads at most 64 KiB of the response body, and the body must be uncom
 
 A tool call frame takes the same verdict body, and every rule in this section applies to it unchanged. `allow` lets the tool calls run and the response continues; `deny` stops all of them and ends the response with the same error as a denied prompt, including your `deny_reason`. Text delivered before the first tool call is not taken back.
 
-A file frame takes the same verdict body too. `allow` lets the file proceed. `deny` refuses that upload: Anthropic doesn’t store the file or pass that copy to Claude. A deny might not stop text that the app reads itself and sends with the message; see [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Unlike on other frames, `deny_reason` might not reach the member; see [How a file check works](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#how-a-file-check-works).
+A file frame takes the same verdict body too. `allow` lets the file proceed. `deny` refuses that upload: Anthropic doesn’t store the file or pass that copy to Claude. A deny might not stop text that the app reads itself and sends with the message; see [What a file check doesn’t cover](manage-claude-inference-hooks-file-checks.md#what-a-file-check-doesnt-cover). Unlike on other frames, `deny_reason` might not reach the member; see [How a file check works](manage-claude-inference-hooks-file-checks.md#how-a-file-check-works).
 
 ## Verify the signature
 
@@ -576,4 +576,4 @@ Enable Inference hooks, connect and test your endpoint, and control enforcement,
 
 What Inference hooks are, how the verdict round trip works, and when to use them.
 
-[PreviousFile checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)[NextCompliance API](manage-claude-compliance-api.md)
+[PreviousFile checks (beta)](manage-claude-inference-hooks-file-checks.md)[NextCompliance API](manage-claude-compliance-api.md)

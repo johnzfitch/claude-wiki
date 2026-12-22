@@ -2,13 +2,13 @@
 title: "Announcements \\ Anthropic"
 source_url: "https://www.anthropic.com/news/announcements"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:07Z"
+fetched_at: "2026-12-22T06:28:18Z"
 tags: ["news-research"]
 ---
 
 # Announcements
 
-85
+86
 
 ARTICLES
 
@@ -26,6 +26,18 @@ Title
 Description
 
 
+  ### Introducing Claude Opus 5.6 and Claude Sonnet 5.6
+
+  More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.
+
+  Dec 21, 2026
+
+  Dec 21, 2026
+
+  ### Introducing Claude Opus 5.6 and Claude Sonnet 5.6
+
+  More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.
+
   ### Introducing Claude Conjectures
 
   Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to \$100 million in grants so that scientists can pursue them.
@@ -301,18 +313,6 @@ Description
   ### Previewing the Model Hardware Standard
 
   We’re opening a research preview of the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices, to a first group of scientific research labs and advanced manufacturers.
-
-  ### Expanding our support for scientists
-
-  Starting today, 10,000 scientists around the world can get Claude at no cost to start. Verified principal investigators qualify for a Claude Team subscription plan and then add their research team to Standard seats for free, or Premium seats for \$15 per month, for up to a year.
-
-  Aug 27, 2026
-
-  Aug 27, 2026
-
-  ### Expanding our support for scientists
-
-  Starting today, 10,000 scientists around the world can get Claude at no cost to start. Verified principal investigators qualify for a Claude Team subscription plan and then add their research team to Standard seats for free, or Premium seats for \$15 per month, for up to a year.
 
 See more
 

@@ -2,33 +2,38 @@
 title: "Token counting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/token-counting"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:54Z"
+fetched_at: "2026-12-22T06:28:06Z"
 tags: ["api"]
 ---
 
 # Token counting
 
-Copy page
-
-
-
 Count the tokens in a message before you send it to Claude. Use token counts to manage rate limits and costs, make model routing decisions, and fit prompts to a target length.
 
-Copy page
+`Count``the``tokens``in``a``message``before``you``send``…`
 
-
+**1,248**input tokens
 
-Token counting
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
 
-- Feature of [Messages API](build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Token counting lets you determine the number of tokens in a message before you send it to Claude. This helps you make informed decisions about your prompts and usage. With token counting, you can:
 
@@ -174,88 +179,6 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
-
-"claude-fable-5-2"
-
-Built for the most ambitious work in coding, enterprise workflows, and the sciences
-
-"claude-mythos-5-2"
-
-Built for the most demanding cybersecurity and life sciences research, available through verification programs
-
-"claude-haiku-5-5"
-
-Fastest model for high-volume, real-time tasks
-
-"claude-sonnet-5-5"
-
-Efficient model for coding and agents
-
-"claude-fable-5-1"
-
-Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
-
-"claude-opus-5-5"
-
-Powerful intelligence for coding, knowledge work, and long-running agents
-
-"claude-mythos-5-1"
-
-Our most capable model for cybersecurity and biology research, available through trusted access programs
-
-"claude-sonnet-5"
-
-Efficient model for coding and agents
-
-"claude-fable-5"
-
-Next generation of intelligence for the hardest knowledge work and coding problems
-
-"claude-mythos-5"
-
-Most capable model for cybersecurity and biology research
-
-"claude-opus-5"
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-8"
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-7"
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-6"
-
-Powerful intelligence for long-running agents and coding
-
-"claude-sonnet-4-6"
-
-Best combination of speed and intelligence
-
-"claude-haiku-4-5"
-
-"claude-haiku-4-5-20251001"
-
-
-
-"claude-opus-4-5"⁠Deprecated
-
-Powerful intelligence for long-running agents and coding
-
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
-
-
-
-"claude-opus-4-5-20251101"⁠Deprecated
-
-Powerful intelligence for long-running agents and coding
-
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
-
-string
 
 
 
@@ -819,6 +742,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -827,7 +754,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You are a scientist",
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -867,6 +794,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -875,7 +806,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "name": "get_weather",
@@ -926,6 +857,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -941,7 +876,7 @@ image_data = base64.standard_b64encode(httpx2.get(image_url).content).decode("ut
 client = anthropic.Anthropic()
 
 response = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     messages=[
         {
             "role": "user",
@@ -976,9 +911,9 @@ An embedded image block that sets [`"oversized_image": "error"`](build-with-clau
 
 
 
-See [Thinking and the context window](build-with-claude-thinking.md#thinking-and-the-context-window) for more details.
+See [Thinking context and caching](build-with-claude-thinking-reference-context-and-caching.md#context-window) for more details.
 
-- Thinking blocks from **previous** assistant turns count toward your input tokens on models that [keep all prior turns](build-with-claude-thinking.md#thinking-block-preservation-by-model); on models that keep only the last turn, the API strips them and they do **not** count.
+- Thinking blocks from **previous** assistant turns count toward your input tokens on models that [keep all prior turns](build-with-claude-thinking-reference-context-and-caching.md#blocks-kept-by-model); on models that keep only the last turn, the API strips them and they do **not** count.
 - **Current** assistant turn thinking **does** count toward your input tokens.
 
 cURL
@@ -999,6 +934,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1007,7 +946,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     thinking={"type": "adaptive"},
     messages=[
         {
@@ -1067,6 +1006,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1081,7 +1024,7 @@ with open("/path/to/document.pdf", "rb") as pdf_file:
     pdf_base64 = base64.standard_b64encode(pdf_file.read()).decode("utf-8")
 
 response = client.messages.count_tokens(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     messages=[
         {
             "role": "user",
@@ -1177,41 +1120,38 @@ Reduce cost and latency on repeated prompts by caching prompt prefixes.
 
 ## Availability
 
-Token counting
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- Claude Opus 4.6, Opus 4.5
-- Claude Sonnet 4.6
-- Claude Haiku 4.5
+- Claude Opus 4.6, Opus 4.5
+- Claude Sonnet 4.6
+- Claude Haiku 4.5
 
 Note  
 Through Amazon Bedrock’s `CountTokens` API.
@@ -1219,51 +1159,50 @@ Through Amazon Bedrock’s `CountTokens` API.
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages/count_tokens`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Count tokens before sending requests.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-Count tokens before sending requests.
-
-HIPAAEligible
+[PreviousBatch processing](build-with-claude-batch-processing.md)[NextTask budgets](build-with-claude-task-budgets.md)

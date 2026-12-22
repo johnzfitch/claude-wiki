@@ -2,7 +2,7 @@
 title: "Install and use Claude Duet for Mac | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:57Z"
+fetched_at: "2026-12-22T06:28:59Z"
 tags: ["claude-ai"]
 ---
 
@@ -155,7 +155,7 @@ Don't rely on Cowork monitoring for a record of Claude Duet chats. Turning off C
 
 Computer use and folders follow the computer use, folder, and organization limits in Claude Desktop's configuration profile, but not its tool policies. To apply other settings, deploy a second profile for the preference domain com.anthropic.aibo.macOS, with the same key names.
 
-Learn more about **[enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
+Learn more about **[enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
 
 You can use the following keys:
 

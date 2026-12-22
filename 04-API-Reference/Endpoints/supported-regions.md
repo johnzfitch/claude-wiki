@@ -2,21 +2,13 @@
 title: "Supported regions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/supported-regions"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:31:23Z"
+fetched_at: "2026-12-22T06:26:56Z"
 tags: ["api"]
 ---
 
 # Supported regions
 
-Copy page
-
-
-
 Here are the countries, regions, and territories Anthropic can support access from:
-
-Copy page
-
-
 
 - Albania
 - Algeria
@@ -193,3 +185,5 @@ Here are the countries, regions, and territories Anthropic can support access fr
 - Vietnam
 - Zambia
 - Zimbabwe
+
+[PreviousIP addresses](ip-addresses.md)[NextTrigger a routine](claude-code-routines-fire.md)

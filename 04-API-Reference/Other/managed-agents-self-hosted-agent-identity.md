@@ -2,21 +2,16 @@
 title: "Agent identity and credentials - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/agent-identity"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:46Z"
+fetched_at: "2026-12-22T06:27:25Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Agent identity and credentials
 
-Copy page
-
-
-
 Have your self-hosted Claude Managed Agents server sign a short-lived token that names each agent, keep vault credentials in your secret manager, and keep secrets out of sandboxes with the egress gateway.
-
-Copy page
-
-
 
 
 
@@ -59,8 +54,8 @@ Repeating steps 2 and 3 can overwrite your key and publish another, and receiver
 
 4.  **Give the server the key.**
 
-    Docker Compose
-    Kubernetes
+    Docker ComposeDocker Compose
+    KubernetesKubernetes
 
     Docker Compose
 
@@ -72,7 +67,7 @@ Repeating steps 2 and 3 can overwrite your key and publish another, and receiver
 
     Run `kubectl -n cma-server create secret generic cma-agent-identity --from-file=agent-identity/signing-key.pem`. Then set `server.agentIdentity.secretName` to `cma-agent-identity` in the server chart’s values file.
 
-5.  **Change the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).** List the receiver’s hostname in [`mcp.allowed_hostnames`](managed-agents-self-hosted-differences.md#mcp-servers-need-an-allowlist-entry), and add this section:
+5.  **Change the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go).** List the receiver’s hostname in [`mcp.allowed_hostnames`](managed-agents-self-hosted-mcp-servers.md#allow-an-mcp-server), and add this section:
 
     ``` shiki
     agent_identity:
@@ -98,7 +93,7 @@ To change the key later, keep to these rules:
 - **A planned change:** Publish the new key, and wait until every receiver has it before your servers sign with it. Keep the old one published until its tokens expire (see [`published_key_files`](managed-agents-self-hosted-configuration-reference.md#agent-identity)).
 - **A leak:** Right away, publish a key set that holds only a new key, clear your web host’s cache, and [restart every server](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file) with the new key. Keep the leaked key out of `published_key_files`, and check that each server logs the new key’s ID as `signing_key_id`.
 - **Receivers after a leak:** They accept the leaked key until they get the new set, so have each owner fetch or paste that set now. Have the owner confirm that every instance dropped the leaked key and then revoke each session or credential issued for your tokens.
-- **A rollback after a change or leak:** When you [roll back an upgrade](managed-agents-self-hosted-upgrade.md#roll-back), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
+- **A rollback after a change or leak:** When you [roll back an upgrade](managed-agents-self-hosted-roll-back.md), the old release starts from its old values files or Compose directory. If they hold or name an earlier key, first replace it with the key in use and its files. In that case, also match `published_key_files` to the settings in use, because the old list can return a leaked key to your key set.
 
 With [workload authorization grants](managed-agents-self-hosted-workload-authorization-grants.md), each authorization server counts as a receiver in a planned key change or leak. So does the client registration for each [`client_id` setting](managed-agents-self-hosted-configuration-reference.md#workload-authorization-grant-settings). Send every authorization server’s administrator each key set that you publish. For a leak, see [If the signing key leaks](managed-agents-self-hosted-workload-authorization-grants.md#if-the-signing-key-leaks).
 
@@ -200,19 +195,25 @@ For `-agent`, give the ID of an agent that the gateway allows. If root owns the 
 
 The command prints one line for each request that it sends, with the gateway’s answer. A run that passes then prints a line that starts with `check-gateway: PASS`, and exits with code `0`. A run that fails says what went wrong, on a line that starts with `check-gateway:`, and exits with code `1`.
 
+#### Test the `Agent-Identity-Token` header
+
+Each run tests one header, `Authorization` by default. To test `Agent-Identity-Token` instead, add `-agent-token-header`.
+
+The command sends no [vault credential](managed-agents-vaults.md). If a receiver requires that credential to list tools, the command always fails, so test that receiver in a session. Neither the command nor a session shows that the receiver rejects a vault credential sent without a token, so have its owner confirm that.
+
 ## Secret manager
 
 By default, the server stores the secrets of [vault credentials](managed-agents-vaults.md) in its database. With a `secret_store` section, the server writes each new vault credential’s secret to your secret manager, under a name prefix that you reserve for it. The database keeps only a reference.
 
 Add the block for your secret manager to the [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go):
 
-AWS Secrets Manager
+AWS Secrets ManagerAWS Secrets Manager
 
-Google Cloud Secret Manager
+Google Cloud Secret ManagerGoogle Cloud Secret Manager
 
-Azure Key Vault
+Azure Key VaultAzure Key Vault
 
-HashiCorp Vault
+HashiCorp VaultHashiCorp Vault
 
 AWS Secrets Manager
 
@@ -358,12 +359,36 @@ The gateway’s file sets the server’s other `egress` settings, so don’t add
 
 ### Turn on the gateway on Kubernetes
 
-These steps start from the deployment in [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the top directory of the installed release’s archive, with OpenSSL 3.0 or later. The sandbox chart doesn’t offer the gateway on Azure Kubernetes Service (AKS).
+These steps start from the deployment in [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md). They use that page’s `REGISTRY`, `TAG`, and `PLATFORM` variables and its two values files. Run the commands from the top directory of the installed release’s archive, with OpenSSL 3.0 or later.
+
+#### Prepare the cluster
+
+In these cases, prepare your cluster first:
+
+- **You use Azure Kubernetes Service (AKS):** Meet the [AKS requirements for `gateway` mode](managed-agents-self-hosted-kubernetes.md#other-clusters).
+- **You use node-level DNS:** Turn it off on sandbox nodes, because sandboxes that can reach it fail their [startup checks](managed-agents-self-hosted-kubernetes.md#startup-checks).
+- **Your own network policies allow cluster DNS:** [Exclude sandboxes from those policies](managed-agents-self-hosted-kubernetes.md#cluster-dns).
+
+#### Check your server’s ports
 
 The server chart’s upgrade in these steps also adds a network policy over the servers’ pods. Check two of the ports that it covers before you start:
 
 - **Port 9464, the metrics port:** The policy closes it. If Prometheus scrapes that port, set `server.telemetry.prometheus.scraper.namespace` in `cma-server-values.yaml` to the namespace that Prometheus runs in.
 - **Port 8400, the API’s port:** The policy admits every source. If a policy of your own limits who reaches port 8400, that limit stops working. Network policies add up, so a connection gets through if any one policy admits it.
+
+To keep your own limit on port 8400, add `egressGateway.ownAPIPortPolicy: true` when you edit `cma-server-values.yaml` in step 4 of [Install the egress gateway](#install-the-gateway). Your policies must then allow these sources on that port:
+
+- Your clients or load balancer
+- Sandboxes and the dispatcher in the `cma` namespace
+- Pods labeled `anthropic.com/role: environment` in the `cma-server` namespace
+
+With that setting, allow any Prometheus scraper on port 9464 in your own policies instead of setting `scraper.namespace`.
+
+#### Install the egress gateway
+
+If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
+To install the egress gateway, follow these steps:
 
 1.  1
 
@@ -405,7 +430,7 @@ The server chart’s upgrade in these steps also adds a network policy over the 
 
     ``` shiki
     kubectl -n cma scale deployment cma-dispatcher --replicas=0
-    kubectl -n cma delete sandboxwarmpool cma-sandbox
+    kubectl -n cma delete sandboxwarmpools --all
     kubectl -n cma delete sandboxclaims --all
     ```
 
@@ -471,6 +496,10 @@ The server chart’s upgrade in these steps also adds a network policy over the 
 
     Keep the file’s other `egress` values. To print the API endpoint’s addresses and port, run `kubectl get endpoints kubernetes -n default`. If the port isn’t 443, also set `egress.gateway.apiServerPort`.
 
+    If Amazon VPC CNI enforces network policy, leave `apiServerPort` at `443`. In that case, also add the `CLUSTER-IP` from `kubectl get service kubernetes -n default` to `apiServerCIDRs` as a `/32`.
+
+    Then, run the upgrade:
+
     ``` shiki
     helm upgrade cma kubernetes/chart --namespace cma -f cma-values.yaml --wait
     ```
@@ -522,3 +551,5 @@ kubectl -n cma rollout restart deployment/cma-egress
 
 - **Headers:** The gateway puts a value only into a request header, never into a URL or a body. By default, the only header is `Authorization`. To allow others, list them together with `Authorization` in `egress.swap_header_names`, or in `CMA_EGRESS__SWAP_HEADER_NAMES` in `.env` for the Compose stack.
 - **Programs that ignore proxy variables:** Sandboxes find the gateway through `HTTPS_PROXY` and related variables. Java tools such as Maven and Gradle don’t read those variables, so they reach nothing.
+
+[PreviousEmail](managed-agents-self-hosted-email.md)[NextInference provider](managed-agents-self-hosted-inference-provider.md)

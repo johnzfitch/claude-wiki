@@ -2,21 +2,16 @@
 title: "Use WIF with Kubernetes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/kubernetes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:41Z"
+fetched_at: "2026-12-22T06:27:19Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with Kubernetes
 
-Copy page
-
-
-
 Authenticate to the Claude API from self-managed Kubernetes clusters using projected service account tokens.
-
-Copy page
-
-
 
 Self-managed Kubernetes clusters (kubeadm, k3s, OpenShift, and on-premise distributions) sign OIDC JSON Web Tokens (JWTs) for every pod through [projected service account tokens](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#serviceaccount-token-volume-projection). The cluster’s API server acts as the OIDC issuer, and each token’s `sub` claim follows the form `system:serviceaccount:<namespace>:<service-account>`. You can find your cluster’s issuer URL by reading its discovery document:
 
@@ -61,7 +56,7 @@ spec:
         sources:
           - serviceAccountToken:
               audience: https://api.anthropic.com
-              expirationSeconds: 3600
+              expirationSeconds: 600
               path: token
   containers:
     - name: app
@@ -136,7 +131,7 @@ With `inline` keys you are responsible for updating the issuer when the cluster 
   },
   "workspace_id": "wrkspc_...",
   "oauth_scope": "workspace:developer",
-  "token_lifetime_seconds": 600
+  "token_lifetime_seconds": 3600
 }
 ```
 
@@ -166,6 +161,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -179,7 +178,7 @@ import anthropic
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -207,3 +206,5 @@ Lock the rule’s `match` block to the narrowest scope that fits your use case:
 
 - [Workload Identity Federation](manage-claude-workload-identity-federation.md): concepts, the token-exchange flow, and SDK configuration options.
 - [WIF reference](manage-claude-wif-reference.md): environment variables, JWKS source modes, and rule match modes.
+
+[PreviousGitHub Actions](manage-claude-wif-providers-github-actions.md)[NextSPIFFE](manage-claude-wif-providers-spiffe.md)

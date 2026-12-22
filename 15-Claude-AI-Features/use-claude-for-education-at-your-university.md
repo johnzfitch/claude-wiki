@@ -2,7 +2,7 @@
 title: "Use Claude for Education at your university | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139144-use-claude-for-education-at-your-university"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:12Z"
+fetched_at: "2026-12-22T06:28:38Z"
 tags: ["claude-ai"]
 ---
 
@@ -135,7 +135,7 @@ All platforms synchronize your conversations, allowing you to start on one devic
 
 Review the following resources to help you get the most out of your usage with Claude:
 
-- **[Upload files to Claude](https://support.claude.com/en/articles/8241126)**
+- **[Upload files to Claude](upload-files-to-claude-claude-help-center.md)**
 
 - **[What are projects?](what-are-projects-claude-help-center.md)**
 
@@ -145,7 +145,7 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
 
-- **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices-claude-help-center.md)**
+- **[Usage limit best practices](https://support.claude.com/en/articles/9797557)**
 
 - **[Create and edit files with Claude](create-and-edit-files-with-claude.md)**
 
@@ -153,13 +153,13 @@ Review the following resources to help you get the most out of your usage with C
 
 - **[Use Google Workspace connectors](https://support.claude.com/en/articles/10166901)**
 
-- **[Understanding Claude's personalization features](use-claude-s-personalization-features-claude-help-center.md)**
+- **[Understanding Claude's personalization features](https://support.claude.com/en/articles/10185728)**
 
 - **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
 
 - **[How to use Claude in your preferred language](https://support.claude.com/en/articles/10769299)**
 
-- **[When should I use web search, extended thinking, and Research?](when-should-i-use-web-search-extended-thinking-and-research-claude-help-center.md)**
+- **[When should I use web search, extended thinking, and Research?](https://support.claude.com/en/articles/11095361)**
 
 ------------------------------------------------------------------------
 
@@ -171,7 +171,7 @@ Your SSO configuration is managed by the Primary Owner or Owner on your account.
 
 ### I'm seeing a warning message about remaining messages
 
-Claude has a usage limit that varies based on message length, file attachments, and conversation length. You'll receive warning messages before reaching the limit. When you see the first warning, consider following these **[usage tips](../17-Billing-Plans/usage-limit-best-practices-claude-help-center.md)**.
+Claude has a usage limit that varies based on message length, file attachments, and conversation length. You'll receive warning messages before reaching the limit. When you see the first warning, consider following these **[usage tips](https://support.claude.com/en/articles/9797557)**.
 
 ### I'm seeing an error message about length limit
 

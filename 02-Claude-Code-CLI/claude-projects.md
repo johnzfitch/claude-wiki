@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:10Z"
-last_modified: "Sun, 20 Dec 2026 21:02:17 GMT"
+fetched_at: "2026-12-22T06:27:23Z"
+last_modified: "Tue, 22 Dec 2026 06:10:56 GMT"
 tags: ["claude-code"]
 ---
 
@@ -34,6 +34,8 @@ Back to top
   - [Tune how Claude runs a project](#tune-how-claude-runs-a-project)
   - [Unblock a thread waiting on approval](#unblock-a-thread-waiting-on-approval)
   - [Run a thread on your own computer](#run-a-thread-on-your-own-computer)
+  - [Message another project](#message-another-project)
+  - [Stop messages between projects](#stop-messages-between-projects)
 - [Give a project standing context](#give-a-project-standing-context)
   - [Write project instructions](#write-project-instructions)
   - [Decide which repositories to add](#decide-which-repositories-to-add)
@@ -139,7 +141,7 @@ Cloud threads don’t pick up anything from the Claude Code setup on your own ma
 You create and use projects at [claude.ai/code](https://claude.ai/code), in the Code tab of the desktop app, or in the Claude mobile app for [iOS](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684) and [Android](https://play.google.com/store/apps/details?id=com.anthropic.claude). In the browser and the desktop app, you can start a project in these ways:
 
 - **From scratch**, when you know the stream of work you want Claude to run: open the **New project** dialog and name it. [Start a new project from scratch](#start-a-new-project-from-scratch) walks through the dialog.
-- **From a cloud session that’s already doing the work**: on a Pro, Max, or Ultra plan, open that session’s sidebar menu and choose **Continue in project**, then **Continue as new project**. Claude proposes the project’s setup from what the session was doing. See [Start from an existing cloud session](#start-from-an-existing-cloud-session).
+- **From a cloud session that’s already doing the work**: [bring the session’s work into a project](#start-from-an-existing-cloud-session).
 
 [Check the prerequisites](#check-the-prerequisites) first.
 
@@ -189,7 +191,7 @@ The project is now in the sidebar, and its conversation is open. [Your first bat
 
 ### [](#start-from-an-existing-cloud-session)Start from an existing session
 
-On Team and Enterprise plans, you don’t see a **Continue in project** option in a session’s sidebar menu. [Bring the session’s work into a project yourself](#bring-work-into-a-project-yourself) instead. If you see **Move to project** rather than **Continue in project** in a cloud session’s menu, see [Move a chat or cloud session into a project](#move-into-a-project). If a cloud session you started yourself is doing work that belongs in a project, open its sidebar menu and choose **Continue in project**, then pick from the submenu:
+On Team and Enterprise plans, you don’t see a **Continue in project** option in a session’s sidebar menu. On a Team plan, use [**Move to project**](#move-into-a-project) for a cloud session instead. On an Enterprise plan, [bring the session’s work into a project yourself](#bring-work-into-a-project-yourself). To bring a session’s work into a project, look for the **Continue in project** or **Move to project** option in the session’s sidebar menu or its **Move** submenu. If you see the **Move to project** option for a cloud session, [move the session into a project](#move-into-a-project). If you see the **Continue in project** option for a session you started yourself, choose it, then pick from its submenu:
 
 - Choose **Continue as new project** to create a new project from the session. The project opens, and Claude reads the session and posts **Setup recommendations** in the project conversation for you to confirm. The original session stays in your session list. If it was in the middle of a turn it keeps running, so stop it yourself if you don’t want both working at once.
 - Choose one of your existing projects to bring the session’s work into that project. That project opens, and a message sent on your behalf asks Claude to read the session and pick up where it left off. The original session stays in your session list, unchanged.
@@ -197,27 +199,29 @@ On Team and Enterprise plans, you don’t see a **Continue in project** option i
 A session on your own machine gets the same sidebar menu at claude.ai/code once you connect it through [Remote Control](remote-control.md#start-a-remote-control-session). From a project, Claude can’t read the transcript of a session that connected while the [**Require trusted devices**](remote-control.md#trusted-devices) setting was on for your account. If that setting is off:
 
 1.  If the session isn’t connected yet, run `/remote-control` in it. If it connected while that setting was on, disconnect it and connect it again first.
-2.  In a browser, find the session’s row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the same submenu.
+2.  In a browser, find the session’s row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Continue in project** submenu.
 
 #### [](#bring-work-into-a-project-yourself)Bring a session’s work into a project yourself
 
-If you don’t see the **Continue in project** option in a session’s sidebar menu, [start a project from scratch](#start-a-new-project-from-scratch) or open an existing one. Then either describe the session’s work in the project conversation, or push the session’s branch, add its repository to the project, and tell Claude the branch name. Do the same for a session on your own machine if you don’t see the **Move to project** option and one of these applies:
+If you don’t see the **Continue in project** or **Move to project** option for a session, [start a project from scratch](#start-a-new-project-from-scratch) or open an existing one. Then either describe the session’s work in the project conversation, or push the session’s branch, add its repository to the project, and tell Claude the branch name. Do the same for a session on your own machine if you don’t see the **Move to project** option and one of these applies:
 
 - The [**Require trusted devices**](remote-control.md#trusted-devices) setting is on for your account.
 - You don’t use Remote Control.
 
 ### [](#move-into-a-project)Move a chat or cloud session into a project
 
-You can move a claude.ai chat or a cloud session into a project, where it continues as a thread. Open the chat’s or session’s menu, choose **Move to project**, pick a project, and confirm. **Move to project** is rolling out gradually on Pro, Max, and Ultra plans.
+You can move a claude.ai chat or a cloud session into a project, where it continues as a thread. Open the chat’s or session’s menu, choose **Move to project**, pick a project, and confirm if you’re asked to. **Move to project** is available on Pro, Max, Ultra, and Team plans if you have Projects. It isn’t available on Enterprise plans. If you don’t see the **Move to project** option in a cloud session’s sidebar menu, check the **Move** submenu. To move the session into a new project, choose **Move to project**, type a name for the project, select **Create**, and confirm.
 
 #### [](#find-or-delete-a-moved-chat-or-session)Find or delete a moved chat or session
 
 The new thread starts from a copy, and the original is archived:
 
 - **A chat**: the thread includes the chat’s messages and files. You find the original under **Archived** in your chats list, where you can delete it but can’t unarchive it.
-- **A cloud session**: the thread includes the session’s messages but not its attachments. You find the original with your [archived sessions](claude-code-on-the-web.md#find-an-archived-session), where you can delete or unarchive it.
+- **A cloud session**: the thread includes the session’s messages and the files you attached, but not files Claude made. You find the original with your [archived sessions](claude-code-on-the-web.md#find-an-archived-session), where you can delete or unarchive it.
 
-If you delete the project, or choose **Delete thread** in the thread’s menu, the archived chat or cloud session is usually deleted too. If it’s still in your archive, delete it there. If you delete only the original, the thread and its files stay in the project. If you delete the thread, the project conversation and other threads keep what Claude already read from it.
+The archived original is deleted automatically, 14 days after the move at the earliest, and the thread stays in the project. Some originals aren’t deleted automatically, including anything you moved before you first saw a 14-day notice in the move dialog.You can’t stop the 14-day deletion for a chat. To keep a cloud session, unarchive the original within 14 days of the move.
+
+If you delete the project, or choose **Delete** in the thread’s menu, the archived chat or cloud session is usually deleted too. If it’s still in your archive, delete it there. If you delete only the original, the thread and its files stay in the project. If you delete the thread, the project conversation and other threads keep what Claude already read from it.
 
 #### [](#move-a-local-session)Move a local session from the desktop app
 
@@ -341,7 +345,7 @@ When a thread needs your approval, the prompt is inside that thread and the thre
 
 ### [](#run-a-thread-on-your-own-computer)Run a thread on your own computer
 
-Some tasks need something only your computer has, such as a local database, a device emulator, or an API behind your VPN. For a task like that, ask Claude to run its thread on your computer instead of in the cloud. That thread is a Claude Code session in a folder on your computer, connected through [Remote Control](remote-control.md). Compared with a cloud thread, a thread on your computer:
+Some tasks need something only your computer has, such as a local database, a device emulator, or an API behind your VPN. For a task like that, ask Claude to run its thread on your computer. When Claude starts it as a [Remote Control](remote-control.md) session, that thread is a Claude Code session in a folder on your computer. Compared with a cloud thread, a thread that runs through Remote Control:
 
 - Works with the files, tools, MCP servers, and Claude Code settings on that machine, including its hooks and permission rules, instead of the project’s cloud environment
 - Starts with the project’s instructions, but not with its memory files loaded
@@ -374,6 +378,26 @@ The thread runs in [auto mode](permission-modes.md#eliminate-prompts-with-auto-m
 
 - **To get the thread going again**: see [Lost contact with your folder](#lost-contact-with-your-folder)
 - **To keep the computer from sleeping on its own**: in the desktop app, set the **Keep computer awake for Claude Code** dropdown to **While Remote Control is on** in **Settings \> Code** or **Settings \> Claude Code**
+
+### [](#message-another-project)Message another project
+
+Claude in one project can message Claude in another of your projects, to pass on a decision, ask a question, or hand over work. Messages between projects are available on Pro, Max, and Ultra plans. In the project conversation, say what to send and name the project it goes to. For example:
+
+- “Tell my Payments API project that the v2 endpoint is live”
+- “Ask my Docs site project which pages still mention the old endpoint”
+- “Send this stack trace to my Mobile app project and ask for a fix”
+
+The first time you message a project, Claude shows you the message and asks before sending it:
+
+- **Allow once**: sends this message
+- **Always allow**: sends this message and lets the two projects message each other from then on.
+- **Deny**: doesn’t send the message
+
+If Claude in the other project replies, the reply appears in the conversation you sent the message from.
+
+#### [](#stop-messages-between-projects)Stop messages between projects
+
+At claude.ai/code or in the desktop app, open **Project settings \> General** and turn off **Let this project and other projects message each other**. This also clears the project’s **Always allow** choices.
 
 ## [](#give-a-project-standing-context)Give a project standing context
 
@@ -481,6 +505,7 @@ You change project settings at claude.ai/code or in the desktop app, not in `set
 | Usage | Usage | [Token use](#usage-and-cost) by thread |
 | Memory | Memory | The project’s [memory files](#give-a-project-standing-context) |
 | Continue threads automatically when usage limits reset | General | Whether a thread or the project conversation that [stops at a usage limit](#usage-limit-reached) continues on its own when the limit resets. On by default. |
+| Let this project and other projects message each other | General | Whether this project can [message your other projects](#message-another-project) and receive messages from them. On by default. |
 | Restart Claude | Advanced | Restarts the project conversation when [Claude stops responding there](#claude-hasnt-responded) |
 | Pause | Advanced | Pauses the project; see [Pause, archive, or delete a project](#pause-archive-or-delete-a-project) |
 
@@ -508,7 +533,7 @@ Go to [**Organization settings \> Claude Code**](https://claude.ai/admin-setting
 
 Turn on Chat and Cowork unified
 
-Go to [**Organization settings \> Capabilities**](https://claude.ai/admin-settings/capabilities) and turn on **Chat and Cowork unified**, the setting for the [unified Claude experience](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude).
+Go to [**Organization settings \> Capabilities**](https://claude.ai/admin-settings/capabilities) and turn on **Chat and Cowork unified**, the setting for the [unified Claude experience](../15-Claude-AI-Features/claude-cowork-and-chat-are-one-claude.md).
 
 3
 
@@ -525,13 +550,13 @@ Projects aren’t available to some organizations, including those that have:
 - [HIPAA enabled](hipaa-setup.md)
 - [Zero Data Retention](zero-data-retention.md)
 - Customer-managed encryption keys (CMEK)
-- Some [custom data retention](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
+- Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
 On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
-If your Enterprise organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
+If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
 
 - **Chat section**: **Chat**, **Code execution and file creation**, **Chat and Cowork unified**, and **Projects**
 - **Claude Code section**: **Claude Code** and **Claude Code cloud sessions**. A member on a **Standard** or **Chat** seat needs these two permissions too.

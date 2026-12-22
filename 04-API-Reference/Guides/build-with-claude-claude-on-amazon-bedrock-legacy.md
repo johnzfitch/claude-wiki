@@ -2,23 +2,13 @@
 title: "Claude on Amazon Bedrock (bedrock-runtime) - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:44Z"
+fetched_at: "2026-12-22T06:27:57Z"
 tags: ["api", "bedrock", "cli", "sdk"]
 ---
 
 # Claude on Amazon Bedrock (bedrock-runtime)
 
-Copy page
-
-
-
 Use Claude models on Amazon Bedrock’s bedrock-runtime endpoint, through the InvokeModel and Converse APIs.
-
-Copy page
-
-
-
-
 
 This page covers Amazon Bedrock’s `bedrock-runtime` endpoint: the `InvokeModel` and `Converse` APIs, with AWS event-stream encoding. For models available on the `bedrock-mantle` endpoint, see [Claude in Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md), which uses the Messages API at `/anthropic/v1/messages` with SSE streaming. For an Anthropic-operated alternative with AWS Marketplace billing and typically same-day feature access, see [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md). Existing Bedrock users can follow the [migration guide](build-with-claude-claude-platform-on-aws.md#migrating-from-amazon-bedrock).
 
@@ -50,21 +40,23 @@ aws sts get-caller-identity
 
 Anthropic’s [client SDKs](../Other/cli-sdks-libraries-overview.md) support Bedrock. You can also use an AWS SDK such as `boto3` directly.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
-Boto3 (Python)
+RustRust
+
+Boto3 (Python)Boto3 (Python)
 
 Python
 
@@ -80,9 +72,26 @@ pip install -U "anthropic[bedrock]<2"
 
 Go to the [AWS Console \> Bedrock \> Model Access](https://console.aws.amazon.com/bedrock/home?region=us-west-2#/modelaccess) and request access to Anthropic models. Note that Anthropic model availability varies by region. See the [AWS documentation on model availability by region](https://docs.aws.amazon.com/bedrock/latest/userguide/models-regions.html) for the latest information.
 
+### Data retention
+
+[Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless you qualify to use them with zero data retention. If you need zero data retention, ask your account team whether you qualify.
+
+Unless Anthropic or AWS has confirmed that your account can use Claude Opus 5.6 with zero data retention, it runs only in a [data retention mode](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html) that retains prompts and responses, such as `aws_review`:
+
+- If your account already has data retention turned on, for example to use Claude Fable, prompts and responses for Claude Opus 5.6 are retained too. That setting applies across your AWS account in each region where you set it. A project can also have its own setting.
+- If it’s turned off and your account isn’t confirmed for zero data retention, Amazon Bedrock rejects requests to this model. To turn on 30-day retention, open the model’s card from AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) and follow its instructions.
+
+If you’re eligible for [Enterprise Frontier Safeguards on Amazon Bedrock](../Other/manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md), your own use of this model can qualify for zero data retention. That doesn’t require an Amazon S3 bucket. Before you rely on it, confirm with AWS that zero data retention is on for your account. If you already have a bucket connected, ask AWS whether it receives this model’s data. The [Cyber Verification Program has its own requirements](../Other/manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md#amazon-bedrock).
+
+If you need zero data retention, stay on Claude Opus 5.5 until your AWS or Anthropic account team confirms your account.
+
+In AWS GovCloud (US), Claude Opus 5.6 is available only with zero data retention, to customers who are eligible for [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md). You don’t set up Enterprise Frontier Safeguards to get this access. Ask your AWS account team whether your account can use the model there.
+
 ### API model IDs
 
-To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, `global.anthropic.claude-opus-5-5`⁠ calls Claude Opus 5.5. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](#global-vs-regional-endpoints).
+To call a model, pass its inference profile ID: a prefix, a period, and the base model ID. For example, `global.anthropic.claude-opus-5-6`⁠ calls Claude Opus 5.6. The prefix sets where AWS routes the request through [cross-region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html) (CRIS). To learn how the prefixes affect routing and pricing, see [Global versus regional endpoints](#global-vs-regional-endpoints).
+
+In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
 
 The following table gives each model’s base ID and the prefixes it takes:
 
@@ -93,6 +102,7 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Fable 5.1 | `anthropic.claude-fable-5-1` | Yes | Yes | No | No | No |
 | Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/articles/14604842)) | `anthropic.claude-mythos-5-1` | Yes | Yes | No | No | No |
 | Claude Fable 5 | `anthropic.claude-fable-5` | Yes | Yes | No | No | No |
+| Claude Opus 5.6 | `anthropic.claude-opus-5-6` | Yes | Yes | No | No | No |
 | Claude Opus 5.5 | `anthropic.claude-opus-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Opus 5 | `anthropic.claude-opus-5` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.8 | `anthropic.claude-opus-4-8` | Yes | Yes | Yes | Yes | Yes |
@@ -100,14 +110,13 @@ The following table gives each model’s base ID and the prefixes it takes:
 | Claude Opus 4.6 | `anthropic.claude-opus-4-6-v1` | Yes | Yes | Yes | No | Yes |
 | Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-5-20251101-v1:0` | Yes | Yes | Yes | No | No |
 | Claude Opus 4.1 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-opus-4-1-20250805-v1:0` | No | Yes | No | No | No |
+| Claude Sonnet 5.6 | `anthropic.claude-sonnet-5-6` | Yes | Yes | No | No | No |
 | Claude Sonnet 5.5 | `anthropic.claude-sonnet-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 5 | `anthropic.claude-sonnet-5` | Yes | Yes | Yes | No | Yes |
 | Claude Sonnet 4.6 | `anthropic.claude-sonnet-4-6` | Yes | Yes | Yes | Yes | Yes |
 | Claude Sonnet 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `anthropic.claude-sonnet-4-5-20250929-v1:0` | Yes | Yes | Yes | Yes | Yes |
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | Yes | Yes | Yes | Yes | Yes |
 | Claude Haiku 4.5 | `anthropic.claude-haiku-4-5-20251001-v1:0` | Yes | Yes | Yes | Yes | Yes |
-
-The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 In most AWS regions, a request that passes the base model ID with no prefix fails with an HTTP 400 error such as this one:
 
@@ -117,9 +126,9 @@ Invocation of model ID anthropic.claude-opus-5 with on-demand throughput isn’t
 
 
 
-In place of the inference profile ID, you can pass its full ARN: `arn:aws:bedrock:{region}:{account-id}:inference-profile/{inference-profile-id}`.
+AWS adds prefixes over a model’s life, so the table can differ from AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html). The cards list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own.
 
-AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html) list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own. AWS adds prefixes over a model’s life, so a card and the table can differ.
+The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 [Model deprecations](../../20-Models/about-claude-model-deprecations.md) defines the lifecycle terms (Deprecated, Retired). On partner-operated platforms, the partner sets lifecycle dates, which can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
 
@@ -161,27 +170,33 @@ for summary in response["modelSummaries"]:
 
 ### Making requests
 
+Before you call a [Covered Model](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), such as Claude Opus 5.6, make sure that you meet its [data retention requirement](#data-retention).
+
 The following examples show how to generate text from Claude on Bedrock:
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
-Boto3 (Python)
+RustRust
+
+Boto3 (Python)Boto3 (Python)
+
+
 
 Python
 
@@ -212,15 +227,15 @@ print(message.content)
 
 
 
-See the [client SDKs](../Other/cli-sdks-libraries-overview.md) for more details, and the [official Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
+For details, see [SDKs, CLI, and libraries](../Other/cli-sdks-libraries-overview.md) and the [Amazon Bedrock documentation](https://docs.aws.amazon.com/bedrock/).
 
-### Bearer token authentication
+### Send a beta through InvokeModel
 
-You can authenticate with Bedrock using bearer tokens instead of AWS credentials. This is useful in corporate environments where teams need access to Bedrock without managing AWS credentials, IAM roles, or account-level permissions.
+The SDK and the `ant` CLI call the InvokeModel API on this endpoint. InvokeModel reads betas from the `anthropic_beta` array in the request body, not from a header.
 
-The simplest approach is to set the `AWS_BEARER_TOKEN_BEDROCK` environment variable, which the SDK detects automatically when resolving credentials from the environment.
+If you use the SDK, install the version in [Install an SDK for accessing Bedrock](#install-an-sdk-for-accessing-bedrock).
 
-To provide a token programmatically:
+This request sends the `compact-2026-09-04` beta to summarize a conversation with [compaction on demand on Bedrock](#compaction-on-demand-on-bedrock):
 
 cURL
 
@@ -239,6 +254,66 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+Boto3 (Python)
+
+LanguagePython
+
+Python
+
+
+
+```python
+from anthropic import AnthropicBedrock
+
+client = AnthropicBedrock(aws_region="us-west-2")
+
+response = client.beta.messages.create(
+    model="global.anthropic.claude-opus-4-6-v1",
+    max_tokens=16000,
+    # The SDK puts this in the request body
+    betas=["compact-2026-09-04"],
+    messages=[
+        {"role": "user", "content": "Name the main entities for a recipe app."},
+        {"role": "assistant", "content": "Recipe, Ingredient, and Step."},
+        {"role": "user", "content": "Now suggest field names for Recipe."},
+    ],
+    compaction={"type": "summarize"},
+)
+print(f"Stop reason: {response.stop_reason}")
+```
+
+To send a different beta, replace the compaction beta name and parameter with the ones for your beta.
+
+### Bearer token authentication
+
+You can authenticate with Bedrock using bearer tokens instead of AWS credentials. This is useful in corporate environments where teams need access to Bedrock without managing AWS credentials, IAM roles, or account-level permissions.
+
+Set the `AWS_BEARER_TOKEN_BEDROCK` environment variable to your token. The SDK reads the variable when it resolves credentials from the environment.
+
+You can also pass the token to an SDK client. These examples send a request with a bearer token:
+
+cURLcURL
+
+CLICLI
+
+PythonPython
+
+TypeScriptTypeScript
+
+C#C#
+
+GoGo
+
+JavaJava
+
+PHPPHP
+
+RubyRuby
+
+RustRust
 
 Python
 
@@ -272,7 +347,7 @@ Turning on this service does not give AWS or Anthropic any access to your conten
 
 ## Feature support
 
-For the full feature list with Amazon Bedrock availability, see [Features overview](build-with-claude-overview.md).
+To check a feature that isn’t listed here, find it in [Features overview](build-with-claude-overview.md) and read the Availability section on its page. That section calls this endpoint Amazon Bedrock (`bedrock-runtime`).
 
 ### Supported feature highlights
 
@@ -282,8 +357,9 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 - [Thinking](build-with-claude-thinking.md)
 - [Tool use](../Agents-Tools/agents-and-tools-tool-use-overview.md), including the [Bash tool](../Agents-Tools/agents-and-tools-tool-use-bash-tool.md), [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md), [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md), and [Text editor tool](../Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md)
 - [Citations](build-with-claude-citations.md)
+- [Compaction on demand on Bedrock](#compaction-on-demand-on-bedrock), in beta on [supported models](build-with-claude-compaction-on-demand.md#feature-availability) through the InvokeModel API
 - [Structured outputs](build-with-claude-structured-outputs.md)
-- [User profiles for end-customer attribution](../Other/manage-claude-user-profiles.md), with `InvokeModel` on [some models](../Other/manage-claude-user-profiles.md#attribute-requests-on-amazon-bedrock-and-google-cloud) when the profile ID is in the request body
+- [User profiles](../Other/manage-claude-user-profiles.md), on [models that accept a user profile ID](../Other/manage-claude-user-profiles-platforms.md#amazon-bedrock-models) (send the ID in the [request body](../Other/manage-claude-user-profiles-platforms.md#send-the-id-on-amazon-bedrock), not in a header)
 
 ### Features not supported
 
@@ -292,14 +368,14 @@ For the full feature list with Amazon Bedrock availability, see [Features overvi
 - Agent infrastructure (Agent Skills, MCP connector, programmatic tool calling)
 - API endpoints (Message Batches, Models, Admin, Compliance, Usage and Cost)
 - Claude Managed Agents
-- Server-side fallback (the [`fallbacks` parameter](build-with-claude-refusals-and-fallback.md#server-side-fallback); use the [client-side fallback pattern](build-with-claude-refusals-and-fallback.md#client-side-fallback) instead)
+- Server-side fallback (the [`fallbacks` parameter](build-with-claude-refusals-and-fallback-server-side-fallback.md); use the [client-side fallback](build-with-claude-refusals-and-fallback-client-side-fallback.md) pattern instead)
 - Automatic prompt caching (the [top-level `cache_control` field](build-with-claude-prompt-caching.md#automatic-caching); use [explicit cache breakpoints](build-with-claude-prompt-caching.md#explicit-cache-breakpoints) instead)
 
 ### Computer use and browser use toolsets on Bedrock
 
 The [computer use](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) and [browser use](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) toolsets are available through the InvokeModel API on select models. Both toolsets work on the same models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of the browser use tool](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md#feature-availability).
 
-To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset_20260801` to the `tools` array. No beta header is required for either toolset.
+To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset_20260801` to the `tools` array.
 
 ### PDF support on Bedrock
 
@@ -307,11 +383,24 @@ To use one, add an entry of type `computer_toolset_20260801` or `browser_toolset
 
 ### Mid-conversation system messages on Bedrock
 
-[Mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md) are available through the InvokeModel API on select models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md#feature-availability). This feature is not available on Claude Sonnet 5. Use the top-level `system` field instead.
-
-A `role: "system"` message can also set `output_config.effort` to [change effort mid-conversation](build-with-claude-effort-per-message.md) on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Opus 5.5. This is in beta: add `mid-conversation-output-config-2026-07-01` to the `anthropic_beta` array in the request body. Without that beta, or on Claude Fable 5, Claude Opus 5, or Claude Opus 4.8, the request returns a 400 error: `messages.N.output_config: Extra inputs are not permitted`. In the error, `N` is the index of the `system` message in `messages`.
+[Mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md) are available through the InvokeModel API on select models. For the list, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md#feature-availability). This feature is not available on Claude Sonnet 5. If your model doesn’t support it, [migrate to a supported model](../../20-Models/about-claude-models-migration-guide.md) or use the top-level `system` field instead.
 
 **For Converse API users:** the Converse API accepts system instructions through its top-level [`system` parameter](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html). To add system instructions mid-conversation, use the InvokeModel API.
+
+#### Per-message effort
+
+In an InvokeModel request, a `role: "system"` message can set `output_config.effort` to [change effort mid-conversation](build-with-claude-effort-per-message.md). Per-message effort is in beta, and the request needs both of the following:
+
+- The `mid-conversation-output-config-2026-07-01` beta, sent as shown in [Send a beta through InvokeModel](#send-a-beta-through-invoke-model)
+- A model listed for Amazon Bedrock (`bedrock-runtime`) in [Availability of per-message effort](build-with-claude-effort-per-message.md#feature-availability)
+
+If either is missing, the request can return the 400 error `messages.N.output_config: Extra inputs are not permitted`. `N` is the index of the `system` message in `messages`.
+
+### Compaction on demand on Bedrock
+
+[Compaction on demand](build-with-claude-compaction-on-demand.md) is in beta. To use it, call the InvokeModel API, not the Converse API. For the supported models, see the entry for Amazon Bedrock (`bedrock-runtime`) in [Availability of compaction on demand](build-with-claude-compaction-on-demand.md#feature-availability).
+
+The request in [Send a beta through InvokeModel](#send-a-beta-through-invoke-model) asks for a summary, and the response holds one `compaction` content block. Send the `compact-2026-09-04` beta the same way on every later request that includes that block. For the response and where the block goes next, see [Request a summary](build-with-claude-compaction-on-demand.md#request-a-summary) and [Continue from the summary](build-with-claude-compaction-on-demand.md#continue-from-the-summary) on the Compaction on demand page.
 
 ### Context window
 
@@ -349,23 +438,25 @@ The table in [API model IDs](#api-model-ids) shows which endpoint types each mod
 
 To use global endpoints, add the `global.` prefix to the base model ID:
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -385,25 +476,27 @@ message = client.messages.create(
 
 **Using regional endpoints (CRIS):**
 
-To use regional endpoints, replace the `global.` prefix with a regional prefix such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
+To use regional endpoints, replace the `global.` prefix with a [regional prefix that your model takes](#api-model-ids), such as `us.`. Send the request to an AWS region that the prefix covers, such as `us-west-2` for `us.` or `ap-southeast-2` for `au.`:
 
-cURL
+cURLcURL
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -428,3 +521,5 @@ message = client.messages.create(
 - **AWS pricing documentation:** [Bedrock pricing guide](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-pricing.html)
 - **AWS blog post:** [Introducing Claude Sonnet 4.5 in Amazon Bedrock](https://aws.amazon.com/blogs/aws/introducing-claude-sonnet-4-5-in-amazon-bedrock-anthropics-most-intelligent-model-best-for-coding-and-complex-agents/)
 - **Anthropic pricing details:** [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing)
+
+[PreviousAmazon Bedrock (mantle)](build-with-claude-claude-in-amazon-bedrock.md)[NextAmazon Bedrock](../Other/managed-agents-amazon-bedrock.md)

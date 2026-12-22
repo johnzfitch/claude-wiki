@@ -2,33 +2,39 @@
 title: "Code execution tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:30Z"
+fetched_at: "2026-12-22T06:26:51Z"
 tags: ["api", "containers"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Code execution tool
-
-Copy page
-
-
 
 Run Python and Bash code in a sandboxed container to analyze data, generate files, and iterate on solutions.
 
-Copy page
+df = pd.read_csv("orders.csv")
 
-
+df.groupby("region").total.sum()
 
-Code execution tool
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Microsoft FoundryHosted on Anthropic
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft FoundryHosted on Anthropic
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Claude can analyze data, create visualizations, perform complex calculations, run system commands, create and edit files, and process uploaded files directly within the API conversation. The code execution tool allows Claude to run Bash commands and manipulate files, including writing code, in a secure, sandboxed environment.
 
@@ -84,6 +90,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -92,7 +102,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -180,6 +190,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -192,7 +206,7 @@ file_object = client.files.upload(file=Path("data.csv"))
 
 # Use the file_id with code execution
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -231,6 +245,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -240,7 +258,7 @@ client = Anthropic()
 
 # Request code execution that creates files
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -492,7 +510,7 @@ An expired container can’t be reused: requests that reference it return an err
 
 ### `pause_turn` stop reason
 
-The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running turn. You may provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation.
+The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running turn. Pass the response back as-is in a subsequent request to [let Claude continue its turn](agents-and-tools-tool-use-server-tools.md#the-server-side-loop-and-pause-turn).
 
 Send the response’s container ID back with that request (see [Container reuse](#container-reuse)). Without it, the request runs in a new container, and files from earlier in the turn are lost.
 
@@ -562,6 +580,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -571,7 +593,7 @@ client = anthropic.Anthropic()
 
 # First request: create a file with a random number in a new container
 response1 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -585,7 +607,7 @@ response1 = client.messages.create(
 # Second request: pass the container ID back so Claude reuses the same container
 response2 = client.messages.create(
     container=response1.container.id,
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[
         {
@@ -709,7 +731,7 @@ To upgrade, update the tool type in your API requests:
 
 ## Data retention
 
-Code execution runs in server-side sandbox containers. Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days. This retention applies to all data processed within the container environment. Files that code execution creates in the [Files API](../Guides/build-with-claude-files.md) (retrievable with `client.files.download()`) persist until explicitly deleted.
+Code execution runs in server-side sandbox containers. Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days. This retention applies to all data processed within the container environment. Files that code execution creates in the [Files API](../Guides/build-with-claude-files.md) (retrievable with `client.files.download()`) persist until you delete them.
 
 ## Next steps
 
@@ -737,10 +759,7 @@ Learn how to use Agent Skills to extend Claude’s capabilities through the API.
 
 ## Availability
 
-Code execution tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Code execution tool are the same across all supported platforms.
@@ -748,45 +767,46 @@ Availability requirements for Code execution tool are the same across all suppor
 Claude API
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `code_execution` tool
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleContainer data retained up to 30 days. [Learn more](agents-and-tools-tool-use-code-execution-tool.md#data-retention)
 
-Container data retained up to 30 days. [Learn more](agents-and-tools-tool-use-code-execution-tool.md#data-retention)
+HIPAA  
+Not eligible
 
-HIPAANot eligible
+[PreviousWeb fetch tool](agents-and-tools-tool-use-web-fetch-tool.md)[NextAdvisor tool](agents-and-tools-tool-use-advisor-tool.md)

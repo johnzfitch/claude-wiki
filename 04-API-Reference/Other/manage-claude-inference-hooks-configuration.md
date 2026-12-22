@@ -155,12 +155,12 @@ On the Inference hooks settings page, choose what goes to your AI security serve
 
 Each switch asks you to confirm, then saves on its own.
 
-Before you turn on **Check files**, update your server: one that allows unknown frames allows every file. The **Turn on file checks (beta)** step in [Set up Inference hooks](#set-up-inference-hooks) says how. A file check doesn’t cover every upload; see [What a file check covers](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-covers). Organizations on a HIPAA-ready Enterprise plan, and a few other organization types, can’t use the file settings, which don’t show for them, or turn off **Check prompts and tool calls**. An organization that moves to that plan loses its file checks, with no notice on the settings page.
+Before you turn on **Check files**, update your server: one that allows unknown frames allows every file. The **Turn on file checks (beta)** step in [Set up Inference hooks](#set-up-inference-hooks) says how. A file check doesn’t cover every upload; see [What a file check covers](manage-claude-inference-hooks-file-checks.md#what-a-file-check-covers). Organizations on a HIPAA-ready Enterprise plan, and a few other organization types, can’t use the file settings, which don’t show for them, or turn off **Check prompts and tool calls**. An organization that moves to that plan loses its file checks, with no notice on the settings page.
 
 You can set these values under **Check files**, even while that switch is off:
 
 - **File verdict timeout (ms):** 1 to 10,000ms, with a default of 10,000ms. It covers the entire exchange, including sending the frame, and a slower verdict counts as an unreachable server.
-- **Largest file size (MB):** whole numbers from 1 to 30, with a default of 30. You can lower the limit, and you can’t raise it above 30. A covered file over your limit is refused, except in the cases under [What a file check doesn’t cover](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover). Here 1 MB means 1,048,576 bytes.
+- **Largest file size (MB):** whole numbers from 1 to 30, with a default of 30. You can lower the limit, and you can’t raise it above 30. A covered file over your limit is refused, except in the cases under [What a file check doesn’t cover](manage-claude-inference-hooks-file-checks.md#what-a-file-check-doesnt-cover). Here 1 MB means 1,048,576 bytes.
 
 To save a change to either one, click **Save changes** or press Enter. **Discard** drops your edit.
 
@@ -179,7 +179,7 @@ Your AI security server can decide on a file from its sensitivity labels alone. 
 
 That’s true of file frames only. While **Check prompts and tool calls** is on, which is the default, Anthropic also sends your server prompt frames, and one can hold text extracted from a file that you allowed.
 
-With that switch off, your server doesn’t get that text. It also gets no members’ prompts, no tool calls, and no [text that an app puts in a message](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover), so your server checks none of those.
+With that switch off, your server doesn’t get that text. It also gets no members’ prompts, no tool calls, and no [text that an app puts in a message](manage-claude-inference-hooks-file-checks.md#what-a-file-check-doesnt-cover), so your server checks none of those.
 
 Follow the **Turn on file checks (beta)** step in [Set up Inference hooks](#set-up-inference-hooks). With your rules, add one that reads `file.sensitivity_labels.type` in each [file frame](manage-claude-inference-hooks-endpoint.md#the-file-frame). Anthropic reads Microsoft Purview Information Protection labels from Word, Excel, PowerPoint, and PDF files. It reads them from the file’s own bytes, whether **Send file content** is on or off. The frame gives one of four answers, in `sensitivity_labels.type`. What your rule does with each answer is your policy, and it must say what to do with `not_checked` and `unreadable`. Treat a value that you don’t know as `not_checked`.
 
@@ -206,7 +206,7 @@ To use shadow mode, set **Mode** to **Shadow mode** under **Failure handling**, 
 
 ## Exclusions
 
-Under **Who is inspected**, with **Limit by role** turned on, select the roles to exclude from Inference hooks. A member who is assigned an excluded role is left out of inspection only if that member is set to **Custom roles**. With **Check files** on, a member who is left out also has no file check, and your [size limit](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks#what-a-file-check-doesnt-cover) doesn’t apply to that member. Only custom roles your organization created can be excluded; the built-in roles aren’t offered. Select them in the role selector, whose placeholder reads **Select roles to exclude**, and manage who holds each role from the roles admin page (**Manage roles**); changing exclusions requires identity management permission. The list is empty by default, and with no roles excluded, every governed request is inspected, unless **Inspect** is set to **Only selected roles**.
+Under **Who is inspected**, with **Limit by role** turned on, select the roles to exclude from Inference hooks. A member who is assigned an excluded role is left out of inspection only if that member is set to **Custom roles**. With **Check files** on, a member who is left out also has no file check, and your [size limit](manage-claude-inference-hooks-file-checks.md#what-a-file-check-doesnt-cover) doesn’t apply to that member. Only custom roles your organization created can be excluded; the built-in roles aren’t offered. Select them in the role selector, whose placeholder reads **Select roles to exclude**, and manage who holds each role from the roles admin page (**Manage roles**); changing exclusions requires identity management permission. The list is empty by default, and with no roles excluded, every governed request is inspected, unless **Inspect** is set to **Only selected roles**.
 
 Exclusion applies to a user’s interactive sessions. Changes to the exclusion list are recorded in your organization’s [Activity Feed](manage-claude-compliance-activity-feed.md) as role permission changes (`rbac_role_permission_added` and `rbac_role_permission_removed`).
 
@@ -287,7 +287,7 @@ There are two levels of off:
 
 ## Next steps
 
-[File checks (beta)](https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks)
+[File checks (beta)](manage-claude-inference-hooks-file-checks.md)
 
 What a file check covers.
 

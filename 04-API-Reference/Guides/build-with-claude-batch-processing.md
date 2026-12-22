@@ -2,35 +2,41 @@
 title: "Batch processing - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:43Z"
+fetched_at: "2026-12-22T06:27:55Z"
 tags: ["api", "rag"]
 ---
 
 # Batch processing
 
-Copy page
-
-
-
 Process large volumes of Messages requests asynchronously with the Message Batches API, cutting costs by 50 percent and increasing throughput.
 
-Copy page
+Batch in progress50% off
 
-
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
 
-Batch processing
+Models  
+- All models
 
-- Feature of [Messages API](build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+Pricing  
+- [See rates](#pricing)
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Batch processing is a powerful approach for handling large volumes of requests efficiently. Instead of processing requests one at a time with immediate responses, batch processing allows you to submit multiple requests together for asynchronous processing. This pattern is particularly useful when:
 
@@ -95,7 +101,7 @@ A small number of Messages API parameters are **not** supported in batch request
 |----|----|
 | `stream: true` | Batch results come back as a single file, not a stream. |
 | `speed` ([Fast mode](build-with-claude-fast-mode.md)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
-| `fallbacks` ([Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](build-with-claude-refusals-and-fallback.md#refusals-in-message-batches). |
+| `fallbacks` ([Server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Retrying refused batch requests](build-with-claude-refusals-and-fallback-examples-retrying-refused-batch-requests.md). |
 | `max_tokens: 0` | See [Batch limitations](#batch-limitations). |
 | `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](../Agents-Tools/agents-and-tools-tool-use-async-tools.md)) | Async tools aren’t available in batch requests. |
 
@@ -136,6 +142,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -151,7 +161,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-first-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 messages=[
                     {
@@ -164,7 +174,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-second-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 messages=[
                     {
@@ -276,6 +286,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -320,6 +334,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -342,6 +360,8 @@ Once batch processing has ended, each Messages request in the batch has a result
 | `errored` | Request encountered an error and a message was not created. Possible errors include invalid requests and internal server errors. You aren’t billed for these requests. |
 | `canceled` | User canceled the batch before this request could be sent to the model. You aren’t billed for these requests. |
 | `expired` | Batch reached its 24-hour expiration before this request could be sent to the model. You aren’t billed for these requests. |
+
+On [models later than Claude 5.5](build-with-claude-structured-outputs-later-models.md), a request whose [output never matches its schema](build-with-claude-structured-outputs-output-that-never-matches.md) has the result type `succeeded`, with `stop_reason: "schema_enforcement_failed"`. Check the stop reason before you use a result. You’re billed for the request. You can send it again, but it can fail the same way.
 
 The batch’s `request_counts` object counts the requests still processing and the requests with each result type.
 
@@ -421,6 +441,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -454,8 +478,8 @@ The results are in `.jsonl` format, where each line is a valid JSON object repre
 
 
 ```python
-{"custom_id":"my-second-request","result":{"type":"succeeded","message":{"id":"msg_014VwiXbi91y3JMjcpyGBHX5","type":"message","role":"assistant","model":"claude-opus-5-5","content":[{"type":"text","text":"Hello again! It's nice to see you. How can I assist you today? Is there anything specific you'd like to chat about or any questions you have?"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":11,"output_tokens":36}}}}
-{"custom_id":"my-first-request","result":{"type":"succeeded","message":{"id":"msg_01FqfsLoHwgeFbguDgpz48m7","type":"message","role":"assistant","model":"claude-opus-5-5","content":[{"type":"text","text":"Hello! How can I assist you today? Feel free to ask me any questions or let me know if there's anything you'd like to chat about."}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":34}}}}
+{"custom_id":"my-second-request","result":{"type":"succeeded","message":{"id":"msg_014VwiXbi91y3JMjcpyGBHX5","type":"message","role":"assistant","model":"claude-opus-5-6","content":[{"type":"text","text":"Hello again! It's nice to see you. How can I assist you today? Is there anything specific you'd like to chat about or any questions you have?"}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":11,"output_tokens":36}}}}
+{"custom_id":"my-first-request","result":{"type":"succeeded","message":{"id":"msg_01FqfsLoHwgeFbguDgpz48m7","type":"message","role":"assistant","model":"claude-opus-5-6","content":[{"type":"text","text":"Hello! How can I assist you today? Feel free to ask me any questions or let me know if there's anything you'd like to chat about."}],"stop_reason":"end_turn","stop_sequence":null,"usage":{"input_tokens":10,"output_tokens":34}}}}
 ```
 
 If your result has an error, its `result.error` will be set to the standard [error shape](../Endpoints/errors.md#error-shapes).
@@ -489,6 +513,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -561,6 +589,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -576,7 +608,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-first-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 system=[
                     {
@@ -600,7 +632,7 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-second-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 system=[
                     {
@@ -637,13 +669,11 @@ The batch worker additionally throttles `web_search` for each organization so th
 
 ### Extended output (beta)
 
-The `output-300k-2026-03-24` beta header raises the `max_tokens` cap to 300,000 for batch requests using Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, or Claude Haiku 5.5. Include the header to generate outputs far longer than the standard 128k `max_tokens` limit in a single turn.
+Use extended output for long single-turn responses, such as book-length drafts, technical documentation, exhaustive data extraction, large code scaffolds, and long reasoning chains. Send the `output-300k-2026-03-24` beta header to raise a batch request’s `max_tokens` cap from 128,000 to 300,000.
 
-Extended output is available on the Message Batches API only, not the synchronous Messages API.
+Extended output works only on the Message Batches API. Use a model that has a batches ceiling in the [output limits table](build-with-claude-thinking-reference-configuration.md#output-limit). On Claude Opus 5.6 and Claude Sonnet 5.6, a request for more than 128,000 output tokens fails, even with the header. You might not see the error until the batch ends.
 
-Use extended output for long-form generation such as book-length drafts and technical documentation, exhaustive structured data extraction, large code-generation scaffolds, and long reasoning chains.
-
-A single 300k-token generation can take over an hour to complete, so plan your batch submissions with the 24-hour processing window in mind. Standard batch pricing (50 percent of standard API prices) applies.
+The following example requests extended output from Claude Opus 5.5:
 
 cURL
 
@@ -662,6 +692,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -694,6 +728,8 @@ message_batch = client.beta.messages.batches.create(
 
 print(message_batch)
 ```
+
+A single 300,000-token response can take over an hour, so plan your batches around the 24-hour processing window. Standard [batch pricing](#pricing) applies.
 
 ### Best practices for effective batching
 
@@ -767,10 +803,7 @@ Yes, it is possible to use prompt caching with the Message Batches API. However,
 
 ## Availability
 
-Batch processing
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Batch processing are the same across all supported platforms.
@@ -778,46 +811,45 @@ Availability requirements for Batch processing are the same across all supported
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages/batches`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligible29-day retention; async storage required. [Learn more](build-with-claude-batch-processing.md#data-retention)
 
-29-day retention; async storage required. [Learn more](build-with-claude-batch-processing.md#data-retention)
-
-HIPAANot eligible
+HIPAA  
+Not eligible
 
 Batch processing stores request and response data for up to 29 days after batch creation. You can delete a message batch at any time after processing using the [`DELETE /v1/messages/batches/{batch_id}`](../Endpoints/messages-batches-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint. To delete an in-progress batch, cancel it first. Asynchronous processing requires server-side storage of both inputs and outputs until batch completion and result retrieval.
 
@@ -834,3 +866,5 @@ Get natural citations for RAG applications by providing search results with sour
 [Prompt caching](build-with-claude-prompt-caching.md)
 
 Reduce cost and latency by caching prompt prefixes shared across requests in a batch.
+
+[PreviousCache diagnostics](build-with-claude-cache-diagnostics.md)[NextToken counting](build-with-claude-token-counting.md)

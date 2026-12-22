@@ -2,7 +2,7 @@
 title: "Claude Code power user tips | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14554000-claude-code-power-user-tips"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:34Z"
+fetched_at: "2026-12-22T06:29:28Z"
 tags: ["agents", "claude-code", "hooks", "mcp", "mobile", "prompting", "sdk", "skills"]
 ---
 
@@ -416,4 +416,4 @@ In Claude Code cloud sessions and Claude Desktop, add a setup script that runs b
 
 [TABLE]
 
-Claude Code ships frequently. Verify version-specific details against **[code.claude.com/docs](code-home.md)** before distributing internally.
+Claude Code ships frequently. Verify version-specific details against **[code.claude.com/docs](../01-Getting-Started/overview.md)** before distributing internally.

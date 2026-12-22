@@ -2,8 +2,8 @@
 title: "Create a marketplace - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugin-marketplaces"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-21T06:27:11Z"
-last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
+fetched_at: "2026-12-22T06:27:32Z"
+last_modified: "Tue, 22 Dec 2026 06:12:14 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -146,9 +146,9 @@ The `Component inventory` section reads `Skills (1) hello`.To run the skill, sta
 
 Every plugin you distribute is one object in the `plugins` array of `marketplace.json`. To add a second plugin, add a second object. These fields cover most entries:
 
-- `name`: the identifier people type before `@` when they install. [Plugin entries](plugins-marketplace-reference.md#plugin-entries) gives the characters a name can use.
+- `name`: the identifier that your users type before `@` when they install. [Plugin entries](plugins-marketplace-reference.md#plugin-entries) gives the characters a name can use.
 - `source`: where Claude Code fetches the plugin from. Write a relative path string for a plugin inside the marketplace directory, as in [the walkthrough](#create-a-marketplace), or a source object for a plugin outside it. See [Choose a plugin source](#choose-a-plugin-source).
-- `description`: the line people see next to the plugin when they browse your marketplace in `/plugin`.
+- `description`: the line that your users see next to the plugin when they browse your marketplace in `/plugin`.
 
 For the full field list, see [Plugin entries](plugins-marketplace-reference.md#plugin-entries), which also covers the [`plugin.json`](plugins-reference.md) fields an entry can set and when they apply.
 
@@ -167,7 +167,7 @@ The marketplace root is the directory that contains `.claude-plugin/`. In [the w
 
 A marketplace plugin has an entry `name` in `marketplace.json` and a `name` in its own `plugin.json`, called the manifest name. Each name appears in different places:
 
-- **Entry name**: the install id, `<entry-name>@<marketplace>`. It’s what people type to install, what `claude plugin list` shows, and the key Claude Code writes under [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) in their settings file.
+- **Entry name**: the install id, `<entry-name>@<marketplace>`. It’s what your users type to install, what `claude plugin list` shows, and the key that Claude Code writes under [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) in their settings file.
 - **Manifest name**: the prefix on the plugin’s skills, and the name `claude plugin details` takes.
 
 When the two names differ and someone installs by the manifest name, Claude Code reports `Plugin "<manifest-name>" not found in marketplace "<marketplace>"`. Keep the two names the same. For more on how Claude Code uses the two names, see [Plugin loading reference](plugins-loading.md#find-where-a-plugin-came-from).
@@ -228,7 +228,7 @@ Problems that `claude plugin validate` doesn’t report appear when you add the 
 
 ### [](#test-an-edit-to-a-plugin)Test an edit to a plugin
 
-In [the walkthrough](#create-a-marketplace), you added `my-marketplace` from a local directory with a relative-path `source`. With that setup, Claude Code reads the plugin’s files directly from `my-marketplace/plugins/`. Your edits take effect at the next session start or when you run `/reload-plugins` in a session, with no change to the plugin’s `version`. People who install from your hosted marketplace get a copy in the plugin cache instead. For how they receive a new version, see [Keep users up to date](plugins-host-marketplace.md#keep-users-up-to-date).
+In [the walkthrough](#create-a-marketplace), you added `my-marketplace` from a local directory with a relative-path `source`. With that setup, Claude Code reads the plugin’s files directly from `my-marketplace/plugins/`. Your edits take effect at the next session start or when you run `/reload-plugins` in a session, with no change to the plugin’s `version`. If you host your marketplace in a git repository or at a URL, users who install from it get a copy in the plugin cache. For how they receive a new version, see [Keep users up to date](plugins-host-marketplace.md#keep-users-up-to-date).
 
 ### [](#remove-the-marketplace-to-start-over)Remove the marketplace to start over
 

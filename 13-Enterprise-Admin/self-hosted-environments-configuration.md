@@ -2,8 +2,8 @@
 title: "Customize sessions in self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments-configuration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:26:59Z"
-last_modified: "Mon, 21 Dec 2026 04:08:22 GMT"
+fetched_at: "2026-12-22T06:26:41Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["agents", "bedrock", "claude-code", "enterprise", "hooks", "mcp", "prompting"]
 ---
 
@@ -221,9 +221,9 @@ The runner doesn’t pass a git credential to the hook. The `decode-token` subco
 The hook fails when it exits non-zero, or exits 0 without leaving a usable checkout behind:
 
 - **A repository the session pushes results to**: the runner fails the session, and on a non-zero exit surfaces the tail of the script’s stderr to the user. Write the reason to stderr as one short line, write it last, and then exit non-zero. Don’t print secrets to stderr, and remove `set -x` before you deploy the hook. If git’s `couldn't find remote ref` appears in roughly the last 4 KB of the hook’s stderr, the runner reports a missing branch instead. If that branch exists, see [A session fails with `couldn't be found in the remote repository` or `couldn't find remote ref`](self-hosted-environments-deploy.md#no-longer-exists-on-the-remote).
-- **A repository the session only reads from**, such as a repository added to a running session: the runner skips it and continues with the remaining repositories. The runner posts a `Skipped` step to the session and removes whatever the hook left at the checkout path. When the `Skipped` step mentions the checkout hook, find the failure detail on the `[runner:warn] checkout hook failed` line in the runner’s log. When the step says a source ref `no longer exists on remote`, see [A session fails with `couldn't be found in the remote repository` or `couldn't find remote ref`](self-hosted-environments-deploy.md#no-longer-exists-on-the-remote). If skipping leaves the session with no repository at all, the runner fails the session anyway.
+- **A repository the session only reads from**, such as a repository added to a running session: the runner skips it and continues with the remaining repositories. The runner posts a `Skipped` step to the session and tries to remove whatever the hook left at the checkout path. When the `Skipped` step mentions the checkout hook, find the failure detail on the `[runner:warn] checkout hook failed` line in the runner’s log. When the step says a source ref `no longer exists on remote`, see [A session fails with `couldn't be found in the remote repository` or `couldn't find remote ref`](self-hosted-environments-deploy.md#no-longer-exists-on-the-remote). If skipping leaves the session with no repository at all, the runner fails the session anyway.
 
-When the hook succeeds, the runner removes the checkout path after the session ends.
+The runner can remove, move, or leave the checkout path after a session ends.
 
 ### [](#post-session)post-session
 
@@ -377,7 +377,7 @@ The contract has four rules, whichever platform your hook provisions on:
     - **Exit 1, or still running when `--hook-timeout` ends**: retryable failure. The session backs off and is re-offered. After 10 failed requests in a row, it’s blocked as it is after exit 2 or higher.
     - **Exit 2 or higher**: non-retryable failure. The session is blocked from spawning again until a user sends it a new message or an [Owner](../02-Claude-Code-CLI/cloud-environments.md#organization-shared-environments) selects **Retry** on it in the environment’s **Activity** tab.
 
-    While a session backs off, it shows **Queued** in the **Activity** tab with no spawn error, so read the hook’s output in the orchestrator’s log. Once blocked, the session shows **Failed**. Expand it to read the spawn error, taken from the last 512 characters of the hook’s stderr. Write an actionable error to stderr, and no secrets. In a shell hook, [keep transient failures retryable](#keep-transient-failures-retryable-in-a-shell-hook). A pre-warming request has no session to fail: the orchestrator logs a non-zero exit locally only, and the server re-requests the spawn after the `--expected-spawn-seconds` lease expires.
+    While a session backs off, it shows **Queued** in the **Activity** tab. Once blocked, it shows **Failed**. In either state, expand the session to read the spawn error, taken from the last 512 characters of the hook’s stderr. Write an actionable error to stderr, and no secrets. In a shell hook, [keep transient failures retryable](#keep-transient-failures-retryable-in-a-shell-hook). A pre-warming request has no session to fail: the orchestrator logs a non-zero exit locally only, and the server re-requests the spawn after the `--expected-spawn-seconds` lease expires.
 4.  **Set `--expected-spawn-seconds` to at least your p99 time from spawn request to runner registration.** Measure from when the orchestrator receives the spawn request, and include any wait for capacity on your platform as well as boot time. This value is the server-side lease, and the work order expires with it, so a runner whose workload takes longer can’t register. All orchestrator replicas must use the same value.
 
 The hook’s stdout and stderr appear in the orchestrator’s log, so keep secrets out of them. If sessions stay queued, check the orchestrator’s `/healthz` body for queue counts, then open your environment’s **Activity** tab on the [**Cloud environments** admin page](https://claude.ai/admin-settings/cloud-environments). Expand a failed session there for its spawn error, and select **Retry** to re-request it.
@@ -628,7 +628,7 @@ A session that sends model requests to Amazon Bedrock or Google Cloud’s Agent 
 
 - **Policy from claude.ai**: [server-managed settings](server-managed-settings.md) don’t reach these sessions. Neither do the organization policies an Owner sets in Claude Code admin settings, so Claude Code doesn’t enforce them inside the session. Put the rules you rely on in the runner image’s [managed settings file](managed-settings.md#delivery-mechanisms).
 - **Account skills and plugins**: these sessions don’t download the skills or plugins enabled for a person’s claude.ai account. See [How each session’s config is assembled](#how-each-session%E2%80%99s-config-is-assembled).
-- **Files**: files that people attach to a session in claude.ai or the mobile or desktop app don’t reach it, and Claude can’t send files back with the [`SendUserFile` tool](../02-Claude-Code-CLI/tools-reference.md). Put input files in the repository or on the runner instead.
+- **Files**: files that developers attach to a session in claude.ai or the mobile or desktop app don’t reach it, and Claude can’t send files back with the [`SendUserFile` tool](../02-Claude-Code-CLI/tools-reference.md). Put input files in the repository or on the runner instead.
 - **Model selection**: Anthropic’s control plane sends each session’s model, and when a session starts without one, Claude Code uses its default for the provider. You can’t choose the model with `ANTHROPIC_MODEL` or `ANTHROPIC_DEFAULT_MODEL` in the runner’s environment, but you can pin what an alias resolves to:
   - **`ANTHROPIC_MODEL` and `ANTHROPIC_DEFAULT_MODEL`**: the runner removes them from the environment it passes to sessions, even though the provider pages’ examples set `ANTHROPIC_MODEL`.
   - **Per-family pinning variables**: the variables in Pin model versions for [Amazon Bedrock](../02-Claude-Code-CLI/amazon-bedrock.md#4-pin-model-versions) and [Agent Platform](../02-Claude-Code-CLI/google-vertex-ai.md#5-pin-model-versions) do reach sessions. They decide what an alias such as `opus` resolves to, not what a full model ID resolves to.

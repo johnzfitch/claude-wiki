@@ -2,7 +2,7 @@
 title: "Share your voice recordings with Anthropic | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17644704-share-your-voice-recordings-with-anthropic"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:53Z"
+fetched_at: "2026-12-22T06:28:56Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,37 +2,47 @@
 title: "Authenticate with vaults - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/vaults"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:03Z"
+fetched_at: "2026-12-22T06:28:59Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Authenticate with vaults
-
-Copy page
-
-
 
 Register per-user credentials when creating sessions.
 
-Copy page
+VaultReferenced by ID
 
-
+`crm ••••••••`
 
-Vaults
+`calendar ••••••••`
 
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Vaults and credentials are authentication primitives that let you register credentials for third-party services once and reference them by ID at session creation. This means you don’t need to run your own secret store, transmit tokens on every call, or lose track of which end user an agent acted on behalf of.
 
@@ -64,7 +74,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguagePython
 
 Python
 
@@ -109,11 +123,11 @@ Environment variable credentials (`environment_variable`) are not yet supported 
 
 To get the same behavior with a self-hosted sandbox, you can run your own proxy that replaces placeholder values with the real secrets at egress.
 
-MCP OAuth
+MCP OAuthMCP OAuth
 
-MCP static bearer
+MCP static bearerMCP static bearer
 
-Environment variable
+Environment variableEnvironment variable
 
 MCP OAuth
 
@@ -143,7 +157,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguagePython
 
 Python
 
@@ -196,6 +214,8 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
 
 Python
@@ -245,6 +265,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Terraform
 
@@ -331,6 +353,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -371,6 +397,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -437,6 +467,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -486,10 +520,7 @@ The response is a `vault_credential_validation` object. `mcp_probe` includes the
 
 ## Availability
 
-Vaults
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Vaults are the same across all supported platforms.
@@ -497,65 +528,61 @@ Availability requirements for Vaults are the same across all supported platforms
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousErrors in sessions with async tools](managed-agents-async-tools-errors.md)[NextWorkload authorization grants](managed-agents-workload-authorization-grants.md)

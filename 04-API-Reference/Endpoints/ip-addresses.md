@@ -2,21 +2,13 @@
 title: "IP addresses - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/ip-addresses"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:31:11Z"
+fetched_at: "2026-12-22T06:28:21Z"
 tags: ["api"]
 ---
 
 # IP addresses
 
-Copy page
-
-
-
-Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice.
-
-Copy page
-
-
+Anthropic services use fixed IP addresses for outbound and inbound connections. These addresses don’t change without notice. Some traffic uses other addresses.
 
 This page groups Anthropic’s IP addresses by the direction of traffic, from Anthropic’s point of view:
 
@@ -43,6 +35,29 @@ On Claude Platform on AWS, [OpenTelemetry trace deliveries](../Other/manage-clau
 ```
 
 
+
+### Which traffic uses which range
+
+`160.79.104.0/21` carries a mix of traffic. `153.61.208.0/20` contains two smaller ranges, `153.61.208.0/21` and `153.61.216.0/21`. A rule for the `/20` covers both. A rule for `160.79.104.0/21` alone doesn’t cover them.
+
+Each kind of traffic can come from either range listed for it.
+
+- **From `160.79.104.0/21` or `153.61.216.0/21`:**
+  - Git hosts
+  - Connectors
+  - Webhooks
+  - Inference hooks
+  - Encryption key services
+  - Identity federation
+  - OpenTelemetry trace deliveries
+  - Claude Tag’s connected services
+- **File downloads:** `160.79.104.0/21` or `153.61.208.0/21`.
+
+This list doesn’t cover every kind of traffic.
+
+Claude’s hosted browser uses the addresses listed under `Claude-Agent` at [claude.com/.well-known/sail](https://claude.com/.well-known/sail), which can change over time. For details, see [how Anthropic-hosted browsers identify themselves](../../15-Claude-AI-Features/how-do-anthropic-hosted-browsers-identify-themselves-when-they-browse-the-web-on-a-user-s.md).
+
+On Claude Platform on AWS and some other clouds and regions, some calls come from unlisted addresses, which can change.
 
 ## Inbound IP addresses
 
@@ -91,3 +106,5 @@ Anthropic no longer uses the following outbound IP addresses. If you allowlisted
 ```
 
 
+
+[PreviousMigrating to 2026-10-21](migration-2026-10-21.md)[NextSupported regions](supported-regions.md)

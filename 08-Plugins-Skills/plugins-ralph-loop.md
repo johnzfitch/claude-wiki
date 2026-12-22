@@ -2,7 +2,7 @@
 title: "Ralph Loop | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/ralph-loop"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-21T06:27:04Z"
+fetched_at: "2026-12-22T06:26:45Z"
 tags: ["plugins"]
 ---
 
@@ -107,6 +107,15 @@ Generate an explorable HTML report of Claude Code session usage — tokens, cach
 
 Add Session Report in Claude (opens in new tab)
 
+### [Cowork Memory](https://www.claude.com/marketplace/plugins/cowork-memory)
+
+Anthropic verified
+
+Persistent memory across Cowork sessions. Automatically recalls past decisions, file changes, insights, and errors so you never lose context between sessions. Inspired by claude-mem, rebuilt natively for Cowork.
+
+
+Add Cowork Memory in Claude (opens in new tab)
+
 ### [Project Artifact](https://www.claude.com/marketplace/plugins/project-artifact)
 
 Anthropic verified
@@ -115,14 +124,5 @@ Generate and publish a project status artifact — an opinionated, tabbed status
 
 
 Add Project Artifact in Claude (opens in new tab)
-
-### [Cognee Memory](https://www.claude.com/marketplace/plugins/cognee-memory)
-
-Anthropic verified
-
-Cognee knowledge graph memory for Claude Code — session-aware storage, auto-routing recall, and persistent learning across sessions. Supports local mode and Cognee Cloud.
-
-
-Add Cognee Memory in Claude (opens in new tab)
 
 View more

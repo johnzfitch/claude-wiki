@@ -2,11 +2,13 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:28Z"
+fetched_at: "2026-12-22T06:27:40Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
 # Claude in Chrome troubleshooting
+
+Updated today
 
 
 This article helps you resolve common issues with Claude in Chrome and explains how to provide feedback.
@@ -19,11 +21,11 @@ Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterpri
 
 On Pro, Max, Ultra, and Team plans, and on Enterprise plans where an admin has enabled it, the side panel now runs as a Claude Cowork session, so it uses the same interface as Cowork on the web and desktop. Your conversations are saved to your history and can be reopened on your other devices. The Cowork side panel also defaults to "Automatically approve" mode, so Claude works continuously and pauses only when an action needs your approval.
 
-For details, see **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
+For details, see **[Get started with Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**.
 
 ## I don't see the Cowork side panel
 
-If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
+If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
 
 ## Claude can't see the webpage
 
@@ -91,7 +93,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#c9bcbaacbbbaa8afacbdb089a8a7bda1bba6b9a0aae7aaa6a4)** to report any safety issues or unexpected behaviors.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d0a5a3b5a2a3b1b6b5a4a990b1bea4b8a2bfa0b9b3feb3bfbd)** to report any safety issues.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 

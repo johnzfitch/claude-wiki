@@ -2,7 +2,7 @@
 title: "Claude in Chrome permissions guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:36Z"
+fetched_at: "2026-12-22T06:27:40Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -115,7 +115,7 @@ Team and Enterprise admins can configure additional controls that affect permiss
 
 - **Blocklists** prevent Claude from accessing specific sites, regardless of user permissions
 
-If you're unable to access a site with Claude, your organization may have restricted access. Contact your admin for more information, or see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-for-chrome-admin-controls.md)**.
+If you're unable to access a site with Claude, your organization may have restricted access. Contact your admin for more information, or see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-for-chrome-admin-controls)**.
 
 ------------------------------------------------------------------------
 

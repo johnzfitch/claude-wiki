@@ -2,7 +2,7 @@
 title: "Epilepsy Foundation Q&A | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/epilepsy-foundation-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:28:09Z"
+fetched_at: "2026-12-22T06:30:11Z"
 tags: ["case-studies"]
 ---
 

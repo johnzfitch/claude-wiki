@@ -2,8 +2,8 @@
 title: "Claude Code on Claude Platform on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-platform-on-aws"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:24Z"
-last_modified: "Sat, 19 Dec 2026 04:41:05 GMT"
+fetched_at: "2026-12-22T06:27:45Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 
@@ -108,7 +108,7 @@ export AWS_REGION=us-east-1
 
 ### [](#3-pin-model-versions)3. Pin model versions
 
-Claude Platform on AWS uses the same model IDs as the direct Claude API. The default aliases `fable`, `opus`, `sonnet`, and `haiku` resolve to Claude Code’s built-in defaults for Claude Platform on AWS, which can lag the newest release. Without `ANTHROPIC_DEFAULT_OPUS_MODEL`, the `opus` alias resolves to Opus 5.5. Before v2.1.280, it resolved to Opus 5 from v2.1.219. If you deploy Claude Code to a team, pin the model IDs explicitly so a new release doesn’t move everyone at once:
+Claude Platform on AWS uses the same model IDs as the direct Claude API. Model aliases such as `opus` resolve to Claude Code’s built-in defaults for Claude Platform on AWS, which can lag the newest release. For each alias’s default version, see [Model aliases](model-config.md#model-aliases). If you deploy Claude Code to a team, pin the model IDs explicitly so a new release doesn’t move everyone at once:
 
 ```python
 export ANTHROPIC_DEFAULT_FABLE_MODEL=claude-fable-5

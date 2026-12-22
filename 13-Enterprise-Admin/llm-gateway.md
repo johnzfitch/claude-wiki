@@ -2,8 +2,8 @@
 title: "Other LLM gateways - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:24:27Z"
-last_modified: "Tue, 15 Dec 2026 01:05:06 GMT"
+fetched_at: "2026-12-22T06:27:59Z"
+last_modified: "Tue, 22 Dec 2026 06:10:30 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -58,7 +58,7 @@ When you’re ready to roll out an LLM gateway to your organization, the sequenc
 
 [Roll out an LLM gateway for your organization](llm-gateway-rollout.md) walks each step and shows the configuration files to distribute at each one. The gateway is one part of organization setup; for policy enforcement, usage visibility, and data handling decisions, see [Set up Claude Code for your organization](admin-setup.md). To make a gateway reached through `ANTHROPIC_BASE_URL` the only destination a managed machine may use, set [`allowedProviders`](../02-Claude-Code-CLI/settings-reference.md#allowedproviders) to `["customEndpoint"]` in the same managed settings file and put the gateway’s `ANTHROPIC_BASE_URL` in that file’s `env` block. Claude Code then refuses a session pointed anywhere else, including at Anthropic directly or at a developer’s own proxy, and accepts `ANTHROPIC_BASE_URL` only with the value you set there. For a gateway reached through a provider-specific endpoint variable such as `ANTHROPIC_BEDROCK_BASE_URL`, the `allowedProviders` entry says which variable to pin. Requires Claude Code v2.1.285 or later.
 
-With Desktop signed in to claude.ai, a Cowork session on the user’s machine counts as [`"anthropic"`](../02-Claude-Code-CLI/settings-reference.md#allowedproviders). If you leave it out of this list in an MDM policy or managed settings file, that session is refused. With it in, sessions sent to Anthropic directly also pass this list.
+With Desktop signed in to claude.ai, a Cowork session [running directly on the user’s machine](managed-settings.md#where-and-when-a-policy-applies) counts as [`"anthropic"`](../02-Claude-Code-CLI/settings-reference.md#allowedproviders). If you omit `"anthropic"` from `allowedProviders` in an MDM policy or managed settings file, that session is refused. If you include it, the list also allows sessions sent to Anthropic directly.
 
 ## [](#subscriptions-and-gateways)Subscriptions and gateways
 

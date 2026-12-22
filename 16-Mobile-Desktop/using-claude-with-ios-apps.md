@@ -2,7 +2,7 @@
 title: "Use Claude with iOS apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-21T06:27:14Z"
+fetched_at: "2026-12-22T06:27:36Z"
 tags: ["desktop"]
 ---
 

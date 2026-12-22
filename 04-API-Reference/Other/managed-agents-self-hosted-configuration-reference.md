@@ -2,21 +2,16 @@
 title: "Configuration reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/configuration-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:11Z"
+fetched_at: "2026-12-22T06:28:21Z"
 tags: ["agents", "api", "authorization", "git", "mcp", "skills"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Configuration reference
 
-Copy page
-
-
-
 See where the settings of a self-hosted Claude Managed Agents server go, and look up each setting’s key, environment variable, default, and purpose.
-
-Copy page
-
-
 
 
 
@@ -39,9 +34,9 @@ Credentials never go in the file. The server reads them from environment variabl
 
 After you edit the file, restart your servers and check that they started:
 
-Docker Compose
+Docker ComposeDocker Compose
 
-Kubernetes
+KubernetesKubernetes
 
 Docker Compose
 
@@ -78,8 +73,9 @@ Each setting has a key in the [settings file](#where-settings-go), and most sett
 - **Lists:** A list is a YAML list in the file, and a comma-separated string in a variable.
 - **Durations:** A duration is a number with a unit, such as `30s`, `5m`, or `1h`.
 - **Integers:** An integer is plain digits, with no sign, leading zero, or underscore.
+- **Text:** In the file, quote text that looks like a number or boolean, such as `"0123"`. Otherwise, the server might not start, or Helm might change the value with no error.
 
-At startup, the server logs the settings that you set and most defaults, each with where its value came from, such as `server.addr=0.0.0.0:8400 (file)`. It logs `***` in place of a secret, except a server API key that it generated itself.
+At startup, the server logs the settings that you set and most defaults, each with where its value came from, such as `server.addr=0.0.0.0:8400 (file)`. It logs `***` in place of a secret.
 
 ## Server and logging
 
@@ -91,11 +87,50 @@ Every setting in this table except `store.backend` applies only with `store.back
 
 [TABLE]
 
+### Encryption key
+
+If you lose or overwrite your only copy of the encryption key, you lose the credentials that it encrypted. Even with `store.allow_unencrypted_credentials`, you need a key in these cases:
+
+- The database has ever had one.
+- You use Docker Compose.
+- You set `git.allowed_hostnames`.
+- You store [OAuth credentials](managed-agents-self-hosted-mcp-servers.md#oauth) without a secret manager.
+
+On Kubernetes, the Secret that holds your server’s keys must have a `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` entry, even an empty one.
+
 ## Inference provider
 
 To set up a provider, see [Inference provider](managed-agents-self-hosted-inference-provider.md).
 
 [TABLE]
+
+### Request headers
+
+To meter usage by agent or person, write a value in `inference.headers` as `{ from: <source> }`. The sources include the following:
+
+| Source | Value |
+|----|----|
+| `request_id` | The ID of the model call |
+| `session_id` | The ID of the session |
+| `agent_id` | The ID of the session’s agent, even on a subagent’s calls |
+| `environment_id` | The ID of the session’s environment |
+| `creator_subject` | The single sign-on subject of the session’s creator (`server` for the server API key) |
+| `creator_issuer` | The `issuer_url` of the creator’s identity provider (`cma` for the server API key) |
+
+The two creator sources are for metering at your own model gateway, not for granting access. The server omits them from calls to an inference provider’s own hostname. A subject can be an email address, so have your model gateway remove both headers before it forwards a call.
+
+### Earlier thinking
+
+The server can send a model’s earlier thinking back with each call so that the model [keeps its reasoning](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes).
+
+[TABLE]
+
+Where the setting is off or unavailable, [models that omit thinking text by default](../Guides/build-with-claude-thinking-reference-configuration.md#display-defaults-by-model) lose their earlier reasoning with no error.
+
+Change the default in these cases:
+
+- **Your model gateway [forwards the field and the beta](managed-agents-self-hosted-inference-provider.md#model-gateway):** Turn the setting on for the `gateway` provider.
+- **Turns fail because your provider or model gateway refuses the field or the beta:** Turn the setting off. Some refusals don’t fail the turn, because the server resends the call without the field and the beta.
 
 ### Cloud providers
 
@@ -127,7 +162,7 @@ Each entry of `auth.issuers` takes these fields:
 |----|----|----|
 | `name` | None | Required. A label for the issuer in log lines. The server also records it as part of the creator of each resource. |
 | `issuer_url` | None | Required. The issuer’s URL, exactly as in the `iss` claim of its tokens. The server fetches signing keys from this host and from the `jwks_uri` host that the issuer’s discovery document names. If your network limits outbound connections, admit both hosts. |
-| `audiences` | None | Required. The values that a token’s `aud` claim can carry. If applications forward tokens that they already hold, list each application’s client ID. |
+| `audiences` | None | Required. The values that a token’s `aud` claim can carry. To accept tokens that an application already holds, list its client ID. Do this only if its tokens go nowhere else, because the server accepts them from anyone who holds one. |
 | `roles` | None | A list of `group` and `role` pairs. A group matches exactly, or as a pattern in which `*` stands for any run of characters and `?` for one character. A role is `admin`, `developer`, or `user`. The highest matching role wins. Set `roles`, `default_role`, or both. |
 | `default_role` | None | The role of a caller whose groups match no `roles` entry. Set it only if everyone who can get a token for this audience should have access. |
 | `subject_claim` | `sub` | The claim that identifies the caller. A name that starts with `/` is a JSON Pointer into nested claims. |
@@ -163,7 +198,7 @@ To set up the gateway, see [Environment variable credentials](managed-agents-sel
 
 ## MCP servers
 
-See [MCP servers need an allowlist entry](managed-agents-self-hosted-differences.md#mcp-servers-need-an-allowlist-entry).
+To allow an MCP server, see [MCP servers for self-hosted Claude Managed Agents](managed-agents-self-hosted-mcp-servers.md).
 
 [TABLE]
 
@@ -182,7 +217,7 @@ The file-only setting `agent_identity.wag.authorization_servers` lists the OAuth
 
 ## Git repositories
 
-See [Git repositories need an allowlist entry](managed-agents-self-hosted-differences.md#git-repositories-need-an-allowlist-entry).
+To allow a Git host, see [Git repositories for self-hosted Claude Managed Agents](managed-agents-self-hosted-git-repositories.md).
 
 [TABLE]
 
@@ -194,15 +229,69 @@ These limits apply to Git repositories:
 - **Hosts:** For a URL on a host that `git.allowed_hostnames` doesn’t list, the server returns a `400`. The error message says that the URL must be on `github.com`, even if you list other hosts.
 - **Pushes:** The server always refuses a push that deletes a branch, or that changes anything other than a branch, such as a tag.
 
+### Skills in repositories
+
+An agent can follow skills in the `.claude/skills` directory of its session’s repositories, so anyone who can commit there can instruct the agent.
+
+[TABLE]
+
 ## Web tools and skills
 
-See [Web tools need a server setting](managed-agents-self-hosted-differences.md#web-tools-need-a-server-setting).
+To turn on the web tools, see [Web tools for self-hosted Claude Managed Agents](managed-agents-self-hosted-web-tools.md).
+
+[TABLE]
+
+## Dynamic workflows
+
+To limit, end, or turn off workflow runs, see [Dynamic workflows for self-hosted Claude Managed Agents](managed-agents-self-hosted-dynamic-workflows.md).
+
+[TABLE]
+
+## File store
+
+To set up a file store, see [Files API for self-hosted Claude Managed Agents](managed-agents-self-hosted-files.md).
 
 [TABLE]
 
 ## Limits, timeouts, and scheduling
 
 [TABLE]
+
+### Session size
+
+Two limits can permanently end a very long or large session. If you change either one from its default, use at least 1 MiB.
+
+[TABLE]
+
+By default, `limits.max_event_read_bytes` depends on the container’s memory limit. The startup log’s `event read limit` line shows the value in effect.
+
+Raising only the setting can make a server run out of memory. For longer sessions, raise the memory limit instead. A 6 GiB memory limit gives a read limit of 1 GiB, and 10 GiB gives 2 GiB.
+
+Docker ComposeDocker Compose
+
+KubernetesKubernetes
+
+Docker Compose
+
+By default, the `cma-server` container has no memory limit, which gives a read limit of 512 MiB. To raise the read limit:
+
+1.  In `docker-compose.yml`, give the `cma-server` service a memory limit of 6 GiB or more.
+
+2.  Wait for sessions to go idle and for their [sandboxes to stop](managed-agents-self-hosted-sandbox-files.md#how-long-files-last), so that you don’t interrupt sessions or lose unsaved memories.
+
+3.  In a terminal with no `ANTHROPIC_`, `CMA_`, `SSL_CERT_`, or proxy variables set, run the following command. Use the same `COMPOSE_FILE` value or `-f` options that started the stack:
+
+    ``` shiki
+    docker compose up -d --force-recreate cma-server
+    ```
+
+    
+
+4.  Check that `docker compose ps cma-server` shows `healthy`.
+
+Kubernetes
+
+Raise the chart’s `server.resources.limits.memory` from its default of 6 GiB. If you set `server.goMemLimit`, raise that too. Then, [apply the change](#apply-a-change-to-the-settings-file).
 
 ## Models and compaction
 
@@ -214,16 +303,37 @@ Each entry of `models.settings` changes a model in the catalog or adds one. For 
 
 | Field | Description |
 |----|----|
-| `fast_supported` | Whether the model accepts `speed: "fast"`. Required for a model that you add. |
+| `fast_supported` | Whether the model accepts `speed: "fast"`. Required for a model that you add, unless its ID is a known model’s ID followed by a hyphen and more text. |
 | `inference_geo_supported` | Whether the model accepts `inference_geo`. |
-| `forced_tool_choice_supported` | Whether the model accepts a request that forces it to call one tool. The server sends such a request only to run a `web_search` or `web_fetch` call that was approved. With `false`, it never forces a tool on this model. |
+| `forced_tool_choice_supported` | Whether the model accepts a request that forces it to call one tool. The server sends such a request only to run a `web_search` or `web_fetch` call. With `false`, it never forces a tool on this model. |
+| `system_message_supported` | Whether sessions on the model accept `system.message` events. Set `true` only after you confirm that your inference provider accepts a message with the `system` role on this model. If the provider refuses it, every later turn of a session that received the event fails, even after you set `false`. |
 | `effort_supported` | Whether the model accepts an effort level. |
 | `effort_levels` | The effort levels that the model accepts, from `low`, `medium`, `high`, `xhigh`, and `max`. Required with `effort_supported: true` on a model with no built-in levels. |
 | `effort_default` | The effort level of a session whose agent names none. It must be one of `effort_levels`. Required with `effort_supported: true` on a model with no built-in default. |
 | `thinking` | The thinking mode that the server requests, `enabled` or `adaptive`. |
 | `thinking_budget` | The thinking budget, in tokens, that the server sends with `thinking: enabled`. |
-| `max_tokens` | The `max_tokens` value of each model call. |
+| `max_tokens` | The `max_tokens` value of each model call, which can’t exceed the model’s output limit. For a model that you add, the default is `64000`, unless its ID is a known model’s ID followed by a hyphen and more text. |
+
+### Prices
+
+The server uses these prices to compute a session’s cost for [session budgets](managed-agents-budgets.md). In the settings file, put each price in quotes.
+
+[TABLE]
+
+You can’t give a session a budget if any of its models has no price. If an ID that you added or mapped doesn’t start with a known model’s ID, give it a price:
+
+```python
+pricing:
+  models:
+    acme-sonnet:
+      input: "3"
+      output: "15"
+```
+
+
 
 ## Console on your server
 
 [TABLE]
+
+[PreviousFiles API for self-hosted Claude Managed Agents](managed-agents-self-hosted-files.md)[NextSingle sign-on](managed-agents-self-hosted-configure.md)

@@ -2,8 +2,8 @@
 title: "Feature availability - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/feature-availability"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:37Z"
-last_modified: "Sun, 20 Dec 2026 05:44:04 GMT"
+fetched_at: "2026-12-22T06:26:35Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["claude-code"]
 ---
 
@@ -95,7 +95,7 @@ These features work in the local CLI but depend on a server-side capability that
 | Feature | Claude subscription | Anthropic Console | Amazon Bedrock | Claude Platform on AWS | Google Cloud (Anthropic managed) | Google Cloud (Google managed) | Microsoft Foundry |
 |----|----|----|----|----|----|----|----|
 | [Web search](tools-reference.md#websearch-tool-behavior) | ✓ | ✓ | ✗ | ✓ | ✓ | See note ^([1](#fn1)) | ✓ |
-| [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 needs provisioning) | ✗ | ✗ | ✓ ([With conditions](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed)) | ✓ ([Fable 5.2, with conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
+| [Fast mode](fast-mode.md) | ✓ ([Owner-enabled](fast-mode.md#enable-fast-mode-for-your-organization) on Team and Enterprise) | ✓ (Opus 5 needs provisioning) | ✗ | ✗ | ✓ ([With conditions](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed)) | ✓ ([With conditions](fast-mode.md#use-fast-mode-on-agent-platform)) | ✗ |
 | [Auto mode](auto-mode-config.md) | ✓ | ✓ | ✓ ^([2](#fn2)) | ✓ | ✓ | ✓ ^([2](#fn2)) | ✓ ^([2](#fn2)) |
 | [Advisor](advisor.md) (deprecated): turns off starting in January 2027 | ✓ | ✓ | ✗ | ✓ (Claude Code v2.1.300 or later) | ✓ (Claude Code v2.1.300 or later) | ✗ | ✗ |
 | [Code Mode](code-mode.md) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) | ✓ (experimental, [requirements apply](code-mode.md#requirements)) |
@@ -157,7 +157,7 @@ Each tab lists what is unavailable or partially supported on that provider, with
 **Not available:** all [features that require a Claude subscription](#features-that-require-a-claude-subscription), plus [Channels](channels.md), [GitHub Actions](github-actions.md), the [analytics dashboard](../13-Enterprise-Admin/analytics.md), [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), and the [`/design-sync` and `/import` commands](commands.md#all-commands).**Available here, not on Google Cloud (Google managed):** the [Advisor](advisor.md) in Claude Code v2.1.300 or later.**Partial support:**
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/configuration#inferenceprovider). Requires Claude Desktop v19.9903.0 or later
-- [Fast mode](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed): Opus 5.5 and Fable 5.2 in Claude Code v2.1.352 or later
+- [Fast mode](fast-mode.md#use-fast-mode-on-claude-models-on-google-cloud-anthropic-managed): Opus 5.5 and later, and Fable 5.2
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 - [Zero Data Retention](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#data-retention): available on request. Contact your Anthropic account representative
 
@@ -167,7 +167,7 @@ If you set `CLAUDE_CODE_USE_VERTEX` to use Claude Code with Google Cloud’s Age
 
 - [Desktop](../16-Mobile-Desktop/desktop.md): via [Claude Desktop on 3P](https://claude.com/docs/third-party/claude-desktop/overview)
 - [Web search](tools-reference.md#websearch-tool-behavior): Opus 4, Sonnet 4, Haiku 4.5, and later models
-- [Fast mode](fast-mode.md#use-fast-mode-on-agent-platform): Fable 5.2 in the `global`, `us`, and `eu` regions, or standard speed if Agent Platform refuses fast mode
+- [Fast mode](fast-mode.md#use-fast-mode-on-agent-platform): Opus 5.6 and Fable 5.2 in the global region and the US and EU multi-regions, or standard speed if Agent Platform refuses fast mode
 - [Auto mode](permission-modes.md#enable-auto-mode-on-bedrock-agent-platform-or-foundry): Opus 4.6 and Sonnet 4.6 require Claude Code v2.1.328 or later, and Haiku 5.5 requires v2.1.293 or later
 - [Cross-session messaging](cross-session-messaging.md): between your sessions on this machine only ^([5](#fn5))
 - [Zero Data Retention](zero-data-retention.md): subject to your Google Cloud agreement
@@ -195,8 +195,9 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 |:---|:---|:---|:---|:---|:---|
 | [Cloud sessions](claude-code-on-the-web.md) | ✓ | ✓ | ✓ | ✓ | ✓ ^([6](#fn6)) |
 | [Cloud scheduled tasks](code-claude-com-web-scheduled-tasks.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [`/big-bets`](claude-code-on-the-web.md#big-bets) | ✗ | ✓ | ✓ | [Premium seats](../17-Billing-Plans/what-is-the-team-plan.md) | Owner-enabled ^([6](#fn6)) |
 | [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
-| Voice calls ([Desktop and claude.ai/code](../16-Mobile-Desktop/desktop.md#talk-to-claude-in-a-voice-call)) | ✓ | ✓ | ✓ | ✓ | ✗ |
+| Voice calls in [Desktop, claude.ai/code](../16-Mobile-Desktop/desktop.md#talk-to-claude-in-a-voice-call), and [mobile cloud sessions](../16-Mobile-Desktop/mobile.md#start-and-monitor-cloud-sessions) | ✓ | ✓ | ✓ | ✓ | ✗ |
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [Skills from MCP servers](../06-MCP-Tools/General/mcp.md#requirements-for-skills-from-mcp-servers) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |
 | [MCP events](../06-MCP-Tools/General/mcp.md#mcp-events) | ✓ | ✓ | ✓ | ✗ | ✗ |
@@ -213,7 +214,7 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Compliance API](../04-API-Reference/Admin/compliance.md) | ✗ | ✗ | ✗ | ✗ | ✓ |
 | [Zero Data Retention](zero-data-retention.md) | ✗ | ✗ | ✗ | ✗ | ✓ ^([7](#fn7)) |
 
-⁶ On Enterprise, requires [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
+⁶ On Enterprise, requires [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
 ⁷ Not included in the standard Enterprise plan. Requires separate enablement by Anthropic for qualified accounts. See [Zero Data Retention](zero-data-retention.md). For pricing and the full plan comparison, see [Team plans](../17-Billing-Plans/what-is-the-team-plan.md) and [Enterprise plans](../17-Billing-Plans/what-is-the-enterprise-plan.md).
 
 ### [](#ultra-plan)Ultra plan

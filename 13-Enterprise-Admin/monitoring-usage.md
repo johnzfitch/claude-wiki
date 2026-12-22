@@ -2,8 +2,8 @@
 title: "Monitoring - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/monitoring-usage"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:27:20Z"
-last_modified: "Fri, 18 Dec 2026 05:38:09 GMT"
+fetched_at: "2026-12-22T06:27:31Z"
+last_modified: "Tue, 22 Dec 2026 06:10:30 GMT"
 tags: ["bedrock", "claude-code", "enterprise", "security"]
 ---
 
@@ -378,8 +378,8 @@ Each retry attempt is also recorded as a `gen_ai.request.attempt` span event wit
 |----|----|----|
 | `tool_name` | Tool name |  |
 | `tool_name_safe` | Form of `tool_name` that carries no user-chosen names. Built-in tool names pass verbatim. MCP tool names appear as `mcp_other`, except tool names matching a few fixed shapes, such as `playwright` tools named `browser_*`, which pass verbatim. Requires Claude Code v2.1.268 or later |  |
-| `bash_command_class` | For the Bash tool: category of the command’s first program from a fixed list, such as `vcs` or `package_manager`. `other` for a program outside the list, `unparsed` when the line can’t be parsed. Requires Claude Code v2.1.268 or later |  |
-| `bash_argv0` | For the Bash tool: the command’s first program when it’s on the same fixed list, such as `git` or `npm`. `other` for any program outside the list. Requires Claude Code v2.1.268 or later |  |
+| `bash_command_class` | For the Bash tool: category from a fixed list, such as `vcs` or `package_manager`, for the command’s first program after wrappers such as `sudo`. `other` for a program outside the list, `unparsed` when the line can’t be parsed. Requires Claude Code v2.1.268 or later |  |
+| `bash_argv0` | For the Bash tool: the command’s first program, such as `git`, after wrappers such as `sudo`. `other` for a program outside the `bash_command_class` list. Requires Claude Code v2.1.268 or later |  |
 | `duration_ms` | Wall-clock duration including permission wait and execution |  |
 | `agent_id` | Identifier of the subagent or teammate that ran the tool. Absent on the main session |  |
 | `parent_agent_id` | Identifier of the agent that spawned this one. Absent for the main session and for agents spawned directly from it |  |
@@ -646,7 +646,7 @@ By default, metrics and events from a cloud session carry the [standard attribut
 - **Identify Claude Tag sessions**: set `OTEL_METRICS_INCLUDE_ENTRYPOINT=true`, as described under [Metrics cardinality control](#metrics-cardinality-control). Metrics and events then carry `app.entrypoint`, whose value is `claude-in-slack` for Claude Tag sessions.
 - **Add custom attributes**: set [`OTEL_RESOURCE_ATTRIBUTES`](#multi-team-organization-support) in the same place you set the other `OTEL_*` variables for those sessions. If you `export` it in the environment’s [setup script](../02-Claude-Code-CLI/cloud-environments.md#setup-scripts) instead, the value doesn’t reach Claude Code: the setup script is a separate Bash script that runs before Claude Code launches, and variables it exports end with it.
 
-In Claude Tag channel sessions, Claude works as your organization’s [shared identity](../02-Claude-Code-CLI/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses) rather than as any member, so don’t rely on the `user.*` attributes to identify who tagged Claude.
+In Claude Tag channel sessions, Claude works as your organization’s [shared identity](https://claude.com/docs/claude-tag/concepts/agent-identity), so the `user.*` attributes might not identify who tagged Claude.
 
 ## [](#available-metrics-and-events)Available metrics and events
 
@@ -721,7 +721,7 @@ Each metric includes the standard attributes listed above. Metrics with addition
 
 #### [](#session-counter)Session counter
 
-Incremented at the start of each session. To count people instead, see [Usage monitoring](#usage-monitoring). **Attributes**:
+Incremented at the start of each session. To count active users instead, see [Usage monitoring](#usage-monitoring). **Attributes**:
 
 - All [standard attributes](#standard-attributes)
 - `start_type`: How the session was started. One of `"fresh"`, `"resume"`, `"continue"`, or `"agents_view"`. The `"agents_view"` value identifies the `claude agents` dashboard process, a user-launched local UI rather than a conversational session. Filter on this value to separate UI process launches from conversational sessions in your dashboards.
@@ -1447,7 +1447,12 @@ In an interactive session in a folder you haven’t [trusted](../02-Claude-Code-
   - `"gateway_rejected"`: a [Claude apps gateway](claude-apps-gateway.md) answered the managed settings load with HTTP 403
   - `"version_below_minimum"`: this version of Claude Code is below [`requiredMinimumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredminimumversion) or above [`requiredMaximumVersion`](../02-Claude-Code-CLI/settings-reference.md#requiredmaximumversion)
   - `"_OTHER"`: a cause that has no dedicated value, such as a gateway settings load that failed for another reason
-- `managed_settings.sources`: every managed source that delivers at least one [policy key](managed-settings.md#how-claude-code-combines-managed-sources), highest priority first, including sources whose keys don’t take effect under `first-wins`. Values are `"remote"`, `"plist"` or `"hklm"` for the MDM or OS-level policy, `"file"` for managed settings files and drop-ins, `"parent"` when an [embedding host](managed-settings.md#let-an-embedding-host-add-policy) supplies settings, and `"hkcu"` for the [Windows HKCU registry value](managed-settings.md#where-each-mechanism-stores-the-policy) when Claude Code [reads it](managed-settings.md#how-claude-code-combines-managed-sources). A source that carries only control keys, or that Claude Code couldn’t read, isn’t listed. Emitted as an array of strings, empty when no managed source delivers a policy key
+- `managed_settings.sources`: every managed source that delivers at least one [policy key](managed-settings.md#how-claude-code-combines-managed-sources), highest priority first, including sources whose keys don’t take effect under `first-wins`. A source that carries only control keys, or that Claude Code couldn’t read, isn’t listed. Emitted as an array of strings, empty when no managed source delivers a policy key. The values are:
+  - `"remote"`: server-managed or gateway-delivered settings
+  - `"plist"` or `"hklm"`: the MDM or OS-level policy
+  - `"file"`: managed settings files and drop-ins
+  - `"parent"`: settings an [embedding host](managed-settings.md#let-an-embedding-host-add-policy) supplies
+  - `"hkcu"`: the [Windows HKCU registry value](managed-settings.md#where-each-mechanism-stores-the-policy), when Claude Code [selects it](managed-settings.md#how-claude-code-combines-managed-sources)
 - `managed_settings.source_behavior`: the [`managedSourcesBehavior`](../02-Claude-Code-CLI/settings-reference.md#managedsourcesbehavior) value Claude Code read, `"first-wins"` or `"merge"`. `"first-wins"` when no source sets the key
 - `managed_settings.helper.state`: state of the policy helper that the selected MDM or file source configures:
   - `"ok"`: the helper’s output serves as the managed settings
@@ -1548,7 +1553,7 @@ OpenTelemetry events are the audit data source for Claude Code activity. Every e
 
 ### [](#attribute-actions-to-users)Attribute actions to users
 
-The [standard attributes](#standard-attributes) on each event include the authenticated user’s identity: `user.email`, `user.account_uuid`, `user.account_id`, and `organization.id` when signed in with a Claude account or, in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), when the session’s own credentials carry them, plus `user.id` and the per-session `session.id`. `user.id` is an installation-scoped identifier, except in sessions signed in to a [Claude apps gateway](claude-apps-gateway.md) through `/login`, where it is the IdP subject from the gateway-issued token. In a session a developer starts, MCP tool calls, Bash commands, and file edits are therefore attributed to that developer. Claude Code doesn’t act under a separate service account there; the identity recorded on each event is the developer’s own Claude account, or the developer’s IdP identity on a [Claude apps gateway](claude-apps-gateway.md) session. In Claude Tag channel sessions, Claude works as your organization’s [shared identity](../02-Claude-Code-CLI/cloud-environments.md#set-the-environment-a-claude-tag-channel-uses) instead.
+The [standard attributes](#standard-attributes) on each event include the authenticated user’s identity: `user.email`, `user.account_uuid`, `user.account_id`, and `organization.id` when signed in with a Claude account or, in a [cloud session](../02-Claude-Code-CLI/claude-code-on-the-web.md), when the session’s own credentials carry them, plus `user.id` and the per-session `session.id`. `user.id` is an installation-scoped identifier, except in sessions signed in to a [Claude apps gateway](claude-apps-gateway.md) through `/login`, where it is the IdP subject from the gateway-issued token. In a session a developer starts, MCP tool calls, Bash commands, and file edits are therefore attributed to that developer. Claude Code doesn’t act under a separate service account there. In Claude Tag channel sessions, Claude works as your organization’s [shared identity](https://claude.com/docs/claude-tag/concepts/agent-identity) instead.
 
 #### [](#add-user-identity-to-api-key-and-cloud-provider-sessions)Add user identity to API key and cloud provider sessions
 

@@ -2,21 +2,16 @@
 title: "WIF reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-reference"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:05Z"
+fetched_at: "2026-12-22T06:27:59Z"
 tags: ["api", "oauth"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # WIF reference
 
-Copy page
-
-
-
 Environment variables, validation rules, profile configuration, and error reference for Workload Identity Federation.
-
-Copy page
-
-
 
 This page collects the configuration surfaces, validation constraints, and error mappings for [Workload Identity Federation](manage-claude-workload-identity-federation.md) (WIF). For setup walkthroughs, see [Identity providers](manage-claude-workload-identity-federation.md#identity-providers).
 
@@ -151,8 +146,9 @@ The `oauth_scope` you set on a federation rule determines which Claude API endpo
 | `workspace:inference` | The inference endpoints in the rule’s workspace: [Messages](../Endpoints/messages.md) (including streaming and token counting), [Models](../Endpoints/models-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., and the [OpenAI-compatible chat endpoint](cli-sdks-libraries-libraries-openai-sdk.md). Use this for workloads that only need to call Claude and never need to manage Files, Skills, or other resources. |
 | `workspace:manage_tunnels` | The [MCP tunnels API](../Agents-Tools/agents-and-tools-mcp-tunnels-reference.md#tunnels-api): create, list, and get tunnels, register and archive CA certificates, reveal and rotate the tunnel token, and archive tunnels. The Console’s create-tunnel modal window locks this scope when you create a rule from it. |
 | `org:admin` | Full access to the [Admin API](manage-claude-admin-api.md) (organization members, invites, workspaces, API keys, and the rest). An OAuth `org:admin` token can only create or modify rules scoped to `workspace:developer` or `workspace:inference`. It cannot update an issuer that backs a rule with any other scope. See [Permissions and constraints](manage-claude-wif-admin-api.md#permissions-and-constraints). |
+| `flagged_messages:read` | The Safety Cases API [endpoint that reads a flagged message](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message) from any workspace in the organization. |
 
-A request to an endpoint outside the token’s scope returns HTTP 403. Finer-grained scopes (by resource, or read versus write) are not available.
+A request to an endpoint outside the token’s scope returns HTTP 403.
 
 ### Permission boundaries
 
@@ -162,6 +158,12 @@ A federation rule’s `oauth_scope` is a ceiling: the minted token can never exc
 |:---|:---|:---|
 | `workspace:developer` | `admin` | Claude API access in the rule’s workspace only. The scope caps the token below the role. |
 | `org:admin` | `admin` | Full Admin API access (organization members, invites, workspaces, API keys, and the rest), minus the OAuth-caller exceptions. See [Permissions and constraints](manage-claude-wif-admin-api.md#permissions-and-constraints). |
+
+A rule with `flagged_messages:read` has these requirements:
+
+- Its service account needs the `admin` organization role.
+- An organization admin must create it in the Claude Console.
+- Only an organization admin can edit it or change its issuer’s signing keys.
 
 ## Validation rules
 
@@ -343,3 +345,5 @@ To avoid this window, publish a new signing key in the JWKS at least 15 minutes 
 
 
 In `inline` mode there is no automatic key refresh. When your identity provider rotates its signing keys, you must update the issuer configuration with the new JWKS or all token exchanges fail signature verification.
+
+[PreviousManage with the Admin API](manage-claude-wif-admin-api.md)[NextAWS](manage-claude-wif-providers-aws.md)

@@ -2,11 +2,13 @@
 title: "Why Claude switched models in your conversation with Fable models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models"
 category: "20-Models"
-fetched_at: "2026-12-21T06:27:27Z"
+fetched_at: "2026-12-22T06:27:47Z"
 tags: ["billing", "models"]
 ---
 
 # Why Claude switched models in your conversation with Fable models
+
+Updated today
 
 
 This article explains why a request might be blocked on Claude Fable models, what happens when your conversation switches to a different Claude model, which blocks don’t switch models, and how to manage automatic switching.
@@ -49,7 +51,7 @@ After the switch, the model picker stays on the fallback model for the rest of t
 
 ## If the fallback request is also blocked
 
-Opus has its own safety systems. To learn about fallbacks in Claude Opus 5, see **[Why Claude switched models in your conversation with Opus 5](https://support.claude.com/en/articles/16049681)**.
+Opus has its own safety systems. To learn about fallbacks in Claude Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**.
 
 If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
 
@@ -114,4 +116,4 @@ Automatic model switching works the same way everywhere you can use Claude Fable
 
 For more information about Fable models, refer to this page: **[Claude Fable](../15-Claude-AI-Features/claude-fable.md)**.
 
-Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus 5 or Opus 5.5](https://support.claude.com/en/articles/16049681)**. For more information about safeguards on Sonnet 5.5, see **[Why Claude switched models in your conversation with Sonnet 5.5](https://support.claude.com/en/articles/17161993)**.
+Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**. For more information about safeguards on Sonnet models, see **[Why Claude switched models in your conversation with Sonnet models](https://support.claude.com/en/articles/17161993)**.

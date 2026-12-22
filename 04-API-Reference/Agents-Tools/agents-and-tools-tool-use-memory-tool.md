@@ -2,30 +2,38 @@
 title: "Memory tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:38Z"
+fetched_at: "2026-12-22T06:27:49Z"
 tags: ["api", "prompting", "security"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Memory tool
-
-Copy page
-
-
 
 Let Claude store and retrieve information across conversations by implementing the memory tool’s file operations in your application.
 
-Copy page
+`/memories`
 
-
+` preferences.md`Read
 
-Memory tool
+You prefer metric units. 
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 The memory tool lets Claude store and retrieve information across conversations in a directory of memory files. Claude can create, read, update, and delete files that persist between sessions, building up knowledge over time without keeping everything in the context window.
 
@@ -162,6 +170,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -170,7 +182,7 @@ Python
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     messages=[
         {
@@ -204,6 +216,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -216,7 +230,7 @@ client = anthropic.Anthropic()
 memory = BetaLocalFilesystemMemoryTool(base_path="./memory")
 
 runner = client.beta.messages.tool_runner(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -577,10 +591,7 @@ Directory of Anthropic-provided tools and reference for optional tool definition
 
 ## Availability
 
-Memory tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Memory tool are the same across all supported platforms.
@@ -588,71 +599,70 @@ Availability requirements for Memory tool are the same across all supported plat
 Claude API
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `memory` tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Client-side memory storage where you control data retention.
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-Client-side memory storage where you control data retention.
-
-HIPAAEligible
+[PreviousTool search tool](agents-and-tools-tool-use-tool-search-tool.md)[NextBash tool](agents-and-tools-tool-use-bash-tool.md)

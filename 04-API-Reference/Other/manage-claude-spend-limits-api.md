@@ -2,21 +2,13 @@
 title: "Spend Limits API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/spend-limits-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:39Z"
+fetched_at: "2026-12-22T06:28:15Z"
 tags: ["api"]
 ---
 
 # Spend Limits API
 
-Copy page
-
-
-
 Set a spend limit on each Claude Enterprise member, see where each member’s spend limit is inherited from, and review or act on members’ requests for a higher limit.
-
-Copy page
-
-
 
 The Spend Limits API lets you set a spend limit on each Claude Enterprise member, see where each member’s spend limit is inherited from, and review or act on members’ requests for a higher limit.
 
@@ -70,6 +62,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -179,6 +175,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -245,6 +245,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -284,6 +288,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -339,6 +347,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -378,6 +390,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -420,6 +436,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -459,6 +479,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -497,6 +521,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -538,9 +566,11 @@ Run a scheduled job that fetches pending requests, applies your organization’s
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -569,9 +599,11 @@ Run a scheduled job that fetches pending requests, applies your organization’s
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -602,9 +634,11 @@ Find members approaching their cap so you can raise it before they’re blocked.
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -636,9 +670,11 @@ Find members approaching their cap so you can raise it before they’re blocked.
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -676,9 +712,11 @@ Surface members whose spend has jumped week over week.
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -720,9 +758,11 @@ Give an incident responder room to work while an incident is open: raise their s
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -750,9 +790,11 @@ Give an incident responder room to work while an incident is open: raise their s
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -779,9 +821,11 @@ Give an incident responder room to work while an incident is open: raise their s
     Java
     PHP
     Ruby
+    Rust
+
+    LanguagePython
 
     Python
-
     
 
     ``` shiki
@@ -830,3 +874,5 @@ Generated request and response schemas for the increase-request endpoints.
 [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
 
 Track token usage and costs for your organization.
+
+[PreviousClaude Code Analytics API](manage-claude-claude-code-analytics-api.md)[NextClassify cost with project tags](manage-claude-project-tags.md)

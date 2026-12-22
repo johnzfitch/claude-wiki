@@ -2,36 +2,43 @@
 title: "Scheduled deployments - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:09Z"
+fetched_at: "2026-12-22T06:27:23Z"
 tags: ["api"]
 ---
 
 # Scheduled deployments
 
-Copy page
-
-
-
 Create and manage deployments with the Claude API: run an agent on a recurring cron schedule and inspect its run history.
 
-Copy page
+`0 9 * * 1-5`Weekdays, 9:00
 
-
+MoTuWeThFrSaSu
 
-Scheduled deployments
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 A **scheduled deployment** allows an [agent](managed-agents-agent-setup.md) to start [sessions](managed-agents-sessions.md) autonomously, so the agent can complete tasks on a predictable cadence. You create and manage deployments with the Deployments API, part of the Claude API.
 
@@ -73,7 +80,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -148,7 +159,7 @@ Wall-clock times that do not exist on a spring-forward day (such as 2 AM) are no
 
 Pass the optional `budget` object when you create or update the deployment. It takes the same shape as a [session budget](managed-agents-budgets.md). The deployment copies the cap onto each session it starts, so the budget bounds every run separately rather than acting as a cumulative ceiling across runs: a deployment with a `"2000"` cap can spend up to about \$20 USD on every run.
 
-A session started by the deployment behaves exactly like any other budgeted session: it pauses with `budget_reached` when its own list cost [reaches the cap](managed-agents-budgets.md#when-a-session-reaches-its-budget). Changing the deployment’s budget applies to runs started afterward; a session already running keeps the cap it started with, which you can [change through the session itself](managed-agents-session-operations.md#updating-the-session-budget). Unlike a session budget, a deployment’s budget can be removed with `budget=None` and set again later.
+A session started by the deployment behaves like any other budgeted session. It pauses with `budget_reached` when its own list cost [reaches the cap](managed-agents-budgets.md#when-a-session-reaches-its-budget). Changing the deployment’s budget applies to runs started afterward. A session already running keeps the cap it started with, which you can [change through the session itself](managed-agents-session-operations.md#updating-the-session-budget). You can remove a deployment’s budget with `budget=None`. Unlike with a session, you can set one again later.
 
 The following example sets a budget on an existing deployment:
 
@@ -169,6 +180,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguageCLI
 
 CLI
 
@@ -235,6 +250,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -265,6 +284,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -324,6 +347,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -352,6 +379,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -379,6 +410,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -430,6 +465,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -440,10 +479,7 @@ run = client.beta.deployments.run(deployment.id)
 
 ## Availability
 
-Scheduled deployments
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Scheduled deployments are the same across all supported platforms.
@@ -451,65 +487,61 @@ Availability requirements for Scheduled deployments are the same across all supp
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousWorkflow runs](managed-agents-workflow-runs.md)[NextAmazon Bedrock (mantle)](../Guides/build-with-claude-claude-in-amazon-bedrock.md)

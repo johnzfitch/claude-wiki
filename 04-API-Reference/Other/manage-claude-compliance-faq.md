@@ -2,21 +2,15 @@
 title: "Compliance API FAQ - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-faq"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:02Z"
+fetched_at: "2026-12-22T06:28:44Z"
 tags: ["api", "rag"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Compliance API FAQ
 
-Copy page
-
-
-
 Answers to common questions about Compliance API access, scopes, retention, and integration.
-
-Copy page
-
-
 
 
 
@@ -26,7 +20,7 @@ To enable the Compliance API, see [Set up the Compliance API](manage-claude-comp
 
 ### Who can enable the Compliance API?
 
-For Claude Enterprise, the primary owner enables it for every linked organization at once. Under [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management), a parent organization owner does. For an eligible standalone Claude Console organization, an organization admin enables it. For other organizations, including those with Enterprise Frontier Safeguards, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
+For Claude Enterprise, the primary owner enables it for every linked organization at once. Under [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md), a parent organization owner does. For an eligible standalone Claude Console organization, an organization admin enables it. For other organizations, including those with Enterprise Frontier Safeguards, see [Set up the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 
 ### Can I turn the Compliance API off after enabling it in Claude Console?
 
@@ -47,7 +41,7 @@ This is expected. A Claude Enterprise parent organization centralizes identity a
 To call the Compliance API, you create one of two key types instead:
 
 - **For full Compliance API access ([Activity Feed](manage-claude-compliance-activity-feed.md) plus chats, files, projects, sessions, users, organization metadata, and organization settings),** the primary owner or an organization owner creates a [Compliance Access Key](manage-claude-compliance-api-access.md#set-up-the-compliance-api) in claude.ai.
-- **For Activity Feed and Safety Cases API access,** an organization admin in your Claude Console organization creates an [Admin API key](manage-claude-compliance-api-access.md#create-an-admin-api-key) in Claude Console. The Compliance API must already be enabled for the organization, and the admin must create the Admin API key while the Compliance API is enabled for it to carry the `read:compliance_activities` scope. A key that the admin creates while the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) is available to your organization also reaches that API. Through that API, the key can read flagged messages and respond to Safety Cases. You can’t leave this access out, so limit who can create and hold a key.
+- **For Activity Feed access,** an organization admin creates a [Console Admin API key](manage-claude-compliance-api-access.md#create-an-admin-api-key) in Claude Console. The key carries the `read:compliance_activities` scope only if the admin creates it while the Compliance API is enabled for the organization. For what else the key reaches, see [Which key do you need?](manage-claude-compliance-api-access.md#which-key-do-you-need) on the Compliance API setup page.
 
 ### Can I use my regular Claude API key with the Compliance API?
 
@@ -57,7 +51,14 @@ On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-clau
 
 ### Why does my Admin API key return 403 on chat or file endpoints?
 
-An Admin API key’s only Compliance API scope is `read:compliance_activities`, which authorizes the Activity Feed only. Every other Compliance API endpoint requires a scope that only a Compliance Access Key created in claude.ai can carry. The exception is the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access): an Admin API key that you create while it’s available also carries that API’s scopes. Calling a content or directory endpoint with an Admin API key returns a 403 naming the scope that endpoint family requires: `read:compliance_user_data` for chats, files, projects, project attachments, sessions, users, and group members, and `read:compliance_org_data` for organizations, roles, groups, and effective organization settings. For example, listing chats returns the following response.
+These endpoints require a scope that only a Compliance Access Key created in claude.ai can carry. Calling a content or directory endpoint with a Console Admin API key returns a 403 naming the scope that endpoint family requires:
+
+| Scope | Endpoint families |
+|:---|:---|
+| `read:compliance_user_data` | Chats, files, projects, project attachments, sessions, users, and group members |
+| `read:compliance_org_data` | Organizations, roles, groups, and effective organization settings |
+
+For example, listing chats returns the following response.
 
 Response
 
@@ -163,12 +164,14 @@ Activities are returned newest first, with ties in `created_at` broken by activi
 
 ### How do I get a sandbox to test the Compliance API?
 
-To test only the [Activity Feed](manage-claude-compliance-activity-feed.md), you do not need a Claude Enterprise organization: an organization admin can [enable the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) on an eligible standalone Claude Console test organization and query the feed with a new Admin API key. If that organization’s [Compliance](spending-cost.md) page (`platform.claude.com/data-controls/compliance`) in the Claude Console shows a page-not-found error, or doesn’t show the **Compliance API** section, the organization is not eligible for self-service enablement.
+To test only the [Activity Feed](manage-claude-compliance-activity-feed.md), you do not need a Claude Enterprise organization: an organization admin can [enable the Compliance API](manage-claude-compliance-api-access.md#set-up-the-compliance-api) on an eligible standalone Claude Console test organization and query the feed with a new Admin API key. If that organization’s [Compliance](platform-claude-com-playground.md) page (`platform.claude.com/data-controls/compliance`) in the Claude Console shows a page-not-found error, or doesn’t show the **Compliance API** section, the organization is not eligible for self-service enablement.
 
 To test every endpoint, set up a Claude Enterprise sandbox organization linked to a Claude Console organization under the same parent. This lets the sandbox exercise both the Activity Feed (through an Admin API key) and the chat, file, project, and session endpoints (through a Compliance Access Key).
 
 1.  **Provision the Claude Enterprise organization.** Contact your Anthropic representative to set up a Claude Enterprise sandbox organization. On an existing Claude Enterprise organization, the primary owner can [enable the Compliance API directly in claude.ai](manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 2.  **Create the Claude Console organization.** Create a Claude Console organization yourself at `platform.claude.com` using the same email address.
-3.  **Link the two organizations.** Sign in as the primary owner of the Claude Enterprise organization and go to the [Organization and access](https://claude.ai/admin-settings/organization) page under **Organization settings** in claude.ai. Use the **Merge organizations** section to link the two under a shared parent. The section appears only when your organization has a parent organization and a verified domain. To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). The section is hidden if your organization is a hybrid deployment or your parent organization is enrolled in [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management).
+3.  **Link the two organizations.** Sign in as the primary owner of the Claude Enterprise organization and go to the [Organization and access](https://claude.ai/admin-settings/organization) page under **Organization settings** in claude.ai. Use the **Merge organizations** section to link the two under a shared parent. The section appears only when your organization has a parent organization and a verified domain. To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). The section is hidden if your organization is a hybrid deployment or your parent organization is enrolled in [Centralized Management](../../15-Claude-AI-Features/get-started-with-centralized-management.md).
 
 Once linked, follow [Set up the Compliance API](manage-claude-compliance-api-access.md) to create keys and start querying. Test organizations use the same enablement process as production organizations.
+
+[PreviousHandle Compliance API errors](manage-claude-compliance-errors.md)[NextIP allowlisting (beta)](manage-claude-ip-allowlist.md)

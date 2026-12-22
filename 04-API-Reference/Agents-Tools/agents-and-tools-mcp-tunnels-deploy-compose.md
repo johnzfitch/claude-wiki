@@ -1,26 +1,20 @@
 ---
-title: "Deploy MCP tunnels with Docker Compose - Claude Platform Docs"
+title: "Deploy MCP tunnels for Claude Platform with Docker Compose - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/deploy-compose"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:24Z"
+fetched_at: "2026-12-22T06:26:46Z"
 tags: ["api", "docker", "mcp"]
 ---
 
-# Deploy MCP tunnels with Docker Compose
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# Deploy MCP tunnels for Claude Platform with Docker Compose
 
 Install the MCP tunnel stack on a VM using Docker Compose.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 This guide deploys the [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#components) as hardened containers on a single host. The same configuration can be replicated across multiple hosts for availability.
 
@@ -33,7 +27,7 @@ You need:
   - **Programmatic access (recommended).** Turn on **Set up programmatic access** when creating the tunnel so the setup component can authenticate through Workload Identity Federation. If you’re letting the setup component create the tunnel, create the federation rule directly on the [Workload identity](https://platform.claude.com/keys/workload-identity) page (`platform.claude.com/keys/workload-identity`) in the Claude Console instead. Record the federation rule ID (`fdrl_...`) and your organization ID.
   - **Manual.** Skip programmatic access. You’ll [get the tunnel token from the Console](agents-and-tools-mcp-tunnels-console.md#get-the-connection-details), generate a CA and server certificate yourself, and [register the CA in the Console](agents-and-tools-mcp-tunnels-console.md#add-a-ca-certificate).
 - **A host with Docker and Docker Compose** installed. The manual flow also requires `openssl` (1.1.1 or later).
-- **Outbound network connectivity** from the host to `api.anthropic.com` (443 TCP) and the [tunnel edge](agents-and-tools-mcp-tunnels-concepts.md#components) (7844 TCP and UDP). See the full [network requirements](agents-and-tools-mcp-tunnels-overview.md#network-requirements).
+- **Outbound network connectivity** from the host to `api.anthropic.com` (443 TCP) and the [tunnel edge](agents-and-tools-mcp-tunnels-concepts.md#components) (7844 TCP and UDP). See the full [network requirements](agents-and-tools-mcp-tunnels-claude-platform-overview.md#network-requirements).
 - **One or more MCP servers** running and reachable from the host on the addresses you’ll configure under `routes`. If you don’t have one yet, [use the sample server](#optional-use-a-sample-mcp-server).
 
 ## Optional: Use a sample MCP server
@@ -67,9 +61,9 @@ The following Install steps `cd` into `mcp-tunnel/` and note where to add the co
 
 This guide provides one reference approach using Docker Compose. You are responsible for adapting it to meet your organization’s security requirements.
 
-With programmatic access
+With programmatic accessWith programmatic access
 
-Without programmatic access
+Without programmatic accessWithout programmatic access
 
 With programmatic access
 
@@ -451,7 +445,7 @@ For a multi-VM deployment, copy the `mcp-tunnel/` directory to each host, set `T
 
 ## Verify the deployment
 
-Verify end to end by calling an [upstream MCP server](agents-and-tools-mcp-tunnels-concepts.md#components) from Anthropic’s side: see [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers). With the [sample MCP server](#optional-use-a-sample-mcp-server), the routed URL is `https://echo.<your-tunnel-domain>/mcp`. If verification fails, see [Troubleshooting](agents-and-tools-mcp-tunnels-troubleshooting.md).
+Verify end to end by calling an [upstream MCP server](agents-and-tools-mcp-tunnels-concepts.md#components) from Anthropic’s side: see [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers). With the [sample MCP server](#optional-use-a-sample-mcp-server), the routed URL is `https://echo.<your-tunnel-domain>/mcp`. If verification fails, see [Troubleshooting](agents-and-tools-mcp-tunnels-troubleshooting.md).
 
 ## Upgrades
 
@@ -529,7 +523,7 @@ In either flow the proxy polls `tls.cert_file` and reloads it automatically, so 
 
 
 
-[Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers)
+[Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers)
 
 Attach an upstream MCP server to a Managed Agent or the Messages API.
 
@@ -544,3 +538,5 @@ Hardening guidance, credential rotation, and breach response.
 [Troubleshooting](agents-and-tools-mcp-tunnels-troubleshooting.md)
 
 Diagnose connectivity, TLS, and routing issues.
+
+[PreviousDeploy with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md)[NextMCP tunnels security on Claude Platform](agents-and-tools-mcp-tunnels-security.md)

@@ -2,40 +2,50 @@
 title: "Dreams - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/dreams"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:42Z"
+fetched_at: "2026-12-22T06:28:51Z"
 tags: ["api", "billing"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Memory stores](managed-agents-memory.md)
+
 # Dreams
-
-Copy page
-
-
 
 Let Claude review past sessions to curate an agent’s memory and surface new insights.
 
-Copy page
+
 
-
+Memory and transcriptsReorganized
 
-Dreams
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](#feature-availability) Research preview
-- [Models](#feature-availability) 
-  - Claude Fable 5.2
-  - Claude Opus 5.5
-  - Claude Sonnet 5.5
-  - Claude Haiku 5.5
-  - Limited support for other models; see details
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-- [Beta headers](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-  - 
-    Copy`dreaming-2026-04-21`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Status  
+Research preview
+
+Models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+- [Some other models](#feature-availability)
+
+Platforms  
+- Claude API
+
+Headers  
+- 
+  Copy`managed-agents-2026-04-01`
+- 
+  Copy`dreaming-2026-04-21`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -82,6 +92,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -92,7 +106,7 @@ dream = client.beta.dreams.create(
         {"type": "memory_store", "memory_store_id": store_id},
         {"type": "sessions", "session_ids": [session_a, session_b]},
     ],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     instructions="Focus on coding-style preferences; ignore one-off debugging notes.",
 )
 print(dream.id)  # drm_01...
@@ -112,7 +126,7 @@ The response is the full `dream` resource with `status: "pending"`:
     { "type": "sessions", "session_ids": ["sesn_01...", "sesn_02..."] }
   ],
   "outputs": [],
-  "model": { "id": "claude-opus-5-5" },
+  "model": { "id": "claude-opus-5-6" },
   "instructions": "Focus on coding-style preferences; ignore one-off debugging notes.",
   "session_id": null,
   "created_at": "2026-04-29T17:04:10Z",
@@ -161,6 +175,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -211,6 +229,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -263,6 +285,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -292,6 +318,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -325,6 +355,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -357,34 +391,33 @@ Default rate limits apply to dream creation while this feature is in research pr
 
 ## Availability
 
-Dreams
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Research preview
+Research preview
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta headers  
-Requires
+- 
+  Copy`managed-agents-2026-04-01`
+- 
+  Copy`dreaming-2026-04-21`
 
-managed-agents-2026-04-01
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-and
-
-dreaming-2026-04-21
-
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
-- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8, Opus 4.7
+- Claude Sonnet 5.5, Sonnet 5, Sonnet 4.6
 
 Dream endpoints require the `dreaming-2026-04-21` beta header. The `managed-agents-2026-04-01` header on its own doesn’t grant access to dreams. Session calls use `managed-agents-2026-04-01`, and memory store calls use `agent-memory-2026-07-22`. The SDK sets the right header on each call.
 
@@ -392,16 +425,15 @@ Dream endpoints require the `dreaming-2026-04-21` beta header. The `managed-agen
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousUsing agent memory](managed-agents-memory.md)[NextSelf-hosted Managed Agents](managed-agents-self-hosted.md)

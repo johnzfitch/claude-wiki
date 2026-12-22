@@ -1,8 +1,8 @@
 ---
 title: "​For more information, see​​w ww.anthropic.com/responsible-scaling-policy​"
-source_url: "https://www-cdn.anthropic.com/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf"
+source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/0bacdc8440ea96e62a8766d99ebe1d4eea6d5f3a.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:28:12Z"
+fetched_at: "2026-12-22T06:29:16Z"
 tags: ["news-research"]
 ---
 

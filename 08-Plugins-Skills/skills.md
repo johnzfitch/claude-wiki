@@ -2,8 +2,8 @@
 title: "Extend Claude with skills - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/skills"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-19T06:26:16Z"
-last_modified: "Sat, 19 Dec 2026 04:43:10 GMT"
+fetched_at: "2026-12-22T06:27:16Z"
+last_modified: "Tue, 22 Dec 2026 06:11:53 GMT"
 tags: ["claude-code", "plugins", "skills"]
 ---
 
@@ -313,7 +313,7 @@ To stop downloading your claude.ai skills in a machine’s terminal sessions, se
 
 #### [](#when-a-synced-skill-name-matches-another-command)When a synced skill name matches another command
 
-To run a skill synced from claude.ai that has the same name as another command, type `/` followed by the skill’s full name, such as `/anthropic-skills:pdf` for Anthropic’s `pdf` skill. To find the full name, open `/skills` in your terminal and look at the skill’s row labeled `claude.ai sync`. Typing the shared name, `/<name>`, runs the other command when that command is, for example:
+To run a skill synced from claude.ai that has the same name as another command, type `/` followed by the skill’s full name, such as `/anthropic-skills:pdf` for Anthropic’s `pdf` skill. To find the full name, open `/skills` in your terminal and look at the skill’s row labeled `claude.ai sync`. If you type the shared name, `/<name>`, in your terminal, commands such as these run instead of the synced skill:
 
 - A built-in command or a [bundled skill](#bundled-skills)
 - A skill at any [local level](#where-skills-live) or a file in `.claude/commands/`

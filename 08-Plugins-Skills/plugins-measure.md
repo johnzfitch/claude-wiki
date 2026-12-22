@@ -2,8 +2,8 @@
 title: "Measure plugin cost and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/measure"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-17T06:20:28Z"
-last_modified: "Thu, 17 Dec 2026 05:58:45 GMT"
+fetched_at: "2026-12-22T06:27:33Z"
+last_modified: "Tue, 22 Dec 2026 06:22:01 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -31,7 +31,7 @@ Create plugins
 
 Copy pageCopy page
 
-Measure a Claude Code plugin’s token cost, find out whether people still use it, and pick the telemetry events for organization-wide plugin questions.
+Measure a Claude Code plugin’s token cost, find where its usage shows up, and pick the telemetry events for organization-wide plugin questions.
 
 Copy pageCopy page
 

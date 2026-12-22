@@ -67,7 +67,7 @@ Skip steps 3 and 4 if all your customers [hold their own key and bucket](manage-
 
 Use a bucket that can receive [Transcripts and Safety Cases](manage-claude-enterprise-frontier-safeguards-external-storage.md#case-and-transcript-bucket). Transcripts are readable copies of prompts and responses. Without such a bucket, you get no Safety Cases for requests that carry a user profile ID.
 
-With **Organization** selected at the top of the Console’s [Data retention](spending-cost.md) page, follow **Connect storage** under **Storage destinations** with your cloud team. [Set up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) covers the part in your cloud account. [Create and register your customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md) if you use one.
+With **Organization** selected at the top of the Console’s [Data retention](platform-claude-com-playground.md) page, follow **Connect storage** under **Storage destinations** with your cloud team. [Set up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) covers the part in your cloud account. [Create and register your customer-managed key](manage-claude-enterprise-frontier-safeguards-customer-managed-keys.md) if you use one.
 
 [Set up customer-owned storage](manage-claude-enterprise-frontier-safeguards-external-storage.md) covers the part in your cloud account. In the Admin API steps, use these settings:
 

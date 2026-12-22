@@ -2,25 +2,27 @@
 title: "System prompts - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/overview"
 category: "20-Models"
-fetched_at: "2026-12-14T06:31:18Z"
+fetched_at: "2026-12-22T06:28:12Z"
 tags: ["models", "prompting"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+
 # System prompts
 
-Copy page
-
-
-
 See updates to the core system prompts on [claude.ai(opens in new tab)](https://claude.ai), the [Claude iOS app(opens in new tab)](https://anthropic.com/ios), and the [Claude Android app(opens in new tab)](https://anthropic.com/android).
-
-Copy page
-
-
 
 Claude’s web interface ([claude.ai](https://claude.ai)), desktop apps, and mobile apps use a system prompt at the start of every conversation. It provides Claude with up-to-date information, such as Anthropic’s current models and products. The system prompt also encourages certain behaviors, such as discussing topics factually and objectively. Anthropic periodically updates the system prompt to improve Claude’s responses. These updates do not apply to the Claude API.
 
 For current models, these pages publish one version of the core system prompt, used in some chats with web search turned off. Other chats, including those with web search turned on, use other versions, which these pages don’t publish. Some models have multiple dated entries on their pages.
+
+
+
+[Claude Opus 5.6](release-notes-system-prompts-claude-opus-5-6.md)
+
+
+
+[Claude Sonnet 5.6](release-notes-system-prompts-claude-sonnet-5-6.md)
 
 
 
@@ -113,3 +115,5 @@ For current models, these pages publish one version of the core system prompt, u
 
 
 [Claude Haiku 3](release-notes-system-prompts-claude-haiku-3.md)
+
+[PreviousModel deprecations](about-claude-model-deprecations.md)[NextMessages API](../01-Getting-Started/get-started.md)

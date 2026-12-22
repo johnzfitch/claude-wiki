@@ -2,21 +2,13 @@
 title: "Rate limits - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/rate-limits"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:31:22Z"
+fetched_at: "2026-12-22T06:27:54Z"
 tags: ["api"]
 ---
 
 # Rate limits
 
-Copy page
-
-
-
 To mitigate misuse and manage capacity on the API, limits are in place on how much an organization can use the Claude API.
-
-Copy page
-
-
 
 
 
@@ -34,17 +26,13 @@ The API enforces service-configured limits at the organization level, but you ca
 - Limits are designed to prevent API abuse, while minimizing impact on common customer usage patterns.
 - Limits are defined by **usage tier**. Organizations are placed on a tier automatically based on usage history and account standing and can move to a higher tier over time as they use the API.
 - New organizations and organizations with limited usage history may start in the Evaluation tier, with limits below the standard limits shown on this page while account history is established. These starting limits are part of how Anthropic prevents fraud and abuse, and they increase automatically as your organization builds usage history.
-- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/spending-cost.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
+- Limits are set at the organization level. You can see your organization’s tier and current limits on the [Rate limits](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/rate-limits`) in the [Claude Console](../Other/platform-claude-com-playground.md). On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, that page shows **Custom tier** for every organization, whatever its usage tier.
 - You might hit rate limits over shorter time intervals. For instance, a rate of 60 requests per minute (RPM) might be enforced as 1 request per second. Short bursts of requests can exceed the limit and trigger rate limit errors.
 - The following limits are the standard limits for each tier. If you need higher limits, see [Requesting higher limits](#requesting-higher-limits).
 - The API uses the [token bucket algorithm](https://en.wikipedia.org/wiki/Token_bucket) to do rate limiting. This means that your capacity is continuously replenished up to your maximum limit, rather than being reset at fixed intervals.
 - All limits described here represent maximum allowed usage, not guaranteed minimums. These limits are intended to reduce unintentional overspend and ensure fair distribution of resources among users.
 
 ## Spend limits
-
-
-
-**[Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md):** The same monthly spend caps apply, and requests stop at the cap in the same way. Billing and tier increases work differently; see [Spend limits on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#spend-limits).
 
 Each of the Start, Build, and Scale tiers carries a monthly spend cap. The cap is the maximum your organization can spend on the API each calendar month. You can view your organization’s monthly spend cap and set your own limit under [Spend limits in the Claude Console](https://platform.claude.com/spending/spend-limits) (`platform.claude.com/spending/spend-limits`).
 
@@ -55,6 +43,11 @@ Each of the Start, Build, and Scale tiers carries a monthly spend cap. The cap i
 | Scale      | \$200,000 USD     |
 
 Organizations on the Custom tier have no monthly spend cap; limits are arranged with their account team.
+
+The caps in the table also apply on the following platforms, even though the Claude Console shows **Custom tier** for every organization there. For what works differently, such as how spend is counted and how to raise the cap, see the section for your platform:
+
+- [Spend limits on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#spend-limits)
+- [Spend limits on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#spend-limits)
 
 ### Reaching your spend cap
 
@@ -112,6 +105,8 @@ The rate limits for the Messages API are measured in requests per minute (RPM), 
 
 A sharp increase in usage can also cause 429 errors. See [Ramp limits](#ramp-limits).
 
+OTPM limits apply in real time and count only the tokens that the model generates. Setting a higher `max_tokens` value has no rate limit downside.
+
 ### Cache-aware ITPM
 
 **The API’s default ITPM rate limits count only uncached input tokens.** This makes the rate limits effectively higher than they might initially appear.
@@ -140,23 +135,19 @@ For rate limit purposes, only `input_tokens` + `cache_creation_input_tokens` cou
 
 **Example:** With a 2,000,000 ITPM limit and an 80 percent cache hit rate, you could effectively process 10,000,000 total input tokens per minute (2M uncached + 8M cached), because cached tokens don’t count toward your rate limit. Those cached tokens are billed at the [cache read rate](../Guides/build-with-claude-prompt-caching.md#pricing), a fraction of the base input price.
 
-To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/spending-cost.md) page in the Claude Console to tune your caching strategy.
+To get the highest throughput within your rate limits, cache repeated content such as system instructions and prompts, large context documents, tool definitions, and conversation history; see [Prompt caching](../Guides/build-with-claude-prompt-caching.md) for guidance. With effective caching, you can substantially increase your actual throughput without raising your rate limits. Monitor your cache hit rate on the [Usage](../Other/platform-claude-com-playground.md) page in the Claude Console to tune your caching strategy.
 
-OTPM rate limits are evaluated in real time as output tokens are produced, counting only the actual tokens generated. The `max_tokens` parameter does not factor into OTPM rate limit calculations, so there is no rate limit downside to setting a higher `max_tokens` value.
+### Limits by model and tier
 
-Each row in the following tables has its own RPM, ITPM, and OTPM limits. Some rows cover several models that share one limit; see the notes that follow the tables. You can check your current rate limits and behavior on the [Rate limits](../Other/spending-cost.md) page in the Claude Console, or read the configured limits and set workspace limits programmatically with the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
+Each row in the following tables has its own RPM, ITPM, and OTPM limits. Models in the same row share those limits, including any [limit increase](#requesting-higher-limits) or [workspace rate limit](#setting-lower-limits-for-workspaces). Each model has its own [ramp limit](#ramp-limits), so move heavy traffic between models gradually.
 
-
+Start tierStart tier
 
-Rate limits are shared across all `inference_geo` values. Requests with `inference_geo: "us"` and `inference_geo: "global"` draw from the same rate limit pool.
+Build tierBuild tier
 
-Start tier
+Scale tierScale tier
 
-Build tier
-
-Scale tier
-
-Custom tier
+Custom tierCustom tier
 
 Start tier
 
@@ -164,10 +155,10 @@ Start tier
 |----|----|----|----|
 | Claude Fable 5.2 | 4,000 | 500,000 | 100,000 |
 | Claude Fable 5.1 and Claude Fable 5¹ | 4,000 | 500,000 | 100,000 |
-| Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Opus 5 | 1,000 | 2,000,000 | 400,000 |
 | Claude Opus 4.x² | 1,000 | 2,000,000 | 400,000 |
-| Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 4,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 5 | 1,000 | 2,000,000 | 400,000 |
 | Claude Sonnet 4.6 | 1,000 | 2,000,000 | 400,000 |
 | Claude Haiku 5.5 | 4,000 | 2,000,000 | 400,000 |
@@ -179,10 +170,10 @@ Build tier
 |----|----|----|----|
 | Claude Fable 5.2 | 10,000 | 1,500,000 | 300,000 |
 | Claude Fable 5.1 and Claude Fable 5¹ | 10,000 | 1,500,000 | 300,000 |
-| Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Opus 5 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Opus 4.x² | 5,000 | 5,000,000 | 1,000,000 |
-| Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 10,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 5 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Sonnet 4.6 | 5,000 | 5,000,000 | 1,000,000 |
 | Claude Haiku 5.5 | 10,000 | 5,000,000 | 1,000,000 |
@@ -194,10 +185,10 @@ Scale tier
 |----|----|----|----|
 | Claude Fable 5.2 | 13,000 | 4,000,000 | 800,000 |
 | Claude Fable 5.1 and Claude Fable 5¹ | 13,000 | 4,000,000 | 800,000 |
-| Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+| Claude Opus 5.6 and Claude Opus 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Opus 5 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Opus 4.x² | 10,000 | 10,000,000 | 2,000,000 |
-| Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
+| Claude Sonnet 5.6 and Claude Sonnet 5.5 | 13,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 5 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Sonnet 4.6 | 10,000 | 10,000,000 | 2,000,000 |
 | Claude Haiku 5.5 | 13,000 | 10,000,000 | 2,000,000 |
@@ -205,11 +196,15 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-cost.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
-*^(1 Fable rate limit is a total limit that applies to combined traffic across Claude Fable 5.1 and Claude Fable 5. Claude Fable 5.2 has a separate rate limit and is not part of this combined bucket. Claude Mythos 5.2, Claude Mythos 5.1, and Claude Mythos 5 share a separate combined limit.)*
+*^(1 The Claude Fable rows don’t cover Claude Mythos 5.2, Claude Mythos 5.1, or Claude Mythos 5, which share their own set of limits.)*
 
-*^(2 Opus rate limit is a total limit that applies to combined traffic across Claude Opus 4.8, Opus 4.7, Opus 4.6, and Opus 4.5. Claude Opus 4.5 is deprecated on the Claude API. For other platforms, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md). Claude Opus 5.5 and Claude Opus 5 each have a separate rate limit and are not part of this combined bucket.)*
+*^(2 Claude Opus 4.x covers Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, and Claude Opus 4.5 ([deprecated on the Claude API](../../20-Models/about-claude-model-deprecations.md)).)*
+
+Rate limits are shared across all `inference_geo` values. Requests with `inference_geo: "us"` and `inference_geo: "global"` draw from the same rate limit pool.
+
+To see your current limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. To read your limits or set workspace limits in code, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
 ### Ramp limits
 
@@ -235,13 +230,13 @@ If you get a 429 from a ramp limit:
 
 The Message Batches API has its own set of rate limits, which are shared across all models. These include a requests per minute (RPM) limit to all API endpoints and a limit on the number of batch requests that can be in the processing queue at the same time. A “batch request” here refers to part of a Message Batch. You can create a Message Batch containing thousands of batch requests, each of which counts toward this limit. A batch request stays in the processing queue until the model has successfully processed it.
 
-Start tier
+Start tierStart tier
 
-Build tier
+Build tierBuild tier
 
-Scale tier
+Scale tierScale tier
 
-Custom tier
+Custom tierCustom tier
 
 Start tier
 
@@ -263,7 +258,7 @@ Scale tier
 
 Custom tier
 
-If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/spending-cost.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
+If you need limits higher than the Scale tier, contact sales through the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. On Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS, use **Request higher limits** on that page if you see it.
 
 ### Managed Agents
 
@@ -280,17 +275,17 @@ If you need limits higher than the Scale tier, contact sales through the [Rate l
 
 ### Fast mode rate limits
 
-When you use [fast mode](../Guides/build-with-claude-fast-mode.md) with `speed: "fast"`, dedicated rate limits apply. These limits are separate from standard rate limits. They apply to Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. Fast mode is in research preview for Claude Opus 5.
+[Fast mode](../Guides/build-with-claude-fast-mode.md) requests (`speed: "fast"`) have their own rate limits, separate from standard rate limits. These limits apply to every [model with fast mode](../Guides/build-with-claude-fast-mode.md#feature-availability). Fast mode is in research preview for Claude Opus 5. When you exceed a fast mode rate limit, the API returns a 429 error with a `retry-after` header.
 
 Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5 have a default fast mode rate limit. The default limit applies in the Start, Build, and Scale tiers. You don’t need to request fast mode access for these models. Organizations in the Evaluation tier can use fast mode with these models once they move to the Start, Build, or Scale tier.
 
-To see your fast mode rate limits, go to the [Rate limits](../Other/spending-cost.md) page in the Claude Console. When you exceed your fast mode rate limits, the API returns a `429` error with a `retry-after` header.
+Claude Opus 5.6 and Claude Opus 5.5 share one fast mode rate limit on [platforms where both have fast mode](../Guides/build-with-claude-fast-mode.md#feature-availability).
 
-The response includes `anthropic-fast-*` headers that indicate your fast mode rate limit status. See [Fast mode rate limits](../Guides/build-with-claude-fast-mode.md#rate-limits) for details on these headers.
+To see your limits, go to the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. To track your usage against them, read the [`anthropic-fast-*` response headers](../Guides/build-with-claude-fast-mode.md#rate-limits).
 
 ### Monitoring your rate limits in the Console
 
-You can monitor your rate limit usage on the [Usage](../Other/spending-cost.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
+You can monitor your rate limit usage on the [Usage](../Other/platform-claude-com-playground.md) page of the [Claude Console](../Other/platform-claude-com-playground.md).
 
 In addition to providing token and request charts, the **Usage** page provides two separate rate limit charts. Use these charts to see what headroom you have to grow, identify when you might be hitting peak use, understand what rate limits to request, and learn how to improve your caching rates. The charts visualize a number of metrics for a given rate limit (for example, for each model):
 
@@ -304,7 +299,7 @@ In addition to providing token and request charts, the **Usage** page provides t
 
 ## Requesting higher limits
 
-To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/spending-cost.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
+To request higher rate limits or a higher monthly spend cap, use **Request tier increase** on the [Rate limits](../Other/platform-claude-com-playground.md) page in the Claude Console. Anthropic support can also raise limits; for urgent needs, contact [Anthropic support](https://support.claude.com).
 
 
 
@@ -314,19 +309,17 @@ To request higher limits on Claude Models on Google Cloud (Anthropic managed), s
 
 ## Setting lower limits for workspaces
 
-For more about workspaces, see [Workspaces](../Other/manage-claude-workspaces.md).
+To protect workspaces in your organization from overuse, you can set spend and rate limits for each [workspace](../Other/manage-claude-workspaces.md).
 
-To protect workspaces in your organization from potential overuse, you can set custom spend and rate limits for each workspace.
+Say your organization’s limit for a model is 2,000,000 input tokens per minute, and you limit one workspace to 1,500,000. That leaves 500,000 of your organization’s limit for the other workspaces, plus whatever that workspace doesn’t use:
 
-Example: If your organization’s limit is 40,000 input tokens per minute and 8,000 output tokens per minute, you might limit one workspace to 30,000 input tokens per minute. This protects other workspaces from potential overuse and shares resources more evenly across your organization. The other 10,000 input tokens per minute, plus any of the 30,000 that workspace doesn’t use, stay available to other workspaces.
+| Limited workspace uses | Left for other workspaces |
+|------------------------|---------------------------|
+| 1,500,000 (its limit)  | 500,000                   |
+| 1,000,000              | 1,000,000                 |
+| 0                      | 2,000,000                 |
 
-Note:
-
-- A spend limit on the default workspace is not available on [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) or [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
-- A spend limit on the default workspace might not count or stop some usage in that workspace. This includes usage from the Claude Console (such as playground) and from Claude Managed Agents sessions. It also includes Claude Code or Claude Desktop usage when a member signs in with a Claude Console account and uses the default workspace. Your organization’s [spend limit](#setting-your-own-spend-limit) applies to all of this usage.
-- If not set, workspace limits match the organization’s limit.
-- Workspace limits are set for each limiter type (such as requests per minute, input tokens per minute, or output tokens per minute).
-- Organization-wide limits always apply, even if workspace limits add up to more.
+Workspace limits can’t raise your organization’s limits. For the rules and steps, see [Setting workspace limits](../Other/manage-claude-workspaces.md#setting-workspace-limits). Spend limits are not available for the default workspace on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
 
 To read your current organization and workspace rate limits or set workspace rate limits programmatically, use the [Rate Limits API](../Other/manage-claude-rate-limits-api.md).
 
@@ -359,3 +352,5 @@ The following headers are returned:
 | `anthropic-priority-output-tokens-reset` | The time when the Priority Tier output token rate limit is fully replenished, provided in RFC 3339 format. (Priority Tier only) |
 
 The `anthropic-ratelimit-tokens-*` headers display the values for the most restrictive limit currently in effect. For instance, if you have exceeded the workspace per-minute token limit, the headers contain the workspace per-minute token rate limit values. If workspace limits do not apply, the headers return the total tokens remaining, where total is the sum of input and output tokens. To see which workspace a request counted against, read the `anthropic-workspace-id` [response header](overview.md#response-headers), which carries the ID of the workspace that your API key or access token resolved to.
+
+[PreviousOpenTelemetry spans](opentelemetry-spans.md)[NextService tiers](service-tiers.md)

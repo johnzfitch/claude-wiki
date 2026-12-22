@@ -2,7 +2,7 @@
 title: "Magnific Claude Platform case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/magnific"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:28:48Z"
+fetched_at: "2026-12-22T06:29:43Z"
 tags: ["agents", "case-studies", "evaluation"]
 ---
 

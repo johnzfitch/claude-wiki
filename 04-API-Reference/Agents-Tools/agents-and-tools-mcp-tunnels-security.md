@@ -1,28 +1,24 @@
 ---
-title: "MCP tunnels security - Claude Platform Docs"
+title: "MCP tunnels security on Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/security"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:50Z"
+fetched_at: "2026-12-22T06:28:15Z"
 tags: ["api", "mcp", "security"]
 ---
 
-# MCP tunnels security
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# MCP tunnels security on Claude Platform
 
 Hardening guidance, credential rotation, breach response, and teardown for MCP tunnel deployments.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 The tunnel architecture provides strong defaults (outbound-only connectivity, end-to-end encryption, and IP validation), but the overall security of your [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#components) also depends on how you configure and operate it. This page covers recommended hardening, breach response, and how to decommission a tunnel.
+
+Claude Enterprise has its own steps for these tasks. See [Track expiry dates](agents-and-tools-mcp-tunnels-claude-enterprise-maintain.md#track-expiry-dates), [Respond to a compromised MCP tunnel in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-respond-to-a-compromise.md), or [Remove an MCP tunnel in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-remove-a-tunnel.md).
 
 ## Best practices
 
@@ -32,7 +28,7 @@ The tunnel architecture provides strong defaults (outbound-only connectivity, en
 - **Monitor logs.** Alert on warnings, errors, and unusual traffic patterns from the tunnel stack.
 - **Rotate credentials.** Rotate the server certificate and tunnel token on a regular schedule, and immediately if you suspect compromise.
 - **Keep images updated.** Track new proxy releases and pin images by SHA-256 digest.
-- **Limit network reach.** The proxy and [cloudflared](agents-and-tools-mcp-tunnels-concepts.md#components) should only be able to reach the destinations listed in the [network requirements](agents-and-tools-mcp-tunnels-overview.md#network-requirements). Use NetworkPolicy (Kubernetes) or host firewall rules (Compose).
+- **Limit network reach.** The proxy and [cloudflared](agents-and-tools-mcp-tunnels-concepts.md#components) should only be able to reach the destinations listed in the [network requirements](agents-and-tools-mcp-tunnels-claude-platform-overview.md#network-requirements). Use NetworkPolicy (Kubernetes) or host firewall rules (Compose).
 - **Limit MCP server scope.** Each server should expose only the tools and data required for its purpose.
 - **Protect credentials at rest.** Apply your organization’s secrets-management practices to private keys and tunnel tokens.
 
@@ -44,8 +40,8 @@ If you believe your tunnel token, TLS keys, or proxy host has been compromised:
 
     ### Stop the tunnel stack
 
-    Helm
-    Docker Compose
+    HelmHelm
+    Docker ComposeDocker Compose
 
     Helm
 
@@ -101,8 +97,8 @@ Follow these steps to decommission a tunnel and remove all stored credentials.
 
     ### Stop the tunnel stack
 
-    Helm
-    Docker Compose
+    HelmHelm
+    Docker ComposeDocker Compose
 
     Helm
 
@@ -130,8 +126,8 @@ Follow these steps to decommission a tunnel and remove all stored credentials.
 
     ### Remove stored credentials
 
-    Helm
-    Docker Compose
+    HelmHelm
+    Docker ComposeDocker Compose
 
     Helm
 
@@ -154,3 +150,5 @@ Follow these steps to decommission a tunnel and remove all stored credentials.
     ```
 
     
+
+[PreviousDeploy with Docker Compose](agents-and-tools-mcp-tunnels-deploy-compose.md)[NextTroubleshoot MCP tunnels on Claude Platform](agents-and-tools-mcp-tunnels-troubleshooting.md)

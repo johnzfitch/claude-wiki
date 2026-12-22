@@ -2,21 +2,23 @@
 title: "Manage tool context - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:30:02Z"
+fetched_at: "2026-12-22T06:28:17Z"
 tags: ["api"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Manage tool context
-
-Copy page
-
-
 
 Choose among tool search, programmatic tool calling, prompt caching, and context editing to manage context bloat.
 
-Copy page
+Context window
 
-
+Before
+
+After
+
+ToolsRoom for the task
 
 Tool definitions and accumulated `tool_result` blocks consume your context window. Long-running agents with many tools or many turns can exhaust available context before the task is complete. Four approaches address this at different points in the pipeline.
 
@@ -81,3 +83,5 @@ Cache tool definitions across requests to cut token costs.
 [Context editing](../Guides/build-with-claude-context-editing.md)
 
 Trim stale tool results from long-running conversations.
+
+[PreviousTool reference](agents-and-tools-tool-use-tool-reference.md)[NextTool combinations](agents-and-tools-tool-use-tool-combinations.md)

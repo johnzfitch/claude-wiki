@@ -2,34 +2,48 @@
 title: "Computer use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:51Z"
+fetched_at: "2026-12-22T06:28:16Z"
 tags: ["api", "security"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Computer use tool
-
-Copy page
-
-
 
 Give Claude screenshot, mouse, and keyboard control of a desktop environment with the computer use tool, the computer_toolset_20260801 client toolset.
 
-Copy page
+Submit**
 
-
+Screen
 
-Computer use tool
+Click
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+Type
+
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
+
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+Pricing  
+- [See rates](#pricing)
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -86,6 +100,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -94,7 +112,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     tools=[
         {"type": "computer_toolset_20260801"},
@@ -117,7 +135,7 @@ Output
   "id": "msg_01UZ3bXcQH8mTqNhVfL9eK2p",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "text",
@@ -330,6 +348,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -593,9 +613,9 @@ The computer use tool is implemented as a schema-less tool. When using this tool
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -654,9 +674,9 @@ The computer use tool is implemented as a schema-less tool. When using this tool
     Java
     PHP
     Ruby
+    Rust
 
     Python
-
     
 
     ``` shiki
@@ -750,6 +770,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -801,18 +823,34 @@ When you choose a display resolution and return screenshots:
 
 ### Manage screenshot history
 
-Long agent loops accumulate screenshots quickly (roughly 1,000–1,800 input tokens each). The API’s [request limits](../Guides/build-with-claude-vision.md#request-limits) also apply.
+Each screenshot adds roughly 1,000–1,800 input tokens. In a long agent loop, shorten the history before it reaches the API’s [limits on image count and request size](../Guides/build-with-claude-vision.md#request-limits):
 
-Once a single request carries more than 20 images, every image in it is held to a stricter per-side limit. A loop that keeps its screenshot history can reach that count. Either resize each screenshot to stay under that limit, or prune older screenshots to keep 20 or fewer in the request.
+- **On [models with preserved thinking](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes):** Use [on-demand compaction](../Guides/build-with-claude-compaction-on-demand.md), which is in beta. Avoid pruning (removing older screenshots), which [invalidates later thinking](#pruning-with-preserved-thinking).
+- **On other models:** [Prune older screenshots](#pruning-without-preserved-thinking).
 
-To keep [Prompt caching](../Guides/build-with-claude-prompt-caching.md) effective while bounding context:
+[Tool result clearing](../Guides/build-with-claude-context-editing.md#tool-result-clearing) saves tokens without invalidating thinking, but cleared screenshots still count toward those limits.
 
-- Place one `cache_control` breakpoint after the system prompt and tool definitions, and up to three more on the last `tool_result` block of each of the most recent turns, advancing them each turn. Within a [batch action](#batch-actions), markers on several blocks act as a single breakpoint, but each still counts toward the limit of four, so use at most one in any turn.
-- Prune old screenshots in *batches*, not one each turn. Dropping a screenshot every turn changes the prefix every turn and invalidates the cache. A reasonable default is to keep the last three screenshots and prune every 25 turns, so the prefix stays byte-identical between prune events; if your screenshots exceed the stricter limit, choose an interval that keeps each request at 20 or fewer images.
-- Avoid client-side pruning on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1. The same goes for Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. On these models, removing an earlier screenshot from a request [invalidates every later thinking block already in the history](../Guides/build-with-claude-thinking.md#preserved-in-conversation) of that and every later request.
-  - **Instead:** Resize screenshots to stay under the stricter limit. [Tool result clearing](../Guides/build-with-claude-context-editing.md#tool-result-clearing) saves tokens, but cleared screenshots still count toward [request limits](../Guides/build-with-claude-vision.md#request-limits), so use [on-demand compaction](../Guides/build-with-claude-compaction-on-demand.md) before a loop reaches them.
-  - **If you must prune:** Keep [`prefix_mismatch_behavior: "drop_block"`](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) set from then on. After each prune, the API drops the invalidated thinking blocks, on that request and every later one. So Claude continues without the thinking that it produced after the pruned screenshot.
-  - **If you must prune on Claude Sonnet 5.5 or Claude Haiku 5.5:** `prefix_mismatch_behavior` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, keep the history append-only or strip every `thinking` and `redacted_thinking` block after the pruned screenshot.
+A request with more than 20 images also has a [stricter limit on each image’s width and height](../Guides/build-with-claude-vision.md#request-limits). Screenshots of 1920x1080 or smaller fit it. If yours exceed the limit, resize them before you first send them.
+
+To keep [prompt caching](../Guides/build-with-claude-prompt-caching.md) effective, put one `cache_control` breakpoint after the system prompt and tool definitions. Put up to three more on the most recent turns, one on each turn’s last `tool_result` block, and advance them every turn. Several breakpoints in a [batch action](#batch-actions) act as one, but each counts toward the limit of four.
+
+#### Prune older screenshots
+
+Remove several screenshots at a time, because removing one every turn invalidates the cache every turn. A reasonable default is to keep the last three screenshots and prune every 25 turns. If your screenshots exceed the stricter limit on width and height, prune often enough to stay at 20 or fewer images.
+
+If you must prune on a model with preserved thinking, also [drop the thinking that pruning invalidates](#pruning-with-preserved-thinking).
+
+#### Drop thinking that pruning invalidates
+
+On a model with preserved thinking, removing a screenshot [invalidates every later thinking block already in the history](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check). A request that includes those blocks can get a 400 error. If you can’t use compaction, [prune several screenshots at a time](#pruning-without-preserved-thinking) and drop the invalid blocks. Claude continues without that reasoning, which [can cost more output tokens](../Guides/build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
+
+To have the API drop them, do the following on the first pruned request and every later one:
+
+1.  Send the `thinking-binding-controls-2026-08-01` beta header.
+2.  Set `thinking.type` to `"adaptive"`.
+3.  Set [`thinking.block_binding.prefix_mismatch_behavior`](../Guides/build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) to `"drop_block"`.
+
+The `"drop_block"` setting doesn’t work with a `thinking.type` of `"disabled"` or `"between_tools"`. If you use one of those on a [model that accepts it](../Guides/build-with-claude-thinking-reference-configuration.md#thinking-types-by-model), remove every `thinking` and `redacted_thinking` block after the earliest pruned screenshot instead.
 
 ### Diagnose click issues
 
@@ -849,6 +887,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -876,6 +916,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -911,6 +953,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -927,11 +971,11 @@ def log_action(action_type, params, result):
 
 ## Migrate from `computer_20251124`
 
-A `computer_20251124` integration works without changes on the models listed for that version under [Earlier tool versions](#earlier-tool-versions). Upgrade the integration before you move it to a model that doesn’t accept `computer_20251124`, such as Claude Opus 5.5 on the Claude API.
+A `computer_20251124` or `computer_20250124` integration works without changes on the models listed for its version under [Earlier tool versions](#earlier-tool-versions). Upgrade it before you move to a model, such as Claude Opus 5.6, that accepts the `computer_toolset_20260801` toolset but not your version.
 
-To upgrade, make the following changes together:
+To upgrade from either version, make the following changes together:
 
-1.  **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` from your requests. With the SDK, remove `betas` and call the Messages API through the standard client rather than the beta namespace.
+1.  **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` or `anthropic-beta: computer-use-2025-01-24` from your requests. With the SDK, remove `betas` and call the Messages API through the standard client rather than the beta namespace.
 2.  **Change the `tools` entry.** Set `type` to `computer_toolset_20260801` and delete `name`, `display_width_px`, `display_height_px`, `display_number`, and `enable_zoom`. The toolset rejects each of these fields.
 3.  **Choose whether to keep zoom enabled.** Zoom is enabled by default on the toolset, whereas `enable_zoom` defaults to `false`. If your environment doesn’t implement zoom, add `"configs": {"zoom": {"enabled": false}}` to keep the previous behavior; otherwise implement it (see [Available actions](#available-actions)).
 4.  **Handle every block in a turn.** Update your agent loop to iterate over every `tool_use` block in a response rather than reading only the first, and to dispatch on the block’s `name` together with `toolset_name` instead of on `input.action`. Member inputs no longer contain an `action` field; the remaining fields are unchanged.
@@ -1014,7 +1058,7 @@ On Amazon Bedrock, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude 
 ## Limitations
 
 1.  **Latency:** Computer use latency for human-AI interactions might be too slow compared with regular human-directed computer actions. Focus on use cases where speed isn’t critical (for example, background information gathering, automated software testing) in trusted environments.
-2.  **Computer vision accuracy and reliability:** Claude might make mistakes or hallucinate when outputting specific coordinates while generating actions. Claude’s [summarized thinking](../Guides/build-with-claude-thinking.md#summarized-thinking) output can help you understand the model’s reasoning and identify potential issues; set `display: "summarized"` on the thinking configuration, because the models that support the toolset omit thinking text by default.
+2.  **Computer vision accuracy and reliability:** Claude might make mistakes or hallucinate when outputting specific coordinates while generating actions. Claude’s [summarized thinking](../Guides/build-with-claude-thinking-reference-blocks.md#summaries) output can help you understand the model’s reasoning and identify potential issues; set `display: "summarized"` on the thinking configuration, because the models that support the toolset omit thinking text by default.
 3.  **Tool selection accuracy and reliability:** Claude might make mistakes or hallucinate when selecting tools while generating actions or take unexpected actions to solve problems. Additionally, reliability might be lower when interacting with niche applications or multiple applications at once. Prompt the model carefully when requesting complex tasks.
 4.  **Scrolling reliability:** The scroll action supports direction control (up, down, left, right) and a specified amount. In applications where scrolling doesn’t take effect, keyboard alternatives such as Page Down can help.
 5.  **Spreadsheet interaction:** Use the fine-grained mouse control actions (`left_mouse_down`, `left_mouse_up`) and modifier-key combinations to select individual cells. Complex spreadsheet operations might still require multiple attempts.
@@ -1086,230 +1130,182 @@ Let Claude navigate, read, and interact with webpages in your own browser enviro
 
 ## Availability
 
-Computer use tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7, Opus 4.6, Opus 4.5
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- 
-  Claude Sonnet 4.6
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7, Opus 4.6, Opus 4.5BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Sonnet 4.6BetaRequires `computer-use-2025-11-24`
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Amazon Bedrock
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7, Opus 4.6, Opus 4.5
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- 
-  Claude Sonnet 4.6
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7, Opus 4.6, Opus 4.5BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Sonnet 4.6BetaRequires `computer-use-2025-11-24`
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7, Opus 4.6, Opus 4.5
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- 
-  Claude Sonnet 4.6
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7, Opus 4.6, Opus 4.5BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Sonnet 4.6BetaRequires `computer-use-2025-11-24`
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7, Opus 4.6, Opus 4.5
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- 
-  Claude Sonnet 4.6
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7, Opus 4.6, Opus 4.5BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Sonnet 4.6BetaRequires `computer-use-2025-11-24`
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7, Opus 4.6, Opus 4.5
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- 
-  Claude Sonnet 4.6
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7, Opus 4.6, Opus 4.5BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Sonnet 4.6BetaRequires `computer-use-2025-11-24`
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Microsoft Foundry (hosted on Azure)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- 
-  Claude Opus 4.7, Opus 4.6, Opus 4.5
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Sonnet 5.5, Sonnet 5
-- 
-  Claude Sonnet 4.6
-  Beta
-  requires
-  computer-use-2025-11-24
-- Claude Haiku 5.5
-- 
-  Claude Haiku 4.5
-  Beta
-  requires
-  computer-use-2025-01-24
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Opus 4.7, Opus 4.6, Opus 4.5BetaRequires `computer-use-2025-11-24`
+- Claude Sonnet 5.5, Sonnet 5
+- Claude Sonnet 4.6BetaRequires `computer-use-2025-11-24`
+- Claude Haiku 4.5BetaRequires `computer-use-2025-01-24`
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `computer` toolset or tool
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. [Learn more](agents-and-tools-tool-use-computer-use-tool.md#data-retention)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Eligible
 
-Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. [Learn more](agents-and-tools-tool-use-computer-use-tool.md#data-retention)
-
-HIPAAEligible
+[PreviousText editor tool](agents-and-tools-tool-use-text-editor-tool.md)[NextBrowser use tool](agents-and-tools-tool-use-browser-use-tool.md)

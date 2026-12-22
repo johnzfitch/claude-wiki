@@ -2,35 +2,39 @@
 title: "Using Agent Skills with the API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:47Z"
+fetched_at: "2026-12-22T06:28:31Z"
 tags: ["agents", "api", "skills"]
 ---
 
+2.  [Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
+
 # Using Agent Skills with the API
-
-Copy page
-
-
 
 Learn how to use Agent Skills to extend Claude’s capabilities through the API.
 
-Copy page
+Feature  
+- [Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
 
-
+Models  
+- All models
 
-[Agent Skills](../Agents-Tools/agents-and-tools-agent-skills-overview.md)
+APIs  
+- Messages API
+- Managed Agents
 
-- [Models](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
-  - All models
-- [APIs](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Microsoft FoundryHosted on Anthropic
-- [Data handling](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft FoundryHosted on Anthropic
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)[Details](../Agents-Tools/agents-and-tools-agent-skills-overview.md#feature-availability)
 
 Agent Skills extend Claude’s capabilities through organized folders of instructions, scripts, and resources. This guide shows you how to use pre-built and custom Skills through the API and how to create and manage custom Skills.
 
@@ -114,6 +118,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -122,7 +130,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "pptx", "version": "latest"}]
@@ -167,6 +175,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -176,7 +188,7 @@ client = anthropic.Anthropic()
 
 # Step 1: Use a Skill to create a file
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -234,6 +246,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -279,6 +295,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -288,7 +308,7 @@ client = anthropic.Anthropic()
 
 # First request creates container
 response1 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -313,7 +333,7 @@ messages = [
 ]
 
 response2 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "id": response1.container.id,  # Reuse container
@@ -326,7 +346,13 @@ response2 = client.messages.create(
 
 ### Long-running operations
 
-Skills might perform operations that require multiple turns. Handle `pause_turn` stop reasons:
+Skills might perform operations that require multiple requests. The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. Pass the response back as-is in a subsequent request to [let Claude continue its turn](../Agents-Tools/agents-and-tools-tool-use-server-tools.md#the-server-side-loop-and-pause-turn).
+
+
+
+Send the response’s container ID back with that request, in the same `container` object as your Skills. Without it, the request runs in a new container, and files from earlier in the turn are lost.
+
+Handle `pause_turn` stop reasons:
 
 cURL
 
@@ -346,6 +372,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -357,7 +387,7 @@ messages = [{"role": "user", "content": "Generate and process a large sample dat
 max_retries = 10
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -379,7 +409,7 @@ for _ in range(max_retries):
 
     messages.append({"role": "assistant", "content": response.content})
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         container={
             "id": response.container.id,
@@ -395,10 +425,6 @@ for _ in range(max_retries):
         tools=[{"type": "code_execution_20250825", "name": "code_execution"}],
     )
 ```
-
-
-
-The response might include a `pause_turn` stop reason, which indicates that the API paused a long-running Skill operation. You can provide the response back as-is in a subsequent request to let Claude continue its turn, or modify the content if you want to interrupt the conversation and provide additional guidance. Send the response’s container ID back with that request, in the same `container` object as your Skills, as the example does. Without it, the request runs in a new container, and files from earlier in the turn are lost.
 
 ### Using multiple Skills
 
@@ -422,6 +448,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -430,7 +460,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -471,7 +501,7 @@ Before you rely on workspaces to separate tenants on these platforms, read [Acce
 
 A Skill bundle is a directory containing a `SKILL.md` file at the top level with `name` and `description` YAML frontmatter, plus any supporting scripts or resources. See [Skill authoring best practices](../Agents-Tools/agents-and-tools-agent-skills-best-practices.md) to author one, and the **Requirements** list following the examples for the full constraints.
 
-Upload your custom Skill to make it available in your workspace. You can upload a zip archive or individual file objects. The Python SDK also provides a `files_from_dir` helper that accepts a directory path, and the CLI’s `ant apply` uploads the directory itself.
+Upload your custom Skill to make it available in your workspace. You can upload a zip archive or individual file objects. To upload a directory, use the Python SDK’s `files_from_dir()`, the Rust SDK’s `Upload::from_dir()`, or the CLI’s `ant apply`.
 
 Files are identified by the file name you attach (the `;filename=` suffix in the cURL example and the file name arguments in the SDK examples). For the walkthrough’s skill, create a zip with `zip -r financial_skill.zip financial_skill/` and substitute it for the `example_skill.zip` placeholder in the zip-upload options.
 
@@ -492,6 +522,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguageCLI
 
 CLI
 
@@ -557,6 +591,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -596,6 +634,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -631,6 +673,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -678,6 +724,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -696,7 +746,7 @@ new_version = client.skills.versions.create(
 
 # Use specific version
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -713,7 +763,7 @@ response = client.messages.create(
 
 # Use latest version
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -772,6 +822,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguageCLI
+
 CLI
 
 
@@ -800,6 +854,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -812,7 +870,7 @@ dcf_skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv"
 
 # Use with Excel to create financial model
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -895,6 +953,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -931,6 +993,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -971,6 +1037,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -980,7 +1050,7 @@ client = anthropic.Anthropic()
 
 # Skills render into the system prompt in a fixed, cache-friendly order
 response1 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [{"type": "anthropic", "skill_id": "xlsx", "version": "latest"}]
@@ -991,7 +1061,7 @@ response1 = client.messages.create(
 
 # Changing the Skills list ([xlsx] versus [xlsx, pptx]) changes the prefix: a cache miss, whereas an identical list is a cache hit
 response2 = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     container={
         "skills": [
@@ -1032,6 +1102,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -1041,7 +1115,7 @@ client = anthropic.Anthropic()
 
 try:
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=4096,
         container={
             "skills": [
@@ -1134,3 +1208,5 @@ Learn how to write effective Skills that Claude can discover and use successfull
 [Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md)
 
 Run Python and Bash code in a sandboxed container to analyze data, generate files, and iterate on solutions.
+
+[PreviousSkills for enterprise](../Agents-Tools/agents-and-tools-agent-skills-enterprise.md)[NextGitHub access](../Other/managed-agents-github.md)

@@ -2,21 +2,16 @@
 title: "Prompting Claude Sonnet 5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-14T06:30:46Z"
+fetched_at: "2026-12-22T06:27:04Z"
 tags: ["prompting"]
 ---
 
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Sonnet 5](../20-Models/models-sonnet-5-overview.md)
+
 # Prompting Claude Sonnet 5
 
-Copy page
-
-
-
 Behavioral differences and prompting patterns for Claude Sonnet 5, covering effort, adaptive thinking defaults, and tool use.
-
-Copy page
-
-
 
 This guide covers the prompting patterns specific to Claude Sonnet 5. For the model’s specifications, see [Claude Sonnet 5](../20-Models/models-sonnet-5-overview.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 

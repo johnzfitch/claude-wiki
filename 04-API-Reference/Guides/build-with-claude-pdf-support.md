@@ -2,32 +2,35 @@
 title: "PDF support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:49Z"
+fetched_at: "2026-12-22T06:27:02Z"
 tags: ["api"]
 ---
 
 # PDF support
 
-Copy page
-
-
-
 Process PDFs with Claude: extract text, analyze charts, and understand visual content from your documents.
 
-Copy page
+q3-report.pdf
 
-
+Revenue peaked in September.
 
-PDF support
+Models  
+- All models
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAAHIPAA eligible
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 You can ask Claude about any text, pictures, charts, and tables in PDFs you provide. Some sample use cases:
 
@@ -96,6 +99,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -103,7 +110,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -136,7 +143,7 @@ Output
   "id": "msg_01Hfp8YuFjQ55VgWbpdHDehB",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "text",
@@ -150,6 +157,8 @@ Output
   }
 }
 ```
+
+An organization admin can [turn off PDFs by URL](build-with-claude-vision.md#turn-off-images-and-pdfs-by-url) in the Claude Console. A request that references a PDF by URL then fails with the error code `organization_media_urls_disabled`. Send the PDF [as base64 data](#option-2-base64-encoded-pdf-document) or [by `file_id`](#option-3-files-api) instead.
 
 #### Option 2: Base64-encoded PDF document
 
@@ -173,6 +182,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -194,7 +207,7 @@ pdf_data = base64.standard_b64encode(
 # Send to Claude using base64 encoding
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -239,6 +252,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -252,7 +269,7 @@ with open("/path/to/document.pdf", "rb") as f:
 
 # Use the uploaded file in a message
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -350,6 +367,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -367,7 +388,7 @@ pdf_data = base64.standard_b64encode(
 # Create a message with the cached document
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -416,6 +437,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -437,7 +462,7 @@ message_batch = client.messages.batches.create(
         {
             "custom_id": "my-first-request",
             "params": {
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "max_tokens": 1024,
                 "messages": [
                     {
@@ -463,7 +488,7 @@ message_batch = client.messages.batches.create(
         {
             "custom_id": "my-second-request",
             "params": {
-                "model": "claude-opus-5-5",
+                "model": "claude-opus-5-6",
                 "max_tokens": 1024,
                 "messages": [
                     {
@@ -516,29 +541,26 @@ See complete API documentation for PDF support.
 
 ## Availability
 
-PDF support
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Note  
 Base64 sources only.
@@ -546,10 +568,10 @@ Base64 sources only.
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Base64 sources only.
@@ -557,28 +579,28 @@ Base64 sources only.
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Base64 sources only.
@@ -586,10 +608,10 @@ Base64 sources only.
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 `file_id` sources need a Hosted on Anthropic deployment.
@@ -598,14 +620,13 @@ Note
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages`
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+EligibleHIPAA eligibility applies to PDFs sent inline through the Messages API, not through the Files API.
 
-HIPAAEligible
-
-HIPAA eligibility applies to PDFs sent inline through the Messages API, not through the Files API.
+[PreviousFiles API](build-with-claude-files.md)[NextRefusals and fallback](build-with-claude-refusals-and-fallback.md)

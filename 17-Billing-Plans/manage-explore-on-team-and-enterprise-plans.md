@@ -217,7 +217,7 @@ In **Organization settings \> Artifacts**, turn on **Achievements** to let users
 
 Select "Edit role access" next to **Organization artifacts in Explore**, or use "Edit role access" on a role's **Capabilities** tab. A role also needs Artifacts. Owners, Admins, Users, and roles set to "All capabilities" always have access.
 
-People without access can still open artifacts by link, and "Show on Explore" is hidden for them unless their artifact is already showing. Learn more about **[managing custom roles](manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
+People without access can still open artifacts by link, and "Show on Explore" is hidden for them unless their artifact is already showing. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452)**.
 
 ### Labels
 
@@ -269,7 +269,7 @@ Some Explore features are limited or unavailable for organizations with these co
 
 ### Does Explore share our artifacts outside our organization?
 
-No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md#h_fd0c095985)**.
+No. External sharing and email invitations have their own settings. Learn more under **[Manage sharing outside your organization](https://support.claude.com/en/articles/16994751#h_fd0c095985)**.
 
 ### Does our retention period still apply?
 
@@ -299,4 +299,4 @@ Only if they already could. Users with Contributor access or higher can usually 
 
 No. A Claude profile belongs to a person's own account, so organization settings don't make it public or private. Your organization's artifacts can't be added to one. If "Email invitations outside your organization" is on, anyone invited as an Editor, including a user's own personal account, can make a copy and add it to their profile. The copy includes uploaded files but no saved data, and it stays if you remove their access. Anyone signed in can do the same with an artifact shared by public link. Learn more in **[Create a Claude profile and choose a username](https://support.claude.com/en/articles/18519800)**.
 
-Learn more about the steps users follow in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
+Learn more about the steps users follow in **[Use Explore to find and make your own artifacts](../15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts-claude-help-center.md)**.

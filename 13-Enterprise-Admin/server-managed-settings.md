@@ -2,8 +2,8 @@
 title: "Configure server-managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/server-managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:27:22Z"
-last_modified: "Fri, 18 Dec 2026 06:09:40 GMT"
+fetched_at: "2026-12-22T06:27:35Z"
+last_modified: "Tue, 22 Dec 2026 06:22:01 GMT"
 tags: ["claude-code", "enterprise", "security"]
 ---
 
@@ -31,6 +31,7 @@ Back to top
   - [Enforce fail-closed startup](#enforce-fail-closed-startup)
   - [Security approval dialogs](#security-approval-dialogs)
   - [Approval memory](#approval-memory)
+  - [When you can’t answer the approval dialog](#when-you-can%E2%80%99t-answer-the-approval-dialog)
   - [Environment variables and the approval dialog](#environment-variables-and-the-approval-dialog)
 - [Platform availability](#platform-availability)
 - [Audit logging](#audit-logging)
@@ -82,7 +83,7 @@ In the claude.ai console, go to [**Organization settings \> Claude Code \> Manag
 
 Define your settings
 
-Add your configuration as JSON. All [settings available in `settings.json`](../02-Claude-Code-CLI/settings-reference.md#all-settings) are supported except those restricted to OS-level policy delivery; see [Current limitations](#current-limitations) for that short list. This includes [hooks](../07-Hooks/hooks.md), [environment variables](../02-Claude-Code-CLI/env-vars.md), and [managed-only settings](managed-settings.md#managed-only-settings) like `allowManagedPermissionRulesOnly`.This example enforces a permission deny list, prevents users from bypassing permissions, and restricts permission rules to those defined in managed settings. The `Bash(curl *)` rule matches `curl` [as Claude writes it](../02-Claude-Code-CLI/permissions.md#bash-rule-limits), not `/usr/bin/curl` or `sh -c 'curl …'`; for network enforcement that doesn’t depend on the command text, add a [`sandbox` block with `allowManagedDomainsOnly`](../02-Claude-Code-CLI/sandboxing.md#configure-the-sandbox-for-your-organization).
+Add your configuration as JSON. All [settings available in `settings.json`](../02-Claude-Code-CLI/settings-reference.md#all-settings) are supported except those restricted to OS-level policy delivery; see [Current limitations](#current-limitations) for that short list. This includes [hooks](../07-Hooks/hooks.md), [environment variables](../02-Claude-Code-CLI/env-vars.md), and [managed-only settings](managed-settings.md#managed-only-settings) like `allowManagedPermissionRulesOnly`.This example enforces a permission deny list, turns off `bypassPermissions` mode, and limits which [permission rules](../02-Claude-Code-CLI/settings-reference.md#allowmanagedpermissionrulesonly) from developers’ settings apply:
 
 ```python
 {
@@ -99,7 +100,7 @@ Add your configuration as JSON. All [settings available in `settings.json`](../0
 }
 ```
 
-Hooks use the same format as in `settings.json`.This example runs an audit script after `Edit` and `Write` tool calls across the organization:
+The first deny rule matches `curl` [as Claude writes it](../02-Claude-Code-CLI/permissions.md#bash-rule-limits) and misses `sh -c 'curl …'`. For network enforcement that doesn’t depend on the command text, add a [sandbox block with `allowManagedDomainsOnly`](../02-Claude-Code-CLI/sandbox-admin-config.md).Hooks use the same format as in `settings.json`.This example runs an audit script after `Edit` and `Write` tool calls across the organization:
 
 ```python
 {
@@ -342,10 +343,11 @@ You can also set this key in an [endpoint-managed](managed-settings.md#delivery-
 
 ### [](#security-approval-dialogs)Security approval dialogs
 
-In an interactive session that can show the approval dialog, Claude Code v2.1.315 or later skips it and applies delivered settings without asking when both of these apply:
+In an interactive session that can show the approval dialog, Claude Code v2.1.315 or later skips it and applies delivered settings without asking when all of these apply:
 
 - Claude Code fetches the settings from `api.anthropic.com` with a Team or Enterprise claude.ai login saved by `/login` or `claude auth login`
 - The [`forceLoginOrgUUID`](../02-Claude-Code-CLI/settings-reference.md#forceloginorguuid) setting in the machine’s [MDM policy or managed settings file](managed-settings.md#which-managed-source-supplies-login-keys) is unset or includes the login’s organization
+- On v2.1.337 or later, if the machine doesn’t set `forceLoginOrgUUID`, its [`allowedAdminConsoleOrgUUIDs`](../02-Claude-Code-CLI/settings-reference.md#allowedadminconsoleorguuids) setting is unset or includes the login’s organization
 
 In other interactive sessions that can show the dialog, Claude Code asks the user before it applies settings that need approval. That includes sessions that fetch the settings with an API key, the `CLAUDE_CODE_OAUTH_TOKEN` variable, or a [Claude apps gateway](claude-apps-gateway.md) sign-in. Where these docs say the dialog appears, they describe these sessions. In those sessions, settings such as these need the user’s approval, and Claude Code exits if the user rejects them:
 
@@ -361,22 +363,21 @@ A managed CLAUDE.md delivered through the [`claudeMd`](../02-Claude-Code-CLI/set
 
 Claude Code records your approval in your configuration directory, `~/.claude` unless you set [`CLAUDE_CONFIG_DIR`](../02-Claude-Code-CLI/env-vars.md). What it records depends on the credential the settings fetch uses:
 
-- **A claude.ai login saved by `/login` or `claude auth login`, or the [keyless Console sign-in](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key)**: one approval per organization, held by the account that approved most recently.
-- **A [Claude apps gateway](claude-apps-gateway.md) sign-in**: one approval per gateway. If you sign out and back in to the same gateway, Claude Code doesn’t show the dialog again while the settings that require approval are unchanged. Claude Code shows it again when those settings change, when you sign in to a different gateway, and when you accept a new certificate for the same gateway. Claude Code saves no approval for a loopback development gateway reached over plain HTTP, so the dialog appears again after each sign-in.
+- **A claude.ai login saved by `/login` or `claude auth login`, or the [keyless Console sign-in](../02-Claude-Code-CLI/authentication.md#sign-in-without-an-api-key)**: one approval per organization, held by the account that approved most recently. In a session where Claude Code [asks for approval](#security-approval-dialogs), the dialog appears again when the settings that require approval change or another account signs in to that organization.
+- **A [Claude apps gateway](claude-apps-gateway.md) sign-in**: one approval per gateway. The dialog appears again when the settings that require approval change, you sign in to a different gateway, or you accept a new certificate for the same gateway. Claude Code saves no approval for a loopback development gateway reached over plain HTTP, so the dialog appears again after each sign-in.
 - **Any other credential**, such as an API key or `CLAUDE_CODE_OAUTH_TOKEN`: one approval for the delivered settings, kept with the cached copy of the settings in that configuration directory. Claude Code shows the dialog again when the settings that require approval change, and after you run `/logout` or `claude auth logout`, either of which deletes the cached copy.
 
-An approval for `sandbox.credentials` or `sandbox.network.tlsTerminate` also covers the [`sandbox.network.allowedDomains`](../02-Claude-Code-CLI/settings-reference.md#sandbox-network-alloweddomains) entries in those same delivered settings, because both settings act on that allowlist. The dialog appears again when your administrator adds or removes one of those entries, even though `sandbox.network.allowedDomains` doesn’t require approval on its own. With a saved claude.ai login in a session where Claude Code asks for approval, such as on a version before v2.1.315:
+An approval for `sandbox.credentials` or `sandbox.network.tlsTerminate` also covers the [`sandbox.network.allowedDomains`](../02-Claude-Code-CLI/settings-reference.md#sandbox-network-alloweddomains) entries in those same delivered settings, because both settings act on that allowlist. The dialog appears again when your administrator adds or removes one of those entries, even though `sandbox.network.allowedDomains` doesn’t require approval on its own.
 
-- If you sign out and back in, or switch to another organization and later return, Claude Code doesn’t show the dialog again while those settings are unchanged, unless another account approved them for that organization in the same configuration directory in between.
-- If you sign in to the same organization with a different account, Claude Code shows the dialog again even when the settings are unchanged. That account’s approval replaces the previous one, so when you switch back, Claude Code shows the dialog once more.
+#### [](#when-you-can’t-answer-the-approval-dialog)When you can’t answer the approval dialog
 
-Claude Code can’t always show the dialog, such as in these cases:
+These examples show what happens to settings that need approval when you can’t answer the dialog:
 
 - **An interactive session that can’t show the dialog**: Claude Code doesn’t apply the delivered settings and keeps the last-approved settings. The dialog appears in the next session that can show it.
 - **`claude install` or `claude update`**: Claude Code doesn’t show the dialog during either command. The command runs with the last-approved settings, and the dialog appears in your next interactive session. If Claude Code waits for the settings fetch at startup, such as with [`forceRemoteSettingsRefresh`](#enforce-fail-closed-startup) set or on a [Claude apps gateway](claude-apps-gateway.md) deployment, it shows the dialog during the command instead, and an install run from a pipe fails; see [`Raw mode is not supported` during install](../02-Claude-Code-CLI/troubleshoot-install.md#raw-mode-is-not-supported-during-install). Before v2.1.246, Claude Code tried to show the dialog during these commands too.
-- **A `claude plugin` command that prints to a terminal but can’t read from the keyboard**: when Claude Code doesn’t wait for the settings fetch at startup, the command doesn’t apply the delivered settings. Without [cached settings](#fetch-and-caching-behavior), a command that changes your plugins or marketplaces [stops with an error](../02-Claude-Code-CLI/errors.md#managed-settings-need-your-approval). With cached settings, it runs with the last-approved settings. The dialog appears when you next run `claude` in a terminal. The command can’t read from the keyboard when you pipe or redirect its input on Windows, or on macOS and Linux when it also can’t open `/dev/tty`. If you pipe or redirect its output too, the run is non-interactive instead, and the delivered settings apply for that run.
+- **A `claude plugin` command that prints to a terminal but can’t read from the keyboard**: when Claude Code doesn’t wait for the settings fetch at startup, the command doesn’t apply the delivered settings. Without [cached settings](#fetch-and-caching-behavior), a command that changes your plugins or marketplaces [stops with an error](../02-Claude-Code-CLI/errors.md#managed-settings-need-your-approval). With cached settings, it runs with the last-approved settings. The dialog appears when you next run `claude` in a terminal. The command can’t read from the keyboard when you pipe or redirect its input on Windows, or on macOS and Linux when it also can’t open `/dev/tty`. If you pipe or redirect its output too, the command counts as a non-interactive run.
 - **An error closes the dialog before you answer**: Claude Code doesn’t apply the delivered settings and keeps the last-approved settings. It shows the dialog again in the next session that can show it.
-- **A non-interactive run**, such as `claude -p`, an Agent SDK session, or a session in the VS Code extension’s chat panel or the desktop app’s Code tab: Claude Code can’t show the dialog. When the delivered settings would require approval, they apply for that run. Claude Code doesn’t record the settings as approved. It usually doesn’t [cache them](#fetch-and-caching-behavior), so the next run has to fetch them again.
+- **A non-interactive run**, such as `claude -p`, an Agent SDK session, or a session in the VS Code extension’s chat panel or the desktop app’s Code tab: Claude Code can’t show the dialog. Settings that would require approval usually apply for that run if a gateway sent them, or if the organization that sent them meets the [`forceLoginOrgUUID` and `allowedAdminConsoleOrgUUIDs` conditions](#security-approval-dialogs). Claude Code doesn’t record the settings as approved. It usually doesn’t [cache them](#fetch-and-caching-behavior), so the next run has to fetch them again.
 
 #### [](#environment-variables-and-the-approval-dialog)Environment variables and the approval dialog
 

@@ -1,9 +1,9 @@
 ---
 title: "Automate work with scheduled tasks - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
+source_url: "https://code.claude.com/docs/en/routines"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:01Z"
-last_modified: "Sun, 20 Dec 2026 21:40:40 GMT"
+fetched_at: "2026-12-22T06:28:05Z"
+last_modified: "Tue, 22 Dec 2026 06:14:00 GMT"
 tags: ["claude-code"]
 ---
 
@@ -71,7 +71,7 @@ Scheduled tasks are available on Pro, Max, Ultra, Team, and Enterprise plans. Cr
 
 Two other features schedule work on your machine instead of in the cloud: [Desktop scheduled tasks](../16-Mobile-Desktop/desktop-scheduled-tasks.md) and [`/loop`](scheduled-tasks.md). To choose among all three, see [Compare scheduling options](scheduled-tasks.md#compare-scheduling-options).
 
-Team and Enterprise Owners can turn off scheduled tasks for all members with the **Scheduled tasks** toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities). When the toggle is off, existing scheduled tasks stop running and members can’t create new ones. If your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), you also need a role that includes the scheduled tasks permission. An Owner can add it in a role’s **Remote sessions** section at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+Team and Enterprise Owners can turn off scheduled tasks for all members with the **Scheduled tasks** toggle at [**Organization settings \> Capabilities \> Remote sessions**](https://claude.ai/admin-settings/capabilities). When the toggle is off, existing scheduled tasks stop running and members can’t create new ones. If your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), you also need a role that includes the scheduled tasks permission. An Owner can add it in a role’s **Remote sessions** section at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 
 ## [](#example-use-cases)Example use cases
 
@@ -183,7 +183,7 @@ If **Create** is unavailable, hover over it to see what the form still needs. Cl
 
 ### [](#create-from-the-cli)Create from the CLI
 
-Run `/schedule` in any session to create a scheduled task conversationally. You can also pass a description directly, for a recurring task like `/schedule daily PR review at 9am` or a one-off like `/schedule clean up feature flag in one week`. Claude walks through the same information the web dialog collects, then saves the task to your account. The command is also available under the alias `/routines`. A successful start looks like a conversation: Claude asks follow-up questions about the schedule, repositories, and prompt before saving. If Claude instead replies that you need to authenticate or that it can’t connect to your remote claude.ai account, no scheduled task was created; see [Troubleshooting](#troubleshooting). A task you create with `/schedule` has a schedule trigger. You can also add the other trigger types:
+Run `/schedule` in a CLI session to create a scheduled task conversationally. You can also pass a description directly, for a recurring task like `/schedule daily PR review at 9am` or a one-off like `/schedule clean up feature flag in one week`. Claude walks through the same information the web dialog collects, then saves the task to your account. The command is also available under the alias `/routines`. A successful start looks like a conversation: Claude asks follow-up questions about the schedule, repositories, and prompt before saving. If Claude instead replies that you need to authenticate or that it can’t connect to your remote claude.ai account, no scheduled task was created; see [Troubleshooting](#troubleshooting). A task you create with `/schedule` has a schedule trigger. You can also add the other trigger types:
 
 - **API trigger**: edit the task on the web at [claude.ai/code/routines](https://claude.ai/code/routines)
 - **[GitHub trigger](#add-a-github-trigger)**: edit the task on the web, or ask Claude in the CLI. Adding one from the CLI requires Claude Code v2.1.225 or later
@@ -401,17 +401,21 @@ For a task that runs in your organization’s self-hosted environment, see [Perm
 When a run starts a new session on Anthropic’s cloud, that session begins in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) unless auto mode is unavailable. In auto mode, a classifier model allows or blocks actions that would otherwise wait for your approval. A run still stops and waits for an answer in cases such as these:
 
 - **Actions that prompt even in auto mode**: for example, an action that matches an [ask rule](permissions.md#manage-permissions). See [How auto mode evaluates actions](permission-modes.md#how-auto-mode-evaluates-actions)
-- **Repeated blocks**: one block doesn’t end the run. Once blocks reach auto mode’s [repeated-block thresholds](permission-modes.md#repeated-block-thresholds), a permission prompt appears in the run’s session and waits until someone answers it
+- **Repeated blocks**: once blocks reach auto mode’s [repeated-block thresholds](permission-modes.md#repeated-block-thresholds), a permission prompt appears in the run’s session and waits until someone answers it
 
-If auto mode is unavailable, such as when your organization turned it off or the task’s model doesn’t support it, the run keeps the permission mode it launched in. To answer a waiting prompt, open the run from the task’s [detail page](#view-and-interact-with-runs). In a [project](claude-projects.md), a run can continue a thread rather than start a new session. That run keeps whatever permission mode the thread is in at the time. When that thread was made, it started in auto mode unless auto mode was unavailable. To answer a prompt waiting in that thread, see [Unblock a thread waiting on approval](claude-projects.md#unblock-a-thread-waiting-on-approval).
+If auto mode is unavailable, such as when your organization turned it off or the task’s model doesn’t support it, the run keeps the permission mode it launched in. To answer a waiting prompt, open the run from the task’s [detail page](#view-and-interact-with-runs).
+
+If your organization [set a connector tool to `ask`](../06-MCP-Tools/General/mcp.md#organization-controls-on-connector-tools), a scheduled task can run without that tool instead of waiting for your approval. If the task needs the tool, ask an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) to remove the `ask` restriction.
+
+In a [project](claude-projects.md), a run can continue a thread rather than start a new session. That run keeps whatever permission mode the thread is in at the time. To answer a permission prompt waiting in that thread, see [Unblock a thread waiting on approval](claude-projects.md#unblock-a-thread-waiting-on-approval).
 
 ### [](#when-a-run-publishes-an-artifact-without-asking)When a run publishes an artifact without asking
 
-During a run in [auto mode](#permission-prompts-during-a-run), Claude publishes an [artifact](artifacts.md) without asking you once the classifier allows the publish. You’re still asked first when, for example, the publish matches an [ask rule](permissions.md#manage-permissions). A new artifact is visible only to you until you [share it](artifacts.md#share-an-artifact). The [Accept edits rules](#artifacts-in-accept-edits-mode) that follow don’t apply in auto mode. When a scheduled task’s job is to keep a page current, give it an artifact you already published.
+During a run in [auto mode](#permission-prompts-during-a-run), Claude publishes an [artifact](artifacts.md) without asking you once the classifier allows the publish. You’re still asked first when, for example, the publish matches an [ask rule](permissions.md#manage-permissions). A new artifact is visible only to you until you [share it](artifacts.md#share-an-artifact). The [Accept edits rules](#artifacts-in-accept-edits-mode) that follow don’t apply in auto mode. To keep a page current with a scheduled task, give the task an artifact you already published. If a run doesn’t update the artifact, open the run from the task’s [detail page](#view-and-interact-with-runs) to answer a permission prompt or see what Claude couldn’t change.
 
 #### [](#artifacts-in-accept-edits-mode)Artifacts in Accept edits mode
 
-When a scheduled task’s schedule or **Run now** starts a run, Claude can publish a new [artifact](artifacts.md) without asking. The new artifact is visible only to you until you [share it](artifacts.md#share-an-artifact). If the publish declares runtime capabilities for the page, such as [connector calls](artifacts.md#pull-live-data-with-mcp-connectors) or [file downloads](artifacts.md#offer-a-file-download), Claude asks first. In those runs, Claude republishes an existing artifact without asking only when all of these hold:
+When a scheduled task’s schedule or **Run now** starts a run, Claude can publish a new [artifact](artifacts.md) without asking. The new artifact is visible only to you until you [share it](artifacts.md#share-an-artifact). If the publish declares runtime capabilities for the page, such as [connector calls](artifacts.md#pull-live-data-with-mcp-connectors) or [file downloads](artifacts.md#offer-a-file-download), Claude either asks first or can’t add those capabilities. In those runs, Claude can republish an existing artifact without asking when all of these are true:
 
 - You can edit the artifact and it belongs to your own organization
 - If the publish carries more than the page, such as supporting files, you own the artifact
@@ -421,7 +425,7 @@ When a scheduled task’s schedule or **Run now** starts a run, Claude can publi
 - The publish doesn’t declare runtime capabilities for the page
 - The existing page holds no grant that reaches beyond the page, such as [connector calls](artifacts.md#pull-live-data-with-mcp-connectors)
 
-In every other case, including a run that an API or GitHub trigger starts, Claude asks first.
+In other cases, including a run that an API or GitHub trigger starts, Claude either asks first or can’t make the change.
 
 ### [](#environments-and-network-access)Environments and network access
 
@@ -497,7 +501,7 @@ If you submit `/schedule` when one of its requirements isn’t met, you see `Unk
 - You are inside a cloud session, where submitting `/schedule` answers that the command isn’t available in that environment. Manage scheduled tasks from the [web UI](https://claude.ai/code/routines) instead
 - Your organization’s policy disables [cloud sessions](claude-code-on-the-web.md), which `/schedule` requires. In this case, submitting `/schedule` answers [`Cloud sessions are disabled by your organization's policy`](errors.md#cloud-sessions-are-disabled-by-your-organizations-policy) instead. Before v2.1.268, it returned `Unknown command: /schedule`
 - An Owner [turned off scheduled tasks](#routines-are-disabled-by-your-organizations-policy) for your Team or Enterprise organization. Before v2.1.227, the command still appeared in this case, and claude.ai rejected the task when Claude tried to create or run it
-- Your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), and none of your roles includes the scheduled tasks permission under **Remote sessions**. Ask an Owner to add it to one of your roles
+- Your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), and none of your roles includes the scheduled tasks permission under **Remote sessions**. Ask an Owner to add it to one of your roles
 
 If the cause is your CLI sign-in or being inside a cloud session, you can still create and manage scheduled tasks at [claude.ai/code/routines](https://claude.ai/code/routines). You need a Pro, Max, Ultra, Team, or Enterprise account there, and your organization’s settings and roles must allow it.
 

@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:30Z"
+fetched_at: "2026-12-22T06:27:37Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
@@ -104,7 +104,7 @@ This approach gives you defense in depth—even if there were vulnerabilities in
 
 **Note:** If MCP (Model Context Protocol) integrations are enabled, network communication remains possible through those connections regardless of the network egress setting. This includes file transfers with connectors. Organizations should evaluate MCP configurations separately.
 
-If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)** separately.
+If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](https://support.claude.com/en/articles/16994751)** separately.
 
 ------------------------------------------------------------------------
 
@@ -120,7 +120,7 @@ Claude can create Excel spreadsheets (.xlsx), PowerPoint presentations (.pptx), 
 
 With this feature, Claude can also do more advanced data analysis and data science work. Claude can create Python scripts for data analysis. Claude can create data visualizations in image files like PNG. You can also upload CSV, TSV, and other files for data analysis and visualization.
 
-The maximum file size is 30MB per file for both uploads and downloads. Files you send to or save from connected apps have different limits. Learn more about **[file limits for connected apps](https://support.claude.com/en/articles/18534325)**.
+The maximum file size is 30MB per file for both uploads and downloads. Files you send to or save from connected apps have different limits. Learn more about **[file limits for connected apps](send-files-to-connected-apps-and-save-files-from-them-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

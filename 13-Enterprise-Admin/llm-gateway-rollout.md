@@ -2,8 +2,8 @@
 title: "Roll out an LLM gateway for your organization - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/llm-gateway-rollout"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-15T06:24:45Z"
-last_modified: "Tue, 15 Dec 2026 00:59:57 GMT"
+fetched_at: "2026-12-22T06:26:37Z"
+last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -205,9 +205,13 @@ Deliver the variables through the `env` block of a [managed settings file](manag
 }
 ```
 
-Add the conditional variables from the table to the same `env` block. Don’t include `forceLoginMethod`, `forceLoginOrgUUID`, or `forceLoginGatewayUrl` in managed settings alongside a gateway credential. `forceLoginMethod` or `forceLoginOrgUUID`, with any value, blocks `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `apiKeyHelper` at startup, and developers can’t proceed. They see `This machine's managed settings require a first-party login`, or [`Administrator policy requires a Cloud gateway sign-in`](../02-Claude-Code-CLI/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) when the file sets `forceLoginMethod` to `"gateway"` or sets `forceLoginGatewayUrl`. For the credential, distribute one [`apiKeyHelper`](llm-gateway-connect.md#rotate-credentials-with-apikeyhelper) command in the managed settings file as shown above; the command authenticates to your secrets store as the local developer, so each machine receives its own key. Alternatively, deliver each developer their key through your existing secrets process and have them set `ANTHROPIC_AUTH_TOKEN` themselves. Some environments need separate delivery:
+Add the conditional variables from the table to the same `env` block.
 
-- The desktop app reads gateway routing from its third-party inference configuration, not from managed settings; deploy that file through MDM alongside managed settings so desktop sessions route through the gateway too. See the [desktop third-party configuration docs](https://claude.com/docs/third-party/claude-desktop/configuration) and the [desktop gateway docs](https://claude.com/docs/third-party/claude-desktop/gateway)
+If your organization also uses server-managed settings, they can [take precedence over the managed settings file](server-managed-settings.md#settings-precedence). The file’s `apiKeyHelper` and [`ANTHROPIC_BASE_URL`](server-managed-settings.md#per-key-exceptions-across-managed-sources) can then stop applying. If Claude Code refuses prompts from developers with a saved claude.ai login, see [When a machine’s `apiKeyHelper` isn’t in effect](server-managed-settings.md#machine-apikeyhelper-not-in-effect).
+
+Don’t include `forceLoginMethod`, `forceLoginOrgUUID`, or `forceLoginGatewayUrl` in managed settings alongside a gateway credential. `forceLoginMethod` or `forceLoginOrgUUID`, with any value, blocks `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `apiKeyHelper` at startup, and developers can’t proceed. They see `This machine's managed settings require a first-party login`, or [`Administrator policy requires a Cloud gateway sign-in`](../02-Claude-Code-CLI/errors.md#administrator-policy-requires-a-cloud-gateway-sign-in) when the file sets `forceLoginMethod` to `"gateway"` or sets `forceLoginGatewayUrl`. For the credential, distribute one [`apiKeyHelper`](llm-gateway-connect.md#rotate-credentials-with-apikeyhelper) command in the managed settings file as shown above; the command authenticates to your secrets store as the local developer, so each machine receives its own key. Alternatively, deliver each developer their key through your existing secrets process and have them set `ANTHROPIC_AUTH_TOKEN` themselves. Some environments need separate delivery:
+
+- The desktop app reads gateway routing from its third-party inference configuration; deploy that file through MDM alongside managed settings so desktop sessions route through the gateway too. See the [desktop third-party configuration docs](https://claude.com/docs/third-party/claude-desktop/configuration) and the [desktop gateway docs](https://claude.com/docs/third-party/claude-desktop/gateway)
 - CI runners need `ANTHROPIC_BASE_URL` and the credential set in the [runner’s environment](llm-gateway-connect.md#configure-each-surface)
 - WSL on managed Windows machines reads the Windows managed settings only when [`wslInheritsWindowsSettings`](../02-Claude-Code-CLI/settings-reference.md#wslinheritswindowssettings) is `true`
 
@@ -219,9 +223,15 @@ If developers reach your gateway through `ANTHROPIC_BASE_URL` and it accepts tok
 
 Register Claude Code with your identity provider
 
-Register Claude Code as a native or public client, and copy the client ID. Assign the application to the users or groups who can use your gateway. Microsoft Entra ID lets everyone in your tenant sign in until you [restrict the application](https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
+Register Claude Code as a native or public client, and copy the client ID. If you already registered a client for Claude Desktop, register another one for Claude Code so that you can turn off each app’s sign-in separately.
 
 2
+
+Choose who can sign in
+
+Assign the application to the users or groups who can use your gateway. Microsoft Entra ID lets everyone in your tenant sign in until you [restrict the application](https://learn.microsoft.com/entra/identity-platform/howto-restrict-your-app-to-a-set-of-users).
+
+3
 
 Add the redirect address
 
@@ -230,13 +240,16 @@ Add the address that your identity provider sends developers back to after they 
 - **Microsoft Entra ID**: under **Mobile and desktop applications**, add `http://127.0.0.1/gateway-sign-in/callback`. If the portal refuses the address, add it in the app manifest as a redirect URI for a public client
 - **Okta, or another provider that requires an exact port**: choose a port, such as `53180`, and add `http://127.0.0.1:53180/gateway-sign-in/callback`
 
-3
+4
 
 Have your gateway check each token
 
-Configure your gateway to accept your identity provider’s tokens only when their audience, the `aud` claim, is your client ID. Without that check, the gateway also accepts tokens that your identity provider issued for other applications.
+Have your gateway check the signature, issuer, expiry, and audience, the `aud` claim, of every token from your identity provider. To keep out tokens issued for other applications, accept only these audiences:
 
-4
+- **ID token**: Claude Code’s client ID, or Claude Desktop’s if the gateway serves both
+- **Access token**, if you switch to one under **Choose which token to send**: the audience assigned to your gateway
+
+5
 
 Write the sign-in settings
 
@@ -259,13 +272,13 @@ managed-settings.json
 
 For Microsoft Entra ID, omit `redirectPort` and set `issuer` to `https://login.microsoftonline.com/YOUR_TENANT_ID/v2.0`.
 
-5
+6
 
 Choose which token to send
 
 Claude Code sends the gateway an ID token in the `Authorization: Bearer` header. If your gateway needs an access token, add [`bearerTokenType` and `scopes`](../02-Claude-Code-CLI/settings-reference.md#inferenceidpoidc) to `inferenceIdpOidc`, and have the gateway check for its own audience.
 
-6
+7
 
 Deploy the sign-in settings
 
@@ -274,7 +287,7 @@ To turn on the sign-in, deploy the settings in one [managed settings file or dev
 - **If you already have a device-wide MDM policy for Claude Code**: add them to it, because Claude Code then reads `inferenceIdpOidc` only from there
 - **If you use a [policy helper](../02-Claude-Code-CLI/settings-reference.md#policyhelper)**: add them to the MDM policy or managed settings file that names it
 
-7
+8
 
 Tell developers how to sign in
 

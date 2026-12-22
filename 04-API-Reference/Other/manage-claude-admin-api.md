@@ -2,21 +2,13 @@
 title: "Admin API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/admin-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:30:58Z"
+fetched_at: "2026-12-22T06:28:38Z"
 tags: ["api", "authentication", "claude-code", "hooks"]
 ---
 
 # Admin API
 
-Copy page
-
-
-
 Manage organization members, workspaces, invites, and API keys programmatically with the Admin API, using an Admin API key, an `org:admin` OAuth token, or a personal or service account key.
-
-Copy page
-
-
 
 The [Admin API](../Endpoints/organization.md) lets you manage your organization’s members, workspaces, invites, and API keys programmatically instead of by hand in the [Claude Console](platform-claude-com-playground.md).
 
@@ -33,8 +25,8 @@ If your company has a Claude Console organization, you can use the Admin API wit
 Claude Enterprise (claude.ai) organizations call the Admin API with an Enterprise Admin API key created in claude.ai. From this page, only the members, invites, and [organization info](#accessing-organization-info) endpoints apply to them. Outside this page, they can also call the following APIs and endpoints:
 
 - The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md), which is in beta and takes a key with the `read:analytics` scope.
-- Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](manage-claude-spend-limits-api.md).
-- The [Plugins API](manage-claude-plugins-api.md), the [Claude Tag API](manage-claude-claude-tag-api.md), the [project tag endpoints](manage-claude-project-tags.md), and the [Claude Code Managed Settings API](../Admin/beta-organization-claude-code-managed-settings.md), which are Enterprise-only and in beta.
+- Enterprise-only endpoints: groups, custom-role reads, [Claude Academy enrollments](manage-claude-academy-enrollments.md), the [Spend Limits API](manage-claude-spend-limits-api.md), and the [Plugins API](manage-claude-plugins-api.md).
+- The [Claude Tag API](manage-claude-claude-tag-api.md), the [project tag endpoints](manage-claude-project-tags.md), and the [Claude Code Managed Settings API](../Admin/beta-organization-claude-code-managed-settings.md), which are Enterprise-only and in beta.
 - The [IP allowlist endpoints](manage-claude-ip-allowlist-api.md), which are in beta and are also available to Claude Console organizations.
 
 For members, invites, groups, and custom roles, see [User management](manage-claude-user-management.md).
@@ -105,6 +97,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -159,6 +155,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -174,7 +174,7 @@ print(f"name: {organization.name}")
 
 ## How the Admin API works
 
-Authenticate with any credential from [Authentication](#authentication), then manage the following resources:
+Authenticate with any credential from [Admin API authentication](#authentication), then manage the following resources:
 
 - Organization members and their roles
 - Organization invites
@@ -191,7 +191,7 @@ Claude Console organizations have five organization-level roles. For details, se
 | Role | Permissions |
 |----|----|
 | user | Can use playground |
-| claude_code_user | Can use playground and [Claude Code](../../02-Claude-Code-CLI/code-home.md) |
+| claude_code_user | Can use playground and [Claude Code](../../01-Getting-Started/overview.md) |
 | developer | Can use playground and manage API keys |
 | billing | Can use playground and manage billing details |
 | admin | Can do all of the preceding, plus manage users |
@@ -223,6 +223,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -258,6 +262,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -292,6 +300,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -329,6 +341,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -364,6 +380,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -397,6 +417,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -438,6 +462,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -475,6 +503,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -510,6 +542,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -547,6 +583,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -592,6 +632,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -627,6 +671,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -678,6 +726,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -717,7 +769,7 @@ Read the rate limits configured for your organization and its workspaces, and se
 
 ## Compliance API
 
-Retrieve audit and activity data for your organization with the [Compliance API](manage-claude-compliance-api.md). Admin API keys can read only the Activity Feed. The exception is the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access): an Admin API key that you create while that API is available to your organization also reaches it. Through that API, the key can read flagged messages and respond to Safety Cases. For full access, see [Set up the Compliance API](manage-claude-compliance-api-access.md).
+Retrieve audit and activity data for your organization with the [Compliance API](manage-claude-compliance-api.md). A Console Admin API key reaches only part of that API. To compare the key types, see [Which key do you need?](manage-claude-compliance-api-access.md#which-key-do-you-need) on the Compliance API setup page.
 
 ## Organization webhooks
 
@@ -725,7 +777,7 @@ Register webhook endpoints for events about enforcement actions on your organiza
 
 ## Cloud platforms
 
-On the following cloud platforms, send requests to the platform’s base URL. Use the platform’s credentials instead of the ones under [Authentication](#authentication).
+On the following cloud platforms, send requests to the platform’s base URL. Use the platform’s credentials instead of the ones under [Admin API authentication](#authentication).
 
 On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), only these Admin API endpoints are available:
 
@@ -744,6 +796,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-clau
 - The [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
 - The usage endpoint of the legacy [Usage and Cost API](manage-claude-usage-cost-api.md): `/v1/organizations/usage_report/messages`.
 - The [Rate Limits API](manage-claude-rate-limits-api.md) endpoints that read limits: `GET /v1/organizations/rate_limits` and `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+- The endpoints of the [telemetry destinations API](../Admin/beta-organization-telemetry-destinations.md), to [send OpenTelemetry traces](manage-claude-opentelemetry-api.md#admin-api-and-cli) to your observability platform.
 
 ## Best practices
 
@@ -757,7 +810,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-clau
 
 ### What permissions are needed to use the Admin API?
 
-In a Claude Console organization, you need the admin organization role to create a Console Admin API key or to sign in with the `org:admin` scope. For every credential the Admin API accepts and how roles apply to each one, see the [Authentication](#authentication) section. A Claude Enterprise organization uses an Enterprise Admin API key instead. See the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page.
+In a Claude Console organization, you need the admin organization role to create a Console Admin API key or sign in with the `org:admin` scope. For every credential the Admin API accepts and how roles apply to each one, see the [Admin API authentication](#authentication) section. A Claude Enterprise organization uses an Enterprise Admin API key instead. See the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page.
 
 ### Can the Admin API create API keys?
 
@@ -778,3 +831,5 @@ No. The API can’t remove members with the admin role.
 Invites expire after 21 days. The expiration period isn’t configurable.
 
 For workspace-specific questions, see the [Workspaces FAQ](manage-claude-workspaces.md#faq).
+
+[PreviousEnterprise key scopes](manage-claude-enterprise-admin-api-key-scopes.md)[NextWorkspaces](manage-claude-workspaces.md)

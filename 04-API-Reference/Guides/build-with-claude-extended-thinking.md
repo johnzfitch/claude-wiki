@@ -2,33 +2,37 @@
 title: "Extended thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:26Z"
-tags: ["api", "prompting"]
+fetched_at: "2026-12-22T06:26:58Z"
+tags: ["api"]
 ---
+
+2.  [Thinking](build-with-claude-thinking.md)
 
 # Extended thinking
 
-Copy page
+A deprecated setting for earlier models. Set a fixed thinking budget with budget_tokens where adaptive thinking isn’t available.
 
-
+"budget_tokens": 10000
 
-Configure manual extended thinking with a fixed budget_tokens budget on Claude models that support it, and migrate to adaptive thinking.
+Thinking6,200 used
 
-Copy page
+Feature of  
+- [Thinking](build-with-claude-thinking.md)
 
-
+Status  
+Legacy
 
-Extended thinking
+Models  
+- [Some models](#feature-availability)
 
-- Feature of [Thinking](build-with-claude-thinking.md)
-- [Status](#feature-availability) Legacy
-- [Models](#feature-availability) 
-  - Limited model support; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -38,21 +42,30 @@ Extended thinking (`thinking.type: "enabled"` with `budget_tokens`) is deprecate
 
 Recommended alternative
 
-[Adaptive thinking](build-with-claude-thinking-steering-and-cost.md)Thinking mode in which Claude decides, for each request, whether to think and how much.
+[Adaptive thinking](build-with-claude-thinking-adaptive.md)Thinking mode in which Claude decides, for each request, whether to think and how much.
 
-Migration guide[Migrating to adaptive thinking](build-with-claude-extended-thinking.md#migrating-to-adaptive-thinking)
+Migration guide[Migration guide](build-with-claude-extended-thinking-migration.md)
 
-Extended thinking in manual mode gives you direct control over how much Claude thinks. You set a thinking token budget on each request with `thinking: {type: "enabled", budget_tokens: N}`, and Claude thinks against that budget before it starts its final answer. Manual mode remains useful when your workload requires predictable latency or precise control over thinking costs. This page covers how to set and tune the budget, how manual mode interacts with interleaved thinking and prompt caching, and how to migrate to adaptive thinking.
+Extended thinking is a special case of thinking for earlier models, where you set a token budget on each request. Claude thinks against that budget before it starts its answer. You need it only to get thinking from a model that lacks adaptive thinking.
 
-To learn how thinking itself works, including thinking blocks and the response shape, the `display` parameter, streaming, thinking with tool use, and encryption, see [Thinking](build-with-claude-thinking.md).
+## When to use extended thinking
 
-## Supported models
+Use extended thinking when you:
 
-Extended thinking availability for each model, including the models where extended thinking is the only mode, is listed in the [per-model configuration table](build-with-claude-thinking-troubleshooting.md#supported-models).
+- Need thinking from a model that rejects adaptive thinking
+- Maintain code that sets a thinking budget, until you can migrate it
 
-## How to use extended thinking
+Use [adaptive thinking](build-with-claude-thinking-adaptive.md) for everything else, including any model that accepts both. Adjust [effort](build-with-claude-effort.md) when you want control over depth and cost on those models.
 
-Here is an example of using extended thinking in the Messages API:
+Setting a thinking budget is available only on the Messages API. With Managed Agents, set [effort](build-with-claude-effort.md) on the agent’s model.
+
+## What extended thinking does
+
+With extended thinking, Claude thinks at the start of each assistant turn, whether or not the request is hard. The budget is a target and not a cap: Claude can stop well short of it, and only `max_tokens` is a hard limit. Thinking blocks, summaries, signatures, and billing work as they do for all [thinking](build-with-claude-thinking.md).
+
+## Set a thinking budget
+
+Set `thinking` to `{"type": "enabled"}` with `budget_tokens`. The budget must be at least 1,024 tokens and less than `max_tokens`, so that the answer has room.
 
 cURL
 
@@ -72,6 +85,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -79,305 +96,182 @@ Python
 ```python
 client = anthropic.Anthropic()
 
-response = client.messages.create(
-    model="claude-sonnet-4-6",
-    max_tokens=16000,
-    thinking={"type": "enabled", "budget_tokens": 10000},
-    messages=[
-        {
-            "role": "user",
-            "content": "Are there an infinite number of prime numbers such that n mod 4 == 3?",
-        }
-    ],
+prompt = (
+    "A $120 jacket is 25% off, and I have a $15 coupon. Sales "
+    "tax is 8%. Which should the store apply first for the "
+    "lowest total, and what do I pay?"
 )
 
-# The response contains summarized thinking blocks and text blocks
+response = client.messages.create(
+    model="claude-haiku-4-5",
+    max_tokens=16000,
+    thinking={"type": "enabled", "budget_tokens": 10000},
+    messages=[{"role": "user", "content": prompt}],
+)
+
 for block in response.content:
     match block.type:
         case "thinking":
-            print(f"\nThinking summary: {block.thinking}")
+            print(f"Thinking: {block.thinking}\n")
         case "text":
-            print(f"\nResponse: {block.text}")
+            print(f"Answer: {block.text}")
 ```
 
-To turn on manual extended thinking, add a `thinking` object with `type` set to `enabled` and a `budget_tokens` value.
+## Tune the budget
 
-The `budget_tokens` parameter sets a target for how many tokens Claude can use for its internal reasoning process. Larger budgets can improve response quality by allowing more thorough analysis for complex problems.
+Start near 1,024 tokens for short tasks and at 16,000 or more for complex ones, and adjust from your results. A larger budget allows more reasoning, with diminishing returns and more latency. Read `usage.output_tokens_details.thinking_tokens` to see how much Claude used.
 
-## Budget rules and tuning
+## Move to adaptive thinking
 
-`budget_tokens` must satisfy these constraints:
+Remove the budget, set the type to `"adaptive"`, and pick an effort level. [Extended thinking migration](build-with-claude-extended-thinking-migration.md) has the steps and the behavior that changes.
 
-- **Minimum of 1,024 tokens.** The API rejects smaller values.
-- **Less than `max_tokens`.** Thinking tokens count toward the `max_tokens` limit for the turn, so the budget must leave room for the final response. The one exception is [interleaved thinking in manual mode](#interleaved-thinking), where `budget_tokens` can exceed `max_tokens` because the budget spans all thinking blocks within one assistant turn.
-- **No cache pre-warming.** Because `budget_tokens` must be less than `max_tokens`, extended thinking cannot be combined with `max_tokens: 0` ([cache pre-warming](build-with-claude-prompt-caching.md#pre-warming-the-cache)).
+## Considerations
 
-The budget is a target rather than a strict cap. Actual token usage varies with the task, and Claude might stop reasoning well before the budget is exhausted; `max_tokens` remains the hard ceiling on total output.
+- **Caching:** Changing the budget between requests makes cached messages miss. Keep one budget for a conversation.
+- **Tool use:** With extended thinking, forced tool calls return an error, and thinking between tool calls needs a beta. [Extended thinking reference](build-with-claude-extended-thinking-reference.md) has both rules.
+- **Long requests:** For budgets over 32,000 tokens, use [batch processing](build-with-claude-batch-processing.md) to avoid timeouts.
+- **Cache pre-warming:** A request with `max_tokens` set to 0 can’t have a budget, so [cache pre-warming](build-with-claude-prompt-caching.md#pre-warming-the-cache) doesn’t work with extended thinking.
 
-On Claude Opus 4.5, the only extended-thinking-only model that supports [effort](build-with-claude-effort.md), effort shapes the overall response whereas `budget_tokens` sets thinking depth; set both.
+## More on extended thinking
 
-To tune the budget:
+
 
-- Match the starting point to the task. For simple tasks, start near the 1,024-token minimum and increase incrementally to find the optimal range for your use case. For complex tasks, start with a larger budget of 16,000 tokens or more and adjust to your latency and quality needs. Higher budgets allow more comprehensive reasoning, with diminishing returns that depend on the task, and at the cost of increased latency. For critical tasks, test different settings to find the right balance.
-- For thinking budgets above 32k, use [batch processing](build-with-claude-batch-processing.md) to avoid networking issues. Pushing the model to think beyond 32k tokens produces long-running requests that can hit system timeouts and open-connection limits.
+[Migration](build-with-claude-extended-thinking-migration.md)
 
-To track what a budget actually costs you, monitor the `usage.output_tokens_details.thinking_tokens` field in the response, which reports how many of the billed output tokens were internal reasoning. When streaming, this breakdown appears only on the final `message_delta` event.
+Move requests that set `budget_tokens` to adaptive thinking and effort.
 
-When you are ready to move off manual budgets, see [Migrating to adaptive thinking](#migrating-to-adaptive-thinking).
+
 
-## Interleaved thinking in manual mode
+[Troubleshooting](build-with-claude-extended-thinking-troubleshooting.md)
 
-Interleaved thinking lets Claude think between tool calls within a single assistant turn, reasoning about each tool result before determining what to do next. For the concept, the turn structure, and how it behaves on adaptive-thinking models, see [interleaved thinking](build-with-claude-thinking.md#interleaved-thinking) in the thinking overview. This section covers how to enable it when you use manual `type: "enabled"` thinking.
+Fix errors about `budget_tokens` and `"enabled"`, and thinking that’s missing between tool calls.
 
-On Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4, add the `interleaved-thinking-2025-05-14` [beta header](../Endpoints/beta-headers.md) to your request. With Amazon Bedrock’s InvokeModel API, put the beta in the `anthropic_beta` array of the request body instead of in a header.
+## Reference
 
-The 4.6 generation splits in manual mode:
+
 
-- **Claude Sonnet 4.6**: the beta header with manual `type: "enabled"` is still functional but deprecated. Prefer [adaptive thinking](build-with-claude-thinking.md), which interleaves automatically with no header.
-- **Claude Opus 4.6**: manual mode has no interleaved thinking at all. Only its adaptive mode interleaves, so switch to `thinking: {type: "adaptive"}` if you need reasoning between tool calls on this model.
+[Extended thinking reference](build-with-claude-extended-thinking-reference.md)
 
-Two more considerations for interleaved thinking in manual mode:
-
-- `budget_tokens` can exceed `max_tokens` here; the [budget rules](#budget-rules-and-tuning) explain this exception.
-- Interleaved thinking is only supported for [tools used through the Messages API](../Agents-Tools/agents-and-tools-tool-use-overview.md).
-
-How platforms treat the beta header differs. The Claude API, [Claude Platform on AWS](build-with-claude-claude-platform-on-aws.md), and [Claude Models on Google Cloud (Anthropic managed)](build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) accept `interleaved-thinking-2025-05-14` on any model and ignore it where unsupported. Acceptance is not the same as effect: on models that reject `type: "enabled"` (4.7 and later) or lack manual-mode interleaving (Claude Opus 4.6), the header has no manual-mode effect; adaptive thinking interleaves automatically there.
-
-Partner-operated platforms, [Claude Models on Google Cloud (Google managed)](build-with-claude-claude-models-on-google-cloud-google-managed.md) and [Amazon Bedrock (`bedrock-mantle`)](build-with-claude-claude-in-amazon-bedrock.md), accept the header on any model without returning an error, and ignore it on models that don’t support interleaved thinking.
-
-## Turn structure in manual mode
-
-The general turn-structure rules, including the single-turn tool-use loop, mid-turn conflict handling, and toggling thinking between turns, are on [Thinking with tool use](build-with-claude-thinking.md#thinking-with-tool-use).
-
-Manual mode adds one requirement: the final assistant turn of a thinking-enabled request must start with a thinking block ([adaptive thinking](build-with-claude-thinking.md) drops that requirement). Changing the thinking configuration between turns also invalidates prompt caching; see the following section.
-
-## Prompt caching in manual mode
-
-Manual mode adds one rule on top of the mode-neutral caching behavior described in [thinking and prompt caching](build-with-claude-thinking.md#thinking-and-prompt-caching): changing `budget_tokens` between requests invalidates cache breakpoints, just as switching thinking modes does, because the budget value is rendered into the prompt. Message-level breakpoints always miss after a budget change; whether tool and system-prompt breakpoints miss too depends on where the model renders the configuration.
-
-In practice, pick a budget and hold it stable for the life of a cached conversation. Running a multi-turn conversation with message-level caching on Claude Sonnet 4.6 and changing the budget on the third request from 4,000 to 8,000 tokens shows the invalidation directly:
-
-Output
-
-
-
-```
-First request - establishing cache
-First response usage: { cache_creation_input_tokens: 1370, cache_read_input_tokens: 0, input_tokens: 17, output_tokens: 700 }
-
-Second request - same thinking parameters (cache hit expected)
-Second response usage: { cache_creation_input_tokens: 0, cache_read_input_tokens: 1370, input_tokens: 303, output_tokens: 874 }
-
-Third request - different thinking budget (cache miss expected)
-Third response usage: { cache_creation_input_tokens: 1370, cache_read_input_tokens: 0, input_tokens: 747, output_tokens: 619 }
-```
-
-The third request re-creates the cache (`cache_creation_input_tokens=1370`, `cache_read_input_tokens=0`) because the budget changed between requests. For a runnable version of the same experiment in adaptive mode, where the effort level plays the cache role that `budget_tokens` plays here, see [Prompt caching](build-with-claude-thinking-steering-and-cost.md#prompt-caching) on the steering page.
-
-## Shared mechanics
-
-Most thinking behavior is mode neutral and documented once on the [Thinking](build-with-claude-thinking.md) page. These sections apply in manual mode too:
-
-- [Controlling thinking display](build-with-claude-thinking.md#controlling-thinking-display)
-- [Streaming thinking](build-with-claude-thinking.md#streaming-thinking)
-- [Thinking with tool use](build-with-claude-thinking.md#thinking-with-tool-use), including [preserving thinking blocks](build-with-claude-thinking.md#preserving-thinking-blocks)
-- [Thinking and prompt caching](build-with-claude-thinking.md#thinking-and-prompt-caching)
-- [Thinking and the context window](build-with-claude-thinking.md#thinking-and-the-context-window)
-- [Thinking encryption](build-with-claude-thinking.md#thinking-encryption)
-- [Pricing](build-with-claude-thinking-steering-and-cost.md#pricing) (on the [Steering thinking](build-with-claude-thinking-steering-and-cost.md) page)
-
-## Migrating to adaptive thinking
-
-You need to migrate off `type: "enabled"` if:
-
-- You use Claude Opus 4.6 or Claude Sonnet 4.6, where `budget_tokens` is deprecated.
-- You use a model numbered 4.7 or higher, where `type: "enabled"` returns a 400 error. Examples include Claude Opus 5.5, Claude Sonnet 5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Fable 5.1, and Claude Haiku 5.5.
-
-Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 support only extended thinking. On these models, `type: "adaptive"` [returns a 400 error](build-with-claude-thinking-troubleshooting.md#error-thinking-type-adaptive). Keep `budget_tokens` until you move to a model that supports adaptive thinking.
-
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](../../20-Models/about-claude-model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](../../20-Models/about-claude-model-deprecations.md#overview) set their own retirement schedules.
-
-To migrate, remove `budget_tokens`, set `thinking: {type: "adaptive"}`, and control reasoning depth with `output_config: {effort: ...}` instead of a token budget.
-
-```python
-{
-  "model": "claude-sonnet-4-6",
-  "max_tokens": 16000,
-  "thinking": {
-    "type": "enabled",
-    "budget_tokens": 10000
-  }
-}
-```
-
-
-
-becomes:
-
-```python
-{
-  "model": "claude-sonnet-4-6",
-  "max_tokens": 16000,
-  "thinking": {
-    "type": "adaptive"
-  },
-  "output_config": {
-    "effort": "high"
-  }
-}
-```
-
-
-
-`effort: "high"` is the default on Claude Sonnet 4.6, so omitting it here produces identical behavior; it appears only to show where the depth control lives in adaptive mode. Claude Opus 5.5 and Claude Haiku 5.5 default to `"medium"`, and other models that support effort default to `"high"` (see [Effort levels](build-with-claude-effort.md#effort-levels)).
-
-Expect a behavioral difference, not only a syntax change. With a fixed budget, Claude thinks at the start of each assistant turn that you don’t prefill. With adaptive thinking, Claude determines whether and how much to think on each request. At lower [effort](build-with-claude-effort.md) settings, it might skip thinking entirely on easy inputs.
-
-You can also remove the `interleaved-thinking-2025-05-14` beta header after migrating because adaptive thinking interleaves automatically.
-
-If you also change models, thinking block preservation can change. Claude Opus 4.5 and Claude 4.6 and later models keep prior turns’ thinking blocks in context and bill them as input. Claude Sonnet 4.5, Claude Haiku 4.5, and earlier models strip them. See [Thinking block preservation by model](build-with-claude-thinking.md#thinking-block-preservation-by-model).
-
-Switching modes is a thinking-configuration change, so the first request after the switch invalidates cache breakpoints, as described in [Prompt caching in manual mode](#extended-thinking-with-prompt-caching).
-
-For full guidance, see [Thinking](build-with-claude-thinking.md), [Effort](build-with-claude-effort.md), and [Migration guides](../../20-Models/about-claude-models-migration-guide.md).
-
-## Next steps
-
-
-
-[Thinking](build-with-claude-thinking.md)
-
-Learn how thinking works: blocks, display, streaming, and tool use.
-
-[Steering thinking](build-with-claude-thinking-steering-and-cost.md)
-
-Let Claude determine when and how much to think on each request.
-
-
-
-[Thinking in tool and multi-turn workflows](build-with-claude-thinking-tool-workflows.md)
-
-Preserve thinking blocks and manage thinking across tool calls and turns.
+Budget rules, model support, interleaving, turn structure, and caching for extended thinking.
 
 ## Availability
 
-Extended thinking
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Legacy
+Legacy
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- Claude Mythos Preview
-- Claude Opus 4.6 Deprecated
-- Claude Opus 4.5
-- Claude Sonnet 4.6 Deprecated
-- Claude Haiku 4.5
+- Claude Mythos Preview
+- Claude Opus 4.6Deprecated
+- Claude Opus 4.5
+- Claude Sonnet 4.6Deprecated
+- Claude Haiku 4.5
 
 Amazon Bedrock
 
 Status  
-Legacy
+Legacy
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Model  
-- Claude Haiku 4.5
+- Claude Haiku 4.5
 
 Amazon Bedrock (bedrock-runtime)
 
 Status  
-Legacy
+Legacy
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- Claude Opus 4.6 Deprecated
-- Claude Opus 4.5
-- Claude Sonnet 4.6 Deprecated
-- Claude Haiku 4.5
+- Claude Opus 4.6Deprecated
+- Claude Opus 4.5
+- Claude Sonnet 4.6Deprecated
+- Claude Haiku 4.5
 
 Claude Platform on AWS
 
 Status  
-Legacy
+Legacy
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- Claude Opus 4.6 Deprecated
-- Claude Opus 4.5
-- Claude Sonnet 4.6 Deprecated
-- Claude Haiku 4.5
+- Claude Opus 4.6Deprecated
+- Claude Opus 4.5
+- Claude Sonnet 4.6Deprecated
+- Claude Haiku 4.5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Legacy
+Legacy
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- Claude Opus 4.6 Deprecated
-- Claude Opus 4.5
-- Claude Sonnet 4.6 Deprecated
-- Claude Haiku 4.5
+- Claude Opus 4.6Deprecated
+- Claude Opus 4.5
+- Claude Sonnet 4.6Deprecated
+- Claude Haiku 4.5
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Legacy
+Legacy
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- Claude Opus 4.6 Deprecated
-- Claude Opus 4.5
-- Claude Sonnet 4.6 Deprecated
-- Claude Haiku 4.5
+- Claude Opus 4.6Deprecated
+- Claude Opus 4.5
+- Claude Sonnet 4.6Deprecated
+- Claude Haiku 4.5
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Legacy
+Legacy
 
 API  
-- Messages API
+- Messages API
 
 Model  
-- Claude Haiku 4.5
+- Claude Haiku 4.5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Legacy
+Legacy
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- Claude Opus 4.6 Deprecated
-- Claude Opus 4.5
-- Claude Sonnet 4.6 Deprecated
-- Claude Haiku 4.5
+- Claude Opus 4.6Deprecated
+- Claude Opus 4.5
+- Claude Sonnet 4.6Deprecated
+- Claude Haiku 4.5
+
+[PreviousInterleaved thinking](build-with-claude-thinking-interleaved.md)[NextTurn off thinking](build-with-claude-thinking-turn-off.md)

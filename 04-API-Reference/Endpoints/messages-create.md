@@ -2,34 +2,35 @@
 title: "Create a Message - Claude API Reference"
 source_url: "https://platform.claude.com/docs/en/api/messages/create"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:30:34Z"
+fetched_at: "2026-12-22T06:27:54Z"
 tags: ["api"]
 ---
 
-Claude PlatformAmazon BedrockClaude Platform
-
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
-
-
-
-A beta version of this method exists and may have additional functionality. [View the beta version](http-beta-messages-create.md).
-
-1.  [API reference](http.md)
-2.  [Messages](https://platform.claude.com/docs/en/api/http/messages)
+2.  [Messages API](https://platform.claude.com/docs/en/api/http/messages)
 
 # Create a Message
 
-Copy page
-
-
-
-API version 2026-10-21
-
-Claude PlatformAmazon BedrockClaude Platform
-
-cURLCLITypeScriptPythonJavaGoRubyC#PHPcURL
+Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.
 
 POST/v1/messages
+
+Cloud platform
+
+Cloud platform: Claude Platform
+
+API version
+
+API version: Latest
+
+Stability
+
+Stability: Stable
+
+Streaming
+
+Language
+
+Language: cURL
 
 Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation.
 
@@ -203,128 +204,6 @@ The model that will complete your prompt.
 See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
 
 One of the following:
-
-"claude-fable-5-2"
-
-
-
-Built for the most ambitious work in coding, enterprise workflows, and the sciences
-
-"claude-mythos-5-2"
-
-
-
-Built for the most demanding cybersecurity and life sciences research, available through verification programs
-
-"claude-haiku-5-5"
-
-
-
-Fastest model for high-volume, real-time tasks
-
-"claude-sonnet-5-5"
-
-
-
-Efficient model for coding and agents
-
-"claude-fable-5-1"
-
-
-
-Frontier intelligence for ambitious tasks across coding, scientific discovery, and enterprise workflows
-
-"claude-opus-5-5"
-
-
-
-Powerful intelligence for coding, knowledge work, and long-running agents
-
-"claude-mythos-5-1"
-
-
-
-Our most capable model for cybersecurity and biology research, available through trusted access programs
-
-"claude-sonnet-5"
-
-
-
-Efficient model for coding and agents
-
-"claude-fable-5"
-
-
-
-Next generation of intelligence for the hardest knowledge work and coding problems
-
-"claude-mythos-5"
-
-
-
-Most capable model for cybersecurity and biology research
-
-"claude-opus-5"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-8"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-7"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-opus-4-6"
-
-
-
-Powerful intelligence for long-running agents and coding
-
-"claude-sonnet-4-6"
-
-
-
-Best combination of speed and intelligence
-
-"claude-haiku-4-5"
-
-
-
-"claude-haiku-4-5-20251001"
-
-
-
-
-
-"claude-opus-4-5"⁠Deprecated
-
-
-
-Powerful intelligence for long-running agents and coding
-
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
-
-
-
-"claude-opus-4-5-20251101"⁠Deprecated
-
-
-
-Powerful intelligence for long-running agents and coding
-
-Will reach end-of-life on January 22, 2027. Please migrate to claude-opus-5-5. Visit <https://docs.anthropic.com/en/docs/resources/model-deprecations> for more information.
-
-string
-
-
 
 
 
@@ -1513,6 +1392,18 @@ See [models](https://docs.anthropic.com/en/docs/models-overview) for additional 
 
 One of the following:
 
+"claude-opus-5-6"
+
+
+
+Powerful intelligence for coding, knowledge work, and long-running agents
+
+"claude-sonnet-5-6"
+
+
+
+Efficient model for coding and agents
+
 "claude-fable-5-2"
 
 
@@ -1693,7 +1584,7 @@ The request could enable biological harm, such as dangerous lab methods. Benefic
 
 
 
-The request could assist the development of competing AI models, which is restricted under [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms). Benign machine learning work can also trigger this category.
+The request may involve work that could speed up frontier AI development. Adjacent AI research work can also trigger this category.
 
 "reasoning_extraction"
 
@@ -1729,19 +1620,20 @@ stop_reason: [StopReason](https://platform.claude.com/docs/en/api/http/messages#
 
 
 
-The reason that we stopped.
+The reason the response stopped.
 
-This may be one the following values:
+Possible values:
 
-- `"end_turn"`: the model reached a natural stopping point
-- `"max_tokens"`: we exceeded the requested `max_tokens` or the model's maximum
-- `"stop_sequence"`: one of your provided custom `stop_sequences` was generated
-- `"tool_use"`: the model invoked one or more tools
-- `"pause_turn"`: we paused a long-running turn. You may provide the response back as-is in a subsequent request to let the model continue.
-- `"refusal"`: when streaming classifiers intervene to handle potential policy violations
-- `"model_context_window_exceeded"`: we exceeded the model's context window
+- `"end_turn"`: The model reached a natural stopping point.
+- `"max_tokens"`: The response reached your `max_tokens` limit or the model's maximum.
+- `"stop_sequence"`: The model generated one of your `stop_sequences`.
+- `"tool_use"`: The model called one or more tools.
+- `"pause_turn"`: The API paused a long-running turn. To continue, send the response back as-is in another request.
+- `"refusal"`: Streaming classifiers intervened to handle a possible policy violation.
+- `"model_context_window_exceeded"`: The model reached its context window limit.
+- `"schema_enforcement_failed"`: The model's output didn't match the schema of your output format or strict tool. Discard the response, and don't run its tool calls.
 
-In non-streaming mode this value is always non-null. In streaming mode, it is null in the `message_start` event and non-null otherwise.
+This value is null only in the `message_start` event of a streaming response.
 
 One of the following:
 
@@ -1773,6 +1665,10 @@ One of the following:
 
 
 
+"schema_enforcement_failed"
+
+
+
 
 
 stop_sequence: string or null
@@ -1799,21 +1695,11 @@ For example, `output_tokens` will be non-zero, even for an empty string response
 
 Total input tokens in a request is the summation of `input_tokens`, `cache_creation_input_tokens`, and `cache_read_input_tokens`.
 
-
-
-RawMessageStreamEvent = [RawMessageStartEvent](https://platform.claude.com/docs/en/api/http/messages#raw_message_start_event) or [RawMessageDeltaEvent](https://platform.claude.com/docs/en/api/http/messages#raw_message_delta_event) or [RawMessageStopEvent](https://platform.claude.com/docs/en/api/http/messages#raw_message_stop_event) or 3 more
-
-
-
-One of the following:
-
 ##### Errors
 
 Any method can also return the general [HTTP errors](errors.md).
 
 Each code below is the value of `error.details.error_code` in the response body.
-
-On a streaming call, the errors listed below apply when the API rejects the request before the stream starts. Once the stream has started, the response status is already 200, so a later error comes through the stream, with no status of its own. To identify it, use `error.details.error_code` if the error has one, and `error.type` if not.
 
 
 
@@ -1854,6 +1740,14 @@ HTTP status 400error_code: "cmek_key_network_blocked"
 
 
 The key management service's network access controls blocked the request to the workspace's customer-managed encryption key. The key itself may be healthy.
+
+
+
+HTTP status 400error_code: "cmek_not_approved"
+
+
+
+Anthropic has not approved customer-managed encryption keys for the organization, project or user profile this request applies to, or has paused or withdrawn its approval. If you did not expect this, contact Anthropic.
 
 
 
@@ -2073,6 +1967,14 @@ The organization can only send requests that are billed to a customer through Li
 
 
 
+HTTP status 403error_code: "organization_media_urls_disabled"
+
+
+
+An admin of the organization has turned off URL sources in the Console, so the request cannot give an image or document by URL.
+
+
+
 HTTP status 403error_code: "user_profile_billing_not_authorized"
 
 
@@ -2134,6 +2036,14 @@ HTTP status 429error_code: "ramp_limit_exceeded"
 
 
 The request would exceed a ramp limit, which caps how fast usage can grow. Retry after the time in the `retry-after` header.
+
+
+
+HTTP status 429error_code: "schema_compilation_rate_limit_exceeded"
+
+
+
+The request's JSON schemas can't be compiled now, usually because the organization reached its schema compilation limit. Retry after the time in the `retry-after` header.
 
 
 
@@ -2273,6 +2183,11 @@ Response 200
 }
 ```
 
+- [Headers](#section-headers)
+- [Body](#section-body)
+- [Returns](#section-returns)
+- [Errors](#section-errors)
+
 ##### Response examples
 
 Response 200
@@ -2318,3 +2233,22 @@ Response 200
     },
     "cache_creation_input_tokens": 2051,
     "cache_read_input_tokens": 2051,
+    "inference_geo": "global",
+    "input_tokens": 2095,
+    "output_tokens": 503,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 2,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
+```
+
+Create a Message
+
+[PreviousMessages API](https://platform.claude.com/docs/en/api/http/messages)[NextCount tokens in a Message](https://platform.claude.com/docs/en/api/http/messages/count_tokens)

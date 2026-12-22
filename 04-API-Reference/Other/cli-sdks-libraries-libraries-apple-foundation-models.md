@@ -2,30 +2,37 @@
 title: "Apple Foundation Models - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/apple-foundation-models"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:33Z"
+fetched_at: "2026-12-22T06:27:09Z"
 tags: ["api", "authentication"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # Apple Foundation Models
-
-Copy page
-
-
 
 Use Claude on Apple platforms through the Foundation Models framework with the Claude for Foundation Models Swift package.
 
-Copy page
+App.swiftSwift package
 
-
+import FoundationModels
 
-Apple Foundation Models
+let session =
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
+LanguageModelSession(…)
+
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All models
+
+Platforms  
+- Claude API
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 [Claude for Foundation Models](https://github.com/anthropics/ClaudeForFoundationModels) is a Swift package that makes Claude available as a server-side language model in Apple’s [Foundation Models](https://developer.apple.com/documentation/foundationmodels) framework. The package conforms Claude to the framework’s `LanguageModel` protocol, so you drive it with the same `LanguageModelSession` API you use for Apple’s on-device model: `respond(to:)`, streaming, guided generation, and tool calling all work the same way.
 
@@ -324,19 +331,18 @@ The package is licensed under Apache 2.0. Bug reports are welcome through GitHub
 
 ## Availability
 
-Apple Foundation Models
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousRust (beta)](cli-sdks-libraries-sdks-rust.md)[NextOpenAI SDK compatibility](cli-sdks-libraries-libraries-openai-sdk.md)

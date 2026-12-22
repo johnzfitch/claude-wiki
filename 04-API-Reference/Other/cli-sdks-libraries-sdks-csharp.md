@@ -2,21 +2,15 @@
 title: "C# SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/csharp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:34Z"
+fetched_at: "2026-12-22T06:27:09Z"
 tags: ["api", "cli", "sdk"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # C# SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic C# SDK for .NET applications with IChatClient integration
-
-Copy page
-
-
 
 The Anthropic C# SDK provides convenient access to the Claude API from applications written in C#.
 
@@ -55,7 +49,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
 };
 
 var message = await client.Messages.Create(parameters);
@@ -155,7 +149,7 @@ MessageCreateParams parameters = new()
 {
     MaxTokens = 1024,
     Messages = [new UserMessageParam { Content = "Hello, Claude" }],
-    Model = Model.ClaudeOpus5_5,
+    Model = Model.ClaudeOpus5_6,
 };
 
 await foreach (var message in client.Messages.CreateStreaming(parameters))
@@ -336,7 +330,7 @@ using ModelContextProtocol.Client;
 // Configured using the ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, and ANTHROPIC_BASE_URL environment variables
 AnthropicClient client = new();
 
-IChatClient chatClient = client.AsIChatClient("claude-opus-5-5")
+IChatClient chatClient = client.AsIChatClient("claude-opus-5-6")
     .AsBuilder()
     .UseFunctionInvocation()
     .Build();
@@ -494,3 +488,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 - [NuGet package](https://www.nuget.org/packages/Anthropic)
 - [C# API Reference](https://platform.claude.com/docs/en/api/csharp)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)
+
+[PreviousTypeScript](cli-sdks-libraries-sdks-typescript.md)[NextGo](cli-sdks-libraries-sdks-go.md)

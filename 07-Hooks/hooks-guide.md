@@ -2,8 +2,8 @@
 title: "Automate actions with hooks - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks-guide"
 category: "07-Hooks"
-fetched_at: "2026-12-17T06:20:21Z"
-last_modified: "Thu, 17 Dec 2026 05:36:33 GMT"
+fetched_at: "2026-12-22T06:27:27Z"
+last_modified: "Tue, 22 Dec 2026 06:12:07 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting"]
 ---
 
@@ -462,11 +462,11 @@ Skip the approval dialog for tool calls you always allow. This example auto-appr
 }
 ```
 
-When the hook approves, Claude Code exits plan mode and restores whatever permission mode was active before you entered plan mode. The transcript shows “Allowed by PermissionRequest hook” where the dialog would have appeared. The hook path always keeps the current conversation: it can’t clear context and start a fresh implementation session the way the dialog can. To set a specific permission mode instead, your hook’s output can include an `updatedPermissions` array with a `setMode` entry. The `mode` value is any permission mode like `default`, `acceptEdits`, or `bypassPermissions`, and `destination: "session"` applies it for the current session only.
+When the hook approves, Claude Code exits plan mode and restores whatever permission mode was active before you entered plan mode. The transcript shows “Allowed by PermissionRequest hook” where the dialog would have appeared. The hook path always keeps the current conversation: it can’t clear context and start a fresh implementation session the way the dialog can. To set a specific permission mode instead, return a [`setMode` entry](hooks.md#when-a-setmode-entry-is-ignored) in the `updatedPermissions` array of your hook’s output. Set `destination: "session"` on the entry to apply the mode without saving it to a settings file.
 
 `bypassPermissions` only applies if you started the session with bypass mode already available: `--dangerously-skip-permissions`, `--permission-mode bypassPermissions`, `--allow-dangerously-skip-permissions`, or `permissions.defaultMode: "bypassPermissions"` in [user, `--settings`, or managed settings](../02-Claude-Code-CLI/settings-reference.md#permissions-defaultmode). It doesn’t apply if bypass mode is disabled by [`permissions.disableBypassPermissionsMode`](../02-Claude-Code-CLI/permissions.md#managed-settings), or if you started the session in [restricted mode](../02-Claude-Code-CLI/cli-reference.md#cli-flags).Claude Code never saves it as `defaultMode`.
 
-To switch the session to `acceptEdits`, replace the `command` line in that hook with this one:
+To switch a terminal session to `acceptEdits`, replace the `command` line in that hook with this one:
 
 ```python
 "command": "jq -c '{hookSpecificOutput: {hookEventName: \"PermissionRequest\", decision: {behavior: \"allow\", updatedInput: .tool_input, updatedPermissions: [{type: \"setMode\", mode: \"acceptEdits\", destination: \"session\"}]}}}'"
@@ -865,7 +865,7 @@ When verification requires inspecting files or running commands, use `type: "age
         "hooks": [
           {
             "type": "agent",
-            "prompt": "Verify that all unit tests pass. Run the test suite and check the results. $ARGUMENTS",
+            "prompt": "Verify that all unit tests pass. Run `npm test` and check the results. $ARGUMENTS",
             "timeout": 120
           }
         ]

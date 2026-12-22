@@ -2,21 +2,13 @@
 title: "Claude API skill - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:58Z"
+fetched_at: "2026-12-22T06:27:45Z"
 tags: ["agents", "api"]
 ---
 
 # Claude API skill
 
-Copy page
-
-
-
 An open-source Agent Skill that provides Claude with up-to-date API reference material, SDK documentation, and best practices for building applications with the Claude API and Claude Managed Agents.
-
-Copy page
-
-
 
 The `claude-api` skill is an open-source [Agent Skill](agents-and-tools-agent-skills-overview.md) that provides Claude with detailed, up-to-date reference material for building applications on two Anthropic surfaces:
 
@@ -25,7 +17,7 @@ The `claude-api` skill is an open-source [Agent Skill](agents-and-tools-agent-sk
 
 It covers eight programming languages for both the Messages API and Managed Agents: Python, TypeScript, C#, Go, Java, PHP, Ruby, and cURL.
 
-The skill comes bundled with [Claude Code](../../02-Claude-Code-CLI/code-home.md) and is also available in the open-source [Anthropic skills repository](https://github.com/anthropics/skills), where you can install it in any environment that supports Agent Skills.
+The skill comes bundled with [Claude Code](../../01-Getting-Started/overview.md) and is also available in the open-source [Anthropic skills repository](https://github.com/anthropics/skills), where you can install it in any environment that supports Agent Skills.
 
 The skill uses [progressive disclosure](agents-and-tools-agent-skills-overview.md#how-skills-work) to keep context efficient: Claude loads only the documentation relevant to your project’s language, surface (Messages API or Managed Agents), and the specific task at hand (tool use, streaming, batches, and so on), rather than loading everything at once.
 
@@ -40,7 +32,7 @@ When triggered, the skill equips Claude with:
 - **Streaming patterns:** Implementation details for building chat UIs and handling incremental display
 - **Batch processing:** Offline batch processing at 50 percent cost
 - **Prompt caching:** Prefix-stability design, breakpoint placement, and silent-invalidator audit
-- **Model migration:** Step-by-step guidance for migrating to newer Claude models (including the breaking changes and behavior shifts on [Claude Opus 5.5](../../20-Models/models-opus-5-5-migration-guide.md#migrating-from-claude-opus-5), [Claude Sonnet 5.5](../../20-Models/models-sonnet-5-5-migration-guide.md#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](../../20-Models/models-haiku-5-5-migration-guide.md), and [Claude Fable 5.2](../../20-Models/models-fable-5-2-migration-guide.md))
+- **Model migration:** Step-by-step guidance for [migrating to a newer Claude model](#migrating-to-a-newer-claude-model), including breaking changes and behavior shifts, available through the `/claude-api migrate` subcommand
 - **Preserved thinking migration:** Finding, measuring, and fixing the history edits that invalidate `thinking` blocks, available through the `/claude-api preserved-thinking-migration` subcommand
 - **User profile setup:** Changing your code to [create user profiles and attribute requests](../Other/manage-claude-user-profiles-attribute-requests.md) for the end customers who use Claude through your product, available through the `/claude-api user-profiles` subcommand of the skill bundled with the latest version of Claude Code
 - **Customer ZDR eligibility:** Writing code to [check which end customers are eligible](../Other/manage-claude-user-profiles-check-eligibility.md) for zero data retention (ZDR), available through the `/claude-api customer-zdr-eligibility` subcommand
@@ -92,11 +84,9 @@ If your project uses multiple languages, Claude asks which one applies. For unsu
 
 ### In Claude Code (bundled)
 
-The skill ships with [Claude Code](../../02-Claude-Code-CLI/code-home.md) and requires no installation. When you ask Claude to help build something with the Claude API, or when your project already imports an Anthropic SDK, the skill activates automatically.
+The skill ships with [Claude Code](../../01-Getting-Started/overview.md) and requires no installation. When you ask Claude to help build something with the Claude API, or when your project already imports an Anthropic SDK, the skill activates automatically.
 
 You can also invoke it directly:
-
-Use this skill in Claude Code
 
 /claude-api
 
@@ -118,8 +108,6 @@ npx skills add https://github.com/anthropics/skills --skill claude-api
 
 Or ask Claude Code to install it as a [Claude Code plugin](../../08-Plugins-Skills/plugins.md):
 
-Let Claude Code install this for you
-
 Install the claude-api plugin from the anthropics/skills plugin marketplace
 
 claude.ai/codeWeb
@@ -137,9 +125,7 @@ Install the claude-api plugin from the anthropics/skills plugin marketplace
 
 ## Migrating to a newer Claude model
 
-The Claude API skill can perform Claude model migrations across a code base. Invoke it directly with the `migrate` subcommand:
-
-Let Claude Code migrate your code for you
+To migrate a codebase to a newer Claude model, run the skill’s `migrate` subcommand:
 
 /claude-api migrate this project to the latest Claude Opus model
 
@@ -147,9 +133,7 @@ Let Claude Code migrate your code for you
 
 
 
-You can also pass a specific scope up front to skip the scope-confirmation question:
-
-Let Claude Code migrate your code for you
+To migrate part of a project, name the scope in your prompt:
 
 /claude-api migrate everything under src/ to the latest Claude Opus model
 
@@ -157,17 +141,17 @@ Let Claude Code migrate your code for you
 
 
 
-Let Claude Code migrate your code for you
-
 /claude-api migrate apps/api.py and apps/worker.py to the latest Claude Opus model
 
 claude.ai/codeWeb
 
 
 
-When the scope is ambiguous (for example, a bare `/claude-api migrate to claude-opus-5-5`), the skill asks you to choose among the entire working directory, a specific subdirectory, or an explicit file list before editing any files. This applies to both Messages API and Managed Agents callers.
+If the scope is unclear, such as when you name only the target model, the skill asks before it edits. Choose the entire working directory, a subdirectory, or a list of files. The question is the same for Messages API and Managed Agents code.
 
-The skill handles:
+As it edits, the skill explains what it changes and why. It finishes with a checklist of what to verify yourself, typically integration tests, prompts that control length, and new cost and rate limit baselines.
+
+A migration covers:
 
 - **Model ID swaps**, including typed SDK constants (`Model.CLAUDE_OPUS_4_8` → `Model.CLAUDE_OPUS_5_5`) across all supported languages, and classifying each file as a caller, a model definer, or an opaque string reference before editing
 - **Cloud platform detection**, preserving platform-specific model ID formats (for example, the `anthropic.` prefix on Amazon Bedrock) and skipping changes for features that are unavailable on partner-operated platforms
@@ -177,23 +161,17 @@ The skill handles:
 - **Effort calibration**, recommending an `output_config.effort` starting point for the target model (for example, the default `high` on Claude Opus 5, and `xhigh` for coding and agentic use cases on Claude Opus 4.8 and Claude Opus 4.7)
 - **Prompt-behavior tuning**, flagging length-control, tool-triggering, subagent, and instruction-following prompts that might behave differently on the target model
 - **Silent default handling**, opting back into thinking summarization (`thinking.display: "summarized"`) when reasoning is surfaced to users on Claude Opus 4.8 and Claude Opus 4.7
-- **Refusal fallback configuration**, in three parts:
-  - Adding `stop_reason: "refusal"` handling before reading response content.
-  - Updating fallback code written against earlier preview shapes.
-  - Setting up a [fallback retry path](../Guides/build-with-claude-refusals-and-fallback.md) for six target models. They are Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Sonnet 5.5. The path uses one of these:
-    - [Server-side fallback](../Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback): the `fallbacks` parameter, typically in its `"default"` mode.
-    - [Client-side fallback with the SDK middleware](../Guides/build-with-claude-refusals-and-fallback.md#client-side-fallback).
-    - A retry that redeems a [fallback credit](../Guides/build-with-claude-fallback-credit.md).
+- **Refusal handling**, adding a check for `stop_reason: "refusal"` before reading response content, and updating fallback code written against earlier preview shapes
+- **Fallback setup**, adding code that retries refused requests with [server-side fallback](../Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) (typically `fallbacks: "default"`), the [SDK middleware](../Guides/build-with-claude-refusals-and-fallback-client-side-fallback.md), or a [fallback credit](../Guides/build-with-claude-fallback-credit.md), for these target models:
+  - Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
+  - Claude Opus 5.6, Claude Opus 5.5, and Claude Opus 5
+  - Claude Sonnet 5.6 and Claude Sonnet 5.5
 
-As it edits, the skill explains each change and its motivation inline. On completion, it produces a checklist of items that require manual verification (typically integration tests, length-control prompt tuning, and cost/rate-limit re-baselining).
-
-For the full list of model-specific changes the skill applies, see [Migrating to Claude Opus 5.5 from Claude Opus 5](../../20-Models/models-opus-5-5-migration-guide.md#migrating-from-claude-opus-5), [Migrating to Claude Opus 5.5 from Claude Opus 4.8](../../20-Models/models-opus-5-5-migration-guide.md#migrating-from-claude-opus-4-8), [Migrating to Claude Sonnet 5.5 from Claude Sonnet 5](../../20-Models/models-sonnet-5-5-migration-guide.md#migrating-from-claude-sonnet-5), [Claude Haiku 5.5 migration guide](../../20-Models/models-haiku-5-5-migration-guide.md), and [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](../../20-Models/models-fable-5-2-migration-guide.md).
+For the full list of changes that each of the latest models needs, see [Migration guides](../../20-Models/about-claude-models-migration-guide.md).
 
 ## Checking an integration for preserved thinking
 
 [Preserved thinking](../Guides/build-with-claude-preserved-thinking.md) keeps a `thinking` block valid only while the `system` prompt, `tools`, and messages before it stay unchanged. To find and fix the places where your code edits that history, open the repository that builds your requests and invoke the `preserved-thinking-migration` subcommand:
-
-Let Claude Code check your code for you
 
 /claude-api preserved-thinking-migration
 
@@ -217,8 +195,6 @@ The test requests and replays are real Messages API requests, billed at the mode
 
 To scaffold a new Managed Agent, invoke the `managed-agents-onboard` subcommand:
 
-Let Claude Code set up your agent for you
-
 /claude-api managed-agents-onboard
 
 claude.ai/codeWeb
@@ -232,8 +208,6 @@ Managed Agents requires the `managed-agents-2026-04-01` beta header, which the S
 ## Checking a Managed Agents deployment
 
 To compare an agent’s settings with the guide [Secure your Managed Agents deployment](../Other/managed-agents-secure-deployment.md), invoke the `managed-agents-secure` subcommand of the skill bundled with Claude Code:
-
-Let Claude Code check your agent against the security guide
 
 /claude-api managed-agents-secure
 
@@ -251,8 +225,6 @@ Here are examples of tasks the skill helps Claude handle:
 
 **Building a chat application:**
 
-Let Claude Code build this for you
-
 Build a streaming chat UI with the Claude API in TypeScript
 
 claude.ai/codeWeb
@@ -261,8 +233,6 @@ Build a streaming chat UI with the Claude API in TypeScript
 
 **Migrating an existing project:**
 
-Let Claude Code migrate your code for you
-
 /claude-api migrate this code base to the latest Claude Opus model and re-tune effort
 
 claude.ai/codeWeb
@@ -270,8 +240,6 @@ Let Claude Code migrate your code for you
 
 
 **Onboarding a new Managed Agent:**
-
-Let Claude Code set up your agent for you
 
 /claude-api managed-agents-onboard
 
@@ -298,3 +266,5 @@ Browse the official Anthropic SDKs for all supported languages
 [Skills repository](https://github.com/anthropics/skills)
 
 Explore the public Anthropic skills repository on GitHub
+
+[PreviousHow the provider behaves](../Other/cli-sdks-libraries-sdks-terraform-behavior.md)[NextPrompt engineering guides](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md)

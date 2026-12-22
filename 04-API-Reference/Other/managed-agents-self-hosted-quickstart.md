@@ -2,21 +2,16 @@
 title: "Get started with self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:47Z"
+fetched_at: "2026-12-22T06:28:57Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Get started with self-hosted Claude Managed Agents
 
-Copy page
-
-
-
 Start self-hosted Claude Managed Agents on one machine with Docker Compose and run a first session in a sandbox container.
-
-Copy page
-
-
 
 
 
@@ -30,8 +25,6 @@ The Compose stack is for development, not for production. It serves plain HTTP, 
 
 For production, Anthropic recommends the release’s two Helm charts. See [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md).
 
-Let Claude Code run this quickstart for you
-
 Set up self-hosted Claude Managed Agents on this machine by following this page⁠. I've already downloaded the release archive.
 
 claude.ai/codeWeb
@@ -41,7 +34,7 @@ Set up self-hosted Claude Managed Agents on this machine by following this page�
 ## Prerequisites
 
 - **The release archive:** To request access to the download, contact your Anthropic account team. If your organization already has access, follow the note at the top of this page.
-- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](spending-cost.md).
+- **A Claude API key:** The server uses it for model calls. Create one in the [Claude Console](platform-claude-com-playground.md).
 - **Docker:** The [latest version of Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin (`docker compose`, not the older `docker-compose`).
 - **A host with at least two CPUs:** x86-64 or Arm. On a smaller host, set `CMA_SANDBOX_CPUS` to its CPU count when you create `.env`.
 - **Network access on first start:** The first build pulls from Docker Hub, the Alpine package repositories, and GitHub releases.
@@ -67,17 +60,16 @@ Set up self-hosted Claude Managed Agents on this machine by following this page�
 
     ### Create the .env file
 
-    Compose reads the stack’s secrets from a `.env` file beside `docker-compose.yml`. Create the file:
+    Compose reads the stack’s secrets from a `.env` file beside `docker-compose.yml`. If you have one from an earlier run, keep it and skip this command. Otherwise, create the file:
 
     ``` shiki
-    cat > .env <<EOF
+    (umask 077; set -C; cat > .env) <<EOF
     CMA_PG_USER=cma_server
     CMA_PG_PASSWORD=$(openssl rand -hex 32)
     ANTHROPIC_API_KEY=sk-ant-...
     CMA_SERVER__API_KEY=$(openssl rand -hex 32)
     CMA_STORE__CREDENTIALS_ENCRYPTION_KEY=$(openssl rand -base64 32)
     EOF
-    chmod 600 .env
     ```
 
     
@@ -151,7 +143,7 @@ Create an agent and chat with it from your terminal with the `ant` CLI.
     ``` shiki
     ---
     name: Quickstart agent
-    model: claude-opus-5-5
+    model: claude-opus-5-6
     tools:
       - type: agent_toolset_20260401
     ---
@@ -259,17 +251,32 @@ docker compose down --remove-orphans
 
 
 
-The command deletes the containers and keeps the database. To also delete the database, with every agent, session, and session history in it, run `docker compose down --remove-orphans -v`.
+The command deletes the containers. It keeps the database and the [volumes that hold your sessions’ files](managed-agents-self-hosted-sandbox-files.md#how-long-files-last).
+
+### Delete the data
+
+
+
+If you set your own Compose project name, export it as `COMPOSE_PROJECT_NAME`. In the second of the following commands, also replace `cma-server` after `project=` with that name. Otherwise, the commands can delete another stack’s data.
+
+To permanently erase your agents, sessions, and their files, delete the database and then the session volumes:
+
+```python
+docker compose down --remove-orphans -v
+docker volume rm $(docker volume ls -q --filter label=cma-server.project=cma-server)
+```
+
+
 
 ## Troubleshooting
 
-- **`docker compose up` stops with `required variable CMA_PG_USER is missing a value`:** On a new install, add the line `CMA_PG_USER=cma_server` to `.env`, and run `docker compose up --build -d` again. To upgrade a stack, don’t add the line. See [If the upgrade fails](managed-agents-self-hosted-upgrade.md#if-the-upgrade-fails).
+- **`docker compose up` stops with `required variable CMA_PG_USER is missing a value`:** On a new install, add the line `CMA_PG_USER=cma_server` to `.env`, and run `docker compose up --build -d` again. To upgrade a stack, don’t add the line. Instead, follow the [upgrade fix for a missing `CMA_PG_USER`](managed-agents-self-hosted-troubleshooting.md#missing-pg-user).
 - **Your archive has no `compose` directory:** The archive holds an earlier release, and this page’s commands don’t match it. Ask your Anthropic account team for the current release. To move a running deployment to the current release, see [Upgrade self-hosted Claude Managed Agents](managed-agents-self-hosted-upgrade.md).
 - **The server never comes up:** Run `docker compose logs migrate`. The one-time `migrate` container creates the database tables. It must exit with status `0` before the server starts.
 - **The readiness check stays `degraded`, or every turn fails:** If you ran `docker compose up` in a terminal where `ANTHROPIC_BASE_URL` is `http://127.0.0.1:8400`, the server calls itself instead of the Claude API. Run `docker compose up -d` again in the first terminal, where the variable isn’t set. Otherwise, the server log shows what failed. To read it, run `docker compose logs -f cma-server` again.
 - **The readiness check answers `not_ready`:** In the answer, find the check with the state `failed`:
   - **`upstream`:** The Claude API rejected your Claude API key. Correct `ANTHROPIC_API_KEY` in `.env`, then run `docker compose up -d` again in the first terminal. If your shell also sets `ANTHROPIC_API_KEY`, Compose uses the shell’s value, so run `unset ANTHROPIC_API_KEY` first.
-  - **`database`:** Either the database rejected the server’s login, for example because of a wrong password, or an open connection to the database broke. To see which, run `docker compose logs -f cma-server` again.
+  - **`database`:** Either the database rejected the server’s login, for example because of a wrong password, or an open connection to the database broke. To see which, run `docker compose logs -f cma-server` again. If the log shows neither, check that the server can reach the database.
 - **The agent replies but its tool call never finishes:** No worker is polling the environment. Check the workers’ log with `docker compose logs sandbox`. A worker that can’t reach the Docker daemon’s socket exits with a message that names `CMA_DOCKER_SOCKET`. Set that variable in `.env` to your daemon’s socket path, then run `docker compose up -d` again in the first terminal.
 - **The workers are running, but a tool call still never finishes:** The stack starts 10 workers, and each one runs one session’s container at a time. A session takes a free worker when you create it, and a session that never gets a message keeps its worker for up to an hour. With all 10 taken, any other session’s tool calls wait for a worker. If the `docker ps` command in the “Find the sandbox container” step lists 10 containers, archive the sessions that you don’t use:
   1.  In the first terminal, run `docker ps --filter label=cma-server.sandbox --format '{{.Label "cma-server.session"}}'`. It prints the ID of the session behind each container. The session that waits has no container yet, so it isn’t in the list.
@@ -291,3 +298,5 @@ Check which features behave differently or aren’t available.
 [Console on your server](managed-agents-self-hosted-console.md)
 
 Set up sign-in, and create agents and run sessions in a browser.
+
+[PreviousSelf-hosted Managed Agents](managed-agents-self-hosted.md)[NextCall the API](managed-agents-self-hosted-call-the-api.md)

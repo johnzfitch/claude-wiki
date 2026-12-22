@@ -26,7 +26,7 @@
 - [Manage multiple agents with agent view - Claude Code Docs](agent-view.md) — Dispatch and manage many Claude Code sessions from one screen. Agent view shows what every session is doing and which ones need your input.
 - [Multi-Document Agents](claude-cookbooks-third-party-llamaindex-multi-document-agents.md) — In this notebook we will look into Building RAG when you have a large
 - [Observability Agent Architecture](claude-cookbooks-claude-agent-sdk-observability-agent-architecture-diagram.md)
-- [Orchestrate teams of Claude Code sessions - Claude Code Docs](agent-teams.md) — Coordinate multiple Claude Code instances working together as a team, with shared tasks, inter-agent messaging, and centralized management.
+- [Orchestrate teams of Claude Code sessions - Claude Code Docs](agent-teams.md) — Coordinate multiple Claude Code instances working together as a team, with inter-agent messaging and centralized management.
 - [Orchestrator-Workers Workflow](claude-cookbooks-patterns-agents-orchestrator-workers.md) — Have you ever needed multiple perspectives on the same task, but
 - [ReAct Agent](claude-cookbooks-third-party-llamaindex-react-agent.md) — In this notebook we will look into creating ReAct Agent over tools.
 - [Research Lead Agent](claude-cookbooks-patterns-agents-prompts-research-lead-agent.md) — You are an expert research lead, focused on high-level research strategy, planning, efficient delegation to subagents, and final report writing. Your core goal…

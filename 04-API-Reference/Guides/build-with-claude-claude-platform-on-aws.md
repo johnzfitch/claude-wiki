@@ -2,21 +2,13 @@
 title: "Claude Platform on AWS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:22Z"
+fetched_at: "2026-12-22T06:27:37Z"
 tags: ["api", "authentication", "bedrock", "billing", "sdk"]
 ---
 
 # Claude Platform on AWS
 
-Copy page
-
-
-
 Access Claude’s full platform capabilities through AWS with Anthropic-managed infrastructure.
-
-Copy page
-
-
 
 Claude Platform on AWS gives you the full Anthropic platform experience, including the Messages API, Agent Skills, code execution, and beta features, accessible through your AWS account. Unlike [Amazon Bedrock](build-with-claude-claude-in-amazon-bedrock.md), where AWS operates the inference stack, Anthropic operates Claude Platform on AWS. AWS provides the authentication layer (SigV4 or API key), IAM-based access control, and billing integration through AWS Marketplace.
 
@@ -30,7 +22,11 @@ Claude models run on Anthropic-managed infrastructure. This is a commercial inte
 
 Anthropic uses AWS infrastructure to process your API requests, run model inference, and store your workspace content (such as prompts, outputs, files, Skills, and batches). For workspaces created before September 18, 2026, 00:00 UTC, Anthropic might process requests, store data, and run inference outside AWS. In either case, subservices might change without notice. Set the [`inference_geo`](#data-residency) parameter for each request to pin inference to a specific geography.
 
+### Data retention
+
 Claude Platform on AWS follows the same data retention policy as the first-party Claude API. Zero Data Retention (ZDR) is available on request. Contact your Anthropic account representative to enable it for your organization.
+
+A ZDR arrangement might not apply to every model. [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), including Claude Opus 5.6, require 30-day data retention unless your organization qualifies to use them under ZDR. Ask your account representative whether you qualify. If you don’t qualify, keep workloads that need ZDR on a model without this requirement, or see the [other ways to use a Covered Model](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
 
 ## Claude Platform on AWS versus Amazon Bedrock
 
@@ -282,7 +278,7 @@ The platform-specific client resolves authentication in the following order, sta
 
 ### Region resolution
 
-If you don’t set `aws_region`, the client reads `AWS_REGION` from the environment. The Python, TypeScript, C#, Go, PHP, and Ruby SDKs then try `AWS_DEFAULT_REGION`. The TypeScript SDK then checks your AWS config file. The Java SDK reads the environment only when you call `AwsBackend.fromEnv()`, which uses the [default AWS Region provider chain](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). That chain also checks your AWS config file and EC2 instance metadata.
+If you don’t set `aws_region`, the client reads `AWS_REGION` from the environment. Every SDK except Java then tries `AWS_DEFAULT_REGION`. The TypeScript and Rust SDKs then check your AWS config file. The Java SDK reads the environment only when you call `AwsBackend.fromEnv()`, which uses the [default AWS Region provider chain](https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/region-selection.html). That chain also checks your AWS config file and EC2 instance metadata.
 
 The client needs a region to sign requests with SigV4 and to build the base URL. There is no default, so `AnthropicAWS` fails with an error if it needs a region and can’t find one. With an API key and a base URL in the `ANTHROPIC_AWS_BASE_URL` environment variable, it doesn’t need a region.
 
@@ -290,19 +286,21 @@ The client needs a region to sign requests with SigV4 and to build the base URL.
 
 The [client SDK](../Other/cli-sdks-libraries-overview.md) supports Claude Platform on AWS and provides `AnthropicAWS`, which handles SigV4 signing, region-based base URL construction, and the `anthropic-workspace-id` header.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -329,12 +327,14 @@ The following models are available on Claude Platform on AWS:
 | Claude Fable 5.2 | `claude-fable-5-2` |
 | Claude Fable 5.1 | `claude-fable-5-1` |
 | Claude Fable 5 | `claude-fable-5` |
+| Claude Opus 5.6 | `claude-opus-5-6` |
 | Claude Opus 5.5 | `claude-opus-5-5` |
 | Claude Opus 5 | `claude-opus-5` |
 | Claude Opus 4.8 | `claude-opus-4-8` |
 | Claude Opus 4.7 | `claude-opus-4-7` |
 | Claude Opus 4.6 | `claude-opus-4-6` |
 | Claude Opus 4.5 ([deprecated](../../20-Models/about-claude-model-deprecations.md)) | `claude-opus-4-5` |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` |
 | Claude Sonnet 5 | `claude-sonnet-5` |
 | Claude Sonnet 4.6 | `claude-sonnet-4-6` |
@@ -347,8 +347,6 @@ New models typically launch on Claude Platform on AWS the same day as the first-
 
 Claude Platform on AWS follows the first-party Claude API’s lifecycle schedule. For deprecation and retirement dates, see [Model deprecations](../../20-Models/about-claude-model-deprecations.md).
 
-Let Claude Code migrate your code to a newer model
-
 /claude-api migrate this project to the latest Claude Opus model
 
 claude.ai/codeWeb
@@ -359,7 +357,7 @@ Let Claude Code migrate your code to a newer model
 
 Claude Platform on AWS uses the same API endpoints as the first-party Claude API. The differences are the base URL, the authentication method, and the `anthropic-workspace-id` header, which identifies the [workspace](#workspaces) a request targets. The header is required on inference and resource requests, such as calls to the Messages API, Models API, Files API, and Claude Managed Agents endpoints. Requests to the [Admin API](../Other/manage-claude-admin-api.md) don’t require it.
 
-Before running these examples, complete the steps in [Before making API calls](#before-making-api-calls).
+Before running these examples, complete the steps in [Before making API calls](#before-making-api-calls). If you have a Zero Data Retention (ZDR) arrangement, [check that it applies to Claude Opus 5.6](#data-retention) before you call that model.
 
 cURL
 
@@ -379,6 +377,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -389,7 +391,7 @@ from anthropic import AnthropicAWS
 client = AnthropicAWS()
 
 message = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -445,7 +447,7 @@ Claude Platform on AWS uses Claude API endpoints directly, which means you get f
 - **Prompt caching:** Cache tools, system prompts, and message history to reduce latency and cost. All prompt caching capabilities (5-minute TTL, 1-hour TTL, and automatic caching) are available.
 - **Files API:** Upload and reference files across requests.
 - **Customer-managed encryption keys (CMEK):** [CMEK](../Other/manage-claude-cmek.md) is available with [AWS KMS](../Other/manage-claude-cmek-aws-kms.md) keys only. Google Cloud KMS and Azure Key Vault keys cannot be registered. The key must be a single-region KMS key in the same AWS account and region as the workspace it is attached to, and its key policy must grant access to the `aws-external-anthropic.amazonaws.com` service principal; see [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). Register and attach keys in the [Claude Console](#using-the-claude-console); the external key endpoints are also available, authorized through [IAM actions](../Endpoints/claude-platform-on-aws-iam-actions.md#encryption-keys). There is no separate validation step: the key is implicitly validated when you attach it to a workspace (the attach call performs an encrypt/decrypt round), so a key policy problem surfaces at attach time rather than at registration.
-- **Compliance API:** With the Admin role and the `UpdateComplianceSettings` IAM action, you can turn on the [Compliance API](../Other/manage-claude-compliance-api.md) in the [Claude Console](#using-the-claude-console). After it’s on, you can read its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) with AWS credentials. See [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md#set-up-the-compliance-api).
+- **Compliance API:** With the Admin role and the `UpdateComplianceSettings` IAM action, you can turn on the [Compliance API](../Other/manage-claude-compliance-api.md) in the [Claude Console](#using-the-claude-console). After it’s on, you can read its [Activity Feed](../Other/manage-claude-compliance-activity-feed.md) and use the [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) with AWS credentials. The Safety Cases API is in beta. See [Set up the Compliance API](../Other/manage-claude-compliance-api-access.md#set-up-the-compliance-api).
 
 See the [comparison table](#claude-platform-on-aws-vs-amazon-bedrock) for feature-availability differences from Amazon Bedrock.
 
@@ -491,6 +493,7 @@ The following capabilities are not currently available on Claude Platform on AWS
 - **Claude Code workspace and Claude Code Analytics API:** The Claude Code workspace with automatic rate limits is not available. Claude Code usage appears in the general usage view rather than a dedicated screen.
 - **OAuth authentication:** Not supported. Use SigV4 or API key authentication.
 - **Fast mode:** Not available on Claude Platform on AWS.
+- **Signing in with Claude (beta):** To support [signing in with Claude](../Other/manage-claude-oauth-apps-sign-in-with-claude.md), create your app in an organization on the first-party Claude API instead.
 - **OpenAI-compatible API endpoints:** Not available on Claude Platform on AWS.
 - **MCP tunnels:** Only MCP servers exposed over the public internet are supported.
 - **Linked billing (beta):** [Linked billing](../Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) is not available on Claude Platform on AWS.
@@ -527,6 +530,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -536,7 +543,7 @@ from anthropic import AnthropicAWS
 
 client = AnthropicAWS()
 message = client.messages.create(
-    model="claude-sonnet-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     inference_geo="us",
     messages=[{"role": "user", "content": "Hello!"}],
@@ -605,8 +612,8 @@ The **Through AWS gateway** column indicates whether the page reads and writes d
 | **Rate limits** | Yes | No (except the **Request higher limits** button) | View rate limits. With the Admin role, you can also request higher limits; see [Rate limits and quotas](#rate-limits-and-quotas). |
 | **Logs** | Yes (Admin role) | No | View per-request metadata such as time, model, workspace, token counts, and status. Log entries do not include prompts or responses. |
 | **Workspaces** | Yes | Yes (except spend limits) | View per-region workspaces. With the Admin role, you can also create, rename, and archive workspaces. |
-| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/spending-cost.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
-| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/spending-cost.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
+| **Encryption keys** | Yes | Yes | A section of the [Data retention](../Other/platform-claude-com-playground.md#encryption-keys) page (`platform.claude.com/data-controls/retention`) in the Claude Console, shown while **Organization** is selected in the dropdown menu at the top of the page. Register AWS KMS keys there (Admin role), as described in [Set up CMEK on Claude Platform on AWS](../Other/manage-claude-cmek-claude-platform-on-aws.md). To attach a registered key to a workspace, select the workspace from that dropdown menu, then select the key under **Encryption key**. |
+| **HIPAA compliance** | Yes (Admin role) | No | A card in [Data retention in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/data-controls/retention`), for organizations with an active private offer. See [how to enable HIPAA readiness](#hipaa-readiness). |
 | **Files** | Yes | Yes | View and manage uploaded files. |
 | **Skills** | Yes | Yes | View and manage Agent Skills. |
 | **Batches** | Yes | Yes | View and manage batch processing jobs. |
@@ -641,7 +648,7 @@ To request higher limits or a higher tier, use the form in the Claude Console:
 
 1.  [Sign in to the Claude Console](#signing-in) with the Admin role.
 
-2.  Go to [Rate limits in the Claude Console](../Other/spending-cost.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
+2.  Go to [Rate limits in the Claude Console](../Other/platform-claude-com-playground.md) (`platform.claude.com/spending/rate-limits`) and click **Request higher limits**.
 
 3.  Fill in every field. Rough estimates are fine for the numbers:
 
@@ -722,6 +729,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -732,7 +743,7 @@ from anthropic import AnthropicAWS
 client = AnthropicAWS()
 
 response = client.messages.with_raw_response.create(
-    model="claude-sonnet-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello!"}],
 )
@@ -791,13 +802,18 @@ If you’re on Claude in Amazon Bedrock, the request body format is already the 
 
 ### Migration pitfalls
 
-
-
-**Enable outbound web identity federation first.** If your AWS account has not previously used Claude Platform on AWS, you must [enable outbound web identity federation](#enable-outbound-web-identity-federation) once for each account before making requests. Without this step, all requests fail with a federation error (see [Enable outbound web identity federation](#enable-outbound-web-identity-federation) for the exact error and remediation). This step is not required for Bedrock.
+Before your first request, [enable outbound web identity federation](#enable-outbound-web-identity-federation) once for each AWS account that hasn’t used Claude Platform on AWS. Without it, every request fails with a federation error. Bedrock doesn’t require this step.
 
 
 
-**Zero Data Retention (ZDR) is opt-in on Claude Platform on AWS.** On Bedrock, AWS is the data processor and Anthropic does not retain inference inputs or outputs. Anthropic’s ZDR program does not apply there. On Claude Platform on AWS, Anthropic processes inference data as an independent data processor, and ZDR follows the first-party Claude API model: it is available on request through your Anthropic account representative. Confirm ZDR enrollment before migrating production workloads that depend on data-retention guarantees.
+**Zero Data Retention (ZDR) is opt-in on Claude Platform on AWS.** Before migrating production workloads that depend on data-retention guarantees, confirm that ZDR is enabled for your organization and [applies to the models you use](#data-retention).
+
+The two platforms handle your data differently:
+
+- **Bedrock:** AWS is the data processor and Anthropic does not retain inference inputs or outputs. Anthropic’s ZDR program does not apply there.
+- **Claude Platform on AWS:** Anthropic processes inference data as an independent data processor. ZDR follows the first-party Claude API policy: it is available on request through your Anthropic account representative.
+
+The data retention requirement for Covered Models applies on both platforms. To learn where each platform keeps that data, see [Model-specific data retention requirements](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
 
 ### Commercial considerations
 
@@ -916,3 +932,5 @@ Use AWS-operated Claude if you need AWS as the sole data processor.
 [AWS Marketplace](https://aws.amazon.com/marketplace)
 
 Manage your AWS Marketplace subscription and billing.
+
+[PreviousAmazon Bedrock](../Other/managed-agents-amazon-bedrock.md)[NextMicrosoft Foundry](build-with-claude-claude-in-microsoft-foundry.md)

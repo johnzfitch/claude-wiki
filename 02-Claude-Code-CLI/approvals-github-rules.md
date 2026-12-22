@@ -2,8 +2,8 @@
 title: "Claude Approvals and your GitHub rules - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals-github-rules"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:21Z"
-last_modified: "Sat, 19 Dec 2026 04:40:59 GMT"
+fetched_at: "2026-12-22T06:27:42Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code", "git", "github"]
 ---
 
@@ -76,7 +76,7 @@ Each part of that rule does a job:
 | `claude: comments` | Approvals doesn’t post Claude’s approval |
 | `nested: inherit` | The rule also applies under [policy files in subdirectories](approvals-policy.md#policy-files-in-subdirectories). A parent policy file can bypass it with [`nested: bypass`](approvals-policy.md#rule-keys) |
 | `humans` | A [machine user](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts), a user account that a script or an agent drives, can fill this seat. To keep one out, add its login, as in `[humans, "!pr/authors", "!acme-ci"]` |
-| `"!pr/authors"` | Excludes the pull request’s authors. On a [fork’s pull request](approvals-pull-requests.md#pull-requests-from-forks-and-outside-contributors), no approval counts toward this seat |
+| `"!pr/authors"` | Excludes the pull request’s [known authors](approvals-policy.md#whether-a-pull-request%E2%80%99s-author-counts). On a fork’s pull request, Approvals can miss who pushed |
 | `advisory` | [Keeps automatic Code Reviews](approvals.md#keep-automatic-code-reviews) |
 
 For paths that need more people, copy the rule, narrow `paths`, and raise `count`.

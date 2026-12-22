@@ -2,8 +2,8 @@
 title: "Model configuration - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/model-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:23Z"
-last_modified: "Sun, 20 Dec 2026 21:02:20 GMT"
+fetched_at: "2026-12-22T06:28:02Z"
+last_modified: "Tue, 22 Dec 2026 06:10:31 GMT"
 tags: ["claude-code"]
 ---
 
@@ -14,6 +14,13 @@ Copy pageCopy page
 Configure which model Claude Code uses, effort levels, extended context, and the auto-compact window
 
 Copy pageCopy page
+
+Claude Code runs your session on the [model you set](#setting-your-model), or on the [default for your account](#default-model-setting) if you haven’t set one. A session can also run on a different model, for example:
+
+- **You’re in an organization that controls models**: admins can [block models](#restrict-model-selection) or [set a default that overrides your saved model](#organization-default-model)
+- **Your model is unavailable, or a safety classifier flags a request**: Claude Code can switch to a [fallback model](#fallback-models)
+
+In your session, run `/status` to see which model you’re on and `/model` to change it.
 
 ## [](#available-models)Available models
 
@@ -42,36 +49,42 @@ Use a model alias to select model settings without remembering exact version num
 | **`sonnet`** | Uses Sonnet, which suits lighter, well-scoped tasks |
 | **`opus`** | Uses Opus, the recommended starting point for most coding and other complex, multi-step work |
 | **`haiku`** | Uses the fast and efficient Haiku model for simple tasks |
-| **`sonnet[1m]`** | Uses Sonnet with a [1 million token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model) for long sessions. No effect when `sonnet` already resolves to Sonnet 5.5 or Sonnet 5 with their native 1M window |
+| **`sonnet[1m]`** | Uses Sonnet with a [1 million token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model) when `sonnet` resolves to Sonnet 4.6. No effect when `sonnet` already resolves to Sonnet 5 or later with its native 1M window |
 | **`opus[1m]`** | Uses Opus with a [1 million token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model) for long sessions. No effect when `opus` already resolves to Opus 4.7 or later with its native 1M window |
 | **`opusplan`** | Special mode that uses `opus` during plan mode, then switches to `sonnet` for execution |
 
-The `opus`, `sonnet`, and `haiku` aliases resolve to the newest version on the Anthropic API and to an earlier version on some other providers:
+This table shows which model version each alias gives you on each provider:
 
 | Provider | `opus` | `sonnet` | `haiku` |
 |:---|:---|:---|:---|
-| Anthropic API | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
-| [Claude Platform on AWS](claude-platform-on-aws.md) | Opus 5.5 | Sonnet 4.6 | Haiku 4.5 |
-| [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md) | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
-| Amazon Bedrock | Opus 5.5 | Sonnet 4.5 | Haiku 4.5 |
-| [Mantle](amazon-bedrock.md#use-the-mantle-endpoint) alone | Opus 5.5 | Sonnet 5 | Haiku 4.5 |
-| Google Cloud’s Agent Platform, Microsoft Foundry | Opus 5.5 | Sonnet 5.5 | Haiku 4.5 |
+| Anthropic API | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
+| [Claude Platform on AWS](claude-platform-on-aws.md) | Opus 5.6 | Sonnet 5.6 | Haiku 4.5 |
+| [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md) | Opus 5.6 | Sonnet 5.6 | Haiku 4.5 |
+| Amazon Bedrock, including [Mantle](amazon-bedrock.md#use-the-mantle-endpoint) | Opus 5.6 | Sonnet 5.6 | Haiku 4.5 |
+| Google Cloud’s Agent Platform, Microsoft Foundry | Opus 5.6 | Sonnet 5.6 | Haiku 4.5 |
+| [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) | [Set by the gateway](../13-Enterprise-Admin/claude-apps-gateway-config.md#which-opus-and-sonnet-versions-developers-get) | [Set by the gateway](../13-Enterprise-Admin/claude-apps-gateway-config.md#which-opus-and-sonnet-versions-developers-get) | Haiku 4.5 if the gateway offers it. Otherwise, on v2.1.354 or later, the newest Haiku that the gateway offers |
 
-Unless you set `ANTHROPIC_DEFAULT_FABLE_MODEL`, the `fable` alias resolves to Fable 5 in [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions and to Fable 5.2 everywhere else. A gateway that isn’t configured to serve `claude-fable-5-2` rejects requests for that model. To use Fable 5.2 through a gateway that serves it, select it with `/model claude-fable-5-2`. Where `opus` or `sonnet` resolves to an older model, newer models are available by selecting the full model name explicitly or setting `ANTHROPIC_DEFAULT_OPUS_MODEL` or `ANTHROPIC_DEFAULT_SONNET_MODEL`. Earlier versions resolve these aliases to older models. For the version at which each alias changed, see [Version history](#version-history). Aliases point to the recommended version for your provider and update over time. To pin to a specific version, use the full model name, for example `claude-opus-5-5`, or set the corresponding environment variable like `ANTHROPIC_DEFAULT_OPUS_MODEL`.
+An alias can give you an earlier model version in these cases:
 
-Sonnet 5.5 requires Claude Code v2.1.284 or later, and Opus 5.5 requires v2.1.280 or later. If a request for one of them from an older version fails, see [Claude Code does not support this model](errors.md#claude-code-does-not-support-this-model). Use v2.1.293 or later with Haiku 5.5. Run `claude update` to upgrade.
+- **Amazon Bedrock**: you use Mantle, or [your region keeps an older version](amazon-bedrock.md#when-a-default-model-would-run-outside-your-region)
+- **Organization restrictions**: your organization [hasn’t allowed the listed version](#organization-model-restrictions)
+- **Fast mode**: you saved the `opus` alias and have [fast mode](fast-mode.md#opus-5-6-and-fast-mode) on
+
+The `fable` alias gives you Fable 5.2, or Fable 5 in [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. Aliases [update over time](#version-history). To pin a model version, use its full name, such as `claude-opus-5-5`, or set the alias’s environment variable, such as `ANTHROPIC_DEFAULT_OPUS_MODEL`.
+
+Use Claude Code v2.1.354 or later with Opus 5.6 and Sonnet 5.6. Run `claude update` to upgrade. For availability under zero data retention, see [Model availability under ZDR](zero-data-retention.md#model-availability-under-zdr).
 
 #### [](#sonnet-4-6-model-list)Sonnet 4.6 on Pro, Max, and Ultra plans
 
 To keep using Sonnet 4.6 on a Pro, Max, or Ultra plan when you can’t select it with `/model`, start a session with `claude --model claude-sonnet-4-6`. Anthropic [removed Sonnet 4.6 from the model list](https://support.claude.com/en/articles/18537562) for these plans on December 17, 2026. If you saved Sonnet 4.6 as the model in your [user settings](settings.md#where-settings-live), Claude Code might change that setting to the `sonnet` alias. After that change, you see a notice like this one when you next start Claude Code in the terminal:
 
 ```python
-Your default is now Sonnet 5.5, as 4.6 left the model list
+Your default is now Sonnet 5.6, as 4.6 left the model list
 ```
 
 ### [](#work-with-fable)Work with Fable
 
-[Claude Fable models](../20-Models/about-claude-models-overview.md) are the most capable models in Claude Code, suited to tasks larger than a single sitting. They sustain long autonomous sessions, investigate before acting, and verify their work more often than smaller models. No Fable model is the account-type default on any plan or provider. Select one explicitly:
+[Claude Fable models](../20-Models/about-claude-models-overview.md) are the most capable models in Claude Code, suited to tasks larger than a single sitting. To keep Fable working toward an outcome, [set a goal](goal.md). For prompting techniques, see [Prompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md). No Fable model is the account-type default on any plan or provider. Select one explicitly:
 
 - **Fable 5.2**: run `/model fable`, or launch with `claude --model fable`. In [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions, run `/model claude-fable-5-2` instead.
 - **Fable 5.1 or Fable 5**: select it by model ID. On the Anthropic API, run `/model claude-fable-5-1` or `/model claude-fable-5`, or launch with `claude --model claude-fable-5-1`. On other providers, use your provider’s model ID or [pin it](#pin-models-for-third-party-deployments) with `ANTHROPIC_DEFAULT_FABLE_MODEL`.
@@ -81,12 +94,7 @@ On Pro, Max, Ultra, Team, and Enterprise plans, a `claude-fable-5-1` model saved
 - **Pro, Max, or Ultra plan**: the move happens the first time you run v2.1.321 or later. In the terminal, the startup model line can show `(auto-updated)` once.
 - **Team or Enterprise plan**: the move waits for your organization’s settings, so it can come at a later startup, or not at all. It applies from the next session, with no `(auto-updated)` line. To check your model, run `/model`.
 
-After the move, sessions start at Fable 5.2’s default effort unless you’ve [set a level](#adjust-effort-level) for it. Console accounts, third-party providers, and project, local, or managed settings keep `claude-fable-5-1`. Requests that a Fable model’s safety classifiers flag, most often in cybersecurity and biology domains, trigger [automatic model fallback](#automatic-model-fallback). To get the most from Fable:
-
-- **Describe the outcome, not the steps**: hand it the result you want and let it plan the path. To keep it working toward that outcome, [set a goal](goal.md).
-- **Hand it ambiguous problems**: root-cause investigations, outage debugging, and architecture decisions are where the extra investigation and verification pay off.
-- **Skip the verification reminders**: it verifies its own work with less prompting, so reminders to test or check are usually unnecessary.
-- **Size up larger tasks**: give it work you would normally break into pieces. It holds long sessions without losing the thread.
+After the move, sessions start at Fable 5.2’s default effort unless you’ve [set a level](#adjust-effort-level) for it. Console accounts, third-party providers, and project, local, or managed settings keep `claude-fable-5-1`. Requests that a Fable model’s safety classifiers flag, most often in cybersecurity and biology domains, trigger [automatic model fallback](#automatic-model-fallback).
 
 Fable 5.2 requires Claude Code v2.1.321 or later, and Fable 5.1 requires v2.1.257 or later. If a request for one of them from an older version fails, see [Claude Code does not support this model](errors.md#claude-code-does-not-support-this-model). Run `claude update` to upgrade. For availability under zero data retention, see [Model availability under ZDR](zero-data-retention.md#model-availability-under-zdr).
 
@@ -210,16 +218,30 @@ A choice you save with `/model` takes precedence over the variable on later laun
 - Your organization’s [model restrictions](#restrict-model-selection) exclude the model
 - The model isn’t available to your account
 
-When a new session would start on the variable’s model, a session you resume with `claude --resume`, `--continue`, or the `/resume` picker starts on it too. Claude Code doesn’t restore the model saved in that session’s transcript. Otherwise Claude Code doesn’t use the variable when you [resume a session](#which-model-a-resumed-session-uses).
+If you set `ANTHROPIC_DEFAULT_MODEL` to `opus` or `sonnet` and your organization excludes version 5.6 of that model, Claude Code can use the newest allowed version instead.
+
+When `ANTHROPIC_DEFAULT_MODEL` sets your starting model, [resumed sessions](#which-model-a-resumed-session-uses) start on that model too.
 
 #### [](#a-new-session-starts-on-a-different-model-than-you-picked)A new session starts on a different model than you picked
 
-When you pick a model with `/model` and your next session starts on something else, these are the usual causes:
+If a new session doesn’t start on the model you picked with `/model`, check these causes:
 
-- **You chose it for one session.** Pressing `s` in the picker, launching with `--model`, and running `/model` in non-interactive mode all apply to the current session and leave your saved default alone.
-- **Something with higher priority sets the model.** A `model` value in project or managed settings, the `ANTHROPIC_MODEL` variable in your shell, or an [organization default](#organization-default-model) set to override user choices applies again at every new-session launch. Your `/model` choice is still saved.
-- **Claude Code couldn’t save your choice.** `/model` writes `model` to `~/.claude/settings.json`. If you can’t write to that file, for example because another tool generates it or links it to a read-only copy, the model you chose lasts for the session and the next launch reads the old value. Set `model` in the tool that generates the file, or make the file writable. See [A change you made in Claude Code is lost in new sessions](settings.md#a-change-you-made-in-claude-code-is-lost-in-new-sessions).
-- **You resumed a session.** A session you resume with `claude --resume` or `--continue` usually [keeps the model it was using](#which-model-a-resumed-session-uses) rather than your current default.
+- **You picked it for one session**: pressing `s` in the picker or starting with `--model` lasts one session. Press `Enter` in the picker to save a default.
+- **Another setting takes priority**: check project and managed settings, `ANTHROPIC_MODEL` in your shell, and your [organization default](#organization-default-model).
+- **Your choice didn’t save**: see [A change you made in Claude Code is lost in new sessions](settings.md#a-change-you-made-in-claude-code-is-lost-in-new-sessions).
+- **You resumed a session**: see [which model it uses](#which-model-a-resumed-session-uses).
+- **A newer model replaced your pick**: to stay on one version in the terminal, save its full ID with a command such as `/model claude-opus-5-5`.
+
+#### [](#claude-code-switches-back-after-you-pick-a-model)Claude Code switches back after you pick a model
+
+If you see a `Switched back to` message like the following, your cloud provider or [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) refused Claude Code’s test request for the model you picked:
+
+```python
+Switched back to Opus 4.8 because Opus 5.5 is not available to you on Amazon Bedrock
+API error: 403 ...
+```
+
+To use the model you picked, resolve the error at the end of the message, then pick it again or run `/model` with your provider’s ID for it. For access and permissions, see the setup guide for [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), or [Microsoft Foundry](microsoft-foundry.md).
 
 ## [](#restrict-model-selection)Restrict model selection
 
@@ -229,13 +251,13 @@ Administrators can use `availableModels` in [managed or policy settings](../13-E
 - A version prefix such as `claude-sonnet-4-5`. It also matches later model IDs that extend it with another segment. For example, `claude-fable-5` permits Fable 5, Fable 5.1, and Fable 5.2, while `claude-fable-5-1` permits Fable 5.1 only
 - A full model ID such as `claude-sonnet-4-5-20250929`
 
-A prefix-matched list that names `claude-sonnet-5` lets an unpinned `sonnet` run Sonnet 5.5, because that entry also matches the later version. This applies from v2.1.332 on Google Cloud’s Agent Platform and Microsoft Foundry. To block a model the list permits, or to make each model ID entry permit only the version it names, see [Block specific models or versions](#block-specific-models-or-versions). On platforms that embed Claude Code and set [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`](env-vars.md), the host’s model configuration takes precedence over managed model settings, while a managed `availableModels` allowlist stays in force unless the host supplies its own; [Exceptions to managed settings precedence](settings.md#exceptions-to-managed-settings-precedence) says which keys and variables the host overrides. When `availableModels` is set, the allowlist applies to these model selections:
+To block a model the list permits, or to make each model ID entry permit only the version it names, see [Block specific models or versions](#block-specific-models-or-versions). On platforms that embed Claude Code and set [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST`](env-vars.md), the host’s model configuration takes precedence over managed model settings, while a managed `availableModels` allowlist stays in force unless the host supplies its own; [Exceptions to managed settings precedence](settings.md#exceptions-to-managed-settings-precedence) says which keys and variables the host overrides. When `availableModels` is set, the allowlist applies to these model selections:
 
 - **Main session model**: `/model`, the `--model` flag, the `ANTHROPIC_MODEL` environment variable, the `model` setting, [`ANTHROPIC_DEFAULT_MODEL`](#set-a-default-model-for-new-sessions), and the model restored when [resuming a session](#setting-your-model)
 - **Alias resolution**: the `ANTHROPIC_DEFAULT_OPUS_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, `ANTHROPIC_DEFAULT_HAIKU_MODEL`, and `ANTHROPIC_DEFAULT_FABLE_MODEL` environment variables cannot redirect an allowed alias to a model outside the list
 - **Fast mode**: `/fast` refuses to turn on fast mode when that would switch to a model outside the list, with the message “is not in your organization’s allowed models”
 - **Subagent and teammate models**: the `model` field in [subagent](../09-Agents-Patterns/sub-agents.md#choose-a-model) frontmatter, the Agent tool’s `model` parameter, [agent team](../09-Agents-Patterns/agent-teams.md#specify-teammates-and-models) teammate models, `CLAUDE_CODE_SUBAGENT_MODEL`, and, on v2.1.197 and earlier, the model picker in the `/agents` wizard
-- **Skill and command models**: the `model` frontmatter in [skills and commands](../08-Plugins-Skills/skills.md)
+- **Skill and command models**: the `model` frontmatter in [skills and commands](../08-Plugins-Skills/skills.md). To stop a skill or command from running on a [Default model](#default-model-behavior) that your list excludes, also set [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model)
 - **Advisor model**: the configured [`advisorModel`](advisor.md) setting and the `--advisor` flag
 - **Background agent model**: the model selected in the [dispatch picker](../09-Agents-Patterns/agent-view.md)
 
@@ -245,7 +267,7 @@ On the Anthropic API and [Claude Platform on AWS](claude-platform-on-aws.md), a 
 - **`--model` flag, `ANTHROPIC_MODEL`, or the `model` setting**: Claude Code replaces the value at startup with a warning naming both the requested and substituted models, and the session starts on the default model
 - **[`ANTHROPIC_DEFAULT_MODEL`](#set-a-default-model-for-new-sessions)**: Claude Code ignores the variable
 - **Subagent or teammate override**: Claude Code runs the subagent or teammate on a fallback model rather than failing the request. See [When an allowlist blocks a subagent model](../09-Agents-Patterns/sub-agents.md#when-an-allowlist-blocks-a-subagent-model) for the subagent fallback and [Specify teammates and models](../09-Agents-Patterns/agent-teams.md#specify-teammates-and-models) for the teammate fallback. In interactive sessions, Claude Code warns you when it substitutes a top-level subagent’s model. It doesn’t report a teammate’s fallback. Where the newest-permitted-version substitution above operates, a blocked family alias follows it instead. Before v2.1.222, an alias fell back like any other blocked value on every provider
-- **Skill or command override**: Claude Code ignores the override, including a blocked family alias, and the skill or command runs on the session model. A skill or command that [runs in a subagent](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent) follows the subagent behavior above instead
+- **Skill or command override**: Claude Code ignores an override that stays blocked, and the skill or command runs on the session model. A skill or command that [runs in a subagent](../08-Plugins-Skills/skills.md#run-skills-in-a-subagent) follows the subagent behavior above instead
 - **`advisorModel` setting**: the advisor is disabled for the session
 - **`--advisor` flag**: Claude Code exits with an error at launch. In a [background session](../09-Agents-Patterns/agent-view.md), it starts the session without the advisor instead of exiting
 - **`CLAUDE_CODE_AUTO_MODE_MODEL`**: Claude Code ignores the variable and picks the model for its [auto mode classifier requests](permission-modes.md#default-classifier-model) as if you hadn’t set it
@@ -258,7 +280,7 @@ Claude Code hides excluded models from the `/model` picker. Whether a model ID y
 When Claude Code changes models on your behalf, it avoids excluded models in most of these cases:
 
 - **[Fallback model chains](#fallback-model-chains)**: entries outside the allowlist are dropped
-- **Plan-mode upgrades**: on the Anthropic API and Claude Platform on AWS, an upgrade such as [`opusplan`](#opusplan-model-setting) to an excluded model uses the newest permitted version of the upgrade family. On providers with provider-specific model IDs, and when no version is permitted, the upgrade is skipped and planning continues on the session’s model
+- **Plan-mode upgrades**: an upgrade to an excluded model [uses an allowed version or stays on the session’s model](#opusplan-model-setting)
 - **[Automatic model fallback](#automatic-model-fallback)**: your session switches only to an allowed model or your [Default model](#default-model-behavior)
 - **[Auto mode classifier](permission-modes.md#eliminate-prompts-with-auto-mode)**: when the allowlist excludes the [default classifier model](permission-modes.md#default-classifier-model), classifier requests that would use that model run on the session model, or an Opus model in [Fable](#work-with-fable) sessions. On providers other than the Anthropic API, that Opus fallback runs on the model you set in `ANTHROPIC_DEFAULT_OPUS_MODEL` or otherwise on Opus 5, without consulting the allowlist. Requires Claude Code v2.1.210 or later
 - **[Fast mode](fast-mode.md)**: enabling fast mode is refused when the model the session would run on afterward is outside the allowlist
@@ -292,10 +314,16 @@ Every surface enforces the allowlist it receives. Which delivery mechanism reach
 
 #### [](#when-the-allowlist-limits-cowork)When the allowlist limits Cowork
 
-On Team plans, claude.ai applies a non-empty `availableModels` list from your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) to Cowork. On an Enterprise plan, you can’t use the list to limit members’ Cowork sessions or their conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). claude.ai stopped applying it to them on November 30, 2026. Claude Code outside Cowork still follows the list. To keep a model out of Cowork and those conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models), which sets [organization model restrictions](#organization-model-restrictions). You might also see a setting there for the **Auto** option in unified Chat and Cowork. If you turn it on, members who get it can still use disabled [models it covers](https://support.claude.com/en/articles/18415222) in Chat and Cowork. The Models page has these limits:
+Your plan decides whether the `availableModels` list in your [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md) limits Cowork:
+
+- **Team plans**: claude.ai applies a non-empty list to Cowork.
+- **Enterprise plans**: on November 30, 2026, claude.ai stopped applying the list to Cowork sessions and to conversations in the [new unified Claude experience](../13-Enterprise-Admin/set-up-and-manage-the-new-unified-claude-experience-for-your-enterprise-organization.md). Claude Code outside Cowork still follows the list.
+
+To keep a model out of Cowork and unified conversations on an Enterprise plan, disable it in [**Organization settings \> Models**](https://claude.ai/admin-settings/models). This sets an [organization model restriction](#organization-model-restrictions). The Models page has these limits:
 
 - It has no switch for Haiku models or for a model that isn’t generally available.
 - You can’t disable a model there for one product alone.
+- If you see a setting for the [**Auto** option](https://support.claude.com/en/articles/18415222) and turn it on, members who get Auto can still use disabled models that it covers in Chat and Cowork.
 
 On a Team plan, members meet the `availableModels` list in Cowork’s picker and in sessions that run remotely:
 
@@ -306,11 +334,11 @@ On a Team plan, members meet the `availableModels` list in Cowork’s picker and
 
 ### [](#default-model-behavior)Default model behavior
 
-With the default prefix matching, `availableModels` on its own leaves the Default option on the system’s [runtime default](#default-model-setting) for the account until you also set [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model). If that default is a model you intend to restrict, set `enforceAvailableModels` as well, or [block that model](#block-specific-models-or-versions). With `availableModels: []`, named model selections are blocked and `enforceAvailableModels` has no effect.
+With the default prefix matching, `availableModels` on its own can leave the Default option on the system’s [runtime default](#default-model-setting) for the account until you also set [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model). If that default is a model you intend to restrict, set `enforceAvailableModels` as well, or [block that model](#block-specific-models-or-versions). With `availableModels: []`, named model selections are blocked and `enforceAvailableModels` has no effect.
 
 ### [](#enforce-the-allowlist-for-the-default-model)Enforce the allowlist for the Default model
 
-Set `enforceAvailableModels: true` alongside a non-empty `availableModels` in managed settings to extend the allowlist to the Default option. This requires Claude Code v2.1.175 or later.
+To extend your allowlist to the [Default option](#default-model-setting), set `enforceAvailableModels: true` in managed settings alongside a non-empty `availableModels` list. For [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions, follow [Start sessions on a model the policy allows](../13-Enterprise-Admin/claude-apps-gateway-config.md#start-sessions-on-a-model-the-policy-allows) instead. This example enforces a list of Sonnet and Haiku models:
 
 ```python
 {
@@ -319,7 +347,11 @@ Set `enforceAvailableModels: true` alongside a non-empty `availableModels` in ma
 }
 ```
 
-For a member with no model [recorded on their account](#setting-your-model), the Default option resolves to the account-type default, or to the [organization default model](#organization-default-model) when an admin has set one. When that model is not in the allowlist, the Default option instead resolves to the first `availableModels` entry that names an allowed, available model, and the `/model` picker’s Default row shows that model. This applies everywhere the default is reached: session startup, selecting Default in `/model`, the `"default"` keyword in [fallback model chains](#fallback-model-chains), and the fallback used when an excluded selection is dropped. A model recorded on a member’s account is checked against `availableModels` too; [Setting your model](#setting-your-model) describes how the Default option treats it. `enforceAvailableModels` remaps the Default option only when `availableModels` is non-empty. When `availableModels` is non-empty but no entry resolves to an allowed and available model, enforcement is skipped with a warning visible only under `--debug`. Keep at least one guaranteed-available entry in the list to avoid this. Deploy both keys together in the highest-ranked managed source you deliver. By default Claude Code reads only that source, so a pair placed in a managed settings file is ignored when the admin console delivers any settings; under the opt-in merge in [how Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources), Claude Code still ignores a `modelOverrides` map from a source ranked below the one that sets `availableModels`.
+If `availableModels` excludes the [default model](#default-model-setting) for a member’s account type, Default switches to the first listed model that the member can use. An excluded Opus or Sonnet 5.6 default switches to version 5.5 instead, if the list permits it.
+
+Keep at least one model in `availableModels` that every member can use. Otherwise, with the default [prefix matching](settings-reference.md#availablemodelsmatch), a member who uses Default can run a model outside the list.
+
+Deploy `availableModels` and `enforceAvailableModels` together in the highest-ranked managed source you deliver. By default Claude Code reads only that source, so it ignores a pair in a managed settings file when the admin console delivers any settings. Under the opt-in merge in [how Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources), Claude Code still ignores a `modelOverrides` map from a source ranked below the one that sets `availableModels`.
 
 ### [](#control-the-model-users-run-on)Control the model users run on
 
@@ -370,19 +402,19 @@ Earlier versions ignore both keys, so also set [`requiredMinimumVersion`](settin
 }
 ```
 
-A blocked model, whether `deniedModels` names it or an `"exact"` list omits it, is treated as a blocked selection everywhere [the allowlist applies](#restrict-model-selection). It is hidden from the `/model` picker, and `/model <name>` rejects it. If you name a blocked model ID with `--model`, `ANTHROPIC_MODEL`, or the `model` setting, Claude Code drops it at startup and resolves the Default option instead. If a [hook](../07-Hooks/hooks.md) or background request names a model that `deniedModels` blocks, such as an agent hook’s `model` field, that request runs on the session’s model instead. The Default option follows both keys too, whether or not you set [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model). If you set it with a non-empty `availableModels`, a blocked default counts as a model outside the allowlist. Otherwise, a Default option that would resolve to a blocked model steps down in this order:
+A blocked model, whether `deniedModels` names it or an `"exact"` list omits it, is treated as a blocked selection everywhere [the allowlist applies](#restrict-model-selection). It is hidden from the `/model` picker, and `/model <name>` rejects it. If you name a blocked model ID with `--model`, `ANTHROPIC_MODEL`, or the `model` setting, Claude Code drops it at startup and resolves the Default option instead. If a [hook](../07-Hooks/hooks.md) or background request names a model that `deniedModels` blocks, such as an agent hook’s `model` field, that request runs on the session’s model instead. The `deniedModels` and `availableModelsMatch` settings also apply to the Default option. If either one blocks the default model and you don’t [enforce an allowlist](#enforce-the-allowlist-for-the-default-model), Claude Code steps down in this order:
 
-1.  The newest permitted version of the same family
-2.  The newest permitted model of each lower-cost family in turn: Sonnet, then Haiku
+1.  An unblocked version of the same model family
+2.  A permitted model in a lower-cost family: Sonnet, then Haiku
 3.  The first `availableModels` entry that names a permitted model
 
-If none of those is permitted, a session starting on the Default option [refuses to start](errors.md#managed-settings-block-the-default-model) with an error that names the key to fix. An `"exact"` list affects the Default option only when the managed `availableModels` list names at least one model or family. Claude Code reads both keys from managed settings only. If you set either one in user, project, or local settings or with `--settings`, Claude Code ignores it with a warning.
+If no step finds a model, a session on the Default option [refuses to start](errors.md#managed-settings-block-the-default-model) with an error that names the key to fix. An `"exact"` list affects the Default option only when the managed `availableModels` list names at least one model or family. Set `deniedModels` and `availableModelsMatch` in managed settings. Claude Code ignores them anywhere else, with a warning.
 
 ### [](#organization-model-restrictions)Organization model restrictions
 
 Organization admins on Claude Enterprise plans restrict which models members can run by disabling individual models in the claude.ai admin console. This restriction is delivered with the account’s entitlements when Claude Code authenticates, separate from any `availableModels` list in settings, and the server enforces the same restriction independently when a session is created. Requires Claude Code v2.1.187 or later. The restriction applies when a member signs in or uses their own API key. Organization-scoped credentials, such as organization service keys, are not tied to a user, so the restriction does not apply to them. The Claude Console has no model restriction control. Organizations without a Claude Enterprise plan, including those whose members authenticate through the Anthropic API, restrict models with [`availableModels`](#restrict-model-selection) in [managed settings](../13-Enterprise-Admin/managed-settings.md) instead, adding [`enforceAvailableModels`](#enforce-the-allowlist-for-the-default-model) to cover the Default option. [Surface coverage](#surface-coverage) says how each surface receives and enforces these settings. A restricted model is hidden from the `/model` picker. Selecting it by name with `--model`, the `ANTHROPIC_MODEL` environment variable, or the `model` setting shows the notice `Model "<name>" is restricted by your organization's settings. Using <model> instead.` and the session starts on an allowed model. Typing `/model <name>` for a restricted model is rejected with `Model '<name>' is restricted by your organization's settings. Run /model to choose a different model.` and the session keeps its current model. A [model family alias](#restrict-model-selection) such as `opus` resolves to its usual model when the organization permits it. When the organization restricts that model, Claude Code substitutes the newest version of the family that the organization permits, with the same substitution notice. `/model <alias>` is rejected only when every version of its family is restricted; an alias set with `--model`, `ANTHROPIC_MODEL`, or the `model` setting is still replaced at startup in that case. Before v2.1.205, a family alias was substituted or rejected based on its newest released version alone, even when an older version was allowed. Restrictions apply org-wide or per role:
 
-- If you disable a model at the organization level, every member loses it, except in Chat and Cowork where the [setting for **Auto**](#when-the-allowlist-limits-cowork) covers it.
+- If you disable a model at the organization level, members lose access to it. In Chat and Cowork, the [setting for **Auto**](#when-the-allowlist-limits-cowork) can override that.
 - Role-level access grants different models to different custom roles, and a member who holds several roles can use any model that one of their roles grants.
 - Haiku models are always available and can’t be disabled, so every member keeps at least one usable model.
 - An access change takes effect on new requests within about a minute; the `/model` picker reflects it the next time a session starts.
@@ -423,22 +455,25 @@ Your organization can cap the [effort level](#adjust-effort-level) in two ways. 
 
 Effort limits are delivered together with [organization model restrictions](#organization-model-restrictions) and reach the same sessions.
 
-## [](#special-model-behavior)Special model behavior
+## [](#how-claude-code-picks-a-model-for-default-and-opusplan)How Claude Code picks a model for `default` and `opusplan`
+
+With the `default` alias, Claude Code picks a model for your account and provider. With the `opusplan` alias, it can switch models when you enter or leave [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode).
 
 ### [](#default-model-setting)`default` model setting
 
-The behavior of `default` depends on your account type:
+This table shows the default model for each account type:
 
-- **Pro, Max, Ultra, Team, Enterprise, and Anthropic API**: defaults to Opus 5.5
-- **Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Amazon Bedrock, and Google Cloud’s Agent Platform**: defaults to Opus 5.5
-- **Microsoft Foundry**: defaults to Sonnet 5.5
-- **A token from [`claude setup-token`](authentication.md#generate-a-long-lived-token) on a machine with no saved login, such as a CI runner**: defaults to Sonnet 5.5
+| Account type | Default model |
+|:---|:---|
+| Pro, Max, Ultra, Team, and Anthropic API | Opus 5.6 |
+| Enterprise | Opus 5.5. To select Opus 5.6, [your organization must allow it](#organization-model-restrictions) |
+| Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Google Cloud’s Agent Platform | Opus 5.6 |
+| Amazon Bedrock | Opus 5.6, or an earlier Opus on Mantle or where [your region keeps an older version](amazon-bedrock.md#when-a-default-model-would-run-outside-your-region) |
+| [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) | The [Opus or Sonnet version that the gateway sets](../13-Enterprise-Admin/claude-apps-gateway-config.md#which-opus-and-sonnet-versions-developers-get) |
+| Microsoft Foundry | Sonnet 5.6 |
+| A token from [`claude setup-token`](authentication.md#generate-a-long-lived-token) on a machine with no saved login, such as a CI runner | Sonnet 5.6 |
 
-Before v2.1.280, `default` resolved to Sonnet 5 on Pro and Team Standard. When an admin has set an [organization default model](#organization-default-model), `default` resolves to that model instead of the account-type default above. Requires Claude Code v2.1.196 or later. `default` can also resolve to the model you set with [`ANTHROPIC_DEFAULT_MODEL`](#set-a-default-model-for-new-sessions), under the conditions listed in its section, or to the model [recorded on your account](#setting-your-model).
-
-Fable models are not the account-type default on any plan or provider. Choosing one with `/model` saves it as the selected model in your user settings, so later sessions start on it, apart from the [one-time change to a saved Fable 5.1 pick](#work-with-fable).
-
-When managed settings [enforce the allowlist](#enforce-the-allowlist-for-the-default-model), `default` can resolve to another model in `availableModels`. An organization default also passes through [restriction checks](#organization-default-model).
+On the Anthropic API, including subscription plans, new sessions that default to Opus 5.6 can start on Opus 5.5 if you have [fast mode](fast-mode.md#opus-5-6-and-fast-mode) on. When an admin has set an [organization default model](#organization-default-model), `default` resolves to that model instead of the account-type default above. Requires Claude Code v2.1.196 or later. `default` can also resolve to the model you set with [`ANTHROPIC_DEFAULT_MODEL`](#set-a-default-model-for-new-sessions), under the conditions listed in its section, or to the model [recorded on your account](#setting-your-model). When managed settings [enforce the allowlist](#enforce-the-allowlist-for-the-default-model), `default` can resolve to another model in `availableModels`. An organization default also passes through [restriction checks](#organization-default-model).
 
 ### [](#opusplan-model-setting)`opusplan` model setting
 
@@ -447,11 +482,26 @@ The `opusplan` model alias provides an automated hybrid approach:
 - **In plan mode**: uses `opus` for complex reasoning and architecture decisions
 - **In execution mode**: automatically switches to `sonnet` for code generation and implementation
 
-This pairs Opus’s reasoning for planning with Sonnet’s efficiency for execution. To request the [1M context window](#extended-context) where `opus` and `sonnet` don’t have it by default, [set the model](#setting-your-model) to `opusplan[1m]`, for example with `/model opusplan[1m]`. Setting it with `/model` requires Claude Code v2.1.265 or later; on earlier versions, use the `--model` flag or the `model` setting instead. When [`availableModels`](#restrict-model-selection) excludes the newest Opus but permits an older version, for example `["sonnet", "claude-opus-4-6"]`, `opusplan` uses the newest permitted Opus for planning and stays on Sonnet only when every Opus is excluded. A Haiku session that would normally upgrade to Sonnet in plan mode likewise uses the newest permitted Sonnet, and stays on Haiku only when every Sonnet is excluded. Before v2.1.205, plan mode stayed on the session’s model whenever the newest version of the upgrade family was excluded, even when the allowlist permitted an older one. The substitution of an older permitted version applies on the Anthropic API and [Claude Platform on AWS](claude-platform-on-aws.md). On Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, and Mantle, whose deployments use provider-specific model IDs, plan mode stays on the session’s model whenever the upgrade model is excluded.
+To request the [1M context window](#extended-context) where `opus` and `sonnet` don’t have it by default, [set the model](#setting-your-model) to `opusplan[1m]`, for example with `/model opusplan[1m]`. On the Anthropic API and [Claude Platform on AWS](claude-platform-on-aws.md), if the [`availableModels` setting](#restrict-model-selection) blocks the version you would plan with, plan mode uses a different model:
+
+- **`opusplan`**: the newest allowed Opus version, such as Opus 4.6 with `["sonnet", "claude-opus-4-6"]`, as long as the list also allows your default Sonnet version. If no version qualifies, plan mode uses Sonnet.
+- **`haiku`, which uses Sonnet in plan mode**: the newest allowed Sonnet version, as long as the `haiku` alias itself is allowed. If no version qualifies, plan mode uses Haiku.
+
+On Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, and Mantle, plan mode stays on the session’s model if you [pinned](#pin-models-for-third-party-deployments) the blocked version.
+
+## [](#fallback-models)Fallback models
+
+Claude Code can move a request to another model when [your model is unavailable](#fallback-model-chains) or when [a safety classifier flags the request](#automatic-model-fallback).
 
 ### [](#fallback-model-chains)Fallback model chains
 
-When the primary model is overloaded, unavailable, or returns another non-retryable server error, Claude Code can switch to a fallback model instead of failing the request. Claude Code can also switch when [a model isn’t available to your account](#when-a-model-is-not-available-to-your-account). Authentication, rate-limit, request-size, and transport errors, and a [denial by your organization’s policy check](errors.md#automatic-retries), don’t trigger a switch. If an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) returns a `400` or `402` error in its own words, Claude Code can still switch models. Configure one or more fallback models and Claude Code tries them in order, showing a notice when it switches. The switch lasts for the current turn only, so your next message tries the primary model first again. Claude Code caps chains at three models after duplicate removal and ignores extra entries. Set a chain for one session with the `--fallback-model` flag, which accepts a comma-separated list:
+When the primary model is overloaded, unavailable, or returns another non-retryable server error, Claude Code can switch to a fallback model instead of failing the request. Claude Code can also switch when [a model isn’t available to your account](#when-a-model-is-not-available-to-your-account). If an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) rejects a request with its own 400, 401, 402, or 403 error, Claude Code can also move to a fallback model. The following errors leave you on the current model:
+
+- Rate-limit and transport errors
+- Authentication and request-size errors from the Anthropic API
+- A [denial by your organization’s policy check](errors.md#automatic-retries)
+
+Configure one or more fallback models and Claude Code tries them in order. In an interactive session, you see a notice when Claude Code switches models. Claude Code uses the fallback model for the current turn only, so your next message tries the primary model first again. Claude Code caps chains at three models after duplicate removal and ignores extra entries. Set a chain for one session with the `--fallback-model` flag, which accepts a comma-separated list:
 
 ```python
 claude --fallback-model sonnet,haiku
@@ -479,17 +529,23 @@ Claude Code also applies the chain to [subagents](../09-Agents-Patterns/sub-agen
 
 #### [](#when-a-model-is-not-available-to-your-account)When a model is not available to your account
 
-If you see `Switched to <fallback> because <model> is not available`, Claude Code retried your request on another model. Claude Code can switch without a [fallback model chain](#fallback-model-chains) when the Anthropic API, [Amazon Bedrock](amazon-bedrock.md#when-a-model-is-disabled-mid-session), [Google Cloud’s Agent Platform](google-vertex-ai.md#when-a-model-is-disabled-mid-session), or Microsoft Foundry refuses the model. To pick a model that your account can use, run [`/model`](#setting-your-model). To have the request fail instead, set [`CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK=1`](env-vars.md) and remove any chain you configured.
+If you see `Switched to <fallback> because <model> is not available`, Claude Code retried your request on another model. Claude Code can switch without a [fallback model chain](#fallback-model-chains) when the Anthropic API, [Amazon Bedrock](amazon-bedrock.md#when-a-model-is-disabled-mid-session), [Google Cloud’s Agent Platform](google-vertex-ai.md#when-a-model-is-disabled-mid-session), or Microsoft Foundry refuses the model. To pick a model that your account can use, run [`/model`](#setting-your-model). On v2.1.354 or later, Claude Code can also switch when [Claude Platform on AWS](claude-platform-on-aws.md) or [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md) refuses the model. To have the request fail instead, set [`CLAUDE_CODE_DISABLE_MODEL_ACCESS_FALLBACK=1`](env-vars.md) and remove any chain you configured.
 
 ### [](#automatic-model-fallback)Automatic model fallback
 
-For fallback when a model is overloaded or unavailable, see [Fallback model chains](#fallback-model-chains). Fable models, Opus 5.5, Sonnet 5.5, and Opus 5 run with safety classifiers, which most often flag cybersecurity and biology content. For those two categories, the fallback model depends on which model refused:
+If a model’s [safety classifiers](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#feature-availability) flag your request, most often for cybersecurity or biology content, Claude Code can re-run it on a fallback model. For a model that is overloaded or unavailable, see [Fallback model chains](#fallback-model-chains). This table shows the fallback model on the Anthropic API for each [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md):
 
-- **Fable models and Opus 5.5**: biology-flagged requests re-run on Opus 5, and cybersecurity-flagged requests re-run on Opus 4.8.
-- **Sonnet 5.5**: cybersecurity-flagged requests re-run on Sonnet 5. Biology-flagged requests end with a refusal instead, because Sonnet 5.5 has no biology fallback model.
-- **Opus 5**: cybersecurity-flagged requests re-run on Opus 4.8. Biology-flagged requests end with a refusal instead, because Opus 5 runs its own biology classifiers with no fallback model.
+| Your model | Cybersecurity | Biology | [Cryptanalysis](#fallback-for-cryptanalysis-flags) | LLM research (`frontier_llm`) |
+|:---|:---|:---|:---|:---|
+| Fable 5.2 | Opus 4.8 | Opus 5 | Fable 5.1 | Opus 5 |
+| Fable 5.1 or Fable 5 | Opus 4.8 | Opus 5 | Not flagged | Opus 5 |
+| Opus 5.6 | Opus 4.8 | Opus 5 | Opus 5.5 | Opus 5.5 |
+| Opus 5.5 | Opus 4.8 | Opus 5 | Opus 5 | Opus 5 |
+| Opus 5 | Opus 4.8 | No fallback | Not flagged | No fallback |
+| Sonnet 5.6 | Sonnet 5 | Sonnet 5.5 | Sonnet 5.5 | Sonnet 5 |
+| Sonnet 5.5 | Sonnet 5 | No fallback | Not flagged | Sonnet 5 |
 
-On Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, Claude Code resolves these targets through your deployment’s model IDs instead. See [Enable fallback on Bedrock, Agent Platform, and Foundry](#enable-fallback-on-bedrock-agent-platform-and-foundry). When Claude Code switches a flagged request to the fallback model for its category, it re-runs the request on that model. In your main conversation, it shows a notice in the transcript. To be asked first, see [Ask before switching](#ask-before-switching). If an allowlist restricts your models, see [Restrict model selection](#restrict-model-selection) for which models your session can switch to. After a fallback, the session continues on the fallback model. To return to your original model, run [`/model`](#setting-your-model). Category-based fallback requires Claude Code v2.1.219 or later. Before v2.1.219, every flagged Fable 5 request re-ran on your provider’s default Opus model, and Opus 5 was not a fallback source.
+**No fallback** means the request ends with a refusal. If your account can’t use the listed model, the request re-runs on another model or ends with a refusal. Cryptanalysis fallback requires Claude Code v2.1.345 or later. On Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, Claude Code resolves these targets through your deployment’s model IDs instead. See [Enable fallback on Bedrock, Agent Platform, and Foundry](#enable-fallback-on-bedrock-agent-platform-and-foundry). When Claude Code switches a flagged request to the fallback model for its category, it re-runs the request on that model. In your main conversation, it shows a notice in the transcript. To be asked first, see [Ask before switching](#ask-before-switching). If an allowlist restricts your models, see [Restrict model selection](#restrict-model-selection) for which models your session can switch to. After a fallback, the session continues on the fallback model. To return to your original model, run [`/model`](#setting-your-model).
 
 #### [](#effort-level-after-a-fallback)Effort level after a fallback
 
@@ -500,6 +556,10 @@ When Claude Code switches your session to the fallback model, it keeps the effor
 
 To see the level set for your session after a fallback, run `/effort status`. To change it, run `/effort`.
 
+#### [](#fallback-for-cryptanalysis-flags)Fallback for cryptanalysis flags
+
+If you see the line `` Details: `[cryptanalysis]` `` in a refusal message, safeguards flagged your request in the [`cryptanalysis` refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md#cryptography-research). The category covers research aimed at breaking widely used cryptography. The [Cyber Verification Program](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude) doesn’t lift flags for this research. For the model that your request re-runs on, see the table in [Automatic model fallback](#automatic-model-fallback).
+
 #### [](#check-what-triggered-fallback)Check what triggered fallback
 
 Fallback can trigger on the first request of a session, before you send anything unusual, because the first request carries workspace context such as your CLAUDE.md content and git status. A repository that contains security or biology material can trip the classifier on that context alone. To check whether customizations are the trigger, start a session with `claude --safe-mode`, which [disables your customizations](debug-your-config.md#test-against-a-clean-configuration), such as CLAUDE.md, skills, MCP servers, and hooks. Git status and directory names are still included.
@@ -509,7 +569,6 @@ Fallback can trigger on the first request of a session, before you send anything
 To decide what happens each time a request is flagged, run `/config`, select **Switch models when a message is flagged**, and choose **Ask each time**. You can also set [`switchModelsOnFlag`](settings-reference.md#switchmodelsonflag) to `false` in your settings file. Claude Code then pauses at a flagged request that would switch models and gives you two options: switch to the fallback model, or edit the prompt and retry. The first time a flagged request would switch models in an interactive session, Claude Code may ask whether to switch automatically from then on. It asks only if you haven’t set `switchModelsOnFlag`, and it saves your choice as that key in your user settings. If you choose to stay on the current model instead, the saved value is `false`, the same as **Ask each time**. If you dismiss the question, Claude Code saves nothing and asks again the next time a flagged request would switch models. When you’ve chosen **Ask each time**, some cases behave differently:
 
 - When the flagged category has no fallback model, such as a biology flag on Opus 5 or Sonnet 5.5, Claude Code doesn’t show the prompt and the request ends with the refusal.
-- If both models flag the same request, you can edit the prompt and retry, or start a new session.
 - In [cloud sessions](claude-code-on-the-web.md) on the mobile app, editing and retrying is not supported. Switch models, or continue the session from a desktop browser or the desktop app.
 - In [non-interactive mode](cli-reference.md#cli-flags) and SDK integrations that can’t show the prompt, a flagged request ends the turn with a refusal instead.
 - In a subagent that Claude starts with the [Agent tool](tools-reference.md#agent-tool-behavior), Claude Code doesn’t pause to ask, and the subagent fails instead of switching models. See [Subagents switch or fail without asking](#subagents-switch-or-fail-without-asking).
@@ -521,36 +580,35 @@ In a built-in or custom [subagent](../09-Agents-Patterns/sub-agents.md) that Cla
 - **Switch automatically**, or no choice yet: the request re-runs on the fallback model, and your session’s model is unchanged
 - **Ask each time**: the subagent fails with [`Agent terminated early due to an API error`](errors.md#agent-terminated-early-due-to-an-api-error) and the refusal message. Claude receives that error and decides what to do about the unfinished task. To let subagents switch models, choose **Switch automatically**. Your main conversation then switches without asking too.
 
-When no fallback model is available, the subagent fails the same way with either choice. Before v2.1.318, a subagent’s flagged request re-ran on an available fallback model whichever you chose.
+When no fallback model is available, the subagent fails the same way with either choice.
 
 #### [](#enable-fallback-on-bedrock-agent-platform-and-foundry)Enable fallback on Bedrock, Agent Platform, and Foundry
 
-On [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), and [Microsoft Foundry](microsoft-foundry.md), automatic fallback has these requirements:
+To set up [automatic fallback](#automatic-model-fallback) on [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), or [Microsoft Foundry](microsoft-foundry.md), set the `ANTHROPIC_DEFAULT_OPUS_MODEL` environment variable to an [Opus model ID](#pin-models-for-third-party-deployments). Set it for Fable and Sonnet sessions too. Flagged requests that fall back to Opus re-run on the version you set. Then finish the setup for the model your session runs on:
 
-- The current model must be a fallback source. Fable models qualify when the model ID contains `claude-fable-5`, matches the value of `ANTHROPIC_DEFAULT_FABLE_MODEL`, or is mapped with [`modelOverrides`](#override-model-ids-per-version). Opus 5.5, Sonnet 5.5, and Opus 5 qualify by their provider model ID or a [`modelOverrides`](#override-model-ids-per-version) mapping. In Claude Code v2.1.312 or later, a deployment name that Claude Code doesn’t recognize, such as `team-prod`, also qualifies as a fallback source. Claude Code uses the same fallback models for that deployment as for a Fable model.
-- An Opus target must resolve in your deployment, whichever model refused.
-- The flagged category’s fallback model must resolve in your deployment. If you set `ANTHROPIC_DEFAULT_OPUS_MODEL`, that model is the fallback for Fable models, Opus 5.5, and Opus 5 in each [category that has a fallback model](#automatic-model-fallback).
+- **Fable models**: set `ANTHROPIC_DEFAULT_FABLE_MODEL` to your Fable model ID
+- **Opus 5 or later**: [start your session](#setting-your-model) with the full model ID, and use another Opus model’s ID in `ANTHROPIC_DEFAULT_OPUS_MODEL`
+- **Sonnet 5.5 or later**: start your session with the full model ID, and set `ANTHROPIC_DEFAULT_SONNET_MODEL` to another Sonnet model’s ID for flagged requests to re-run on
+- **A deployment name that Claude Code doesn’t recognize, such as `team-prod`**: if it runs an Opus or Sonnet version in this list, map that version’s ID to the name in [`modelOverrides`](#override-model-ids-per-version), then follow that version’s step. Without a mapping, Claude Code v2.1.312 or later uses the same fallback models as for a Fable model.
 
-To meet the requirements, set the variables for your source model:
-
-- **Fable models**: set `ANTHROPIC_DEFAULT_FABLE_MODEL` to your Fable model ID, and set `ANTHROPIC_DEFAULT_OPUS_MODEL` to an Opus model ID.
-- **Opus 5.5 or Opus 5**: [start your session](#setting-your-model) with the full model ID, and set `ANTHROPIC_DEFAULT_OPUS_MODEL` to another Opus model ID. If Claude Code recognizes that ID as a non-Opus model or the model that refused, the request ends with the refusal.
-- **Sonnet 5.5**: start your session with the full model ID, and set `ANTHROPIC_DEFAULT_OPUS_MODEL` to an Opus model ID. Set `ANTHROPIC_DEFAULT_SONNET_MODEL` to the Sonnet model ID you want cybersecurity-flagged requests to re-run on. If Claude Code recognizes that ID as a non-Sonnet model or Sonnet 5.5, the request ends with the refusal.
-
-The fallback model must also have a context window at least as large as the session’s, or Claude Code doesn’t switch and the flagged request ends with the same refusal. On these providers the source models run with the [1M context window](#extended-context) by default. Pin a model that also does, such as Opus 4.8 in `ANTHROPIC_DEFAULT_OPUS_MODEL` or Sonnet 5 in `ANTHROPIC_DEFAULT_SONNET_MODEL`, by an ID Claude Code [can match to that model](#pin-models-for-third-party-deployments). If a flagged request ends with a refusal, switch models with [`/model`](#setting-your-model) and retry.
+The fallback model must have a context window at least as large as the session’s. Fable models, Opus 5 and later, and Sonnet 5.5 and later default to the [1M context window](#extended-context) on these providers. Pin a fallback model that also defaults to 1M, such as Opus 4.8 in `ANTHROPIC_DEFAULT_OPUS_MODEL` or Sonnet 5 in `ANTHROPIC_DEFAULT_SONNET_MODEL`. Use an ID that Claude Code [can match to the model](#pin-models-for-third-party-deployments). If a flagged request ends with a refusal, switch models with [`/model`](#setting-your-model) and retry.
 
 #### [](#security-research-and-biology-workloads)Security research and biology workloads
 
-Workloads in offensive security or biology, including penetration testing, Capture the Flag (CTF) exercises, and biology-adjacent codebases, trigger fallback frequently, often on the first request. This is expected routing for these domains, not an account flag. If your organization needs Fable-class capability for this work, ask your Anthropic account team about trusted access programs.
+Workloads in offensive security or biology, including penetration testing, Capture the Flag (CTF) exercises, and biology-adjacent codebases, trigger fallback frequently, often on the first request. If flagged requests block legitimate work, see the [Cyber Verification Program](../21-Account-Support/cyber-verification-program.md) and the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md), or ask your Anthropic account team.
+
+## [](#effort-and-thinking)Effort and thinking
+
+To control how much Claude reasons before it responds, [adjust the effort level](#adjust-effort-level) or change the [extended thinking](#extended-thinking) settings.
 
 ### [](#adjust-effort-level)Adjust effort level
 
-[Effort levels](../04-API-Reference/Guides/build-with-claude-effort.md) control adaptive reasoning, which lets the model decide whether and how much to think on each step based on task complexity. Lower effort is faster and cheaper for straightforward tasks, while higher effort provides deeper reasoning for complex problems. The available effort levels depend on the model. Models not listed here do not support effort:
+[Effort levels](../04-API-Reference/Guides/build-with-claude-effort.md) control adaptive reasoning, which lets the model decide whether and how much to think on each step based on task complexity. The available effort levels depend on the model. Models not listed here do not support effort:
 
 | Model | Levels |
 |:---|:---|
 | Fable models | `low`, `medium`, `high`, `xhigh`, `max` |
-| Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Opus 4.8, and Opus 4.7 | `low`, `medium`, `high`, `xhigh`, `max` |
+| Opus 4.7 and later, Sonnet 5 and later, and Haiku 5.5 | `low`, `medium`, `high`, `xhigh`, `max` |
 | Opus 4.6 and Sonnet 4.6 | `low`, `medium`, `high`, `max` |
 
 If you set a level the active model does not support, Claude Code falls back to the highest supported level at or below the one you set. For example, `xhigh` runs as `high` on Opus 4.6. Your organization or your own settings can also cap the levels a model offers; see [Organization effort limits](#organization-effort-limits). Claude Code resolves the session’s effort level in this order, taking the first that applies:
@@ -559,9 +617,14 @@ If you set a level the active model does not support, Claude Code falls back to 
 2.  A level you pick in the session, such as with `/effort`, the `/model` picker, or [`applyFlagSettings()`](../05-Agent-SDK/agent-sdk-typescript.md#applyflagsettings)
 3.  Launching with `--effort`
 4.  Your settings: the level you saved for the model or an [`effortLevel`](settings-reference.md#effortlevel) key, with the precedence between them and across settings files stated at [`modelSettings`](settings-reference.md#modelsettings) If an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the [**Always start with the default model and effort level**](https://claude.ai/admin-settings/models) setting, any default level they set overrides the level in user, project, and local settings. That level applies to the [organization default model](#organization-default-model) only.
-5.  The model’s default effort: Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 default to `medium`, and Opus 4.7 defaults to `xhigh`. Other models in the [effort levels table](#adjust-effort-level) default to `high`. If your organization sets a default effort level for its [organization default model](#organization-default-model), that level is the default when you run that model.
+5.  The model’s default effort:
+    - `medium`: Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5
+    - `xhigh`: Opus 4.7
+    - `high`: other models in the [effort levels table](#adjust-effort-level)
 
-After an automatic model fallback, see [Effort level after a fallback](#effort-level-after-a-fallback) for the level that applies. For subagents and teammates, see [Effort level of subagents and teammates](#effort-level-of-subagents-and-teammates). To set a default effort level for every model, add a top-level `effortLevel` key to project, local, or managed settings, or to the settings you pass with the `--settings` flag. In your user settings file, Claude Code ignores a top-level `effortLevel` key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models. When you set `low`, `medium`, `high`, or `xhigh` in an interactive session on your machine, you choose how long it lasts by how you confirm it:
+    If your organization sets a default effort level for its [organization default model](#organization-default-model), that level is the default when you run that model.
+
+After an automatic model fallback, see [Effort level after a fallback](#effort-level-after-a-fallback) for the level that applies. For subagents and teammates, see [Effort level of subagents and teammates](#effort-level-of-subagents-and-teammates). To set a default effort level for every model, add a top-level `effortLevel` key to project, local, or managed settings, or to the settings you pass with the `--settings` flag. In your user settings file, Claude Code ignores a top-level `effortLevel` key for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models. When you set low, medium, high, or xhigh with `/effort` or `/model` in an interactive session on your machine, you choose how long it lasts by how you confirm it:
 
 - `Enter` in the `/effort` slider or the `/model` picker, or a level typed after `/effort`: save the level as your default
 - `s` in the `/effort` slider or the `/model` picker: apply the level to this session only. Requires Claude Code v2.1.257 or later
@@ -590,13 +653,12 @@ Each level trades token spend against capability. The default suits most coding 
 | Level | When to use it |
 |:---|:---|
 | `low` | Quick exchanges where you review each result, such as brainstorming, a first sketch, or a small change like a rename |
-| `medium` | The default on the Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5 models. On Opus 5.5 and Sonnet 5.5, it fits day-to-day engineering work with a clear scope, such as implementing a new feature. On models with a higher default, reduces token usage for cost-sensitive work that can trade off some intelligence |
-| `high` | Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase. The default on the other models in the effort table |
-| `xhigh` | Deeper reasoning at higher token spend. The default on Opus 4.7 |
+| `medium` | Day-to-day engineering work with a clear scope, such as implementing a new feature, on Opus and Sonnet models that default to this level. Cost-sensitive work that can trade off some intelligence, on models with a higher default |
+| `high` | Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase |
+| `xhigh` | Deeper reasoning at higher token spend |
 | `max` | Hard problems you want Claude to work through without you, such as finding security vulnerabilities. `max` may show diminishing returns and is prone to overthinking, so test before adopting it broadly |
-| `ultracode` | A Claude Code setting rather than a level: plans a [dynamic workflow](workflows.md) for each substantive task at any effort level |
 
-In tests on Opus 5.5 and Fable 5.1, Claude at a higher level tested more edge cases and verified more of its work before answering. It also made more choices on its own. At a lower level, Claude returned a starting point sooner, which fits work where you review each result and steer the next step. To see the same tasks run at each level, read [Using Claude Code: Spending your effort](https://claude.dev/blog/spending-your-effort/) on the blog. The effort scale is calibrated per model, so the same level name does not represent the same underlying value across models. Opus 5.5 [defaults to `medium`](#adjust-effort-level), one level below Opus 5’s default of `high`. In Anthropic’s testing, Opus 5.5 at `medium` matches or exceeds Opus 5 at `high` on coding and knowledge-work evaluations. At a given level, Opus 5.5 tends to think more per turn than Opus 5. When you move from Opus 5 to Opus 5.5, start at `medium` rather than carrying over the level you used on Opus 5. To test levels against your own work, see [Calibrate effort](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md#calibrate-effort) in the Opus 5.5 prompting guide.
+To see the same tasks run at each level, read [Using Claude Code: Spending your effort](https://claude.dev/blog/spending-your-effort/) on the blog. The effort scale is calibrated per model, so the same level name does not represent the same underlying value across models.
 
 #### [](#use-ultrathink-for-one-off-deep-reasoning)Use ultrathink for one-off deep reasoning
 
@@ -610,7 +672,8 @@ If the word isn’t rainbow when you start a new turn, try one of these:
 
 - Retype it outside anything such as quotes, brackets, a path, or a command, in a prompt that doesn’t start with `/`
 - Unset `CLAUDE_CODE_EFFORT_LEVEL` if it’s set below `xhigh`, or raise your own [`maxEffortLevel`](settings-reference.md#maxeffortlevel) to `xhigh` or above. If you’re in an organization with an [effort limit](#organization-effort-limits), ask an organization admin to raise it
-- Run `/model` in your session to switch to an Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, or Fable 5.1 model. Where the word can’t raise a turn, such as on Amazon Bedrock, Google Cloud’s Agent Platform, or a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), [set the effort level](#set-the-effort-level) instead
+- Run `/model` in your session to switch to Opus 5.5 or later, Sonnet 5.5 or later, Haiku 5.5, or Fable 5.1 or later
+- If `ultrathink` can’t raise a turn, such as before Claude Code v2.1.347 on Amazon Bedrock, Agent Platform, or a [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md), [set the effort level](#set-the-effort-level) to `xhigh`
 
 To turn the keyword off, including its in-context instruction, set `CLAUDE_CODE_DISABLE_ULTRATHINK` to `1` in your shell or in a [settings file](env-vars.md#in-settings-files). Requires Claude Code v2.1.316 or later.
 
@@ -620,6 +683,7 @@ You can change effort through any of the following:
 
 - **`/effort`**: run `/effort` with no arguments to open an interactive slider, `/effort` followed by a level name to set it directly, or `/effort auto` to clear your saved level for the active model
 - **In `/model`**: use left/right arrow keys to adjust the effort slider when selecting a model. The new level starts with your next message at the latest. Until then, Claude can keep working at the old level, even on a new model. While a [source that outranks your pick](#adjust-effort-level) applies, such as `CLAUDE_CODE_EFFORT_LEVEL`, Claude works at that source’s level instead.
+- **`Shift+Up` and `Shift+Down`**: [move to the next higher or lower level](#change-the-effort-level-with-keyboard-shortcuts) in the prompt input, for the current session only
 - **`--effort` flag**: pass a level name to set it for a single session when launching Claude Code
 - **Environment variable**: set `CLAUDE_CODE_EFFORT_LEVEL` to a level name. To have Claude Code [send no effort level](#send-no-effort-level), set it to `auto` or `unset` instead
 - **Settings**: set a per-model level in [`modelSettings`](settings-reference.md#modelsettings), or set [`effortLevel`](settings-reference.md#effortlevel) to `low`, `medium`, `high`, or `xhigh` as the default for models without one. `max` isn’t accepted as a level in either key, and `ultracode` has its own [`ultracode`](settings-reference.md#ultracode) key
@@ -628,13 +692,34 @@ You can change effort through any of the following:
 
 A skill’s `effort` applies until the end of the turn it runs in, or for the forked subagent’s run with `context: fork`. A subagent’s `effort` applies while the subagent runs, unless [its invocation overrides it](../09-Agents-Patterns/sub-agents.md#choose-an-effort-level). While either one applies, the skill or subagent runs at its level, whatever level you launch with, save, or pick. If `CLAUDE_CODE_EFFORT_LEVEL` is set, that level applies instead. A [`maxEffortLevel`](settings-reference.md#maxeffortlevel) or [organization effort cap](#organization-effort-limits) still limits the level the skill or subagent runs at. If you set `effortLevel` in [managed settings](../13-Enterprise-Admin/managed-settings.md), Claude Code applies it at the settings step of the [effort resolution order](#adjust-effort-level), and users can still change the level with `/effort` or `--effort`. To keep users at or below a level, set [`maxEffortLevel`](settings-reference.md#maxeffortlevel).
 
+#### [](#change-the-effort-level-with-keyboard-shortcuts)Change the effort level with keyboard shortcuts
+
+To move to the next higher or lower [effort level](#choose-an-effort-level), such as from medium to high, press one of these shortcuts in the prompt input. The change lasts for the current session only.
+
+- **Raise the level**: `Shift+Up` or `Ctrl+X =`
+- **Lower the level**: `Shift+Down` or `Ctrl+X -`
+
+After `Ctrl+X`, let go of Ctrl before you press the second key, because terminals such as Apple Terminal don’t send `Ctrl+=`. If Claude Code asks **Change effort level?** after you press a shortcut and you confirm, Claude’s next response can be slower and more expensive because of a [prompt cache](prompt-caching.md) miss.
+
+The shortcuts require the following for each way you connect to Claude:
+
+- **Claude subscription or Anthropic API key**: Claude Code v2.1.311 or later in a session that [fetches feature flags](env-vars.md#features-that-need-feature-flag-fetching). The `Ctrl+X` shortcuts need v2.1.323 or later
+- **[Cloud providers](feature-availability.md#availability-by-model-provider)**: v2.1.354 or later, on Fable 5.1 or later, or on version 5.5 or later of Opus, Sonnet, or Haiku. Not available if you set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`](env-vars.md#variables)
+- **[Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md)**: not available
+
+To turn off the effort shortcuts, [unbind](keybindings.md#unbind-default-shortcuts) every key listed for the [`chat:increaseEffort` and `chat:decreaseEffort`](keybindings.md#chat-actions) keybinding actions.
+
+#### [](#if-a-shortcut-doesn’t-change-the-effort-level)If a shortcut doesn’t change the effort level
+
+Some terminals, such as Apple Terminal, Git Bash, and Konsole, don’t always pass `Shift+Up` and `Shift+Down` to Claude Code. If those keys do nothing or scroll the window, use the [Ctrl+X shortcuts](#change-the-effort-level-with-keyboard-shortcuts) instead. If the level still stays the same, check the [requirements](#change-the-effort-level-with-keyboard-shortcuts), or [pick a level with `/effort`](#adjust-effort-level).
+
 #### [](#effort-level-of-subagents-and-teammates)Effort level of subagents and teammates
 
 On the main conversation’s model, a [subagent](../09-Agents-Patterns/sub-agents.md#choose-an-effort-level) or [teammate](../09-Agents-Patterns/agent-teams.md#specify-teammates-and-models) with [no other level set](../09-Agents-Patterns/sub-agents.md#when-a-subagent-has-no-effort-field-or-parameter) runs at the level you pick in the session or set with `--effort`. On another model, that level doesn’t apply. To pick a subagent’s level, set `effort` in its definition.
 
 #### [](#check-the-effort-level-you-set)Check the effort level you set
 
-The effort slider appears in `/model` when a supported model is selected. A level in the session header, for example “with low effort”, comes from your effort setting or the model’s default. When you change the level, the footer also briefly shows it, though Claude might [still be working at the old level](#when-a-new-effort-level-starts).
+A level in the session header, for example “with low effort”, comes from your effort setting or the model’s default. When you change the level, the footer also briefly shows it, though Claude might [still be working at the old level](#when-a-new-effort-level-starts).
 
 #### [](#when-a-new-effort-level-starts)When a new effort level starts
 
@@ -662,7 +747,7 @@ Before v2.1.304, `/effort status` printed `Effort level: auto (currently high)` 
 
 #### [](#adaptive-reasoning-and-fixed-thinking-budgets)Adaptive reasoning and fixed thinking budgets
 
-Adaptive reasoning makes thinking optional on each step, so Claude can respond faster to routine prompts and reserve deeper thinking for steps that benefit from it. If you want Claude to think more or less often than the current level produces, you can say so directly in your prompt or in `CLAUDE.md`; the model responds to that guidance within its effort setting. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later always use adaptive reasoning. The fixed thinking budget mode and `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` don’t apply to them. On Opus 4.6 and Sonnet 4.6, you can set `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1` to revert to the previous fixed thinking budget controlled by `MAX_THINKING_TOKENS`. See [environment variables](env-vars.md).
+Adaptive reasoning makes thinking optional on each step, so Claude can respond faster to routine prompts and reserve deeper thinking for steps that benefit from it. To ask for more or less thinking in your prompt or `CLAUDE.md` file, see [Steering how often Claude thinks](../04-API-Reference/Guides/build-with-claude-thinking-steering-and-cost.md#tuning-thinking-behavior). Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later always use adaptive reasoning. The fixed thinking budget mode and `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING` don’t apply to them. On Opus 4.6 and Sonnet 4.6, you can set `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1` to revert to the previous fixed thinking budget controlled by `MAX_THINKING_TOKENS`. See [environment variables](env-vars.md).
 
 ### [](#extended-thinking)Extended thinking
 
@@ -678,14 +763,14 @@ Claude Code collapses thinking output by default. Press `Ctrl+O` to toggle verbo
 
 #### [](#where-you-cant-turn-thinking-off)Where you can’t turn thinking off
 
-You can’t turn thinking off on Opus 5.5, Sonnet 5.5, Haiku 5.5, or the Fable models. The session toggle and the `/config` row show `Thinking can't be turned off` for these models instead of offering the switch, and a saved `alwaysThinkingEnabled: false` or `MAX_THINKING_TOKENS=0` has no effect there. On these models, the model decides per step how much to think based on the effort level. The saved setting applies again when you switch to a model that accepts it. To stop or reduce thinking, use the step for your provider:
+You can’t turn thinking off on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, or the Fable models. The session toggle and the `/config` row show `Thinking can't be turned off` for these models. To change how much they think, [set the effort level](#set-the-effort-level). To stop or reduce thinking, use the step for your provider:
 
 - **Anthropic API**: you can turn thinking off on models such as `claude-opus-5`, `claude-sonnet-5`, and `claude-haiku-4-5`. [Aliases](#model-aliases) such as `sonnet` select models where you can’t, so [set the model](#setting-your-model) by its ID.
 - **[Third-party providers](third-party-integrations.md)**: on providers such as Amazon Bedrock and Microsoft Foundry, models with [adaptive reasoning](#adaptive-reasoning-and-fixed-thinking-budgets) may still think with thinking off. [Lower the effort level](#set-the-effort-level) to reduce thinking.
 
-### [](#extended-context)Extended context
+## [](#extended-context)Extended context
 
-Long sessions with large codebases can use a [1 million token context window](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model). Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support it. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with the 1M window by default, with no `[1m]` suffix needed. That includes sessions on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, and [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. To run them with a 200K window instead, see [Turn off 1M context](#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach 1M only through their `[1m]` variant, and access to that variant depends on your plan. On Max, Ultra, Team, and Enterprise plans, including both Team Standard and Team Premium seats, Opus 4.6 with 1M context is included with your subscription. Sonnet 4.6 with 1M context requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) on every subscription plan, including Max and Ultra.
+For long sessions with large codebases, you can use a 1 million token context window on [models that support it](../20-Models/about-claude-models-overview.md#all-models). Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with the 1M window by default, with no `[1m]` suffix needed. That includes sessions on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, and [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. To run them with a 200K window instead, see [Turn off 1M context](#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach 1M only through their `[1m]` variant, and access to that variant depends on your plan. On Max, Ultra, Team, and Enterprise plans, including both Team Standard and Team Premium seats, Opus 4.6 with 1M context is included with your subscription. Sonnet 4.6 with 1M context requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) on every subscription plan, including Max and Ultra.
 
 | Plan | Opus 4.6 with 1M context | Sonnet 4.6 with 1M context |
 |----|----|----|
@@ -693,9 +778,9 @@ Long sessions with large codebases can use a [1 million token context window](..
 | Pro | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 | API and pay-as-you-go | Full access | Full access |
 
-Claude Code checks these plan requirements only when it connects to the Anthropic API directly. If you point `ANTHROPIC_BASE_URL` at an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways) and your saved claude.ai login stays the active credential, Claude Code doesn’t check your plan’s usage credits. The `[1m]` options stay available in `/model`, and the gateway decides whether the request succeeds. Before v2.1.229, Claude Code rejected `/model sonnet[1m]` in that configuration when it couldn’t confirm usage credits on the account. On the Anthropic API, the 1M context window uses standard model pricing with no premium for tokens beyond 200K, except on Haiku 5.5, which [costs more on prompts longer than 100K tokens](#haiku-5-5-context-window-and-pricing). For plans where extended context is included with your subscription, usage remains covered by your subscription. For plans that access extended context through usage credits, tokens are billed to usage credits.
+Claude Code checks these plan requirements only when it connects to the Anthropic API directly. If you point `ANTHROPIC_BASE_URL` at an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways) and your saved claude.ai login stays the active credential, Claude Code doesn’t check your plan’s usage credits. The `[1m]` options stay available in `/model`, and the gateway decides whether the request succeeds. Before v2.1.229, Claude Code rejected `/model sonnet[1m]` in that configuration when it couldn’t confirm usage credits on the account. For plans where extended context is included with your subscription, usage remains covered by your subscription. For plans that access extended context through usage credits, tokens are billed to usage credits. See [Long context pricing](../17-Billing-Plans/about-claude-pricing.md#long-context-pricing) for what long prompts cost on the Anthropic API.
 
-#### [](#select-1m-context-for-opus-4-6-or-sonnet-4-6)Select 1M context for Opus 4.6 or Sonnet 4.6
+### [](#select-1m-context-for-opus-4-6-or-sonnet-4-6)Select 1M context for Opus 4.6 or Sonnet 4.6
 
 For Sonnet 4.6 on [Pro, Max, and Ultra plans](#sonnet-4-6-model-list), start a session with `claude --model 'claude-sonnet-4-6[1m]'`. To select a 1M variant by name, append the `[1m]` suffix to a model alias or a full model name:
 
@@ -708,20 +793,20 @@ For Sonnet 4.6 on [Pro, Max, and Ultra plans](#sonnet-4-6-model-list), start a s
 /model opus[1m]
 ```
 
-#### [](#context-window-behind-an-llm-gateway)Context window behind an LLM gateway
+### [](#context-window-behind-an-llm-gateway)Context window behind an LLM gateway
 
-If you set `ANTHROPIC_BASE_URL` to an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) or another proxy, Claude Code gives each model it recognizes the same context window the model has on the Anthropic API. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later get the 1M window with no `[1m]` variant. A model that reaches 1M only through its `[1m]` variant, such as Opus 4.6, runs at 200K without it. Claude Code can’t detect a lower limit that the gateway or the server behind it enforces. If your gateway rejects requests above 200K tokens, set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000`](env-vars.md) in the environment that starts Claude Code, so sessions on every model [compact at that boundary](#set-the-auto-compact-window).
+If you set `ANTHROPIC_BASE_URL` to an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md) or another proxy, Claude Code gives each model it recognizes the same context window the model has on the Anthropic API. [Models that run with the 1M window by default](#extended-context) get it with no `[1m]` variant. A model that reaches 1M only through its `[1m]` variant, such as Opus 4.6, runs at 200K without it. Claude Code can’t detect a lower limit that the gateway or the server behind it enforces. If your gateway rejects requests above 200K tokens, set [`CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000`](env-vars.md) in the environment that starts Claude Code, so sessions on every model [compact at that boundary](#set-the-auto-compact-window).
 
-#### [](#turn-off-1m-context)Turn off 1M context
+### [](#turn-off-1m-context)Turn off 1M context
 
-To keep sessions at a 200K window, set `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` in your shell or in a [settings file](env-vars.md#set-environment-variables). Claude Code removes the `[1m]` model variants from the model picker. On models that run with the 1M window by default, such as the Fable models, Sonnet 5 and later, and Opus 4.7 and later, it also treats the model as having a 200K context window:
+To keep sessions at a 200K window, set `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` in your shell or in a [settings file](env-vars.md#set-environment-variables). Claude Code removes the `[1m]` model variants from the model picker. It also treats [models that run with the 1M window by default](#extended-context) as having a 200K context window:
 
 - With auto-compaction on, sessions compact at the 200K boundary through [auto-compaction](#set-the-auto-compact-window). Setting the auto-compact window above 200K doesn’t lift the hold, because Claude Code caps that window at the model’s context window.
 - With auto-compaction off, sessions stop at the 200K boundary with the [context-limit error](errors.md#prompt-is-too-long) instead of compacting.
 
-#### [](#haiku-5-5-context-window-and-pricing)Haiku 5.5 context window and pricing
+### [](#haiku-5-5-context-window-and-pricing)Haiku 5.5 context window and pricing
 
-On the Anthropic API, Haiku 5.5 runs with the 1M context window on every plan, with no `[1m]` suffix to select. Its model ID is `claude-haiku-5-5`. To use it, run `/model claude-haiku-5-5` in a session, or start Claude Code from your shell with `claude --model claude-haiku-5-5`. A Haiku 5.5 request costs more per token when its prompt is longer than 100K tokens. See [Anthropic pricing](../17-Billing-Plans/about-claude-pricing.md) for both rates. By default, a Haiku 5.5 session compacts [near 400K tokens](#compaction-near-400k-on-a-1m-model), or [later in some cases](#sessions-that-run-past-400k-on-auto). To compact earlier, [set a smaller auto-compact window](#set-the-auto-compact-window) for the model.
+On the Anthropic API, Haiku 5.5 runs with the 1M context window on every plan. A Haiku 5.5 request costs more per token when its prompt is longer than 100K tokens. See [Anthropic pricing](../17-Billing-Plans/about-claude-pricing.md) for both rates. By default, a Haiku 5.5 session compacts [near 400K tokens](#compaction-near-400k-on-a-1m-model), or [later in some cases](#sessions-that-run-past-400k-on-auto). To compact earlier, [set a smaller auto-compact window](#set-the-auto-compact-window) for the model.
 
 ## [](#context-window-and-auto-compaction)Context window and auto-compaction
 
@@ -869,7 +954,7 @@ export ANTHROPIC_CUSTOM_MODEL_OPTION_DESCRIPTION="Custom deployment routed throu
 - If you omit the name, the entry shows the model’s name when Claude Code [recognizes the ID](#customize-pinned-model-display-and-capabilities), and the model ID otherwise.
 - If you omit the description, Claude Code uses `Custom model (<model-id>)`.
 
-Claude Code lists the custom entry after the built-in entries, and any [`modelPicker`](settings-reference.md#modelpicker) rows you append come after it. Claude Code skips validation for the model ID set in `ANTHROPIC_CUSTOM_MODEL_OPTION`, so you can use any string your API endpoint accepts. When [`availableModels`](#restrict-model-selection) is set, include the custom model ID in the allowlist as well. Otherwise Claude Code filters the custom entry from the picker and rejects a `--model` selection of it like any other excluded model. A custom ID that embeds a family name, such as `my-gateway/claude-opus-5-5`, counts as a specific entry for that family and disables its wildcard, so also list the versions you intend to keep selectable. See [Merge behavior](#merge-behavior).
+Claude Code lists the custom entry after the built-in entries, and any [`modelPicker`](settings-reference.md#modelpicker) rows you append come after it. When [`availableModels`](#restrict-model-selection) is set, include the custom model ID in the allowlist as well. Otherwise Claude Code filters the custom entry from the picker and rejects a `--model` selection of it like any other excluded model. A custom ID that embeds a family name, such as `my-gateway/claude-opus-5-5`, counts as a specific entry for that family and disables its wildcard, so also list the versions you intend to keep selectable. See [Merge behavior](#merge-behavior).
 
 ## [](#environment-variables)Environment variables
 
@@ -885,16 +970,16 @@ Use the following environment variables to control the model names that the alia
 
 On third-party providers, [Customize pinned model display and capabilities](#customize-pinned-model-display-and-capabilities) describes what a pinned model’s row in the `/model` picker shows. Note: `ANTHROPIC_SMALL_FAST_MODEL` is deprecated in favor of `ANTHROPIC_DEFAULT_HAIKU_MODEL`.
 
-### [](#pin-models-for-third-party-deployments)Pin models for third-party deployments
+## [](#pin-models-for-third-party-deployments)Pin models for third-party deployments
 
-Pin model versions before rolling out Claude Code on [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md), [Claude Platform on AWS](claude-platform-on-aws.md), or [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md). Without pinning, Claude Code uses model aliases such as `fable`, `opus`, `sonnet`, and `haiku` that resolve to a built-in default model ID for each provider. That default can lag the newest Anthropic release, and the model it points to may not yet be enabled in a user’s account. When the default is unavailable:
+Pin model versions before rolling out Claude Code on [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md), [Claude Platform on AWS](claude-platform-on-aws.md), or [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud-anthropic-managed.md). Pinning lets you control when your users move to a new model. Without pinning, Claude Code uses model aliases such as `fable`, `opus`, `sonnet`, and `haiku` that resolve to a built-in default model ID for each provider. That default can lag the newest Anthropic release, and the model it points to may not yet be enabled in a user’s account. When the default is unavailable:
 
 - **Amazon Bedrock and Google Cloud’s Agent Platform**: after a [startup check](amazon-bedrock.md#startup-model-checks), users see a notice and the session falls back to an earlier version of the default model. When the default is an Opus model and no Opus version is available, the session falls back to the default Sonnet model.
 - **Microsoft Foundry**: Claude Code switches to an older model or the request fails.
 
 On Amazon Bedrock and Google Cloud’s Agent Platform, a user who starts the session on a specific Sonnet or Opus version, for example with `--model`, `ANTHROPIC_MODEL`, or the `model` setting, pins that version as the session’s default for the matching alias: the startup check skips the built-in default it replaces and shows no fallback notice. Before v2.1.211, the check ran and could show a notice even when a session model was explicitly configured.
 
-Set the model environment variables to specific version IDs as part of your initial setup. Pinning lets you control when your users move to a new model.If you use [Google Cloud’s Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5), [Microsoft Foundry, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed)](../20-Models/about-claude-model-deprecations.md), move off Sonnet 4.5. The model has retired on these platforms, so update your configuration:
+If you use [Google Cloud’s Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-4-5), [Microsoft Foundry, Claude Platform on AWS, or Claude Models on Google Cloud (Anthropic managed)](../20-Models/about-claude-model-deprecations.md), move off Sonnet 4.5. The model has retired on these platforms, so update your configuration:
 
 - **On any Claude Code version**: replace Sonnet 4.5 wherever your configuration names it, such as in the `ANTHROPIC_DEFAULT_SONNET_MODEL` or `ANTHROPIC_MODEL` environment variable, the `--model` flag, or the `availableModels` allowlist.
 - **Before Claude Code v2.1.332, on Agent Platform or Microsoft Foundry**: the `sonnet` alias resolves to Sonnet 4.5, and so does the default model on Microsoft Foundry. Set the `ANTHROPIC_DEFAULT_SONNET_MODEL` environment variable to a newer model such as `claude-sonnet-5`, or on Microsoft Foundry to the newer model’s deployment name. Set the `ANTHROPIC_DEFAULT_OPUS_MODEL` environment variable too, or the default model on Agent Platform can become the Sonnet model you set.
@@ -910,24 +995,31 @@ Use the following environment variables with version-specific model IDs for your
 | Google Cloud’s Agent Platform | `export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-8'` |
 | Microsoft Foundry | `export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-8'` |
 
-Apply the same pattern for `ANTHROPIC_DEFAULT_FABLE_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, and `ANTHROPIC_DEFAULT_HAIKU_MODEL`. For current and legacy model IDs across all providers, see [Models overview](../20-Models/about-claude-models-overview.md). To upgrade users to a new model version, update these environment variables and redeploy. By default, Claude Code treats a pinned ID as having the [1M context window](#extended-context), with no `[1m]` suffix needed, in these cases:
+Apply the same pattern for `ANTHROPIC_DEFAULT_FABLE_MODEL`, `ANTHROPIC_DEFAULT_SONNET_MODEL`, and `ANTHROPIC_DEFAULT_HAIKU_MODEL`. For current and legacy model IDs across all providers, see [Models overview](../20-Models/about-claude-models-overview.md). To upgrade users to a new model version, update these environment variables and redeploy.
 
-- **An ID Claude Code matches to a model with a native 1M window, such as Opus 4.8 or Sonnet 5**: the ID matches when it contains the model’s Anthropic API ID, as `us.anthropic.claude-opus-4-8` contains `claude-opus-4-8`, or when a [`modelOverrides`](#override-model-ids-per-version) entry maps the model to it
-- **An ID Claude Code can’t match to a model**: [set the real window](#correct-the-window-for-a-gateway-or-custom-model-id) if the model behind the ID accepts less. Before v2.1.323, Claude Code assumed 200K by default, so on those versions append `[1m]` to the ID if the model accepts 1M.
+### [](#context-window-for-a-pinned-model-id)Context window for a pinned model ID
 
-For a model that reaches 1M through its `[1m]` variant, such as Opus 4.6 or Sonnet 4.6, enable extended context by appending `[1m]` to the model ID in `ANTHROPIC_DEFAULT_OPUS_MODEL` or `ANTHROPIC_DEFAULT_SONNET_MODEL`:
+The [context window](#extended-context) for a pinned model ID depends on which model Claude Code matches the ID to. For example, an ID matches when it contains the model’s Anthropic API ID, as `us.anthropic.claude-opus-4-8` does, or when a [`modelOverrides`](#override-model-ids-per-version) entry maps the model to it. These are the default windows for each kind of ID:
+
+- **An ID matched to a model with a native 1M window, such as Opus 4.8 or Sonnet 5**: 1M
+- **An ID matched to another model**: 200K. For Opus 4.6 or Sonnet 4.6, append `[1m]` to the ID to get 1M.
+- **An ID that Claude Code can’t match to a model**: 1M. If the model behind the ID accepts less, [set the real window](#correct-the-window-for-a-gateway-or-custom-model-id). Before v2.1.323, Claude Code assumed 200K by default, so on those versions append `[1m]` to the ID if the model accepts 1M.
+
+This example pins Opus 4.6 with the 1M context window:
 
 ```python
 export ANTHROPIC_DEFAULT_OPUS_MODEL='claude-opus-4-6[1m]'
 ```
 
-With the `[1m]` suffix, the pinned alias runs with the 1M context window.
+These rules apply to the `[1m]` suffix:
 
 - Claude Code strips the suffix before sending the model ID to your provider.
 - Only append `[1m]` when the underlying model [supports 1M context](../04-API-Reference/Guides/build-with-claude-context-windows.md#context-window-sizes-by-model).
-- The suffix is read per variable, not per model. On Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, an Opus 4.6 or Sonnet 4.6 ID without `[1m]` in one variable uses 200K context even if another variable sets the same model with the suffix.
+- To get the 1M window on Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry, add the suffix in each variable that names Opus 4.6 or Sonnet 4.6.
 
-When you set an `ANTHROPIC_DEFAULT_*_MODEL` variable, the `/model` picker shows one row for that model in place of the family’s built-in rows, including any 1M context rows. To reach the 1M window without adding the suffix to that variable, your users run `/model opus[1m]`, and Claude Code applies the suffix to the model the variable names. `/model sonnet[1m]` works the same way.
+To reach the 1M window without adding the suffix to `ANTHROPIC_DEFAULT_OPUS_MODEL`, your users run `/model opus[1m]`, and Claude Code applies the suffix to the model the variable names. `/model sonnet[1m]` works the same way.
+
+### [](#add-provider-model-ids-to-an-availablemodels-allowlist)Add provider model IDs to an `availableModels` allowlist
 
 [`availableModels`](#restrict-model-selection) filtering matches on a model alias such as `opus`, a version prefix such as `claude-opus-4-8`, or the full provider-form model ID. Provider-specific prefixes such as `us.anthropic.` are not stripped, so to allow a specific model, map it through [`modelOverrides`](#override-model-ids-per-version) or list its full provider-form ID:
 
@@ -935,6 +1027,32 @@ When you set an `ANTHROPIC_DEFAULT_*_MODEL` variable, the `/model` picker shows 
 - **Pinned models**: list the value you set in the model’s `ANTHROPIC_DEFAULT_*_MODEL` variable
 
 Any `[1m]` suffix is stripped from both the allowlist entry and the requested model before matching.
+
+#### [](#model-picker-with-a-pinned-model)Hide older versions of a pinned model
+
+On Amazon Bedrock and Google Cloud’s Agent Platform, the `/model` picker can list versions older than the one you pin with an `ANTHROPIC_DEFAULT_*_MODEL` variable. For example, if you pin `us.anthropic.claude-opus-4-8` on Amazon Bedrock, users on Claude Code v2.1.345 or later can also select **Opus 4.7** or **Opus 4.6 (1M context)**. The older versions can include ones you haven’t enabled with your provider. By default, the picker hides the row for each newer version of the pinned model unless the session is using that version or started on it. To hide the older versions too, add the [`modelPicker`](settings-reference.md#modelpicker) key to your [managed settings](../13-Enterprise-Admin/managed-settings.md) with its `replaceBuiltInOptions` field set to `true`. Then list the rows to show in the `options` field:
+
+- **Pinned models**: use the [alias](#model-aliases), such as `opus`
+- **Other models**: use your provider’s model ID
+- **Fallbacks**: to keep [automatic model fallback](#automatic-model-fallback) working, add your provider’s IDs for the fallback versions. For example, add versions 4.8, 5, and 5.5 if you haven’t pinned Opus, and versions 5 and 5.5 if you haven’t pinned Sonnet.
+
+This example hides the older versions in a deployment that pins Fable, Opus, Sonnet, and Haiku:
+
+```python
+{
+  "modelPicker": {
+    "replaceBuiltInOptions": true,
+    "options": [
+      { "model": "fable" },
+      { "model": "opus" },
+      { "model": "sonnet" },
+      { "model": "haiku" }
+    ]
+  }
+}
+```
+
+To confirm the change, run `/model` in a new session. The picker shows the **Default** row, rows from your list such as **opus**, and any other model the session is using. Users can still select a hidden model by its ID, for example with the `--model` flag. To block one, see [Restrict model selection](#restrict-model-selection).
 
 ### [](#customize-pinned-model-display-and-capabilities)Customize pinned model display and capabilities
 
@@ -985,21 +1103,11 @@ On platforms that embed Claude Code and set [`CLAUDE_CODE_PROVIDER_MANAGED_BY_HO
 }
 ```
 
-Keys must be Anthropic model IDs as listed in the [Models overview](../20-Models/about-claude-models-overview.md). For dated model IDs, include the date suffix exactly as it appears there. Unknown keys are ignored. To stop the `[claude-code:unrecognized_model]` [diagnostic line](errors.md#unrecognized-model-id-on-a-request) for an ID such as a gateway alias, add an entry with that ID as its value. Overrides replace the built-in model IDs that back each entry in the `/model` picker. On Amazon Bedrock, `modelOverrides` entries take precedence over any inference profiles that Claude Code discovers automatically at startup. Claude Code passes values that are already provider-native, such as Amazon Bedrock inference profile ARNs or Microsoft Foundry deployment names, to the provider as-is. Overrides also apply when you pass an Anthropic model ID directly through `--model`, the `ANTHROPIC_MODEL` environment variable, or an `ANTHROPIC_DEFAULT_*_MODEL` environment variable. On Amazon Bedrock, Google Cloud’s Agent Platform, and [Mantle](amazon-bedrock.md#use-the-mantle-endpoint), an Anthropic model ID with no `modelOverrides` entry resolves to the same provider-specific ID as the `/model` picker row for that version, when the provider supports that version. Mantle supports a subset of versions. For an Anthropic model ID outside that subset, Claude Code sends the raw ID to Mantle without mapping it, unless a `modelOverrides` entry covers it. Before v2.1.200, `--model` and the environment-variable values reached the provider as-is without going through the override map. `modelOverrides` works alongside `availableModels`. The allowlist is evaluated against the Anthropic model ID, not the override value, so an entry like `"opus"` in `availableModels` continues to match even when Opus versions are mapped to ARNs. When `enforceAvailableModels` is set in managed settings, the enforced Default resolves through `modelOverrides` from [managed settings](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) only. An admin’s mapping, such as a version pinned to an inference profile ARN, is honored in the enforced Default. Overrides from user or project settings do not affect it. When `availableModels` is set in [managed settings](../13-Enterprise-Admin/managed-settings.md), only `modelOverrides` from managed settings apply to an Anthropic model ID passed directly through `--model` or the environment variables above. Claude Code ignores overrides in user or project settings for those IDs, and never resolves an ID the managed list excludes through `modelOverrides` from any settings source. This managed-source restriction requires Claude Code v2.1.200 or later. See [Restrict model selection](#restrict-model-selection) for how blocked IDs are handled.
+Keys must be Anthropic model IDs as listed in the [Models overview](../20-Models/about-claude-models-overview.md). For dated model IDs, include the date suffix exactly as it appears there. Unknown keys are ignored. To stop the `[claude-code:unrecognized_model]` [diagnostic line](errors.md#unrecognized-model-id-on-a-request) for an ID such as a gateway alias, add an entry with that ID as its value. Overrides replace the built-in model IDs that back each entry in the `/model` picker. On Amazon Bedrock, `modelOverrides` entries take precedence over any inference profiles that Claude Code discovers automatically at startup. Claude Code passes values that are already provider-native, such as Amazon Bedrock inference profile ARNs or Microsoft Foundry deployment names, to the provider as-is.
 
-### [](#prompt-caching-configuration)Prompt caching configuration
+#### [](#use-modeloverrides-with-model-and-availablemodels)Use `modelOverrides` with `--model` and `availableModels`
 
-Claude Code automatically uses [prompt caching](prompt-caching.md) to optimize performance and reduce costs. You can disable prompt caching globally or for specific model tiers:
-
-| Environment variable | Description |
-|----|----|
-| `DISABLE_PROMPT_CACHING` | Set to `1` to disable prompt caching for all models. Takes precedence over the per-model settings |
-| `DISABLE_PROMPT_CACHING_HAIKU` | Set to `1` to disable prompt caching for the [default Haiku model](prompt-caching.md#disable-prompt-caching) |
-| `DISABLE_PROMPT_CACHING_SONNET` | Set to `1` to disable prompt caching for the [default Sonnet model](prompt-caching.md#disable-prompt-caching) |
-| `DISABLE_PROMPT_CACHING_OPUS` | Set to `1` to disable prompt caching for the [default Opus model](prompt-caching.md#disable-prompt-caching) |
-| `DISABLE_PROMPT_CACHING_FABLE` | Set to `1` to disable prompt caching for Fable models only |
-
-To choose the cache TTL for the main conversation and for subagents separately, see [choose the TTL yourself](prompt-caching.md#choose-the-ttl-yourself). For what triggers a cache miss, see [How Claude Code uses prompt caching](prompt-caching.md).
+Overrides also apply when you pass an Anthropic model ID directly through `--model`, the `ANTHROPIC_MODEL` environment variable, or an `ANTHROPIC_DEFAULT_*_MODEL` environment variable. Before v2.1.200, `--model` and the environment-variable values reached the provider as-is without going through the override map. On Amazon Bedrock, Google Cloud’s Agent Platform, and [Mantle](amazon-bedrock.md#use-the-mantle-endpoint), an Anthropic model ID with no `modelOverrides` entry resolves to a provider-specific ID when the provider supports that model version. Mantle supports a subset of versions. For an Anthropic model ID outside that subset, Claude Code sends the raw ID to Mantle without mapping it, unless a `modelOverrides` entry covers it. `modelOverrides` works alongside `availableModels`. The allowlist is evaluated against the Anthropic model ID, not the override value, so an entry like `"opus"` in `availableModels` continues to match even when Opus versions are mapped to ARNs. When `enforceAvailableModels` is set in managed settings, the enforced Default resolves through `modelOverrides` from [managed settings](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) only. An admin’s mapping, such as a version pinned to an inference profile ARN, is honored in the enforced Default. Overrides from user or project settings do not affect it. When `availableModels` is set in [managed settings](../13-Enterprise-Admin/managed-settings.md), only `modelOverrides` from managed settings apply to an Anthropic model ID passed directly through `--model` or the environment variables above. Claude Code ignores overrides in user or project settings for those IDs, and never resolves an ID the managed list excludes through `modelOverrides` from any settings source. This managed-source restriction requires Claude Code v2.1.200 or later. See [Restrict model selection](#restrict-model-selection) for how blocked IDs are handled.
 
 ## [](#version-history)Version history
 
@@ -1007,12 +1115,17 @@ This table lists the Claude Code version at which each model alias changed the m
 
 | Version | Change |
 |:---|:---|
+| v2.1.354 | `opus` resolves to Opus 5.6 and `sonnet` to Sonnet 5.6. In Claude apps gateway sessions, the aliases resolve to these models only after the gateway [offers them](../13-Enterprise-Admin/claude-apps-gateway-config.md#offer-a-later-opus-or-sonnet). Earlier versions use Sonnet 4.5 on the Amazon Bedrock Invoke API, 4.6 on Claude Platform on AWS, and 5.5 on Claude Models on Google Cloud (Anthropic managed) |
+| v2.1.354 | On the Amazon Bedrock Invoke API, [EU and Asia Pacific regions](amazon-bedrock.md#when-a-default-model-would-run-outside-your-region) can keep Opus 5.5 and Sonnet 4.5 |
+| v2.1.354 | `default` resolves to Sonnet 5.6 where it was Sonnet 5.5, such as on Microsoft Foundry. Outside Enterprise plans, an Opus default resolves to Opus 5.6 on providers where `opus` does |
+| v2.1.352 | In Claude apps gateway sessions, `opus` and `sonnet` resolve to versions that [the gateway sets](../13-Enterprise-Admin/claude-apps-gateway-config.md#which-opus-and-sonnet-versions-developers-get) |
 | v2.1.332 | `sonnet` resolves to Sonnet 5.5 on Google Cloud’s Agent Platform and Microsoft Foundry, and to Sonnet 5 on Mantle alone. `opus` and `default` on Foundry resolve to Opus 5.5 and Sonnet 5.5 |
 | v2.1.321 | `fable` resolves to Fable 5.2, except in Claude apps gateway sessions |
 | v2.1.321 | `best` resolves to the same model as `opus`. Earlier versions use the model `fable` resolves to, where Fable is available |
 | v2.1.293 | `haiku` resolves to Haiku 5.5 on the Anthropic API |
 | v2.1.284 | `sonnet` resolves to Sonnet 5.5 on the Anthropic API |
 | v2.1.280 | `opus` resolves to Opus 5.5 on the Anthropic API, Claude Platform on AWS, Amazon Bedrock, and Google Cloud’s Agent Platform |
+| v2.1.280 | `default` resolves to Opus 5.5 on subscription plans and the Anthropic API. Earlier versions use Sonnet on Pro and Team Standard |
 | v2.1.257 | `fable` resolves to Fable 5.1, except in Claude apps gateway sessions |
 | v2.1.219 | `opus` resolves to Opus 5 on the Anthropic API, Claude Platform on AWS, Amazon Bedrock, and Agent Platform |
 | v2.1.207 | `opus` resolves to Opus 4.8 on Claude Platform on AWS, Amazon Bedrock, and Agent Platform |

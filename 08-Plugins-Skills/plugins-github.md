@@ -2,8 +2,7 @@
 title: "GitHub | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/github"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-21T06:27:06Z"
-last_modified: "Mon, 21 Dec 2026 06:24:04 GMT"
+fetched_at: "2026-12-22T06:27:34Z"
 tags: ["git", "github", "plugins"]
 ---
 
@@ -104,13 +103,13 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 Add Playwright in Claude (opens in new tab)
 
-### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
+Build websites and applications, and manage your Cloudflare account
 
 
-Add Small Business in Claude (opens in new tab)
+Add Cloudflare in Claude (opens in new tab)
 
 View more

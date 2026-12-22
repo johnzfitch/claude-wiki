@@ -2,8 +2,8 @@
 title: "VS Code extension settings and shortcuts - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/vs-code-settings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:07Z"
-last_modified: "Wed, 16 Dec 2026 05:26:03 GMT"
+fetched_at: "2026-12-22T06:28:08Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code", "cli", "prompting"]
 ---
 
@@ -173,7 +173,7 @@ These settings control where Claude opens and what the chat panel shows:
 
 ### [](#keyboard-and-session-settings)Keyboard and session settings
 
-These settings control keyboard shortcuts and what happens to idle or interrupted sessions:
+These settings control keyboard shortcuts, notifications, and what happens to idle or interrupted sessions:
 
 | Setting | Default | Description | Minimum version |
 |:---|:---|:---|:---|
@@ -183,6 +183,7 @@ These settings control keyboard shortcuts and what happens to idle or interrupte
 | `enableReopenClosedSessionShortcut` | `true` | Use Cmd/Ctrl+Shift+T to [reopen the most recently closed Claude session tab](#vs-code-commands-and-shortcuts). | \- |
 | `archiveInactiveSessions` | `14` | [Archive a session automatically](vs-code-guide.md#archive-or-restore-a-session) after this many days without activity: `1`, `2`, `7`, or `14`. Set `0` to turn it off | v2.1.265 |
 | `continueAfterReload` | `true` | After a window reload, Claude [continues the step that was interrupted](vs-code-guide.md#continue-conversations-after-a-reload) in the restored session | v2.1.274 |
+| `systemNotifications` | `false` | Get a notification from your operating system when Claude finishes or needs your answer while you’re in another window. Requires the [**New Look** setting](#turn-the-new-look-on-or-off) to be on | v2.1.354 |
 
 ### [](#startup-settings)Startup settings
 

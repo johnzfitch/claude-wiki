@@ -2,21 +2,16 @@
 title: "Use WIF with Microsoft Entra ID - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/azure"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:40Z"
+fetched_at: "2026-12-22T06:28:48Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with Microsoft Entra ID
 
-Copy page
-
-
-
 Federate Azure managed identities and Entra Workload Identity with the Claude API so your Azure workloads can call Claude without static API keys.
-
-Copy page
-
-
 
 Azure workloads authenticate to the Claude API by presenting a JSON Web Token (JWT) issued by Microsoft Entra ID, then exchanging it for a short-lived Anthropic access token. The setup follows the same shape on every Azure platform:
 
@@ -167,7 +162,7 @@ A longer accepted lifetime means a leaked Entra token stays exchangeable for lon
 
 ### Acquire and use the token
 
-At runtime your workload fetches its Entra token, exchanges it at `POST /v1/oauth/token`, and uses the returned bearer token to call Claude. The SDK handles the exchange and refresh loop when you supply `identity_token_provider`, as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
+At runtime, your workload fetches its Entra token, exchanges it at `POST /v1/oauth/token`, and uses the returned bearer token to call Claude. The SDK handles the exchange and refresh loop when you supply `identity_token_provider`, as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
 
 The samples fetch the managed identity token from the platform’s token endpoint. That endpoint is IMDS on VMs and VM Scale Sets, or the `IDENTITY_ENDPOINT` service on App Service, Functions, and Container Apps. Replace `<APP_ID>` in the `api://<APP_ID>` resource value with the audience app registration’s client ID from [Register the token audience](#register-the-token-audience).
 
@@ -192,6 +187,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -243,7 +242,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello from Azure"}],
 )
@@ -453,7 +452,7 @@ A longer accepted lifetime means a leaked Entra token stays exchangeable for lon
 
 ### Acquire and use the token
 
-At runtime the pod performs the two-hop exchange. It sends the Kubernetes-projected token (the file at `AZURE_FEDERATED_TOKEN_FILE`) to Entra’s token endpoint as a federated `client_credentials` assertion. It then exchanges the resulting Entra access token at `POST /v1/oauth/token`. The SDK handles the second exchange and the refresh loop when you supply `identity_token_provider`, as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
+At runtime, the pod performs the two-hop exchange. It sends the Kubernetes-projected token (the file at `AZURE_FEDERATED_TOKEN_FILE`) to Entra’s token endpoint as a federated `client_credentials` assertion. It then exchanges the resulting Entra access token at `POST /v1/oauth/token`. The SDK handles the second exchange and the refresh loop when you supply `identity_token_provider`, as shown in the following examples. Where that option takes a token provider, the SDK calls it again for each refresh.
 
 Two different client IDs appear in the samples. `<APP_ID>` is the audience app registration’s client ID from [Register the token audience](#register-the-token-audience). The scope `api://<APP_ID>/.default` asks Entra for a token addressed to that audience. `AZURE_CLIENT_ID`, which the webhook injects, is the managed identity’s client ID and identifies the caller. Do not substitute one for the other.
 
@@ -478,6 +477,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -520,7 +523,7 @@ client = anthropic.Anthropic(
 )
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello from Azure"}],
 )
@@ -567,3 +570,5 @@ Lock the rule’s `match` block to the narrowest scope that fits your use case:
 - Review the full configuration model in [Workload Identity Federation](manage-claude-workload-identity-federation.md).
 - For AWS, Google Cloud, GitHub Actions, and Kubernetes, see [Identity providers](manage-claude-workload-identity-federation.md#identity-providers).
 - For environment variables, profile files, and credential precedence, see the [WIF reference](manage-claude-wif-reference.md).
+
+[PreviousUse WIF with Google Cloud](manage-claude-wif-providers-gcp.md)[NextGitHub Actions](manage-claude-wif-providers-github-actions.md)

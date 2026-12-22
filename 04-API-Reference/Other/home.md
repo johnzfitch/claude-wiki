@@ -2,7 +2,7 @@
 title: "Start building with Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/home"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:35Z"
+fetched_at: "2026-12-22T06:27:10Z"
 tags: ["api", "sdk"]
 ---
 
@@ -10,9 +10,7 @@ tags: ["api", "sdk"]
 
 Claude Platform gives you programmatic access to the same Claude models used in claude.ai and Claude Code.
 
-Search⌘KCtrlK
-
-[Quickstart](../../01-Getting-Started/get-started.md)[Get API key](spending-cost.md)
+[Quickstart](../../01-Getting-Started/get-started.md)[Get API key](platform-claude-com-playground.md)
 
 /claude-api build an agent that triages our support queue nightly. Start a new project for it.
 
@@ -32,7 +30,7 @@ Automate workAutomate
 
 ## Explore Claude models
 
-If you’re unsure which model to use, start with [Claude Opus 5.5](../../20-Models/models-opus-5-5-overview.md) for most workloads. Use [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, vision, and tool use.
+If you’re unsure which model to use, start with [Claude Opus 5.6](../../20-Models/models-opus-5-6-overview.md) for most workloads. Use [Claude Fable 5.2](../../20-Models/models-fable-5-2-overview.md) for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.6 at higher effort still fall short. All current models support text and image input, text output, multilingual capabilities, and tool use. If your organization uses zero data retention, check the [data retention requirements](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) before you choose Claude Opus 5.6 or Claude Fable 5.2.
 
 ### [Fable 5.2](../../20-Models/models-fable-5-2-overview.md)
 
@@ -45,22 +43,22 @@ For demanding reasoning and long-horizon agentic work
 - Input / MTok \$8
 - Output / MTok \$40
 
-### [Opus 5.5](../../20-Models/models-opus-5-5-overview.md)
+### [Opus 5.6](../../20-Models/models-opus-5-6-overview.md)
 
 Complex projects
 
-`claude-opus-5-5`
+`claude-opus-5-6`
 
 For long-running agentic coding and knowledge work
 
 - Input / MTok \$4
 - Output / MTok \$20
 
-### [Sonnet 5.5](../../20-Models/models-sonnet-5-5-overview.md)
+### [Sonnet 5.6](../../20-Models/models-sonnet-5-6-overview.md)
 
 Everyday tasks
 
-`claude-sonnet-5-5`
+`claude-sonnet-5-6`
 
 The best combination of speed and intelligence
 
@@ -110,7 +108,7 @@ Anthropic offers [client SDKs](cli-sdks-libraries-overview.md) in many popular l
 
 [Python SDK docs](cli-sdks-libraries-sdks-python.md)[PyPI(opens in new tab)](https://pypi.org/project/anthropic/)
 
-LanguagePython
+LanguagePython
 
 \$
 
@@ -129,7 +127,7 @@ import anthropic
 
 client = anthropic.Anthropic()
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -156,7 +154,7 @@ Claude asks to call them; your code runs them and returns the result.
 
 ### [Structured outputs](../Guides/build-with-claude-structured-outputs.md)
 
-Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
+Makes Claude’s response follow a JSON schema that you give.
 
 lowmediumhighxhighmax
 
@@ -270,25 +268,25 @@ Keep the account and billing you already have.
 
 ## What’s new
 
-- Dec 11
-  [Delete projects in the new projects experience through the Compliance API](../../20-Models/release-notes-overview.md#compliance-api-delete-new-projects)
-  The Compliance API can delete projects in the new projects experience and their files.
+- Dec 21
+  [Claude Opus 5.6](../../20-Models/release-notes-overview.md#claude-opus-5-6)
+  We’ve launched Claude Opus 5.6 (claude-opus-5-6), built for long-running agentic coding and knowledge work.
 
-- Dec 10
-  [Admin API project tags](../../20-Models/release-notes-overview.md#admin-api-project-tags)
-  You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
+- Dec 21
+  [Claude Sonnet 5.6](../../20-Models/release-notes-overview.md#claude-sonnet-5-6)
+  We’ve launched Claude Sonnet 5.6 (claude-sonnet-5-6), built for well-scoped coding, agent, and enterprise workloads.
 
-- Dec 10
-  [OpenTelemetry spans for Message Batch requests](../../20-Models/release-notes-overview.md#opentelemetry-message-batch-spans)
-  The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
+- Dec 21
+  [Structured outputs on models later than Claude 5.5](../../20-Models/release-notes-overview.md#structured-outputs-later-models)
+  On models later than Claude 5.5, a response with structured outputs or strict tool calls can stop with the new stop reason schema_enforcement_failed.
 
-- Dec 9
-  [Permission policies on custom tools](../../20-Models/release-notes-overview.md#custom-tool-permission-policies)
-  We’ve added permission policies to custom tools in Claude Managed Agents.
+- Dec 21
+  [Claude Academy enrollments in the Admin API](../../20-Models/release-notes-overview.md#academy-enrollments)
+  Claude Enterprise organizations can now use the Admin API to read which members took which Claude Academy courses and who completed them.
 
-- Dec 9
-  [Admin API IP allowlist](../../20-Models/release-notes-overview.md#admin-api-ip-allowlist)
-  You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API.
+- Dec 21
+  [Fast mode for Claude Opus 5.6 on Claude Models on Google Cloud (Anthropic managed)](../../20-Models/release-notes-overview.md#fast-mode-claude-opus-5-6-google-cloud-anthropic-managed)
+  On Claude Models on Google Cloud (Anthropic managed), we’ve launched fast mode for Claude Opus 5.6.
 
 - [Release notes](../../20-Models/release-notes-overview.md)
 
@@ -310,7 +308,7 @@ Keep the account and billing you already have.
   Interactive courses to master Claude
 
 - 
-  ### [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)
+  ### [Claude Code(opens in new tab)](../../01-Getting-Started/overview.md)
 
   An agentic coding assistant
 

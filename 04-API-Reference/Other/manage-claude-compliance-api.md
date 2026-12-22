@@ -2,27 +2,19 @@
 title: "Compliance API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:01Z"
+fetched_at: "2026-12-22T06:28:43Z"
 tags: ["api"]
 ---
 
 # Compliance API
 
-Copy page
-
-
-
 Programmatic access to your organization’s Claude activity, chats, files, projects, sessions in Claude apps, and users for compliance, audit, and governance.
-
-Copy page
-
-
 
 The Compliance API gives Claude Enterprise and Claude Console customers programmatic access to their organization’s Activity Feed. For Claude Enterprise organizations, it also covers the directory of users, roles, and groups across every linked organization; the effective settings in force for each organization; the underlying chats, files, and projects in claude.ai organizations; and sessions in Cowork, Claude Code, Claude Science, Claude for Microsoft 365, the Claude add-ins for Google Docs, Google Sheets, and Google Slides, Claude in Chrome, Claude Tag, and the new projects experience. Security, legal, and compliance teams use it to audit activity, retrieve or delete content, and feed events into downstream tooling.
 
 
 
-Two key types unlock the Compliance API. A **Compliance Access Key** (created in claude.ai) reaches every endpoint but parts of the Safety Cases API, and an **Admin API key** (created in Claude Console) reaches the Activity Feed. An Admin API key that you create while the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access) is available to your organization also reaches that API. See [Which key do you need?](manage-claude-compliance-api-access.md#which-key-do-you-need) for the full key-type comparison.
+What you can reach depends on your credential. To compare the key types, see [Which key do you need?](manage-claude-compliance-api-access.md#which-key-do-you-need) on the Compliance API setup page.
 
 The following call returns the most recent activity event in your organization. Any key with the `read:compliance_activities` scope can make it. To create a key and grant it that scope, see [Set up the Compliance API](manage-claude-compliance-api-access.md).
 
@@ -76,10 +68,15 @@ Response
 Every endpoint lives under `/v1/compliance/*` and takes the `anthropic-version` header ([API versions](../Endpoints/versioning.md)) on every request. How you send a request depends on your organization:
 
 - **Organizations with a Compliance Access Key or an Admin API key:** Send requests to `https://api.anthropic.com` and pass the key in the `x-api-key` header. To provision a key, see [Set up the Compliance API](manage-claude-compliance-api-access.md).
-- **Claude Models on Google Cloud (Anthropic managed) organizations:** You don’t create these keys. To read the Activity Feed, use the organization-level base URL and the platform’s credentials. See [Making requests on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests).
-- **Claude Platform on AWS organizations:** You don’t create these keys. To read the Activity Feed, use the platform’s base URL and credentials. See [Making requests on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests).
+- **Claude Models on Google Cloud (Anthropic managed) organizations:** You don’t create these keys. To read the Activity Feed or call the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access), use the platform’s credentials and its base URL without the workspace. See [Making requests on Claude Models on Google Cloud (Anthropic managed)](../Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md#making-requests).
+- **Claude Platform on AWS organizations:** You don’t create these keys. To read the Activity Feed or call the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access), use the platform’s base URL and credentials. See [Making requests on Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md#making-requests).
 
-The Activity Feed (`GET /v1/compliance/activities`) is available to any key that carries the `read:compliance_activities` scope; see [Query the Activity Feed](manage-claude-compliance-activity-feed.md) for filters, pagination, and the full `Activity` object. The remaining endpoints require a Compliance Access Key carrying the relevant scope. The exception is the [Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access): an Admin API key that you create while that API is available to your organization also reaches it.
+A credential’s type and scopes determine what it reaches:
+
+- The Activity Feed (`GET /v1/compliance/activities`) is available to any key that carries the `read:compliance_activities` scope. For filters, pagination, and the full `Activity` object, see [Query the Activity Feed](manage-claude-compliance-activity-feed.md).
+- The Safety Case endpoints accept some Compliance Access Keys and Console Admin API keys. See [Get access to the Safety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access).
+- To [read a flagged message](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message), use an OAuth access token instead of a key.
+- The remaining endpoints require a Compliance Access Key carrying the relevant scope.
 
 A Claude Enterprise tenant has one parent organization (the top-level container that centralizes identity) with linked organizations of two kinds: claude.ai organizations, where users chat and store content, and Claude Console organizations, where users manage Claude API workloads. For a key that covers the parent organization, the directory endpoints (organizations, users, roles, and groups) return data from every linked organization of either kind. The content endpoints (chats, files, projects, project attachments, and sessions) serve Claude Enterprise data only:
 
@@ -166,3 +163,5 @@ Endpoint paths, parameters, and response schemas for every Compliance API call.
 [Compliance API FAQ](manage-claude-compliance-faq.md)
 
 Answers to common key, scope, availability, and integration questions.
+
+[PreviousBuild an integration](manage-claude-inference-hooks-endpoint.md)[NextSet up the Compliance API](manage-claude-compliance-api-access.md)

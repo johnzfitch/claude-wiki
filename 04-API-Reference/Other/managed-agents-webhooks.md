@@ -2,36 +2,49 @@
 title: "Subscribe to webhooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/webhooks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:13Z"
+fetched_at: "2026-12-22T06:28:24Z"
 tags: ["api", "hooks"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Sessions](managed-agents-sessions.md)
+
 # Subscribe to webhooks
-
-Copy page
-
-
 
 Get notified when major events occur without polling.
 
-Copy page
+Session
 
-
+Event
 
-Webhooks
+Endpoint
 
+`POST /hooks/claude`200
+
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Sessions are long-running interactions. Although most real-time interactions occur through the [SSE event stream](managed-agents-events-and-streaming.md), webhooks notify you of major state changes.
 
@@ -39,19 +52,21 @@ Webhook events return the event `type` and `id`, not the full object. When you r
 
 ## Supported event types
 
-Session events
+Session eventsSession events
 
-Vault events
+Vault eventsVault events
 
-Agent events
+Agent eventsAgent events
 
-Deployment events
+Deployment eventsDeployment events
 
-Deployment run events
+Deployment run eventsDeployment run events
 
-Environment events
+Environment eventsEnvironment events
 
-Memory store events
+Memory store eventsMemory store events
+
+
 
 Session events
 
@@ -166,6 +181,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -233,6 +250,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -268,10 +287,7 @@ The top-level `event.id` is unique for each event, not for each delivery. If you
 
 ## Availability
 
-Webhooks
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Webhooks are the same across all supported platforms.
@@ -279,49 +295,46 @@ Availability requirements for Webhooks are the same across all supported platfor
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousInspect sessions](managed-agents-session-observability.md)[NextDefine outcomes](managed-agents-define-outcomes.md)

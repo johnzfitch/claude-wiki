@@ -2,7 +2,7 @@
 title: "Use the Claude widget on Android | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10534883-using-the-claude-widget-on-android"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-21T06:27:34Z"
+fetched_at: "2026-12-22T06:27:33Z"
 tags: ["desktop"]
 ---
 
@@ -39,7 +39,7 @@ The widget offers three quick-access buttons:
 
 - A microphone button for voice dictation
 
-You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](https://support.claude.com/en/articles/18999073)**.
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs Android 12 or later. Learn more about **[making your own home screen widgets with Claude for Android](make-your-own-home-screen-widgets-with-claude-for-android-claude-help-center.md)**.
 
 ## Use the widget
 

@@ -2,21 +2,16 @@
 title: "Use WIF with GitHub Actions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/wif-providers/github-actions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:04Z"
+fetched_at: "2026-12-22T06:27:58Z"
 tags: ["api", "git", "github"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+3.  [Workload Identity Federation](manage-claude-workload-identity-federation.md)
+
 # Use WIF with GitHub Actions
 
-Copy page
-
-
-
 Authenticate GitHub Actions workflows to the Claude API with short-lived identity tokens instead of long-lived API keys.
-
-Copy page
-
-
 
 Every GitHub Actions workflow run can request a signed identity token from GitHub’s hosted issuer at `https://token.actions.githubusercontent.com`. With Workload Identity Federation (WIF), your workflow exchanges that token for a short-lived Anthropic access token. Your CI jobs can then call the Claude API without an `ANTHROPIC_API_KEY` secret stored in your repository.
 
@@ -188,6 +183,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -201,7 +200,7 @@ import anthropic
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -231,3 +230,5 @@ Lock the rule’s `match` block to the narrowest scope that fits your use case:
 
 - [Workload Identity Federation](manage-claude-workload-identity-federation.md): full setup walkthrough, environment variables, and credential precedence.
 - [Authentication](manage-claude-authentication.md): how federation compares to API keys.
+
+[PreviousMicrosoft Entra ID](manage-claude-wif-providers-azure.md)[NextKubernetes](manage-claude-wif-providers-kubernetes.md)

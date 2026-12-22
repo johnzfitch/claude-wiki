@@ -139,7 +139,7 @@ If you don’t have a Claude Console organization, create one in the Console at 
 
     ### Start building
 
-    Your credits appear in the **Promotional credits** section of the [Billing](../Other/spending-cost.md) page (`platform.claude.com/spending/billing`) in the Console. Make your first request in the linked organization. See [Get started with Claude](../../01-Getting-Started/get-started.md).
+    Your credits appear in the **Promotional credits** section of the [Billing](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Console. Make your first request in the linked organization. See [Get started with Claude](../../01-Getting-Started/get-started.md).
 
 
 
@@ -167,7 +167,7 @@ These API credits can only be used on the Claude Platform. The following table s
 - **Order.** Included credits are spent first, then any credits you’ve purchased. Auto-reload is based only on your purchased balance. It reloads when that balance reaches your threshold, even if included credits remain.
 - **Expiry.** Unused credits expire at the end of each billing cycle (or monthly for annual plans) and don’t roll over.
 - **Sharing.** All usage of the [covered products](#what-the-credits-cover) in the linked organization draws from the same balance. To cap spending on a project, give it its own workspace and set that workspace’s [spend limit](../Other/manage-claude-workspaces.md#setting-workspace-limits).
-- **Visibility.** Your credits appear in the **Promotional credits** section of the [Billing](../Other/spending-cost.md) page (`platform.claude.com/spending/billing`) in the Console, with the amount and expiry date.
+- **Visibility.** Your credits appear in the **Promotional credits** section of the [Billing](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Console, with the amount and expiry date.
 - **Your Claude plan.** Credits don’t change your usage limits in Claude or Claude Code.
 
 ## Spend limits and rate limits
@@ -181,7 +181,7 @@ Credits don’t change how [rate limits and spend limits](../Endpoints/rate-limi
 ### When credits run out
 
 - **If the organization has other credits**, requests continue using purchased credits. Auto-reload, if it’s turned on, adds credits to the purchased balance.
-- **If the organization has no credits left**, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan. To keep building, purchase credits or turn on auto-reload on the [Billing](../Other/spending-cost.md) page (`platform.claude.com/spending/billing`) in the Console.
+- **If the organization has no credits left**, API requests stop until your next monthly API credits arrive. Usage is never charged to your Claude plan. To keep building, purchase credits or turn on auto-reload on the [Billing](../Other/platform-claude-com-playground.md) page (`platform.claude.com/spending/billing`) in the Console.
 - **If your organization is invoiced through Anthropic sales**, usage beyond the API credits is billed as usual.
 
 When the balance is exhausted, requests return:
@@ -216,7 +216,7 @@ Your monthly cost depends mainly on the model you choose and how often your appl
 - Choose a model that fits each task. To learn how, see [Choosing the right model](../../20-Models/about-claude-models-choosing-a-model.md).
 - Use [prompt caching](../Guides/build-with-claude-prompt-caching.md) for repeated context.
 - Use the [Message Batches API](../Guides/build-with-claude-batch-processing.md) for work that doesn’t need an immediate response. It costs 50 percent less.
-- Check [pricing](../../17-Billing-Plans/about-claude-pricing.md) and track spend on the [Cost](../Other/spending-cost.md) page in the Claude Console.
+- Check [pricing](../../17-Billing-Plans/about-claude-pricing.md) and track spend on the [Cost](../Other/platform-claude-com-playground.md) page in the Claude Console.
 
 ## Related
 
@@ -236,15 +236,7 @@ Path: 04-API-Reference/About/about-claude-glossary.md
 
 # Glossary
 
-Copy page
-
-
-
 These concepts are not unique to Claude. This page presents a brief summary of key terms.
-
-Copy page
-
-
 
 ## Context window
 
@@ -305,6 +297,8 @@ Time to first token (TTFT) is a performance metric that measures the time it tak
 ## Tokens
 
 Tokens are the smallest individual units of a language model, and can correspond to words, subwords, characters, or even bytes (in the case of Unicode). For Claude, the number of characters a token represents depends on the model and the language. Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models, on which a token represents approximately 3.5 English characters. To get exact counts, use [token counting](../Guides/build-with-claude-token-counting.md) with the model you plan to use. Tokens are typically hidden when interacting with language models at the “text” level but become relevant when examining the exact inputs and outputs of a language model. When Claude is provided with text to evaluate, the text (consisting of a series of characters) is encoded into a series of tokens for the model to process. Larger tokens improve data efficiency during inference and pretraining (and are used when possible), whereas smaller tokens allow a model to handle uncommon or never-before-seen words. The choice of tokenization method can impact the model’s performance, vocabulary size, and ability to handle out-of-vocabulary words.
+
+[PreviousModel cards](../Other/resources-overview.md)[NextCLI](../Other/cli-sdks-libraries-cli-quickstart.md)
 
 ---
 
@@ -466,15 +460,7 @@ Path: 04-API-Reference/About/about-claude-use-case-guides-commerce-agents.md
 
 # Commerce agent
 
-Copy page
-
-
-
 Build a shopping agent and a merchant agent on Claude using Claude for commerce, an open-source blueprint with working implementations on the Messages API, the Claude Agent SDK, and Claude Managed Agents.
-
-Copy page
-
-
 
 This guide shows how to build commerce agents on Claude: a shopping agent that customers use inside your app, and a merchant agent for the people running the store, whether that is the business’s own operations staff or the sellers on its platform. It does that through Claude for commerce, an open-source blueprint that includes the following:
 
@@ -534,7 +520,7 @@ The Messages API and Agent SDK runtimes run against the Claude API, [Amazon Bedr
 
 ## Build your own with the Claude Code plugin
 
-The blueprint ships with a [Claude Code](../../02-Claude-Code-CLI/code-home.md) plugin that reads the cloned repository as its reference and builds an agent against your own systems. Its four commands cover the path from nothing to a tested agent:
+The blueprint ships with a [Claude Code](../../01-Getting-Started/overview.md) plugin that reads the cloned repository as its reference and builds an agent against your own systems. Its four commands cover the path from nothing to a tested agent:
 
 | Command | What it does |
 |----|----|
@@ -559,6 +545,8 @@ Clone the blueprint and run both agents locally.
 
 Read how the agents are built and why.
 
+[PreviousLegal summarization](about-claude-use-case-guides-legal-summarization.md)[NextDefine success and build evaluations](../Test-Evaluate/test-and-evaluate-develop-tests.md)
+
 ---
 
 ## Content moderation - Claude Platform Docs
@@ -566,17 +554,19 @@ Read how the agents are built and why.
 Source: https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation
 Path: 04-API-Reference/About/about-claude-use-case-guides-content-moderation.md
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Content moderation
-
-Copy page
-
-
 
 Content moderation is a critical aspect of maintaining a safe, respectful, and productive environment in digital applications. This guide discusses how Claude can be used to moderate content within your digital application.
 
-Copy page
+Great tips, thanks!Allow
 
-
+Free gift cards, click…Spam
+
+That game was killerAllow
+
+Needs a second lookReview
 
 > Visit the [content moderation recipe](https://platform.claude.com/cookbook/misc-building-moderation-filter) in the Claude Cookbook to see an example content moderation implementation using Claude.
 
@@ -639,6 +629,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -744,6 +736,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -832,6 +826,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -924,7 +920,7 @@ Once you are confident in the quality of your solution, it’s time to deploy it
 
 ## Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
 
 ### Define topics and provide examples
 
@@ -943,6 +939,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -1055,6 +1053,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -1136,6 +1136,8 @@ View a fully implemented code-based example of how to use Claude for content mod
 
 Explore guardrail techniques to moderate interactions with Claude.
 
+[PreviousCustomer support agent](about-claude-use-case-guides-customer-support-chat.md)[NextLegal summarization](about-claude-use-case-guides-legal-summarization.md)
+
 ---
 
 ## Customer support agent - Claude Platform Docs
@@ -1143,17 +1145,17 @@ Explore guardrail techniques to moderate interactions with Claude.
 Source: https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat
 Path: 04-API-Reference/About/about-claude-use-case-guides-customer-support-chat.md
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Customer support agent
-
-Copy page
-
-
 
 Build a customer support chatbot with Claude that answers product questions, stays on topic, and generates quotes through tool use.
 
-Copy page
+Does my policy cover a rental car?
 
-
+It does, for up to 30 days. Want a quote with that added? 
+
+Get a quote**Talk to an agent
 
 ## Prerequisites
 
@@ -1320,9 +1322,9 @@ The average time it takes for the chatbot to resolve an inquiry. This varies wid
 
 ### Choose the right Claude model
 
-The choice of model depends on the trade-offs among cost, accuracy, and response time.
+The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.6. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
 
-For customer support chat, Claude Opus 5.5 is well suited to balance intelligence, latency, and cost, including the most complex support scenarios that require deep reasoning across long, multistep conversations. However, for instances where you have a conversation flow with multiple prompts including RAG, tool use, or long-context prompts, Claude Haiku 5.5 might be more suitable to optimize for latency. [Effort](../Guides/build-with-claude-effort.md) is its main control for speed: `low` is the fastest level, suited to chat and short tool tasks.
+For faster replies, lower the [effort](../Guides/build-with-claude-effort.md) level. If retrieval-augmented generation (RAG), tool use, or long prompts still make replies too slow, try Claude Haiku 5.5. That model is fastest at `low` effort, which suits chat and short tool tasks.
 
 ### Build a strong prompt
 
@@ -1531,7 +1533,7 @@ Add the model name, the tool definition, and a stub implementation to `config.py
 ```python
 import time
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 TOOLS = [
     {
@@ -1592,6 +1594,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -1765,7 +1769,7 @@ Prompting often requires testing and optimization for it to be production ready.
 
 ### Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
 
 #### Reduce long context latency with RAG
 
@@ -1810,7 +1814,7 @@ In some cases, streaming makes it possible to use more advanced models with high
 
 As the complexity of your chatbot grows, your application architecture can evolve to match. Before you add further layers to your architecture, consider the following less exhaustive options:
 
-- Ensure that you are making the most out of your prompts and optimizing through prompt engineering. Use the [prompt engineering guides](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) to write the most effective prompts.
+- Ensure that you are making the most out of your prompts and optimizing through prompt engineering. Use the [prompt engineering guides](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) to write the most effective prompts.
 - Add additional [tools](../Agents-Tools/agents-and-tools-tool-use-overview.md) to the prompt (which can include [prompt chains](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#chain-complex-prompts)) and see if you can achieve the functionality required.
 
 If your chatbot handles incredibly varied tasks, you might want to consider adding a [separate intent classifier](https://platform.claude.com/cookbook/capabilities-classification-guide) to route the initial customer query. For the existing application, this would involve creating a decision tree that would route customer queries through the classifier and then to specialized conversations (with their own set of tools and system prompts). Note that this method requires an additional call to Claude that can increase latency.
@@ -1851,9 +1855,11 @@ Stream responses so customers see answers as they generate.
 
 
 
-[Prompt engineering](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)
+[Prompt engineering](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md)
 
 Refine your system prompt and examples for better task performance.
+
+[PreviousTicket routing](about-claude-use-case-guides-ticket-routing.md)[NextContent moderation](about-claude-use-case-guides-content-moderation.md)
 
 ---
 
@@ -1862,17 +1868,21 @@ Refine your system prompt and examples for better task performance.
 Source: https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization
 Path: 04-API-Reference/About/about-claude-use-case-guides-legal-summarization.md
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Legal summarization
-
-Copy page
-
-
 
 This guide walks through how to use Claude’s advanced natural language processing capabilities to efficiently summarize legal documents, extracting key information and expediting legal research. With Claude, you can streamline the review of contracts, litigation prep, and regulatory work, saving time and ensuring accuracy in your legal processes.
 
-Copy page
+Sublease summary
 
-
+Term
+
+Parties2
+
+Rent\$4,200
+
+EndsJun 30
 
 > Visit the [summarization recipe](https://platform.claude.com/cookbook/capabilities-summarization-guide) in the Claude Cookbook to see an example legal summarization implementation using Claude.
 
@@ -1921,6 +1931,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -1973,37 +1985,25 @@ See the guide on [establishing success criteria](../Test-Evaluate/test-and-evalu
 
 ### Select the right Claude model
 
-Model accuracy is extremely important when summarizing legal documents. Claude Opus 5.5 is an excellent choice for use cases such as this where high accuracy is required. If the size and quantity of your documents are large such that costs start to become a concern, you can also try using a smaller model such as Claude Haiku 5.5.
+Legal summaries must be accurate, so start with Claude Opus 5.6. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
 
-To help estimate these costs, the following is a comparison of the cost to summarize 1,000 sublease agreements using Opus and Haiku models:
+The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each. For Claude Opus 5.6, use the Claude Opus 5.5 column as a guide. The prices are the same, but token counts can differ.
 
-- **Content size**
+| Estimate | Claude Opus 5.5 | Claude Haiku 5.5 |
+|----|----|----|
+| Input tokens per agreement | 108,000 | 108,000 |
+| Output tokens per summary, including thinking | 6,200 | 3,100 |
+| Price per million input tokens | \$4.00 USD | \$0.50 USD |
+| Price per million output tokens | \$20.00 USD | \$2.50 USD |
+| Input cost for 1,000 agreements | \$432.00 USD | \$54.00 USD |
+| Output cost for 1,000 summaries | \$124.00 USD | \$7.75 USD |
+| **Total cost** | **\$556.00 USD** | **\$61.75 USD** |
 
-  - Number of agreements: 1,000
-  - Characters per agreement: 300,000
-  - Total characters: 300M
+The token counts are based on running the example in the [Build a strong prompt](#build-a-strong-prompt) section on this guide’s sample agreement. On both models in the table, that request used about 105,000 input tokens, or about 1 token per 2.8 characters. The table applies that rate to 300,000 characters.
 
-- **Estimated tokens**
+The Claude Haiku 5.5 estimate uses its [long-prompt prices](../../17-Billing-Plans/about-claude-pricing.md#long-context-pricing), because each prompt is over 100,000 tokens. At or under that length, you pay \$0.10 USD per million input tokens and \$0.50 USD per million output tokens. To see which prices apply to a document, use [token counting](../Guides/build-with-claude-token-counting.md) with the `claude-haiku-5-5` model.
 
-  - Input tokens: 108M, about 108,000 per agreement (about 1 token per 2.8 characters, the rate both models showed on this guide’s sample agreement)
-  - Output tokens per summary, including any thinking tokens, which are billed as output: about 6,200 on Claude Opus 5.5 and 3,100 on Claude Haiku 5.5
-  - Total output tokens: 6.2M on Claude Opus 5.5 and 3.1M on Claude Haiku 5.5
-
-- **Claude Opus 5.5 estimated cost**
-
-  - Input token cost: 108 MTok \* \$4.00/MTok = \$432.00 USD
-  - Output token cost: 6.2 MTok \* \$20.00/MTok = \$124.00 USD
-  - Total cost: \$432.00 + \$124.00 = \$556.00 USD
-
-- **Claude Haiku 5.5 estimated cost**, at its prices for prompts over 100,000 tokens
-
-  - Input token cost: 108 MTok \* \$0.50/MTok = \$54.00 USD
-  - Output token cost: 3.1 MTok \* \$2.50/MTok = \$7.75 USD
-  - Total cost: \$54.00 + \$7.75 = \$61.75 USD
-
-
-
-Actual costs might differ from these estimates. The token counts come from running the example in the [Build a strong prompt](#build-a-strong-prompt) section on this guide’s sample agreement, about 105,000 input tokens, and output length varies with the document and from run to run. Each agreement here is one prompt of about 108,000 tokens, over the 100,000-token threshold of Claude Haiku 5.5’s [long-prompt prices](../../17-Billing-Plans/about-claude-pricing.md#long-context-pricing). A document whose prompt stays at or under 100,000 tokens pays \$0.10 / \$0.50 USD per million input / output tokens instead. To see which prices apply, count your documents with [token counting](../Guides/build-with-claude-token-counting.md) and `model` set to `claude-haiku-5-5`.
+Output length varies by document and from run to run, so your cost might differ. To estimate it, summarize a few of your own documents. Multiply each response’s token counts by the model’s rates in [Pricing](../../17-Billing-Plans/about-claude-pricing.md). Then, scale the average cost to your number of documents.
 
 ### Transform documents into a format that Claude can process
 
@@ -2028,6 +2028,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -2070,7 +2074,7 @@ print(document_text[:50000])
 
 In this example, you first download a PDF of a sample sublease agreement used in the Claude Cookbook’s [summarization recipe](https://platform.claude.com/cookbook/capabilities-summarization-guide). This agreement was sourced from a publicly available sublease agreement from the [sec.gov website](https://www.sec.gov/Archives/edgar/data/1045425/000119312507044370/dex1032.htm).
 
-The example uses the `pypdf` library to extract the contents of the PDF and convert it to text. The text data is then cleaned by removing page numbers and extra whitespace.
+The example uses the `pypdf` library to extract the contents of the PDF and convert it to text. The example then cleans the text by removing page numbers and extra whitespace.
 
 ### Build a strong prompt
 
@@ -2096,6 +2100,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -2106,7 +2114,7 @@ client = anthropic.Anthropic()
 
 
 def summarize_document(
-    text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+    text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
 ):
     # Format the details to extract to be placed within the prompt's context
     details_to_extract_str = "\n".join(details_to_extract)
@@ -2189,7 +2197,7 @@ Here are some additional considerations to keep in mind as you deploy your solut
 
 ## Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md). Here are some advanced strategies:
 
 ### Perform meta-summarization to summarize long documents
 
@@ -2215,6 +2223,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -2225,7 +2237,7 @@ def chunk_text(text, chunk_size=20000):
 
 
 def summarize_long_document(
-    text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+    text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
 ):
     # Format the details to extract to be placed within the prompt's context
     details_to_extract_str = "\n".join(details_to_extract)
@@ -2314,6 +2326,8 @@ View a fully implemented code-based example of how to use Claude to summarize co
 
 Explore the Citations recipe for guidance on how to ensure accuracy and explainability of information.
 
+[PreviousContent moderation](about-claude-use-case-guides-content-moderation.md)[NextCommerce agent](about-claude-use-case-guides-commerce-agents.md)
+
 ---
 
 ## Guides to common use cases - Claude Platform Docs
@@ -2323,15 +2337,7 @@ Path: 04-API-Reference/About/about-claude-use-case-guides-overview.md
 
 # Guides to common use cases
 
-Copy page
-
-
-
 Explore production guides for building common Claude use cases: ticket routing, customer support agents, content moderation, legal summarization, and commerce agents.
-
-Copy page
-
-
 
 Claude is designed to excel in a variety of tasks. Explore these in-depth production guides to learn how to build common use cases with Claude.
 
@@ -2367,6 +2373,8 @@ Build shopping and merchant agents from an open-source blueprint that runs on th
 
 The three paths for building with Claude differ in how much control you keep and how much of the implementation you offload to Anthropic. The [Messages API](../Guides/build-with-claude-working-with-messages.md) gives you the most control: you write the agent loop and run your own tools and infrastructure. The [Claude Agent SDK](../../05-Agent-SDK/agent-sdk-overview.md) sits in between, providing the agent loop and tool execution in a process you operate. With [Claude Managed Agents](../Other/managed-agents-overview.md), you offload the most: Anthropic hosts the agent loop, tool execution, and runtime for you.
 
+[PreviousContext windows](../Guides/build-with-claude-context-windows.md)[NextTicket routing](about-claude-use-case-guides-ticket-routing.md)
+
 ---
 
 ## Ticket routing - Claude Platform Docs
@@ -2374,17 +2382,21 @@ The three paths for building with Claude differ in how much control you keep and
 Source: https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing
 Path: 04-API-Reference/About/about-claude-use-case-guides-ticket-routing.md
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Ticket routing
-
-Copy page
-
-
 
 Classify customer support tickets by intent, urgency, and other criteria with Claude, then evaluate and improve the routing.
 
-Copy page
+My order still hasn’t shipped
 
-
+
+
+Order tracking**
+
+Refund or exchange
+
+Support, feedback
 
 This guide shows how to route customer support tickets with Claude. It covers why Claude suits the task, how to write and deploy a classification prompt, and how to evaluate and improve it.
 
@@ -2644,6 +2656,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -2715,7 +2731,7 @@ Here are the key components of this prompt:
 
 Because each part of the response sits in its own XML tags, you can use regular expressions to extract the summary and the intent separately. Then, you can act on each part on its own, such as using only the intent to decide who gets the ticket.
 
-The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](../Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](../Guides/build-with-claude-thinking.md#summarized-thinking). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
+The prompt asks for a summary of the request rather than Claude’s reasoning. [Some Claude models](../Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction) might decline a prompt that asks them to write their reasoning. You can still ask for a short explanation of a classification. To see a summary of how Claude reached it, set `thinking: {"type": "adaptive", "display": "summarized"}` and read the response’s [`thinking` blocks](../Guides/build-with-claude-thinking-reference-blocks.md#summaries). Claude can skip thinking on a simple ticket, so some responses have no `thinking` block.
 
 ### Deploy your prompt
 
@@ -2740,6 +2756,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -2835,6 +2855,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -2890,7 +2914,7 @@ Here is a breakdown of the edits:
 
 - The `classify_support_request()` function now takes the `actual_intent` from the test cases and compares it against Claude’s intent classification to assess whether they match.
 - The function extracts usage statistics for the API call to calculate cost based on input and output tokens used.
-- A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](../Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
+- A declined request counts as a wrong classification, so one refusal doesn’t stop the evaluation. The function still returns its usage, because [some refusals are billed](../Guides/build-with-claude-refusals-and-fallback-pricing.md).
 
 ### Run your evaluation
 
@@ -2905,7 +2929,7 @@ Having these thresholds allows you to tell at scale, and with impartial empirici
 
 ## Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
 
 ### Use a taxonomic hierarchy for cases with 20+ intent categories
 
@@ -2976,3 +3000,5 @@ Visit the classification recipe for more example code and detailed eval guidance
 [Claude Console](https://platform.claude.com/dashboard)
 
 Start building and evaluating your workflow on the Claude Console.
+
+[PreviousCommon use cases](about-claude-use-case-guides-overview.md)[NextCustomer support agent](about-claude-use-case-guides-customer-support-chat.md)

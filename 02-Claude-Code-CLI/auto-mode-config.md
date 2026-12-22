@@ -2,8 +2,8 @@
 title: "Configure auto mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/auto-mode-config"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:37Z"
-last_modified: "Fri, 18 Dec 2026 05:38:21 GMT"
+fetched_at: "2026-12-22T06:27:43Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -21,6 +21,7 @@ Back to top
   - [Turn off /auto-mode-setup](#turn-off-auto-mode-setup)
   - [/auto-mode-setup returns “Unknown command”](#auto-mode-setup-returns-unknown-command)
 - [Override the block and allow rules](#override-the-block-and-allow-rules)
+  - [Claude can read your deny rules](#claude-can-read-your-deny-rules)
 - [Edit rules from /permissions](#edit-rules-from-permissions)
 - [Suspend shell allow rules](#route-all-shell-commands-through-the-classifier)
 - [Inspect the defaults and your effective config](#inspect-the-defaults-and-your-effective-config)
@@ -115,7 +116,7 @@ For most organizations, `autoMode.environment` is the only field you need to set
 - **Trust slots**: name what the classifier treats as inside your boundary. The slots are Trusted repo, Source control, Trusted internal domains, Trusted cloud buckets, Key internal services, and Internal package registry. The repo and source-control entries default to the working repository and its configured remotes. Every other trust slot defaults to `None configured`, so nothing else is trusted until you add it. A repository’s visibility scopes only confidential material: a private repository is an acceptable destination for confidential material, but making a repository private never clears secrets or personal or entrusted data into it, and the classifier treats content ported, repointed, or first read from outside the working repository as not that repository’s own work.
 - **Sensitivity slots**: name what the protective rules treat as high-risk. The slots are Sensitive data locations & audiences, Sensitive remote targets, and Protected IaC scopes. By default, a host or namespace counts as a sensitive remote target when `prod` or `production` is a whole word in its name. For example, `prod-db` counts and `webprod01` doesn’t.
 
-To add your own entries alongside the defaults, include the literal string `"$defaults"` in the array. The default entries are spliced in at that position, so your custom entries can go before or after them. The following example keeps the default entries and adds an organization’s repos, buckets, domains, and services.
+To add your own entries alongside the defaults, include the literal string `"$defaults"` anywhere in the array. The following example keeps the default entries and adds an organization’s repos, buckets, domains, and services.
 
 ```python
 {
@@ -267,6 +268,13 @@ To loosen, add to `allow` when the classifier repeatedly flags a routine pattern
 Include `"$defaults"` in every list you set, so you don’t lose any [built-in rules](#inspect-the-defaults-and-your-effective-config) it holds.
 
 Each section is evaluated independently, so setting `environment` alone leaves the default `allow`, `soft_deny`, and `hard_deny` lists intact.
+
+### [](#claude-can-read-your-deny-rules)Claude can read your deny rules
+
+In auto mode, Claude can read deny rules from your settings so that it can avoid blocked actions. Claude can quote a rule in its replies, so keep secrets out of rule text. The rules that Claude can read include:
+
+- `autoMode.hard_deny` and `autoMode.soft_deny` entries in user and [managed settings](../13-Enterprise-Admin/server-managed-settings.md)
+- [`permissions.deny`](permissions.md#permission-rule-syntax) entries in user, project, and managed settings
 
 ## [](#edit-rules-from-permissions)Edit rules from `/permissions`
 

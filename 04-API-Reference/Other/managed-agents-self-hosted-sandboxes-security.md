@@ -2,36 +2,46 @@
 title: "Security model - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-security"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:10Z"
+fetched_at: "2026-12-22T06:27:24Z"
 tags: ["api", "security"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Environments](managed-agents-environments.md)
+4.  [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+
 # Security model
-
-Copy page
-
-
 
 Shared responsibility model for self-hosted sandbox environments.
 
-Copy page
+Feature  
+- [Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
 
-
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
 
-[Self-hosted sandboxes](managed-agents-self-hosted-sandboxes.md)
+Status  
+Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Status](managed-agents-self-hosted-sandboxes.md#feature-availability) Beta
-- [Models](managed-agents-self-hosted-sandboxes.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-self-hosted-sandboxes.md#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-self-hosted-sandboxes.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-self-hosted-sandboxes.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-self-hosted-sandboxes.md#feature-availability)[Details](managed-agents-self-hosted-sandboxes.md#feature-availability)
 
 In every environment, Anthropic secures the parts it runs: session and work queue integrity, multitenant isolation, and agent-context minimization. When you self-host sandboxes, the following responsibilities fall to you.
 
@@ -66,3 +76,5 @@ If you use Managed Agents through a cloud platform, your worker authenticates wi
 On every cloud platform, run tool calls where they can’t reach the worker’s cloud credentials or the cloud metadata server.
 
 On Claude Models on Google Cloud (Anthropic managed), keep untrusted workloads apart. The worker’s IAM role applies to every workspace in the Google Cloud project. Separate workspaces in that project don’t limit what the worker can reach. Use a separate project for each untrusted workload. See [Access on cloud platforms](manage-claude-workspaces.md#access-on-cloud-platforms).
+
+[PreviousWorker reference](managed-agents-self-hosted-sandboxes-reference.md)[NextSessions](managed-agents-sessions.md)

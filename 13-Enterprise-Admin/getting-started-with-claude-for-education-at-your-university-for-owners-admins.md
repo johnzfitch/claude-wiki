@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:27:26Z"
+fetched_at: "2026-12-22T06:27:34Z"
 tags: ["enterprise"]
 ---
 
@@ -62,7 +62,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 - **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
 
-- **[Configure custom data retention controls](https://support.claude.com/en/articles/10440198)**
+- **[Configure custom data retention controls](configure-custom-data-retention-controls-for-enterprise-plans-claude-help-center.md)**
 
 - **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 

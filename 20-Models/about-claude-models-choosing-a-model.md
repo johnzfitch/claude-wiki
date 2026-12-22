@@ -2,30 +2,25 @@
 title: "Choosing the right model - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model"
 category: "20-Models"
-fetched_at: "2026-12-14T06:29:45Z"
+fetched_at: "2026-12-22T06:28:09Z"
 tags: ["models"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+
 # Choosing the right model
-
-Copy page
-
-
 
 Choosing a Claude model means balancing capabilities, speed, and cost. This guide covers the questions to ask, two ways to pick a starting model, and how to test the choice.
 
-Copy page
-
-
-
 ## Establish key criteria
 
-When choosing a Claude model, consider first evaluating these factors:
+Before you choose a Claude model, weigh these factors:
 
-- **Capabilities:** What specific features or capabilities will you need the model to have to meet your needs?
+- **Capabilities:** Which features and capabilities does your application need?
 - **Speed:** How quickly does the model need to respond in your application? [Fast mode](../04-API-Reference/Guides/build-with-claude-fast-mode.md) delivers up to 2.5x higher output speed at premium pricing on [supported models](../04-API-Reference/Guides/build-with-claude-fast-mode.md#supported-models).
 - **Cost:** What’s your budget for both development and production usage?
-- **Effort:** Several Claude models support an [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) that trades intelligence for latency and cost within a single model. Tuning effort is often a better lever than switching models. On Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5, and Claude Sonnet 5.5, start with the default (`high`) and adjust up or down based on your evals. On Claude Opus 5.5 and Claude Haiku 5.5, the default is `medium`; start there and adjust the same way. On Claude Opus 4.8 and Claude Opus 4.7, the `xhigh` effort level, between `high` and `max`, is the best setting for most coding and agentic use cases.
+
+[Several Claude models](../04-API-Reference/Guides/build-with-claude-effort.md#feature-availability) support an [effort](../04-API-Reference/Guides/build-with-claude-effort.md) parameter that trades intelligence for speed and cost. Tuning effort often works better than switching models. Start at your model’s [recommended effort level](../04-API-Reference/Guides/build-with-claude-effort.md#recommended-effort-levels), then adjust it based on your evals.
 
 ------------------------------------------------------------------------
 
@@ -51,12 +46,12 @@ This approach allows for quick iteration and lower development costs, and is oft
 
 ### Option 2: Start capability-first
 
-For complex tasks where intelligence and advanced capabilities are paramount, you might want to start capability-first: implement with the strongest starting point for your task, then optimize to more efficient models later:
+For complex tasks where intelligence matters most, start with a highly capable model, then optimize for efficiency:
 
-1.  Implement with Claude Opus 5.5.
-2.  [Optimize your prompts](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-5.md) for this model.
+1.  Implement with Claude Opus 5.6.
+2.  Optimize your prompts with the guidance in [Prompting Claude Opus 5.6](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-opus-5-6.md).
 3.  Evaluate if performance meets your requirements.
-4.  Consider increasing efficiency by lowering [effort](../04-API-Reference/Guides/build-with-claude-effort.md) or downgrading models over time with greater workflow optimization.
+4.  As you refine your workflow, try a lower [effort](../04-API-Reference/Guides/build-with-claude-effort.md) level or a more efficient model.
 5.  If your evals at `xhigh` or `max` effort still fall short on demanding reasoning or long-horizon agentic work, move to [Claude Fable 5.2](models-fable-5-2-overview.md).
 
 This approach is best for:
@@ -67,21 +62,25 @@ This approach is best for:
 - Applications where accuracy outweighs cost considerations
 - Advanced coding and high-autonomy agentic work
 
-**Claude Opus 5.5** (`claude-opus-5-5`) is built for long-running agentic coding and knowledge work, with [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) always on. If your integration forces tool use (`tool_choice` of type `any` or `tool`), turns thinking off, or uses the `computer_20251124` computer use tool, see [Breaking changes](models-opus-5-5-whats-new-opus-5-5.md#breaking-changes) before switching.
+The following models suit this approach:
 
-**Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work. **Claude Mythos 5.2** (`claude-mythos-5-2`) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Both models use always-on [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md). If your code changes `system`, `tools`, or earlier messages in a conversation, moves a conversation between models, uses the `computer_20251124` computer use tool, or uses the advisor tool, see [Claude Fable 5.2 breaking changes](models-fable-5-2-whats-new-fable-5-2.md#breaking-changes) before switching.
+- **Claude Opus 5.6** (`claude-opus-5-6`) is built for long-running agentic coding and knowledge work.
+- **Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work.
+- **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
-For context windows, output limits, and prices, see the [All models](about-claude-models-overview.md#all-models) table.
+All three models have [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) always on. For their context windows, output limits, and prices, see the [All models](about-claude-models-overview.md#all-models) table.
+
+Before you move existing code to one of these models, check [Migration guides](about-claude-models-migration-guide.md) for its breaking changes. If your organization has a zero data retention (ZDR) arrangement, check the model’s [data retention requirements](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) before you use it.
 
 ## Model selection matrix
 
-Most workloads start with Claude Opus 5.5.
+Most workloads start with Claude Opus 5.6.
 
 | When you need... | Consider starting with... | Example use cases |
 |----|----|----|
 | The highest available capability | Claude Fable 5.2 | Agent sessions that run for hours, multistep deep research, analysis carried through to a finished document, spreadsheet, or deck |
-| Complex agentic coding and enterprise work | Claude Opus 5.5 | Multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, computer use |
-| Speed and capability for well-scoped coding, agent, and enterprise workloads | Claude Sonnet 5.5 | Bug fixes, targeted code generation, data analysis, content creation, visual understanding, agentic tool use |
+| Complex agentic coding and enterprise work | Claude Opus 5.6 | Multihour autonomous coding agents, large-scale refactoring, complex systems engineering, vision-heavy workflows, computer use |
+| Speed and capability for well-scoped coding, agent, and enterprise workloads | Claude Sonnet 5.6 | Bug fixes, targeted code generation, data analysis, content creation, visual understanding, agentic tool use |
 | The lowest latency and price | Claude Haiku 5.5 | Real-time applications, high-volume intelligent processing, cost-sensitive deployments needing strong reasoning, subagent tasks |
 
 ------------------------------------------------------------------------
@@ -118,15 +117,15 @@ The latest Fable model: breaking changes, feature support, and pricing
 
 
 
-[What’s new in Claude Opus 5.5](models-opus-5-5-whats-new-opus-5-5.md)
+[What’s new in Claude Opus 5.6](models-opus-5-6-whats-new-opus-5-6.md)
 
-The latest Opus model: breaking changes, new features, and behavior differences
+The latest Opus model: breaking changes, behavior differences, and feature support
 
 
 
-[What’s new in Claude Sonnet 5.5](models-sonnet-5-5-whats-new-sonnet-5-5.md)
+[What’s new in Claude Sonnet 5.6](models-sonnet-5-6-whats-new-sonnet-5-6.md)
 
-The latest Sonnet model: breaking changes, new features, and behavior differences
+The latest Sonnet model: breaking changes, behavior differences, and feature support
 
 
 
@@ -139,3 +138,5 @@ The latest Haiku model: breaking changes, new features, and behavior differences
 [Start building](../01-Getting-Started/get-started.md)
 
 Get started with your first API call
+
+[PreviousClaude Haiku 5.5 migration guide](models-haiku-5-5-migration-guide.md)[NextUpgrade between model versions](about-claude-models-migration-guide.md)

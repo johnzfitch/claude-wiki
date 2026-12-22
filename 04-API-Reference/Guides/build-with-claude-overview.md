@@ -2,21 +2,13 @@
 title: "Features overview - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/overview"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:30:44Z"
+fetched_at: "2026-12-22T06:27:39Z"
 tags: ["agents", "api"]
 ---
 
 # Features overview
 
-Copy page
-
-
-
 Explore Claude’s advanced features and capabilities.
-
-Copy page
-
-
 
 For each feature’s eligibility under zero data retention (ZDR) and HIPAA readiness, see [API and data retention](../Other/manage-claude-api-and-data-retention.md#feature-eligibility).
 
@@ -41,9 +33,9 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Browser use tool](../Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md) | Lets Claude navigate, read, and interact with webpages in your own browser environment. |
 | [Citations](build-with-claude-citations.md) | Claude’s answers about your documents cite the exact passages that support each claim. |
 | [Classifier refusals](build-with-claude-refusals-and-fallback.md) | Safety classifiers on some models can decline a request; the decline comes back as a normal response, not an error. |
-| Part of Classifier refusals: [Client-side fallback](build-with-claude-refusals-and-fallback.md#client-side-fallback) | A middleware in the Anthropic SDKs that retries a refused request on the fallback models you list. |
+| Part of Classifier refusals: [Client-side fallback](build-with-claude-refusals-and-fallback-client-side-fallback.md) | A middleware in the Anthropic SDKs that retries a refused request on the fallback models you list. |
 | Part of Classifier refusals: [Fallback credit](build-with-claude-fallback-credit.md) | Bills a retry of a refused request on another model as if the conversation had been on that model from the start, so you do not pay the prompt-cache write twice. |
-| Part of Classifier refusals: [Server-side fallback](build-with-claude-refusals-and-fallback.md#server-side-fallback) | The API retries a refused request on a fallback model within the same call and returns one response. |
+| Part of Classifier refusals: [Server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md) | The API retries a refused request on a fallback model within the same call and returns one response. |
 | [Computer use tool](../Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md) | Gives Claude screenshot, mouse, and keyboard control of a desktop environment. |
 | [Custom tools](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md) | Tools you define with a name, description and input schema. Claude asks to call them; your code runs them and returns the result. |
 | [Data residency](../Other/manage-claude-data-residency.md) | Controls for where model inference runs (inference geo) and where data is stored at rest (workspace geo). |
@@ -53,7 +45,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Files API](build-with-claude-files.md) | Upload a file once and refer to it by `file_id` in later requests, and download files that skills or the code execution tool create. |
 | [MCP connector](../Agents-Tools/agents-and-tools-mcp-connector.md) | Connect Claude to remote MCP servers so it can call their tools, without running your own MCP client. |
 | Part of MCP connector: [Client-side MCP helpers](../Agents-Tools/agents-and-tools-mcp-connector.md#client-side-mcp-helpers) | SDK helpers that convert between MCP types and Claude API types, for when you run your own MCP client, for example for local servers, prompts or resources. |
-| [MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-overview.md) | Connect Claude to MCP servers inside your private network over an outbound-only connection, with no inbound ports open. |
+| [MCP tunnels](../Agents-Tools/agents-and-tools-mcp-tunnels-claude-platform-overview.md) | Connect Claude to MCP servers inside your private network over an outbound-only connection, with no inbound ports open. |
 | [Mid-conversation system messages](build-with-claude-mid-conversation-system-messages.md) | A system instruction added partway through a conversation, without changing the top-level system prompt or the cached prefix before it. |
 | Part of Mid-conversation system messages: [Mid-conversation tool changes](build-with-claude-mid-conversation-system-messages.md#mid-conversation-tool-changes) | Offer or withdraw tools partway through a conversation without changing the tools array, so the cached prefix stays valid. |
 | Part of Mid-conversation system messages: [Turn-scoped system messages](build-with-claude-mid-conversation-system-messages.md#turn-scoped-system-messages) | A mid-conversation system message that applies only until the next user message, then stays in the history but renders nothing and costs no input tokens. |
@@ -75,12 +67,16 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Service tiers](../Endpoints/service-tiers.md) | Lets a request use your organization’s Priority Tier capacity. |
 | [Session budgets](../Other/managed-agents-budgets.md) | A hard spending limit in US dollars on one session, measured at public list prices. |
 | [Streaming refusals](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-handle-streaming-refusals.md) | A streamed response ends with `stop_reason` `"refusal"` when streaming classifiers stop it for a possible policy violation. |
-| [Structured outputs](build-with-claude-structured-outputs.md) | Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable. |
+| [Structured outputs](build-with-claude-structured-outputs.md) | Makes Claude’s response follow a JSON schema that you give. |
 | [Task budgets](build-with-claude-task-budgets.md) | Tells Claude how many tokens it has for a full agentic loop, so it can plan its work and finish before the budget runs out. |
 | [Thinking](build-with-claude-thinking.md) | Claude works through a problem in thinking blocks before it writes its answer. |
-| Part of Thinking: [Adaptive thinking](build-with-claude-thinking-steering-and-cost.md) | Thinking mode in which Claude decides, for each request, whether to think and how much. |
+| Part of Thinking: [Adaptive thinking](build-with-claude-thinking-adaptive.md) | Thinking mode in which Claude decides, for each request, whether to think and how much. |
 | Part of Thinking: [Extended thinking](build-with-claude-extended-thinking.md) | Manual thinking mode in which you set a fixed thinking token budget (`budget_tokens`) on each request. |
+| Part of Thinking: [Interleaved thinking](build-with-claude-thinking-interleaved.md) | Claude thinks between tool calls, about each result, before it acts. |
 | Part of Thinking: [Preserved thinking](build-with-claude-preserved-thinking.md) | Claude uses thinking blocks from earlier turns only if the current model can read them and nothing before them (system prompt, tools, earlier messages) has changed. |
+| Part of Thinking: [Progress updates](build-with-claude-thinking-progress-updates.md) | Short notes that Claude writes between tool calls, returned as text while the reasoning stays hidden. |
+| Part of Thinking: [Thinking titles](build-with-claude-thinking-titles.md) | Short status lines that say what Claude is working on, streamed while it thinks. |
+| Part of Thinking: [Turning off thinking](build-with-claude-thinking-turn-off.md) | Answer with no up-front thinking, on the models that allow it. |
 | [Threshold compaction](build-with-claude-compaction-threshold.md) | Automatic compaction: when a conversation reaches a token threshold, the API summarizes older context inside the request. |
 | [Token counting](build-with-claude-token-counting.md) | Counts the tokens in a message before you send it to Claude. |
 | [Tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) | An SDK helper that runs the tool-use loop for you: it runs your tools when Claude calls them and sends the results back. |
@@ -102,12 +98,14 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Code execution tool](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md) | Lets Claude run Python and Bash code in a sandboxed container. |
 | [Context editing](build-with-claude-context-editing.md) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
 | [Enterprise Frontier Safeguards](../Other/manage-claude-enterprise-frontier-safeguards-overview.md) | Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models. Sealed Safety Data, the encrypted copies of your prompts and responses, is written to storage that you own. Anthropic Human Review is always off, so your own team reviews flagged cases that automated safety monitoring finds. |
+| Part of Enterprise Frontier Safeguards: [Enterprise Frontier Safeguards for customer traffic](../Other/manage-claude-enterprise-frontier-safeguards-platforms.md) | Lets an approved company offer Enterprise Frontier Safeguards to its own eligible customers. |
+| Part of Enterprise Frontier Safeguards: [Safety Cases API](../Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api.md) | Lets your own tools list Safety Cases, read their flagged messages, and send your team’s response. |
 | [Forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use) | Makes Claude call a tool, or one specific tool, instead of answering directly. |
 | [Linked billing](../Other/platform-claude-com-manage-claude-oauth-apps-organization-billing-connections.md) | Lets your customers pay for the Claude usage in your product through their own Claude organization. |
 | [Memory tool](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md) | Lets Claude store and read information across conversations in a directory of memory files. |
 | Part of Memory tool: [Memory tool helpers](../Agents-Tools/agents-and-tools-tool-use-memory-tool.md#implement-the-memory-handler) | SDK helpers that handle the memory tool’s interface and tool-use loop, so your code supplies only the storage. |
 | [Message streaming](build-with-claude-streaming.md) | Receiving a Messages API response incrementally, as server-sent events, while it is generated. |
-| Part of Message streaming: [Fine-grained tool streaming](../Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md) | Streams a tool’s input to your client as Claude writes it, without the server first buffering and checking the JSON. |
+| Part of Message streaming: [Fine-grained tool streaming](../Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md) | Streams a tool’s input to your client as Claude writes it, without the server first buffering and checking the JSON. On models later than Claude 5.5, a strict tool’s input can arrive in larger parts or all at once. |
 | [Message threads](build-with-claude-message-threads.md) | Give long-running agents a faster time to first token, especially in long conversations, by sending only the new messages on each request. |
 | [On-demand compaction](build-with-claude-compaction-on-demand.md) | Replaces the earlier messages of a conversation with a summary that Claude writes when your application asks for it. |
 | Part of On-demand compaction: [Background compaction](build-with-claude-compaction-background.md) | Runs the on-demand compaction request while the conversation continues on its full history, then swaps in the summary when it arrives. |
@@ -115,7 +113,7 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | Part of On-demand compaction: [Keep-tail compaction](build-with-claude-compaction-keep-recent-turns.md) | On-demand compaction that summarizes the older turns and keeps the last few turns word for word after the summary. |
 | Part of On-demand compaction: [Tool runner compaction helper](build-with-claude-compaction-on-demand.md#compact-in-a-loop) | A method on the SDK tool runner that sends the compaction request for you once the current turn and its tool calls finish. |
 | [OpenAI SDK compatibility](../Other/cli-sdks-libraries-libraries-openai-sdk.md) | A compatibility layer that lets you call the Claude API with the OpenAI SDK, meant for testing and comparing models. |
-| [Strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) | Makes Claude’s tool inputs always match the tool’s JSON Schema. |
+| [Strict tool use](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md) | Makes Claude’s tool inputs follow the tool’s JSON Schema. |
 | [Text editor tool](../Agents-Tools/agents-and-tools-tool-use-text-editor-tool.md) | Lets Claude view, create, and edit text files with an Anthropic-defined tool. |
 | [Typed structured output helpers](build-with-claude-structured-outputs.md#usage) | SDK helpers that build the JSON schema from a type in your code and parse Claude’s response into that type. |
 
@@ -146,3 +144,5 @@ You can discover which capabilities a model supports programmatically. The [Mode
 | [Vaults](../Other/managed-agents-vaults.md) | Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session. |
 | Part of Vaults: [Workload authorization grants](../Other/managed-agents-workload-authorization-grants.md) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
 | [Webhooks](../Other/managed-agents-webhooks.md) | Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status. |
+
+[PreviousAdditional resources](../About/about-claude-additional-resources.md)[NextRelease notes](../../20-Models/release-notes-overview.md)

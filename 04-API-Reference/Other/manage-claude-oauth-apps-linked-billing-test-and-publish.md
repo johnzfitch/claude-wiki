@@ -121,7 +121,7 @@ When you publish, a dialog box might ask you to accept the [Linked Billing Beta 
 
     ### Choose whether to include connectors
 
-    If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](https://platform.claude.com/docs/en/manage-claude/oauth-apps/sign-in-from-your-connector-test#include-connectors) before you select any.
+    If the dialog box displays **Include your connectors**, see [Submit connectors with the app’s review](manage-claude-oauth-apps-sign-in-from-your-connector-test.md#include-connectors) before you select any.
 
 4.  4
 

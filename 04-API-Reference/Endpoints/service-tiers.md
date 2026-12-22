@@ -2,33 +2,31 @@
 title: "Service tiers - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/service-tiers"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-14T06:30:41Z"
+fetched_at: "2026-12-22T06:27:35Z"
 tags: ["api"]
 ---
 
 # Service tiers
 
-Copy page
-
-
-
 Different tiers of service allow you to balance availability, performance, and predictable costs based on your application’s needs.
 
-Copy page
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-
+Status  
+Legacy
 
-Service tiers
+Models  
+- [Some models](#feature-availability)
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Status](#feature-availability) Legacy
-- [Models](#feature-availability) 
-  - Limited model support; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - Claude API
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -108,6 +106,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -175,30 +177,27 @@ Priority Tier targets 99.5 percent uptime with prioritized computational resourc
 
 ### Supported models
 
-Priority Tier is supported on all available Claude models except Claude Fable 5.2, Claude Fable 5.1, Claude Haiku 5.5, Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, [Claude Mythos Preview](../../22-Safety-Policy/glasswing.md), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Sonnet 5.
-
-Check the [Models overview](../../20-Models/about-claude-models-overview.md) for more details on available models.
+For the models that support Priority Tier, see [Availability](#feature-availability).
 
 ## Availability
 
-Service tiers
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Legacy
+Legacy
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
 Models  
-- Claude Fable 5
-- Claude Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
-- Claude Sonnet 4.6
-- Claude Haiku 4.5
+- Claude Fable 5
+- Claude Opus 4.8, Opus 4.7, Opus 4.6, Opus 4.5
+- Claude Sonnet 4.6
+- Claude Haiku 4.5
+
+[PreviousRate limits](rate-limits.md)[NextAWS IAM actions](claude-platform-on-aws-iam-actions.md)

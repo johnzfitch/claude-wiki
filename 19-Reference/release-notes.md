@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-21T06:27:31Z"
-last_modified: "Mon, 21 Dec 2026 06:25:28 GMT"
-tags: ["agents", "api", "claude-code", "connectors", "enterprise", "mcp", "news-research", "skills"]
+fetched_at: "2026-12-22T06:27:37Z"
+last_modified: "Tue, 22 Dec 2026 06:18:16 GMT"
+tags: ["agents", "api", "claude-code", "connectors", "mcp", "news-research", "skills"]
 ---
 
 # Changelog
@@ -140,6 +140,96 @@ Team
 Get updates by RSS
 
 
+Dec 21, 2026
+
+Dec 21, 2026
+
+## [You can now choose a model and effort level in Claude Duet](https://support.claude.com/changelog/choose-claude-duet-model-on-more-plans)
+
+Pick a model and effort level for Claude Duet on Pro, Max, and Ultra plans and, where your organization allows it, on Team plans.
+
+[Claude](https://support.claude.com/changelog?product=claude)[Claude Duet](https://support.claude.com/changelog?product=claude-duet)[Individual](https://support.claude.com/changelog?account=individual)
+
++1
+
+Dec 21, 2026
+
+## [Better time estimates in Claude Opus 5.6 and Claude Sonnet 5.6](https://support.claude.com/changelog/better-time-estimates)
+
+Claude Opus 5.6 and Claude Sonnet 5.6 now give more realistic estimates of how long their own work will take.
+
+[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Opus](https://support.claude.com/changelog?model=opus)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
+
++2
+
+Dec 21, 2026
+
+## [Claude Opus 5.6 requires data retention by default](https://support.claude.com/changelog/claude-opus-5-6-data-retention)
+
+If you have zero data retention (ZDR), check whether you're eligible to keep it before switching.
+
+[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Opus](https://support.claude.com/changelog?model=opus)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 21, 2026
+
+## [Thinking is always on in Claude Sonnet 5.6](https://support.claude.com/changelog/claude-sonnet-5-6-thinking-always-on)
+
+Claude Sonnet 5.6 always has thinking on, so update any requests that skip up-front thinking before you switch.
+
+[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)[Engineering](https://support.claude.com/changelog?department=engineering)
+
++1
+
+Dec 21, 2026
+
+## [Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6](https://support.claude.com/changelog/structured-outputs-v2)
+
+Structured outputs no longer guarantee a schema match on Claude Opus 5.6 and Claude Sonnet 5.6, so update your app before you switch models.
+
+[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Opus](https://support.claude.com/changelog?model=opus)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
+
++2
+
+Dec 21, 2026
+
+## [Thinking summaries no longer stream on Claude Opus 5.6 and Claude Sonnet 5.6](https://support.claude.com/changelog/thinking-summaries-no-longer-stream)
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, each summary of Claude's thinking now arrives all at once.
+
+[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Opus](https://support.claude.com/changelog?model=opus)[Claude Sonnet](https://support.claude.com/changelog?model=sonnet)
+
++2
+
+Dec 21, 2026
+
+## [Introducing Claude 3D Builds, now in beta](https://support.claude.com/changelog/design-3d-parts-in-claude)
+
+Describe an object you want to make, and Claude designs a 3D model you can refine, test, and build.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
+
+Dec 21, 2026
+
+## [Claude Opus 5.6 and Claude Sonnet 5.6](https://support.claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)
+
+Claude Opus 5.6 and Claude Sonnet 5.6, smarter models for everyday coding and professional work, are now available.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Claude](https://support.claude.com/changelog?product=claude)[Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)
+
++7
+
+Dec 21, 2026
+
+## [Admin API now returns Claude Academy enrollments](https://support.claude.com/changelog/academy-enrollments-in-the-admin-api)
+
+Through the Admin API, [eligible Claude Enterprise organizations](../04-API-Reference/Other/manage-claude-academy-enrollments.md) can now read their current members' Claude Academy enrollments, status, and completion dates for courses that count toward the organization.
+
+[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
 Dec 19, 2026
 
 Dec 19, 2026
@@ -249,95 +339,5 @@ Skills that MCP servers deliver alongside their tools are now generally availabl
 [Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
 
 +5
-
-Dec 17, 2026
-
-Dec 17, 2026
-
-## [Claude Sheets is now generally available](https://support.claude.com/changelog/claude-sheets-is-generally-available)
-
-Ask for a tracker, budget, or financial model, and Claude builds a working sheet that you, your team, and Claude can edit together.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 17, 2026
-
-## [Claude Whiteboards is now generally available](https://support.claude.com/changelog/claude-whiteboards-is-now-generally-available)
-
-Claude Whiteboards, where your team brainstorms with Claude on a shared board, is now generally available.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 17, 2026
-
-## [Claude Motion is now generally available](https://support.claude.com/changelog/claude-motion-is-now-generally-available)
-
-Claude Motion is now generally available on Team and Enterprise plans: animate your charts, text, shapes, and images, then change any word, number, or timing.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 17, 2026
-
-## [Claude Data certified queries and live sharing now generally available](https://support.claude.com/changelog/claude-data-certified-queries-live-sharing-ga)
-
-Certified queries and live sharing in Claude Data are now out of beta.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Artifacts](https://support.claude.com/changelog?feature=artifacts)[Claude](https://support.claude.com/changelog?product=claude)
-
-+3
-
-Dec 17, 2026
-
-## [Smart Reports MCP is now available in beta](https://support.claude.com/changelog/smart-reports-mcp)
-
-Smart Reports MCP lets Claude Enterprise admins ask Claude in a chat how their organization uses Claude.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)
-
-+4
-
-Dec 17, 2026
-
-## [Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers](https://support.claude.com/changelog/enterprise-frontier-safeguards-for-platforms-beta)
-
-Companies building products on Claude can now offer their eligible customers zero data retention with Enterprise Frontier Safeguards, now in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Security and compliance](https://support.claude.com/changelog?feature=security-and-compliance)[Safeguards](https://support.claude.com/changelog?feature=safeguards)
-
-+3
-
-Dec 17, 2026
-
-## [Dictate with quick write](https://support.claude.com/changelog/dictate-with-quick-write)
-
-Quick write, now rolling out in beta, lets you dictate with Claude in other apps on macOS, Windows, and Linux (X11), and what you say is typed where your cursor is.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
-
-+2
-
-Dec 17, 2026
-
-## [Claude can now translate conversations out loud](https://support.claude.com/changelog/claude-translates-face-to-face-conversations)
-
-With live translation, now in beta, you and someone who speaks another language can share one phone, and Claude translates out loud for both of you.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Voice](https://support.claude.com/changelog?feature=voice)[Claude](https://support.claude.com/changelog?product=claude)
-
-+1
-
-Dec 17, 2026
-
-## [Usage and estimated spend views are now available in Claude for Government](https://support.claude.com/changelog/government-usage-and-spend-views)
-
-Organization Owners in Claude for Government can now see usage and estimated spend, and pull the same figures through the Analytics API, both in beta.
-
-[Beta](https://support.claude.com/changelog?stage=beta)[Claude](https://support.claude.com/changelog?product=claude)
 
 [View more](https://support.claude.com/changelog?page=2)

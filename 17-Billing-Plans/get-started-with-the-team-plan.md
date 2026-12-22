@@ -2,7 +2,7 @@
 title: "Get started with the Team plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-21T06:28:03Z"
+fetched_at: "2026-12-22T06:29:03Z"
 tags: ["api", "billing"]
 ---
 
@@ -45,7 +45,7 @@ What else happens during an in-place upgrade:
 
 - Public projects in your account become private once the upgrade is complete. Project owners can give others in their organization access to the project from its **Share** menu. For details, see **[Manage project visibility and sharing](https://support.claude.com/en/articles/9519189-manage-project-visibility-and-sharing)**.
 
-- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings \> Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
+- If you upgrade in place from Pro, Max, or Ultra, artifacts you shared with "Anyone with the link" stay public. External sharing starts on for your Team, so these links keep working and members can also choose "Anyone with the link." An Owner or Primary Owner can turn off External sharing in **Organization settings \> Artifacts**, which stops these links from working until it's turned back on, except for artifacts you allow individually. If you upgrade from Free, External sharing starts off. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
 
 - Legacy artifacts (made in a chat) that you published also stay public, whichever plan you upgrade from, and turning off External sharing doesn't change that. A copy you made with "Make a copy to publish?" is different: it follows External sharing, like the artifacts in the item above. Only the person who published one can unpublish it, from the chat where it was made. Unpublishing can't be undone. Learn more in **[Share artifacts](https://support.claude.com/en/articles/9547008)**.
 

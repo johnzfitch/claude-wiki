@@ -2,39 +2,48 @@
 title: "MCP connector - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:49Z"
+fetched_at: "2026-12-22T06:28:13Z"
 tags: ["api", "authentication", "cli", "mcp"]
 ---
 
 # MCP connector
 
-Copy page
-
-
-
 Connect to remote MCP servers directly from the Messages API without an MCP client, and allowlist, denylist, or configure individual tools.
 
-Copy page
+
 
-
+`crm`12 tools
 
-MCP connector
+`issues`8 tools
 
+`calendar`5 tools
+
+Status  
 Beta
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Microsoft Foundry
-- [Beta header](#feature-availability) 
-  - Varies; see details
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft Foundry
+
+Header  
+- [Varies](#feature-availability)
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -60,6 +69,7 @@ The previous version of this feature (`mcp-client-2025-04-04`) is deprecated. Se
 - **Per-tool configuration:** Configure individual tools with custom settings
 - **OAuth authentication:** Support for OAuth Bearer tokens for authenticated servers
 - **Multiple servers:** Connect to multiple MCP servers in a single request
+- **Images:** [Get images from MCP tools](#mcp-tool-images), such as charts and screenshots
 
 ## When Claude uses MCP tools
 
@@ -103,6 +113,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -111,7 +125,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1000,
     messages=[{"role": "user", "content": "What tools do you have available?"}],
     mcp_servers=[
@@ -150,7 +164,7 @@ Each MCP server in the `mcp_servers` array defines the connection details:
 |----|----|----|----|
 | `type` | string | Yes | Currently only `url` is supported. |
 | `url` | string | Yes | The URL of the MCP server. Must start with `https://`. |
-| `name` | string | Yes | A unique identifier for this MCP server. Must be referenced by exactly one MCPToolset in the `tools` array. |
+| `name` | string | Yes | A unique identifier for this MCP server. Must be referenced by exactly one [MCP toolset](#mcp-toolset-configuration) in the `tools` array. See [Validation rules](#validation-rules). |
 | `authorization_token` | string | No | OAuth authorization token if required by the MCP server. See [Authentication](#authentication) for how to obtain one. |
 
 ## MCP toolset configuration
@@ -187,8 +201,7 @@ The MCPToolset lives in the `tools` array and configures which tools from the MC
 | `default_config` | object | No | Default configuration applied to all tools in this set. Individual tool configs in `configs` override these defaults. |
 | `configs` | object | No | Per-tool configuration overrides. Keys are tool names; values are configuration objects. |
 | `cache_control` | object | No | [Prompt caching](../Guides/build-with-claude-prompt-caching.md) cache breakpoint configuration for this toolset. |
-
-With the `mcp-client-2026-09-15` beta header, an MCPToolset also accepts `tools`, a pinned copy of the server’s tool list. See [Pin an MCP server’s tool list](#pin-mcp-tool-list).
+| `tools` | array | No | A pinned copy of the server’s tool list. For its format and the beta header it needs, see [Pin an MCP server’s tool list](#pin-mcp-tool-list). |
 
 ### Tool configuration options
 
@@ -237,7 +250,7 @@ Results in:
 
 ### Enable all tools with default configuration
 
-The simplest pattern: enable all tools from a server:
+This toolset enables all tools from a server:
 
 ```python
 {
@@ -330,13 +343,16 @@ In this example:
 The API enforces these validation rules:
 
 - **Server must exist:** The `mcp_server_name` in an MCPToolset must match a server defined in the `mcp_servers` array.
-- **Server must be used:** Every MCP server defined in `mcp_servers` must be referenced by exactly one MCPToolset.
-- **Unique toolset for each server:** Each MCP server can only be referenced by one MCPToolset.
-- **Unknown tool names:** If a tool name in `configs` doesn’t exist on the MCP server, a backend warning is logged but no error is returned (MCP servers might have dynamic tool availability).
+- **Server must have one toolset:** Every MCP server defined in `mcp_servers` must be referenced by exactly one MCPToolset.
+- **Unknown tool names are allowed:** The API accepts a tool name in `configs` that doesn’t exist on the MCP server, because a server’s tools can change.
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, the API also checks server names, including those in `mcp_tool_use` blocks that you send back. It rejects a name that is empty, is too long, or contains an unsupported character, such as the colon in `localhost:8080`. The 400 response has the [error code](../Endpoints/errors.md#error-codes) `mcp_server_name_invalid`, and its message gives the limits.
+
+To avoid the error, use a short name made of ASCII letters, digits, hyphens, and underscores, such as `example-mcp`. To rename a server in a running conversation, follow the [Claude Opus 5.6 migration guide](../../20-Models/models-opus-5-6-migration-guide.md#mcp-server-names) or the [Claude Sonnet 5.6 migration guide](../../20-Models/models-sonnet-5-6-migration-guide.md#mcp-server-names).
 
 ## Response content types
 
-When Claude uses MCP tools, the response includes two new content block types:
+When Claude uses MCP tools, the response includes these content block types:
 
 ### MCP tool use block
 
@@ -370,11 +386,27 @@ When Claude uses MCP tools, the response includes two new content block types:
 
 
 
+The block’s `content` holds `text` blocks and, when you [get images from MCP tools](#mcp-tool-images), `image` blocks.
+
+## Choose an MCP beta header
+
+You turn on a beta feature with a [beta header](../Endpoints/beta-headers.md): send the beta’s name in the request’s `anthropic-beta` HTTP header. To use several beta features in one request, separate their names with commas.
+
+The MCP connector’s beta headers start with `mcp-client`, and each turns on a different version of the connector. Choose one MCP beta header that [your platform accepts](#feature-availability), and send it along with any beta headers you need for other features:
+
+| Beta header | [Pinned tool lists](#pin-mcp-tool-list) | [Images from tools](#mcp-tool-images) |
+|----|----|----|
+| `mcp-client-2026-11-21` | Yes | Yes, except [images the API leaves out](#handle-images-that-the-api-leaves-out) |
+| `mcp-client-2026-09-15` | Yes | No |
+| `mcp-client-2025-11-20` | No | No |
+
+A request that combines `mcp-client-2026-11-21` with another `mcp-client` header returns a 400 error.
+
 ## Pin an MCP server’s tool list (beta)
 
-An MCP server can change its tools at any time. With the `mcp-client-2026-09-15` beta header, the API records the tool list each server returns, and you can pin that list. That way, a change to a server’s tools doesn’t change what Claude receives partway through a conversation.
+An MCP server can change its tools at any time. With the `mcp-client-2026-09-15` or `mcp-client-2026-11-21` beta header, the API records the tool list each server returns, and you can pin that list. That way, a change to a server’s tools doesn’t change what Claude receives partway through a conversation. If an unpinned list changes, the next request can fail the [prefix check on thinking blocks](../Guides/build-with-claude-preserved-thinking-prefix-checks.md) and get a 400 error.
 
-This header includes everything `mcp-client-2025-11-20` does. On [platforms that accept it](#feature-availability), send it in place of that header.
+Send only [one MCP beta header](#mcp-beta-headers) that your platform accepts.
 
 When the API asks an MCP server for its tools while producing a response, the response starts with an `mcp_tool_listing` block for that server, one block for each server it asked:
 
@@ -398,7 +430,9 @@ When the API asks an MCP server for its tools while producing a response, the re
 
 
 
-If your code reads `content[0]`, skip these blocks. Send the assistant message back unchanged, `mcp_tool_listing` blocks included, and keep sending `mcp-client-2026-09-15` on every request that carries one. Later requests then use the recorded list for that server instead of asking it again.
+When you read the response, check each block’s `type` instead of reading `content[0]`.
+
+To continue the conversation, send the assistant message back unchanged and keep sending the same beta header. The API then uses the recorded list instead of asking the server again.
 
 To pin a list yourself, copy a block’s `tools` into the `tools` field of that server’s MCPToolset. The API then doesn’t ask the server for its tools, and the toolset’s tools are exactly those entries, with `default_config` and `configs` applied:
 
@@ -444,6 +478,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -471,7 +509,7 @@ messages: list[BetaMessageParam] = [
 # First request: the toolset isn't pinned, so the API asks the server for
 # its tools and the response starts with an mcp_tool_listing block.
 first = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     betas=["mcp-client-2026-09-15"],
     mcp_servers=mcp_servers,
@@ -485,7 +523,7 @@ print([tool.name for tool in listing.tools])
 # Pin the list: copy the block's tools into the toolset. The API uses
 # exactly these entries and doesn't ask the server again.
 second = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     betas=["mcp-client-2026-09-15"],
     mcp_servers=mcp_servers,
@@ -512,13 +550,123 @@ print([block.type for block in second.content])
 
 With the `inline-tools-2026-09-15` beta header as well, you can add an MCP server partway through a conversation. See [Add an MCP server mid-conversation](../Guides/build-with-claude-mid-conversation-system-messages.md#add-an-mcp-server-mid-conversation-beta).
 
+## Get images from MCP tools (beta)
+
+Some MCP tools return images, such as charts or screenshots. To get them, send `mcp-client-2026-11-21` as your only [MCP beta header](#mcp-beta-headers). Claude receives each image and the response includes it, unless [the API leaves it out](#handle-images-that-the-api-leaves-out).
+
+
+
+An image from an MCP server reaches Claude before your code can inspect it, and it can contain text meant to steer Claude. Connect only servers you trust, and see [Indirect prompt injection](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-mitigate-jailbreaks.md#indirect-prompt-injection).
+
+This request asks for a chart. Replace the URL and token with those of an MCP server that can draw one:
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+client = anthropic.Anthropic()
+
+response = client.beta.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=4096,
+    messages=[{"role": "user", "content": "Chart our revenue by quarter."}],
+    mcp_servers=[
+        {
+            "type": "url",
+            "url": "https://example-server.modelcontextprotocol.io/sse",
+            "name": "example-mcp",
+            "authorization_token": "YOUR_TOKEN",
+        }
+    ],
+    tools=[{"type": "mcp_toolset", "mcp_server_name": "example-mcp"}],
+    betas=["mcp-client-2026-11-21"],
+)
+
+print(response)
+```
+
+The response can start with [`mcp_tool_listing` blocks](#pin-mcp-tool-list), so find the `mcp_tool_result` block by its `type`. Each image in its `content` is a base64 `image` block:
+
+```python
+{
+  "type": "mcp_tool_result",
+  "tool_use_id": "mcptoolu_014Q35RayjACSWkSj4X2yov1",
+  "is_error": false,
+  "content": [
+    {
+      "type": "text",
+      "text": "Revenue by quarter"
+    },
+    {
+      "type": "image",
+      "source": {
+        "type": "base64",
+        "media_type": "image/png",
+        "data": "iVBORw0KGgoAAAANSUhEUgAA..."
+      }
+    }
+  ]
+}
+```
+
+
+
+### Continue a conversation that has images
+
+Send the assistant message back unchanged and keep sending `mcp-client-2026-11-21`. With any other `mcp-client` header, a request that has an image in an `mcp_tool_result` block returns a 400 error.
+
+Images you send back count toward the request’s [image limits](../Guides/build-with-claude-vision.md#image-limits-and-costs).
+
+### Handle images that the API leaves out
+
+When the API leaves an image out, you and Claude get a `text` block in its place, and the response continues. The block says that an image was left out, but its wording can change. Check each block’s `type` before you read it as an image.
+
+The API always leaves images out in these cases:
+
+- The request doesn’t send `mcp-client-2026-11-21`.
+- The tool reports an error.
+- You use Claude Mythos Preview or a Claude 4.7 or earlier model.
+- You use a Microsoft Foundry deployment [hosted on Azure](../Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options).
+
+It can also leave them out in cases such as these:
+
+- The image is animated, very small, or in a format other than JPEG, PNG, GIF, or WebP.
+- The images are too large, or there are too many.
+- The tool returns the image after a [fallback model](../Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) takes over.
+- The request turns on [tool result clearing](../Guides/build-with-claude-context-editing.md#tool-result-clearing).
+- The request includes a tool or MCP server that the API recognizes as a health or finance service.
+- Your organization or workspace uses [customer-managed encryption keys](../Other/manage-claude-cmek.md), [Access Transparency](../Other/manage-claude-access-transparency.md), or [zero data retention](../Other/manage-claude-api-and-data-retention.md).
+
 ## Multiple MCP servers
 
 You can connect to multiple MCP servers by including multiple server definitions in `mcp_servers` and a corresponding MCPToolset for each in the `tools` array:
 
 ```python
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1000,
   "messages": [
     {
@@ -562,7 +710,7 @@ With many tools available, Claude selects based on tool names and descriptions. 
 
 ## Authentication
 
-For MCP servers that require OAuth authentication, you’ll need to obtain an access token. The MCP connector beta supports passing an `authorization_token` parameter in the MCP server definition. API consumers are expected to handle the OAuth flow and obtain the access token prior to making the API call, and to refresh the token as needed.
+For MCP servers that require OAuth authentication, you need an access token. The MCP connector beta supports passing an `authorization_token` parameter in the MCP server definition. Complete the OAuth flow to get the token before you call the API. Refresh the token as needed.
 
 ### Obtaining an access token for testing
 
@@ -623,19 +771,21 @@ Use the [`mcp_servers` API parameter](#using-the-mcp-connector-in-the-messages-a
 
 Install both the Anthropic SDK and the MCP SDK:
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -664,6 +814,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -703,6 +855,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -725,7 +879,7 @@ async def main() -> None:
             # List tools and convert them for the Claude API
             tools_result = await mcp_client.list_tools()
             runner = client.beta.messages.tool_runner(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
                 messages=[
                     {"role": "user", "content": "What tools do you have available?"},
@@ -758,6 +912,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -767,7 +923,7 @@ from anthropic.lib.tools.mcp import mcp_message
 
 prompt = await mcp_client.get_prompt(name="my-prompt")
 response = await client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[mcp_message(message) for message in prompt.messages],
 )
@@ -793,6 +949,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -806,7 +964,7 @@ from anthropic.lib.tools.mcp import (
 # As a content block in a message
 resource = await mcp_client.read_resource(uri="file:///path/to/doc.txt")
 response = await client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[
         {
@@ -838,13 +996,25 @@ The conversion functions fail with `UnsupportedMCPValueError` if an MCP value is
 
 You can include `mcp_servers` in [Message Batches API](../Guides/build-with-claude-batch-processing.md) requests. MCP tool calls through the Batches API are priced the same as those in regular Messages API requests.
 
+## Turn off the MCP connector for your organization
+
+An organization admin can turn off **Allow access to the MCP connector** on the [**Capabilities**](../Other/settings-workspaces.md) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+
+- A Messages API request that includes `mcp_servers` fails with the error code `organization_mcp_servers_disabled`.
+- In a message batch, each request that includes `mcp_servers` gets an `errored` result.
+- In Claude Managed Agents, [sessions can’t use MCP servers](../Other/managed-agents-mcp-connector.md#when-your-organization-turns-off-the-mcp-connector).
+
+The setting is available only on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
+
+The setting doesn’t affect MCP clients that you run yourself. To keep using MCP tools, you can run your own client with the [client-side MCP helpers](#client-side-mcp-helpers).
+
 ## Data retention
 
 The MCP connector is not covered by ZDR arrangements. Data exchanged with MCP servers, including tool definitions and execution results, is retained according to Anthropic’s standard data retention policy.
 
 ## Migration guide
 
-If you’re using the deprecated `mcp-client-2025-04-04` beta header, follow this guide to migrate to the new version.
+If you’re using the deprecated `mcp-client-2025-04-04` beta header, follow this guide to migrate to `mcp-client-2025-11-20`.
 
 ### Key changes
 
@@ -858,7 +1028,7 @@ If you’re using the deprecated `mcp-client-2025-04-04` beta header, follow thi
 
 ```python
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1000,
   "messages": [
     // ...
@@ -884,7 +1054,7 @@ If you’re using the deprecated `mcp-client-2025-04-04` beta header, follow thi
 
 ```python
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "max_tokens": 1000,
   "messages": [
     // ...
@@ -964,87 +1134,70 @@ The previous version of the MCP connector included tool configuration directly i
 
 ## Availability
 
-MCP connector
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 APIs  
-- 
-  Messages API
-  requires either
-  mcp-client-2026-09-15
-  or
-  mcp-client-2025-11-20
-- Managed Agents
+- Messages APIRequires either `mcp-client-2026-11-21`, `mcp-client-2026-09-15`, or `mcp-client-2025-11-20`
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 APIs  
-- 
-  Messages API
-  requires
-  mcp-client-2025-11-20
-- Managed Agents
+- Messages APIRequires either `mcp-client-2026-11-21` or `mcp-client-2025-11-20`
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 APIs  
-- 
-  Messages API
-  requires either
-  mcp-client-2026-09-15
-  or
-  mcp-client-2025-11-20
-- Managed Agents
+- Messages APIRequires either `mcp-client-2026-11-21`, `mcp-client-2026-09-15`, or `mcp-client-2025-11-20`
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
-Beta header  
-Requires
-
-mcp-client-2025-11-20
+Beta headers  
+Requires either `mcp-client-2026-11-21` or `mcp-client-2025-11-20`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `mcp_servers`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleData retained according to standard policy. [Learn more](agents-and-tools-mcp-connector.md#data-retention)
 
-Data retained according to standard policy. [Learn more](agents-and-tools-mcp-connector.md#data-retention)
+HIPAA  
+Not eligible
 
-HIPAANot eligible
+[PreviousFine-grained tool streaming](agents-and-tools-tool-use-fine-grained-tool-streaming.md)[NextRemote MCP servers](agents-and-tools-remote-mcp-servers.md)

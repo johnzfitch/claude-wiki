@@ -2,21 +2,15 @@
 title: "PHP SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/php"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:35Z"
+fetched_at: "2026-12-22T06:27:46Z"
 tags: ["api", "sdk"]
 ---
 
+2.  [SDKs](cli-sdks-libraries-overview.md)
+
 # PHP SDK
 
-Copy page
-
-
-
 Install and configure the Anthropic PHP SDK with value objects and builder patterns
-
-Copy page
-
-
 
 The Anthropic PHP library provides convenient access to the Claude API from any PHP 8.1.0+ application.
 
@@ -48,7 +42,7 @@ $client = new Client();
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
 );
 
 $textBlock = array_find($message->content, static fn ($block): bool => $block->type === 'text');
@@ -75,7 +69,7 @@ $client = new Client();
 $stream = $client->messages->createStream(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
 );
 
 foreach ($stream as $event) {
@@ -124,7 +118,7 @@ $client = new Client(requestOptions: RequestOptions::with(maxRetries: 0));
 $result = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: RequestOptions::with(maxRetries: 5),
 );
 ```
@@ -146,7 +140,7 @@ $client = new Client(requestOptions: RequestOptions::with(timeout: 20));
 $result = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: Model::CLAUDE_OPUS_5_5,
+    model: Model::CLAUDE_OPUS_5_6,
     requestOptions: RequestOptions::with(timeout: 60),
 );
 ```
@@ -198,7 +192,7 @@ use Anthropic\RequestOptions;
 $message = $client->messages->create(
     maxTokens: 1024,
     messages: [['role' => 'user', 'content' => 'Hello, Claude']],
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     requestOptions: RequestOptions::with(
         extraQueryParams: ['my_query_parameter' => 'value'],
         extraBodyParams: ['my_body_parameter' => 'value'],
@@ -314,3 +308,5 @@ Every request to the Claude API uses an API version. With this SDK, your request
 - [Packagist](https://packagist.org/packages/anthropic-ai/sdk)
 - [PHP API Reference](https://platform.claude.com/docs/en/api/php)
 - [Streaming Messages](../Guides/build-with-claude-streaming.md)
+
+[PreviousJava](cli-sdks-libraries-sdks-java.md)[NextRuby](cli-sdks-libraries-sdks-ruby.md)

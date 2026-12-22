@@ -2,21 +2,13 @@
 title: "Rate Limits API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/rate-limits-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:38Z"
+fetched_at: "2026-12-22T06:28:45Z"
 tags: ["api"]
 ---
 
 # Rate Limits API
 
-Copy page
-
-
-
 Programmatically read your organization’s API rate limits and set workspace rate limits with the Rate Limits API.
-
-Copy page
-
-
 
 
 
@@ -24,7 +16,7 @@ The Admin API isn’t available to organizations on the claude.ai Team plan, and
 
 If your company has a Claude Console organization, you can use the Admin API with that organization; see the [Admin API keys and tokens](manage-claude-admin-api-keys.md) page. An individual Console account must first set up an organization on the [Organization settings](spending-rate-limits.md) page (`platform.claude.com/settings/organization`) in the Claude Console.
 
-The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Rate limits page in the Claude Console](spending-cost.md). You can also use it to set and clear a workspace’s rate limits.
+The Rate Limits API provides programmatic access to the rate limits configured for your organization and its workspaces. This is the same information shown on the [Rate limits page in the Claude Console](platform-claude-com-playground.md). You can also use it to set and clear a workspace’s rate limits.
 
 Use this API to:
 
@@ -62,6 +54,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -118,6 +114,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -135,6 +135,8 @@ for entry in rate_limits:
         print(f"  {limit.type}: {limit.value}")
 ```
 
+An entry can cover models that its `display_name` doesn’t name. In this response, Claude Opus 5.6 and Claude Opus 5.5 share the first entry’s limits:
+
 ```python
 {
   "data": [
@@ -146,7 +148,7 @@ for entry in rate_limits:
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         { "type": "requests_per_minute", "value": 4000 },
         { "type": "input_tokens_per_minute", "value": 10000000 },
@@ -210,6 +212,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -217,7 +223,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 
-rate_limits = client.organization.rate_limits.list(model="claude-opus-5-5")
+rate_limits = client.organization.rate_limits.list(model="claude-opus-5-6")
 
 # Automatically fetches more pages as needed.
 for entry in rate_limits:
@@ -263,6 +269,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -294,7 +304,7 @@ for entry in rate_limits:
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         {
           "type": "requests_per_minute",
@@ -374,6 +384,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -406,7 +420,7 @@ for entry in rate_limits:
         "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
         "display_name": "Claude Opus 5.5"
       },
-      "models": ["claude-opus-5-5"],
+      "models": ["claude-opus-5-5", "claude-opus-5-6"],
       "limits": [
         {
           "type": "requests_per_minute",
@@ -497,25 +511,7 @@ The request body has a `limits` array of one or more `{type, value}` entries, ea
 - A `value` of `null` clears the override, so the workspace inherits the organization’s value again. Clearing a limiter type that has no override changes nothing.
 - Limiter types that the request doesn’t name keep their current values.
 
-You can set these limiter types: `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, `input_tokens_per_minute_cache_aware`, `tokens_per_minute`, `tokens_per_day`, `tool_uses_per_second`, and, where the list endpoints show them for your organization, the [fast mode](../Guides/build-with-claude-fast-mode.md) limits `fast_itpmca` (input tokens per minute, cache-aware) and `fast_otpm` (output tokens per minute). Which of them a group accepts depends on its `group.type`:
-
-- `model_group`: every type except `tool_uses_per_second`
-- `web_search`: `tool_uses_per_second` only
-- `batch`: `requests_per_minute` only
-
-You can clear any of the limiter types listed earlier on any of these groups. The list endpoints can return limiter types that you can’t set, such as `enqueued_batch_requests`; sending one returns a 400 error.
-
-The API stores a value above the organization’s limit for the same limiter type, but it enforces the lower of the two. The response’s `org_limit` shows the organization’s value.
-
-Changes take effect within about an hour. Until a change takes effect, the workspace’s requests are still limited by the previous values.
-
-The API checks the whole request before it changes anything, so an invalid entry fails the request with a 400 error and changes nothing. If a request passes validation, the API then applies the entries one at a time. If applying one fails, the request returns an error and the entries before it stay applied. Each entry sets or clears an absolute value, so you can safely send the same request again. A resend replaces any change that someone else made in between to the limiter types it names.
-
-
-
-Setting workspace rate limits is not available on [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
-
-Raise the workspace’s requests per minute for the Claude Opus 5.5 group to 2,000 and clear its input tokens per minute override:
+The following request updates a workspace’s limits for the Claude Opus 5.5 group, which also covers Claude Opus 5.6. It raises requests per minute to 2,000 and clears the override for input tokens per minute:
 
 cURL
 
@@ -534,6 +530,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -567,7 +567,7 @@ The response is the group’s entry, in the shape of one entry in the workspace 
     "id": "rlg_01Hq7YkP3mZ9dTwRx4cVbN2s",
     "display_name": "Claude Opus 5.5"
   },
-  "models": ["claude-opus-5-5"],
+  "models": ["claude-opus-5-5", "claude-opus-5-6"],
   "limits": [
     {
       "type": "requests_per_minute",
@@ -581,7 +581,29 @@ The response is the group’s entry, in the shape of one entry in the workspace 
 
 
 
+Changes take effect within about an hour. Until a change takes effect, the workspace’s requests are still limited by the previous values.
+
+Setting workspace rate limits is not available on [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md).
+
+#### Limiter types and values
+
+The limiter types that you can set for a group depend on its `group.type`:
+
+- `model_group`: `requests_per_minute`, `input_tokens_per_minute`, `output_tokens_per_minute`, `input_tokens_per_minute_cache_aware`, `tokens_per_minute`, and `tokens_per_day`
+- `web_search`: `tool_uses_per_second` only
+- `batch`: `requests_per_minute` only
+
+A `model_group` also accepts [fast mode](../Guides/build-with-claude-fast-mode.md) limits, where the list endpoints show them for your organization. Their types are `fast_itpmca` (input tokens per minute, cache-aware) and `fast_otpm` (output tokens per minute).
+
+You can clear any limiter type listed earlier on any of these groups. The list endpoints can return limiter types that you can’t set, such as `enqueued_batch_requests`; sending one returns a 400 error.
+
+The API stores a value above the organization’s limit for the same limiter type, but it enforces the lower of the two. The response’s `org_limit` shows the organization’s value.
+
+#### Errors and retries
+
 The endpoint returns a 400 error for an invalid request or an archived workspace. It returns a 404 error when the workspace isn’t found, or when `rate_limit_id` names a group that the workspace can’t use.
+
+The API checks the whole request before it changes anything, so an invalid entry fails the request with a 400 error and changes nothing. If a request passes validation, the API then applies the entries one at a time. If applying one fails, the request returns an error and the entries before it stay applied. Each entry sets or clears an absolute value, so you can safely send the same request again. A resend replaces any change that someone else made in between to the limiter types it names.
 
 ## Filtering by group type
 
@@ -604,6 +626,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -642,7 +668,7 @@ By default, the workspace response lists only overrides, so a missing group has 
 
 ### Can you update rate limits with this API?
 
-**For a workspace:** Yes. The [Set Workspace Rate Limits](../Endpoints/organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint sets or clears a workspace’s overrides for one rate limit group. Pass the top-level `id` of the matching entry in the [organization endpoint’s response](#list-all-organization-rate-limits) as `rate_limit_id`, not the `rlg_` `id` inside its `group`. The lower of the workspace override and the organization-level limit applies, and a change takes effect within about an hour. For the request body and an example, see [Set workspace rate limits](#set-workspace-rate-limits). You can also set workspace rate limits on the [Rate limits page in the Claude Console](spending-cost.md): select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
+**For a workspace:** Yes. The [Set Workspace Rate Limits](../Endpoints/organization-workspaces-rate-limits-update.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. endpoint sets or clears a workspace’s overrides for one rate limit group. Pass the top-level `id` of the matching entry in the [organization endpoint’s response](#list-all-organization-rate-limits) as `rate_limit_id`, not the `rlg_` `id` inside its `group`. The lower of the workspace override and the organization-level limit applies, and a change takes effect within about an hour. For the request body and an example, see [Set workspace rate limits](#set-workspace-rate-limits). You can also set workspace rate limits on the [Rate limits page in the Claude Console](platform-claude-com-playground.md): select the workspace from the **Workspace** dropdown menu, and click **Edit** next to a model.
 
 **For an organization:** No. To request higher limits, see [Requesting higher limits](../Endpoints/rate-limits.md#requesting-higher-limits).
 
@@ -653,3 +679,5 @@ By default, the workspace response lists only overrides, so a missing group has 
 - [Admin API reference](../Endpoints/organization.md)
 - [Workspaces](manage-claude-workspaces.md)
 - [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
+
+[PreviousUsage and Cost API (legacy)](manage-claude-usage-cost-api.md)[NextAnalytics APIs](manage-claude-analytics-api.md)

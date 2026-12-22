@@ -13066,7 +13066,7 @@ An eval suite lives in a directory called `evals/` inside your plugin, laid out 
 
 ### [](#what-happens-in-a-run)What happens in a run
 
-For each run of a case, Claude Code starts a fresh, [isolated](#how-runs-are-isolated) [non-interactive session](../02-Claude-Code-CLI/headless.md) with only your plugin loaded, sends the prompt, and lets Claude work until it finishes or hits the case’s turn or time limit. Each grader then checks the final reply, the transcript, or a file Claude created, and passes or fails.
+For each run of a case, Claude Code starts a fresh, [isolated](#how-runs-are-isolated) [non-interactive session](../02-Claude-Code-CLI/headless.md) with your plugin loaded. It sends the prompt and lets Claude work until Claude finishes or hits the case’s turn or time limit. Each grader then checks the final reply, the transcript, or a file Claude created, and passes or fails.
 
 ### [](#how-a-case-is-scored)How a case is scored
 
@@ -13074,7 +13074,7 @@ One run of a non-deterministic agent tells you little, so each case runs three t
 
 ### [](#the-no-plugin-baseline)The no-plugin baseline
 
-A high score on its own doesn’t tell you the plugin helped, because Claude might do as well without it. To separate the two, a case’s runs are repeated with no plugin loaded, and you get two scores, `WITH` and `W/OUT`. Their difference, `Δ`, is what the plugin contributed. If a case scores 1.0 both with and without the plugin, the plugin isn’t what made it pass. The two sets of runs are called the with-arm and the without-arm; [Score against the no-plugin baseline](#compare-against-a-no-plugin-baseline) covers which cases run the with-arm only and how graders are scored across the two arms.
+A high score on its own doesn’t tell you the plugin helped, because Claude might do as well without it. To separate the two, a case’s runs are repeated without it, which produces two scores, `WITH` and `W/OUT`. Their difference, `Δ`, is what the plugin contributed. If a case scores 1.0 both with and without the plugin, the plugin isn’t what made it pass. The two sets of runs are called the with-arm and the without-arm; [Score against the no-plugin baseline](#compare-against-a-no-plugin-baseline) covers which cases run the with-arm only and how graders are scored across the two arms.
 
 ## [](#create-your-first-eval-suite)Create your first eval suite
 
@@ -13225,7 +13225,7 @@ An `llm` grader asks a model for a verdict, so its answer can differ between run
 
 ### [](#compare-against-a-no-plugin-baseline)Score against the no-plugin baseline
 
-When a plugin is under test, a case normally runs in two arms. The with-arm is its runs with the plugin loaded, and the without-arm is the same number of runs with no plugin at all. The summary and report show both scores and `Δ`, the with-arm score minus the without-arm score. In these situations a case runs the with-arm only, so it gets no `W/OUT` score or `Δ`:
+When a plugin is under test, a case normally runs in two arms. The with-arm is its runs with the plugin loaded, and the without-arm is the same number of runs without it. The summary and report show both scores and `Δ`, the with-arm score minus the without-arm score. In these situations a case runs the with-arm only, so it gets no `W/OUT` score or `Δ`:
 
 - **You pass `--ablation none`**: every case runs one arm, which halves the cost when you don’t need the comparison, such as while iterating on graders.
 - **The case resumes a transcript and the target is a path**: with a [target](#choose-what-to-evaluate) such as `.` rather than an installed plugin’s name, a [`context.history_file`](#add-setup-or-history-with-case-yaml) case runs one arm by default, on the assumption that the recorded conversation already reflects the plugin. The run prints a `single-arm (no Δ)` notice on stderr naming these cases. To compare the resumed turn with and without the plugin, pass `--ablation with-without`.
@@ -13492,7 +13492,7 @@ A case’s `allowed_tools` field and a skill’s own `allowed-tools` frontmatter
 
 ### [](#how-runs-are-isolated)How runs are isolated
 
-Each run gets a temporary home directory, working directory, and Claude Code configuration, and the agent under test runs there as a `claude -p` child process with only your plugin loaded. Keep these consequences in mind when you write cases:
+Each run gets a temporary home directory, working directory, and Claude Code configuration, and the agent under test runs there as a `claude -p` child process with your plugin loaded. Keep these consequences in mind when you write cases:
 
 - **Personal and project Claude Code configuration files don’t load.** Ship any skills, agents, hooks, or MCP servers a case depends on in the plugin under test, since a [`scaffold_script`](#add-setup-or-history-with-case-yaml) can supply only files and git state.
   - **Personal**: your user settings file, hooks, `CLAUDE.md` files, MCP servers, other installed plugins, memory, and skills are absent.
@@ -13734,7 +13734,7 @@ The defaults are 10 turns and 300 seconds. Raise `max_turns` and `timeout_second
 - [Skills](skills.md): how a skill’s description decides when Claude invokes it, which is what a case that checks whether the skill triggers is measuring
 - [Sandboxing](../02-Claude-Code-CLI/sandboxing.md): the OS-level sandbox that applies when you grant Bash to a run
 - [Publish a plugin](plugins-publish.md): publish the plugin once its suite passes
-- [Measure plugin cost and usage](plugins-measure.md): what the plugin adds to each session’s context and whether people still use it
+- [Measure plugin cost and usage](plugins-measure.md): what the plugin adds to each session’s context and where its usage shows up
 
 
 Dependencies
@@ -14083,9 +14083,9 @@ The `Component inventory` section reads `Skills (1) hello`.To run the skill, sta
 
 Every plugin you distribute is one object in the `plugins` array of `marketplace.json`. To add a second plugin, add a second object. These fields cover most entries:
 
-- `name`: the identifier people type before `@` when they install. [Plugin entries](plugins-marketplace-reference.md#plugin-entries) gives the characters a name can use.
+- `name`: the identifier that your users type before `@` when they install. [Plugin entries](plugins-marketplace-reference.md#plugin-entries) gives the characters a name can use.
 - `source`: where Claude Code fetches the plugin from. Write a relative path string for a plugin inside the marketplace directory, as in [the walkthrough](#create-a-marketplace), or a source object for a plugin outside it. See [Choose a plugin source](#choose-a-plugin-source).
-- `description`: the line people see next to the plugin when they browse your marketplace in `/plugin`.
+- `description`: the line that your users see next to the plugin when they browse your marketplace in `/plugin`.
 
 For the full field list, see [Plugin entries](plugins-marketplace-reference.md#plugin-entries), which also covers the [`plugin.json`](plugins-reference.md) fields an entry can set and when they apply.
 
@@ -14104,7 +14104,7 @@ The marketplace root is the directory that contains `.claude-plugin/`. In [the w
 
 A marketplace plugin has an entry `name` in `marketplace.json` and a `name` in its own `plugin.json`, called the manifest name. Each name appears in different places:
 
-- **Entry name**: the install id, `<entry-name>@<marketplace>`. It’s what people type to install, what `claude plugin list` shows, and the key Claude Code writes under [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) in their settings file.
+- **Entry name**: the install id, `<entry-name>@<marketplace>`. It’s what your users type to install, what `claude plugin list` shows, and the key that Claude Code writes under [`enabledPlugins`](../02-Claude-Code-CLI/settings-reference.md#enabledplugins) in their settings file.
 - **Manifest name**: the prefix on the plugin’s skills, and the name `claude plugin details` takes.
 
 When the two names differ and someone installs by the manifest name, Claude Code reports `Plugin "<manifest-name>" not found in marketplace "<marketplace>"`. Keep the two names the same. For more on how Claude Code uses the two names, see [Plugin loading reference](plugins-loading.md#find-where-a-plugin-came-from).
@@ -14165,7 +14165,7 @@ Problems that `claude plugin validate` doesn’t report appear when you add the 
 
 ### [](#test-an-edit-to-a-plugin)Test an edit to a plugin
 
-In [the walkthrough](#create-a-marketplace), you added `my-marketplace` from a local directory with a relative-path `source`. With that setup, Claude Code reads the plugin’s files directly from `my-marketplace/plugins/`. Your edits take effect at the next session start or when you run `/reload-plugins` in a session, with no change to the plugin’s `version`. People who install from your hosted marketplace get a copy in the plugin cache instead. For how they receive a new version, see [Keep users up to date](plugins-host-marketplace.md#keep-users-up-to-date).
+In [the walkthrough](#create-a-marketplace), you added `my-marketplace` from a local directory with a relative-path `source`. With that setup, Claude Code reads the plugin’s files directly from `my-marketplace/plugins/`. Your edits take effect at the next session start or when you run `/reload-plugins` in a session, with no change to the plugin’s `version`. If you host your marketplace in a git repository or at a URL, users who install from it get a copy in the plugin cache. For how they receive a new version, see [Keep users up to date](plugins-host-marketplace.md#keep-users-up-to-date).
 
 ### [](#remove-the-marketplace-to-start-over)Remove the marketplace to start over
 
@@ -14661,7 +14661,9 @@ Back to top
   - [plugin validate](#plugin-validate)
   - [Validate a directory](#validate-a-directory)
   - [Validate a manifest file](#validate-a-manifest-file)
+  - [Check a plugin against Anthropic’s directory](#check-a-plugin-against-anthropics-directory)
   - [Output and exit codes](#output-and-exit-codes)
+  - [JSON validation report](#json-validation-report)
   - [Advice on the README](#advice-on-the-readme)
 - [claude plugin marketplace commands](#claude-plugin-marketplace-commands)
   - [plugin marketplace add](#plugin-marketplace-add)
@@ -15096,7 +15098,7 @@ Claude Code lists the orphaned dependencies and ends with `(dry run — nothing 
 
 ### [](#plugin-eval)plugin eval
 
-Run a plugin’s [eval cases](plugin-evals.md) and report scored results. Requires Claude Code v2.1.269 or later. Each case is a prompt plus graders. Claude Code runs it several times in an isolated session with only the target plugin loaded, and by default also without the plugin so the report shows the difference. See [Test plugins with evals](plugin-evals.md) for the case format, graders, results, and CI usage.
+Run a plugin’s [eval cases](plugin-evals.md) and report scored results. Requires Claude Code v2.1.269 or later. Claude Code runs each case several times in an isolated session with the target plugin loaded, and by default also without the plugin so the report shows the difference. See [Test plugins with evals](plugin-evals.md) for the case format, graders, results, and CI usage.
 
 ```python
 claude plugin eval [target] [options]
@@ -15227,6 +15229,7 @@ claude plugin validate <path> [options]
 |:---|:---|
 | `--strict` | Treat warnings as errors, so unrecognized fields and missing metadata that the runtime tolerates fail the run |
 | `--json` | Output the validation report as one JSON object with the same exit codes. Requires Claude Code v2.1.259 or later |
+| `--profile directory` | Fail the run when the [checks against Anthropic’s directory](#check-a-plugin-against-anthropics-directory) find a problem that would get a submission refused. Requires Claude Code v2.1.305 or later |
 
 Validate a plugin before committing it:
 
@@ -15267,6 +15270,14 @@ When the file isn’t named `plugin.json` or `marketplace.json` and isn’t in a
 
 To choose the checks yourself, name the file `plugin.json` or `marketplace.json`. Claude Code validates any other file in a `.claude-plugin` directory as a plugin manifest.
 
+#### [](#check-a-plugin-against-anthropics-directory)Check a plugin against Anthropic’s directory
+
+In the output of `claude plugin validate`, the section that starts `Plugin directory checks for` lists findings, such as a missing README. The findings change the [verdict line](#output-and-exit-codes) and the exit code only when you pass `--profile directory`. They come from a subset of the checks that [Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory) runs on a submitted plugin. To fail the run on the problems that would get a submission refused, add `--profile directory` to the command in your shell:
+
+```python
+claude plugin validate ./my-plugin --profile directory
+```
+
 #### [](#output-and-exit-codes)Output and exit codes
 
 Claude Code prints the file it validated, any errors and warnings with their paths, and a verdict line. The exit code follows the verdict:
@@ -15274,24 +15285,29 @@ Claude Code prints the file it validated, any errors and warnings with their pat
 | Exit code | Verdict line | Meaning |
 |:---|:---|:---|
 | `0` | `Validation passed` or `Validation passed with warnings` | The manifest loads. With `--strict`, no warnings either |
-| `1` | `Validation failed` or `Validation failed (--strict treats warnings as errors)` | An error, or a warning under `--strict`. [Advice](#advice-on-the-readme) doesn’t count, with or without `--strict` |
+| `1` | `Validation failed` | An error |
+| `1` | `Validation failed (--strict treats warnings as errors)` | A warning under `--strict` |
+| `1` | A line that starts `Validation failed (--profile directory` | A failure in the [checks against Anthropic’s directory](#check-a-plugin-against-anthropics-directory), such as a problem that would get a submission refused |
 | `2` | `Unexpected error during validation: <reason>` | The validator itself failed, such as on an unreadable path |
 
-With `--json`, Claude Code writes the report to stdout as one JSON object with these top-level fields:
+#### [](#json-validation-report)JSON validation report
+
+With `--json`, `claude plugin validate` writes its report to stdout as one JSON object with these top-level fields:
 
 - `success`: the same verdict the exit code gives
 - `strict`: whether the run treated warnings as errors
 - `target`: the resolved path Claude Code validated
-- `manifest`: the manifest’s own result, or `null` for a run without a manifest
-- `contents`: per-file results, each naming its `file` and carrying `errors`, `warnings`, and `notes` arrays. Files with no error, warning, or note get no entry, so `contents` is empty when there’s nothing to report. For a [directory with `marketplace.json` and `plugin.json`](#validate-a-directory), `manifest` is the `marketplace.json` result and `plugin.json` results go in `contents`
+- `directory`: the results of the [checks against Anthropic’s directory](#check-a-plugin-against-anthropics-directory), or `null` when there was no plugin to check and you didn’t pass `--profile directory`. Requires Claude Code v2.1.305 or later
+- `manifest`: the manifest’s own result, or `null` for a run without a manifest. For a [directory with both a marketplace file and a plugin manifest](#validate-a-directory), this field has the marketplace result, and the plugin’s results go in `contents`
+- `contents`: results for files with an error, warning, or note, each naming its `file` and carrying `errors`, `warnings`, and `notes` arrays
   - `gatingHooks`: whether each [mod](plugins-mods-overview.md) hook that can refuse an action, such as a `tool.call` hook, has a [`.catch` handler](plugins-mods-events.md#handle-a-hook-that-fails). Each item gives `module`, `pattern`, `hook`, and `hasCatch`. Requires Claude Code v2.1.290 or later
   - `modules`: one item per hooks module, with fields such as `hooks` and `uses`, or `null` when it’s unknown which code loads. Requires Claude Code v2.1.326 or later
   - `wasm`: the WebAssembly each hooks module compiles. Requires Claude Code v2.1.326 or later
 - `provides`: the plugin’s components by kind, or `null` when the run can’t list them. Requires Claude Code v2.1.326 or later
-- `advice`: the [advice](#advice-on-the-readme) of the run, each entry naming the README as `file` and carrying a `message` and the `installLine` to paste. Empty when there is none. Requires Claude Code v2.1.295 or later
+- `advice`: the [advice](#advice-on-the-readme) of the run. Each entry has `file`, `message`, and `installLine` fields: the README, the advice, and the line to paste. Requires Claude Code v2.1.295 or later
 - `hosts`: `named` hosts, plus `unread` plugin parts that could reach others. `null` when the run can’t list them. A plugin can reach unlisted hosts. Requires Claude Code v2.1.328 or later
 
-On exit `2`, the command writes nothing to stdout. The error message goes to stderr.
+On [exit `2`](#output-and-exit-codes), the command writes nothing to stdout. The error message goes to stderr.
 
 #### [](#advice-on-the-readme)Advice on the README
 
@@ -16563,7 +16579,7 @@ Build your first Claude Code plugin from an empty directory, test it without a m
 
 Copy pageCopy page
 
-A plugin is a directory of skills, agents, hooks, and MCP servers, plus a `plugin.json` file, called the manifest, that names the plugin. Claude Code loads the directory as one unit, so you can share it with others, install it in several projects, or publish it to a marketplace. This page is for people writing their own plugins.
+A plugin is a directory of skills, agents, hooks, and MCP servers, plus a `plugin.json` file, called the manifest, that names the plugin. Claude Code loads the directory as one unit, so you can share it with others, install it in several projects, or publish it to a marketplace.
 
 These cases are covered on other pages:
 
@@ -17532,14 +17548,14 @@ Browser automation and end-to-end testing MCP server by Microsoft. Enables Claud
 
 Add Playwright in Claude (opens in new tab)
 
-### [Small Business](https://www.claude.com/marketplace/plugins/small-business)
+### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
 
-Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
+Build websites and applications, and manage your Cloudflare account
 
 
-Add Small Business in Claude (opens in new tab)
+Add Cloudflare in Claude (opens in new tab)
 
 View more
 
@@ -17728,7 +17744,7 @@ Rolling a plugin out to a company involves you as the marketplace owner, an admi
 | An administrator | Registers the marketplace and turns its plugins on for everyone with `extraKnownMarketplaces` and `enabledPlugins` in managed settings, and sets `autoUpdate` there | [Require a marketplace and its plugins](plugins-org.md#require-a-marketplace-and-its-plugins) and [Set update policy](plugins-org.md#set-update-policy) |
 | Each person | Needs read access to a private git repository, with credentials already stored on their machine. Without an administrator, they also run the add and install commands | [Add a private marketplace](discover-plugins.md#add-a-private-marketplace) |
 
-For people who have no git-host account, these sections each cover one way to reach them:
+For users who have no git-host account, these sections each cover one way to reach them:
 
 - **Entry sources that need no git account**: [Serve users who have no git-host account](#serve-users-who-have-no-git-host-account)
 - **A pre-populated plugins directory**: [Seed containers and CI](plugins-org.md#seed-containers-and-ci), which also serves users who have no git-host account
@@ -18346,7 +18362,7 @@ To decide whether a marketplace auto-updates, Claude Code uses the first of thes
 
 If you set the [environment variable](../02-Claude-Code-CLI/env-vars.md) `DISABLE_UPDATES=1`, `DISABLE_AUTOUPDATER=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, auto-update is off for every marketplace and the auto-update toggle is hidden, unless you also set `FORCE_AUTOUPDATE_PLUGINS=1`. Auto-update also skips a plugin whose marketplace entry declares a `headersHelper` command. See [when the `/plugin` **Errors** tab lists such a plugin](plugins-host-marketplace.md#installs-and-updates-that-refuse-the-command-instead-of-asking).
 
-If a plugin you installed stays at an old version in the desktop app, [update it from a terminal](plugins-troubleshooting.md#a-plugin-doesnt-update-in-the-desktop-app).
+If a plugin you installed from a marketplace stays at an old version in the desktop app, see [A plugin doesn’t update in the desktop app](plugins-troubleshooting.md#a-plugin-doesnt-update-in-the-desktop-app).
 
 #### [](#updates-during-a-running-session)Updates during a running session
 
@@ -18963,7 +18979,7 @@ Create plugins
 
 Copy pageCopy page
 
-Measure a Claude Code plugin’s token cost, find out whether people still use it, and pick the telemetry events for organization-wide plugin questions.
+Measure a Claude Code plugin’s token cost, find where its usage shows up, and pick the telemetry events for organization-wide plugin questions.
 
 Copy pageCopy page
 
@@ -24510,7 +24526,9 @@ For fleets with no outbound git access, combine a seed with `directory` or `file
 The managed `strictKnownMarketplaces` allowlist and `blockedMarketplaces` blocklist decide which marketplace sources plugins may come from. A marketplace’s source is the git repository, URL, or local path that Claude Code fetches it from. Both lists match the source of the marketplace a plugin comes from, not the plugin’s own entry inside that marketplace. For the common lockdown, which allows the official marketplace and your own, see [Allow the official marketplace and your own](#allow-the-official-marketplace-and-your-own). Pair it with [`disableSideloadFlags`](#control-matrix) so users can’t load plugins from a local directory or URL either. Both lists apply before anything downloads and again at session start:
 
 - **Before a download**: the lists apply when a user adds a marketplace and on every install, update, refresh, and auto-update.
-- **At session start**: the lists apply again to plugins that are already installed, so an installed plugin whose marketplace source no longer matches doesn’t load. `/plugin` lists it with `Marketplace "<name>" is not in the allowed marketplace list` or `Marketplace "<name>" is blocked by enterprise policy`.
+- **At session start**: Claude Code checks installed marketplace plugins again. When a list stops one from loading, `/plugin` shows an error such as one of these:
+  - `Marketplace "<name>" is not in the allowed marketplace list`
+  - `Marketplace "<name>" is blocked by enterprise policy`
 
 Where the two lists are enforced depends on where you set them:
 
@@ -24990,7 +25008,7 @@ If the plugin is in a git repository, people can clone it and load the checkout,
 - **For one session**: they start Claude Code from their shell with `claude --plugin-dir ./deploy-helper`, where the path is the clone, the unzipped folder, or the `.zip` itself. See [Flags that load a plugin for one session](plugins-cli-reference.md#flags-that-load-a-plugin-for-one-session).
 - **For every session**: they move the plugin directory, with its `.claude-plugin/plugin.json`, under `~/.claude/skills/`. From then on Claude Code loads it at startup, unless their administrator has [blocked skills-directory plugins](plugins-loading.md#skills-directory-plugins-blocked-by-managed-settings).
 
-To let people install by name and update with a command, [publish through your own marketplace](#publish-through-your-own-marketplace).
+To let your users install by name and update with a command, [publish through your own marketplace](#publish-through-your-own-marketplace).
 
 ### [](#ship-a-plugin-with-your-own-tool)Ship a plugin with your own tool
 
@@ -25020,7 +25038,7 @@ Replace `your-marketplace` with a name that other authors are unlikely to pick, 
 
 ### [](#control-who-can-install)Control who can install
 
-Anyone who can clone the repository can install from it, so if the repository is private, the marketplace is private too. For hosts other than a git repository, see [Host a marketplace](plugins-host-marketplace.md). To reach everyone at a company, including people who don’t use git, see [Roll out to a whole company](plugins-host-marketplace.md#roll-out-to-a-whole-company).
+Anyone who can clone the repository can install from it, so if the repository is private, the marketplace is private too. For hosts other than a git repository, see [Host a marketplace](plugins-host-marketplace.md). To reach everyone at a company, including those who don’t use git, see [Roll out to a whole company](plugins-host-marketplace.md#roll-out-to-a-whole-company).
 
 ### [](#tell-users-how-to-install)Tell users how to install
 
@@ -25042,27 +25060,39 @@ Users receive a release when they ask for it or when auto-update is on for your 
 
 ## [](#submit-to-anthropics-directory)Submit to Anthropic’s directory
 
-[Anthropic’s directory](https://claude.ai/directory) is the catalog people browse on claude.ai and in Cowork to add plugins and connectors. One listing there reaches people on claude.ai, in Cowork, and in Claude Code. You submit from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage), and [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin) on claude.com walks through the portal. Anthropic’s official marketplace, `claude-plugins-official`, doesn’t take submissions through the directory portal. To submit a plugin:
+[Anthropic’s directory](https://claude.ai/directory) is the catalog that users browse on claude.ai and in Cowork to add plugins and connectors. Your listing also reaches Claude Code users. You submit from the developer portal at [claude.ai/directory/manage](https://claude.ai/directory/manage), and [Submit a plugin](https://claude.com/docs/plugins/submit#submit-a-plugin) on claude.com walks through the portal. Anthropic’s official marketplace, `claude-plugins-official`, doesn’t take submissions through the directory portal. To submit a plugin, follow these steps:
 
 1
 
 Confirm you can submit
 
-Submitting requires a paid claude.ai plan. On Pro, Max, and Ultra you submit from your own account. On Team and Enterprise, an Owner can submit, and on Enterprise an Owner can also grant the **Directory** permission to other members through a custom role under [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles). See [Confirm you can submit to the directory](https://claude.com/docs/directory/publish#confirm-you-can-submit-to-the-directory).
+Submitting requires a paid claude.ai plan. On Team and Enterprise, you also need a [role that can submit](https://claude.com/docs/directory/publish#confirm-you-can-submit-to-the-directory), such as Owner.
 
 2
 
 Validate the plugin locally
 
-Run `claude plugin validate ./your-plugin --strict` in your shell. Replace `./your-plugin` with the path to your plugin directory. The command catches manifest errors locally; [plugin validate](plugins-cli-reference.md#plugin-validate) lists which files each run reads. The portal applies additional directory rules that the CLI doesn’t check, so a clean local run doesn’t guarantee a clean portal validation.The [plugin pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist#run-the-checks-before-you-submit) on claude.com has the checks to run and fix before you submit.
+To find [problems that would get a submission refused](plugins-cli-reference.md#check-a-plugin-against-anthropics-directory), run this command in your shell, replacing `./your-plugin` with the path to your plugin directory:
+
+```python
+claude plugin validate ./your-plugin --profile directory --strict
+```
+
+The `--profile directory` flag requires Claude Code v2.1.305 or later.
 
 3
 
-Check what loads where
+Work through the pre-submission checklist
 
-Some plugin components are Claude Code-only and don’t load on claude.ai or in Cowork. The [component support table](https://claude.com/docs/plugins/platform-support#compare-component-support-by-app) lists each component by app, so you know what users outside Claude Code will get.
+The `claude plugin validate` command runs a subset of Anthropic’s directory checks, so also work through the [plugin pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist#run-the-checks-before-you-submit) on claude.com.
 
 4
+
+Check which components load outside Claude Code
+
+To see which of your plugin’s components load on claude.ai and in Cowork, check the [component support table](https://claude.com/docs/plugins/platform-support#compare-component-support-by-app) on claude.com.
+
+5
 
 Submit in the developer portal
 
@@ -25071,7 +25101,6 @@ Open the developer portal at [claude.ai/directory/manage](https://claude.ai/dire
 The rest of the process is documented on claude.com:
 
 - [Prepare for review](https://claude.com/docs/directory/publish#prepare-for-review): what happens to each version before it’s published
-- [Update a published plugin](https://claude.com/docs/plugins/submit#update-a-published-plugin): how a new version reaches the people who have your plugin
 - [Submit your plugin, and your MCP server as a connector](https://claude.com/docs/directory/publish#submit-your-plugin-and-your-mcp-server-as-a-connector): what you can submit
 - [Move an earlier submission to the developer portal](https://claude.com/docs/directory/publish#move-an-earlier-submission-to-the-developer-portal): what to do if you submitted a plugin through one of the earlier submission forms, before the portal existed
 
@@ -25120,7 +25149,7 @@ If your plugin needs another plugin from the same marketplace to be enabled, lis
 - [Host and maintain a marketplace](plugins-host-marketplace.md): release new versions and keep users up to date
 - [Plugin dependencies](plugins-dependencies.md): declare and version the plugins yours relies on
 - [Recommend your plugin from your CLI](plugins-cli-hints.md): prompt Claude Code users of your CLI to install the plugin
-- [Measure plugin cost and usage](plugins-measure.md): see what your plugin costs in context and whether people use it
+- [Measure plugin cost and usage](plugins-measure.md): see what your plugin costs in context and where its usage shows up
 
 
 Test plugins with evals
@@ -25236,6 +25265,15 @@ Generate an explorable HTML report of Claude Code session usage — tokens, cach
 
 Add Session Report in Claude (opens in new tab)
 
+### [Cowork Memory](https://www.claude.com/marketplace/plugins/cowork-memory)
+
+Anthropic verified
+
+Persistent memory across Cowork sessions. Automatically recalls past decisions, file changes, insights, and errors so you never lose context between sessions. Inspired by claude-mem, rebuilt natively for Cowork.
+
+
+Add Cowork Memory in Claude (opens in new tab)
+
 ### [Project Artifact](https://www.claude.com/marketplace/plugins/project-artifact)
 
 Anthropic verified
@@ -25245,22 +25283,13 @@ Generate and publish a project status artifact — an opinionated, tabbed status
 
 Add Project Artifact in Claude (opens in new tab)
 
-### [Cognee Memory](https://www.claude.com/marketplace/plugins/cognee-memory)
-
-Anthropic verified
-
-Cognee knowledge graph memory for Claude Code — session-aware storage, auto-routing recall, and persistent learning across sessions. Supports local mode and Cognee Cloud.
-
-
-Add Cognee Memory in Claude (opens in new tab)
-
 View more
 
 ---
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins-reference
+Source: https://code.claude.com/docs/en/plugins/manifest-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page
@@ -25429,11 +25458,11 @@ The table lists top-level keys in `plugin.json`. `name` is the only required key
 | `license` | String | SPDX identifier such as `MIT` or `Apache-2.0` |
 | `keywords` | Array of strings | Discovery tags |
 | [`metadata`](#metadata) | Object | Free-form object for your own data. Claude Code doesn’t read it |
-| [`icon`](#directory-listing-fields) | String | Icon for the plugin’s listing in Anthropic’s directory. Claude Code doesn’t read it |
-| [`documentationUrl`](#directory-listing-fields) | String | Documentation link for the plugin’s listing in Anthropic’s directory. Claude Code doesn’t read it |
-| [`supportUrl`](#directory-listing-fields) | String | Support link for the plugin’s listing in Anthropic’s directory. Claude Code doesn’t read it |
-| [`privacyPolicyUrl`](#directory-listing-fields) | String | Privacy policy link for the plugin’s listing in Anthropic’s directory. Claude Code doesn’t read it |
-| [`termsOfServiceUrl`](#directory-listing-fields) | String | Terms of service link for the plugin’s listing in Anthropic’s directory. Claude Code doesn’t read it |
+| [`icon`](#directory-listing-fields) | String | Icon for the plugin’s listing in Anthropic’s directory |
+| [`documentationUrl`](#directory-listing-fields) | String | Documentation link for the plugin’s listing in Anthropic’s directory |
+| [`supportUrl`](#directory-listing-fields) | String | Support link for the plugin’s listing in Anthropic’s directory |
+| [`privacyPolicyUrl`](#directory-listing-fields) | String | Privacy policy link for the plugin’s listing in Anthropic’s directory |
+| [`termsOfServiceUrl`](#directory-listing-fields) | String | Terms of service link for the plugin’s listing in Anthropic’s directory |
 | [`defaultEnabled`](#defaultenabled) | Boolean | Whether the plugin starts enabled when the user hasn’t set it. Defaults to `true` |
 | `engines` | Object | The Claude Code versions that the plugin works on, as a [semver range](https://github.com/npm/node-semver#ranges) under the `claude-code` key, such as `"engines": { "claude-code": ">=2.1.400" }`. Requires Claude Code v2.1.323 or later. To keep the plugin working on v2.0.15 through v2.1.75, omit `engines`. Those versions reject the manifest with an `Unrecognized key` error when it has the field |
 | [`dependencies`](#dependencies) | Array of strings or objects | Plugins that must be enabled for this one to work |
@@ -27175,11 +27204,11 @@ Before v2.1.268, an install that didn’t activate during the install stayed pen
 
 ### [](#a-plugin-doesnt-update-in-the-desktop-app)A plugin doesn’t update in the desktop app
 
-If a plugin you installed stays at an old version in the desktop app, update it from a terminal:
+If a plugin you installed from a marketplace stays at an old version in the desktop app and isn’t [on your claude.ai account](plugins-loading.md#synced-plugins), update it from a terminal:
 
 1.  Open a terminal in the session’s folder. For an [SSH session](../16-Mobile-Desktop/desktop-ssh.md), open that terminal on the SSH host and another on your computer, since the plugin can be on either.
-2.  In each terminal, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin’s name.
-3.  Run `claude plugin update <plugin>` in each terminal whose list shows the plugin
+2.  In each terminal, [install Claude Code](../01-Getting-Started/setup.md#install-claude-code) if the machine has no `claude` command. Run `claude plugin list` to find the plugin’s name and scopes.
+3.  In each terminal whose list shows the plugin, update it once for each scope, as in `claude plugin update formatter@my-marketplace --scope project`
 4.  Start a new session in the desktop app to load the new version
 
 For automatic updates in [local sessions](../16-Mobile-Desktop/desktop.md#environment-configuration), check [which marketplaces and plugins auto-update](plugins-loading.md#which-marketplaces-and-plugins-auto-update). Settings errors stop auto-update in those sessions, so run [`claude doctor`](../02-Claude-Code-CLI/debug-your-config.md) in a terminal in the session’s folder to find them. After changing auto-update or settings, quit and reopen the desktop app.
@@ -27587,7 +27616,7 @@ A marketplace you added before the policy became more restrictive stops refreshi
 
 ### [](#marketplace-is-not-in-the-allowed-marketplace-list)`Marketplace "<name>" is not in the allowed marketplace list`
 
-The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enterprise policy`, for a marketplace you already have registered. The same managed settings that block a [marketplace source](#marketplace-source-is-blocked-by-enterprise-policy) apply at load time. `strictKnownMarketplaces` doesn’t include this marketplace, or `blockedMarketplaces` names it, so Claude Code stops loading it and its plugins. For the allowlist variant, the guidance line shows the allowed sources, or `Contact your administrator to configure allowed marketplace sources`. For the blocklist variant it reads `This marketplace source is explicitly blocked by your administrator`.
+The **Errors** tab shows this line, or `Marketplace "<name>" is blocked by enterprise policy`, for a marketplace you already have registered. The same managed settings that block a [marketplace source](#marketplace-source-is-blocked-by-enterprise-policy) apply at load time. `strictKnownMarketplaces` doesn’t include this marketplace, or `blockedMarketplaces` names it, so Claude Code didn’t load one or more of its plugins. For the allowlist variant, the guidance line shows the allowed sources, or `Contact your administrator to configure allowed marketplace sources`. For the blocklist variant it reads `This marketplace source is explicitly blocked by your administrator`.
 
 ### [](#plugin-is-blocked-by-your-organizations-policy-and-cannot-be-installed)`Plugin "<name>" is blocked by your organization's policy and cannot be installed`
 
@@ -27629,7 +27658,7 @@ Loading reference
 
 ## Plugins overview - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins
+Source: https://code.claude.com/docs/en/plugins/overview
 Path: 08-Plugins-Skills/plugins.md
 
 ## On this page
@@ -27745,7 +27774,7 @@ The same plugin format also installs on claude.ai and in Cowork, where a differe
 
 ## [](#next-steps)Next steps
 
-Most people start by installing a plugin from Anthropic’s official marketplace, which Claude Code adds the first time you start an interactive terminal session. Run `/plugin` in a terminal session to browse it, or follow [Install and manage plugins](discover-plugins.md), which also covers the desktop app and VS Code. To see what’s in that marketplace before you open Claude Code, browse [Claude Marketplace](https://claude.com/marketplace/plugins) on the web. To build your own, [Create a plugin](plugins-create.md) starts with an empty directory and ends with a working plugin. Once you’ve installed or built a plugin, these pages cover what comes next:
+Start by [installing a plugin](discover-plugins.md) from Anthropic’s official marketplace, which Claude Code adds the first time you start an interactive terminal session. To see what’s available, run `/plugin` in a terminal session or browse [Claude Marketplace](https://claude.com/marketplace/plugins) on the web. To build your own, [Create a plugin](plugins-create.md) starts with an empty directory and ends with a working plugin. Once you’ve installed or built a plugin, these pages cover what comes next:
 
 - **Share what you built**: [Publish and distribute a plugin](plugins-publish.md), through your own marketplace or [Anthropic’s directory](plugins-publish.md#submit-to-anthropics-directory)
 - **Check whether it works and is used**: [Test plugins with evals](plugin-evals.md) and [Measure plugin cost and usage](plugins-measure.md)
@@ -29500,7 +29529,7 @@ To stop downloading your claude.ai skills in a machine’s terminal sessions, se
 
 #### [](#when-a-synced-skill-name-matches-another-command)When a synced skill name matches another command
 
-To run a skill synced from claude.ai that has the same name as another command, type `/` followed by the skill’s full name, such as `/anthropic-skills:pdf` for Anthropic’s `pdf` skill. To find the full name, open `/skills` in your terminal and look at the skill’s row labeled `claude.ai sync`. Typing the shared name, `/<name>`, runs the other command when that command is, for example:
+To run a skill synced from claude.ai that has the same name as another command, type `/` followed by the skill’s full name, such as `/anthropic-skills:pdf` for Anthropic’s `pdf` skill. To find the full name, open `/skills` in your terminal and look at the skill’s row labeled `claude.ai sync`. If you type the shared name, `/<name>`, in your terminal, commands such as these run instead of the synced skill:
 
 - A built-in command or a [bundled skill](#bundled-skills)
 - A skill at any [local level](#where-skills-live) or a file in `.claude/commands/`

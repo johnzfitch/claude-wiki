@@ -2,8 +2,7 @@
 title: "Solve Intelligence Case Study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/solve-intelligence"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-21T06:29:01Z"
-last_modified: "Mon, 21 Dec 2026 06:22:24 GMT"
+fetched_at: "2026-12-22T06:29:29Z"
 tags: ["case-studies", "search"]
 ---
 

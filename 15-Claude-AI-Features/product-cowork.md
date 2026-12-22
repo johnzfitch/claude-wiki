@@ -2,7 +2,7 @@
 title: "Claude Cowork | Claude by Anthropic"
 source_url: "https://www.claude.com/product/cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:08Z"
+fetched_at: "2026-12-22T06:27:36Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -97,7 +97,7 @@ Hand off the read-back. Point Claude at a quarter of call notes and come back to
 
 Plugins bundle your tools, knowledge, and workflows into a single install so Claude shows up as a specialist from day one.
 
-[Browse plugins](../14-Connectors/connectors.md)
+[Browse plugins](../04-API-Reference/Other/partners-mcp.md)
 
 ### Skills
 
@@ -300,9 +300,9 @@ Per month
 
 [Try Claude](https://claude.ai/upgrade/max?plan=max_20x)
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ### Team
 
@@ -320,9 +320,9 @@ Claude Cowork is included in your Enterprise plan. Admin controls, usage analyti
 
 [Get Enterprise plan](http://claude.ai/create/enterprise)
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Price and plans are subject to change at Anthropic's discretion.
 
 ## FAQ
 

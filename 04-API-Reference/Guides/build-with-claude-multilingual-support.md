@@ -2,31 +2,27 @@
 title: "Multilingual support - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/multilingual-support"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-14T06:31:28Z"
+fetched_at: "2026-12-22T06:28:01Z"
 tags: ["api"]
 ---
 
 # Multilingual support
 
-Copy page
-
-
-
 Claude excels at tasks across multiple languages, maintaining strong cross-lingual performance relative to English.
 
-Copy page
+`Hello``Bonjour``Hola``こんにちは``Olá``Hallo``안녕하세요``Ciao``你好``Merhaba``Привет``Halo``Hej`
 
-
+Models  
+- All models
 
-Multilingual support
+APIs  
+- Messages API
+- Managed Agents
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 ## Overview
 
@@ -38,23 +34,23 @@ Claude is capable in many languages beyond those benchmarked in the following ta
 
 The following table shows zero-shot scores for Claude models on [Global-MMLU](https://arxiv.org/abs/2412.03304), which extends the [MMLU (Massive Multitask Language Understanding)](https://en.wikipedia.org/wiki/MMLU) test set to 42 languages. Each score is a percentage of the same model’s English score:
 
-| Language | Claude Fable 5.2 | Claude Opus 5.5 | Claude Sonnet 5.5 | Claude Haiku 5.5 |
+| Language | Claude Fable 5.2 | Claude Opus 5.6 | Claude Sonnet 5.6 | Claude Haiku 5.5 |
 |----|----|----|----|----|
 | English | 100% | 100% | 100% | 100% |
-| Spanish | 99.8% | 99.3% | 99.0% | 98.1% |
-| Portuguese (Brazil) | 99.4% | 99.2% | 98.7% | 98.1% |
-| Italian | 99.5% | 99.2% | 98.4% | 97.7% |
-| French | 99.6% | 99.3% | 98.7% | 97.7% |
-| Indonesian | 99.4% | 99.1% | 98.6% | 97.1% |
-| German | 99.5% | 99.1% | 98.5% | 97.4% |
-| Arabic | 99.6% | 99.3% | 98.3% | 96.6% |
-| Chinese (Simplified) | 99.6% | 99.3% | 98.5% | 97.7% |
-| Korean | 99.6% | 99.1% | 98.3% | 97.0% |
-| Japanese | 99.5% | 99.2% | 98.4% | 97.4% |
-| Hindi | 99.4% | 99.2% | 98.5% | 96.6% |
-| Bengali | 99.2% | 98.6% | 97.2% | 95.4% |
-| Swahili | 99.2% | 98.3% | 96.9% | 94.0% |
-| Yoruba | 98.5% | 96.3% | 93.6% | 87.0% |
+| Spanish | 99.8% | 99.6% | 99.2% | 98.1% |
+| Portuguese (Brazil) | 99.4% | 99.3% | 99.1% | 98.1% |
+| Italian | 99.5% | 99.3% | 99.0% | 97.7% |
+| French | 99.6% | 99.2% | 99.0% | 97.7% |
+| Indonesian | 99.4% | 99.2% | 98.6% | 97.1% |
+| German | 99.5% | 99.1% | 98.8% | 97.4% |
+| Arabic | 99.6% | 99.2% | 98.7% | 96.6% |
+| Chinese (Simplified) | 99.6% | 99.2% | 98.9% | 97.7% |
+| Korean | 99.6% | 99.0% | 98.5% | 97.0% |
+| Japanese | 99.5% | 99.0% | 98.7% | 97.4% |
+| Hindi | 99.4% | 99.2% | 98.8% | 96.6% |
+| Bengali | 99.2% | 98.8% | 98.0% | 95.4% |
+| Swahili | 99.2% | 98.4% | 97.7% | 94.0% |
+| Yoruba | 98.5% | 97.2% | 95.0% | 87.0% |
 
 All scores use [adaptive thinking](build-with-claude-thinking.md) at the `max` [effort level](build-with-claude-effort.md). Scores exclude questions that safety classifiers blocked or that went unanswered. For each score in the table, at most 1.7 percent of the questions are excluded.
 
@@ -86,6 +82,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -94,7 +94,7 @@ Python
 client = anthropic.Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     system="Always respond in French, regardless of the language the user writes in.",
     messages=[{"role": "user", "content": "How do I reset my password?"}],
@@ -115,7 +115,7 @@ When working with multilingual content:
 2.  **Use native scripts:** Submit text in its native script rather than transliteration for optimal results.
 3.  **Consider cultural context:** Effective communication often requires cultural and regional awareness beyond pure translation.
 
-Also follow the general guidance in [Prompt engineering overview](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) to further improve output quality.
+Also follow the general guidance in [Prompt engineering overview](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) to further improve output quality.
 
 ------------------------------------------------------------------------
 
@@ -129,7 +129,7 @@ Also follow the general guidance in [Prompt engineering overview](../../10-Promp
 
 
 
-[Prompt engineering overview](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)
+[Prompt engineering overview](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md)
 
 Apply general prompting techniques to improve multilingual output quality.
 
@@ -151,67 +151,66 @@ Apply general evaluation methods to measure output quality in each language you 
 
 ## Availability
 
-Multilingual support
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousEmbeddings](build-with-claude-embeddings.md)[NextThinking](build-with-claude-thinking.md)

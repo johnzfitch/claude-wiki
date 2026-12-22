@@ -2,23 +2,13 @@
 title: "Customer-managed encryption keys - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:36Z"
+fetched_at: "2026-12-22T06:27:52Z"
 tags: ["api"]
 ---
 
 # Customer-managed encryption keys
 
-Copy page
-
-
-
 Use a key you hold in your own cloud to encrypt data that Claude stores.
-
-Copy page
-
-
-
-Ask Claude about this feature
 
 Read this page⁠ and explain customer-managed encryption keys
 
@@ -76,8 +66,7 @@ Look up a feature, and see what your users will notice.
 - Your key protects only data written [after it takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
 - If your key is deleted, Anthropic can’t recover the data it protects. Within about an hour of disabling your key, Anthropic can no longer decrypt that data. See [What each action does](manage-claude-cmek-key-lifecycle.md#what-each-action-does).
 - On Claude Platform, a workspace with a key [must retain data](manage-claude-cmek-data-retention.md#data-retention).
-- When Anthropic approves your whole organization for CMEK, it also enables [Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys) for that organization. On Claude Platform or Claude Models on Google Cloud (Anthropic managed), if you got access through [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or Enterprise Data Controls, attaching your first key turns on Access Transparency instead, unless it’s already on. Organizations with Access Transparency can’t call the Claude API directly from a browser.
-- On Claude Platform on AWS, with access through Enterprise Frontier Safeguards, attaching a key to a workspace turns on Access Transparency for that workspace only.
+- Attaching a key can turn on [Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys) for your whole organization or one workspace.
 
 ## Who can use CMEK
 
@@ -92,3 +81,5 @@ CMEK is optional. To turn it on for an eligible organization, contact your Anthr
 
 - [What happens when you rotate, disable, or delete your encryption key](manage-claude-cmek-key-lifecycle.md)
 - [Troubleshoot CMEK](manage-claude-cmek-troubleshooting.md)
+
+[PreviousSafety Cases API troubleshooting](manage-claude-enterprise-frontier-safeguards-safety-cases-api-troubleshooting.md)[NextHow it works](manage-claude-cmek-how-it-works.md)

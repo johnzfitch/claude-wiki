@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:47Z"
-last_modified: "Sat, 19 Dec 2026 19:29:43 GMT"
+fetched_at: "2026-12-22T06:27:32Z"
+last_modified: "Tue, 22 Dec 2026 06:11:23 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -31,7 +31,7 @@ Back to top
   - [Hooks that add a secret](#hooks-that-add-a-secret)
   - [Default classifier model](#default-classifier-model)
   - [Choose the classifier model](#choose-the-classifier-model)
-  - [When your model doesn’t review](#classifier-model-not-reviewing)
+  - [Troubleshoot your classifier model](#classifier-model-not-reviewing)
   - [Check which model the classifier used](#classifier-model-check)
   - [What the classifier blocks by default](#what-the-classifier-blocks-by-default)
   - [Reads outside the working directories](#first-read-outside-the-working-directories)
@@ -145,7 +145,7 @@ Conversations the VS Code extension starts follow the extension’s own list in 
 When the flag, a settings file, or the built-in default selects `auto` but auto mode isn’t available to the session, Claude Code starts the session in Manual instead. Auto mode is unavailable when the session doesn’t meet the [availability requirements](#eliminate-prompts-with-auto-mode), such as a settings file turning it off or a model that doesn’t support it, or when Anthropic has temporarily turned it off server-side. The first time the built-in default starts one of your sessions in auto mode, Claude Code shows a notice that links to this page:
 
 - In a terminal, once, at the top of the session
-- In the VS Code extension, as a card on the new-conversation screen that stays until you dismiss it
+- In the VS Code extension, on the new-conversation screen, until you dismiss the notice
 
 If your `~/.claude/settings.json` sets a `defaultMode` other than `auto` and no other settings file sets one, your sessions keep starting in that mode. On Pro, Max, Ultra, and Team plans, and in sessions that [don’t fetch feature flags](env-vars.md#features-that-need-feature-flag-fetching), Claude Code asks once whether to change the setting to auto mode. The question appears in the terminal or in the VS Code extension, and if you decline, your setting stays as it is.
 
@@ -415,7 +415,7 @@ By default, classifier requests go to Claude Sonnet 5. If `/status` shows `Auto 
 |----|----|
 | Has an Anthropic-configured classifier model | The configured model. [Check the debug log](#classifier-model-check) to see which |
 | Runs on Claude Sonnet 4.6 | Sonnet 4.6 |
-| Has [`ANTHROPIC_DEFAULT_SONNET_MODEL`](model-config.md#environment-variables) set | Its value, or Sonnet 5 if its value is Claude Sonnet 5.5 or Claude Opus 5.5 |
+| Has [`ANTHROPIC_DEFAULT_SONNET_MODEL`](model-config.md#environment-variables) set | The model in that variable. If that model is Claude Sonnet 5.5 or later, or Opus 5.5 or later, the classifier model is Sonnet 5 |
 
 If Sonnet 5 or the model in `ANTHROPIC_DEFAULT_SONNET_MODEL` is unavailable from your provider or excluded by a [model policy](model-config.md#restrict-model-selection), Claude Code uses a fallback model. That’s your session’s model, or an Opus model in a [Fable session](model-config.md#work-with-fable).
 
@@ -431,16 +431,17 @@ With Claude Code v2.1.302 or later, set [`CLAUDE_CODE_AUTO_MODE_MODEL`](env-vars
 }
 ```
 
-#### [](#classifier-model-not-reviewing)When your model doesn’t review
+#### [](#classifier-model-not-reviewing)Troubleshoot your classifier model
 
-| Situation | What happens | What to do |
+If auto mode isn’t using the model that you set in `CLAUDE_CODE_AUTO_MODE_MODEL`, check these causes in order:
+
+| Why your model isn’t used | What checks your actions | What to do |
 |----|----|----|
-| The [debug log](#classifier-model-check) reports an Anthropic-configured classifier model | That model reviews | None needed |
-| You set Claude Opus 5, Sonnet 5.5, Opus 5.5, or one that a [model policy](model-config.md#restrict-model-selection) excludes | The [default classifier model](#default-classifier-model) reviews | Set another model |
-| Your provider can’t serve the model | Classifier checks fail, so Claude Code [denies each action it checks](errors.md#auto-mode-cannot-determine-the-safety-of-an-action) | Set a model it serves, or remove the variable |
-| In a session, `/status` shows [`Auto mode server`](#server-side-classifier-review) as `Enabled` | The server reviews without your model | None needed |
-
-If several situations apply, go by the first listed.
+| `/status` shows **Auto mode server** as **Enabled** | The server, through [server-side review](#server-side-classifier-review) | Nothing, this is expected. For actions that the server skips, check the next causes |
+| The [debug log](#classifier-model-check) reports an Anthropic-configured classifier model | That model | Nothing |
+| A [model policy](model-config.md#restrict-model-selection) excludes your model | The [default classifier model](#default-classifier-model) | Set a model that the policy allows |
+| You set Claude Opus 5 or later, or Sonnet 5.5 or later, which Claude Code doesn’t accept as the classifier | The default classifier model | Set another model |
+| Your provider can’t serve your model | Nothing. Checks fail, so Claude Code [denies each action it checks](errors.md#auto-mode-cannot-determine-the-safety-of-an-action) | Set a model that it serves, or remove the variable |
 
 #### [](#classifier-model-check)Check which model the classifier used
 
@@ -557,7 +558,7 @@ When auto mode can’t approve your session’s actions, what happens depends on
 
 #### [](#repeated-block-thresholds)Repeated-block thresholds
 
-The thresholds of 3 blocks in a row and 20 blocks total are not configurable. The total counter persists for the session and resets only when its own limit triggers a fallback. Claude Code doesn’t count a denial toward either threshold when a safety check separate from auto mode refuses the classifier’s own request. If your [non-interactive](headless.md) `-p` run has no [permission host](headless.md#turn-off-permission-prompts-in-unattended-runs), Claude keeps working past a threshold. A blocked action from the main conversation then runs only if a [PermissionRequest hook](../07-Hooks/hooks.md#permissionrequest) allows it. With [`permissions.denyInsteadOfPrompting`](settings-reference.md#permissions-denyinsteadofprompting) on, the turn ends after 20 consecutive blocked or refused calls. Repeated blocks usually mean the classifier is missing context about your infrastructure. Use `/feedback` to report false positives, or have an administrator [configure trusted infrastructure](auto-mode-config.md).
+You can’t change the thresholds of 3 blocks in a row and 20 blocks total. When Claude Code asks for your approval at 20 blocks total, it resets that count. Claude Code doesn’t count a denial toward either threshold when a safety check separate from auto mode refuses the classifier’s own request. If your [non-interactive](headless.md) `-p` run has no [permission host](headless.md#turn-off-permission-prompts-in-unattended-runs), Claude keeps working past a threshold. A blocked action from the main conversation then runs only if a [PermissionRequest hook](../07-Hooks/hooks.md#permissionrequest) allows it. With [`permissions.denyInsteadOfPrompting`](settings-reference.md#permissions-denyinsteadofprompting) on, the turn ends after 20 consecutive blocked or refused calls. Repeated blocks usually mean the classifier is missing context about your infrastructure. Use `/feedback` to report false positives, or have an administrator [configure trusted infrastructure](auto-mode-config.md).
 
 #### [](#countdown-after-three-blocks-in-a-row)Countdown after three blocks in a row
 
@@ -979,7 +980,7 @@ If `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` has no effect and remova
 - **A `PreToolUse` hook answers `ask` for a removal**: change what the hook returns
 - **Claude Code starts the session for you**: [background sessions](../09-Agents-Patterns/agent-view.md), [agent team](../09-Agents-Patterns/agent-teams.md) teammates in split panes, and sessions a [Remote Control](remote-control.md) server creates start without the variable. Start `claude` from your own shell
 - **Managed settings can’t be read**: Claude Code hasn’t successfully read your [managed settings](../13-Enterprise-Admin/managed-settings.md) sources. If server-managed settings keep failing to load, see [Remote managed settings failed to load](errors.md#remote-managed-settings-failed-to-load). For any other failure that isn’t a registry query, ask whoever manages that source to fix it
-- **The Windows registry can’t be queried**: on Windows and in WSL, the variable needs an answer from the registry, even when [WSL doesn’t use it for settings](settings-reference.md#wslinheritswindowssettings). The query can fail all session on a non-English Windows, in WSL with interop off, or in a container on a WSL2 kernel. If interop is off, turn it on. Otherwise, run those removals yourself
+- **The Windows registry can’t be queried**: on Windows and in WSL, the variable needs an answer from the registry, even when [WSL doesn’t use it for settings](settings-reference.md#wslinheritswindowssettings). The query can fail for the whole session in a container on a WSL2 kernel, or in WSL when Windows isn’t in English or interop is off. If interop is off, turn it on. Otherwise, run those removals yourself
 
 ### [](#remove-item-in-powershell)Remove-Item in PowerShell
 

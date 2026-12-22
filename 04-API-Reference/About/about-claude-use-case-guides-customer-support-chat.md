@@ -2,21 +2,21 @@
 title: "Customer support agent - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat"
 category: "04-API-Reference/About"
-fetched_at: "2026-12-14T06:29:47Z"
+fetched_at: "2026-12-22T06:28:10Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Common use cases](about-claude-use-case-guides-overview.md)
+
 # Customer support agent
-
-Copy page
-
-
 
 Build a customer support chatbot with Claude that answers product questions, stays on topic, and generates quotes through tool use.
 
-Copy page
+Does my policy cover a rental car?
 
-
+It does, for up to 30 days. Want a quote with that added? 
+
+Get a quote**Talk to an agent
 
 ## Prerequisites
 
@@ -183,9 +183,9 @@ The average time it takes for the chatbot to resolve an inquiry. This varies wid
 
 ### Choose the right Claude model
 
-The choice of model depends on the trade-offs among cost, accuracy, and response time.
+The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.6. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
 
-For customer support chat, Claude Opus 5.5 is well suited to balance intelligence, latency, and cost, including the most complex support scenarios that require deep reasoning across long, multistep conversations. However, for instances where you have a conversation flow with multiple prompts including RAG, tool use, or long-context prompts, Claude Haiku 5.5 might be more suitable to optimize for latency. [Effort](../Guides/build-with-claude-effort.md) is its main control for speed: `low` is the fastest level, suited to chat and short tool tasks.
+For faster replies, lower the [effort](../Guides/build-with-claude-effort.md) level. If retrieval-augmented generation (RAG), tool use, or long prompts still make replies too slow, try Claude Haiku 5.5. That model is fastest at `low` effort, which suits chat and short tool tasks.
 
 ### Build a strong prompt
 
@@ -394,7 +394,7 @@ Add the model name, the tool definition, and a stub implementation to `config.py
 ```python
 import time
 
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 
 TOOLS = [
     {
@@ -455,6 +455,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -628,7 +630,7 @@ Prompting often requires testing and optimization for it to be production ready.
 
 ### Improve performance
 
-In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
+In complex scenarios, it might be helpful to consider additional strategies to improve performance beyond standard [prompt engineering techniques](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) and [guardrail implementation strategies](../Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-hallucinations.md). Here are some common scenarios:
 
 #### Reduce long context latency with RAG
 
@@ -673,7 +675,7 @@ In some cases, streaming makes it possible to use more advanced models with high
 
 As the complexity of your chatbot grows, your application architecture can evolve to match. Before you add further layers to your architecture, consider the following less exhaustive options:
 
-- Ensure that you are making the most out of your prompts and optimizing through prompt engineering. Use the [prompt engineering guides](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md) to write the most effective prompts.
+- Ensure that you are making the most out of your prompts and optimizing through prompt engineering. Use the [prompt engineering guides](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md) to write the most effective prompts.
 - Add additional [tools](../Agents-Tools/agents-and-tools-tool-use-overview.md) to the prompt (which can include [prompt chains](../../10-Prompting-Guides/build-with-claude-prompt-engineering-claude-prompting-best-practices.md#chain-complex-prompts)) and see if you can achieve the functionality required.
 
 If your chatbot handles incredibly varied tasks, you might want to consider adding a [separate intent classifier](https://platform.claude.com/cookbook/capabilities-classification-guide) to route the initial customer query. For the existing application, this would involve creating a decision tree that would route customer queries through the classifier and then to specialized conversations (with their own set of tools and system prompts). Note that this method requires an additional call to Claude that can increase latency.
@@ -714,6 +716,8 @@ Stream responses so customers see answers as they generate.
 
 
 
-[Prompt engineering](../../10-Prompting-Guides/build-with-claude-prompt-engineering-overview.md)
+[Prompt engineering](../../10-Prompting-Guides/platform-claude-com-build-with-claude-prompt-engineering-overview.md)
 
 Refine your system prompt and examples for better task performance.
+
+[PreviousTicket routing](about-claude-use-case-guides-ticket-routing.md)[NextContent moderation](about-claude-use-case-guides-content-moderation.md)

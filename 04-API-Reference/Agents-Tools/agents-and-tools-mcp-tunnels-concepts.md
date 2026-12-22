@@ -1,28 +1,22 @@
 ---
-title: "Architecture and components - Claude Platform Docs"
+title: "MCP tunnel architecture on Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-14T06:29:59Z"
-tags: ["api"]
+fetched_at: "2026-12-22T06:27:46Z"
+tags: ["api", "mcp"]
 ---
 
-# Architecture and components
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# MCP tunnel architecture on Claude Platform
 
 Canonical names for the parts of an MCP tunnel deployment, the two credential-provisioning modes, and the connection model.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
-This page defines the terms used throughout the [MCP tunnels](agents-and-tools-mcp-tunnels-overview.md) documentation. Several components appear under different names in configuration files, container images, and prose; the following tables give one canonical name for each and list the aliases you might encounter.
+This page defines the terms used throughout the [MCP tunnels](agents-and-tools-mcp-tunnels-overview.md) documentation for Claude Platform. Several components appear under different names in configuration files, container images, and prose; the following tables give one canonical name for each and list the aliases you might encounter.
 
 ## Components
 
@@ -60,5 +54,7 @@ Inner TLS spans Anthropic’s back end and your proxy. cloudflared and the tunne
 
 ## See also
 
-- [MCP tunnels](agents-and-tools-mcp-tunnels-overview.md) for the security model and shared-responsibility table
+- [MCP tunnels on Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md) for the security model and shared-responsibility table
 - [MCP tunnels reference](agents-and-tools-mcp-tunnels-reference.md) for proxy configuration fields, certificate requirements, and the setup component
+
+[PreviousClaude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)[NextMCP tunnels quickstart for Claude Platform](agents-and-tools-mcp-tunnels-quickstart.md)

@@ -2,8 +2,8 @@
 title: "Message your other Claude Code sessions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/cross-session-messaging"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:21Z"
-last_modified: "Thu, 17 Dec 2026 06:19:15 GMT"
+fetched_at: "2026-12-22T06:27:47Z"
+last_modified: "Tue, 22 Dec 2026 06:21:52 GMT"
 tags: ["claude-code"]
 ---
 
@@ -95,7 +95,7 @@ The receiving Claude reads the message between tool calls during an active turn.
 The receiving session checks each arriving message against its own [inbound controls](#control-inbound-messages), and the check ends in one of three outcomes:
 
 - **Delivered**: Claude Code passes the message to the receiving Claude.
-- **Held**: Claude Code sets the message aside undelivered. A held message reaches Claude only when you approve it or a later mode or settings change allows it.
+- **Held**: Claude Code sets the message aside, and delivers it when you approve it or when a later permission mode or settings change allows it.
 - **Refused**: Claude Code drops the message without delivering it.
 
 Once delivered, the message counts toward [usage](../17-Billing-Plans/costs.md) like a prompt you type. The receiving Claude can reply to the sender with `SendMessage`, except in the cases under [Replies from other machines and cloud sessions](#replies-from-other-machines-and-cloud-sessions) and [Turn off cross-session messaging](#turn-off-cross-session-messaging). Permission boundaries stay per-session. Claude is instructed never to ask another session for an action that was denied or blocked in its own session, or that its own permission settings would block, and to route that work back to you instead. On the receiving side, the [receiving session’s own permission prompts and rules still apply](#how-a-session-treats-an-incoming-message) to anything the message asks for.

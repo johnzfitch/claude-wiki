@@ -2,23 +2,15 @@
 title: "Set up CMEK with AWS KMS - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/cmek-aws-kms"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-14T06:31:01Z"
+fetched_at: "2026-12-22T06:28:42Z"
 tags: ["api"]
 ---
 
+2.  [Encryption keys (CMEK)](manage-claude-cmek.md)
+
 # Set up CMEK with AWS KMS
 
-Copy page
-
-
-
 Create an AWS KMS key, give Anthropic access to it, and put it to use in Claude Platform or Claude Enterprise.
-
-Copy page
-
-
-
-Let Claude Code set up this feature for you
 
 /claude-api help me configure a customer-managed encryption key with AWS KMS
 
@@ -33,6 +25,7 @@ If your Claude Console sidebar shows **Account managed by AWS**, follow [Set up 
 In Claude:
 
 - Customer-managed encryption keys (CMEK) are [turned on for your organization](manage-claude-cmek.md#availability).
+- The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](manage-claude-access-transparency.md#access-transparency-with-customer-managed-keys).
 - You have your Anthropic organization ID, the UUID without the `org_` prefix. Copy it from [Organization](spending-rate-limits.md) in the Claude Console or from the **Organization and access** page under **Organization settings** in claude.ai. Whoever creates the key needs it.
 - You’re an Organization Admin on Claude Platform, or an Owner or Primary Owner on Claude Enterprise.
 - On Claude Platform, you have a workspace that [retains data](manage-claude-cmek-data-retention.md#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect).
@@ -105,9 +98,9 @@ You can create the key in any AWS commercial region. For the lowest latency, use
 
 To use a key you already have in AWS KMS, [replace its key policy](manage-claude-cmek-aws-kms-workspaces.md#replace-the-key-policy).
 
-AWS Console
+AWS ConsoleAWS Console
 
-AWS CLI
+AWS CLIAWS CLI
 
 AWS Console
 
@@ -188,9 +181,9 @@ Each check of the key in Claude adds four expected access-denied errors to Cloud
 
 To script this part on Claude Platform, [use the Admin API](manage-claude-cmek-admin-api.md) instead.
 
-Claude Platform
+Claude PlatformClaude Platform
 
-Claude Enterprise
+Claude EnterpriseClaude Enterprise
 
 Claude Platform
 
@@ -198,7 +191,7 @@ Claude Platform
 
     ### Open the encryption key settings
 
-    In the Claude Console, open [Encryption keys](spending-cost.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
+    In the Claude Console, open [Encryption keys](platform-claude-com-playground.md#encryption-keys) on the Data retention page. If the section isn’t there, select **Organization** from the dropdown menu at the top.
 
 2.  2
 
@@ -268,3 +261,5 @@ Adding the key [turns off or changes some features](manage-claude-cmek-coverage-
     The check can take up to 30 seconds. When **Encryption key configured.** appears, click **Done**. If **The encryption key couldn’t be added.** appears instead, [find the cause and retry](manage-claude-cmek-troubleshooting.md#claude-ai-add-fails).
 
     Your key protects data written from then on. Tell your users [which features changed](manage-claude-cmek-coverage-claude-enterprise.md#turned-off-or-changed).
+
+[PreviousCoverage: Claude Enterprise](manage-claude-cmek-coverage-claude-enterprise.md)[NextGoogle Cloud KMS](manage-claude-cmek-google-cloud-kms.md)

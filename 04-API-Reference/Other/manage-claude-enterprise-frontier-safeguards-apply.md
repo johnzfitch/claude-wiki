@@ -126,7 +126,7 @@ The application’s page shows when to expect a decision and anything that you n
 Two things matter while you wait:
 
 - If you plan to accept the EFS terms, prepare for the [program requirements](manage-claude-enterprise-frontier-safeguards-setup-console.md#program-requirements), which can take time to meet.
-- Unless your organization already has an exemption, you can use Covered Models only with data retention. With Legacy ZDR, you can [turn on 30-day retention for a workspace](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace), where Anthropic retains prompts and responses. That setting stays on after approval until you change it on the Console’s [Data retention](spending-cost.md) page.
+- Unless your organization already has an exemption, you can use Covered Models only with data retention. With Legacy ZDR, you can [turn on 30-day retention for a workspace](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace), where Anthropic retains prompts and responses. That setting stays on after approval until you change it on the Console’s [Data retention](platform-claude-com-playground.md) page.
 
 Anthropic emails you the decision, but the email might not reach you, so check the portal too. Your next step depends on what the page shows:
 
