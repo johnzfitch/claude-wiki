@@ -6466,7 +6466,7 @@ Testing with Claude
 npx cloudflared tunnel --url http://localhost:3001
 ```
 
-Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
+Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) in Claude - click on your profile, go to **Settings**, **Connectors**, and finally **Add custom connector**.
 
 Custom connectors are available on paid Claude plans (Pro, Max, or Team).
 
@@ -21557,7 +21557,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](2025-11-25-develop-build-server.md)
 
 
@@ -25079,7 +25079,7 @@ Remote MCP servers function similarly to local MCP servers but are hosted on the
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](draft-develop-build-server.md)
 
 ## [](#connecting-to-a-remote-mcp-server)Connecting to a Remote MCP Server
@@ -41824,7 +41824,7 @@ npx cloudflared tunnel --url http://localhost:3001
 ```
 
 Copy the generated URL (e.g., `https://random-name.trycloudflare.com`) and add it
-as a [custom connector](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)
+as a [custom connector](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md)
 in Claude - click on your profile, go to **Settings**, **Connectors**, and
 finally **Add custom connector**.
 
@@ -45207,7 +45207,7 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 - **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
 - **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use. For cloud sessions, set it in server-managed settings, after you check [how they affect your device settings](../../13-Enterprise-Admin/server-managed-settings.md#settings-precedence)
 
-If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
+If your Enterprise organization uses [custom roles](../../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
 
@@ -125340,7 +125340,7 @@ What are Custom Connectors?
 
 Custom Connectors serve as the bridge between Claude and remote MCP servers. They allow you to connect Claude directly to the tools and data sources that matter most to your workflows, enabling Claude to operate within your favorite software and draw insights from the complete context of your external tools. With Custom Connectors, you can:
 
-- [Connect Claude to existing remote MCP servers](https://support.anthropic.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp) provided by third-party developers
+- [Connect Claude to existing remote MCP servers](../../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md) provided by third-party developers
 - [Build your own remote MCP servers to connect with any tool](../../14-Connectors/building-custom-connectors-via-remote-mcp-servers.md)
 
 

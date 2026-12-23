@@ -2,7 +2,7 @@
 title: "Safeguards warnings and appeals | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241253-safeguards-warnings-and-appeals"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:54Z"
+fetched_at: "2026-12-23T06:26:26Z"
 tags: ["claude-ai"]
 ---
 
@@ -35,7 +35,7 @@ If your Free, Pro, Max, or Ultra account has been banned for violating our Usage
 
 All banned users can delete their own account. Self-serve data exports are available to all banned users, but the data you’re able to access and export may be restricted depending upon the Usage Policy violation associated with your account.
 
-For more information on exporting and deleting your Claude data, see **[Export your Claude data](https://support.claude.com/en/articles/9450526)** and **[How can I delete my Claude account?](https://support.claude.com/en/articles/9028421)**
+For more information on exporting and deleting your Claude data, see **[Export your Claude data](https://support.claude.com/en/articles/9450526)** and **[How can I delete my Claude account?](../21-Account-Support/delete-your-claude-account-claude-help-center.md)**
 
 ## If your organization is on hold
 
@@ -47,4 +47,4 @@ Click "Request a review" on the affected organization to ask our Safeguards team
 
 As part of our safety process, we warn users if we believe their prompts are violating our **[Usage Policy](https://www.anthropic.com/legal/aup)**. For API customers, these warnings are linked to ongoing thresholds of violative behavior across their entire API account.
 
-If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f28781978081939497868bb2939c869a809d829b91dc919d9f)** with the details of your situation and your account information.
+If you believe we’ve made a mistake in issuing you a warning, please email **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#304543554243515655444970515e4458425f4059531e535f5d)** with the details of your situation and your account information.

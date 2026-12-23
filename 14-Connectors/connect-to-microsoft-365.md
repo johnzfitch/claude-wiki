@@ -2,7 +2,7 @@
 title: "Connect to Microsoft 365 | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365"
 category: "14-Connectors"
-fetched_at: "2026-12-21T06:27:47Z"
+fetched_at: "2026-12-23T06:26:59Z"
 tags: ["connectors"]
 ---
 
@@ -27,7 +27,7 @@ Your company or school gives you this account, which is tied to a Microsoft Entr
 
 ### Before you connect
 
-Before anyone in your organization can connect, an admin needs to set up Microsoft 365. On Team and Enterprise plans, your Claude organization Owner or Primary Owner enables Microsoft 365 for the organization. In every tenant, a Microsoft Entra Global Administrator also needs to grant a one-time consent. For details on the admin side, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+Before anyone in your organization can connect, an admin needs to set up Microsoft 365. On Team and Enterprise plans, your Claude organization Owner or Primary Owner enables Microsoft 365 for the organization. In every tenant, a Microsoft Entra Global Administrator also needs to grant a one-time consent. For details on the admin side, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 ### Connect your account
 
@@ -99,7 +99,7 @@ These exceptions don't apply in organizations that have enabled HIPAA. On Free, 
 
 Claude can always search and analyze your data. Your admin decides whether Claude can also take actions like sending email, updating your calendar, creating files, or sending Teams messages. Claude can't change Teams settings or permissions.
 
-For the full list of permissions the integration requests, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)** or the [**Microsoft 365 connector security guide**](microsoft-365-connector-security-guide.md).
+For the full list of permissions the integration requests, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)** or the [**Microsoft 365 connector security guide**](microsoft-365-connector-security-guide.md).
 
 ### Disconnect your account
 
@@ -121,7 +121,7 @@ Disconnecting removes Claude's access to your Microsoft 365 data. Reconnecting l
 
 - Your IT team may need to approve third-party app access. If your organization restricts unapproved apps, ask your admin to check organizational policies.
 
-- If Microsoft keeps asking you to verify or sends you back to sign in, a Conditional Access policy may be blocking the connection. Ask your Microsoft Entra admin to see **[Conditional Access is blocking the connection](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_c7635fb6e2)**.
+- If Microsoft keeps asking you to verify or sends you back to sign in, a Conditional Access policy may be blocking the connection. Ask your Microsoft Entra admin to see **[Conditional Access is blocking the connection](set-up-the-microsoft-365-connector.md#h_c7635fb6e2)**.
 
 - Try a different browser, or disable ad blockers and privacy extensions that might block authentication popups.
 
@@ -147,11 +147,11 @@ Yes. Claude can search shared mailboxes you have delegate access to in Microsoft
 
 **Why don't I see write tools?**
 
-Write tools may need extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector)**.
+Write tools may need extra setup on the admin side: a Microsoft Entra administrator needs to consent to updated permissions, and your organization needs to enable write tools for your account. If you connected before write tools, or the Teams write tools, launched, ask your admin to complete both steps. On or after December 9, 2026, write tools that are still blocked by default will be turned on and will require approval, unless your admin has set them, or the whole connector, to **Blocked**. For details, see **[Set up the Microsoft 365 connector](set-up-the-microsoft-365-connector.md)**.
 
 **Why does Claude ask me to confirm before it sends or changes something?**
 
-By default, outside “Automatically approve” mode, in chat and Cowork, Claude asks you to confirm each time it sends or forwards an email, sends a Teams message, creates, changes, deletes, or responds to a calendar event, or sets an automatic reply. In **[“Automatically approve” mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. On Free, Pro, Max, and Ultra plans, you can choose **Always allow** for any of these tools, and Claude will then use it without asking you each time.
+By default, outside “Automatically approve” mode, in chat and Cowork, Claude asks you to confirm each time it sends or forwards an email, sends a Teams message, creates, changes, deletes, or responds to a calendar event, or sets an automatic reply. In **[“Automatically approve” mode](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)** if that option is available. On Free, Pro, Max, and Ultra plans, you can choose **Always allow** for any of these tools, and Claude will then use it without asking you each time.
 
 On Team and Enterprise plans, Claude asks each time for these tools, unless your admin has set that tool to **Always allow** on or after November 9, 2026, or your organization added the Microsoft 365 connector for the first time after November 9, 2026. In those cases, you can choose **Always allow** for the tool if your admin allows it. If you chose **Always allow** for the tool in the past, that earlier choice can take effect right away, so Claude can stop asking you. These exceptions don't apply in organizations that have enabled HIPAA.
 
@@ -219,7 +219,7 @@ Write tools are included. Claude can always search and analyze your data, and wh
 
 - Create, update, rename, move, and delete files in OneDrive (deleted files go to the recycle bin).
 
-In chat, outside “Automatically approve” and “Skip all approvals” modes, Claude asks before it sends, creates, changes, moves, or deletes anything. In **[“Automatically approve” mode](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5)** if that option is available. Searching and reading run without asking. You can change each tool under **Tool permissions**.
+In chat, outside “Automatically approve” and “Skip all approvals” modes, Claude asks before it sends, creates, changes, moves, or deletes anything. In **[“Automatically approve” mode](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)**, these actions can run without asking you, unless an automated check flags them as risky or your organization requires approval. The check can miss risky actions. To approve them yourself, use Manual or set the tool's permission to **["Always ask"](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5)** if that option is available. Searching and reading run without asking. You can change each tool under **Tool permissions**.
 
 Emails Claude sends, forwards, or drafts include a header identifying the emails as agent-initiated. Drafts Claude didn’t create and calendar invitations aren’t tagged. Write tools are subject to per-user limits.
 
@@ -361,7 +361,7 @@ Microsoft 365 stays under your control once connected. A few things to keep in m
 
 5.  Search by exact file name or unique keywords from the document.
 
-6.  If SharePoint’s own search finds a file but Claude doesn’t, ask your Microsoft 365 admin to see **[Claude doesn’t find files that SharePoint search finds](https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector#h_cfbc8cb240)**.
+6.  If SharePoint’s own search finds a file but Claude doesn’t, ask your Microsoft 365 admin to see **[Claude doesn’t find files that SharePoint search finds](set-up-the-microsoft-365-connector.md#h_cfbc8cb240)**.
 
 ### Search results are incomplete or irrelevant
 

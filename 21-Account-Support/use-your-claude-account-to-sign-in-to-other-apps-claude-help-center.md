@@ -2,7 +2,7 @@
 title: "Use your Claude account to sign in to other apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079089"
 category: "21-Account-Support"
-fetched_at: "2026-12-22T06:28:59Z"
+fetched_at: "2026-12-23T06:27:07Z"
 tags: ["account"]
 ---
 

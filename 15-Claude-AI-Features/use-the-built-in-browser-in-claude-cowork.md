@@ -2,11 +2,13 @@
 title: "Use the built-in browser in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:48Z"
+fetched_at: "2026-12-23T06:27:01Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Use the built-in browser in Claude Cowork
+
+Updated today
 
 
 Claude Cowork has a browser built into the Claude Desktop app. This article explains how the built-in browser works, how it differs from Claude in Chrome, and how to choose which one Claude uses.
@@ -72,6 +74,10 @@ The secure sign-in form is designed to keep what you enter out of your chat, but
 When a site has a CAPTCHA or another check that you're human, Claude can ask you what to do. Select "Let Claude try" to give permission for up to three minutes on that site, "Go to the page" to complete the check yourself, or "Dismiss" to have Claude leave it alone.
 
 "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. On Team and Enterprise plans, it's off unless an owner turns it on. You're responsible for following each site's terms, including any limits on automated access.
+
+## Upload files to a site
+
+On Mac, Claude can upload a file to a website, including files you attach, files Claude makes, and files in folders you've connected. Uploads are rolling out gradually on Pro, Max, and Ultra plans. Claude asks before each upload and shows the site and file name. An uploaded file goes to the website, and that site's terms apply.
 
 ## Built-in browser or Claude in Chrome
 

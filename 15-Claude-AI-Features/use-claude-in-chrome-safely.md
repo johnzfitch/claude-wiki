@@ -2,11 +2,13 @@
 title: "Use Claude in Chrome safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:45Z"
+fetched_at: "2026-12-23T06:26:46Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
 # Use Claude in Chrome safely
+
+Updated today
 
 
 This article explains the risks of using Claude in Chrome and provides best practices for protecting yourself and your data.
@@ -93,9 +95,9 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 - Known pirated content sites
 
-Claude asks for permission before accessing financial sites.
+Don't rely on Claude to ask before it opens other sensitive sites. To review every action, switch to "Manually approve."
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5f2a2c3a2d2c3e393a2b261f3e312b372d302f363c713c3032).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#354046504746545350414c75545b415d475a455c561b565a58).
 
 ------------------------------------------------------------------------
 
@@ -103,7 +105,7 @@ It’s unlikely that we’ve captured all sites in these categories, so please r
 
 1.  **Start with trusted sites:** Begin with websites you trust. Avoid unfamiliar websites or those containing user-generated content from unknown sources.
 
-2.  **Understand permissions:** The Cowork side panel defaults to "Automatically approve" mode, where Claude screens its own actions and pauses only when something needs your approval. Switch to "Manually approve" if you want to review every action, and always confirm before Claude handles sensitive or high-risk tasks. Refer to our **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)** to learn more.
+2.  **Understand permissions:** The Cowork side panel defaults to "Automatically approve" mode, where Claude screens its own actions and pauses only when something needs your approval. Switch to "Manually approve" if you want to review every action, and always confirm before Claude handles sensitive or high-risk tasks. Refer to our **[Claude in Chrome permissions guide](claude-for-chrome-permissions-guide.md)** to learn more.
 
 3.  **Stay alert for suspicious behavior:** If Claude suddenly starts discussing unrelated topics, accessing unexpected websites, or requesting sensitive information you didn't expect to enter, stop the task immediately. This could indicate a prompt injection attempt.
 

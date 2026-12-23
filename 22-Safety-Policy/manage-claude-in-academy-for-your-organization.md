@@ -2,7 +2,7 @@
 title: "Manage Claude in Academy for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18692342-manage-claude-in-academy-for-your-organization"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-20T06:23:46Z"
+fetched_at: "2026-12-23T06:27:06Z"
 tags: ["safety"]
 ---
 
@@ -45,7 +45,7 @@ Owners and Primary Owners can change this setting at any time. To turn it on or 
 
 The Compliance API records changes to this setting. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
 
-**Note:** If your organization has a HIPAA-ready configuration, the toggle is locked and shows "Your organization's policy doesn't allow changing this setting." Your users can still sign in to Claude Academy and view courses. Learn more about **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)**.
+**Note:** If your organization has a HIPAA-ready configuration, the toggle is locked and shows "Your organization's policy doesn't allow changing this setting." Your users can still sign in to Claude Academy and view courses. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
 ## Use Claude in Claude Academy
 

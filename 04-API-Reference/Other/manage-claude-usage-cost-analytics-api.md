@@ -2,21 +2,13 @@
 title: "Usage and Cost Analytics API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:23Z"
+fetched_at: "2026-12-23T06:26:29Z"
 tags: ["api", "enterprise"]
 ---
 
 # Usage and Cost Analytics API
 
-Copy page
-
-
-
 Query token usage and cost for your Claude Console or Claude Enterprise organization by model, workspace, API key, actor, and more.
-
-Copy page
-
-
 
 
 
@@ -72,6 +64,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -166,13 +162,15 @@ User-Agent: YourApp/1.0.0 (https://yourapp.com)
 - **Rows are combinations:** Each row is one combination of the grouped dimensions. With no `group_by[]` and no `time_bucket_width`, the response is a single row that totals the whole range.
 - **Time buckets are optional:** Set `time_bucket_width` to `1m`, `1h`, or `1d` to split each combination by UTC bucket; each row’s `starting_at` and `ending_at` are then its bucket’s bounds. Buckets with no usage or cost produce no rows.
 - **Ranked by default:** The `order_by` metric ranks rows across the whole range, largest first by default. `order=asc` reverses the order. To build a time series, set `time_bucket_width` and `order_by=time`. Rows then come back one time bucket after another, newest bucket first by default. `order=asc` puts the oldest first. Within each bucket, the largest rows come first. A recent bucket might also have no rows because its data hasn’t arrived (see [Data freshness](#data-freshness)).
-- **Filters work alongside grouping:** Most dimensions you can group by have a matching list filter in bracket notation, such as `models[]=claude-opus-5-5`. Repeat the parameter to pass several values, up to 100. Multiple values for the same filter are combined with OR, and different filters are combined with AND. Filters and `group_by[]` are independent; you can filter by any dimension with or without grouping by it, or the reverse.
+- **Filters work with or without grouping:** Most dimensions you can group by have a matching list filter. A misspelled model name matches nothing and returns no error.
+- **Filters combine:** Each filter takes up to 100 values. In a query string, use bracket notation, such as `models[]=claude-opus-5-6`, and repeat the filter for each value. The API combines one filter’s values with OR, and it combines different filters with AND.
 
 Dimensions such as `model` and `actor` apply to every organization. Some, such as `api_key_id`, apply only to Claude Console organizations, and others, such as `slack_channel_id`, apply only to Claude Enterprise organizations. A dimension that doesn’t apply to your organization is `null` on every row and its filter matches nothing. These dimensions return an error instead:
 
 - **`rbac_group_id`:** It returns an error when teams aren’t available to your organization.
 - **`organization_id`:** The dimension and its `organization_ids` filter return an error for any caller except a parent organization’s key. See [Report across a parent organization](#report-across-a-parent-organization).
 - **`claude_project_id` and project tags:** Grouping or filtering by either returns a `400` error except for Claude Enterprise organizations with [access to project tags](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md#before-you-begin). Separate [rules for parent organization keys](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#if-you-use-a-parent-organizations-key) apply.
+- **Chat and session tags:** The rules for project tags also apply when you [include chat and session tags](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md).
 
 The API reference for the [usage endpoint](../Admin/http-beta-organization-analytics-usage-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. and the [cost endpoint](../Admin/http-beta-organization-analytics-cost-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. lists every dimension, filter, and value.
 
@@ -214,6 +212,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -254,6 +256,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -297,6 +303,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -398,6 +408,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -480,6 +494,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -518,6 +536,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -594,6 +616,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -631,6 +657,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -670,3 +700,5 @@ Call the cost endpoint with `products[]=claude_code&group_by[]=actor`. Claude Co
 - [Claude Code Analytics API](manage-claude-claude-code-analytics-api.md)
 - [Admin API reference](../Admin/http-beta-organization.md)
 - [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
+
+[PreviousScopes, tokens, and claims](manage-claude-oauth-apps-sign-in-with-claude-scopes-tokens-and-claims.md)[NextReport by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md)

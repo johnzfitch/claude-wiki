@@ -2,21 +2,16 @@
 title: "Git repositories for self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/git-repositories"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:18Z"
+fetched_at: "2026-12-23T06:26:19Z"
 tags: ["agents", "api", "git"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Git repositories for self-hosted Claude Managed Agents
 
-Copy page
-
-
-
 Choose which Git hosts your agents can clone from and which branches they can push to.
-
-Copy page
-
-
 
 
 
@@ -63,9 +58,15 @@ To let agents clone from and push to GitHub or another Git host, follow these st
 
 ## Attach a repository to a session
 
+
+
+Anyone who can commit to a repository can instruct the agent through the skills in its `.claude/skills` directory. Check who can commit before you attach it.
+
 When you create a session, add a `github_repository` resource with the repository’s HTTPS URL and an access token. Use this resource type for any Git host. The requests in [Accessing GitHub](managed-agents-github.md), including token rotation, work on your server.
 
 In your prompt, tell the agent which branch to push to. Your server names the allowed branches to the agent only after it refuses a push.
+
+Your server doesn’t refresh a session’s clone, so tell the agent to fetch newer commits.
 
 ## Confirm a push
 
@@ -73,6 +74,7 @@ Check the branch on your Git host before you treat an agent’s work as saved. Y
 
 ## Considerations
 
+- **Agents can always read a repository’s skills:** Setting `git.repository_skills` to `false` only stops your server from pointing agents to them.
 - **Your server connects to the Git host directly:** Git traffic doesn’t use `HTTPS_PROXY`, so your network must allow the connection.
 - **Some Git features aren’t available:** Agents can’t use SSH or Git LFS, push tags, or delete branches. Check your repositories against the [Git settings and limits](managed-agents-self-hosted-configuration-reference.md#git-repositories).
 
@@ -87,3 +89,5 @@ Attach repositories and rotate tokens from your client.
 [Self-hosted Claude Managed Agents troubleshooting](managed-agents-self-hosted-troubleshooting.md#repository-missing)
 
 Find out why a repository is missing from the sandbox.
+
+[PreviousMCP servers](managed-agents-self-hosted-mcp-servers.md)[NextWeb tools](managed-agents-self-hosted-web-tools.md)

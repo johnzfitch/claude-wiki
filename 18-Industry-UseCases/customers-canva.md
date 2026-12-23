@@ -2,14 +2,13 @@
 title: "Canva Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/canva"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:32Z"
-last_modified: "Tue, 22 Dec 2026 06:22:03 GMT"
+fetched_at: "2026-12-23T06:27:54Z"
 tags: ["case-studies", "enterprise"]
 ---
 
 # Canva empowers employees across teams with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software

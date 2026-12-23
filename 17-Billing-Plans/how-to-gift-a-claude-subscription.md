@@ -2,7 +2,7 @@
 title: "How to gift a Claude subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12938627-how-to-gift-a-claude-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:28:45Z"
+fetched_at: "2026-12-23T06:26:07Z"
 tags: ["billing"]
 ---
 

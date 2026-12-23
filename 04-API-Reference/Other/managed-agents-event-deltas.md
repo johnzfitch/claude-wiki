@@ -2,38 +2,49 @@
 title: "Preview responses with event deltas - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/event-deltas"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:24Z"
+fetched_at: "2026-12-23T06:26:31Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Sessions](managed-agents-sessions.md)
+
 # Preview responses with event deltas
-
-Copy page
-
-
 
 Render the agent’s response text as a live preview while the model is still generating it.
 
-Copy page
+Tool call**
 
-
+Live previewGenerating
 
-Event deltas
+I found three tickets that 
 
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 By default, the agent’s response text reaches the [session event stream](managed-agents-events-and-streaming.md) as buffered `agent.message` events. Each one is emitted only after the model request that produced it completes. Event deltas let you render that text incrementally, as a live preview, while the model is still generating it.
 
@@ -156,6 +167,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -242,6 +257,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -311,10 +330,7 @@ Coordinate multiple agents within a single session.
 
 ## Availability
 
-Event deltas
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Event deltas are the same across all supported platforms.
@@ -322,81 +338,76 @@ Availability requirements for Event deltas are the same across all supported pla
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousSession events](managed-agents-events-and-streaming.md)[NextInspect sessions](managed-agents-session-observability.md)

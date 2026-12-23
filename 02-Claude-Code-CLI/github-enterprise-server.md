@@ -159,7 +159,7 @@ Host plugin marketplaces on your GHES instance to distribute internal tooling ac
 
 To add a GHES marketplace in the claude.ai organization plugin settings, you need the following:
 
-- The Owner role in your Claude organization, or a Claude Enterprise [custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md) whose **Libraries** permission is **Can manage**
+- The Owner role in your Claude organization, or a Claude Enterprise [custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans) whose **Libraries** permission is **Can manage**
 - Your own GitHub Enterprise account [connected to Claude](#marketplace-add-on-claude-ai-fails-with-a-github-access-error), with read access to the marketplace repository
 - The [GitHub App](#admin-setup) installed on the marketplace repository
 

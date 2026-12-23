@@ -2,21 +2,15 @@
 title: "Configure Inference hooks - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/inference-hooks-configuration"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:41Z"
+fetched_at: "2026-12-23T06:26:15Z"
 tags: ["api", "hooks", "prompting", "security"]
 ---
 
+2.  [Inference hooks](manage-claude-inference-hooks.md)
+
 # Configure Inference hooks
 
-Copy page
-
-
-
 Connect your AI security server, control enforcement and rollout, and, in beta, check uploaded files and their Microsoft Purview sensitivity labels (MIP labels).
-
-Copy page
-
-
 
 
 
@@ -298,3 +292,5 @@ Build the AI security server: the request and verdict schemas, signature verific
 [Inference hooks overview](manage-claude-inference-hooks.md)
 
 What Inference hooks are, how the verdict round trip works, and what gets sent to your AI security server.
+
+[PreviousInference hooks](manage-claude-inference-hooks.md)[NextFile checks (beta)](manage-claude-inference-hooks-file-checks.md)

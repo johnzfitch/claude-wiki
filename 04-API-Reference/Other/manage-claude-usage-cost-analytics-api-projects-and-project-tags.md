@@ -2,21 +2,15 @@
 title: "Report usage and cost by project and project tag - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:16Z"
+fetched_at: "2026-12-23T06:25:43Z"
 tags: ["api"]
 ---
 
+2.  [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
+
 # Report usage and cost by project and project tag
 
-Copy page
-
-
-
 Track spend by project or cost code. Break down Claude Enterprise usage and cost by claude.ai project or by project tag.
-
-Copy page
-
-
 
 Suppose each department pays for the work in its own claude.ai projects, and you need last month’s spend for each project and its cost code. A [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md) report that’s grouped by project and project tag gives you both. A project tag is a label that your organization puts on a claude.ai project. It has a tag key, such as `cost_code`, and a value, such as `CC-4410`.
 
@@ -32,7 +26,7 @@ Use reports by project and project tag when you:
 Use something else when you:
 
 - Want totals or a CSV file without writing code: the [spend by project or tag](https://claude.ai/admin-settings/usage/projects) page in claude.ai, for the periods that it offers
-- Want totals that include tags on chats and sessions, as the spend page’s totals do: the `tags.claude_apps[<key>]` group-by value in the [cost endpoint’s reference](../Admin/http-beta-organization-analytics-cost-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.
+- Want totals that include tags on chats and sessions, as the spend page’s totals do: [Include chat and session tags in a report](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md)
 - Want to set a spend limit on each member: [Spend Limits API](manage-claude-spend-limits-api.md)
 
 These reports are only for Claude Enterprise organizations. In a Claude Console organization, break down cost by workspace with the [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md).
@@ -215,3 +209,5 @@ Look up group and filter parameters, limits, and special cases
 [Classify Claude Enterprise usage and cost with project tags](manage-claude-project-tags.md)
 
 Set project tags from your own systems through the Admin API
+
+[PreviousUsage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)[NextChat and session tags](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md)

@@ -2,8 +2,8 @@
 title: "Claude Code on mobile - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/mobile"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-22T06:26:38Z"
-last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
+fetched_at: "2026-12-23T06:26:08Z"
+last_modified: "Wed, 23 Dec 2026 06:09:43 GMT"
 tags: ["claude-code", "desktop", "mobile"]
 ---
 
@@ -115,7 +115,7 @@ On some Android accounts, the app also ignores `mode=code` and any linked model 
 
 The mobile client covers most of what a session needs, with a few limitations:
 
-- **Local-only commands**: commands that only run in the terminal interface, such as `/plugin` and `/resume`, don’t work from the app. The [Remote Control limitations](../02-Claude-Code-CLI/remote-control.md#limitations) list the commands that do work from mobile and how their behavior differs.
+- **Local-only commands**: commands such as `/resume` don’t work from the app. The [Remote Control limitations](../02-Claude-Code-CLI/remote-control.md#limitations) list the commands that do work from mobile and how their behavior differs.
 - **Permission modes**: cloud sessions offer Accept edits, Plan, and Auto, and Remote Control sessions offer Manual, Accept edits, Plan, and Auto. You can’t select Bypass permissions from the app in either case. See [switch permission modes](../02-Claude-Code-CLI/permission-modes.md#switch-permission-modes) for when Auto is available.
 
 ## [](#related-resources)Related resources

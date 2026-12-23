@@ -2,7 +2,7 @@
 title: "Sign in to other apps with Claude on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079163-sign-in-to-other-apps-with-claude-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:29:36Z"
+fetched_at: "2026-12-23T06:26:24Z"
 tags: ["billing", "enterprise"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:57Z"
+fetched_at: "2026-12-23T06:27:04Z"
 tags: ["claude-ai"]
 ---
 

@@ -1,9 +1,9 @@
 ---
 title: "Customer stories | Claude by Anthropic"
-source_url: "https://www.claude.com/customers"
+source_url: "https://www.anthropic.com/customers"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:30:02Z"
-last_modified: "Tue, 22 Dec 2026 06:13:19 GMT"
+fetched_at: "2026-12-23T06:27:32Z"
+last_modified: "Wed, 23 Dec 2026 06:22:41 GMT"
 tags: ["case-studies"]
 ---
 
@@ -79,9 +79,9 @@ on
 
 Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.anthropic.com/contact-sales)
 
-[Read customer story T-Mobile](t-mobile.md)
+[Read customer story T-Mobile](https://www.anthropic.com/customers/t-mobile)
 
 ## Browse more customer stories
 
@@ -272,6 +272,6 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

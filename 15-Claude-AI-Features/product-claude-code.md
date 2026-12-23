@@ -2,8 +2,8 @@
 title: "Claude Code by Anthropic | AI coding agent and assistant"
 source_url: "https://www.anthropic.com/product/claude-code"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:29:04Z"
-last_modified: "Tue, 22 Dec 2026 06:20:31 GMT"
+fetched_at: "2026-12-23T06:26:53Z"
+last_modified: "Wed, 23 Dec 2026 06:20:34 GMT"
 tags: ["agents", "claude-ai", "claude-code", "slack"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["agents", "claude-ai", "claude-code", "slack"]
 
 Hand Claude a bug fix, test, or multi-day migration. You set its permissions. Steer and review from your desktop, terminal, IDE, Slack, or the web.
 
-[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../01-Getting-Started/overview.md)
+[Download for macOS](https://claude.ai/claude-code/desktop-download?platform=mac&utm_source=claude_code&utm_medium=product_page&utm_content=hero)[Read documentation](../02-Claude-Code-CLI/code-home.md)
 
 (opens in new tab)
 
@@ -281,9 +281,9 @@ Everything in Team, plus Claude Security, usage and ROI analytics, role-based ac
 
 Deploying through the API or a cloud provider? [See your options](../02-Claude-Code-CLI/third-party-integrations.md)
 
-[Usage limits apply](../22-Safety-Policy/how-do-usage-and-length-limits-work.md). Prices shown don't include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits apply](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Prices shown don't include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
-[Usage limits apply](../22-Safety-Policy/how-do-usage-and-length-limits-work.md). Price and plans are subject to change at Anthropic's discretion.
+[Usage limits apply](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work). Price and plans are subject to change at Anthropic's discretion.
 
 ## Latest feature announcements
 
@@ -318,9 +318,9 @@ Get Claude Code
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
 Onboarding
 
@@ -447,9 +447,9 @@ Super powerful terminal integration. Works with all your CLI tools alongside pop
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)
 
 apps
 
@@ -605,7 +605,7 @@ Your terminal is where real work happens. Claude Code connects with the tools th
 
 ### How do I get started with Claude?
 
-You can access Claude Code with a Claude Pro, Max, or Ultra plan, a Team or Enterprise plan, or a Claude Console account. [Download Claude Code](../01-Getting-Started/overview.md) and sign in with your respective Claude or Console credentials.
+You can access Claude Code with a Claude Pro, Max, or Ultra plan, a Team or Enterprise plan, or a Claude Console account. [Download Claude Code](../02-Claude-Code-CLI/code-home.md) and sign in with your respective Claude or Console credentials.
 
 ### What kind of tasks can Claude Code handle?
 
@@ -688,6 +688,6 @@ Get Claude Code
 
 curl -fsSL https://claude.ai/install.sh \| bash
 
-Or read the [documentation](../01-Getting-Started/overview.md)
+Or read the [documentation](../02-Claude-Code-CLI/code-home.md)
 
-[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../01-Getting-Started/overview.md)
+[Try Claude Code (opens in new tab)](https://claude.ai/code)[Developer docs (opens in new tab)](../02-Claude-Code-CLI/code-home.md)

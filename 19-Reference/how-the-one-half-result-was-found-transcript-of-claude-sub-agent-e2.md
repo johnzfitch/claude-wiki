@@ -2,7 +2,7 @@
 title: "How the one-half result was found - transcript of Claude sub-agent E2"
 source_url: "https://www-cdn.anthropic.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:29:50Z"
+fetched_at: "2026-12-23T06:26:38Z"
 tags: ["agents", "news-research", "subagents"]
 ---
 

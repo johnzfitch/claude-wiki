@@ -2,34 +2,41 @@
 title: "Browser use tool - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-16T06:21:11Z"
+fetched_at: "2026-12-23T06:26:11Z"
 tags: ["api", "security"]
 ---
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Browser use tool
-
-Copy page
-
-
 
 Let Claude navigate, read, and interact with webpages in your own browser environment with the browser use tool.
 
-Copy page
+shop.example.com
 
-
+Add to cart**
 
-Browser use tool
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -65,6 +72,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -73,7 +84,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     tools=[{"type": "browser_toolset_20260801"}],
     messages=[
@@ -97,7 +108,7 @@ Output
   "id": "msg_01HCDu4XSTLzTAcodEQ58vDo",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "text",
@@ -216,6 +227,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -288,6 +301,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -538,9 +553,9 @@ A disabled member disappears from the definition Claude receives; that doesn’t
 
 ### Combine with other tools
 
-Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. A custom tool may share a member’s name (your own `navigate`, for example), because `toolset_name` distinguishes Claude’s calls, but no other entry may be named `browser`, and a request may contain only one browser toolset entry.
+Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. That includes any version of the [computer use tool](agents-and-tools-tool-use-computer-use-tool.md) that your model accepts. The two work independently: browser coordinates are viewport pixels, and computer coordinates are desktop screenshot pixels.
 
-You can also declare it alongside the [computer use tool](agents-and-tools-tool-use-computer-use-tool.md), either the toolset or an earlier computer use tool version. The two work independently, each in its own coordinate frame (viewport pixels here, desktop screenshot pixels there), and Claude’s calls to members that share a name, such as `screenshot` or `key`, are told apart by `toolset_name`.
+A custom tool or a computer toolset member can share a browser member’s name, such as `screenshot`, because `toolset_name` distinguishes Claude’s calls. A request can contain only one browser toolset entry, and no other entry can be named `browser`.
 
 ## Enable optional members
 
@@ -919,127 +934,161 @@ Browse client toolsets and every other Anthropic-provided tool, with their versi
 
 ## Availability
 
-Browser use tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Amazon Bedrock
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Microsoft Foundry (hosted on Azure)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `browser` toolset
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling. [Learn more](agents-and-tools-tool-use-browser-use-tool.md#data-retention)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligibleNot covered under HIPAA readiness; requests that include the browser use tool are not blocked.
 
-Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling. [Learn more](agents-and-tools-tool-use-browser-use-tool.md#data-retention)
-
-HIPAANot eligible
-
-Not covered under HIPAA readiness; requests that include the browser use tool are not blocked.
+[PreviousComputer use tool](agents-and-tools-tool-use-computer-use-tool.md)[NextBrowser and computer use (SDK)](agents-and-tools-tool-use-browser-use-sdk.md)

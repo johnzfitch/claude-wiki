@@ -53,7 +53,7 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
+Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
 
 ### In Claude Code
 

@@ -2,11 +2,13 @@
 title: "Request a refund for a paid Claude plan | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:29:17Z"
+fetched_at: "2026-12-23T06:26:43Z"
 tags: ["billing"]
 ---
 
 # Request a refund for a paid Claude plan
+
+Updated today
 
 
 **Important:** Except as expressly provided in our **[Consumer Terms of Service](https://www.anthropic.com/legal/consumer-terms)**, where required by law, or in cases of fraud, all payments are non-refundable.
@@ -41,7 +43,7 @@ In the European Economic Area and the United Kingdom, you may receive a refund w
 
 ## Refunds for usage credits
 
-Usage credit purchases are non-refundable, including when you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to a Team plan in place, move your personal account to an organization, close your personal account using the **Start fresh** option, or when your personal account closes at a domain claim deadline. Credits you've already used are never refunded.
+Usage credit purchases are non-refundable, including when you cancel your subscription or delete your account. Credits you bought directly from us are refunded when you upgrade to a Team plan in place, when you move your personal account to an organization (for example, with **Bring what you can**) or close it with **Start fresh**, or when it closes at a domain claim deadline. Credits you've already used are never refunded.
 
 The exceptions are where local law gives you a refund right for unused credits, and cases of fraud.
 
@@ -68,7 +70,7 @@ To request a refund from Apple:
 
 Apple will review your request and notify you of their decision. You can check the status of your request any time by returning to reportaproblem.apple.com. Refunds for App Store purchases are granted at Apple's discretion.
 
-**Note:** Requesting a refund doesn't cancel your subscription. To avoid future charges, you'll also need to cancel. For instructions, see **[Cancel your Pro, Max, or Ultra subscription](cancel-your-pro-max-or-ultra-subscription-claude-help-center.md)**.
+**Note:** Requesting a refund doesn't cancel your subscription. To avoid future charges, you'll also need to cancel. For instructions, see **[Cancel your Pro, Max, or Ultra subscription](https://support.claude.com/en/articles/8325617)**.
 
 For more details, see Apple's guide: **[Request a refund for apps or content that you bought from Apple](https://support.apple.com/en-us/118223)**.
 

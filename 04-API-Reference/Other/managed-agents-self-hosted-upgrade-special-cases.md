@@ -2,21 +2,17 @@
 title: "Special cases for self-hosted upgrades - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/upgrade/special-cases"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:46Z"
+fetched_at: "2026-12-23T06:26:33Z"
 tags: ["api", "docker"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+4.  [Upgrade](managed-agents-self-hosted-upgrade.md)
+
 # Special cases for self-hosted upgrades
 
-Copy page
-
-
-
 Look up the extra upgrade work for particular Kubernetes, Docker Compose, database, sign-in, and network setups of self-hosted Claude Managed Agents.
-
-Copy page
-
-
 
 
 
@@ -33,6 +29,7 @@ Each of these customizations adds a step to every upgrade:
 - **A separate database role for migrations:** Your servers need privileges on new tables to start. Set `migrate.grantTo` in the server values file (Kubernetes) or `store.migrate_grant_to` in `compose.config.yaml` (Docker Compose) to the role that your servers use.
 - **The egress gateway on Kubernetes:** Build and push the [egress gateway’s image](managed-agents-self-hosted-agent-identity.md#turn-on-the-gateway-on-kubernetes) with the same tag as the new release’s other images.
 - **Your own sandbox image on Kubernetes:** Compare your Dockerfile with `kubernetes/sandbox/Dockerfile` in the new archive. Then, rebuild and push [your own sandbox image](managed-agents-self-hosted-call-the-api.md#what-an-image-of-your-own-needs). With an outdated image, sessions can lack features or fail to start.
+- **The Files API on Kubernetes:** If you [copy files in and out of sandboxes](managed-agents-self-hosted-files.md#copy-on-kubernetes), build and push the `cma-filesync` image from the new archive. Sandbox pods can’t start without that image.
 - **Agent identity on Docker Compose:** Copy the `agent-identity` directory, which holds the key that signs agent tokens, to the new Compose directory. Use `cp -a` and add `sudo` if root owns the directory. Then, repeat your `volumes:` edit in the new `docker-compose.yml`.
 
 ### Autoscaled servers
@@ -45,18 +42,6 @@ The server’s usual `helm upgrade` command leaves them at zero replicas. To sta
 2.  When the servers are ready, run it without those options to turn autoscaling back on. The number of servers briefly drops to one.
 
 If Helm reports a conflict, follow the [fix for `.spec.replicas` conflicts](managed-agents-self-hosted-troubleshooting.md#replicas-conflict).
-
-### Upgrade without an outage
-
-**Applies if:** You upgrade from 0.17.0 to 0.18.0 on Kubernetes.
-
-The old servers can keep answering clients during this upgrade, but there are trade-offs:
-
-- **The backup misses later writes:** If you restore it, you lose everything that clients wrote after the backup started.
-- **Open event streams end:** Clients need to reconnect.
-- **Old servers might not restart:** If the upgrade fails after the migration, the remaining old servers keep working. One that stops might not start again.
-
-To upgrade this way, skip the “Stop running work” step and continue from [Back up the database](managed-agents-self-hosted-upgrade.md#back-up-the-database).
 
 ### Volumes of deleted sessions
 
@@ -135,18 +120,80 @@ In a `volumes:` line, the container path comes after the first colon. Don’t re
 
 ## Database
 
+### PgBouncer in transaction mode
+
+**Applies if:** Your servers reach the database through PgBouncer in transaction mode, including Azure’s built-in PgBouncer.
+
+In transaction mode, release 0.20.0 needs PgBouncer 1.26 or later, or agents’ sessions can end permanently. However, the old release can stall behind 1.26 or later, so leave transaction mode before you upgrade. Requests can fail while you switch, so choose a quiet time.
+
+In the database and any pool, allow 29 connections for each server on Docker Compose or 58 on Kubernetes. Then, switch to either of these:
+
+- **A direct connection:** Point your servers’ connection string (`database.url` on Kubernetes) at the database itself. Change both releases’ files so that a rollback connects directly too. Then, apply the change only to the release that’s running now.
+- **Session mode:** Keep PgBouncer and change its mode.
+
+If PgBouncer changes mode without a restart, some API requests fail, and sessions can stop answering for several minutes unless you restart your servers. To switch to session mode, follow these steps:
+
+1.  1
+
+    ### Set the mode
+
+    Set `pool_mode` to `session` in `pgbouncer.ini` or in your provider’s settings, including any override for your database or user.
+
+2.  2
+
+    ### Reconnect your servers
+
+    If you run PgBouncer yourself, stop it with its `SHUTDOWN` command and start it again.
+
+    If you reload PgBouncer instead or your provider manages it, restart your servers right after the change:
+
+    - **Kubernetes:** Run `kubectl -n cma-server rollout restart deployment -l anthropic.com/role=server`.
+    - **Docker Compose:** In the running stack’s directory, run `docker compose restart cma-server` (`cma-onprem` on 0.15.0 or earlier).
+
+After either switch, wait for any restart to finish. Then, [start a session](managed-agents-self-hosted-call-the-api.md#start-a-session) to check that your servers work.
+
+When you’re sure that you’ll keep 0.20.0, you can return to transaction mode on PgBouncer 1.26 or later.
+
 ### Connection strings
 
 Check each connection string in your [database settings](managed-agents-self-hosted-configuration-reference.md#database).
 
-If you upgrade from 0.17.0 or earlier, the migration or the server fails in these cases:
+Whichever release you upgrade from, the server starts only if your strings follow these rules:
+
+- **Host:** Name the host in the string, in its PostgreSQL service file, or in `PGHOST`.
+- **Ports:** Give either a single port or one port for each host.
+- **Username:** Don’t use `:` within it.
+- **Password:** Put it only after the username in a URL, in the `password` key, or in `PGPASSWORD`. Don’t put `password=` inside another value.
+- **Quotes in a `key=value` string:** If another key follows `password` or `sslpassword`, put the password in single quotes. Escape any quote or backslash in it with a backslash.
+- **Repeated values in a URL:** The query (the part after the `?`) must not give a different user, password, host, port, or database from the rest of the URL. If it does, keep the query’s value and delete the other.
+- **TLS:** Use the `sslmode` parameter instead of `ssl`.
+- **Channel binding:** Delete `channel_binding=require` if the login uses a token or any other method besides a SCRAM password.
+
+If you upgrade from 0.17.0 or earlier, the migration or the server also fails in these cases:
 
 - **The migration connects through a pooler in transaction mode:** Give it a direct connection in `migrate.database.url` in the server values file (Kubernetes) or in `store.migrate_database_url` (Docker Compose).
 - **The strings reach different databases:** If you set `store.control_database_url` or `store.listen_database_url`, point it at the same database as `store.database_url`.
-- **A URL contradicts itself:** Its query, after the `?`, names a different user, password, host, port, or database than the rest of the URL. Keep the query’s value and delete the other.
-- **A password in a `key=value` string has no quotes:** If another key follows `password` or `sslpassword`, put the password in single quotes. Escape any quote or backslash in it with a backslash.
 
 ## Sign-in and access
+
+### Your own authorization service
+
+**Applies if:** Your own authorization service, also called a policy engine, controls access in place of the built-in roles.
+
+Release 0.20.0 renames some of the actions that your rules allow or deny, and it splits others into narrower actions.
+
+
+
+Rules written for the old action names can silently grant more access than you intend. A rule that denies an old name doesn’t deny the new one.
+
+To keep access the same, update your service before you upgrade your servers:
+
+1.  Add the new action names to your rules and grants. For the table of names, search the [documentation in the new archive](managed-agents-self-hosted.md#where-to-start) for `authorizer@v1`.
+2.  Review each rule that matches actions by a pattern. For example, allowing every `list` action lets people read each other’s memories in 0.20.0.
+3.  In the new release’s settings (`server.config` on Kubernetes), change `auth.server/authorizer@v1` to `auth.server/authorizer@v2`. Release 0.20.0 doesn’t start with `@v1`, and the old release accepts only `@v1`.
+4.  If your service or its proxy checks the `X-Cma-Extension-Interface` header, have it accept both versions.
+
+Keep the old action names in your rules for as long as you might roll back, because the old release still uses them.
 
 ### An issuer that other organizations share
 
@@ -154,10 +201,7 @@ If you upgrade from 0.17.0 or earlier, the migration or the server fails in thes
 
 People outside your organization can get valid tokens from such a provider, so only your `roles` entries keep them out. The new release refuses to start with some unsafe entries, but it doesn’t detect them all.
 
-In the provider’s [issuer entry](managed-agents-self-hosted-configuration-reference.md#issuer-entries), delete `default_role` and every `roles` entry whose `group` contains `*` or `?`. Then, give roles only to your own callers:
-
-- **Google:** Set `groups_claim: sub`, because Google’s tokens have no groups. Add a `roles` entry for each caller with their `sub` value in quotes as the `group`. Don’t match on `email`, because a personal account can have a company address.
-- **Other providers:** Set `groups_claim` to a claim whose values only your callers hold, such as `repository_owner_id` on GitHub Actions.
+Change the provider’s [issuer entry](managed-agents-self-hosted-configuration-reference.md#issuer-entries) to follow the rules in [Providers that other organizations share](managed-agents-self-hosted-configure.md#shared-issuer).
 
 ### An issuer without HTTPS
 
@@ -192,30 +236,72 @@ The new release also adds an `nbf` claim, set to 15 seconds before `iat`. If you
 
 ## Keys and secrets
 
+### Secrets that earlier releases could expose
+
+A secret that an earlier release exposed stays valid until you replace it. You can fix these cases before you upgrade:
+
+- **You gave `cma-server-admin` an environment key in place of an ID:** The key might be in the server log. Search your logs for environment keys (`sk-ant-oat01-...`) and [replace each environment key](managed-agents-self-hosted-kubernetes.md#replace-an-environment-key-for-your-own-workers) that you find.
+- **Your own worker has the server API key in an environment variable:** Agents can read the key. Remove it from the worker first. Then, replace it as you would the [sample server API key](#placeholder-key) and replace your environment keys.
+- **Your own workers use the `srt` sandboxing script:** Sandbox code could read the environment key. Set up the script and its policy again from the [documentation in the new archive](managed-agents-self-hosted.md#where-to-start). Then, replace the environment key.
+
+If you rotated the encryption key because it might have leaked, anyone with the earlier key and an old backup can still sign workers’ tokens. Replace the signing key during the upgrade, right after you [back up the database](managed-agents-self-hosted-upgrade.md#back-up-the-database):
+
+1.  Make sure that every server has stopped. On Docker Compose, stay in the old Compose directory and run `docker compose stop cma-server` (`cma-onprem` on 0.15.0 or earlier).
+
+2.  Run `DELETE FROM store_config WHERE key = 'worker_token_key';` in your database. The new release creates another key when it starts. On Docker Compose, use this command:
+
+    ``` shiki
+    echo "DELETE FROM store_config WHERE key = 'worker_token_key';" \
+      | docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+    ```
+
+    
+
+If you’ve already upgraded, first [stop running work](managed-agents-self-hosted-upgrade.md#run-the-upgrade). Then, follow those two steps and [start the new release](managed-agents-self-hosted-upgrade.md#start-the-new-release) again. On Docker Compose, use the running stack’s directory throughout.
+
+If you use the egress gateway, also look for `environment_variable` credentials whose value contains `%25` or ends in `%2`. Sandbox code could read those values. Replace them after you upgrade every egress gateway so that the replacements aren’t exposed too.
+
+The [documentation in the new archive](managed-agents-self-hosted.md#where-to-start) covers what else to check after a leak.
+
 ### The sample server API key
 
 **Applies if:** You upgrade from 0.17.0 or earlier, and your server API key is the sample value `<pick-a-strong-server-api-key>`.
 
 That value is publicly known, and the new release doesn’t start with it. Replace it on the running release while no session is running. After you restart your servers, clients that still send the sample key get a `401` error.
 
+KubernetesKubernetes
+
+Docker ComposeDocker Compose
+
 Kubernetes
+
+If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
+
+Then, replace the key:
+
+1.  Stop your clients and any workers of your own, as in steps 1 and 2 of [Stop running work](managed-agents-self-hosted-upgrade.md#run-the-upgrade). Wait 1 minute longer than `sandbox.idleTimeout` so that sandboxes save their memory store files. By default, the wait is 6 minutes (31 on 0.15.0 or earlier).
+2.  Generate a key with `openssl rand -hex 32`.
+3.  Set it as `CMA_SERVER__API_KEY` in the `cma-server-keys` Secret. Change only that value, because the Secret also holds your encryption key. If your objects have the [earlier names](#object-names), the Secret is `cma-onprem-server`.
+4.  Run `kubectl -n cma-server logs -l anthropic.com/role=server --prefix --tail=-1 > incident.log`. The restart erases the logs, which you need to check for misuse.
+5.  Scale the server’s Deployment to zero. When its pods are gone, scale it back up.
+6.  Give the key to your clients. Then, start them and your own workers again.
 
 Docker Compose
 
-Kubernetes
+Set up the terminal where you run Compose commands:
 
-1.  Generate a key with `openssl rand -hex 32`.
-2.  Set it as `CMA_SERVER__API_KEY` in the `cma-server-keys` Secret. Change only that value, because the Secret also holds your encryption key. If your objects have the [earlier names](#object-names), the Secret is `cma-onprem-server`.
-3.  Scale the server’s Deployment to zero. When its pods are gone, scale it back up.
-4.  Give the key to your clients.
+- Run `unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN`. Otherwise, Compose passes their values to your server, which uses them for model calls.
+- If your stack uses extra Compose files, list every file in `COMPOSE_FILE`, including `docker-compose.yml` and any `docker-compose.override.yml`. For example, run `export COMPOSE_FILE=docker-compose.yml:docker-compose.egress.yml`.
+- If your stack has a custom project name, export it as `COMPOSE_PROJECT_NAME`.
 
-Docker Compose
+Then, replace the key:
 
-1.  In the old Compose directory, run `docker compose logs --no-color > incident.log`. The restart erases the logs, which you need to check for misuse.
+1.  Stop your clients and any workers of your own, as in steps 1 and 2 of [Stop running work](managed-agents-self-hosted-upgrade.md#run-the-upgrade). Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the running release’s `.env` so that sandboxes save their memory store files. By default, the wait is 2 minutes.
 2.  Generate a key with `openssl rand -hex 32`.
 3.  Set it as `CMA_SERVER__API_KEY` in both the old and the new `.env`.
-4.  In the old Compose directory, run `docker compose up -d` to restart the server.
-5.  Give the key to your clients.
+4.  In the terminal where you run Compose commands, go to the running release’s Compose directory. After an upgrade, that’s the new directory. Run `docker compose logs --no-color > incident.log`. The restart erases the logs, which you need to check for misuse.
+5.  Run `docker compose up -d` to restart the server.
+6.  Give the key to your clients. Then, start them and your own workers again.
 
 In case someone used the sample key, [revoke any environment key](managed-agents-self-hosted-kubernetes.md#replace-an-environment-key-for-your-own-workers) that you don’t recognize. Check your agents and vault credentials for changes too. The [documentation in the new archive](managed-agents-self-hosted.md#where-to-start) has further checks for a leaked key.
 
@@ -231,7 +317,12 @@ In case someone used the sample key, [revoke any environment key](managed-agents
 
 On Kubernetes, the dispatcher that manages sandboxes can delete sessions’ files if you change its proxy or `ANTHROPIC_BASE_URL` while it runs.
 
-To change either on Kubernetes, first stop `cma-dispatcher`. Start it again only after a request to read a session at that address returns `200`.
+To change the dispatcher’s proxy or address on Kubernetes, follow these steps:
+
+1.  Follow [Stop running work](managed-agents-self-hosted-upgrade.md#run-the-upgrade) through step 3, which stops the dispatcher and its sandboxes. Leave your servers running.
+2.  Set up the new proxy or address and read a session through it. Continue only when that request returns `200`.
+3.  Add any dispatcher settings to both releases’ sandbox values files. Apply them with the running release’s chart and [resolve any `.spec.replicas` conflict](managed-agents-self-hosted-troubleshooting.md#replicas-conflict). After they apply, start each environment’s dispatcher with `kubectl -n cma scale deployment cma-dispatcher --replicas=1`, changing only the namespace.
+4.  Start your own workers and your clients again.
 
 Requests to the new release can fail in these cases:
 
@@ -243,9 +334,17 @@ Requests to the new release can fail in these cases:
 Model calls from the new release can fail in these cases:
 
 - **A proxy adds `cache_control` to model calls:** Turn off that behavior.
-- **A proxy filters requests to the Claude API:** Allow the `anthropic-beta` header and the `thinking.block_binding` field.
+- **A proxy filters requests to the Claude API:** Allow the `anthropic-beta` header and the `thinking.block_binding` field. If you can’t, [turn off earlier thinking](managed-agents-self-hosted-configuration-reference.md#earlier-thinking).
 - **An `anthropic-messages` model gateway rejects streaming:** Set `inference.gateway.streaming` to `false`.
-- **An `anthropic-messages` model gateway rejects web tools:** Delete every `web_tools` setting. Your server then refuses agents that turn on a web tool.
+- **An `anthropic-messages` model gateway rejects web tools:** Delete every `web_tools` setting. Your server then refuses agents that name a web tool and leave that tool on. Other agents lose the tools with no error.
+
+### Custom headers and telemetry
+
+Release 0.20.0 treats these settings differently from 0.18.0:
+
+- **Custom headers:** The server reads an underscore in an `inference.headers` name as a hyphen, and it doesn’t start with a reserved or repeated name. For example, delete `x_api_key`, which becomes the reserved `x-api-key`. If two names differ only by `_` and `-`, keep one.
+- **Trace export:** If you export traces, the server forwards a caller’s `tracestate` header along with `traceparent`. Allow `tracestate` on any MCP server or model gateway that rejects unknown headers.
+- **Log export:** Unset `OTEL_LOGS_EXPORTER`, which 0.18.0 ignores, unless you want to export the server log. With `otlp`, the log goes to your OpenTelemetry collector, and its lines can identify people. With a value other than `otlp`, `console`, or `none`, the server doesn’t start.
 
 ## Next steps
 
@@ -260,3 +359,5 @@ Return to the upgrade steps.
 [Self-hosted Claude Managed Agents troubleshooting](managed-agents-self-hosted-troubleshooting.md)
 
 Fix an upgrade that hangs or fails.
+
+[PreviousUpgrade](managed-agents-self-hosted-upgrade.md)[NextRoll back](managed-agents-self-hosted-roll-back.md)

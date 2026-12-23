@@ -2,7 +2,7 @@
 title: "What is the Ultra plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:27:50Z"
+fetched_at: "2026-12-23T06:27:05Z"
 tags: ["billing"]
 ---
 
@@ -67,7 +67,7 @@ Additional usage limits may apply to manage capacity and ensure fair access to a
 
 Learn more about **[usage and length limits](https://support.claude.com/en/articles/11647753)** and **[usage limit best practices](https://support.claude.com/en/articles/9797557)**.
 
-**Note:** If you have a limit reset, you can use it to restore your usage. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
+**Note:** If you have a limit reset, you can use it to restore your usage. Learn more **[about limit resets](../15-Claude-AI-Features/what-is-a-limit-reset-claude-help-center.md)**.
 
 ## What is a verified Ultra account?
 

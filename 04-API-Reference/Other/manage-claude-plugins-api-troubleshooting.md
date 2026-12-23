@@ -2,21 +2,15 @@
 title: "Troubleshoot the Plugins API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/plugins-api/troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-15T06:24:50Z"
+fetched_at: "2026-12-23T06:25:42Z"
 tags: ["api", "plugins"]
 ---
 
+2.  [Plugins API](manage-claude-plugins-api.md)
+
 # Troubleshoot the Plugins API
 
-Copy page
-
-
-
 What to do when a content scan blocks a plugin version, when a scan ends errored, or when an upload through the Plugins API fails and you need to know whether it was stored.
-
-Copy page
-
-
 
 Use this page when a content scan blocks a plugin version or an upload through the [Plugins API](manage-claude-plugins-api.md) fails. Start with the section that fits what you see:
 
@@ -175,3 +169,5 @@ A plugin or a version is yours if its `created_by` is an `api_actor` with your k
 If your upload was stored but members cannot use the plugin’s skills, see [If an upload returns `registration_pending`](#run-the-registration-again).
 
 Both checks apply even if the response has `x-should-retry: false`, which only warns against repeating the request without a check. Wait with backoff between uploads. At a limit of your own, stop and contact support with the `request_id`.
+
+[PreviousPlugins API](manage-claude-plugins-api.md)[NextClaude Academy enrollments](manage-claude-academy-enrollments.md)

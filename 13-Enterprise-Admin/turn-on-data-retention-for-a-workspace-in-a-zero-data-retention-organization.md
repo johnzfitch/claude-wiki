@@ -2,7 +2,7 @@
 title: "Turn on data retention for a Workspace in a zero data retention organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:27:29Z"
+fetched_at: "2026-12-23T06:26:18Z"
 tags: ["enterprise"]
 ---
 
@@ -15,7 +15,7 @@ This is only available to organizations on the Claude API that use zero data ret
 
 ## Why a Workspace needs data retention
 
-**[Covered Models](../15-Claude-AI-Features/covered-models.md)**, such as Claude Fable 5.1, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards (EFS), which is now in public beta for eligible customers). If not, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
+Covered Models, such as Claude Fable 5.2 and Claude Opus 5.6, require 30-day data retention and aren't available under zero data retention unless Anthropic has expressly authorized it for your organization (for example, under Enterprise Frontier Safeguards (EFS), which is now in public beta for eligible customers). Eligible enterprises can use Claude Opus 5.6 with Legacy ZDR for their own internal use and for products whose users can't prompt Claude, so they don't need to turn on data retention for that model. See **[Covered Models](../15-Claude-AI-Features/covered-models.md)** for details. If your organization isn't authorized, you need to turn on data retention. Data retention is configured at the Workspace level, so you need to turn it on for each Workspace you’d like to use Covered Models in.
 
 Requests to Covered Models from a Workspace with retention off return an error like this one:
 
@@ -28,6 +28,10 @@ Before you start, make sure that:
 - You're an Admin, Owner, or Primary Owner of the organization. Users with other roles who are members of the Workspace can see the setting but can't change it.
 
 - You're working in a Workspace other than the default Workspace. Retention for the default Workspace is managed at the organization level, so create a new Workspace if you need one. Learn more about **[creating and managing Workspaces](https://support.claude.com/en/articles/9796807)**.
+
+- You understand that if the Workspace uses customer-managed encryption keys, you can't turn data retention off later.
+
+If your Business Associate Agreement (BAA) covers protected health information (PHI) only because your organization has ZDR, don't send PHI through a workspace with 30-day retention.
 
 ## Turn on data retention for a Workspace
 

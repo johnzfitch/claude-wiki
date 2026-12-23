@@ -2,7 +2,7 @@
 title: "Let people sign in to your app with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19079180-let-people-sign-in-to-your-app-with-claude"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:28:03Z"
+fetched_at: "2026-12-23T06:27:08Z"
 tags: ["account"]
 ---
 

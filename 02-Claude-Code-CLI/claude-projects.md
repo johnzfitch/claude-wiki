@@ -556,7 +556,7 @@ On Enterprise, members need a [seat type](https://support.claude.com/en/articles
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
-If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
+If your Enterprise organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), a member on a custom role needs six permissions to use Projects. Turn the permissions on in the role at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles):
 
 - **Chat section**: **Chat**, **Code execution and file creation**, **Chat and Cowork unified**, and **Projects**
 - **Claude Code section**: **Claude Code** and **Claude Code cloud sessions**. A member on a **Standard** or **Chat** seat needs these two permissions too.
@@ -620,7 +620,7 @@ Several Claude Code features let more than one session work at the same time, so
 
 ### [](#classic-projects)Classic projects
 
-A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
+A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](../15-Claude-AI-Features/what-are-projects.md). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
 
 ## [](#limitations)Limitations
 

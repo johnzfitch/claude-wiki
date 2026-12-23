@@ -1,141 +1,135 @@
 ---
-title: "Using FactSet for comprehensive financial research · Claude Academy"
+title: "FactSet AI-Ready Data plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12220212-using-factset-for-comprehensive-financial-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:21Z"
-tags: ["claude-ai", "search"]
+fetched_at: "2026-12-23T06:26:46Z"
+tags: ["claude-ai", "plugins"]
 ---
 
-# Using FactSet for comprehensive financial research
+# FactSet AI-Ready Data
 
-Set up and use Claude's FactSet integration for institutional-grade financial analysis including pricing, fundamentals, estimates, M&A data, and ownership.
+Access institutional-quality financial data and analytics
 
-15 minClaude
+[Add to Claude](https://claude.ai/directory/f2da5b67-41bc-4ce9-8eb8-f18ab09bde5a)
 
-[Open Claude](https://claude.ai/new)
+(opens in new tab)
 
-The FactSet integration requires you to sign in when you connect it. Contact the FactSet team for access details.
+- 
 
-The FactSet integration provides Claude with access to institutional-grade financial data and analytics used by investment professionals worldwide. This article explains how to set up and use FactSet data for financial analysis, including global pricing data, fundamental financials, analyst estimates, M&A transactions, ownership data, and executive information.
+  Developer tier
 
-## What This Integration Provides[](#what-this-integration-provides)
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
 
-### Capabilities[](#capabilities)
+  Verified
+- 
 
-The FactSet integration enables Claude to access multiple categories of financial and market data:
+  Categories [Financial services](https://support.claude.com/marketplace/plugins?industry=industry-financial-services), [Finances](https://support.claude.com/marketplace/plugins?topic=topic-finances)
+- 
 
-- **Global Market Data**: End-of-day pricing, OHLC, volume, and returns for global equities, ADRs, and ETFs from 2006 onwards, including corporate actions and dividend adjustments.
-- **Comprehensive Fundamentals**: Standardized financial statements, segment breakdowns, and ratios from company filings across annual, quarterly, and interim periods.
-- **Analyst Consensus and Estimates**: Forward-looking earnings estimates, analyst ratings, and earnings surprise data comparing actual results to expectations.
-- **M&A and Deal Intelligence**: Transaction data including deal values, terms, parties, and status for both public and private deals.
-- **Supply Chain Relationships**: Business network mapping of competitors, customers, suppliers, and partners from regulatory filings.
-- **Ownership and Insider Activity**: Institutional holdings, fund positions, and insider transactions (with quarterly filing lags).
-- **Executive and Board Information**: Leadership profiles, compensation data, employment history, and governance statistics.
-- **Corporate Events Calendar**: Earnings announcements, investor conferences, and other scheduled corporate events.
+  Made by [FactSet Research Systems](https://www.factset.com/)
 
-## How Claude Uses FactSet Data[](#how-claude-uses-factset-data)
+  (opens in new tab)
+- 
 
-Claude applies FactSet's data to support comprehensive analysis:
+  Sign-in Required
 
-- **Integrated Company Analysis**: Combines pricing, fundamentals, estimates, and ownership data to build complete company profiles.
-- **Cross-Dataset Validation**: Verifies information across data types, such as comparing earnings surprises to insider trading patterns.
-- **Timeline Construction**: Builds chronological narratives combining M&A events, corporate actions, and management changes.
-- **Network Mapping**: Creates relationship maps showing competitive dynamics and ownership structures.
-- **Multi-Period Comparisons**: Retrieves standardized metrics across companies for accurate peer analysis.
+Plugin URL
 
-## Setting up the FactSet integration[](#setting-up-the-factset-integration)
+`https://mcp.factset.com/content/v1`
 
-### For Organization Owners[](#for-organization-owners)
+ListedFebruary 2026
 
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
-2.  Use the Add button to browse all available connectors, then find **FactSet AI-Ready Data** and add it for your team.
+More info[Documentation (opens in new tab)](https://developer.factset.com/mcp/factset-ai-ready-data-mcp)[Support (opens in new tab)](https://www.factset.com/support)[Privacy policy (opens in new tab)](https://www.factset.com/legal)
 
-### For Individual Users[](#for-individual-users)
+Access, comprehensive financial data and analytics through AI-powered tools. Connect to FactSet global prices, fundamental analysis, earnings estimates, and research insights into Claude, to enhance your financial analysis, earning estimates and investment research with trusted, institutional-quality data.
 
-Open [FactSet AI-Ready Data in the connectors directory(opens in new tab)](https://claude.ai/directory/factset), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+## Tools
 
-## Common Use Cases[](#common-use-cases)
+- FactSet_CalendarEvents
+- FactSet_EntityReference
+- FactSet_EstimatesConsensus
+- FactSet_Fundamentals
+- FactSet_FundsETF
+- FactSet_FundsScreener
+- FactSet_GeoRev
+- FactSet_GlobalPrices
+- FactSet_MergersAcquisitions
+- FactSet_Metrics
+- FactSet_Ownership
+- FactSet_People
+- FactSet_PrivateEquityVC
+- FactSet_RBICS
+- FactSet_SupplyChain
+- FactSet_UnstructuredContent
+- FactSet_CompanyScreener
+- FactSet_TermsConditions
+- FactSet_PrivateCompany
+- FactSet_DebtCapitalStructure
+- FactSet_Macroeconomics
+- FactSet_QFL
+- FactSet_BondPrices
+- FactSet_CorporateActivismGovernance
 
-### Comprehensive Equity Research[](#comprehensive-equity-research)
+Show all 25
 
-Using FactSet, create a complete analysis of Apple (AAPL) including 5-year price performance with total returns, latest quarterly fundamentals versus prior year, consensus estimates for next fiscal year, and recent insider transaction activity. Compare key metrics to Microsoft and Google as peer benchmarks.
+Only use plugins from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won’t change.
 
-
+## Related plugins
 
-Open in Claude
+[View all plugins](https://support.claude.com/marketplace/plugins)
 
-This request uses multiple FactSet datasets to build a complete equity research report. Claude retrieves historical pricing to show performance trends, pulls standardized fundamentals for year-over-year comparisons, incorporates forward-looking consensus estimates, and adds governance context through insider activity. The peer comparison ensures relative valuation context using FactSet's standardized metrics.
+### [Small Business](https://support.claude.com/marketplace/plugins/small-business)
 
-**When to use**: Building investment research reports or preparing for investment committee presentations.
+Anthropic verified
 
-**Tip**: FactSet's standardized fundamentals enable true apples-to-apples comparisons across companies, even when they use different accounting presentations.
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
 
-### M&A Activity Analysis[](#ma-activity-analysis)
 
-Retrieve all M&A deals in the software sector over the past 24 months where deal value exceeded \$1 billion. Include buyer, target, deal value, and completion status. Then identify which acquirers have been most active and their typical deal sizes.
+Add Small Business in Claude (opens in new tab)
 
-
+### [Stripe](https://support.claude.com/marketplace/plugins/stripe-connector)
 
-Open in Claude
+Anthropic verified
 
-M&A analysis through FactSet shows consolidation patterns and strategic priorities in specific sectors. Claude retrieves transaction data filtered by industry, size, and time period, then analyzes patterns to identify serial acquirers, typical valuations, and preferred deal structures.
+Payment processing and financial infrastructure tools
 
-**When to use**: Understanding consolidation trends or identifying potential acquirers and targets.
 
-**Note**: Deal data includes both completed and pending transactions, with status indicators showing which deals closed successfully versus those that were terminated.
+Add Stripe in Claude (opens in new tab)
 
-### Earnings Surprise Analysis[](#earnings-surprise-analysis)
+### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
 
-For the last 8 quarters, show me Netflix's reported EPS versus consensus estimates, calculating the surprise percentage and direction. Include the stock's price reaction in the 3 days following each announcement to understand how the market responded to surprises.
+Anthropic verified
 
-
+Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
 
-Open in Claude
 
-Earnings surprise analysis combines FactSet's expectations data with actual reported results and subsequent price movements. Claude can identify whether companies beat or missed expectations and calculate the magnitude of the surprise. The integration provides historical earnings performance data alongside corresponding stock price changes, enabling analysis of earnings sensitivity patterns.
+Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
 
-**When to use**: Evaluating management credibility and understanding market expectations.
+### [Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks-labs)
 
-**Key benefit**: Combines estimate data with price reactions for complete surprise impact analysis, showing not just the surprise but how the market interpreted it.
+Anthropic verified
 
-### Ownership and Insider Tracking[](#ownership-and-insider-tracking)
+Do your QuickBooks Online bookkeeping in Claude. New to QuickBooks? Create your company right in Claude and connect your bank to get started. Categorize and match transactions, reconcile accounts, and run reports like P&L, balance sheet, cash flow and A/R and A/P aging. Create and send invoices, estimates and payment links, and record bills, expenses and payments, always with a preview and your confirmation first. Switch between companies in one conversation.
 
-Show me the top 20 institutional holders of Tesla, their current positions, and changes over the last quarter. Also pull any insider transactions over \$1 million in the past 6 months, noting whether executives were buying or selling.
 
-
+Add Intuit QuickBooks in Claude (opens in new tab)
 
-Open in Claude
+### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 
-Claude retrieves institutional holdings data showing position sizes and changes by investment managers, mutual funds, and other institutional investors. The integration also tracks insider transactions, documenting when executives and directors buy or sell shares in their companies. These datasets show ownership changes over time, though institutional data typically reflects quarterly filing cycles rather than current positions.
+Anthropic verified
 
-**When to use**: Understanding investor sentiment and management confidence.
+Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources that move markets.
 
-**Note**: Ownership data typically has a quarterly lag due to filing requirements, so positions shown may not reflect current holdings.
 
-### Supply Chain Risk Assessment[](#supply-chain-risk-assessment)
+Add Bigdata.com in Claude (opens in new tab)
 
-Map NVIDIA's key suppliers, customers, and partners from FactSet's relationship data. Identify any concentration risks where a single relationship represents significant revenue exposure. Cross-reference with recent 10-K risk disclosures.
+### [PitchBook Premium](https://support.claude.com/marketplace/plugins/pitchbook)
 
-
+Anthropic verified
 
-Open in Claude
+PitchBook data, embedded in the way you work.
 
-Supply chain analysis through FactSet can show dependencies that may not be apparent from financial statements. This analysis can highlight risks, potential supply disruptions, and customer dependencies that could impact future performance.
 
-**When to use**: Operational due diligence or supply chain risk analysis.
+Add PitchBook Premium in Claude (opens in new tab)
 
-**Key consideration**: Relationship data comes from disclosed sources and may not capture all partnerships, particularly those below materiality thresholds.
-
-## Tips for Using FactSet[](#tips-for-using-factset)
-
-- Specify exact data types needed to avoid overwhelming results
-- Use date ranges to manage data volume, especially for daily pricing data
-- Note that some data has reporting lags—ownership is quarterly, insider transactions have filing delays
-- For complex analyses, start with a subset of companies before expanding scope
-- Be aware that relationship and ownership data reflects disclosed information and may not be complete
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [How Claude Uses FactSet Data](#how-claude-uses-factset-data)
-- [Setting up the FactSet integration](#setting-up-the-factset-integration)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using FactSet](#tips-for-using-factset)
+View more

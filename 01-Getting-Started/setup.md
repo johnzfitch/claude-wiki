@@ -2,8 +2,8 @@
 title: "Advanced setup - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/setup"
 category: "01-Getting-Started"
-fetched_at: "2026-12-17T06:20:25Z"
-last_modified: "Thu, 17 Dec 2026 05:36:18 GMT"
+fetched_at: "2026-12-23T06:25:35Z"
+last_modified: "Wed, 23 Dec 2026 06:09:24 GMT"
 tags: ["claude-code", "getting-started"]
 ---
 
@@ -239,7 +239,7 @@ Configure this via `/config` → **Auto-update channel**, or add it to your [set
 }
 ```
 
-With this setting, a native installation updates to the stable version even when that version is older than yours. To avoid the downgrade, also [pin a minimum version](#pin-a-minimum-version). A newly launched model can require a Claude Code version newer than the stable channel serves. To run the model now, move to the latest channel. For enterprise deployments, you can enforce a consistent release channel across your organization using [managed settings](../13-Enterprise-Admin/managed-settings.md). Homebrew installations choose a channel by cask name instead of this setting: `claude-code` tracks stable and `claude-code@latest` tracks latest. Installations from the apt, dnf, and apk repositories choose a channel by repository instead of this setting. To switch one, follow [Install with Linux package managers](#install-with-linux-package-managers).
+If you choose the stable channel, a native installation can move down to a version that’s older than yours. To avoid the downgrade, also [pin a minimum version](#pin-a-minimum-version). A newly launched model can require a Claude Code version newer than the stable channel serves. To run the model now, move to the latest channel. For enterprise deployments, you can enforce a consistent release channel across your organization using [managed settings](../13-Enterprise-Admin/managed-settings.md). Homebrew installations choose a channel by cask name instead of this setting: `claude-code` tracks stable and `claude-code@latest` tracks latest. Installations from the apt, dnf, and apk repositories choose a channel by repository instead of this setting. To switch one, follow [Install with Linux package managers](#install-with-linux-package-managers).
 
 ### [](#pin-a-minimum-version)Pin a minimum version
 

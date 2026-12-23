@@ -2,25 +2,21 @@
 title: "Claude Haiku 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
 category: "20-Models"
-fetched_at: "2026-12-16T06:21:24Z"
+fetched_at: "2026-12-23T06:25:45Z"
 tags: ["models"]
 ---
+
+2.  [Claude models](about-claude-models-overview.md)
 
 # Claude Haiku 5.5Latest
 
 For high-volume, latency-sensitive tasks such as classification, extraction, and routing
 
-Copy page
-
-
+Cloud platform: Claude API
 
 claude-haiku-5-5
 
 [Try in playground](../04-API-Reference/Other/spending-rate-limits.md)
-
-Copy page
-
-
 
 [Announcement(opens in new tab)](../15-Claude-AI-Features/claude-haiku-5-5.md)[What’s new](models-haiku-5-5-whats-new-haiku-5-5.md)[Migration guide](models-haiku-5-5-migration-guide.md)
 
@@ -36,6 +32,29 @@ From \$0.10/ MTok
 Output pricing  
 From \$0.50/ MTok
 
+Context  
+- 1M tokens
+
+Max output  
+- 128K tokens
+
+Price  
+- From \$0.10 input
+- From \$0.50 output
+
+Per million tokens
+
+Status  
+- ActiveLatest
+
+Released  
+- October 7, 2026
+
+Retires  
+- Not sooner than October 7, 2027
+
+[Announcement(opens in new tab)](../15-Claude-AI-Features/claude-haiku-5-5.md)[What’s new](models-haiku-5-5-whats-new-haiku-5-5.md)[Migration guide](models-haiku-5-5-migration-guide.md)
+
 ## Overview
 
 Claude Haiku 5.5 is built for high-volume, latency-sensitive work such as classification, routing, extraction, and subagent tasks. It supports adaptive thinking with the effort parameter, a 1M token context window, and up to 128k output tokens. It uses the same newer tokenizer as Claude 4.7 and later models, so the same text counts as approximately 30 percent more tokens than on Claude Haiku 4.5. Its thinking blocks work only in the account that produced them, or in an account linked to it.
@@ -46,19 +65,31 @@ For code changes, see the [migration guide](models-haiku-5-5-migration-guide.md)
 
 ## How it compares
 
-[TABLE]
+| Model | Context | Max output | Price / MTok | Latency | Thinking | Default effort | Knowledge cutoff |
+|----|----|----|----|----|----|----|----|
+| [Claude Fable 5.2](models-fable-5-2-overview.md) | 1M | 128K | \$8 / \$40 | Moderate | Adaptive (always on) | `high` | Jun 2026 |
+| [Claude Opus 5.6](models-opus-5-6-overview.md) | 1M | 128K | \$4 / \$20 | Moderate | Adaptive (always on) | `medium` | Oct 2026 |
+| [Claude Sonnet 5.6](models-sonnet-5-6-overview.md) | 1M | 128K | \$2 / \$10 | Fast | Adaptive (always on) | `medium` | Oct 2026 |
+| Claude Haiku 5.5 | 1M | 128K | From \$0.10 / \$0.50 | Fastest | Adaptive | `medium` | Jun 2026 |
 
 ## Specifications
 
-### Model IDs
+### Model ID
 
-- Claude API `claude-haiku-5-5`
-- [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md) `anthropic.claude-haiku-5-5`
-- [Amazon Bedrock (bedrock-runtime)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md) `global.anthropic.claude-haiku-5-5`
-- [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md) `claude-haiku-5-5`
-- [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md) `claude-haiku-5-5`
-- [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md) `claude-haiku-5-5`
-- [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md) `claude-haiku-5-5`
+- Cloud platform 
+  Cloud platform: Claude API
+- Model ID 
+  claude-haiku-5-5
+
+[Model IDs and versioning](about-claude-models-model-ids-and-versions.md)
+
+- Claude API claude-haiku-5-5
+- Amazon Bedrock anthropic.claude-haiku-5-5
+- Amazon Bedrock (bedrock-runtime) global.anthropic.claude-haiku-5-5
+- Claude Platform on AWS claude-haiku-5-5
+- Claude Models on Google Cloud (Anthropic managed) claude-haiku-5-5
+- Claude Models on Google Cloud (Google managed) claude-haiku-5-5
+- Microsoft Foundry claude-haiku-5-5
 
 ### Pricing
 
@@ -114,7 +145,7 @@ Choose a model and effort level, shape prompts, and stream output for faster res
 
 
 
-[Adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md)
+[Adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking-adaptive.md)
 
 Claude Haiku 5.5 determines when and how much to think. Steer depth with `effort`.
 
@@ -151,3 +182,5 @@ How model IDs, aliases, and pinned snapshots work.
 [Model deprecations](about-claude-model-deprecations.md)
 
 Lifecycle status and retirement commitments for every Claude model.
+
+[PreviousClaude Sonnet 5.6 migration guide](models-sonnet-5-6-migration-guide.md)[NextWhat's new in Claude Haiku 5.5](models-haiku-5-5-whats-new-haiku-5-5.md)

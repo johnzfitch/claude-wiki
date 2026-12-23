@@ -2,13 +2,11 @@
 title: "Use Claude Cowork safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:48Z"
+fetched_at: "2026-12-23T06:26:50Z"
 tags: ["claude-ai"]
 ---
 
 # Use Claude Cowork safely
-
-Updated today
 
 
 Cowork sessions run in the cloud on Anthropic's servers, and Claude reaches your files, browser, and apps through the Claude Desktop app. These capabilities come with risks worth understanding. This article covers what we've built to keep you safe, what you should watch for, and how to protect yourself when using Cowork.
@@ -59,13 +57,13 @@ For prompt injection attacks to be successful, two things must be true at the sa
 
 - Ensure you’re using trusted MCPs (as always).
 
-- Be especially cautious with computer use—Claude clicks, types, and navigates your screen directly, without the permission checks that gate other Cowork tools. For details on how computer use works and how to manage permissions, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
+- Be especially cautious with computer use—Claude clicks, types, and navigates your screen directly, without the permission checks that gate other Cowork tools. For details on how computer use works and how to manage permissions, see **[Let Claude use your computer in Cowork](computer-use-safety.md)**.
 
 **Important:** Cowork can work in the browser built into the Claude Desktop app and in Claude in Chrome. Both run the same safeguards, and the same guidance applies to both: we strongly advise against using either to manage or take actions involving sensitive information. See **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely#h_044f6a88a7)** and **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** for more information about the potential risks.
 
 Cowork via mobile and web is captured in Compliance API. Learn more about **[retrieving remote sessions in the Compliance API](../04-API-Reference/Other/manage-claude-compliance-content-data.md)**.
 
-Team and Enterprise owners can also stream Cowork events to your SIEM and observability tools through OpenTelemetry. For setup, supported events, and security considerations, see **[Monitor Cowork activity with OpenTelemetry](monitor-cowork-activity-with-opentelemetry.md)**.
+Team and Enterprise owners can also stream Cowork events to your SIEM and observability tools through OpenTelemetry. For setup, supported events, and security considerations, see **[Monitor Cowork activity with OpenTelemetry](https://support.claude.com/en/articles/14477985-monitor-cowork-activity-with-opentelemetry)**.
 
 ------------------------------------------------------------------------
 
@@ -79,11 +77,11 @@ We've implemented multiple layers of protection:
 
 - **Content classifiers:** We scan all untrusted content entering Claude's context and flag potential injections before they can affect behavior.
 
-- **Action screening in auto mode:** In "Automatically approve" mode, Claude reviews each action for safety before it runs and blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" aren't screened, unless the connector marks the tool as destructive. If an action is blocked, Claude looks for a safer approach or asks you directly. Learn more in **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_e1353133dd)**.
+- **Action screening in auto mode:** In "Automatically approve" mode, Claude reviews each action for safety before it runs and blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" aren't screened, unless the connector marks the tool as destructive. If an action is blocked, Claude looks for a safer approach or asks you directly. Learn more in **[Get started with Claude Cowork](get-started-with-claude-cowork.md#h_e1353133dd)**.
 
 - **Deletion protection:** By default, Claude asks for your permission before permanently deleting files in folders you've connected from your computer. You'll see a permission prompt and must select "Allow." Claude doesn't ask before deleting the files a task keeps for itself, in the cloud or on your computer.
 
-- **Computer use safeguards:** When Claude uses your computer, it asks for your permission before accessing each application. For full details, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
+- **Computer use safeguards:** When Claude uses your computer, it asks for your permission before accessing each application. For full details, see **[Let Claude use your computer in Cowork](computer-use-safety.md)**.
 
 **Important:** While we've enacted these safety measures to reduce risks, the chances of an attack are still non-zero. Always exercise caution when using Cowork.
 
@@ -143,7 +141,7 @@ When Claude uses your computer, it interacts directly with your apps, browser, a
 
 - Monitor Claude's actions. Although it can only use apps that you’ve given it permission to use, if it clicks a link in one app that link will open, even if you haven’t given Claude permission to access that app.
 
-For more information, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-computer-use-safety)**.
+For more information, see **[Let Claude use your computer in Cowork](computer-use-safety.md)**.
 
 **6. Limit browser and web access to trusted sources**
 
@@ -183,7 +181,7 @@ If Claude suddenly starts discussing unrelated topics, attempts to access unexpe
 
 - Use thumbs up/down or the in-app feedback button for general unexpected behavior.
 
-- Report model safety issues, including suspected prompt injection or other unsafe behavior, to our **[Model Safety Disclosure Program](https://hackerone.com/anthropic-model-safety)** or to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#601513051213010605141920010e1408120f1009034e030f0d)**.
+- Report model safety issues, including suspected prompt injection or other unsafe behavior, to our **[Model Safety Disclosure Program](https://hackerone.com/anthropic-model-safety)** or to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bcc9cfd9cecfdddad9c8c5fcddd2c8d4ced3ccd5df92dfd3d1)**.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues, lost files, or account questions.
 

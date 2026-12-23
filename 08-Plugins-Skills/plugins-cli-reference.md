@@ -2,8 +2,8 @@
 title: "Plugin commands reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/cli-reference"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-22T06:27:12Z"
-last_modified: "Tue, 22 Dec 2026 06:21:29 GMT"
+fetched_at: "2026-12-23T06:25:33Z"
+last_modified: "Wed, 23 Dec 2026 06:09:28 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -840,7 +840,7 @@ Claude Code prints `Successfully updated marketplace: your-marketplace`. When yo
 
 ## [](#plugin-in-a-session)/plugin in a session
 
-Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand opens the panel on a tab, runs an action there, or prints a result inline. `/plugins` and `/marketplace` are aliases for `/plugin`. You can run these commands only in an interactive terminal session. In a `claude -p` run, Claude Code replies that `/plugin` isn’t available in this environment. For which surfaces have `/plugin`, how to install without it, and what each panel tab shows, see [Install and manage plugins](discover-plugins.md). A `<plugin>` is a plugin `name` or `name@marketplace`. The table below lists the session forms. The shell subcommands `init`, `update`, `details`, `restore-set-aside`, `prune`, `eval`, `eval init`, and `test` have no session form.
+In an interactive terminal session, `/plugin` opens the plugin panel. `/plugins` and `/marketplace` are aliases for `/plugin`. In a `claude -p` run, Claude Code replies that `/plugin` isn’t available in this environment. For which surfaces have `/plugin`, how to install without it, and what each panel tab shows, see [Install and manage plugins](discover-plugins.md). A `<plugin>` is a plugin `name` or `name@marketplace`. This table lists the `/plugin` commands for an interactive terminal session. For other subcommands, such as `update`, run `claude plugin` in your shell.
 
 | Command | Aliases | What it does |
 |:---|:---|:---|

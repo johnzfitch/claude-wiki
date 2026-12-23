@@ -2,7 +2,7 @@
 title: "Create a Claude profile and choose a username | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:52Z"
+fetched_at: "2026-12-23T06:27:07Z"
 tags: ["claude-ai"]
 ---
 
@@ -277,7 +277,7 @@ To report a username or profile that breaks these rules:
 
 3.  Follow the steps.
 
-If you can't open the profile, or you have a trademark or copyright concern, use **[this reporting form](https://claude.com/form/anthropic-content-reporting)**. Learn more about **[how to report intellectual property infringement](https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it)**.
+If you can't open the profile, or you have a trademark or copyright concern, use **[this reporting form](https://claude.com/form/anthropic-content-reporting)**. Learn more about **[how to report intellectual property infringement](../22-Safety-Policy/i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report.md)**.
 
 ## If we change your profile
 

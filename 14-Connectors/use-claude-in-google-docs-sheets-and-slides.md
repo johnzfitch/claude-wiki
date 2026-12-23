@@ -2,7 +2,7 @@
 title: "Use Claude in Google Docs, Sheets, and Slides | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16951679-use-claude-in-google-docs-sheets-and-slides"
 category: "14-Connectors"
-fetched_at: "2026-12-21T06:27:38Z"
+fetched_at: "2026-12-23T06:27:00Z"
 tags: ["connectors", "security"]
 ---
 
@@ -27,7 +27,7 @@ With Claude for Google Workspace, you can:
 
 - Use the connectors your organization has already set up in Claude, from inside the sidebar.
 
-This is different from the **[Google Workspace connectors](https://support.claude.com/en/articles/10166901)** in Claude, which let Claude search and reference your Drive, Gmail, and Calendar while you chat at claude.ai. The extension works the other way around: Claude comes to the file you’re already in.
+This is different from the **[Google Workspace connectors](../13-Enterprise-Admin/use-google-workspace-connectors-claude-help-center.md)** in Claude, which let Claude search and reference your Drive, Gmail, and Calendar while you chat at claude.ai. The extension works the other way around: Claude comes to the file you’re already in.
 
 ## Quick start
 

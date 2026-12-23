@@ -2,11 +2,13 @@
 title: "Get started with Claude Docs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:54Z"
+fetched_at: "2026-12-23T06:27:02Z"
 tags: ["claude-ai"]
 ---
 
 # Get started with Claude Docs
+
+Updated today
 
 
 Claude Docs lets you write living documents with Claude and the people you work with. Ask for a doc in any conversation, and Claude drafts it in front of you, asks clarifying questions up front, and leaves comments explaining its choices. You can edit the doc yourself, ask Claude for the next pass, and share it by link, without moving your work into another tool.
@@ -173,9 +175,9 @@ A few things are different for docs:
 
 - **Access levels:** People you share a doc with can view, comment on, or edit it. Viewers can read the doc. Commenters can read and comment on it. Editors can read, edit, and comment on it. People can export most docs you share with them, at any access level. That includes people you invite from outside your organization.
 
-- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude to open the doc. Learn more about **[opening an artifact you were invited to](https://support.claude.com/en/articles/9547008-share-artifacts#h_d1cba1a299)**. People who use the link can only view the doc. Most docs created after 4 PM PT on December 14, 2026 open for them without signing in, and older docs need sign-in. People who aren't signed in won't see comments, charts, diagrams, or some other parts. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
+- **Outside your organization:** Where your plan and your organization's settings allow it, you can invite people by email or turn on "Anyone with the link." People you invite sign in to Claude to open the doc. Learn more about **[opening an artifact you were invited to](share-artifacts.md#h_d1cba1a299)**. People who use the link can only view the doc. Most docs created after 4 PM PT on December 14, 2026 open for them without signing in, and older docs need sign-in. People who aren't signed in won't see comments, charts, diagrams, or some other parts. Free plans can't send invitations, and email invitations are off by default on Enterprise plans.
 
-- **People you invite from outside your organization:** They can ask their own Claude to work on the doc, within the access you gave them. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
+- **People you invite from outside your organization:** They can ask their own Claude to work on the doc, within the access you gave them. Learn more about **[what people you invite can do](share-artifacts.md#h_13ad8c9c2c)**.
 
 - **Renaming and deleting:** Only the owner can rename or delete a doc.
 
@@ -203,7 +205,7 @@ Only the owner can rename or delete a doc.
 
 ## Export a doc
 
-To export a doc, click "Export" and choose a format:
+To export a doc, click "Share," then "Export," and choose a format:
 
 - Word (.docx)
 
@@ -223,7 +225,7 @@ You can also ask Claude to turn a doc into a presentation with Claude Slides.
 
 ## Usage
 
-Claude Docs counts toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like drafting a long doc from several sources, use more of your limit than a typical message. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
+Claude Docs counts toward your plan's usage limits, like the rest of your work with Claude. Larger requests, like drafting a long doc from several sources, use more of your limit than a typical message. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
 
 ------------------------------------------------------------------------
 

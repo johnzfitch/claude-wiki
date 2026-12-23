@@ -2,36 +2,47 @@
 title: "Inspect sessions and track usage - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/session-observability"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:19Z"
+fetched_at: "2026-12-23T06:25:50Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Sessions](managed-agents-sessions.md)
+
 # Inspect sessions and track usage
-
-Copy page
-
-
 
 Inspect a session in the Claude Console, read its token usage and list cost, and debug unexpected agent behavior.
 
-Copy page
+Session48k tokens
 
-
+`bash`1.2s
 
-Session viewer
+Reply3.4s
 
+Feature of  
+- [Managed Agents](managed-agents-overview.md)
+
+Status  
 Beta
 
-- Feature of [Managed Agents](managed-agents-overview.md)
-- [Models](#feature-availability) 
-  - All models
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-- [Beta header](#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Use the session viewer in the Claude Console to inspect what an agent did in a session, without writing any code. Use the session’s `usage` totals to see what that work consumed. To see a session’s turns, model requests, and tool uses in your observability platform, set up [OpenTelemetry tracing](manage-claude-opentelemetry.md).
 
@@ -153,10 +164,7 @@ Cap a session’s spend with a hard dollar budget enforced at public list rates.
 
 ## Availability
 
-Session viewer
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for Session viewer are the same across all supported platforms.
@@ -164,49 +172,46 @@ Availability requirements for Session viewer are the same across all supported p
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Managed Agents
+- Managed Agents
 
 Beta header  
-Requires
-
-managed-agents-2026-04-01
+- 
+  Copy`managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/agents`
 - `/v1/sessions`
 - `/v1/environments`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleNot eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
 
-Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](managed-agents-self-hosted-data-and-access.md#how-long-data-is-kept)
+HIPAA  
+Not eligibleNot eligible for HIPAA. Applies to all Managed Agents sub-features.
 
-HIPAANot eligible
-
-Not eligible for HIPAA. Applies to all Managed Agents sub-features.
+[PreviousStreaming deltas](managed-agents-event-deltas.md)[NextWebhooks](managed-agents-webhooks.md)

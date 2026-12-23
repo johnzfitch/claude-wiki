@@ -2,8 +2,8 @@
 title: "Code Review costs and usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-costs"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:46Z"
-last_modified: "Tue, 22 Dec 2026 06:10:34 GMT"
+fetched_at: "2026-12-23T06:25:26Z"
+last_modified: "Wed, 23 Dec 2026 06:09:35 GMT"
 tags: ["claude-code"]
 ---
 
@@ -35,7 +35,7 @@ Copy pageCopy page
 
 ## [](#pricing)Pricing
 
-Code Review is billed on token usage through [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), separately from your plan’s included usage. Reviews are billed to your organization, not to the developer who opened the PR or requested the review. Costs appear on your Anthropic bill regardless of whether your organization uses Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry for other Claude Code features.
+Code Review is billed on token usage through [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), separately from your plan’s included usage. Reviews are billed to your organization, not to the developer who opened the PR or requested the review. Costs appear on your Anthropic bill regardless of whether your organization uses Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry for other Claude Code features.
 
 ### [](#how-often-reviews-run)How often reviews run
 
@@ -52,7 +52,7 @@ Comment commands, drafts, and pull requests from forks adjust those counts:
 - **`@claude review`**: runs a single review without subscribing to future pushes
 - **Drafts and pull requests from forks**: [automatic reviews skip both](code-review-pull-requests.md#review-drafts-and-pull-requests-from-forks), so pushes to them don’t add reviews
 
-In a repository with a [Claude Approvals](approvals-setup.md#what-approvals-costs) policy file, reviews can start that the **Review runs** setting wouldn’t start, and [automatic ones can stop](approvals-policy.md#advisory).
+In a repository with a [Claude Approvals](approvals-setup.md#what-approvals-costs) policy file, reviews can start that the **Review runs** setting wouldn’t start, and [automatic ones can stop](approvals-policy.md#advisory). To pay for fewer reviews where [PR Steward](pr-steward.md) pushes fixes, you can [skip Code Review on its pushes](pr-steward-setup.md#skip-code-review-on-pr-steward%E2%80%99s-pushes).
 
 ## [](#estimate-your-spend)Estimate your spend
 

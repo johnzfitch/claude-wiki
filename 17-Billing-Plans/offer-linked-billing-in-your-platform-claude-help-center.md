@@ -2,7 +2,7 @@
 title: "Offer linked billing in your platform | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18467110"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:28:38Z"
+fetched_at: "2026-12-23T06:27:05Z"
 tags: ["api", "billing"]
 ---
 
@@ -65,7 +65,7 @@ To set up linked billing:
 
 4.  On the app's **Client authentication** tab, set up client authentication, an operator service account, and a default workspace.
 
-5.  Add a button to your app that starts linking, such as "Link your Claude organization." Use our **[branding samples](../04-API-Reference/Other/manage-claude-oauth-apps-branding-samples.md)**.
+5.  Add a button to your app that starts linking, such as "Link your Claude organization." Use our **[branding samples](../04-API-Reference/Other/manage-claude-oauth-apps-buttons.md)**.
 
 6.  Create one user profile for each customer organization that will pay. Each app allows one profile per customer organization, and one customer organization per profile.
 

@@ -2,7 +2,7 @@
 title: "Who owns and manages the data of my team? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9265372-who-owns-and-manages-the-data-of-my-team"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:29:03Z"
+fetched_at: "2026-12-23T06:26:29Z"
 tags: ["enterprise"]
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: "Home \\ Anthropic"
-source_url: "https://www-cdn.anthropic.com/ads.txt"
+source_url: "https://www-cdn.anthropic.com/app-ads.txt"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:29:51Z"
+fetched_at: "2026-12-23T06:27:34Z"
 tags: ["news-research"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Settings files and precedence - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:26:42Z"
-last_modified: "Tue, 22 Dec 2026 06:16:28 GMT"
+fetched_at: "2026-12-23T06:26:10Z"
+last_modified: "Wed, 23 Dec 2026 06:09:44 GMT"
 tags: ["claude-code"]
 ---
 
@@ -308,7 +308,7 @@ For a few keys whose values restrict a session, Claude Code honors a restrictive
 | [`autoMode.classifyAllShell`](settings-reference.md#automode-classifyallshell) | `true` from `~/.claude/settings.json` or `--settings` | Honored even when a managed source sets `false` |
 | [`remoteControlAtStartup`](settings-reference.md#remotecontrolatstartup) | `false` from `.claude/settings.json` or `.claude/settings.local.json` | Honored even when a managed source sets `true`; a project or local `true` is ignored. For a server-managed `true`, see [Enable Remote Control for all sessions](remote-control.md#enable-remote-control-for-all-sessions) |
 | [`crossSessionInbound`](settings-reference.md#crosssessioninbound) | A stricter value from `.claude/settings.json` or `.claude/settings.local.json`, on the `accept` \< `hold` \< `refuse` ladder | Honored over managed, `--settings`, and user values; a project or local value that isn’t stricter is ignored |
-| [`useAutoModeDuringPlan`](settings-reference.md#useautomodeduringplan) | `false` from any managed source, `--settings`, `~/.claude/settings.json`, or `.claude/settings.local.json` | Honored even when the winning managed source sets `true`; a `false` in `.claude/settings.json` is ignored. See [the key’s entry](settings-reference.md#useautomodeduringplan) for a file you leave out at launch |
+| [`useAutoModeDuringPlan`](settings-reference.md#useautomodeduringplan) | `false` from any managed source, `--settings`, `~/.claude/settings.json`, or `.claude/settings.local.json` | Honored even when the winning managed source sets `true`; a `false` in `.claude/settings.json` is ignored. See [the key’s entry](settings-reference.md#useautomodeduringplan) for when a user or local `false` doesn’t apply |
 | [`syncClaudeAiSkills`](settings-reference.md#syncclaudeaiskills) | `false` from any managed source, `--settings`, `~/.claude/settings.json`, or `.claude/settings.local.json` | Honored even when the winning managed source sets `true`; a `false` in `.claude/settings.json` is ignored |
 | [`syncClaudeAiPlugins`](settings-reference.md#syncclaudeaiplugins) | `false` from any managed source, `--settings`, `~/.claude/settings.json`, or `.claude/settings.local.json` | Honored even when the winning managed source sets `true`; a `false` in `.claude/settings.json` is ignored |
 | [`maxEffortLevel`](settings-reference.md#maxeffortlevel) | A lower cap from any scope, including `--settings` | Honored even when the managed settings Claude Code applies set a higher cap; the lowest cap applies. Requires Claude Code v2.1.267 or later |

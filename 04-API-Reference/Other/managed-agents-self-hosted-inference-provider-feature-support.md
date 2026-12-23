@@ -2,21 +2,16 @@
 title: "Feature support by inference provider - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:44Z"
+fetched_at: "2026-12-23T06:26:32Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Feature support by inference provider
 
-Copy page
-
-
-
 Check which inference providers support web tools, inference regions, model fallback, and fast mode in self-hosted Claude Managed Agents.
-
-Copy page
-
-
 
 
 
@@ -47,7 +42,7 @@ Before you switch from `anthropic`, check that the new provider runs in the regi
 
 ## Model fallback
 
-With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](../Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
+With `anthropic`, another Claude model can answer a request that a safety classifier declines. Your server requests this [server-side fallback](../Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) by default, except for agents that pin a region. Anthropic chooses the fallback model, which might be less capable than the agent’s own.
 
 No event reports a fallback. If a fallback model wrote the latest reply, retrieving the session shows that model’s ID in place of the agent’s own.
 
@@ -96,6 +91,8 @@ To run Claude Opus 5.5 in fast mode, follow these steps:
 
 Custom tools, MCP tools, and the tools that your workers run are available with every provider.
 
+[Async tools](managed-agents-async-tools.md) are available with `anthropic`, `bedrock`, `vertex`, and `foundry`. With `gateway` or in AWS GovCloud, leave out `async_tools` when you create a session.
+
 If you plan to use risk detection, check your provider against the [risk detection availability details](managed-agents-self-hosted-risk-detection-settings-and-limits.md#availability-details).
 
 ## Next steps
@@ -105,3 +102,5 @@ If you plan to use risk detection, check your provider against the [risk detecti
 [Inference provider](managed-agents-self-hosted-inference-provider.md)
 
 Connect your server to a cloud provider or model gateway.
+
+[PreviousInference provider](managed-agents-self-hosted-inference-provider.md)[NextSelf-hosted Claude Managed Agents troubleshooting](managed-agents-self-hosted-troubleshooting.md)

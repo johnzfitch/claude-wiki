@@ -2,8 +2,8 @@
 title: "Claude Code changelog - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/changelog"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:02Z"
-last_modified: "Tue, 22 Dec 2026 06:10:35 GMT"
+fetched_at: "2026-12-23T06:25:30Z"
+last_modified: "Wed, 23 Dec 2026 06:09:31 GMT"
 tags: ["claude-code"]
 ---
 
@@ -11,6 +11,8 @@ tags: ["claude-code"]
 
 Back to top
 
+- [2.1.357](#2-1-357)
+- [2.1.356](#2-1-356)
 - [2.1.355](#2-1-355)
 - [2.1.354](#2-1-354)
 - [2.1.353](#2-1-353)
@@ -490,6 +492,22 @@ Release notes for Claude Code, including new features, improvements, and bug fix
 Copy pageCopy page
 
 This page is generated from the [CHANGELOG.md on GitHub](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md). Longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed. Run `claude --version` to check your installed version.
+
+[](#2-1-357)
+
+2.1.357
+
+December 23, 2026
+
+- Bug fixes and reliability improvements
+
+[](#2-1-356)
+
+2.1.356
+
+December 22, 2026
+
+- Bug fixes and reliability improvements
 
 [](#2-1-355)
 

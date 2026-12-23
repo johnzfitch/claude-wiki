@@ -2,7 +2,7 @@
 title: "Parcha Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/parcha"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:28:37Z"
+fetched_at: "2026-12-23T06:27:57Z"
 tags: ["agents", "api", "case-studies", "sdk"]
 ---
 

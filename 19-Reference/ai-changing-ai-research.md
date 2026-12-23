@@ -2,7 +2,7 @@
 title: "How AI is changing AI research \\ Anthropic"
 source_url: "https://www.anthropic.com/research/ai-changing-ai-research"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:29:05Z"
+fetched_at: "2026-12-23T06:26:54Z"
 tags: ["agents", "news-research", "search"]
 ---
 
@@ -47,7 +47,7 @@ We’re sharing an update on how AI is changing AI research at Anthropic. It bui
 
 As AI plays an increasing role in its own development, it’s critical for the public and for policymakers to understand how AI research is changing. We were glad to see OpenAI share [similar reports](https://openai.com/index/research-acceleration-jagged-frontier/) recently of its internal AI usage, and we encourage more public reporting from other developers.
 
-Our main findings are^([^1]):
+Our main findings are:^([^1])
 
 1.  The median Anthropic researcher now spends about 100 times more on AI agents than they did in January, as measured by our API prices. Spending has grown fastest among the heaviest users: a researcher at the 90th percentile now spends 11 times as much as the median, up from four to five times in the first half of the year.
 2.  Humans increasingly act as managers of AI agents. In much of our AI research and development (R&D), a human now gives high-level direction and supervises while AI carries out most of the work, or what we call Automation Level 4 (AL4). The extent of this shift varies widely by type of task: in October, about 75% of analysis and building tasks—like writing code or interpreting experiments—were conducted at AL4 or above, compared with only 14% of deciding tasks, like choosing what to work on next. No area of our research is being done fully autonomously.

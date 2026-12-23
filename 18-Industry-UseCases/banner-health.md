@@ -2,7 +2,8 @@
 title: "Banner Health Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/banner-health"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:28:22Z"
+fetched_at: "2026-12-23T06:27:38Z"
+last_modified: "Wed, 23 Dec 2026 06:18:18 GMT"
 tags: ["api", "case-studies", "cli", "enterprise"]
 ---
 

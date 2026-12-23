@@ -2,13 +2,11 @@
 title: "How large is the context window on paid Claude plans? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:29:39Z"
+fetched_at: "2026-12-23T06:27:13Z"
 tags: ["billing", "claude-code"]
 ---
 
 # How large is the context window on paid Claude plans?
-
-Updated today
 
 
 This article explains how large the context window is on paid Claude plans (Pro, Max, Ultra, Team, Enterprise) when you chat with Claude, or use Claude Code or Claude Cowork.

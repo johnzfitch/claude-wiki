@@ -2,11 +2,13 @@
 title: "Claude in Chrome admin controls | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13065128"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:28:46Z"
+fetched_at: "2026-12-23T06:26:47Z"
 tags: ["desktop", "enterprise"]
 ---
 
 # Claude in Chrome admin controls
+
+Updated today
 
 
 This article explains how Team and Enterprise owners can manage Claude in Chrome for their organization. Claude in Chrome is a browser extension that allows Claude to read, click, and navigate websites on behalf of your users. As an owner, you control whether the extension is available for users to install and which sites they can access.
@@ -35,7 +37,7 @@ Under **Browser access**, use the **Claude in Chrome** toggle to turn it on or o
 
 - **Enterprise plans:** The extension is on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on.
 
-Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](../17-Billing-Plans/use-claude-cowork-on-team-and-enterprise-plans.md)**.
+Claude in Chrome and Claude Cowork are managed separately. Enabling Claude in Chrome for your organization lets users use the extension. Whether Claude can use it within Cowork is a separate capability setting, and users' browsers still need the extension deployed or installed. Cowork also has a browser built into the Claude Desktop app that doesn't require the extension; it's on by default on Enterprise plans and managed from **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. You can enable Claude in Chrome, the built-in browser, both, or neither. For Cowork admin settings, see **[Use Claude Cowork on Team and Enterprise plans](https://support.claude.com/en/articles/13455879-use-claude-cowork-on-team-and-enterprise-plans)**.
 
 **Note:** When you enable the extension for an Enterprise organization, users are not automatically notified. You may want to communicate availability through your internal channels.
 
@@ -46,6 +48,8 @@ To open your allowlist and blocklist, navigate to **[Organization settings \> Ca
 **Allowlist:** Specify which sites Claude is permitted to access by adding them to the allowlist.
 
 **Blocklist:** Specify sites you don't want Claude to open or act on. This adds an extra layer of protection beyond **[Claude's default blocked categories](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely#h_34f8d5ca87)**. Set **Default for all sites** to "Allow all sites" (Claude can use any site except those on your blocklist) or "Block all sites" (in the browser, Claude can use only the sites on your allowlist, though localhost and private IP addresses may still work). Anthropic's own safety rules can still block a site either way. A link, button, form, or script on an allowed page can still reach a site you've blocked.
+
+**Subdomains and wildcards:** To cover a site and all its subdomains, add both example.com and \*.example.com. The wildcard covers every subdomain, such as app.example.com, but not example.com itself. On the allowlist, wildcards for a whole domain ending, such as \*.com, are ignored.
 
 **Recommendation:** Start with a more restrictive allowlist for the security of your organization's data, then expand access over time as you become comfortable with the extension's behavior.
 
@@ -139,4 +143,4 @@ We recommend sharing these resources with users before they start using Claude i
 
 - **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**: Risks and best practices
 
-- **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**: How users control what Claude can access
+- **[Claude in Chrome permissions guide](../15-Claude-AI-Features/claude-for-chrome-permissions-guide.md)**: How users control what Claude can access

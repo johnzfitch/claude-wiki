@@ -2,7 +2,7 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:40Z"
+fetched_at: "2026-12-23T06:26:50Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
@@ -61,9 +61,9 @@ If you're on an Enterprise plan, the Cowork side panel requires your admin to en
 
 ## Claude can't access a website
 
-- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**).
+- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](claude-for-chrome-permissions-guide.md)**).
 
-- The site may be in Claude's default blocked categories (financial services, banking, investment platforms, cryptocurrency exchanges, adult content, pirated content).
+- The site may be in Claude's default blocked categories, such as adult content or pirated content.
 
 - If you're on a Team or Enterprise plan, your admin may have restricted access to this site. Contact your admin for more information.
 
@@ -93,7 +93,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d0a5a3b5a2a3b1b6b5a4a990b1bea4b8a2bfa0b9b3feb3bfbd)** to report any safety issues.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#710402140302101714050831101f0519031e0118125f121e1c)** to report any safety issues.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 

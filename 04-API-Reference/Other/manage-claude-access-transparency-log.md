@@ -2,21 +2,15 @@
 title: "Verify Access Transparency events with the transparency log - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/access-transparency-log"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:14Z"
+fetched_at: "2026-12-23T06:25:39Z"
 tags: ["api"]
 ---
 
+2.  [Access Transparency](manage-claude-access-transparency.md)
+
 # Verify Access Transparency events with the transparency log
 
-Copy page
-
-
-
 Use signed checkpoints and Merkle proofs from the Compliance API to verify that no Access Transparency event was removed or altered after it was committed to the log.
-
-Copy page
-
-
 
 Learn how to cryptographically verify that no [Access Transparency](manage-claude-access-transparency.md) event was removed or altered after it was committed to your organization’s transparency log.
 
@@ -555,3 +549,5 @@ Yes. A parent-organization key reads any enrolled child organization’s log by 
 - [C2SP tlog-tiles](https://c2sp.org/tlog-tiles) and [C2SP signed note](https://c2sp.org/signed-note), the wire formats for tiles, entry bundles, and checkpoints
 - [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162), the Merkle tree, inclusion proof, and consistency proof algorithms
 - [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785), the JSON Canonicalization Scheme used for leaves
+
+[PreviousAccess Transparency](manage-claude-access-transparency.md)[NextHuman Review](manage-claude-enterprise-frontier-safeguards-human-review-and-access-transparency.md)

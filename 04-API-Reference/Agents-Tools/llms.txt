@@ -1286,7 +1286,7 @@ The `claude-api` skill is an open-source [Agent Skill](agents-and-tools-agent-sk
 
 It covers eight programming languages for both the Messages API and Managed Agents: Python, TypeScript, C#, Go, Java, PHP, Ruby, and cURL.
 
-The skill comes bundled with [Claude Code](../../01-Getting-Started/overview.md) and is also available in the open-source [Anthropic skills repository](https://github.com/anthropics/skills), where you can install it in any environment that supports Agent Skills.
+The skill comes bundled with [Claude Code](../../02-Claude-Code-CLI/code-home.md) and is also available in the open-source [Anthropic skills repository](https://github.com/anthropics/skills), where you can install it in any environment that supports Agent Skills.
 
 The skill uses [progressive disclosure](agents-and-tools-agent-skills-overview.md#how-skills-work) to keep context efficient: Claude loads only the documentation relevant to your project’s language, surface (Messages API or Managed Agents), and the specific task at hand (tool use, streaming, batches, and so on), rather than loading everything at once.
 
@@ -1353,7 +1353,7 @@ If your project uses multiple languages, Claude asks which one applies. For unsu
 
 ### In Claude Code (bundled)
 
-The skill ships with [Claude Code](../../01-Getting-Started/overview.md) and requires no installation. When you ask Claude to help build something with the Claude API, or when your project already imports an Anthropic SDK, the skill activates automatically.
+The skill ships with [Claude Code](../../02-Claude-Code-CLI/code-home.md) and requires no installation. When you ask Claude to help build something with the Claude API, or when your project already imports an Anthropic SDK, the skill activates automatically.
 
 You can also invoke it directly:
 
@@ -1777,29 +1777,34 @@ Path: 04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-overview.md
 
 # Agent Skills
 
-Copy page
-
-
-
 Agent Skills are modular capabilities that extend Claude’s functionality. Each Skill packages instructions, metadata, and optional resources (scripts, templates) that Claude uses automatically when relevant.
 
-Copy page
+`brand-guidelines/`
 
-
+` SKILL.md`
 
-Agent Skills
+` scripts/check.py`
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Microsoft FoundryHosted on Anthropic
-- [Data handling](#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+- Microsoft FoundryHosted on Anthropic
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -1959,7 +1964,7 @@ To learn more, see [Using Agent Skills with the API](../Guides/build-with-claude
 
 ### Claude Code
 
-[Claude Code](../../01-Getting-Started/overview.md) supports custom Skills. The pre-built document Skills (PowerPoint, Excel, Word, PDF) are not available in Claude Code, though the open-source [Claude API skill](agents-and-tools-agent-skills-claude-api-skill.md) comes bundled with it. See the full list of [built-in commands and Skills](../../02-Claude-Code-CLI/commands.md) that ship with Claude Code.
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) supports custom Skills. The pre-built document Skills (PowerPoint, Excel, Word, PDF) are not available in Claude Code, though the open-source [Claude API skill](agents-and-tools-agent-skills-claude-api-skill.md) comes bundled with it. See the full list of [built-in commands and Skills](../../02-Claude-Code-CLI/commands.md) that ship with Claude Code.
 
 **Custom Skills:** Create Skills as directories with `SKILL.md` files. Claude discovers and uses them automatically.
 
@@ -1978,7 +1983,7 @@ To learn more, see [Use Skills in Claude Code](../../08-Plugins-Skills/skills.md
 To learn more about using Skills in claude.ai, see the following resources in the Claude Help Center:
 
 - [What are Skills?](../../02-Claude-Code-CLI/what-are-skills.md)
-- [Using Skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
+- [Using Skills in Claude](../../02-Claude-Code-CLI/using-skills-in-claude.md)
 - [How to create custom Skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
 - [Teach Claude your way of working using Skills](../../15-Claude-AI-Features/teach-claude-your-way-of-working-using-skills.md)
 
@@ -2135,46 +2140,43 @@ Learn how to write effective Skills that Claude can discover and use successfull
 
 ## Availability
 
-Agent Skills
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Note  
 Hosted on Anthropic deployments only; the skill version download endpoint (`GET /v1/skills/{skill_id}/versions/{version}/content`) is not supported on Foundry.
@@ -2183,16 +2185,17 @@ Hosted on Anthropic deployments only; the skill version download endpoint (`GET 
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/skills`
 - `/v1/messages` with `skills`
 
-Zero data retentionNot eligible
+Zero data retention  
+Not eligibleSkill data retained according to standard policy. [Learn more](agents-and-tools-agent-skills-overview.md#data-retention)
 
-Skill data retained according to standard policy. [Learn more](agents-and-tools-agent-skills-overview.md#data-retention)
+HIPAA  
+Not eligible
 
-HIPAANot eligible
+[PreviousRemote MCP servers](agents-and-tools-remote-mcp-servers.md)[NextGet started with Agent Skills in the API](agents-and-tools-agent-skills-quickstart.md)
 
 ---
 
@@ -12164,26 +12167,20 @@ Inner TLS spans Anthropic’s back end and your proxy. cloudflared and the tunne
 
 ---
 
-## Manage tunnels in the Claude Console - Claude Platform Docs
+## Manage MCP tunnels on Claude Platform - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console
 Path: 04-API-Reference/Agents-Tools/agents-and-tools-mcp-tunnels-console.md
 
-# Manage tunnels in the Claude Console
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# Manage MCP tunnels on Claude Platform
 
 Create tunnels, register CA certificates, retrieve the tunnel token, and attach tunneled MCP servers to agents from the Claude Console.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 This page covers the Console side of an MCP tunnels deployment: creating a tunnel, registering your CA certificate, retrieving the tunnel token, and attaching the [upstream MCP servers](agents-and-tools-mcp-tunnels-concepts.md#components) to an agent. [Deploy MCP tunnels with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md) and [Deploy MCP tunnels with Docker Compose](agents-and-tools-mcp-tunnels-deploy-compose.md) cover running the [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#components) inside your network.
 
@@ -12304,7 +12301,7 @@ Run the tunnel stack on a Kubernetes cluster. Both programmatic-access and manua
 
 ## Use the tunnel in an agent
 
-Once your stack is running, add a tunneled MCP server to an agent when you create a [Claude Managed Agents](../Other/managed-agents-overview.md) session. To call the same servers from the Messages API instead, see [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers).
+Once your stack is running, add a tunneled MCP server to an agent when you create a [Claude Managed Agents](../Other/managed-agents-overview.md) session. To call the same servers from the Messages API instead, see [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers).
 
 1.  1
 
@@ -12373,6 +12370,8 @@ Install on a Kubernetes cluster using the Anthropic Helm chart.
 [Security](agents-and-tools-mcp-tunnels-security.md)
 
 Hardening guidance, credential rotation, and breach response.
+
+[PreviousMCP tunnels quickstart for Claude Platform](agents-and-tools-mcp-tunnels-quickstart.md)[NextDeploy with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md)
 
 ---
 
@@ -14368,7 +14367,7 @@ URL
 https://mcp.figma.com/mcp
 ```
 
-[Microsoft 365(opens in new tab)](../../14-Connectors/enabling-and-using-the-microsoft-365-connector.md)
+[Microsoft 365(opens in new tab)](https://support.claude.com/en/articles/12542951-enabling-and-using-the-microsoft-365-connector)
 
 Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
@@ -30646,30 +30645,37 @@ Additional models
 Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool
 Path: 04-API-Reference/Agents-Tools/agents-and-tools-tool-use-browser-use-tool.md
 
+2.  [Tool use](agents-and-tools-tool-use-overview.md)
+
 # Browser use tool
-
-Copy page
-
-
 
 Let Claude navigate, read, and interact with webpages in your own browser environment with the browser use tool.
 
-Copy page
+shop.example.com
 
-
+Add to cart**
 
-Browser use tool
+Feature of  
+- [Messages API](../Guides/build-with-claude-working-with-messages.md)
 
-- Feature of [Messages API](../Guides/build-with-claude-working-with-messages.md)
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents Not supported
-- [Cloud platforms](#feature-availability) 
-  - All platforms
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 
 
@@ -30705,6 +30711,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -30713,7 +30723,7 @@ Python
 client = anthropic.Anthropic()
 
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=2048,
     tools=[{"type": "browser_toolset_20260801"}],
     messages=[
@@ -30737,7 +30747,7 @@ Output
   "id": "msg_01HCDu4XSTLzTAcodEQ58vDo",
   "type": "message",
   "role": "assistant",
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "content": [
     {
       "type": "text",
@@ -30856,6 +30866,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -30928,6 +30940,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -31178,9 +31192,9 @@ A disabled member disappears from the definition Claude receives; that doesn’t
 
 ### Combine with other tools
 
-Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. A custom tool may share a member’s name (your own `navigate`, for example), because `toolset_name` distinguishes Claude’s calls, but no other entry may be named `browser`, and a request may contain only one browser toolset entry.
+Declare the browser use tool alongside your own tools and other Anthropic-provided tools in the same `tools` array. That includes any version of the [computer use tool](agents-and-tools-tool-use-computer-use-tool.md) that your model accepts. The two work independently: browser coordinates are viewport pixels, and computer coordinates are desktop screenshot pixels.
 
-You can also declare it alongside the [computer use tool](agents-and-tools-tool-use-computer-use-tool.md), either the toolset or an earlier computer use tool version. The two work independently, each in its own coordinate frame (viewport pixels here, desktop screenshot pixels there), and Claude’s calls to members that share a name, such as `screenshot` or `key`, are told apart by `toolset_name`.
+A custom tool or a computer toolset member can share a browser member’s name, such as `screenshot`, because `toolset_name` distinguishes Claude’s calls. A request can contain only one browser toolset entry, and no other entry can be named `browser`.
 
 ## Enable optional members
 
@@ -31559,130 +31573,164 @@ Browse client toolsets and every other Anthropic-provided tool, with their versi
 
 ## Availability
 
-Browser use tool
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Amazon Bedrock
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.1, Fable 5
-- Claude Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Amazon Bedrock (bedrock-runtime)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
+- Messages API
 
-- Managed Agents Not supported
+- Managed Agents
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Microsoft Foundry (hosted on Azure)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 Microsoft Foundry (hosted on Anthropic)
 
 API  
-- Messages API
+- Messages API
 
-Models  
-- Claude Fable 5.2, Fable 5.1, Fable 5
-- Claude Mythos 5.2, Mythos 5.1, Mythos 5
-- Claude Opus 5.5, Opus 5, Opus 4.8
-- Claude Sonnet 5.5, Sonnet 5
-- Claude Haiku 5.5
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
 
 ### Data handling
 
 [Data handling overview](../Other/manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
-
+Endpoints  
 - `/v1/messages` with `browser` toolset
 
-Zero data retentionEligible
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling. [Learn more](agents-and-tools-tool-use-browser-use-tool.md#data-retention)
 
-Excludes [Covered Models](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+HIPAA  
+Not eligibleNot covered under HIPAA readiness; requests that include the browser use tool are not blocked.
 
-Client-side tool. Anthropic does not run browser actions or retain page content beyond standard API handling. [Learn more](agents-and-tools-tool-use-browser-use-tool.md#data-retention)
-
-HIPAANot eligible
-
-Not covered under HIPAA readiness; requests that include the browser use tool are not blocked.
+[PreviousComputer use tool](agents-and-tools-tool-use-computer-use-tool.md)[NextBrowser and computer use (SDK)](agents-and-tools-tool-use-browser-use-sdk.md)
 
 ---
 

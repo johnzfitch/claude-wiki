@@ -1,159 +1,117 @@
 ---
-title: "Using Chronograph for portfolio monitoring · Claude Academy"
+title: "Chronograph plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12662597-using-chronograph-for-portfolio-monitoring"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:44Z"
-tags: ["claude-ai"]
+fetched_at: "2026-12-23T06:26:45Z"
+last_modified: "Wed, 23 Dec 2026 06:18:28 GMT"
+tags: ["claude-ai", "plugins"]
 ---
 
-# Using Chronograph for portfolio monitoring
+# Chronograph
 
-Set up and use Chronograph for portfolio monitoring including tracking exposures, analyzing performance metrics, and accessing comprehensive portfolio data.
+Interact with your Chronograph data directly in Claude
 
-10 minClaude
+[Add to Claude](https://claude.ai/directory/01744591-790c-471b-9452-f338eff230af)
 
-[Open Claude](https://claude.ai/new)
+(opens in new tab)
 
-The Chronograph integration provides Claude with access to a portfolio monitoring platform that enables investment analysis and tracking. This article explains how to set up and use Chronograph to access portfolio data and investment insights. The Chronograph integration relies upon Claude’s ability to use remote connectors.
+- 
 
-## What This Integration Provides[](#what-this-integration-provides)
+  Developer tier
 
-### Capabilities[](#capabilities)
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
 
-The Chronograph integration enables Claude to access comprehensive portfolio and investment data.
+  Verified
+- 
 
-- **Entity Search and Discovery:** Search for companies, funds, groups, and general partners via substring similarity search. The search helps you quickly locate relevant investment entities across Chronograph’s database.
+  Categories [Financial services](https://support.claude.com/marketplace/plugins?industry=industry-financial-services), [Finances](https://support.claude.com/marketplace/plugins?topic=topic-finances)
+- 
 
-- **Core Entity Information:** Retrieve detailed information about entities including their identifiers, core details, and filter options. This provides fundamental data needed for investment analysis.
+  Made by [Chronograph](https://www.chronograph.pe/)
 
-- **Portfolio Exposure Tracking:** List your top company exposures by investment status (Invested, Realized, or Unrealized), along with detailed company information for portfolio monitoring and risk assessment.
+  (opens in new tab)
+- 
 
-- **Commitment History Analysis:** Calculate aggregate values for key metrics including NAV, Called, Distributed, Unfunded, Net IRR, Net MOIC, and Commitment Amount across your portfolio’s commitment history.
+  Sign-in Required
 
-- **Investment Metrics Calculator:** Calculate individual metrics across specific investments, useful for aggregating and tracking performance. The calculator helps enumerate available metric options before running detailed queries.
+Plugin URL
 
-- **Help Center Integration:** Access Chronograph’s help documentation directly through Claude. Search for relevant articles or retrieve complete article content to answer platform-specific questions.
+`https://ai.chronograph.pe/mcp`
 
-## How Claude Uses Chronograph Data[](#how-claude-uses-chronograph-data)
+ListedNovember 2025
 
-Claude applies Chronograph’s portfolio data to support your investment analysis.
+More info[Documentation (opens in new tab)](https://lp-help.chronograph.pe/article/735-chronograph-mcp)[Support (opens in new tab)](mailto:client.services@chronograph.pe)[Privacy policy (opens in new tab)](https://www.chronograph.pe/legal/privacy-policy/)
 
-- Portfolio Performance Review: Retrieves commitment history data and calculates key metrics like IRR and MOIC to assess portfolio performance over time.
+The Chronograph MCP server allows users to query portfolio data, analyze investments, search for entities, retrieve performance metrics, and access Chronograph's help documentation. The connector is designed for private investment workflows, providing programmatic access to portfolio analytics and reporting data.
 
-- Exposure Analysis: Pulls top company exposures to identify concentration risks and diversification opportunities across your portfolio.
+## Tools
 
-- Entity Research: Searches for and retrieves detailed information about companies, funds, or partners to support due diligence and investment decisions.
+- query-help-center-documentation
+- get-help-center-article
+- top-exposures
+- run-query
+- entity-search
+- commitment-history
+- investment-metrics
 
-- Metric Calculations: Computes custom investment metrics across your holdings to create tailored performance reports matching your analytical needs.
+Only use plugins from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won’t change.
 
-- Documentation Access: Searches Chronograph’s help center to answer questions about platform features, workflows, and best practices.
+## Related plugins
 
-## Setting Up Chronograph Integration[](#setting-up-chronograph-integration)
+[View all plugins](https://support.claude.com/marketplace/plugins)
 
-You need a Chronograph account to use this connector.
+### [Small Business](https://support.claude.com/marketplace/plugins/small-business)
 
-### For Organization Owners[](#for-organization-owners)
+Anthropic verified
 
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
 
-2.  Use the Add button to browse all available connectors, then find **Chronograph** and add it for your team.
 
-### For Individual Users[](#for-individual-users)
+Add Small Business in Claude (opens in new tab)
 
-1.  Open [Chronograph in the connectors directory(opens in new tab)](https://claude.ai/directory/chronograph). If an owner added it earlier by URL, find it in [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead.
+### [Stripe](https://support.claude.com/marketplace/plugins/stripe-connector)
 
-2.  Connect it to Claude.
+Anthropic verified
 
-3.  On the sign-in page that opens, log in to your Chronograph account.
+Payment processing and financial infrastructure tools
 
-4.  Once Chronograph shows as connected, you can begin interacting with your Chronograph data via Claude.
 
-## Common Use Cases[](#common-use-cases)
+Add Stripe in Claude (opens in new tab)
 
-### Portfolio Performance Summary[](#portfolio-performance-summary)
+### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
 
-Example input prompt:
+Anthropic verified
 
-Show me my portfolio’s overall performance metrics including Net IRR, Net MOIC, and total commitments across all investments.
+Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
 
-
 
-Open in Claude
+Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
 
-**When to use:** Regular portfolio reviews, investor reporting, or board presentations.
+### [Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks-labs)
 
-**Tip:** Specify time periods or commitment types for more focused analysis.
+Anthropic verified
 
-### Exposure Analysis[](#exposure-analysis)
+Do your QuickBooks Online bookkeeping in Claude. New to QuickBooks? Create your company right in Claude and connect your bank to get started. Categorize and match transactions, reconcile accounts, and run reports like P&L, balance sheet, cash flow and A/R and A/P aging. Create and send invoices, estimates and payment links, and record bills, expenses and payments, always with a preview and your confirmation first. Switch between companies in one conversation.
 
-Example input prompt:
 
-What are my top 10 company exposures by unrealized value? Include company details and current investment amounts.
+Add Intuit QuickBooks in Claude (opens in new tab)
 
-
+### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 
-Open in Claude
+Anthropic verified
 
-**When to use:** Risk management, concentration monitoring, or rebalancing decisions.
+Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources that move markets.
 
-**Note:** Use different status filters (Invested, Realized, Unrealized) to analyze different portfolio segments.
 
-### Entity Due Diligence[](#entity-due-diligence)
+Add Bigdata.com in Claude (opens in new tab)
 
-Example input prompt:
+### [PitchBook Premium](https://support.claude.com/marketplace/plugins/pitchbook)
 
-Search for information about \[Company/Fund Name\] and provide all available details including identifiers and key metrics.
+Anthropic verified
 
-
+PitchBook data, embedded in the way you work.
 
-Open in Claude
 
-**When to use:** Initial research on potential investments or updating information on existing holdings.
+Add PitchBook Premium in Claude (opens in new tab)
 
-**Works well with:** Combining entity search with exposure tracking for comprehensive analysis.
-
-### Custom Metric Tracking[](#custom-metric-tracking)
-
-Example input prompt:
-
-Calculate \[specific metric\] across my active investments in the technology sector.
-
-
-
-Open in Claude
-
-**When to use:** Sector-specific analysis, tracking specialized KPIs, or custom performance reporting.
-
-**Key benefit:** First use the calculator with query: {help: true} to see available options and required parameters.
-
-### Platform Guidance[](#platform-guidance)
-
-Example input prompt:
-
-Search Chronograph’s help center for articles about \[topic\] or How do I \[perform specific task\] in Chronograph?
-
-
-
-Open in Claude
-
-**When to use:** Learning platform features, troubleshooting workflows, or discovering capabilities.
-
-**Tip:** Be specific with search terms to find the most relevant documentation.
-
-## Tips for Using Chronograph[](#tips-for-using-chronograph)
-
-- Use specific entity names or identifiers when possible for accurate results
-
-- For metric calculations, first call the Investment Metrics Calculator with query: {help: true} to see available options
-
-- Specify investment status filters (Invested, Realized, Unrealized) to focus your analysis
-
-- Search the help center for platform-specific guidance before asking general questions
-
-**Note:** Claude currently cannot access custom fields, or metrics that require a Primary Metric Type label.
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [How Claude Uses Chronograph Data](#how-claude-uses-chronograph-data)
-- [Setting Up Chronograph Integration](#setting-up-chronograph-integration)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using Chronograph](#tips-for-using-chronograph)
+View more

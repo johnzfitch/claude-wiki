@@ -2,7 +2,7 @@
 title: "Armanino Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/armanino"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:28:21Z"
+fetched_at: "2026-12-23T06:27:37Z"
 tags: ["api", "bedrock", "case-studies", "cli"]
 ---
 

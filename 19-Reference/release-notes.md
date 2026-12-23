@@ -2,9 +2,9 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:27:37Z"
-last_modified: "Tue, 22 Dec 2026 06:18:16 GMT"
-tags: ["agents", "api", "claude-code", "connectors", "mcp", "news-research", "skills"]
+fetched_at: "2026-12-23T06:26:02Z"
+last_modified: "Wed, 23 Dec 2026 06:22:57 GMT"
+tags: ["agents", "api", "claude-code", "connectors", "mcp", "news-research"]
 ---
 
 # Changelog
@@ -140,6 +140,18 @@ Team
 Get updates by RSS
 
 
+Dec 22, 2026
+
+Dec 22, 2026
+
+## [Projects can now message each other](https://support.claude.com/changelog/projects-can-message-each-other)
+
+You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans.
+
+[Beta](https://support.claude.com/changelog?stage=beta)[Projects](https://support.claude.com/changelog?feature=projects)[Claude](https://support.claude.com/changelog?product=claude)
+
++2
+
 Dec 21, 2026
 
 Dec 21, 2026
@@ -164,9 +176,9 @@ Claude Opus 5.6 and Claude Sonnet 5.6 now give more realistic estimates of how l
 
 Dec 21, 2026
 
-## [Claude Opus 5.6 requires data retention by default](https://support.claude.com/changelog/claude-opus-5-6-data-retention)
+## [Claude Opus 5.6 and data retention](https://support.claude.com/changelog/claude-opus-5-6-data-retention)
 
-If you have zero data retention (ZDR), check whether you're eligible to keep it before switching.
+How data retention works with Opus 5.6 for businesses. Consumer plans don't change.
 
 [Claude Platform](https://support.claude.com/changelog?product=claude-developer-platform)[Claude Opus](https://support.claude.com/changelog?model=opus)[Engineering](https://support.claude.com/changelog?department=engineering)
 
@@ -229,6 +241,16 @@ Through the Admin API, [eligible Claude Enterprise organizations](../04-API-Refe
 [Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Claude](https://support.claude.com/changelog?product=claude)
 
 +2
+
+Dec 21, 2026
+
+## [The experimental advisor in Claude Code turns off in January](https://support.claude.com/changelog/claude-code-advisor-turns-off-by-default)
+
+Starting January 5, 2027, the experimental advisor feature turns off when you use Claude Code through Anthropic's own API and apps, and for now you can turn it back on with an environment variable.
+
+[Deprecated](https://support.claude.com/changelog?stage=deprecated)[Claude Code](https://support.claude.com/changelog?product=claude-code)[Individual](https://support.claude.com/changelog?account=individual)
+
++3
 
 Dec 19, 2026
 
@@ -319,25 +341,5 @@ On Team plans, Claude can now find a two-step verification code during a browser
 [Browser and computer use](https://support.claude.com/changelog?feature=browser-and-computer-use)[Claude](https://support.claude.com/changelog?product=claude)[Individual](https://support.claude.com/changelog?account=individual)
 
 +1
-
-Dec 18, 2026
-
-## [Project tags is now generally available](https://support.claude.com/changelog/project-tags-is-now-generally-available)
-
-Project tags is now generally available for eligible Claude Enterprise organizations, so you can tag projects, chats, and sessions with codes your organization already uses and see most of their spend by tag.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Admin controls](https://support.claude.com/changelog?feature=admin-controls)[Usage and billing](https://support.claude.com/changelog?feature=usage-and-billing)
-
-+5
-
-Dec 18, 2026
-
-## [Skills from MCP servers are now generally available](https://support.claude.com/changelog/skills-from-mcp-servers-are-generally-available)
-
-Skills that MCP servers deliver alongside their tools are now generally available, on by default for Pro, Max, and Ultra plans.
-
-[Generally available](https://support.claude.com/changelog?stage=ga)[Plugins](https://support.claude.com/changelog?feature=plugins)[Claude](https://support.claude.com/changelog?product=claude)
-
-+5
 
 [View more](https://support.claude.com/changelog?page=2)

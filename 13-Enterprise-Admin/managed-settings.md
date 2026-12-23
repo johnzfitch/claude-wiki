@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:27:29Z"
-last_modified: "Tue, 22 Dec 2026 06:17:52 GMT"
+fetched_at: "2026-12-23T06:25:56Z"
+last_modified: "Wed, 23 Dec 2026 06:10:29 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 
@@ -197,7 +197,7 @@ Under the default `"first-wins"` setting, Claude Code reads most keys only from 
 - The sandbox `ripgrep` binary, [`sandbox.ripgrep`](../02-Claude-Code-CLI/settings-reference.md#sandbox-ripgrep)
 - `sandbox.filesystem.disabled` and `sandbox.network.strictAllowlist`
 - [`useAutoModeDuringPlan`](../02-Claude-Code-CLI/settings-reference.md#useautomodeduringplan), [`syncClaudeAiSkills`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiskills), and [`syncClaudeAiPlugins`](../02-Claude-Code-CLI/settings-reference.md#syncclaudeaiplugins), where a `false` from any admin source turns the behavior off. Each key can only deny:
-  - A `false` in the developer’s user or local settings turns it off too
+  - A `false` in the developer’s [user or local settings](../02-Claude-Code-CLI/settings.md#exceptions-to-managed-settings-precedence) can turn the behavior off on their own machine too
   - For `useAutoModeDuringPlan`, a `false` in a user or local file the developer leaves out with an option such as [`--setting-sources`](../02-Claude-Code-CLI/cli-reference.md#cli-flags) doesn’t count. Ignoring a left-out file requires Claude Code v2.1.314 or later
 - [`enableArtifact`](../02-Claude-Code-CLI/settings-reference.md#enableartifact), where a `false` from any admin source turns the [Artifact tool](../02-Claude-Code-CLI/artifacts.md) off. A `false` in the developer’s user, project, or local settings turns it off too, and no source turns it back on; see [which lower-level values still count](../02-Claude-Code-CLI/settings.md#exceptions-to-managed-settings-precedence). Requires Claude Code v2.1.242 or later
 - [`maxEffortLevel`](../02-Claude-Code-CLI/settings-reference.md#maxeffortlevel), where the lowest cap in any admin source applies. If a developer sets a lower cap in their own settings or with `--settings`, Claude Code applies that one; no source can raise the cap. Requires Claude Code v2.1.267 or later
@@ -307,7 +307,7 @@ On the developer’s machine, run `/status` inside Claude Code and read the `Set
 - `(file)`, `(drop-ins)`, or `(file + drop-ins)`: `managed-settings.json`, the drop-in directory, or both
 - `(remote + file, merged)`, or another list ending in `, merged`: your organization [composes every managed source](#compose-every-managed-source), and Claude Code merged the listed sources into the policy. A lower source can still supply `env` variables without appearing in the list. Requires Claude Code v2.1.242 or later
 - `(HKCU)`: the user-writable registry fallback
-- `(parent process)`: an [embedding host](#let-an-embedding-host-add-policy) supplied restrictive settings
+- `(parent process)`: an [embedding host](#let-an-embedding-host-add-policy) supplied the settings
 - `(helper)`: a [`policyHelper`](../02-Claude-Code-CLI/settings-reference.md#policyhelper) configured by the selected MDM or file source
 
 These `/status` lines name a managed source that reached the machine and that Claude Code didn’t select:

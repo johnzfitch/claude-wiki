@@ -2,11 +2,13 @@
 title: "Use the cloud browser in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:37Z"
+fetched_at: "2026-12-23T06:26:22Z"
 tags: ["claude-ai"]
 ---
 
 # Use the cloud browser in Claude
+
+Updated today
 
 
 The cloud browser is a browser that runs on Anthropic’s servers. This article explains how to take control of it, what Claude can see, and what to do before you hand it back.
@@ -52,6 +54,14 @@ Choose one of these options:
 - "Dismiss" tells Claude to leave the check alone and wait for your next message.
 
 "Let Claude try" isn't available in every task or on some sites, and there's a daily limit. Claude can't complete every check. You're responsible for following each site's terms, including any limits on automated access.
+
+## Upload files to a site
+
+Claude can upload files from your chat or task to a website, including files you attach and files Claude makes. Uploads are rolling out gradually and aren't available in every chat or task.
+
+In Auto mode, an automated check usually decides without asking you. It can miss risky uploads. In Manual mode, or if your chat or task is linked to your computer, Claude asks before each upload.
+
+An uploaded file goes to the website, and that site's terms apply. To prevent an upload, decline the request or stop Claude.
 
 ## Take control of the cloud browser
 

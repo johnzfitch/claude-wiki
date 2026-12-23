@@ -2,20 +2,18 @@
 title: "Make your own Home Screen widgets with Claude for iOS | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18999074"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-22T06:28:39Z"
+fetched_at: "2026-12-23T06:27:07Z"
 tags: ["desktop"]
 ---
 
 # Make your own Home Screen widgets with Claude for iOS
-
-Updated today
 
 
 You can ask Claude to make a widget in a chat, then add it to the Home Screen on your iPhone or iPad. This article explains how to make, change, and delete a widget, what it can access, and where its data is saved.
 
 Widgets are in beta on the Pro, Max, and Ultra plans.
 
-These widgets are separate from the Claude widget that starts a new chat, dictation, or a photo. Learn more about **[using the Claude widget on iOS](https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios)**.
+These widgets are separate from the Claude widget that starts a new chat, dictation, or a photo. Learn more about **[using the Claude widget on iOS](use-claude-app-intents-shortcuts-and-widgets-on-ios.md)**.
 
 ## Before you begin
 

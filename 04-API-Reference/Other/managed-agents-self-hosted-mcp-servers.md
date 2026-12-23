@@ -2,21 +2,16 @@
 title: "MCP servers for self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/mcp-servers"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:18Z"
-tags: ["agents", "api", "mcp"]
+fetched_at: "2026-12-23T06:26:33Z"
+tags: ["agents", "api", "mcp", "oauth"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
 
 # MCP servers for self-hosted Claude Managed Agents
 
-Copy page
-
-
-
 Choose which MCP servers your agents can connect to, including MCP servers on your private network.
-
-Copy page
-
-
 
 
 
@@ -35,7 +30,7 @@ Use MCP servers when you:
 
 To give an agent an MCP server’s tools, allow the host before you save the agent:
 
-1.  In your [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go), add the MCP server’s exact hostname. A hostname doesn’t cover its subdomains.
+1.  In your [settings file](managed-agents-self-hosted-configuration-reference.md#where-settings-go), add the MCP server’s exact hostname. A hostname doesn’t cover its subdomains. If the file already has an `mcp` section, edit that one.
 
     ``` shiki
     mcp:
@@ -61,9 +56,9 @@ By default, your server connects to an allowed hostname only at a public address
 
 If your own certificate authority signed the host’s certificate, save the authority’s certificate as `ca.pem` and give it to your server first. Then, allow the host and apply that change.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -112,6 +107,13 @@ Use an IP address when the MCP server is in another address range or you don’t
 
 Add the address to `mcp.allowed_hostnames`, apply the change, and use the address in the agent’s MCP server URL. The MCP server’s certificate must include the address.
 
+## Use OAuth credentials
+
+If an MCP server uses OAuth, store its tokens in an `mcp_oauth` [vault credential](managed-agents-vaults.md). Your server needs the following to store and refresh them:
+
+- **Encrypted storage:** Your server refuses the credential unless it has an encryption key or a [secret manager](managed-agents-self-hosted-agent-identity.md#secret-manager). The Kubernetes and Docker Compose installs set the encryption key.
+- **Access to the token endpoint:** Add the token endpoint’s exact hostname to `mcp.allowed_hostnames`. Otherwise, your server can’t refresh the access token, and the agent loses access when it expires.
+
 ## Considerations
 
 - **Responses over 8 MiB are refused:** The model reads an error instead of the tool’s result.
@@ -124,3 +126,5 @@ Add the address to `mcp.allowed_hostnames`, apply the change, and use the addres
 [Authenticate with vaults](managed-agents-vaults.md)
 
 Store the credentials that your MCP servers require.
+
+[PreviousKeycloak for grants](managed-agents-self-hosted-accept-workload-authorization-grants-keycloak.md)[NextGit access](managed-agents-self-hosted-git-repositories.md)

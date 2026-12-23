@@ -12591,7 +12591,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -12647,6 +12647,18 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 21, 2026
+
+### Getting the most out of Opus 5.6
+
+How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check.
+
+Claude Code
+
+1 more: Claude PlatformClaude Platform
+
+(opens in new tab)[](https://www.claude.com/resources/articles/seven-security-projects-defenders-start-now)
+
 Article Dec 18, 2026
 
 ### Seven security projects for defenders to start now
@@ -12687,15 +12699,7 @@ Our best practices moved from the prompt to your setup. Here’s how to set up l
 
 Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)
-
-Article Dec 14, 2026
-
-### Don't let infrastructure slow down your agent build
-
-Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
-
-Claude Platform
+(opens in new tab)
 
 View more
 
@@ -15463,7 +15467,7 @@ Claude Code prints `Successfully updated marketplace: your-marketplace`. When yo
 
 ## [](#plugin-in-a-session)/plugin in a session
 
-Inside an interactive session, `/plugin` opens the plugin panel. Each subcommand opens the panel on a tab, runs an action there, or prints a result inline. `/plugins` and `/marketplace` are aliases for `/plugin`. You can run these commands only in an interactive terminal session. In a `claude -p` run, Claude Code replies that `/plugin` isn’t available in this environment. For which surfaces have `/plugin`, how to install without it, and what each panel tab shows, see [Install and manage plugins](discover-plugins.md). A `<plugin>` is a plugin `name` or `name@marketplace`. The table below lists the session forms. The shell subcommands `init`, `update`, `details`, `restore-set-aside`, `prune`, `eval`, `eval init`, and `test` have no session form.
+In an interactive terminal session, `/plugin` opens the plugin panel. `/plugins` and `/marketplace` are aliases for `/plugin`. In a `claude -p` run, Claude Code replies that `/plugin` isn’t available in this environment. For which surfaces have `/plugin`, how to install without it, and what each panel tab shows, see [Install and manage plugins](discover-plugins.md). A `<plugin>` is a plugin `name` or `name@marketplace`. This table lists the `/plugin` commands for an interactive terminal session. For other subcommands, such as `update`, run `claude plugin` in your shell.
 
 | Command | Aliases | What it does |
 |:---|:---|:---|
@@ -15777,15 +15781,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-
-Add Playwright in Claude (opens in new tab)
-
 ### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
@@ -15794,6 +15789,15 @@ Build websites and applications, and manage your Cloudflare account
 
 
 Add Cloudflare in Claude (opens in new tab)
+
+### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Anthropic verified
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
 
@@ -15896,15 +15900,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-
-Add Playwright in Claude (opens in new tab)
-
 ### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
@@ -15913,6 +15908,15 @@ Build websites and applications, and manage your Cloudflare account
 
 
 Add Cloudflare in Claude (opens in new tab)
+
+### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Anthropic verified
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
 
@@ -16514,15 +16518,6 @@ Up-to-date docs for LLMs and AI code editors
 
 Add Context7 in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-
-Add Playwright in Claude (opens in new tab)
-
 ### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
@@ -16531,6 +16526,15 @@ Build websites and applications, and manage your Cloudflare account
 
 
 Add Cloudflare in Claude (opens in new tab)
+
+### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Anthropic verified
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
 
 View more
 
@@ -17283,15 +17287,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-
-Add Playwright in Claude (opens in new tab)
-
 ### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
@@ -17300,6 +17295,15 @@ Build websites and applications, and manage your Cloudflare account
 
 
 Add Cloudflare in Claude (opens in new tab)
+
+### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Anthropic verified
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
 
@@ -17539,15 +17543,6 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-
-Add Playwright in Claude (opens in new tab)
-
 ### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
@@ -17556,6 +17551,15 @@ Build websites and applications, and manage your Cloudflare account
 
 
 Add Cloudflare in Claude (opens in new tab)
+
+### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Anthropic verified
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
 
 View more
 
@@ -25289,7 +25293,7 @@ View more
 
 ## Plugin manifest reference - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/manifest-reference
+Source: https://code.claude.com/docs/en/plugins-reference
 Path: 08-Plugins-Skills/plugins-reference.md
 
 ## On this page
@@ -26499,15 +26503,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
-
-Anthropic verified
-
-Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
-
-
-Add Playwright in Claude (opens in new tab)
-
 ### [Cloudflare](https://www.claude.com/marketplace/plugins/cloudflare-connector)
 
 Anthropic verified
@@ -26516,6 +26511,15 @@ Build websites and applications, and manage your Cloudflare account
 
 
 Add Cloudflare in Claude (opens in new tab)
+
+### [Playwright](https://www.claude.com/marketplace/plugins/playwright)
+
+Anthropic verified
+
+Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.
+
+
+Add Playwright in Claude (opens in new tab)
 
 ### [Atlassian](https://www.claude.com/marketplace/plugins/atlassian-connector)
 
@@ -26683,11 +26687,11 @@ Search for the exact message you saw. Each message is listed under the stage tha
 
 ## [](#find-where-/plugin-runs)Find where `/plugin` runs
 
-`/plugin` is a command you type inside a running Claude Code terminal session, and it opens an interactive panel. The entries in this section cover the places where you can type it but it can’t run, and the command spellings that don’t exist.
+`/plugin` is a command you type inside a running Claude Code session, and it opens an interactive panel.
 
 ### [](#plugin-isnt-available-in-this-environment)`/plugin isn't available in this environment`
 
-You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line. For example, you see this reply in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `claude -p` and in the Agent SDK. Install the plugin from the surface you’re on instead:
+You typed `/plugin` where it can’t run, such as in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `claude -p` or in the Agent SDK. Install the plugin from the surface you’re on instead:
 
 - **VS Code extension**: use the **VS Code** tab under [Install a plugin](discover-plugins.md#install-a-plugin)
 - **A terminal you have access to**: run `claude` and type `/plugin` there, or run `claude plugin install <plugin>@<marketplace>` in your shell without starting a session
@@ -27658,7 +27662,7 @@ Loading reference
 
 ## Plugins overview - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/overview
+Source: https://code.claude.com/docs/en/plugins
 Path: 08-Plugins-Skills/plugins.md
 
 ## On this page

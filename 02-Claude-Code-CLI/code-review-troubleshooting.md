@@ -2,8 +2,8 @@
 title: "Troubleshoot Code Review - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/code-review-troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:30Z"
-last_modified: "Sat, 19 Dec 2026 05:05:49 GMT"
+fetched_at: "2026-12-23T06:25:56Z"
+last_modified: "Wed, 23 Dec 2026 06:09:24 GMT"
 tags: ["claude-code"]
 ---
 
@@ -46,6 +46,7 @@ The following table shows what common titles of the **Claude Code Review** check
 | **Code review found no issues** | The review finished and posted no findings | If the pull request had an earlier review, look in the review body for a count of [findings the review omitted](code-review-pull-requests.md#what-a-later-review-covers) |
 | A title that says issues were found | The review finished with findings | If you don’t see them on the diff, see [Find issues that aren’t showing as inline comments](#find-issues-that-aren%E2%80%99t-showing-as-inline-comments) |
 | **Code review skipped — no new changes** | Code Review kept the result of an earlier review after your latest push | To get a review anyway, comment `@claude review` |
+| **Code review skipped: PR Steward’s own push** | The push wasn’t reviewed, because your organization chose to [skip Code Review on PR Steward’s pushes](pr-steward-setup.md#skip-code-review-on-pr-steward%E2%80%99s-pushes) | To get a review anyway, comment `@claude review` |
 | **Code review not repeated — earlier findings still open** | Code Review kept the result of an earlier review after your latest push, and Important findings from that review are still open | Push a fix, or to get a review anyway, comment `@claude review`. See [When a push keeps the earlier result](code-review-pull-requests.md#when-a-push-keeps-the-earlier-result) |
 | **Code review failed** or **Code review timed out** | The review didn’t finish | To run it again, see [Retrigger a failed or timed-out review](#retrigger-a-failed-or-timed-out-review) |
 | **Code review not run: no policy rule uses it** | An automatic review didn’t run, because of the repository’s Claude Approvals policy | See [Code review not run: no policy rule uses it](#code-review-not-run-no-policy-rule-uses-it) |
@@ -74,7 +75,7 @@ This title on the **Claude Code Review** check means that the repository has a [
 When your organization’s budget can’t cover a review, Code Review skips the review and Claude posts a comment on the pull request that begins with “⚠️ Code review skipped”. In some of these cases a check run titled **Code review declined** also appears. The comment’s wording tells you why the review was skipped:
 
 - **“has reached its monthly code review spending cap”**: the [monthly spend limit for Code Review](code-review-costs.md#limit-your-spend) was reached. Reviews resume at the start of the next billing period. To get them sooner, ask an Owner to raise the limit.
-- **“has no extra usage available to pay for this review”**: your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) balance is empty, or its overall monthly spend limit was reached. Ask an Owner to [add usage credits or raise that limit](code-review-costs.md#limit-your-spend).
+- **“has no extra usage available to pay for this review”**: your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) balance is empty, or its overall monthly spend limit was reached. Ask an Owner to [add usage credits or raise that limit](code-review-costs.md#limit-your-spend).
 - **“is too low to start another review”**: what’s left of the budget or balance is less than the expected cost of one review. Ask an Owner to [raise the limit or add usage credits](code-review-costs.md#limit-your-spend).
 
 After the budget is restored, comment `@claude review` on the pull request to get the review that was skipped. The [conditions for comment commands](code-review-pull-requests.md#comment-commands) apply, so the commenter needs write access.

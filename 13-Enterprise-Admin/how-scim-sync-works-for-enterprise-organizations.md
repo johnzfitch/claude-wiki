@@ -2,7 +2,7 @@
 title: "How SCIM sync works for Enterprise organizations | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14499648-how-scim-sync-works-for-enterprise-organizations"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:28:51Z"
+fetched_at: "2026-12-23T06:26:13Z"
 tags: ["enterprise"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["enterprise"]
 
 SCIM provisioning keeps your Enterprise organization's membership and groups in sync with your identity provider. This article covers what gets synced, how syncs are triggered, how to preview a sync before it applies, and what to watch for when resyncing.
 
-Available on the Enterprise plan. For setup instructions, see **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**.
+Available on the Enterprise plan. For setup instructions, see **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning.md)**.
 
 ## What gets synced
 
@@ -35,7 +35,7 @@ Some actions trigger a manual sync immediately, and you can also run one on dema
 
 ### Actions that trigger a manual sync
 
-- **Changing the provisioning mode to SCIM.** Any member not in your IdP directory, or whose email isn't on one of your verified domains, is removed. Any member in your IdP directory is added if their email is on a verified domain and, if your organization has a seat limit, a seat is available. If **Enable group mappings** is on, only members of a mapped group are added, and existing members who aren't in a mapped group are removed. The Primary Owner is never removed. If you save with **Enable group mappings** off, wait for this initial resync before configuring group mappings. To have the resync follow your group mappings instead, set them up before you save. The exception is if you plan to map any group to "Custom." **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)** gives the steps for both.
+- **Changing the provisioning mode to SCIM.** Any member not in your IdP directory, or whose email isn't on one of your verified domains, is removed. Any member in your IdP directory is added if their email is on a verified domain and, if your organization has a seat limit, a seat is available. If **Enable group mappings** is on, only members of a mapped group are added, and existing members who aren't in a mapped group are removed. The Primary Owner is never removed. If you save with **Enable group mappings** off, wait for this initial resync before configuring group mappings. To have the resync follow your group mappings instead, set them up before you save. The exception is if you plan to map any group to "Custom." **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning.md)** gives the steps for both.
 
 - **Enabling group mappings.** The full list of members and groups updates. New and existing members' roles are enforced by the group mapping and can't be overridden manually. If you also map groups to seat types, a member's seat type follows the group mapping too. You can still change a seat type manually, but it may be reset the next time that member is synced. After saving a new mapping, click "Sync."
 

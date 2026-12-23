@@ -2,7 +2,7 @@
 title: "Partners | Claude by Anthropic"
 source_url: "https://www.claude.com/partners"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-22T06:28:45Z"
+fetched_at: "2026-12-23T06:28:08Z"
 tags: ["api", "plugins"]
 ---
 

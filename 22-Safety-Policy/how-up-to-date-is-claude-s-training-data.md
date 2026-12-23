@@ -2,13 +2,11 @@
 title: "How up-to-date is Claude's training data? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-22T06:29:00Z"
+fetched_at: "2026-12-23T06:26:25Z"
 tags: ["safety"]
 ---
 
 # How up-to-date is Claude's training data?
-
-Updated today
 
 
 While we're constantly updating Claude's data, each model has a knowledge cutoff:

@@ -670,6 +670,8 @@ Path: 18-Industry-UseCases/aig-case-study.md
 
 # Reinventing commercial underwriting
 
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
+
 ### Results
 
 - 8: AIG business lines using Claude¹
@@ -3815,7 +3817,7 @@ Path: 18-Industry-UseCases/blank-metal-qa.md
 
 # How Blank Metal, a lean professional services firm, runs on Claude Cowork
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Professional services
@@ -9071,7 +9073,7 @@ Path: 18-Industry-UseCases/cox-communications-qa.md
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications
@@ -9843,7 +9845,7 @@ Path: 18-Industry-UseCases/customers-canva.md
 
 # Canva empowers employees across teams with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -9947,7 +9949,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Intercom Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/intercom
+Source: https://www.claude.com/customers/intercom
 Path: 18-Industry-UseCases/customers-intercom.md
 
 # Intercom provides customer service tech that delivers up to 86% resolution rates with Claude
@@ -10045,7 +10047,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_intercom)
 
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -10067,7 +10069,7 @@ Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-s
 
 ## Sourcegraph Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/sourcegraph
+Source: https://www.anthropic.com/customers/sourcegraph
 Path: 18-Industry-UseCases/customers-sourcegraph.md
 
 # Sourcegraph enhances the intelligence and speed of their AI-powered coding assistant with Claude
@@ -10137,7 +10139,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_sourcegraph)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -10159,7 +10161,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Customer stories | Claude by Anthropic
 
-Source: https://www.claude.com/customers
+Source: https://www.anthropic.com/customers
 Path: 18-Industry-UseCases/customers.md
 
 # Customer stories
@@ -10234,9 +10236,9 @@ on
 
 Claude
 
-[Contact sales](https://www.claude.com/contact-sales)
+[Contact sales](https://www.anthropic.com/contact-sales)
 
-[Read customer story T-Mobile](t-mobile.md)
+[Read customer story T-Mobile](https://www.anthropic.com/customers/t-mobile)
 
 ## Browse more customer stories
 
@@ -10427,7 +10429,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -11172,7 +11174,7 @@ Path: 18-Industry-UseCases/deepgram.md
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -11565,7 +11567,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Descript Claude Platform (API) case study | Claude by Anthropic
 
-Source: https://www.claude.com/customers/descript
+Source: https://www.anthropic.com/customers/descript
 Path: 18-Industry-UseCases/descript.md
 
 # Descript brings creative taste to agentic video editing with Claude
@@ -11616,7 +11618,7 @@ Claude Platform
 
 Use the Claude API to create new user experiences, products, and ways to work with the most advanced AI models on the market.
 
-[Read more](https://www.claude.com/platform/api)
+[Read more](https://www.anthropic.com/platform/api)
 
 ## The solution
 
@@ -11667,7 +11669,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_descript)
 
-Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -13005,24 +13007,21 @@ Help your teams tackle their hardest problems on Claude’s frontier models, wit
 
 [Get Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_solutions_enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
-- [](#engineering)
+- 
 
-  Engineering10,000 lines of code migrated in 4 days
-- [](#business-teams)
+  10,000 linesof code migrated in 4 days
 
-  Business teamsOn track to redirect 70,000+ labor hours a year
-- [](#cybersecurity)
+- 
 
-  CybersecuritySecurity threats resolved 97% faster
-- [](#life-sciences)
+  18x fasterAPI migration, done in 13 days
 
-  Life sciencesAbout 5 minutes to answer a real-world evidence question, down from up to 2 months
-- [](#financial-services)
+- 
 
-  Financial servicesCall-center handling time down about 30%
-- [](#technology-companies)
+  20x more filesprocessed monthly since Opus 4.5
 
-  Technology companies1 million custom agent executions in 7 weeks of early access
+- 
+
+  2x speedof shipping new T‑Life features
 
 ## Leading companies use Claude
 
@@ -14661,7 +14660,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Financial services | Claude by Anthropic
 
-Source: https://www.claude.com/solutions/financial-services
+Source: https://www.claude.com/solutions/finance
 Path: 18-Industry-UseCases/finance.md
 
 # Claude for financial services
@@ -16806,7 +16805,7 @@ For most other government agencies like State and Local handling PHI or PII, Ant
 You can learn more here:
 
 - BAA details: [Business Associate Agreements (BAA) for Commercial Customers](https://privacy.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers)
-- HIPAA-ready plans: [HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)
+- HIPAA-ready plans: [HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)
 - Certifications overview (HIPAA, SOC 2, ISO 27001, ISO 42001): [What Certifications has Anthropic obtained?](https://privacy.claude.com/en/articles/10015870-what-certifications-has-anthropic-obtained)
 
 ### What is Claude’s FedRAMP authorization level?
@@ -19251,7 +19250,7 @@ Path: 18-Industry-UseCases/impel.md
 
 # How Impel is building an agent for every job with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Automotive
@@ -19686,7 +19685,7 @@ Path: 18-Industry-UseCases/irc.md
 
 # The International Rescue Committee turns fragmented health data into faster decisions with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit
@@ -21230,7 +21229,7 @@ Path: 18-Industry-UseCases/league-qa.md
 
 # How League went all in on Claude in a regulated industry
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Healthcare
@@ -25013,7 +25012,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -25137,7 +25136,7 @@ Our Innovation Catalyst platform is another effort taking shape, weaving AI for 
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -25353,7 +25352,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -25477,7 +25476,7 @@ Next comes moving CARM from testing into a real rollout, taking the shared proje
 
 ## Developers
 
-- [Developer docs](../01-Getting-Started/overview.md)
+- [Developer docs](../02-Claude-Code-CLI/code-home.md)
 - [Developer blog](https://claude.dev)
 - [Community](https://www.claude.com/community)
 - [Console](../04-API-Reference/Other/home.md)
@@ -26860,7 +26859,7 @@ Path: 18-Industry-UseCases/nbim.md
 
 # NBIM accelerates sovereign wealth management with enterprise-wide AI transformation
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -27894,7 +27893,7 @@ Need help with your rollout? [Contact sales](https://www.claude.com/contact-sale
 
 ## Notion Claude Managed Agents case study | Claude by Anthropic
 
-Source: https://www.anthropic.com/customers/notion
+Source: https://www.claude.com/customers/notion
 Path: 18-Industry-UseCases/notion.md
 
 # Notion builds agent orchestration where teams and Claude collaborate on real work
@@ -28003,7 +28002,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 [Get the Enterprise plan](https://claude.ai/create/enterprise?src=dotcom_customers_notion)
 
-Need help with your rollout? [Contact sales](https://www.anthropic.com/contact-sales)
+Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
 [Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
@@ -30821,7 +30820,7 @@ Path: 18-Industry-UseCases/prosper-global-qa.md
 
 # Prosper Global on what AI makes possible in humanitarian work
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -33980,7 +33979,7 @@ Path: 18-Industry-UseCases/satispay.md
 
 # How Satispay’s engineers write 75% of their code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services
@@ -36556,7 +36555,7 @@ Path: 18-Industry-UseCases/sourcegraph-claude-for-work.md
 
 # Sourcegraph streamlines product and community insights with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -38643,7 +38642,7 @@ Path: 18-Industry-UseCases/syracuse.md
 
 # How Syracuse University deployed Claude to every student, faculty member, and staff
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 EducationBeneficial Deployments
@@ -38960,7 +38959,7 @@ Path: 18-Industry-UseCases/tahoe-lead-removal-project.md
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments
@@ -40522,7 +40521,7 @@ Path: 18-Industry-UseCases/tribe-ai.md
 
 # A conversation with Jaclyn Rice Nelson and Pooja Brown about scaling Tribe AI on Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software
@@ -44602,7 +44601,7 @@ Path: 18-Industry-UseCases/zapier.md
 
 # Zapier builds an AI-first remote culture with Claude Enterprise
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software

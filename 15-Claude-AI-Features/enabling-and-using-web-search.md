@@ -2,7 +2,7 @@
 title: "Enable and use web search | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10684626-enabling-and-using-web-search"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:29:12Z"
+fetched_at: "2026-12-23T06:26:35Z"
 tags: ["claude-ai", "search"]
 ---
 

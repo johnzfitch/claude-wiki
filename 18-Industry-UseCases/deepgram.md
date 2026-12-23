@@ -2,13 +2,13 @@
 title: "Deepgram Claude case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/deepgram"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:36Z"
+fetched_at: "2026-12-23T06:27:58Z"
 tags: ["agents", "case-studies", "enterprise"]
 ---
 
 # Deepgram ships 4–10x more durable code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software

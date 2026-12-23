@@ -2,21 +2,16 @@
 title: "Prompting Claude Haiku 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-16T06:21:13Z"
+fetched_at: "2026-12-23T06:25:42Z"
 tags: ["agents", "prompting", "search"]
 ---
 
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Haiku 5.5](../20-Models/models-haiku-5-5-overview.md)
+
 # Prompting Claude Haiku 5.5
 
-Copy page
-
-
-
 Prompting patterns specific to Claude Haiku 5.5: effort, search, JSON output with your own tools, early stopping, coding verification, mid-turn user messages, system prompt adherence in chatbots, reasoning in user-facing text, and refusals.
-
-Copy page
-
-
 
 This guide covers the prompting patterns specific to Claude Haiku 5.5. For the model’s API changes, see [What’s new in Claude Haiku 5.5](../20-Models/models-haiku-5-5-whats-new-haiku-5-5.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 
@@ -45,14 +40,15 @@ Several sections on this page suggest text to add to your system prompt. Add it 
 - `low` is the cheapest and fastest level. Use it for chat, short tool tasks, and simple, high-volume requests. In long agent prompts, the model is more likely to skip a search, stop early, or skip a check at this level.
 - `medium` is the default. Start here for most work, including agentic coding.
 - `high` suits knowledge work, longer agent tasks, and strict instruction following.
-- `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.5 and compare performance, cost, and speed.
+- `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.6 and compare performance, cost, and speed.
 
-Thinking works as follows:
+As you tune effort, follow these tips:
 
-- Thinking is on by default and counts toward `max_tokens`, which can go up to 128,000. A `max_tokens` value sized for Claude Haiku 4.5 requests that ran without thinking can cut the reply off, so leave room for thinking.
-- To get less thinking, lower the effort level. In Anthropic’s testing, telling the model in the prompt to answer directly didn’t stop it from thinking. You can also turn thinking off with `thinking: {"type": "disabled"}`. This works at `low`, `medium`, and `high` only. At `xhigh` and `max`, the request returns a 400 error.
-- At `xhigh` effort in multi-turn chats, the model sometimes writes its whole answer in its thinking and ends the turn with no visible text. If you see this behavior, check each response for an empty reply.
-- Changing the top-level `output_config.effort` value between requests invalidates the prompt cache for the conversation’s messages. On [supported platforms](../04-API-Reference/Guides/build-with-claude-effort-per-message.md#feature-availability), you can change the level partway through a conversation with a [per-message effort](../04-API-Reference/Guides/build-with-claude-effort-per-message.md) change, which keeps the cache. A change holds for every later turn until another one replaces it. It needs the `mid-conversation-output-config-2026-07-01` beta header and adaptive thinking, the default thinking mode. With thinking off, a per-message effort change returns a 400 error.
+- **Leave room for thinking.** Thinking is on by default and counts toward `max_tokens`, which can go up to 128,000. A limit sized for Claude Haiku 4.5 requests that ran without thinking can cut the reply off.
+- **Lower the effort level for less thinking.** In Anthropic’s testing, telling the model in the prompt to answer directly didn’t stop it from thinking. At `high` effort or below, you can also turn thinking off with `thinking: {"type": "disabled"}`. At `xhigh` and `max`, that setting returns a 400 error.
+- **Watch for empty replies at `xhigh`.** In multi-turn chats at this level, the model sometimes writes its whole answer in its thinking and ends the turn with no visible text. If you see this behavior, have your code check each response for an empty reply.
+
+Changing the top-level `output_config.effort` value between requests invalidates the prompt cache for the conversation’s messages. On [supported platforms](../04-API-Reference/Guides/build-with-claude-effort-per-message.md#feature-availability), you can change the level partway through a conversation with a [per-message effort](../04-API-Reference/Guides/build-with-claude-effort-per-message.md) change, which keeps the cache. A change holds for every later turn until another one replaces it. It needs adaptive thinking (the default) and the `mid-conversation-output-config-2026-07-01` beta in the [`anthropic-beta` header](../04-API-Reference/Endpoints/beta-headers.md). With thinking off, a per-message effort change returns a 400 error.
 
 ## Accurate search results
 
@@ -151,18 +147,20 @@ Claude Haiku 5.5 sometimes writes reasoning-like text in the reply that users se
 
 ## Safeguard refusals
 
-Claude Haiku 5.5 runs safety classifiers that can decline a request. A declined request returns a response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response):
+Claude Haiku 5.5 runs safety classifiers that can decline a request. A declined request returns a response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md):
 
 - `cyber`: the request could enable cyber harm, such as malware or exploit development. Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity work isn’t allowed. Benign cybersecurity work can also trigger this category. If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
-- `frontier_llm`: the request could help with the development of competing AI models.
-- `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected. If the `bio` classifier blocks your organization’s life sciences work, you can apply to the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md).
+- `frontier_llm`: the request might involve work that could speed up frontier AI development.
+- `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected. If the `bio` classifier blocks your organization’s life sciences work on the Claude API, you can apply to the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md).
 - `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 - `general_harms`: the request falls under another usage-policy area. Benign work can also trigger this category.
 
 Code written for Claude Haiku 4.5 might not handle these refusals.
 
-With or without streaming, a refusal might arrive before any output or after partial output. For what each case returns and whether it’s billed, see [What a refusal looks like](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response) and [How refusals are billed](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed).
+With or without streaming, a refusal might arrive before any output or after partial output. For what each case returns and whether it’s billed, see [Refusal responses](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-responses.md) and [Refusals and fallback pricing](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-pricing.md).
 
-Claude Haiku 5.5 has no [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback). If a request is declined, handle `stop_reason: "refusal"` in your client. Sending the same request to Claude Haiku 5.5 again usually returns another refusal.
+Claude Haiku 5.5 has no [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md). If a request is declined, handle `stop_reason: "refusal"` in your client. Sending the same request to Claude Haiku 5.5 again usually returns another refusal.
 
-Prompts, skills, and tool descriptions that ask Claude Haiku 5.5 to write its thinking or reasoning in the response might be declined with the `reasoning_extraction` category. Change the prompt rather than retry the request: remove those instructions, and see [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) for what to ask for instead. Claude Haiku 5.5 returns empty `thinking` blocks by default, so to read a summary of its reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}`.
+Prompts, skills, and tool descriptions that ask Claude Haiku 5.5 to write its thinking or reasoning in the response might be declined with the `reasoning_extraction` category. Change the prompt rather than retry the request: remove those instructions, and see [Reasoning extraction](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction) for what to ask for instead. Claude Haiku 5.5 returns empty `thinking` blocks by default, so to read a summary of its reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}`.
+
+[PreviousWhat's new in Claude Haiku 5.5](../20-Models/models-haiku-5-5-whats-new-haiku-5-5.md)[NextClaude Haiku 5.5 migration guide](../20-Models/models-haiku-5-5-migration-guide.md)

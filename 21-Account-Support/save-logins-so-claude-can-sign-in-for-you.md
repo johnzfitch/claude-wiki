@@ -2,13 +2,11 @@
 title: "Save logins so Claude can sign in for you | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you"
 category: "21-Account-Support"
-fetched_at: "2026-12-22T06:29:36Z"
+fetched_at: "2026-12-23T06:26:24Z"
 tags: ["account"]
 ---
 
 # Save logins so Claude can sign in for you
-
-Updated today
 
 
 You can save a website login so Claude can sign in for you when it uses its browser. This article explains how saving works, what you can save, and how to remove a login.

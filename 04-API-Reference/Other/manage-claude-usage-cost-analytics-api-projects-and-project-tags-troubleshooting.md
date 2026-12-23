@@ -2,21 +2,16 @@
 title: "Troubleshoot reports by project and project tag - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:43Z"
+fetched_at: "2026-12-23T06:26:29Z"
 tags: ["api"]
 ---
 
+2.  [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
+3.  [Report by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md)
+
 # Troubleshoot reports by project and project tag
 
-Copy page
-
-
-
 Fix errors from requests that group or filter by project or project tag, and find out why rows are null, changed, or don’t add up.
-
-Copy page
-
-
 
 This page lists the Usage and Cost Analytics API’s `400` errors for a [report by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md) and the rows that can look wrong.
 
@@ -47,6 +42,8 @@ Check these causes:
 If neither cause fits, see [Some rows have no project or no tag value](#rows-with-no-project-or-tag-value).
 
 ## Some rows have no project or no tag value
+
+If your report includes chat and session tags, see [A `tags.claude_apps` value is `null`](#claude-apps-value-is-null) instead.
 
 These rows are expected. There are two kinds, and a report that’s grouped by both project and project tag shows them apart.
 
@@ -106,3 +103,22 @@ Check the project’s ID:
 
 - **IDs that start with `chan_`:** Call [Get Project Usage](../Admin/beta-organization-analytics-projects-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return., not Get Chat Project Usage. Its `project_name` is `None` for a private project, a deleted project, or a project with no name. You might not be able to match those IDs to names.
 - **IDs that start with `claude_proj_`:** [Get Chat Project Usage](../Admin/beta-organization-analytics-apps-chat-projects-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. leaves out projects with no chat activity in the range from `starting_date` to `ending_date`. If a project had chat activity outside the range, a wider range can return its name. The range can start as early as January 1, 2026.
+
+## A `tags.claude_apps` value is `null`
+
+If every row has no value, check that the request groups by `tags.claude_apps[<key>]` and that your code reads the value from `claude_apps` with the [tag key as it’s stored](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md#project-tag-keys-and-values). Also check that the tag is [allowed on chats and sessions](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md#before-you-begin).
+
+Rows with no value are expected, even if the tag is required. They hold this usage and cost:
+
+- Usage in a project that had no value for the tag, even if its chat or session had one before moving there
+- Usage in a chat or session that had no value for the tag, which includes every incognito chat
+- Usage from [apps where members can’t set tags](../../15-Claude-AI-Features/track-spend-by-cost-code-with-project-tags.md)
+- Usage that occurred in a project but has no project recorded
+- Some usage in a tagged chat or session, because the app didn’t send the tag with it
+- Part of each claude.ai Research run’s cost, even if the chat has a tag
+
+## A `tags.claude_apps` value starts with `anthropic:unknown`
+
+To find out who to ask for the right value, filter by the text that the row shows and group by `actor` in place of the tag. This text appears when a member’s Claude app sends a value that matches none of the tag’s values.
+
+[PreviousRules and limits for reports by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags-rules-and-limits.md)[NextUsage and Cost API (legacy)](manage-claude-usage-cost-api.md)

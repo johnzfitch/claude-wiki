@@ -839,7 +839,7 @@ const response = await client.beta.messages.create({
 
 ## Browser usage
 
-Call the Claude API from your own back end, not from code that runs in a browser, even for an internal tool. Anyone who can open your webpage can copy a credential from its code, then use it for anything that credential allows (see [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure)).
+Call the Claude API from your own back end, not from code that runs in a browser, even for an internal tool. Anyone who can open your webpage can copy a credential from its code, then use it for anything that credential allows (see [API key best practices](api-key-best-practices-keeping-your-keys-safe-and-secure.md)).
 
 To develop or debug in a browser on your own computer, use a Developer API key [scoped to one workspace](manage-claude-api-keys.md#scope) that holds no production data, and set a short [key expiration](manage-claude-api-keys.md#key-expiration) when you create the key.
 

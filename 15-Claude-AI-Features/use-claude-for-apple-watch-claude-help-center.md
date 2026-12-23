@@ -2,7 +2,7 @@
 title: "Use Claude for Apple Watch | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18637277"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:58Z"
+fetched_at: "2026-12-23T06:27:06Z"
 tags: ["claude-ai"]
 ---
 

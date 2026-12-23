@@ -2,8 +2,8 @@
 title: "Research Working Papers 2026 03 Coding Agents In The Social Sciences Pdf 81D9F3A00F"
 source_url: "https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:30:01Z"
-last_modified: "Tue, 22 Dec 2026 06:21:53 GMT"
+fetched_at: "2026-12-23T06:26:55Z"
+last_modified: "Wed, 23 Dec 2026 06:23:49 GMT"
 tags: ["agents", "news-research", "search"]
 ---
 

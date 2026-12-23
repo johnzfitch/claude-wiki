@@ -2,13 +2,13 @@
 title: "Satispay Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/satispay"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:50Z"
+fetched_at: "2026-12-23T06:28:17Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 
 # How Satispay’s engineers write 75% of their code with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Financial services

@@ -2,7 +2,7 @@
 title: "When should I use web search, extended thinking, and research? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11095361-when-should-i-use-web-search-extended-thinking-and-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:29:12Z"
+fetched_at: "2026-12-23T06:26:36Z"
 tags: ["claude-ai", "search"]
 ---
 

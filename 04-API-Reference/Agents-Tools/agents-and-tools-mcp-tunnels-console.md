@@ -1,26 +1,20 @@
 ---
-title: "Manage tunnels in the Claude Console - Claude Platform Docs"
+title: "Manage MCP tunnels on Claude Platform - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console"
 category: "04-API-Reference/Agents-Tools"
-fetched_at: "2026-12-16T06:21:35Z"
-tags: ["agents", "api"]
+fetched_at: "2026-12-23T06:25:41Z"
+tags: ["agents", "api", "mcp"]
 ---
 
-# Manage tunnels in the Claude Console
+2.  [Claude Platform](agents-and-tools-mcp-tunnels-claude-platform-overview.md)
 
-Copy page
-
-
+# Manage MCP tunnels on Claude Platform
 
 Create tunnels, register CA certificates, retrieve the tunnel token, and attach tunneled MCP servers to agents from the Claude Console.
 
-Copy page
-
-
-
 
 
-MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](agents-and-tools-mcp-tunnels-claude-enterprise-overview.md).
 
 This page covers the Console side of an MCP tunnels deployment: creating a tunnel, registering your CA certificate, retrieving the tunnel token, and attaching the [upstream MCP servers](agents-and-tools-mcp-tunnels-concepts.md#components) to an agent. [Deploy MCP tunnels with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md) and [Deploy MCP tunnels with Docker Compose](agents-and-tools-mcp-tunnels-deploy-compose.md) cover running the [tunnel stack](agents-and-tools-mcp-tunnels-concepts.md#components) inside your network.
 
@@ -141,7 +135,7 @@ Run the tunnel stack on a Kubernetes cluster. Both programmatic-access and manua
 
 ## Use the tunnel in an agent
 
-Once your stack is running, add a tunneled MCP server to an agent when you create a [Claude Managed Agents](../Other/managed-agents-overview.md) session. To call the same servers from the Messages API instead, see [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-overview.md#use-the-tunneled-mcp-servers).
+Once your stack is running, add a tunneled MCP server to an agent when you create a [Claude Managed Agents](../Other/managed-agents-overview.md) session. To call the same servers from the Messages API instead, see [Use the tunneled MCP servers](agents-and-tools-mcp-tunnels-claude-platform-overview.md#use-the-tunneled-mcp-servers).
 
 1.  1
 
@@ -210,3 +204,5 @@ Install on a Kubernetes cluster using the Anthropic Helm chart.
 [Security](agents-and-tools-mcp-tunnels-security.md)
 
 Hardening guidance, credential rotation, and breach response.
+
+[PreviousMCP tunnels quickstart for Claude Platform](agents-and-tools-mcp-tunnels-quickstart.md)[NextDeploy with Helm](agents-and-tools-mcp-tunnels-deploy-helm.md)

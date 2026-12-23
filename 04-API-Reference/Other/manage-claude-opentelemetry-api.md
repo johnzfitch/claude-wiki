@@ -2,37 +2,42 @@
 title: "Set up OpenTelemetry with the Claude API - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/api"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:16Z"
+fetched_at: "2026-12-23T06:25:41Z"
 tags: ["api"]
 ---
 
+2.  [OpenTelemetry](manage-claude-opentelemetry.md)
+
 # Set up OpenTelemetry with the Claude API
-
-Copy page
-
-
 
 Add a destination to send OpenTelemetry traces of your Messages API requests and Managed Agents sessions to your observability platform.
 
-Copy page
+Claude API
 
-
+Collector
 
-API tracing
+Feature of  
+- [OpenTelemetry](manage-claude-opentelemetry.md)
 
-Beta
+Models  
+- All models
 
-- Feature of [OpenTelemetry](manage-claude-opentelemetry.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Data handling](#feature-data-handling) ZDRZDR eligibleHIPAANot HIPAA eligible
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+ZDR  
+- Eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 With OpenTelemetry, the Claude API can emit a span for each model request and each tool use that it runs. You can view these spans in your observability platform without changing your code.
 
@@ -99,7 +104,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguagePython
 
 Python
 
@@ -108,7 +117,7 @@ Python
 ```python
 client = anthropic.Anthropic()
 
-destination = client.beta.organization.telemetry_destinations.create(
+destination = client.organization.telemetry_destinations.create(
     endpoint_url="https://gateway.example.com/otlp",
     headers={"authorization": "Bearer YOUR_OBSERVABILITY_API_KEY"},
     traces={"content_mode": "metadata_only"},
@@ -150,9 +159,9 @@ By default, API spans are in their own traces. Connect them to your application�
 
 The API reads each request’s trace context from the W3C [`traceparent` header](https://www.w3.org/TR/trace-context/). If the sampled flag in the header is off, the API doesn’t emit the request’s span or the spans under it.
 
-With the Anthropic SDK
+With the Anthropic SDKWith the Anthropic SDK
 
-With other clients
+With other clientsWith other clients
 
 With the Anthropic SDK
 
@@ -173,6 +182,8 @@ Java
 PHP
 
 Ruby
+
+Rust
 
 Python
 
@@ -217,6 +228,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -260,6 +273,21 @@ Get observability into your client.
 [See example traces](manage-claude-opentelemetry.md#example-traces-and-how-to-read-them)
 
 Follow a request from your client into the Claude API.
+
+## Migrate from the beta
+
+Requests that send the `anthropic-beta: telemetry-destinations-2026-08-11` header keep working, including those from the SDK and CLI versions released during the beta. Their responses keep the beta’s field names. To migrate, remove the header and use the new names:
+
+| In the beta | Without the header |
+|----|----|
+| `delivery_health.last_error` | `delivery_health.traces.last_error` |
+| `delivery_health.last_success_at` | `delivery_health.traces.last_success_at` |
+| `delivery_health.last_error_at` | `delivery_health.traces.last_error_at` |
+| `id` in the response to a delete request | `telemetry_destination_id` |
+
+If you use the SDK or the CLI, upgrade it and move your calls out of `beta`. In the upgraded versions, the methods under `beta` remain but send no header, so they also return only the new names.
+
+To migrate queries that read a compaction’s model or token usage from [`anthropic.compaction`](../Endpoints/opentelemetry-spans.md#anthropic-compaction) spans, use the [`anthropic.model_request`](../Endpoints/opentelemetry-spans.md#anthropic-model-request) spans under them.
 
 ## Delivery and health
 
@@ -307,10 +335,6 @@ Your organization’s admins can get an email when someone adds a destination or
 | Length of all header names and values together | 16,384 bytes |
 | Length of an endpoint URL | 2,048 characters |
 
-## Zero data retention
-
-Spans have the same ZDR eligibility as the feature that produces them. Claude Managed Agents isn’t ZDR eligible. See [Feature eligibility](manage-claude-api-and-data-retention.md#feature-eligibility).
-
 ## Troubleshooting
 
 | Problem | What to check |
@@ -348,64 +372,51 @@ This works for servers that you connect with the [Messages API’s MCP connector
 
 ## Availability
 
-API tracing
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Availability requirements for API tracing are the same across all supported platforms.
 
 Claude API
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 ### Data handling
 
 [Data handling overview](manage-claude-api-and-data-retention.md#feature-eligibility)
 
-Applicable endpoints
+Endpoints  
+- `/v1/messages`
 
-- `/v1/organizations/telemetry_destinations`
+Zero data retention  
+EligibleRestrictions apply to [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls.
 
-Zero data retentionEligible
+HIPAA  
+Not eligibleHIPAA organizations can export metadata.
 
-Excludes [Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements)
+Claude Managed Agents isn’t eligible for zero data retention.
 
-Beta. Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls.
-
-HIPAANot eligible
-
-HIPAA organizations can export metadata.
+[PreviousGet Anthropic SDK spans](manage-claude-opentelemetry-sdk.md)[NextAPI and data retention](manage-claude-api-and-data-retention.md)

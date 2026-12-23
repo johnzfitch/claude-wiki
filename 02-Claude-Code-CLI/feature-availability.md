@@ -214,7 +214,7 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Compliance API](../04-API-Reference/Admin/compliance.md) | ✗ | ✗ | ✗ | ✗ | ✓ |
 | [Zero Data Retention](zero-data-retention.md) | ✗ | ✗ | ✗ | ✗ | ✓ ^([7](#fn7)) |
 
-⁶ On Enterprise, requires [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
+⁶ On Enterprise, requires [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
 ⁷ Not included in the standard Enterprise plan. Requires separate enablement by Anthropic for qualified accounts. See [Zero Data Retention](zero-data-retention.md). For pricing and the full plan comparison, see [Team plans](../17-Billing-Plans/what-is-the-team-plan.md) and [Enterprise plans](../17-Billing-Plans/what-is-the-enterprise-plan.md).
 
 ### [](#ultra-plan)Ultra plan

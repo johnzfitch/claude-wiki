@@ -2,7 +2,7 @@
 title: "Require proof that algorithmic work was attempted"
 source_url: "https://www-cdn.anthropic.com/daad4360a8bdc707f8b22e3e745796ba27e57fb3.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:28:56Z"
+fetched_at: "2026-12-23T06:27:37Z"
 tags: ["news-research", "testing"]
 ---
 

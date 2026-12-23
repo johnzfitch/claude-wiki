@@ -2,8 +2,7 @@
 title: "Introducing Agent Skills | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/skills"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:30:00Z"
-last_modified: "Tue, 22 Dec 2026 06:18:37 GMT"
+fetched_at: "2026-12-23T06:26:50Z"
 tags: ["agents", "news-research", "skills"]
 ---
 
@@ -132,7 +131,7 @@ Skills extend Claude Code with your team's expertise and workflows. Install skil
 
 We're working toward simplified skill creation workflows and enterprise-wide deployment capabilities, making it easier for organizations to distribute skills across teams.
 
-Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_2746475e70).
+Keep in mind, this feature gives Claude access to execute code. While powerful, it means being mindful about which skills you use—stick to trusted sources to keep your data safe. [Learn more](../02-Claude-Code-CLI/using-skills-in-claude.md#h_2746475e70).
 
 ## Keep exploring
 
@@ -140,6 +139,18 @@ Explore more product news and best practices for teams building with Claude.
 
 [Explore all resources](https://www.anthropic.com/resources)
 
+
+Article Dec 21, 2026
+
+### Claude Opus 5.6 and Claude Sonnet 5.6
+
+More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+
+Claude apps
+
+2 more: Claude Code and Claude PlatformClaude CodeClaude Platform
+
+(opens in new tab)[](https://www.anthropic.com/resources/articles/claude-3d-builds)
 
 Article Dec 21, 2026
 
@@ -180,14 +191,5 @@ Article Dec 16, 2026
 ### Advancing Claude for Microsoft 365
 
 Claude Enterprise
-
-
-Article Dec 15, 2026
-
-### Making Claude Science easier to use and share
-
-Researchers can now use Claude Science alongside their other projects and tools in Claude.
-
-Claude Science
 
 View more

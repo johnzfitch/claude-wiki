@@ -2,8 +2,8 @@
 title: "How Claude Code uses prompt caching - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-caching"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:26:39Z"
-last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
+fetched_at: "2026-12-23T06:26:10Z"
+last_modified: "Wed, 23 Dec 2026 06:11:57 GMT"
 tags: ["agents", "claude-code", "prompting", "subagents"]
 ---
 
@@ -212,7 +212,7 @@ If you leave a long conversation idle while it is on the [one-hour TTL](#which-t
 
 ### [](#accumulating-many-images)Accumulating many images
 
-The API limits how many images and PDFs each request can carry. For the current numbers, see [Request limits](../04-API-Reference/Guides/build-with-claude-vision.md#request-limits) in the API docs. Claude Code also caps the total size of the images and PDFs in a request, so large screenshots reach the limit with fewer images than small ones. When the next request would pass either limit, Claude Code removes a batch of the oldest images and PDFs from what it sends, which leaves room for more before it needs to remove any again. Claude can no longer see the removed images. If Claude needs one of them again, share it again. Removing images changes the messages that held them, so the next request reprocesses the conversation from the earliest of those messages onward. Because Claude Code removes a batch at a time, you see one slower turn per batch rather than one with each new screenshot.
+The API limits how many images and PDFs each request can carry. For the current numbers, see [Request limits](../04-API-Reference/Guides/build-with-claude-vision.md#request-limits) in the API docs. Claude Code also caps the total size of the images and PDFs in a request, so large screenshots reach the limit with fewer images than small ones. When the next request would pass either limit, Claude Code removes a batch of older images and PDFs from what it sends. Claude can no longer see the removed images. If Claude needs one of them, share it again. Removing images changes the messages that held them, so the next request reprocesses the conversation from the earliest of those messages onward. Because Claude Code removes a batch at a time, you see one slower turn per batch rather than one with each new screenshot.
 
 ### [](#upgrading-claude-code)Upgrading Claude Code
 
@@ -283,7 +283,7 @@ Unless you choose a TTL yourself, Claude Code requests the one-hour TTL only on 
 | Main conversation | One hour | Five minutes |
 | Everything else | Five minutes, except the server-controlled helper requests, which get one hour | Five minutes |
 
-Once you go over your plan’s usage limit and Claude Code draws on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
+Once you go over your plan’s usage limit and Claude Code draws on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
 
 ### [](#choose-the-ttl-yourself)Choose the TTL yourself
 

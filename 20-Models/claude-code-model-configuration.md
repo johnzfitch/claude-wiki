@@ -2,13 +2,11 @@
 title: "Claude Code model configuration | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11940350-claude-code-model-configuration"
 category: "20-Models"
-fetched_at: "2026-12-22T06:28:19Z"
+fetched_at: "2026-12-23T06:25:57Z"
 tags: ["claude-code", "desktop", "models"]
 ---
 
 # Claude Code model configuration
-
-Updated today
 
 
 You can choose which Claude model Claude Code uses, and you can switch at any time. This article covers the quickest way to switch models in your terminal and in Claude Desktop.

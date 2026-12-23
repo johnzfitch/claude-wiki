@@ -2,21 +2,13 @@
 title: "Additional resources - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/additional-resources"
 category: "04-API-Reference/About"
-fetched_at: "2026-12-16T06:21:08Z"
+fetched_at: "2026-12-23T06:25:37Z"
 tags: ["api"]
 ---
 
 # Additional resources
 
-Copy page
-
-
-
 Learning resources and documentation formats optimized for AI ingestion.
-
-Copy page
-
-
 
 ## Learning resources
 
@@ -57,3 +49,5 @@ Concise API guide meant for ingestion by Claude.
 [llms.txt](https://platform.claude.com/llms.txt)
 
 LLM-optimized documentation index.
+
+[NextFeatures](../Guides/build-with-claude-overview.md)

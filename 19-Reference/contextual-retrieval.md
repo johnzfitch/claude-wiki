@@ -2,7 +2,7 @@
 title: "Contextual retrieval in AI systems \\ Anthropic"
 source_url: "https://www.anthropic.com/news/contextual-retrieval"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:28:18Z"
+fetched_at: "2026-12-23T06:27:45Z"
 tags: ["news-research", "rag"]
 ---
 
@@ -201,4 +201,4 @@ See [Appendix II](https://assets.anthropic.com/m/1632cded0a125333/original/Conte
 
 ## Acknowledgments
 
-Research and writing by Daniel Ford. Thanks to Orowa Sikder, Gautam Mittal, and Kenneth Lien for critical feedback, Samuel Flamini for implementing the cookbooks, Lauren Polansky for project coordination and Alex Albert, Susan Payne, Stuart Ritchie, and Brad Abrams for shaping this blog post.
+Research and writing by Daniel Ford. Thanks to Orowa Sikder, Gautam Mittal, and Kenneth for critical feedback, Samuel Flamini for implementing the cookbooks, Lauren Polansky for project coordination and Alex Albert, Susan Payne, Stuart Ritchie, and Brad Abrams for shaping this blog post.

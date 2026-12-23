@@ -1,175 +1,129 @@
 ---
-title: "Using Aiera for earnings intelligence and market analysis · Claude Academy"
+title: "Aiera plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12651818-using-aiera-for-earnings-intelligence-and-market-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:40Z"
-tags: ["claude-ai"]
+fetched_at: "2026-12-23T06:26:49Z"
+tags: ["claude-ai", "plugins"]
 ---
 
-# Using Aiera for earnings intelligence and market analysis
+# Aiera
 
-Set up and use Aiera for access to earnings calls, SEC filings, and expert insights for real-time market analysis.
+Live events, filings, company publications, and more
 
-15 minClaude
+[Add to Claude](https://claude.ai/directory/4ef6cb78-9212-4b0e-b067-bb30e4d27a6f)
 
-[Open Claude](https://claude.ai/new)
+(opens in new tab)
 
-The Aiera integration provides Claude with access to earnings calls, SEC filings, company publications, and expert insights for real-time financial intelligence. Additionally, the connector can pull information from Third Bridge events. This article explains how to set up and use Aiera to access corporate event data and analyst commentary for your market analysis.
+- 
 
-The Aiera integration relies upon Claude’s ability to use [remote connectors(opens in new tab)](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md).
+  Developer tier
 
-## What This Integration Provides[](#what-this-integration-provides)
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
 
-### Capabilities[](#capabilities)
+  Verified
+- 
 
-The Aiera integration enables Claude to access comprehensive earnings intelligence and corporate communications in real-time.
+  Categories [Financial services](https://support.claude.com/marketplace/plugins?industry=industry-financial-services), [Events and tickets](https://support.claude.com/marketplace/plugins?topic=topic-events-tickets), [Finances](https://support.claude.com/marketplace/plugins?topic=topic-finances)
+- 
 
-- **Earnings Call Access:** Retrieve full transcripts from earnings calls with searchable content, including management presentations, Q&A sessions, and analyst questions. Access historical calls and monitor upcoming scheduled events across companies and sectors.
-- **SEC Filing Retrieval:** Search and analyze SEC filings including 10-K annual reports, 10-Q quarterly filings, and 8-K material event disclosures. Filter by company, filing type, and date ranges to track regulatory communications.
-- **Company Document Discovery:** Access press releases, investor presentations, and other corporate publications. Search by keywords, categories, and date ranges to monitor company announcements and strategic communications.
-- **Expert Insights Integration:** Leverage Third Bridge expert interview transcripts for qualitative market intelligence and industry perspectives that supplement quantitative earnings data.
-- **Event Calendar Tracking:** Monitor upcoming earnings calls and corporate events across watchlists, market indexes, and sectors. Plan analysis around confirmed and estimated event dates.
-- **Source-Linked Transcripts:** Every insight includes direct links to original source documents and transcripts, providing complete transparency and enabling verification of quoted material.
-- **Flexible Search Parameters:** Query by company ticker, watchlist, market index, sector, or custom search terms. Paginate through large result sets and filter by event type for precise discovery.
+  Made by [Aiera](https://www.aiera.com/)
 
-## How Claude Uses Aiera Data[](#how-claude-uses-aiera-data)
+  (opens in new tab)
+- 
 
-Claude applies Aiera’s intelligence platform to support real-time market analysis and due diligence workflows.
+  Sign-in Required
 
-- **Post-Earnings Analysis:** Immediately following earnings releases, retrieve full call transcripts to analyze management commentary, extract key metrics discussed, and identify forward-looking statements. Compare current quarter commentary to prior periods.
-- **Analyst Question Analysis:** Extract and categorize questions from sell-side analysts during Q&A sessions to understand market concerns, identify emerging themes, and gauge sentiment on specific business drivers.
-- **Management Tone Assessment:** Analyze management language across multiple quarters to detect shifts in confidence levels, strategic priorities, or responses to competitive pressures.
-- **Cross-Company Theme Detection:** Search transcripts across multiple companies for mentions of specific topics like supply chain, pricing power, or regulatory changes to build sector-wide perspectives on emerging trends.
-- **Filing Monitoring:** Track 8-K filings for material events like management changes, acquisitions, or contract wins. Monitor 10-Q/10-K filings for MD&A sections discussing business outlook and risk factors.
-- **Event-Driven Research:** When news breaks or markets move, quickly pull relevant corporate communications to understand company positioning and official statements on developing situations.
+Plugin URL
 
-## Setting Up Aiera Integration[](#setting-up-aiera-integration)
+`https://mcp-pub.aiera.com/`
 
-For technical details of the Aiera integration, see [Aiera’s MCP Server Documentation(opens in new tab)](https://rest.aiera.com/docs/mcp). You need an active Aiera subscription. When asked to sign in, use your existing Aiera dashboard credentials.
+ListedNovember 2025
 
-### For Organization Owners[](#for-organization-owners)
+More info[Documentation (opens in new tab)](https://rest.aiera.com/docs/mcp)[Support (opens in new tab)](https://support.aiera.com/)[Privacy policy (opens in new tab)](https://aiera.com/privacy-policy/)
 
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
-2.  Use the Add button to browse all available connectors, then find **Aiera** and add it for your team.
+Access to Aiera's financial data APIs, including live events, filings, company publications, and much more.
 
-### For Individual Users[](#for-individual-users)
+## Tools
 
-Open [Aiera in the connectors directory(opens in new tab)](https://claude.ai/directory/aiera), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+- get_available_indexes
+- get_index_constituents
+- get_sectors_and_subsectors
+- find_events
+- get_event
+- get_upcoming_events
+- find_equities
+- get_equity_summaries
+- find_filings
+- get_filing
+- get_available_watchlists
+- get_watchlist_constituents
+- find_company_docs
+- get_company_doc
+- get_company_doc_categories
+- get_company_doc_keywords
+- find_third_bridge_events
+- get_third_bridge_event
 
-**Note:** The Aiera connector also includes access to Third Bridge events. See the Third Bridge tools on the [Available MCP Tools(opens in new tab)](https://rest.aiera.com/docs/mcp-tools) page of the Aiera MCP documentation for more information.
+Only use plugins from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won’t change.
 
-## Common Use Cases[](#common-use-cases)
+## Related plugins
 
-### Post-Earnings Deep Dive[](#post-earnings-deep-dive)
+[View all plugins](https://support.claude.com/marketplace/plugins)
 
-Example input prompt:
+### [Google Calendar](https://support.claude.com/marketplace/plugins/google-calendar)
 
-Pull the transcript from Netflix’s most recent earnings call and summarize: (1) revenue and subscriber growth discussed, (2) key themes from management presentation, (3) top analyst questions and concerns, and (4) any forward guidance provided.
+Anthropic verified
 
-
+Manage your schedule and coordinate meetings effortlessly
 
-Open in Claude
 
-**When to use:** Immediately after earnings releases to quickly digest management commentary and market reaction before research reports publish.
+Add Google Calendar in Claude (opens in new tab)
 
-**Typical timeframe:** Most valuable within 24-48 hours of earnings when transcripts are fresh and before consensus views form.
+### [Microsoft 365](https://support.claude.com/marketplace/plugins/microsoft-365)
 
-### Analyst Question Tracking[](#analyst-question-tracking)
+Anthropic verified
 
-Example input prompt:
+Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
 
-What were the main questions analysts asked on the last three Microsoft earnings calls? Identify recurring themes and any new topics of concern that emerged in recent quarters.
 
-
+Add Microsoft 365 in Claude (opens in new tab)
 
-Open in Claude
+### [Small Business](https://support.claude.com/marketplace/plugins/small-business)
 
-**When to use:** Understanding evolving market concerns and identifying which business segments or metrics are drawing increased scrutiny.
+Anthropic verified
 
-**Tip:** Track 2-4 quarters to identify developing themes versus one-time questions.
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
 
-### Management Commentary Search[](#management-commentary-search)
 
-Example input prompt:
+Add Small Business in Claude (opens in new tab)
 
-Search the last four Amazon earnings calls for what management said about capital expenditure plans and AWS infrastructure investments. Has their tone or guidance changed?
+### [Wispr Flow](https://support.claude.com/marketplace/plugins/wispr-flow)
 
-
+Anthropic verified
 
-Open in Claude
+Auto-connect
 
-**When to use:** Tracking specific strategic initiatives or business drivers across time to detect shifts in company priorities or investment thesis.
+Your meetings, notes, and tasks from Wispr Flow — now native context for Claude.
 
-**Works well with:** 3-6 quarters of transcripts to establish patterns and identify inflection points.
 
-### Cross-Company Theme Analysis[](#cross-company-theme-analysis)
+Add Wispr Flow in Claude (opens in new tab)
 
-Example input prompt:
+### [Stripe](https://support.claude.com/marketplace/plugins/stripe-connector)
 
-Search earnings transcripts for S&P 500 companies in the last quarter for mentions of “artificial intelligence” or “AI.” Which sectors are discussing it most and what are they saying about implementation?
+Anthropic verified
 
-
+Payment processing and financial infrastructure tools
 
-Open in Claude
 
-**When to use:** Identifying emerging trends across markets and understanding which industries are most affected by macro themes.
+Add Stripe in Claude (opens in new tab)
 
-**Note:** Combine with sector filters to focus analysis on relevant industry groups.
+### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
 
-### Upcoming Events Planning[](#upcoming-events-planning)
+Anthropic verified
 
-Example input prompt:
+Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
 
-Show me all confirmed earnings calls for companies in the technology sector over the next two weeks. I want to prepare analysis ahead of these events.
 
-
+Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
 
-Open in Claude
-
-**When to use:** Planning research calendar and ensuring coverage of important corporate events for portfolio holdings or coverage universe.
-
-**Key benefit:** Get ahead of events rather than reacting after the fact.
-
-### 8-K Material Event Monitoring[](#8-k-material-event-monitoring)
-
-Example input prompt:
-
-Find all 8-K filings from companies in my watchlist over the past month. Focus on those related to management changes, acquisitions, or material contracts.
-
-
-
-Open in Claude
-
-**When to use:** Monitoring portfolio holdings for material corporate developments between regular reporting periods.
-
-**Why it matters:** 8-Ks often contain market-moving information disclosed outside earnings cycles.
-
-### Expert Insight Supplementation[](#expert-insight-supplementation)
-
-Example input prompt:
-
-Find Third Bridge expert interviews discussing the semiconductor industry from the past month. What are experts saying about demand trends and capacity utilization?
-
-
-
-Open in Claude
-
-**When to use:** Supplementing quantitative company data with qualitative expert perspectives on industry dynamics.
-
-**Works well with:** Combining expert insights with company earnings commentary for comprehensive sector views.
-
-## Tips for Using Aiera[](#tips-for-using-aiera)
-
-- Use specific Bloomberg tickers (NFLX US, AAPL US) for precise company identification
-- Define clear date ranges to focus on relevant time periods
-- Request specific event types (earnings calls vs. conferences) to narrow results
-- Set include_transcripts=false when you only need event metadata to speed up responses
-- Leverage watchlist and index filters for portfolio-specific monitoring
-- Search strategically by combining keywords with date and company filters
-- Consider pagination for large result sets - start with smaller page sizes for testing
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [How Claude Uses Aiera Data](#how-claude-uses-aiera-data)
-- [Setting Up Aiera Integration](#setting-up-aiera-integration)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using Aiera](#tips-for-using-aiera)
+View more

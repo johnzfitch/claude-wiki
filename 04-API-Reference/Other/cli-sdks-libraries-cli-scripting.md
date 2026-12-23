@@ -136,7 +136,7 @@ If `--transform-error` matches nothing, the CLI prints the whole response body.
 
 ## Use the CLI from Claude Code
 
-[Claude Code](../../01-Getting-Started/overview.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
+[Claude Code](../../02-Claude-Code-CLI/code-home.md) can run the `ant` CLI for you. With the CLI [installed and authenticated](cli-sdks-libraries-cli-quickstart.md), you can ask Claude Code to operate on your API resources directly. For example:
 
 - “List my recent agent sessions and summarize which ones errored.”
 - “Upload every PDF in `./reports` to the Files API and print the resulting IDs.”

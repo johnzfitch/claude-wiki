@@ -2,13 +2,13 @@
 title: "The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/irc"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:41Z"
+fetched_at: "2026-12-23T06:28:04Z"
 tags: ["case-studies", "rag"]
 ---
 
 # The International Rescue Committee turns fragmented health data into faster decisions with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Nonprofit

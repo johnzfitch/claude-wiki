@@ -2,7 +2,7 @@
 title: "Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:29:31Z"
+fetched_at: "2026-12-23T06:26:59Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -107,7 +107,7 @@ To turn CAPTCHA attempts on or off:
 
 When it's off, users can still complete the check themselves or dismiss the request.
 
-On Enterprise plans, members on custom roles also need the **CAPTCHAs and other human checks** capability. Learn more in **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
+On Enterprise plans, members on custom roles also need the **CAPTCHAs and other human checks** capability. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 Organizations that have enabled HIPAA can't turn this on. If your organization uses a site allowlist, it can block Claude from trying a check.
 

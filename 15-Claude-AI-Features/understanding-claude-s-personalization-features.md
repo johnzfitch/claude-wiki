@@ -2,7 +2,7 @@
 title: "Use Claude's personalization features | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:32Z"
+fetched_at: "2026-12-23T06:26:33Z"
 tags: ["claude-ai", "skills"]
 ---
 
@@ -55,7 +55,7 @@ Use project instructions when you want to:
 
 Project instructions are particularly useful when you're working on focused tasks or need Claude to maintain consistent context across multiple conversations within the same project.
 
-For detailed information on using projects, see our article on **[creating and managing projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)**.
+For detailed information on using projects, see our article on **[creating and managing projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)**.
 
 ------------------------------------------------------------------------
 

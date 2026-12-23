@@ -2,13 +2,13 @@
 title: "Cox Communications Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/cox-communications-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:35Z"
+fetched_at: "2026-12-23T06:27:57Z"
 tags: ["case-studies", "claude-code", "rag"]
 ---
 
 # Cox Communications on scaling Claude across largest privately-held telecom company in US
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Telecommunications

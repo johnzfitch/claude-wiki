@@ -2,7 +2,7 @@
 title: "Shortcut Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/shortcut"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:30:27Z"
+fetched_at: "2026-12-23T06:27:20Z"
 tags: ["agents", "api", "case-studies", "search"]
 ---
 

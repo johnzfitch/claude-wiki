@@ -2,13 +2,13 @@
 title: "Zapier Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapier"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:56Z"
+fetched_at: "2026-12-23T06:28:25Z"
 tags: ["api", "case-studies", "enterprise"]
 ---
 
 # Zapier builds an AI-first remote culture with Claude Enterprise
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Software

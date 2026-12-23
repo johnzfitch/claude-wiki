@@ -2,9 +2,11 @@
 title: "How we built our multi-agent research system \\ Anthropic"
 source_url: "https://www.anthropic.com/research/multi-agent-research-system"
 category: "19-Reference"
-fetched_at: "2026-10-21T06:30:43Z"
+fetched_at: "2026-12-23T06:26:50Z"
 tags: ["agents", "evaluation", "news-research", "prompting", "search"]
 ---
+
+### 01Benefits of a multi-agent system
 
 # How we built our multi-agent research system
 
@@ -16,23 +18,20 @@ tags: ["agents", "evaluation", "news-research", "prompting", "search"]
 - [06Conclusion](#conclusion)
 - [07Appendix](#appendix)
 
-- Published
+Published  
+Jun 13, 2025
 
-  Jun 13, 2025
+Team  
+[Engineering](https://www.anthropic.com/engineering)
 
-- Team
+Topics  
+- [Agents](https://www.anthropic.com/search?topic=agents)
+- [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
+- [Tool use](https://www.anthropic.com/search?topic=tool-use)
+- [Context engineering](https://www.anthropic.com/search?topic=context-engineering)
+- [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
 
-  [Engineering](https://www.anthropic.com/engineering)
-
-- Topics
-
-  - [Agents](https://www.anthropic.com/search?topic=agents)
-  - [Claude apps](https://www.anthropic.com/search?topic=claude-apps)
-  - [Tool use](https://www.anthropic.com/search?topic=tool-use)
-  - [Context engineering](https://www.anthropic.com/search?topic=context-engineering)
-  - [Benchmarks](https://www.anthropic.com/search?topic=benchmarks)
-
-  See more...
+See more...
 
 Related articles
 
@@ -133,12 +132,12 @@ Below are some additional miscellaneous tips for multi-agent systems.
 
 [Explore courses](https://anthropic.skilljar.com/)
 
-## Authors & Acknowledgments
+## Acknowledgments
 
 ### Contributors
 
-Written by Jeremy Hadfield, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, and Daniel Ford.
+Written by Jeremy Hadfield, Barry Zhang, Kenneth, Florian Scholz, Jeremy Fox, and Daniel Ford.
 
-### Acknowledgements
+### Acknowledgments
 
 This work reflects the collective efforts of several teams across Anthropic who made the Research feature possible. Special thanks go to the Anthropic apps engineering team, whose dedication brought this complex multi-agent system to production. We're also grateful to our early users for their excellent feedback.

@@ -2,21 +2,16 @@
 title: "Web tools for self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/web-tools"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:25Z"
+fetched_at: "2026-12-23T06:25:43Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Web tools for self-hosted Claude Managed Agents
 
-Copy page
-
-
-
 Turn on web search and web fetch for your agents and limit which sites they can read.
-
-Copy page
-
-
 
 
 
@@ -74,6 +69,8 @@ Your server [refuses to save an agent](managed-agents-self-hosted-troubleshootin
 
 - **Domain lists don’t limit search queries:** Each query still goes to the search service.
 - **Web tools run outside your sandboxes:** Your inference provider runs each search and fetch, so a sandbox’s network rules don’t apply to them.
+- **Agents fetch only URLs from certain sources:** A URL must come from a user message, a custom tool result, a search result, or a fetched page. If it appears only in a system prompt, a file, or an MCP tool result, send it in a user message.
+- **Each fetch adds a model request:** Your inference provider bills you for that request.
 
 ## Next steps
 
@@ -82,3 +79,5 @@ Your server [refuses to save an agent](managed-agents-self-hosted-troubleshootin
 [Permission policies](managed-agents-permission-policies.md)
 
 Require approval before an agent searches or fetches.
+
+[PreviousGit access](managed-agents-self-hosted-git-repositories.md)[NextScheduled runs](managed-agents-self-hosted-scheduled-deployments.md)

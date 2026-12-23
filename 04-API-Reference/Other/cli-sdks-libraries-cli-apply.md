@@ -2,21 +2,15 @@
 title: "Manage resources as code with ant apply - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/cli-sdks-libraries/cli/apply"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:21Z"
+fetched_at: "2026-12-23T06:25:44Z"
 tags: ["agents", "api"]
 ---
 
+2.  [CLI](cli-sdks-libraries-cli-quickstart.md)
+
 # Manage resources as code with ant apply
 
-Copy page
-
-
-
 Declare agents, environments, skills, memory stores, deployments, and vaults as files in your repository and keep the API’s resources in sync with them using ant apply.
-
-Copy page
-
-
 
 `ant apply` creates and updates Claude API resources from files: agents, environments, skills, memory stores, deployments, and vaults. They live in your repository and change through the same review as your code. You describe each resource in a file, run `ant apply`, and approve the plan it shows. Then you commit the `claude-lock.json` it writes, so the next run updates the same resources instead of creating new ones.
 
@@ -43,7 +37,7 @@ agents/summarizer.md
 ```python
 ---
 name: Summarizer
-model: claude-opus-5-5
+model: claude-opus-5-6
 ---
 
 You are a helpful assistant that writes concise summaries.
@@ -170,7 +164,7 @@ agents/reviewer.md
 ```python
 ---
 name: Code reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -188,7 +182,7 @@ You review pull requests for correctness, security, and readability.
 ```python
 ---
 name: Engineering lead
-model: claude-opus-5-5
+model: claude-opus-5-6
 multiagent:
   type: multiagent_20261001
   subagents:
@@ -270,7 +264,7 @@ agents/reviewer.md
 ```python
 ---
 name: Code reviewer
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -339,11 +333,13 @@ Without a terminal, `ant apply` prints the plan and stops with `cannot ask for c
 
 - Run `ant apply --yes .` on your default branch after merge, naming the project directory. A bare `ant apply --yes` reconciles only files the lockfile already tracks and skips a newly added one.
 - On pull requests, run `ant apply --dry-run .` to print the plan for reviewers. It’s informational only and exits 0 even when the plan is blocked.
-- Commit the updated `claude-lock.json` at the end of the job, even when the apply step failed partway, because a partial apply still records what it created.
+- Commit the updated `claude-lock.json` to your default branch at the end of the job, even when the apply step failed partway, because a partial apply still records what it created.
 - Run one apply at a time. `ant apply` stops a second run only when the same user runs both on the same machine with the same lockfile.
 - Authenticate with [Workload Identity Federation](manage-claude-workload-identity-federation.md) rather than a stored API key, as an identity that reaches the organization and workspace recorded in `claude-lock.json`. `ant apply` refuses credentials that resolve to any other organization or workspace.
 
-This GitHub Actions workflow does all of that except the pull request plan. It applies on every push to `main`:
+If a run’s lockfile never reaches your default branch, the next run creates the new resources again, scheduled deployments included. If the first run also updated a resource, the next run refuses to apply instead. This happens on GitHub if your rules block direct pushes to that branch. To let the workflow push, [add a GitHub App to your ruleset’s bypass list](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset) and set `token` in the workflow’s `actions/checkout` step to the app’s [installation token](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/making-authenticated-api-requests-with-a-github-app-in-a-github-actions-workflow).
+
+This GitHub Actions workflow does everything on the list except the pull request plan. It applies on every push to `main`:
 
 .github/workflows/ant-apply.yml
 
@@ -375,7 +371,7 @@ jobs:
           ref: main # the tip of main, so a queued run has the previous run's lockfile commit
       - name: Install the ant CLI
         run: |
-          VERSION=2.20.0
+          VERSION=2.24.0
           curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_linux_amd64.tar.gz" \
             | sudo tar -xz -C /usr/local/bin ant
       - name: Fetch GitHub OIDC token
@@ -431,3 +427,5 @@ Deployment fields, run history, and pausing
 [CLI scripting and automation](cli-sdks-libraries-cli-scripting.md)
 
 Scripting patterns and use from Claude Code
+
+[PreviousScripting and automation](cli-sdks-libraries-cli-scripting.md)[NextConnect to a Managed Agents session](cli-sdks-libraries-cli-sessions-connect.md)

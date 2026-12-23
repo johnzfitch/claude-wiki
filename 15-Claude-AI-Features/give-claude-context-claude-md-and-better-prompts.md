@@ -2,7 +2,7 @@
 title: "Give Claude context: CLAUDE.md and better prompts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:51Z"
+fetched_at: "2026-12-23T06:26:55Z"
 tags: ["claude-ai", "claude-code", "prompting"]
 ---
 

@@ -2,11 +2,13 @@
 title: "Use voice mode | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:34Z"
+fetched_at: "2026-12-23T06:25:58Z"
 tags: ["claude-ai"]
 ---
 
 # Use voice mode
+
+Updated today
 
 
 Voice mode allows you to have complete spoken conversations with Claude. Instead of typing a prompt and reading a written response, you can speak to Claude and listen to its responses, making it easier to use when your hands are busy but your mind isn't.
@@ -99,7 +101,7 @@ Until you choose a language, voice mode may start in your device's language. Cha
 
 After a voice conversation in some languages, we may ask you how it went.
 
-To talk in person with someone who speaks another language, you can use live translation on your phone. Learn more about **[live translation](use-live-translation-claude-help-center.md)**.
+To talk in person with someone who speaks another language, you can use live translation on your phone. Learn more about **[live translation](https://support.claude.com/en/articles/19080023)**.
 
 ## Choose a model
 
@@ -241,17 +243,19 @@ Yes. See **[Choose a language](#h_b4c1c10304)** in this article for the full lis
 
 In the new Claude experience, voice mode works in any conversation, including ones where Claude is working on a task. In Claude Cowork, dictation is available but voice mode isn't.
 
-In Claude Code, you can talk to Claude in a voice call. Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web and in Claude Desktop.
+In Claude Code, you can talk to Claude in a voice call. Voice calls are in beta on Pro, Max, Ultra, and Team plans, on the web, in Claude Desktop, and on Claude Mobile (iOS and Android).
 
 To start a voice call:
 
-1.  Open a Claude Code session in Claude Desktop or at **[claude.ai/code](https://claude.ai/code)**.
+1.  Open a Claude Code session in Claude Desktop or at **[claude.ai/code](https://claude.ai/code)**. On Claude Mobile, open a **[cloud session](https://support.claude.com/en/articles/12618689)**.
 
-2.  Click "Talk to Claude" in the prompt box.
+2.  Click "Talk to Claude" in the prompt box. On Claude Mobile, tap the voice mode icon (sound wave symbol).
 
 3.  Start talking. Claude answers out loud and passes your requests to the session. Permission prompts and plan approvals still appear on screen for you to answer.
 
-4.  To hang up, click "End call."
+4.  To hang up, click "End call." On Claude Mobile, tap the X.
+
+If you don't see the voice mode icon in a cloud session on Claude Mobile, update the app.
 
 Learn more about **[voice calls in Claude Code](../16-Mobile-Desktop/desktop.md#talk-to-claude-in-a-voice-call)**.
 

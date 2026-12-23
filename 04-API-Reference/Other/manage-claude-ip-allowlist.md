@@ -2,21 +2,13 @@
 title: "IP allowlisting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/ip-allowlist"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:15Z"
+fetched_at: "2026-12-23T06:26:28Z"
 tags: ["api", "enterprise"]
 ---
 
 # IP allowlisting
 
-Copy page
-
-
-
 Secure your organization by limiting access to specific IP addresses that you trust.
-
-Copy page
-
-
 
 IP allowlisting protects your organization by only allowing [covered requests](#where-the-allowlist-applies) to come from specific IP ranges. This means that if an API key is leaked, it is much harder for an attacker to use the key. This can prevent data leaks and reduce the likelihood of being charged for abusive use.
 
@@ -51,7 +43,7 @@ A Claude Enterprise organization has its own IP allowlist, which only allows acc
 Users outside the list lose access to your organization in:
 
 - Claude in a browser, the desktop apps, and the mobile apps
-- [Claude Code](../../01-Getting-Started/overview.md), when users sign in with their Claude account
+- [Claude Code](../../02-Claude-Code-CLI/code-home.md), when users sign in with their Claude account
 - Claude in Chrome, the [Office add-ins](https://claude.com/docs/office-agents/overview), [Cowork](https://claude.com/docs/cowork/overview), and Remote Tools
 
 This includes connectors and artifacts in these apps, except artifacts that a user shared outside the organization. For Claude Science, see [Identity and access in the Claude Science admin controls](https://claude.com/docs/claude-science/admin-controls#identity-and-access).
@@ -123,3 +115,5 @@ In a Claude Enterprise organization, admins can’t change the list, so “admin
 2.  **Ask another admin or owner:** An admin or owner on a listed network can add your address.
 3.  **Fix the list from where you are:** If you are an admin or owner and the checkbox under [Keep a way back in](#avoid-locking-yourself-out) is selected, you can still reach the settings page. Open the Claude Console or Claude in a browser and click **Open IP allowlist**, or go to the [Security](playground.md) page ([Organization and access](https://claude.ai/admin-settings/organization#ip-allowlist) in claude.ai). Click **Add it** to add your current address, or turn off the allowlist, and then click **Save** and confirm. Access can take up to 15 minutes to return.
 4.  **Contact Anthropic:** If no admin or owner can reach the page, ask [Anthropic support](https://support.claude.com) to turn off the allowlist.
+
+[PreviousCompliance API FAQ](manage-claude-compliance-faq.md)[NextIP allowlist API](manage-claude-ip-allowlist-api.md)

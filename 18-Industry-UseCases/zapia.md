@@ -2,7 +2,7 @@
 title: "Zapia Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/zapia"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:30:34Z"
+fetched_at: "2026-12-23T06:27:26Z"
 tags: ["api", "case-studies"]
 ---
 

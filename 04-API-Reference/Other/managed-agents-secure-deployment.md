@@ -2,37 +2,42 @@
 title: "Secure your Managed Agents deployment - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:23Z"
+fetched_at: "2026-12-23T06:26:18Z"
 tags: ["agents", "api", "search", "security"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+
 # Secure your Managed Agents deployment
-
-Copy page
-
-
 
 The settings that limit what your agents can reach and do, and that protect your Claude API credentials, most important first.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 This guide lists the settings that limit what an agent on Claude Managed Agents can reach and do, and the settings that protect your Claude API credentials. The most important come first. Each section links to the page that covers the setting in full.
 
@@ -58,8 +63,6 @@ On Amazon Bedrock, some of these settings are not available or have other defaul
 If you use Claude Models on Google Cloud (Anthropic managed), read [Access through Google Cloud IAM](#access-through-google-cloud-iam) before you rely on workspaces to limit access.
 
 The [Claude API skill](../Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `managed-agents-secure` command that checks an agent, its environments, and its vaults against this guide:
-
-Let Claude Code check your agent against this guide
 
 /claude-api managed-agents-secure
 
@@ -149,6 +152,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguageCLI
 
 CLI
 
@@ -339,6 +346,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguageCLI
+
 CLI
 
 
@@ -356,7 +367,7 @@ agent.md
 ```python
 ---
 name: Support Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     default_config:
@@ -530,3 +541,5 @@ Credential types, injection locations, and rotation.
 [Session budgets](managed-agents-budgets.md)
 
 Caps, resuming at a budget, and budgets on deployments.
+
+[PreviousSelf-hosted Claude Managed Agents troubleshooting](managed-agents-self-hosted-troubleshooting.md)[NextReview and monitor sessions](managed-agents-secure-deployment-monitoring.md)

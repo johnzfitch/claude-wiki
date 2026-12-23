@@ -2,8 +2,8 @@
 title: "Error reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/errors"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:54Z"
-last_modified: "Tue, 22 Dec 2026 06:21:07 GMT"
+fetched_at: "2026-12-23T06:25:31Z"
+last_modified: "Wed, 23 Dec 2026 06:09:33 GMT"
 tags: ["authentication", "claude-code"]
 ---
 
@@ -467,7 +467,7 @@ The following table lists error messages and the section or step for each.
 | `Failed to authenticate: OAuth token revoked` | [Authentication](#oauth-token-revoked-or-expired) |
 | `Your account does not have access to Claude. Please login again or contact your administrator.` | [Authentication](#oauth-token-revoked-or-expired) |
 | `API Error: 401 Invalid authentication credentials` | [Authentication](#api-error-401-invalid-authentication-credentials) |
-| `Login expired · Please run /login` | [Authentication](#login-expired) |
+| `Login expired · Please run /login` / `Login expired · Sign in again to continue` | [Authentication](#login-expired) |
 | `Authentication error · This may be a temporary network issue` in a cloud session | Send your message again. |
 | `login required — run /login` in agent view | If a message listed in this table follows it, use that row. Otherwise run `/login`. |
 | `Warning: this sign-in` | [Check when a stored login ends](authentication.md#check-when-a-stored-login-ends) |
@@ -575,6 +575,7 @@ The following table lists error messages and the section or step for each.
 | `Prompt is too long · automatic compaction failed:` | [Request errors](#prompt-is-too-long) |
 | `Prompt is too long · this conversation is a single exchange` / `A single-exchange conversation cannot be compacted` | [Request errors](#prompt-is-too-long) |
 | `Prompt is too long · the provider said:` | [Request errors](#prompt-is-too-long) |
+| `Prompt is too long · compacted` / `Compacted, but the messages alone are still` / `Compacted, but nothing more can be compacted` | [Request errors](#prompt-is-too-long) |
 | `Context limit reached · /compact or /clear to continue` | [Request errors](#prompt-is-too-long) |
 | `Context limit reached · /clear to continue` | [Request errors](#prompt-is-too-long) |
 | `Could not compact` | Run the command the message names. If it names none, fix any error it shows, then run `/compact`. |
@@ -771,6 +772,7 @@ The following table lists error messages and the section or step for each.
 | `No conversation found with session ID: <session-id>` | [Command-line errors](#no-conversation-found-with-the-session-id) |
 | `This conversation is also open in` followed by `can't see each other's work` | [Branch a session](sessions.md#branch-a-session) |
 | `The original session is still open and keeps its goal` | [Keep Claude working toward a goal](goal.md) |
+| `Every session you can continue here is archived` | [Archive a session](sessions.md#archive-a-session) |
 | `Windows reported an error (EBADF) when Claude Code read this session's transcript file` | [Command-line errors](#windows-reported-an-error-ebadf) |
 | `Failed to resolve base branch "HEAD"` / `Failed to resolve HEAD in <folder>` | [Run parallel sessions with worktrees](common-workflows.md#run-parallel-sessions-with-worktrees) |
 | `points to a bare repository` | [Manage worktrees manually](worktrees.md#manage-worktrees-manually) |
@@ -1079,6 +1081,7 @@ The following table lists error messages and the section or step for each.
 | `hook needs quotes around a path with a space` | [Configuration warnings](#hook-needs-quotes-around-a-path-with-a-space) |
 | `Instruction file not loaded` | [Configuration warnings](#instruction-file-not-loaded) |
 | `~/.claude/CLAUDE.md and ~/.claude/rules no longer load here because CLAUDE_CONFIG_DIR is set` / `~/.claude/CLAUDE.md no longer loads` | Add `@~/.claude/CLAUDE.md` to the `CLAUDE.md` file in your [`CLAUDE_CONFIG_DIR`](env-vars.md#variables) directory, and make that directory’s `rules` folder a symlink to `~/.claude/rules` to keep your rules. |
+| `CLAUDE_CONFIG_DIR needs a full path` | [Set variables in settings files](env-vars.md#in-settings-files) |
 | `Not loaded: rename <path>, then restart — its name uses "<name>", a name reserved for the skills synced from your claude.ai account` | [Configuration warnings](#a-skill-command-or-workflow-wasnt-loaded-because-its-name-is-reserved) |
 | `N skill or command names refused: run with --debug to see which ([names]), rename, then restart` | [Configuration warnings](#skill-or-command-name-refused) |
 | `Ignoring N permissions.allow entries from ... this workspace has not been trusted` | [Configuration warnings](#workspace-has-not-been-trusted) |
@@ -1132,6 +1135,7 @@ The following table lists error messages and the section or step for each.
 | `headersHelper not run — this workspace has no persisted trust` | [Configuration warnings](#headershelper-not-run) |
 | `Invalid permission rule "..." was skipped: Malformed Tool(content) rule` | [Configuration warnings](#malformed-tool-content-rule) |
 | `matches no tool · check for typos` / `matches no known tool — check for typos` | [Configuration warnings](#matches-no-tool) |
+| `Parentheses in an MCP rule work only in deny and ask rules on one tool` | [Match a parameter on an MCP tool](permissions.md#match-a-parameter-on-an-mcp-tool) |
 | `lets <tool> run without asking only in the working directories` / `adds nothing to <tool>'s default` | [Allow a file tool outside the working directories](permissions.md#allow-a-file-tool-outside-the-working-directories) |
 | `The parentheses need a parameter and a value` / `reads <letter> as a parameter name, not a drive` | Follow the fix in the message. |
 | `... is not matched by file permission checks` | [Configuration warnings](#is-not-matched-by-file-permission-checks) |
@@ -1514,7 +1518,7 @@ Claude Code blocks further requests until the reset time shown in the message. T
 - In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. To turn automatic continue off, uncheck the checkbox, and also [turn it off in the CLI](interactive-mode.md#turn-automatic-continue-off).
 - For the Opus or Sonnet limit, run `/model` and switch to a model outside that family to keep working. Each model has its own prompt cache, so the next request re-reads the whole conversation with no cache hits; see [Switching models](prompt-caching.md#switching-models)
 - Run `/usage` to see your plan limits and when they reset
-- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) for how this is billed.
+- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) for how this is billed.
 - To upgrade your plan for higher base limits, see [claude.com/pricing](../17-Billing-Plans/pricing.md)
 
 Before a window runs out, Claude Code can warn you that you’ve used most of it, with a message such as `You've used 85% of your session limit · resets 3:45pm`. To watch your remaining allowance, add the `rate_limits` fields to a [custom status line](statusline.md#rate-limit-usage), or in the Desktop app click the [usage ring](../16-Mobile-Desktop/desktop.md#check-usage).
@@ -1583,7 +1587,7 @@ The trailing sentence names where to check service health and varies by provider
 
 ### [](#youve-hit-your-monthly-spend-limit)You’ve hit your monthly spend limit
 
-Your plan’s included usage can’t cover this request, and the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
+Your plan’s included usage can’t cover this request, and the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
 
 ```python
 You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message
@@ -1654,7 +1658,7 @@ If a failure such as a dropped connection comes with no reason from the server, 
 
 - If the message includes a reason, choose a limit that satisfies it, such as a lower amount
 - If the message shows only the generic form, retry; the failure may be transient
-- If the change keeps failing, make it from your [claude.ai billing settings](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) in the browser instead
+- If the change keeps failing, make it from your [claude.ai billing settings](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) in the browser instead
 
 ## [](#authentication-errors)Authentication errors
 
@@ -2003,13 +2007,13 @@ Claude Code tried to renew your saved claude.ai login and the OAuth service reje
 Login expired · Please run /login
 ```
 
-In [non-interactive mode](headless.md) (`-p`) and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), the message reads as follows, and the structured error code is `authentication_failed`:
+You might see `Login expired · Sign in again to continue` instead. In [non-interactive mode](headless.md) (`-p`) and the [Agent SDK](../05-Agent-SDK/agent-sdk-overview.md), the message reads as follows, and the structured error code is `authentication_failed`:
 
 ```python
 Failed to authenticate: OAuth session expired and could not be refreshed
 ```
 
-If the login reached its time limit, both messages say `reached its time limit` instead on Claude Code v2.1.318 or later. For a `Login expired` message that ends with `or re-authenticate your Anthropic profile`, see [Anthropic profile login expired](#anthropic-profile-login-expired). When the renewal fails because the account itself is suspended, Claude Code shows [Your account is on hold](#your-account-is-on-hold) instead. **What to do:**
+If the login reached its time limit, the `/login` and non-interactive messages say `reached its time limit` instead on Claude Code v2.1.318 or later. For a `Login expired` message that ends with `or re-authenticate your Anthropic profile`, see [Anthropic profile login expired](#anthropic-profile-login-expired). When the renewal fails because the account itself is suspended, Claude Code shows [Your account is on hold](#your-account-is-on-hold) instead. **What to do:**
 
 - Run `/login` to sign in again.
 - If you sign in with your claude.ai account in another Claude Code window, see [Not logged in](#not-logged-in) for when this session starts using that login on its own.
@@ -2992,7 +2996,7 @@ The API refused the request as one the model can’t process. The message is the
 API Error: 400 Request rejected as unprocessable by the model (too many or oversized images, or unsupported parameters)
 ```
 
-Claude Code can remove the oldest images and documents from a refused request and send it again. Before v2.1.290, Claude Code didn’t remove images on this refusal, so a long session that accumulated hundreds of them could fail with this error on every turn. **What to do:**
+Claude Code v2.1.290 or later can remove older images and documents from a refused request and send it again. On earlier versions, a session with hundreds of images could fail with this error on every turn. **What to do:**
 
 - If the message keeps appearing in a conversation with images or documents, remove them yourself. Press Esc twice to step back past the turns that added them, or run `/clear` to start fresh.
 
@@ -4921,7 +4925,7 @@ A tool call to an HTTP [MCP server](../06-MCP-Tools/General/mcp.md) or a [claude
 MCP server "<name>" connection closed before the tool call was answered. The tool may have run: check whether it did before running it again.
 ```
 
-Repeating the call could repeat the tool’s action, such as creating a second issue. Claude Code therefore repeats the call on its own, once, when the server marks the tool as safe to repeat. **What to do:**
+Repeating the call could repeat the tool’s action, such as creating a second issue. **What to do:**
 
 - Check in the service the tool acts on whether the action happened, for example whether the issue or record it was meant to create is there
 - If the action happened, don’t run the tool again. Claude received this message in place of the tool’s result, so tell Claude the outcome.

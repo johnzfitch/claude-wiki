@@ -2,21 +2,17 @@
 title: "Restore a database backup - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:45Z"
+fetched_at: "2026-12-23T06:25:50Z"
 tags: ["api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+4.  [Upgrade](managed-agents-self-hosted-upgrade.md)
+
 # Restore a database backup
 
-Copy page
-
-
-
 Replace the database of a self-hosted Claude Managed Agents deployment with a backup and start the release that the backup came from.
-
-Copy page
-
-
 
 
 
@@ -30,11 +26,13 @@ You can also restore without changing releases. In that case, “old” and “n
 
 
 
-A restore returns your deployment to the moment that the backup started:
+A restore discards everything that clients have written since the backup started.
 
-- You lose everything that clients have written since then.
-- Sessions created since then lose their `/workspace` files unless you copy them out.
-- Turns that were unfinished run again, so their tool calls can repeat.
+A restore affects your agents’ work in these ways:
+
+- **Workspace files:** Sessions created since the backup lose their `/workspace` files unless you [copy the files](#copy-files).
+- **Files API outputs:** Those written after the backup are lost, so [download the outputs that you need](managed-agents-self-hosted-files.md#download-outputs) while the new release is still running.
+- **Unfinished turns:** They run again, so their tool calls can repeat.
 
 A restore also lifts later agent pauses, including those from risk detection. Unless you’re sure that no agent was paused and no sandbox was force-stopped since the backup, follow [Keep a pause through a database restore](managed-agents-self-hosted-keep-a-pause-through-a-database-restore.md). That page sends you back here for the restore steps.
 
@@ -45,6 +43,7 @@ If you use workload authorization grants, a restore can remove their credentials
 To restore a backup, you need the following:
 
 - **The backup and its backup key:** You created both when you [backed up the database](managed-agents-self-hosted-upgrade.md#back-up-the-database). In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.agekey` with their paths.
+- **`age`:** The commands that load the backup decrypt it with the [`age` encryption tool](https://age-encryption.org). Use version 1.4.0 or later.
 - **The old release’s archive and settings:** If you haven’t already, [prepare the old release’s files](managed-agents-self-hosted-roll-back.md#prepare-the-old-files) and [turn off idle cleanup](managed-agents-self-hosted-roll-back.md#turn-off-idle-cleanup).
 - **Disk space for two databases:** Your current database stays until you delete it.
 - **A database administrator login, if you deploy on Kubernetes:** You use it to create, rename, and delete databases.
@@ -55,9 +54,9 @@ Stop your clients and any workers that you started yourself. Then, load the back
 
 Any PostgreSQL role can connect to a new database and read its live session text. If your current database restricts `CONNECT` or has default privileges, repeat those settings right after you create the second one.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -80,7 +79,7 @@ Kubernetes
 
     
 
-A successful load prints nothing. If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
+If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
 
 Docker Compose
 
@@ -116,11 +115,13 @@ Until you swap the databases, you can return to the new release. Run `docker com
 
 Give the restored database your current database’s name so that your connection settings keep working. The current database stays on disk with `_upgraded` added to its name.
 
+KubernetesKubernetes
+
+Docker ComposeDocker Compose
+
 Kubernetes
 
-Docker Compose
-
-Kubernetes
+If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
 
 Set `$server` to the name of your server’s Deployment:
 
@@ -194,9 +195,9 @@ The restored database holds the secrets that you had when you took the backup, a
 
 The database also holds the key that signs workers’ tokens. If you’ve replaced that key since the backup, delete the restored one so that your server creates a new key when it starts:
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -219,15 +220,55 @@ echo "DELETE FROM store_config WHERE key = 'worker_token_key';" \
 
 
 
+## Stop schedules and workflows
+
+A backup taken on 0.20.0 or later can hold work that restarts as soon as a server does. If your backup is from an earlier release, skip this step.
+
+### Pause scheduled deployments
+
+[Scheduled deployments](managed-agents-self-hosted-scheduled-deployments.md) run on the schedules in the backup, even if someone archived, paused, or edited them later. To prevent that, pause them all:
+
+KubernetesKubernetes
+
+Docker ComposeDocker Compose
+
+Kubernetes
+
+Connect to `<database>` as `<role>` and run this statement:
+
+```python
+UPDATE deployments SET paused = TRUE, next_run_at = NULL
+  WHERE archived_at IS NULL AND NOT paused RETURNING id;
+```
+
+
+
+Docker Compose
+
+Run this command in the old Compose directory:
+
+```python
+docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+    -c "UPDATE deployments SET paused = TRUE, next_run_at = NULL WHERE archived_at IS NULL AND NOT paused RETURNING id"'
+```
+
+
+
+Save the output, which lists the IDs that you paused.
+
+### End workflow runs
+
+Your server resumes every [dynamic workflow](managed-agents-self-hosted-dynamic-workflows.md) run that was open when you took the backup, so a run can repeat its actions. End any run that must not continue. The [documentation in the new archive](managed-agents-self-hosted.md#where-to-start) shows how to list and end runs with `cma-server sched` while no server is running.
+
 ## Start the old server
 
 If you’ve rotated the encryption key since the backup, your server needs both keys in its Secret or `.env`. Set `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` to the newest key and `CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING` to the key that your server had when you took the backup.
 
 Start the server without its sandboxes so that you can correct the restored records first. If the old release is earlier than 0.16.0, use its [earlier service and command names](managed-agents-self-hosted-upgrade-special-cases.md#object-names) from here on.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -259,9 +300,9 @@ Your agents, environments, vault credentials, and sessions are back as they were
 
 To bring them up to date, first connect to your server:
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -316,9 +357,9 @@ Then, correct the records in the second terminal:
 
 Save the `/workspace` files that you want to keep to a `.tar` file for each session. In a restore, the sessions at risk are those created since the backup. In a redeploy of 0.16.x or earlier, they’re all those that ran after the upgrade, whenever they were created.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -361,7 +402,7 @@ Kubernetes
 
 Docker Compose
 
-1.  List the sessions’ volumes. Each name has the form `<project>-ws-<session-id>`.
+1.  List the sessions’ volumes. Each `/workspace` volume is named `<project>-ws-<session-id>`.
 
     ``` shiki
     docker volume ls --filter label=cma-server.workspace=true
@@ -396,9 +437,9 @@ This step permanently deletes the `/workspace` files of sessions created since t
 
 Start any workers that you stopped. Then, start the sandboxes:
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -427,12 +468,14 @@ Test the deployment and return it to service:
 1.  [Start a session](managed-agents-self-hosted-call-the-api.md#start-a-session) and ask the agent to run a command.
 2.  If the command runs, start your clients again. Otherwise, keep them stopped and [troubleshoot your deployment](managed-agents-self-hosted-troubleshooting.md).
 3.  Check when it’s safe to [turn idle cleanup back on](managed-agents-self-hosted-roll-back.md#turn-idle-cleanup-back-on).
+4.  If you paused scheduled deployments, ask their creators to unpause the ones that they still want.
+5.  If the restored deployment uses the Files API, list the files whose contents are gone. Run `cma-server files audit` as the [documentation in the new archive](managed-agents-self-hosted.md#where-to-start) shows.
 
 The `_upgraded` database still holds what clients wrote between the backup and the restore. Deleting it is permanent, so wait until you’re sure that you don’t need those records.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -460,13 +503,13 @@ To check a backup before you depend on it, load it into a second database and th
 
 
 
-Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your model and MCP servers.
+Don’t start a server on the second database. It would run the backup’s unfinished turns again and call your inference provider and MCP servers. If you use the [Files API](managed-agents-self-hosted-files.md), it could also delete your stored files.
 
 In the commands, replace `cma_server-<old-version>.dump.age` and `cma-backup.agekey` with the paths of your backup and its backup key.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -489,7 +532,7 @@ Kubernetes
 
     
 
-A successful load prints nothing. If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
+If you get an error, fix its cause, run `DROP DATABASE <database>_restored;`, and repeat steps 2 and 3.
 
 When you’re done, delete the second database as the database administrator:
 
@@ -531,3 +574,5 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "
 [Upgrade self-hosted Claude Managed Agents](managed-agents-self-hosted-upgrade.md)
 
 Upgrade again after you’ve fixed the problem.
+
+[PreviousRoll back](managed-agents-self-hosted-roll-back.md)[NextPause an agent](managed-agents-self-hosted-pause-an-agent.md)

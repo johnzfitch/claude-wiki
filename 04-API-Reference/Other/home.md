@@ -308,7 +308,7 @@ Keep the account and billing you already have.
   Interactive courses to master Claude
 
 - 
-  ### [Claude Code(opens in new tab)](../../01-Getting-Started/overview.md)
+  ### [Claude Code(opens in new tab)](../../02-Claude-Code-CLI/code-home.md)
 
   An agentic coding assistant
 

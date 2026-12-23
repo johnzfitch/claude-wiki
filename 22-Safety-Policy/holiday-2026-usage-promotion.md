@@ -2,13 +2,11 @@
 title: "Holiday 2026 usage promotion | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-22T06:29:37Z"
+fetched_at: "2026-12-23T06:27:08Z"
 tags: ["claude-code", "safety"]
 ---
 
 # Holiday 2026 usage promotion
-
-Updated today
 
 
 From December 21, 2026 at 11am PT to January 3, 2027 at 4pm PT, your usage goes twice as far on Pro, Max, Ultra, Team and seat-based Enterprise plans. It's a limited-time thank-you. The 2x applies by itself. Plans that started before December 21 at 10am PT also get one limit reset to use.

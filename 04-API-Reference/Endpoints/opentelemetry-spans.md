@@ -2,37 +2,28 @@
 title: "OpenTelemetry span reference - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/opentelemetry/spans"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-16T06:21:16Z"
+fetched_at: "2026-12-23T06:26:23Z"
 tags: ["api"]
 ---
 
 # OpenTelemetry span reference
 
-Copy page
-
-
-
 The OpenTelemetry spans and span attributes that the Claude API and the Anthropic SDK emit.
 
-Copy page
+Feature  
+- [OpenTelemetry](../Other/manage-claude-opentelemetry.md)
 
-
+Models  
+- All models
 
-[OpenTelemetry](../Other/manage-claude-opentelemetry.md)
+APIs  
+- Messages API
+- Managed Agents
 
-Beta
+Platforms  
+- All platforms
 
-- [Models](../Other/manage-claude-opentelemetry.md#feature-availability) 
-  - All models
-- [APIs](../Other/manage-claude-opentelemetry.md#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](../Other/manage-claude-opentelemetry.md#feature-availability) 
-  - All platforms
-
-
-
-OpenTelemetry export is in beta. It’s provided under your agreement with Anthropic, including the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Span names and attributes can change during the beta.
+[Availability details](../Other/manage-claude-opentelemetry.md#feature-availability)[Details](../Other/manage-claude-opentelemetry.md#feature-availability)
 
 To get spans, see [Set up OpenTelemetry with the Anthropic SDK](../Other/manage-claude-opentelemetry-sdk.md) and [Set up OpenTelemetry with the Claude API](../Other/manage-claude-opentelemetry-api.md).
 
@@ -95,7 +86,7 @@ The spans that have the following attributes say so in their sections. The value
 
 For a Messages API request, the token counts can differ between the API spans and the SDK span:
 
-- **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](../Guides/build-with-claude-refusals-and-fallback.md#how-refusals-are-billed) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
+- **API spans:** The token counts can include tokens that aren’t billed. For example, a [refusal before any output](../Guides/build-with-claude-refusals-and-fallback-pricing.md) isn’t billed in some categories, but its span still has its tokens. The counts are kept even when the application cancels the request.
 - **SDK span:** The token counts are the ones that the response reports. For a failed or canceled request, they can be lower than on the API span, or absent.
 
 ## Spans
@@ -373,3 +364,5 @@ A span covers its whole request, retries included, and has each attribute of the
 Every SDK span for a request, including [`anthropic.messages.create`](#anthropic-messages-create), [`anthropic.messages.count_tokens`](#anthropic-messages-count-tokens), and [`anthropic.messages.batches.<method>`](#anthropic-messages-batches-method), has the following attributes:
 
 [TABLE]
+
+[PreviousDelete Code Artifact](https://platform.claude.com/docs/en/api/http/compliance/apps/code/artifacts/delete)[NextRate limits](rate-limits.md)

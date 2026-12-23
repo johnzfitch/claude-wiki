@@ -2,7 +2,7 @@
 title: "Manage your active sessions | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13124001-managing-your-active-sessions"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:41Z"
+fetched_at: "2026-12-23T06:26:48Z"
 tags: ["claude-ai"]
 ---
 

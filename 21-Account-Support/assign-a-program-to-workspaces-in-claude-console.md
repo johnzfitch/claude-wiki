@@ -2,11 +2,13 @@
 title: "Assign a program to workspaces in Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:38Z"
+fetched_at: "2026-12-23T06:27:02Z"
 tags: ["account"]
 ---
 
 # Assign a program to workspaces in Claude Console
+
+Updated today
 
 
 This article explains how to apply grants and enable programs for the Anthropic Console and API.
@@ -29,7 +31,7 @@ Follow these steps:
 
 1.  **[Sign in to the Console](../04-API-Reference/Other/platform-claude-com-playground.md)** as an organization Admin.
 
-2.  Go to **[Organization settings \> Programs](https://platform.claude.com/settings/programs)**. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
+2.  Go to the **[Programs](https://platform.claude.com/settings/programs)** page. If you don't see your program or grant there, go to the **[Grants](https://platform.claude.com/settings/grants)** page instead.
 
 3.  Select the card for your program or grant to open its page. The **Workspaces** table lists your workspaces.
 

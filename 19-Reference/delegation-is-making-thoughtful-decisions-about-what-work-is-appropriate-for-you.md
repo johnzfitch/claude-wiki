@@ -2,7 +2,7 @@
 title: "Delegation is making thoughtful decisions about what work is appropriate for you"
 source_url: "https://www-cdn.anthropic.com/470922b2df5bc274a529eb542295192488db49d0.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:28:07Z"
+fetched_at: "2026-12-23T06:27:27Z"
 tags: ["news-research"]
 ---
 

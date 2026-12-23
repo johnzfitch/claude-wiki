@@ -2,7 +2,8 @@
 title: "Advolve Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/advolve"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:28:20Z"
+fetched_at: "2026-12-23T06:27:36Z"
+last_modified: "Wed, 23 Dec 2026 06:18:59 GMT"
 tags: ["api", "case-studies", "enterprise", "git"]
 ---
 

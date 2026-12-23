@@ -2,60 +2,58 @@
 title: "Set up OpenTelemetry with the Anthropic SDK - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/opentelemetry/sdk"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:21Z"
+fetched_at: "2026-12-23T06:26:16Z"
 tags: ["agents", "api", "sdk"]
 ---
 
+2.  [OpenTelemetry](manage-claude-opentelemetry.md)
+
 # Set up OpenTelemetry with the Anthropic SDK
-
-Copy page
-
-
 
 Trace the Anthropic SDK’s requests and tool uses, and send the spans to your observability platform.
 
-Copy page
+Your app
 
-
+Collector
 
-SDK tracing
+Feature of  
+- [OpenTelemetry](manage-claude-opentelemetry.md)
 
-Beta
+Models  
+- All models
 
-- Feature of [OpenTelemetry](manage-claude-opentelemetry.md)
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents
-- [Cloud platforms](#feature-availability) 
-  - All platforms
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 With OpenTelemetry, the Anthropic SDK can emit a span for each request that it sends and each tool use that the [tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) runs. You can view these spans in your observability platform, nested in your own traces.
 
 The SDK emits spans in your application. Your application’s OpenTelemetry exporter sends them to your observability platform.
 
-
-
-During the beta, the SDK options and the span schema can change in ways that break your code, your queries, or your dashboards. For example, a new version of the SDK can rename a span, an attribute, an option, or an environment variable. Pin the SDK version in your dependencies to choose when you adopt the changes.
-
 ## 1. Install the SDK
 
 Install or upgrade to the latest version of the Anthropic SDK:
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
+
+RustRust
 
 Python
 
@@ -93,6 +91,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -111,7 +111,7 @@ trace.set_tracer_provider(provider)
 client = Anthropic()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -122,7 +122,7 @@ The console shows one [`anthropic.messages.create`](../Endpoints/opentelemetry-s
 
 ## 3. Send spans to your observability platform
 
-Replace the console exporter with an OTLP exporter that points to your observability platform. For the setup in your language, see the OpenTelemetry docs on [Python exporters](https://opentelemetry.io/docs/languages/python/exporters/), [TypeScript exporters](https://opentelemetry.io/docs/languages/js/exporters/), [.NET exporters](https://opentelemetry.io/docs/languages/dotnet/exporters/), [Go exporters](https://opentelemetry.io/docs/languages/go/exporters/), [Java SDK configuration](https://opentelemetry.io/docs/languages/java/configuration/), [PHP exporters](https://opentelemetry.io/docs/languages/php/exporters/), or [Ruby exporters](https://opentelemetry.io/docs/languages/ruby/exporters/).
+Replace the console exporter with an OTLP exporter that points to your observability platform. For the setup in your language, see the OpenTelemetry docs on [Python exporters](https://opentelemetry.io/docs/languages/python/exporters/), [TypeScript exporters](https://opentelemetry.io/docs/languages/js/exporters/), [.NET exporters](https://opentelemetry.io/docs/languages/dotnet/exporters/), [Go exporters](https://opentelemetry.io/docs/languages/go/exporters/), [Java SDK configuration](https://opentelemetry.io/docs/languages/java/configuration/), [PHP exporters](https://opentelemetry.io/docs/languages/php/exporters/), [Ruby exporters](https://opentelemetry.io/docs/languages/ruby/exporters/), or [Rust exporters](https://opentelemetry.io/docs/languages/rust/exporters/).
 
 ## 4. Configure the SDK
 
@@ -150,6 +150,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -169,7 +171,7 @@ quiet_client = Anthropic(open_telemetry=False)
 message = client.with_options(
     open_telemetry={**client.open_telemetry, "conversation_id": "conv_42"}
 ).messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -224,6 +226,8 @@ PHP
 
 Ruby
 
+Rust
+
 Python
 
 
@@ -256,6 +260,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -268,7 +276,7 @@ client = Anthropic()
 token = context.attach(baggage.set_baggage("user.id", "4f2a"))
 try:
     message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         messages=[{"role": "user", "content": "Hello, Claude"}],
     )
@@ -291,88 +299,66 @@ finally:
 
 ## Availability
 
-SDK tracing
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Amazon Bedrock (bedrock-runtime)
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
-Status  
-Beta
-
 APIs  
-- Messages API
-- Managed Agents
+- Messages API
+- Managed Agents
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
-Status  
-Beta
-
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousOpenTelemetry](manage-claude-opentelemetry.md)[NextGet Claude API spans](manage-claude-opentelemetry-api.md)

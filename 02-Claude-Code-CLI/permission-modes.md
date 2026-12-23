@@ -2,8 +2,8 @@
 title: "Choose a permission mode - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/permission-modes"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:32Z"
-last_modified: "Tue, 22 Dec 2026 06:11:23 GMT"
+fetched_at: "2026-12-23T06:25:57Z"
+last_modified: "Wed, 23 Dec 2026 06:11:17 GMT"
 tags: ["claude-code", "prompting"]
 ---
 
@@ -35,6 +35,7 @@ Back to top
   - [Check which model the classifier used](#classifier-model-check)
   - [What the classifier blocks by default](#what-the-classifier-blocks-by-default)
   - [Reads outside the working directories](#first-read-outside-the-working-directories)
+  - [Have Claude ask before using a connector tool](#connector-tools-set-to-needs-approval)
   - [Boundaries you state in conversation](#boundaries-you-state-in-conversation)
   - [Approvals you state in conversation](#approvals-you-state-in-conversation)
   - [When auto mode falls back](#when-auto-mode-falls-back)
@@ -533,6 +534,10 @@ With the [sandbox](sandboxing.md) on, Claude can name the hosts a sandboxed comm
 ### [](#first-read-outside-the-working-directories)Reads outside the working directories
 
 In auto mode, Claude reads files outside your [working directories](permissions.md#working-directories) without a prompt by default, apart from files on [network paths](permissions.md#network-paths). To make Claude’s file tools refuse reads outside your working directories, set [`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissions-blockreadsoutsideworkingdirectories) to `true`.
+
+### [](#connector-tools-set-to-needs-approval)Have Claude ask before using a connector tool
+
+In auto mode, Claude can use a [connector](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai) tool without asking, even if you set it to **Needs approval**. To have Claude ask first in [cloud sessions](claude-code-on-the-web.md) you start, set the tool to **Always ask** in your [connector settings](https://claude.ai/customize/connectors), if available.
 
 ### [](#boundaries-you-state-in-conversation)Boundaries you state in conversation
 

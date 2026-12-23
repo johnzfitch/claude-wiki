@@ -26,7 +26,7 @@ You can let a member attest on the page without letting that member turn the pag
 
 You set up custom roles on the [Roles settings](https://claude.ai/admin-settings/roles) page under **Organization settings** in claude.ai and assign them to groups there. If custom roles there have a **Security posture** row on their **Admin permissions** tab, that row can give a custom role access to the page. A custom role gives access to the page only to a member whose role type on the Members page is **Custom**. To a member with another role type, such as **User** or **Admin**, custom roles give no access to the page.
 
-The **Security posture** row is not available in organizations on a [HIPAA-ready Enterprise plan](../../17-Billing-Plans/hipaa-ready-enterprise-plans.md).
+The **Security posture** row is not available in organizations on a [HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans).
 
 These names come from the **Admin permissions** tab:
 

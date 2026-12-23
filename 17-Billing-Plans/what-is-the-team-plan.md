@@ -2,11 +2,13 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:29:41Z"
+fetched_at: "2026-12-23T06:26:29Z"
 tags: ["billing"]
 ---
 
 # What is the Team plan?
+
+Updated today
 
 
 The Team plan is a paid plan for our Claude chat experience built for ambitious teams. It is currently available in certain **[supported locations](../15-Claude-AI-Features/where-can-i-access-claude.md)**.
@@ -41,7 +43,7 @@ Users with Standard seats on the Team plan can access the following:
 
   - Search across Slack, Microsoft 365, and custom connectors
 
-  - For more details, see **[Use enterprise search](../13-Enterprise-Admin/use-enterprise-search-claude-help-center.md)**
+  - For more details, see **[Use enterprise search](https://support.claude.com/en/articles/12489464)**
 
 - **Connectors for your workplace tools:** Connect Claude to Google Drive, Gmail, Google Calendar, GitHub, Microsoft 365, and Slack to search and retrieve context from your existing documents, emails, calendars, and team communications—without manual uploads.
 
@@ -77,17 +79,11 @@ Refer to this article for more information about Premium seats: **[Purchase and 
 
 Team plans require a minimum of two members. Pricing varies by seat type and billing interval:
 
-**Standard seats**
+- **Standard seats:** \$25 per member per month, billed monthly
 
-- \$25 per member per month, billed monthly
+- **Premium seats:** \$125 per member per month, billed monthly
 
-- \$20 per member per month, billed annually
-
-**Premium seats**
-
-- \$125 per member per month, billed monthly
-
-- \$100 per member per month, billed annually
+Monthly prices are subject to change at Anthropic's discretion. Annual billing is also available, currently \$20 per member per month for standard seats and \$100 per member per month for premium seats. Annual prices are also subject to change.
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
 
@@ -109,11 +105,11 @@ Usage limits differ between Standard and Premium seats in the following ways:
 
 **Premium seats:** Team plan Premium seats include 6.25x the Pro plan's per-session usage allowance and have a weekly usage limit that applies across all models.
 
-**Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](https://support.claude.com/en/articles/17007452)**.
+**Note:** If you have a limit reset, you can use it to reset your five-hour session limit or weekly usage limits back to full. Learn more **[about limit resets](../15-Claude-AI-Features/what-is-a-limit-reset-claude-help-center.md)**.
 
 ### Do usage limits apply across the team or to individual members?
 
-Usage limits on Team plans are per-member, rather than applied to the team as a whole.
+Each member of a Team plan has their own usage limits. Some Team plans also have shared daily and weekly limits on the whole team's total usage.
 
   
 This means:
@@ -125,6 +121,8 @@ This means:
 - Other team members can continue to use the service even if one member has reached their seat's included limit.
 
 - Usage limits can't be transferred or shared between team members. Each seat is for one named individual. Learn more about **[who can use a seat](https://support.claude.com/en/articles/12004354-purchase-and-manage-seats-on-team-plans#h_b8a7d07129)**.
+
+If your team reaches a shared limit, you'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets, even if you have usage left on your own limits.
 
 ### How do I increase my Team plan usage limits?
 

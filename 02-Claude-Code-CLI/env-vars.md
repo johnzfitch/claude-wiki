@@ -2,8 +2,8 @@
 title: "Environment variables - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/env-vars"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:26:35Z"
-last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
+fetched_at: "2026-12-23T06:26:07Z"
+last_modified: "Wed, 23 Dec 2026 06:13:23 GMT"
 tags: ["claude-code"]
 ---
 
@@ -526,7 +526,7 @@ Each variable’s row also states its own rule.
 | `DO_NOT_TRACK` | Set to `1` to opt out of telemetry, with the same effect as `DISABLE_TELEMETRY`, including on [feature-flag fetching](#features-that-need-feature-flag-fetching). Claude Code reads this variable as a standard boolean, so `0` leaves telemetry on, and honors it as the cross-tool convention recognized by many developer CLIs |
 | `ENABLE_BETA_TRACING_DETAILED` | Set to `1`, and set `BETA_TRACING_ENDPOINT` to your OTLP/HTTP collector endpoint, to turn on [detailed beta tracing](../13-Enterprise-Admin/monitoring-usage.md#traces-beta), which adds content-bearing span attributes and the `claude_code.hook` span. Interactive CLI sessions also require your organization to be allowlisted for the beta. Both variables are ignored in [project and local settings](settings-reference.md#variables-claude-code-ignores-in-env) |
 | `ENABLE_CLAUDEAI_MCP_SERVERS` | Set to `false` to stop Claude Code from fetching [claude.ai MCP servers](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai). Enabled by default for logged-in users. To turn them off from a settings file, use the [`disableClaudeAiConnectors`](settings-reference.md#disableclaudeaiconnectors) setting instead |
-| `ENABLE_PROMPT_CACHING_1H` | Set to `1` to request a 1-hour [prompt cache TTL](prompt-caching.md#cache-lifetime) instead of the default 5 minutes. Intended for API key, [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md), and [Claude Platform on AWS](claude-platform-on-aws.md) users. For subscription users within included usage, Claude Code requests the 1-hour TTL automatically on the [main conversation](prompt-caching.md#which-ttl-each-request-gets). Subscription users drawing on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) can set it to keep the 1-hour TTL. 1-hour cache writes are billed at a higher rate. To choose the TTL separately for the main conversation and for requests outside it, use `CLAUDE_CODE_PROMPT_CACHE_TTL` and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`, which take precedence over this variable |
+| `ENABLE_PROMPT_CACHING_1H` | Set to `1` to request a 1-hour [prompt cache TTL](prompt-caching.md#cache-lifetime) instead of the default 5 minutes. Intended for API key, [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md), and [Claude Platform on AWS](claude-platform-on-aws.md) users. For subscription users within included usage, Claude Code requests the 1-hour TTL automatically on the [main conversation](prompt-caching.md#which-ttl-each-request-gets). Subscription users drawing on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) can set it to keep the 1-hour TTL. 1-hour cache writes are billed at a higher rate. To choose the TTL separately for the main conversation and for requests outside it, use `CLAUDE_CODE_PROMPT_CACHE_TTL` and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`, which take precedence over this variable |
 | `ENABLE_PROMPT_CACHING_1H_BEDROCK` | Deprecated. Use `ENABLE_PROMPT_CACHING_1H` instead. Has no effect on [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions, even when the gateway routes to Amazon Bedrock |
 | `ENABLE_TOOL_SEARCH` | Controls [MCP tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search). Unset or `true` defers MCP tools, except in the [cases that keep tool search off](../06-MCP-Tools/General/mcp.md#configure-tool-search). `auto` turns tool search on once definitions reach 10% of the context window. `auto:N` sets a custom threshold, such as `auto:5` for 5%. `false` loads all tools upfront. If a gateway rejects tool search, see [Tool search through an LLM gateway](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) |
 | `FORCE_AUTOUPDATE_PLUGINS` | Set to `1` to force plugin auto-updates even when the main auto-updater is disabled via `DISABLE_AUTOUPDATER` |
@@ -643,6 +643,7 @@ With fetching off, you can’t:
 - Run [`/access`](commands.md)
 - Run [`/project` or `/tags`](commands.md)
 - Run [`/notifications`](commands.md) or turn on previews with [`showNotificationPreviews`](settings-reference.md#shownotificationpreviews)
+- [Archive a session](sessions.md#archive-a-session) from the session picker
 - Automatically sync the [skills](../08-Plugins-Skills/skills.md#where-synced-skills-load) and [plugins](../08-Plugins-Skills/plugins-loading.md#synced-plugins) enabled for your claude.ai account into your terminal sessions. If you turned fetching off with only `DISABLE_TELEMETRY` or `DO_NOT_TRACK`, you can still sync on v2.1.341 or later. Check the other sync requirements for [skills](../08-Plugins-Skills/skills.md#where-synced-skills-load) and [plugins](../08-Plugins-Skills/plugins-loading.md#sign-in-requirements-for-terminal-sync)
 - [Save an auto-compact window for cloud sessions](model-config.md#save-a-window-for-cloud-sessions) from the terminal or VS Code
 - Turn on the [You should know mod](interactive-mode.md#you-should-know-suggestions)

@@ -2,7 +2,7 @@
 title: "Get started with Smart Reports MCP | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp"
 category: "06-MCP-Tools/General"
-fetched_at: "2026-12-20T06:23:48Z"
+fetched_at: "2026-12-23T06:26:24Z"
 tags: ["mcp"]
 ---
 

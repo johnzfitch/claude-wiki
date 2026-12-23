@@ -2,7 +2,7 @@
 title: "Review your organization's security posture with the security center | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18246629-review-your-organization-s-security-posture-with-the-security-center"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-20T06:23:25Z"
+fetched_at: "2026-12-23T06:26:19Z"
 tags: ["safety", "security"]
 ---
 
@@ -53,6 +53,6 @@ The setting is managed outside Claude's admin settings, for example in your devi
 
 ### Who can see the security center?
 
-Owners and the Primary Owner can open it, as can users whose custom role includes Security posture access through **[role-based access control (RBAC)](https://support.claude.com/en/articles/13930452)**. Some organizations, including HIPAA-ready ones, can't give Security posture access through custom roles.
+Owners and the Primary Owner can open it, as can users whose custom role includes Security posture access through **[role-based access control (RBAC)](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**. Some organizations, including HIPAA-ready ones, can't give Security posture access through custom roles.
 
 **Important:** Security center is guidance, not a guarantee. Its checks compare your settings with Anthropic's recommended configuration, and neither the page nor its PDF report is a security certification. Results Claude checks automatically are labeled separately from controls confirmed manually.

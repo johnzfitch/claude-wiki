@@ -381,7 +381,7 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every [supporte
 
 Use task budgets through the Messages API with a [supported model](#feature-availability) and the `task-budgets-2026-03-13` [beta header](../Endpoints/beta-headers.md).
 
-Task budgets aren’t available in [Claude Code](../../01-Getting-Started/overview.md), [Cowork](https://claude.com/docs/cowork/overview), or [Claude Managed Agents](../Other/managed-agents-overview.md). To cap spend in Managed Agents, use [session budgets](../Other/managed-agents-budgets.md).
+Task budgets aren’t available in [Claude Code](../../02-Claude-Code-CLI/code-home.md), [Cowork](https://claude.com/docs/cowork/overview), or [Claude Managed Agents](../Other/managed-agents-overview.md). To cap spend in Managed Agents, use [session budgets](../Other/managed-agents-budgets.md).
 
 ## Next steps
 

@@ -129,7 +129,7 @@ Quick write is designed not to read password fields, clipboard entries a passwor
 
 Hold a little longer without pressing other keys. Check that **Dictate anywhere** is on, the key isn't set to **Off**, Claude has microphone access, and you're online.
 
-If you don't see Quick write in Settings, check your plan, update Claude Desktop, or ask whether your computer is managed. Learn more about **[controlling quick write on managed computers](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md#h_4097e36d61)**.
+If you don't see Quick write in Settings, check your plan, update Claude Desktop, or ask whether your computer is managed. Learn more about **[controlling quick write on managed computers](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_4097e36d61)**.
 
 ### How is quick write different from quick entry?
 

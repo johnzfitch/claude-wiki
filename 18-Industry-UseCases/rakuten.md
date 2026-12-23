@@ -2,7 +2,8 @@
 title: "Rakuten Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/rakuten"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:28:38Z"
+fetched_at: "2026-12-23T06:28:00Z"
+last_modified: "Wed, 23 Dec 2026 06:21:50 GMT"
 tags: ["case-studies", "claude-code", "enterprise"]
 ---
 

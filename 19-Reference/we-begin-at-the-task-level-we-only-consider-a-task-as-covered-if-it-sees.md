@@ -2,7 +2,7 @@
 title: "We begin at the task level. We only consider a task as covered if it sees…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:28:17Z"
+fetched_at: "2026-12-23T06:27:43Z"
 tags: ["news-research"]
 ---
 

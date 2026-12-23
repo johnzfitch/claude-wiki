@@ -2,13 +2,11 @@
 title: "Why am I being asked to verify my payment method? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11818288-why-am-i-being-asked-to-verify-my-payment-method"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:28:40Z"
+fetched_at: "2026-12-23T06:26:44Z"
 tags: ["billing"]
 ---
 
 # Why am I being asked to verify my payment method?
-
-Updated today
 
 
 The “Verify your payment method” message asks customers in Europe to confirm their card with their bank. It ends on December 31, 2026. If you see it before then, click “Verify now” and follow your bank’s steps.

@@ -2,7 +2,7 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-22T06:28:35Z"
+fetched_at: "2026-12-23T06:26:17Z"
 tags: ["safety"]
 ---
 
@@ -15,7 +15,7 @@ Claude Data turns questions about your company’s data into dashboards, data st
 
 This guide covers connecting your data, creating and refining your work, and sharing it. Claude Data was previously called Claude Dashboards, and dashboards you’ve already made keep working.
 
-Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or zero data retention (ZDR), certified queries stay off until an owner turns them on. Claude Data isn't available to organizations with a hybrid deployment.
+Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), certified queries stay off until an owner turns them on. Claude Data isn't available to organizations with a hybrid deployment.
 
 ## How Claude Data works
 
@@ -41,7 +41,7 @@ Before you create anything, connect the data you want to ask about:
 
 - **Other apps you’ve connected to Claude:** For example, ask for a dashboard of your Salesforce opportunities.
 
-Learn more about **[connecting your apps to Claude](https://support.claude.com/en/articles/11176164)**.
+Learn more about **[connecting your apps to Claude](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
 
 ## Create with Claude Data
 

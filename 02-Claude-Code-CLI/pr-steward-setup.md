@@ -2,8 +2,8 @@
 title: "Set up PR Steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-20T06:22:48Z"
-last_modified: "Sat, 19 Dec 2026 20:20:46 GMT"
+fetched_at: "2026-12-23T06:26:00Z"
+last_modified: "Wed, 23 Dec 2026 06:23:50 GMT"
 tags: ["claude-code"]
 ---
 
@@ -28,6 +28,9 @@ Back to top
 - [Control what PR Steward spends](#control-what-pr-steward-spends)
   - [See what PR Steward spent](#see-what-pr-steward-spent)
   - [Set PR Steward’s spend limits](#set-pr-steward%E2%80%99s-spend-limits)
+- [Skip Code Review on PR Steward’s pushes](#skip-code-review-on-pr-steward%E2%80%99s-pushes)
+  - [Reviews that can still run after PR Steward pushes](#reviews-that-can-still-run-after-pr-steward-pushes)
+  - [Claude Approvals after Code Review skips PR Steward’s push](#claude-approvals-after-code-review-skips-pr-steward%E2%80%99s-push)
 - [Set up PR Steward’s build environment](#set-up-pr-steward%E2%80%99s-build-environment)
   - [Choose the environment PR Steward runs in](#choose-the-environment-pr-steward-runs-in)
   - [Run PR Steward in a self-hosted environment](#run-pr-steward-in-a-self-hosted-environment)
@@ -52,7 +55,7 @@ To set up [PR Steward](pr-steward.md), turn it on for your Claude organization a
 Check that your organization [qualifies for PR Steward](pr-steward.md#availability). In your Claude organization, which you manage at [claude.ai](https://claude.ai/admin-settings), you need:
 
 - An [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](claude-ship.md#delegate-claude-ship-administration)
-- [Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), which pay for PR Steward’s work
+- [Usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), which pay for PR Steward’s work
 - The GitHub connector, turned on at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). With it on, people in your organization can [connect their GitHub accounts](web-quickstart.md#connect-github) to Claude
 
 If you have only the Claude Ship Admin permission, ask an Owner to add usage credits and turn on the GitHub connector before you start. During setup, ask that Owner to set the [monthly spend limit](#set-pr-steward%E2%80%99s-spend-limits) and to choose a [build environment](#set-up-pr-steward%E2%80%99s-build-environment) if PR Steward needs one. On GitHub, you need this access, or someone who has it:
@@ -136,9 +139,9 @@ On the **Claude Ship** page, click **Edit** beside the repository. Set **Steward
 
 Test PR Steward
 
-Open a pull request from an account that has write access and that **Runs for** covers. Comment `@claude steward`. The `claude-pr-steward-watching` label and a comment headed **Claude PR Steward** appear.
+Open a pull request from an account that has write access and that **Runs for** covers. Comment `@claude steward`. The `claude-pr-steward-watching` label appears. Unless you [muted PR Steward](pr-steward-pull-requests.md#mute-pr-steward%E2%80%99s-comments), a comment headed **Claude PR Steward** appears too.
 
-If they don’t appear, see [Troubleshoot PR Steward](pr-steward-troubleshooting.md).
+If the label doesn’t appear, see [Troubleshoot PR Steward](pr-steward-troubleshooting.md).
 
 ## [](#roll-out-pr-steward-to-more-pull-requests)Roll out PR Steward to more pull requests
 
@@ -280,6 +283,34 @@ Change the monthly limit in [**Organization settings \> Usage**](https://claude.
 - **The limit for a bot’s pull request**: see [Spending limit for pull requests from bots](#spending-limit-for-pull-requests-from-bots)
 
 With no usage credits left to spend, PR Steward doesn’t start, and the **Claude Ship** page shows **Steward cannot start on pull requests**. Add usage credits or raise the limit on the **Usage** page.
+
+## [](#skip-code-review-on-pr-steward’s-pushes)Skip Code Review on PR Steward’s pushes
+
+To pay for fewer reviews, you can have [Code Review](code-review.md) skip PR Steward’s pushes with the **Skip reviews of Steward’s own pushes** switch. By default, each of those pushes can start a [billed review](code-review-costs.md#how-often-reviews-run).
+
+If you skip these reviews, PR Steward’s commits can merge unreviewed, because a required **Claude Code Review** check still passes. Before you skip them, [require an approval after each push with branch rules](#require-reviews-with-branch-rules). If you use [Claude Approvals](approvals.md), also check [whether your policy allows merges without human review](approvals-github-rules.md#merges-without-human-review).
+
+With Code Review and PR Steward both on, go to [**Organization settings \> Claude Ship**](https://claude.ai/admin-settings/claude-ship) and turn on the **Skip reviews of Steward’s own pushes** switch in either place:
+
+- **For the organization**: find it under the **Steward** switch.
+- **For one repository**: click **Edit** beside the repository. Your choice for the repository overrides the organization’s setting.
+
+When Code Review skips one of PR Steward’s pushes, the check run’s title is **Code review skipped: PR Steward’s own push**. To review the skipped commits, comment [`@claude review`](code-review-pull-requests.md#comment-commands).
+
+### [](#reviews-that-can-still-run-after-pr-steward-pushes)Reviews that can still run after PR Steward pushes
+
+With the **Skip reviews of Steward’s own pushes** switch on, a push from PR Steward can still start a billed review, for example:
+
+- **A review is in progress**: PR Steward pushes while a review of the pull request is queued or running
+- **Someone else’s commit is unreviewed**: PR Steward pushes on top of a commit that someone else pushed and that Code Review hasn’t finished reviewing
+
+### [](#claude-approvals-after-code-review-skips-pr-steward’s-push)Claude Approvals after Code Review skips PR Steward’s push
+
+If a condition in your Claude Approvals policy uses Code Review’s result, Approvals can respond to a skipped review in several ways, for example:
+
+- Count an earlier review’s result, such as one that your policy’s [`reuse`](approvals-policy.md#reuse) key keeps. The **Claude Approvals** check can then pass on commits that Code Review skipped.
+- Start a billed review itself.
+- Fail the **Claude Approvals** check. To give the policy a new result, comment `@claude review`.
 
 ## [](#set-up-pr-steward’s-build-environment)Set up PR Steward’s build environment
 

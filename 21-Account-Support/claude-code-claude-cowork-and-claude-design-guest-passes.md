@@ -2,13 +2,11 @@
 title: "Claude Code, Claude Cowork, and Claude Design guest passes | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13456702-claude-code-claude-cowork-and-claude-design-guest-passes"
 category: "21-Account-Support"
-fetched_at: "2026-12-22T06:28:28Z"
+fetched_at: "2026-12-23T06:26:54Z"
 tags: ["account", "claude-code"]
 ---
 
 # Claude Code, Claude Cowork, and Claude Design guest passes
-
-Updated today
 
 
 Share a free seven-day trial of Claude (including Claude Code, Claude Cowork, and Claude Design) with your friends, family, or colleagues. Eligible Pro, Max, and Ultra plan subscribers have a limited number of guest passes to distribute—help others experience the power of Claude Code or Cowork while they explore whether it's right for them.
@@ -47,4 +45,4 @@ Once all your guest passes have been redeemed or they expire (whichever comes fi
 
 ## How do I get my credits?
 
-Sometimes guest passes will result in you receiving a specified amount of overage credits. If specified, you will receive a certain amount of overage credits once your referee converts to a paid user. The credits expire one year from the date of issuance. If the referrer downgrades to the Free tier, your credits will also become void. By participating in the guest pass program, referrers agree to parameters for usage credits as explained in our **[Help Center](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans)** and our **[Promotional Credits](https://www.anthropic.com/legal/promotion-credit-terms)** terms.
+Sometimes guest passes will result in you receiving a specified amount of overage credits. If specified, you will receive a certain amount of overage credits once your referee converts to a paid user. The credits expire one year from the date of issuance. If the referrer downgrades to the Free tier, your credits will also become void. By participating in the guest pass program, referrers agree to parameters for usage credits as explained in our **[Help Center](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md)** and our **[Promotional Credits](https://www.anthropic.com/legal/promotion-credit-terms)** terms.

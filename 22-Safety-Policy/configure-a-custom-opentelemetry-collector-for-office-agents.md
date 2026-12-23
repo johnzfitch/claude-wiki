@@ -2,7 +2,7 @@
 title: "Configure a custom OpenTelemetry collector for Office agents | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14447276-configure-a-custom-opentelemetry-collector-for-office-agents"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-22T06:28:51Z"
+fetched_at: "2026-12-23T06:26:13Z"
 tags: ["agents", "safety"]
 ---
 

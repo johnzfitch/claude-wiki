@@ -2,7 +2,7 @@
 title: "Genspark.ai Claude Platform (API) case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/genspark"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:30:13Z"
+fetched_at: "2026-12-23T06:27:07Z"
 tags: ["agents", "api", "case-studies"]
 ---
 

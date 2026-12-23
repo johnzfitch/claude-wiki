@@ -2,11 +2,13 @@
 title: "Find and join a Console organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-21T06:27:46Z"
+fetched_at: "2026-12-23T06:26:12Z"
 tags: ["enterprise"]
 ---
 
 # Find and join a Console organization
+
+Updated today
 
 
 Organization discovery lets you find and join your company’s existing Console organization when you start the sign-up flow with a business email address. Instead of creating a personal account, you can request to join—or be added automatically—depending on your organization’s configuration.
@@ -29,7 +31,7 @@ Admins can manage organization discovery from the **Security** page.
 
 4.  Find the domain you want people to search for and click the toggle under **Discoverable**.
 
-5.  Find **New member approval** under **Authentication** and choose either “Approve automatically” or “Require admin approval.”
+5.  Find **New member approval** under **User provisioning** and choose either "Approve automatically" or "Require admin approval."
 
 ### Configure allowed domains
 

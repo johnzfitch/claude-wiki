@@ -2,7 +2,7 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:28:46Z"
+fetched_at: "2026-12-23T06:26:31Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -55,7 +55,7 @@ Enterprise includes everything in the Team plan, plus the following:
 
 - **HIPAA-readiness**
 
-  - Eligible organizations can enable a HIPAA-ready configuration and accept a BAA from organization settings. Learn more about **[HIPAA-ready Enterprise plans](hipaa-ready-enterprise-plans.md)**.
+  - Eligible organizations can enable a HIPAA-ready configuration and accept a BAA from organization settings. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
 ------------------------------------------------------------------------
 

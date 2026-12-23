@@ -2,7 +2,7 @@
 title: "Security \\ Anthropic"
 source_url: "https://www.anthropic.com/news/security"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:29:26Z"
+fetched_at: "2026-12-23T06:27:35Z"
 tags: ["news-research", "security"]
 ---
 

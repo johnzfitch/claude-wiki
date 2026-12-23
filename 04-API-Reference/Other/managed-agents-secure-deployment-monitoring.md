@@ -2,37 +2,43 @@
 title: "Review and monitor agent sessions - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-monitoring"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:44Z"
+fetched_at: "2026-12-23T06:25:49Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Security](managed-agents-secure-deployment.md)
+
 # Review and monitor agent sessions
-
-Copy page
-
-
 
 Optionally review each session’s events with an offline job. Watch webhooks for sessions that need attention, and see what Managed Agents keeps and for how long.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 Optionally review each session’s events with an offline job. Watch webhooks for sessions that need attention, and delete sessions you no longer need. To limit what an agent can do before it runs, see [Secure your Managed Agents deployment](managed-agents-secure-deployment.md).
 
@@ -72,3 +78,5 @@ This list shows what Managed Agents keeps, and for how long:
 With a self-hosted sandbox, the copies of tool inputs and outputs on your own infrastructure are yours to retain or delete.
 
 Managed Agents is not currently eligible for Zero Data Retention or HIPAA Business Associate Agreement (BAA) coverage. See [API and data retention](manage-claude-api-and-data-retention.md#feature-eligibility).
+
+[PreviousSecure your Managed Agents deployment](managed-agents-secure-deployment.md)[NextRisks and boundaries](managed-agents-secure-deployment-risks.md)

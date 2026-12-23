@@ -2,11 +2,13 @@
 title: "Migrate your organization from Team to Enterprise | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:29:25Z"
+fetched_at: "2026-12-23T06:26:54Z"
 tags: ["enterprise"]
 ---
 
 # Migrate your organization from Team to Enterprise
+
+Updated today
 
 
 When upgrading from a Team plan to an Enterprise plan, we recommend you keep the same Team organization and follow the upgrade path to change it to Enterprise. This will allow you to preserve your data (memberships/roles, conversations, and projects) and some of the settings from your Team plan organization. If you create a brand new Enterprise organization, then you'll need to set up everything from scratch.
@@ -53,6 +55,14 @@ You can migrate from a Team plan to a sales-assisted Enterprise plan through the
 
 - **Expect a brief disruption at cutover:** Your users won’t be able to access Claude while provisioning is in progress. After the migration is complete, all users, including admins and standard users, should log out and log back in to refresh their session and clear any cached legacy settings.
 
+## Upgrade through AWS Marketplace
+
+The public Claude Enterprise listing on AWS Marketplace doesn't upgrade an existing Team organization. To upgrade through AWS, **[contact sales](https://claude.com/contact-sales)** and ask for a private offer. Not every organization qualifies.
+
+With a private offer, your organization keeps its conversations, projects, members, and permissions. You'll need to turn some settings back on, such as skills.
+
+**Important:** After you accept the private offer, don't click "Set up product" or "Set up your account" in AWS Marketplace. Either one creates a new organization without your Team plan data.
+
 ## After you migrate
 
 After your self-serve or sales-assisted migration is complete, we recommend reviewing the following settings.
@@ -89,7 +99,7 @@ Read more about groups, group spend limits, and custom roles:
 
 - **[Manage groups and group spend limits on Enterprise plans](../17-Billing-Plans/manage-groups-and-group-spend-limits-on-enterprise-plans.md)**
 
-- **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**
+- **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**
 
 ------------------------------------------------------------------------
 
@@ -123,7 +133,7 @@ On the start date, you'll be provisioned and able to use the new features by the
 
 - **[Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)**
 
-- **[Set up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**
+- **[Set up JIT or SCIM provisioning](set-up-jit-or-scim-provisioning.md)**
 
 - **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans)**
 
@@ -131,4 +141,4 @@ On the start date, you'll be provisioned and able to use the new features by the
 
 - **[Enterprise billing information](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
 
-- **[Use Claude Code with your Team or Enterprise plan](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md)**
+- **[Use Claude Code with your Team or Enterprise plan](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)**

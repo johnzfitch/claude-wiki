@@ -2,7 +2,7 @@
 title: "Open the Claude mobile app with a link | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-22T06:27:46Z"
+fetched_at: "2026-12-23T06:26:58Z"
 tags: ["desktop", "mobile"]
 ---
 

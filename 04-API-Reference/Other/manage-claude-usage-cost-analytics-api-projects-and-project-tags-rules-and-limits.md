@@ -2,21 +2,16 @@
 title: "Rules and limits for reports by project and project tag - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:22Z"
+fetched_at: "2026-12-23T06:25:48Z"
 tags: ["api"]
 ---
 
+2.  [Usage and Cost Analytics API](manage-claude-usage-cost-analytics-api.md)
+3.  [Report by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md)
+
 # Rules and limits for reports by project and project tag
 
-Copy page
-
-
-
 The parameters, limits, and rules for grouping and filtering usage and cost by project and project tag, including parent organizations and upgraded projects.
-
-Copy page
-
-
 
 These rules and limits apply when you [report usage and cost by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags.md).
 
@@ -68,7 +63,7 @@ These rules apply to the keys and values in requests and in rows:
 
 ## Limits on grouping by project or project tag
 
-These limits apply to a request that groups by project, by project tag, or by both. They don’t apply to a request that only filters by project or project tag.
+These limits apply to a request that groups by project, by project tag, or by both. They don’t apply to a request that only filters by project or project tag. For a report that includes chat and session tags, see [Limits on grouping by `tags.claude_apps`](#limits-on-grouping-by-claude-apps).
 
 The limits depend on whether the request also groups by another dimension, such as `model`. Every dimension counts as another dimension except `claude_project_id`, project tags, `cost_type`, and `token_type`.
 
@@ -118,3 +113,20 @@ In a report by project tag, an upgrade has these effects:
 
 - **If the upgrade copied the classic project’s tags:** Both IDs’ usage is under the same tag value until a tag changes on one of them.
 - **If it didn’t:** Usage under the `chan_` ID from before a tag is set on that ID has no tag value.
+
+## Chat and session tags
+
+To [include chat and session tags](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md), put `claude_apps` in place of `claude_project` when you [group or filter by a tag](#group-and-filter-parameters). For example, a filter in a URL is `tags[claude_apps][cost_code][]=CC-4410`. With the SDK or the `ant` CLI, the `tags` filter nests each key and its values under `claude_apps`.
+
+The rules for [request logs](#project-tag-filters-in-request-logs), [keys and values](#project-tag-keys-and-values), and [parent organization keys](#if-you-use-a-parent-organizations-key) apply to these tags too.
+
+Members can add a tag to chats and sessions if its `allow_on_chats_and_sessions` is `true` in [List Project Tag Keys](https://platform.claude.com/docs/en/api/beta/organization/apps/project_tag_keys/list)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return.. That request takes an Enterprise Admin API key with the `read:project_tags` scope.
+
+### Limits on grouping by `tags.claude_apps`
+
+`tags.claude_apps[<key>]` has the [limits on grouping by project tag](#limits-on-grouping), with these differences:
+
+- **With `claude_project_id`:** `time_bucket_width` must be `1d` or not set.
+- **With any other tag, project tags included:** The limits for grouping with another dimension apply, so the longest range is 3 days. Both kinds of tag count toward the limit of five tags, and neither counts toward the limit of five dimensions.
+
+[PreviousChat and session tags](manage-claude-usage-cost-analytics-api-projects-and-project-tags-chat-and-session-tags.md)[NextTroubleshoot reports by project and project tag](manage-claude-usage-cost-analytics-api-projects-and-project-tags-troubleshooting.md)

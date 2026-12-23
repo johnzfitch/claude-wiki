@@ -2,27 +2,23 @@
 title: "Send an end customer a link to the Verification Portal - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles-verification-portal"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:43Z"
+fetched_at: "2026-12-23T06:26:30Z"
 tags: ["api"]
 ---
 
+2.  [User profiles](manage-claude-user-profiles.md)
+
 # Send an end customer a link to the Verification Portal
 
-Copy page
-
-
-
 Send an end customer a Verification Portal link so a program they’re approved for, such as the Cyber Verification Program, can apply through your platform.
-
-Copy page
-
-
 
 Anthropic runs programs that give approved organizations more access. For example, the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) lets vetted security teams work with reduced cyber safeguards. An end customer can use a program through your platform if their own organization is approved. You create an enrollment link for their user profile and give it to them. They then link the user profile to their own Anthropic organization in the Verification Portal, where organizations apply to programs. On some cloud platforms, you also have to [link your cloud accounts](#link-an-aws-account-or-google-cloud-project).
 
 [User profiles](manage-claude-user-profiles.md) let Anthropic tell each end customer’s traffic apart from your own and from your other end customers’ traffic. A restriction or a ban can then apply to one user profile. You send a user profile’s ID on every request you make for its end customer. The user profile must exist before you can create a link for it. To create one, see [Create user profiles and attribute requests](manage-claude-user-profiles-attribute-requests.md).
 
 You can skip creating an enrollment link if none of your end customers needs an Anthropic program through your platform. You can also skip it if creating enrollment links isn’t enabled for your organization.
+
+If Anthropic told you that your end customers apply for zero data retention (ZDR) from this link, start at [Let end customers apply for zero data retention](manage-claude-user-profiles-end-customer-applications.md). ZDR has its own conditions and status field.
 
 ## Create the link
 
@@ -45,6 +41,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -126,23 +126,51 @@ The end customer can see the linked user profile under **Linked accounts** in th
 
 ## Link an AWS account or Google Cloud project
 
-If you send user profile IDs to Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your cloud accounts too. If an account or project isn’t linked, Anthropic can’t tie the user profile IDs on its requests to your user profiles. The [programs that apply to a user profile](#after-the-end-customer-links-the-profile) don’t take effect on those requests. What you link depends on the platform:
+If you send user profile IDs to Claude Models on Google Cloud (Google managed) or Amazon Bedrock, you have to link your cloud accounts too. If an account or project isn’t linked, Anthropic can’t tie the user profile IDs on its requests to your user profiles. The [programs that apply to a user profile](#after-the-end-customer-links-the-profile) don’t take effect on those requests.
 
-- **Claude Models on Google Cloud (Google managed):** Link each Google Cloud project that sends requests with user profile IDs to this platform. You don’t need to link a project you use only for your own usage.
-- **Amazon Bedrock:** Link each AWS account that sends requests with user profile IDs to this platform. You don’t need to link an account you use only for your own usage.
+Link each account or project that sends requests with user profile IDs. Keep your own usage in a separate account or project, which you don’t need to link.
 
 
 
-You can’t unlink an account or project yourself, so pick the organization carefully before you link anything to it.
+You can’t unlink an account or project yourself, and linking can change its access:
+
+- It can end access that Anthropic already gave it, such as a data retention exemption.
+- On Claude Models on Google Cloud (Google managed), it can give every end customer in the project ZDR once your company accepts ZDR terms: see [Keep ZDR off a Google Cloud project](manage-claude-user-profiles-check-eligibility.md#keep-zdr-off-a-google-cloud-project).
+
+Link only to the organization that creates your user profiles. If the account or project already has access of its own, ask your Anthropic account team before you link it. If you want [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or ZDR for an AWS account, always start its link from AWS instead, and ask your account team how.
 
 Linking an account or project has these steps:
 
-1.  An admin or owner of the organization that creates your user profiles goes to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. There, they start linking the account or project.
-2.  Someone who can manage IAM in the AWS account or Google Cloud project follows the instructions that the portal provides.
-3.  An admin or owner of the organization that creates your user profiles completes the verification in the portal. The link is complete when the portal shows the account or project as **Linked**.
+1.  1
+
+    ### Start the link
+
+    Have an admin or owner of the organization that creates your user profiles go to **Linked accounts** in Anthropic’s Verification Portal at `portal.anthropic.com`. Then, they start linking the account or project.
+
+    If that organization is on Claude Platform on AWS, they open the portal from the Claude Console instead. They [sign in from AWS](../Guides/build-with-claude-claude-platform-on-aws.md#signing-in) with the **Admin** role and click **Open Verification Portal** on the [Grants or Programs](https://platform.claude.com/settings/grants) page.
+
+2.  2
+
+    ### Follow the portal’s instructions
+
+    Have someone who can manage IAM in the AWS account or Google Cloud project follow the instructions that the portal provides.
+
+3.  3
+
+    ### Complete the verification
+
+    Have the person who started the link return to the portal. It might ask what the account or project is used for. Changing the answer later might require [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md). If the account or project serves end customers, they select **Customer use**.
+
+4.  4
+
+    ### Check the link
+
+    The link is complete when the portal shows the account or project as **Linked**.
 
 ## Next steps
 
 For each field that a retrieved user profile contains, see the [Retrieve a user profile](../Endpoints/user-profiles-retrieve.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. reference.
 
 To create user profiles and send their IDs on your requests, see [Create user profiles and attribute requests](manage-claude-user-profiles-attribute-requests.md). To keep them current, see [Manage user profiles](manage-claude-user-profiles-manage-profiles.md). On a cloud platform, see [Use user profiles on a cloud platform](manage-claude-user-profiles-platforms.md).
+
+[PreviousManage user profiles](manage-claude-user-profiles-manage-profiles.md)[NextClaude Platform OAuth](manage-claude-oauth-apps-overview.md)

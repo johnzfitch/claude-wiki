@@ -2,11 +2,13 @@
 title: "Upload files to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241126"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:29:01Z"
+fetched_at: "2026-12-23T06:27:09Z"
 tags: ["claude-ai"]
 ---
 
 # Upload files to Claude
+
+Updated today
 
 
 This article explains how to upload documents and images to Claude, including supported file types, size limits, and how to get started.
@@ -89,9 +91,15 @@ Files can be uploaded to individual chats or uploaded to a project's **Files** s
 
 ### Project files
 
+These limits apply to classic projects. **[The new version of projects](what-are-projects.md#h_e9fb2a161e)** has different limits.
+
 - **File size:** 30MB per file
 
-- **Number of files:** Unlimited, but total content must fit within Claude's context window
+- **Number of files:** Up to 2000 files stored in their original format, such as PDFs and images. Pasted text, files converted to text, and files synced from Google Drive or GitHub don't count.
+
+- **Total file size:** Up to 10GB of stored files per project, including copies that Claude creates, such as thumbnails.
+
+- **Total content:** Each project also has a content limit, shown in its capacity bar, which you may reach first. It's the same whichever model you select. On paid plans, a project can usually hold more than Claude's context window, because Claude automatically searches larger projects.
 
 - **Content type:** Text extraction only (except for multimodal PDFs)
 

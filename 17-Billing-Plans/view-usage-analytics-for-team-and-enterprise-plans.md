@@ -2,7 +2,7 @@
 title: "View usage analytics for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12883420-view-usage-analytics-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-22T06:28:45Z"
+fetched_at: "2026-12-23T06:26:46Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 

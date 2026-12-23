@@ -2,7 +2,7 @@
 title: "Courses · Claude Academy"
 source_url: "https://www.claude.com/resources/courses"
 category: "01-Getting-Started"
-fetched_at: "2026-12-22T06:26:46Z"
+fetched_at: "2026-12-23T06:25:19Z"
 tags: ["api", "getting-started"]
 ---
 
@@ -15,9 +15,9 @@ Courses on working with AI, building with Claude, and the Model Context Protocol
 
 ### Claude 101
 
-·13 lessons · 1 quiz·2.5 hr·Completion badge
+·9 lessons · 1 quiz·1.5 hr·Completion badge
 
-·13 lessons · 1 quiz·2.5 hr
+·9 lessons · 1 quiz·1.5 hr
 
 
 ### Claude Code 101
@@ -80,7 +80,7 @@ Courses on working with AI, building with Claude, and the Model Context Protocol
 
 ### Introduction to subagents
 
-·4 lessons·45 min
+·4 lessons·30 min
 
 
 ### Introduction to agent skills

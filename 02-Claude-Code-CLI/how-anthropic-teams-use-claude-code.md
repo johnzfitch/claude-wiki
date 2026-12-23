@@ -2,7 +2,8 @@
 title: "How Anthropic teams use Claude Code | Claude by Anthropic"
 source_url: "https://www.claude.com/blog/how-anthropic-teams-use-claude-code"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:26:26Z"
+fetched_at: "2026-12-23T06:25:59Z"
+last_modified: "Wed, 23 Dec 2026 06:17:54 GMT"
 tags: ["claude-code", "testing"]
 ---
 
@@ -125,6 +126,18 @@ Explore more product news and best practices for teams building with Claude.
 [Explore all resources](https://www.claude.com/resources)
 
 
+Article Dec 21, 2026
+
+### Getting the most out of Opus 5.6
+
+How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check.
+
+Claude Code
+
+1 more: Claude PlatformClaude Platform
+
+(opens in new tab)[](https://www.claude.com/resources/articles/seven-security-projects-defenders-start-now)
+
 Article Dec 18, 2026
 
 ### Seven security projects for defenders to start now
@@ -165,14 +178,6 @@ Our best practices moved from the prompt to your setup. Here’s how to set up l
 
 Claude Code
 
-(opens in new tab)[](https://www.claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)
-
-Article Dec 14, 2026
-
-### Don't let infrastructure slow down your agent build
-
-Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
-
-Claude Platform
+(opens in new tab)
 
 View more

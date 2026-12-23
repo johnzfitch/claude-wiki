@@ -2,21 +2,17 @@
 title: "Roll back an upgrade - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/roll-back"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:25Z"
-tags: ["api"]
+fetched_at: "2026-12-23T06:26:19Z"
+tags: ["api", "docker"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+4.  [Upgrade](managed-agents-self-hosted-upgrade.md)
 
 # Roll back an upgrade
 
-Copy page
-
-
-
 Return a self-hosted Claude Managed Agents deployment to the release that it ran before an upgrade, with or without restoring the database backup.
-
-Copy page
-
-
 
 
 
@@ -41,7 +37,16 @@ If you aren’t sure, try a redeploy. An old release that refuses the database l
 
 
 
-If you redeploy 0.16.x or earlier, sessions that the new release served can fail or end and can lose their `/workspace` files.
+If you redeploy 0.16.x or earlier, sessions that the new release served can [fail or end after the rollback](managed-agents-self-hosted-troubleshooting.md#sessions-fail-after-rollback) and can lose their `/workspace` files.
+
+If your sandboxes run on Google Kubernetes Engine (GKE), return to 0.16.x or earlier only if the cluster is still on GKE 1.35. That applies whichever method you use.
+
+Releases 0.18.0 and earlier refuse the database after either of these events:
+
+- An agent has started a [dynamic workflow](managed-agents-self-hosted-dynamic-workflows.md) run, even one that failed. To prevent a first run, [set `workflows.enabled` to `false`](managed-agents-self-hosted-dynamic-workflows.md#turn-off) now.
+- All of your servers have had the `skills.store` setting at the same time, even if you removed it later.
+
+Releases 0.17.0 and earlier can refuse the `self-hosted-2026-12-01` beta. If you return to one, remove that beta from your clients while they’re stopped.
 
 Check the new archive’s `CHANGELOG.md` for extra work to go back from each release. Add that work to the next two steps, which both methods share.
 
@@ -51,9 +56,9 @@ If you’ve added settings since the upgrade, look up each one’s rollback step
 
 The old server can’t start with a setting from a later release, so go back to the files that it had before the upgrade:
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -72,15 +77,26 @@ The old files can give back access that you took away later, so repeat these cha
 - **Replaced credentials:** Update each credential that you replaced during or after the upgrade.
 - **Egress gateway:** If you turned it on after the upgrade, turn it on here too. Otherwise, sandboxes get their earlier network access back.
 
+A session that has outgrown the old release’s limits ends permanently at its next turn, so also carry over these limits:
+
+- **Server memory:** Repeat any memory limit that your server has now. Set it in `server.resources.limits.memory` (Kubernetes) or on the server’s service in the old `docker-compose.yml` (Docker Compose).
+- **Session size:** If you raised `limits.max_event_read_bytes` or `limits.max_model_request_bytes`, copy the value. Skip this for 0.16.x or earlier, which doesn’t start with either setting.
+
+Releases 0.18.0 and earlier can also need changes outside those files:
+
+- **Access limits:** They ignore an environment’s own list of hosts and any changes to what a role may do. Enforce those limits in your firewall or identity provider.
+- **Your own authorization service:** They ask about a whole resource, such as a memory store, and never about its parts. If your rules deny only a part, deny the whole resource before you roll back.
+- **PgBouncer:** They can stall behind PgBouncer 1.26 or later in transaction mode, so [leave transaction mode](managed-agents-self-hosted-upgrade-special-cases.md#pgbouncer).
+
 ## Turn off idle cleanup
 
 Idle cleanup deletes a session’s `/workspace` files after the session has been idle for a set time. On 0.17.x or earlier and after any restore, it can delete files that you still need.
 
 Turn it off for every rollback, because a redeploy can end in a restore. Change both releases’ files so that it stays off whichever release you start.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -92,17 +108,33 @@ Write down any `CMA_SANDBOX_WORKSPACE_KEEP` value in the new `.env`. Then, set `
 
 **If you’re restoring, continue with [Restore a database backup](managed-agents-self-hosted-restore-a-backup.md).** If you’re redeploying, go on to the next step.
 
+## Stop using what the old release lacks
+
+If you’ve used any of these features on 0.20.0, make the following changes while that release is still running:
+
+- **Advisors:** Remove the [session advisor](managed-agents-multiagent-orchestration.md#give-the-session-an-advisor) from each agent that has one. The old release can’t start sessions for those agents.
+- **Long Claude Haiku 4.5 sessions:** Before you return to 0.16.x or earlier, finish any task that you need from these sessions. On those releases, one with more than 200,000 tokens of history ends permanently at its next turn.
+- **The `multiagent_20261001` type:** Change the agent’s `multiagent` type to `coordinator`, or the old release refuses its sessions or drops its subagents. If the agent has no subagents, remove `multiagent` instead.
+- **Async tools:** Let each session that uses async tools finish and then archive it. Its turns can fail on the old release.
+- **Files API:** Stop giving agents work, let sessions finish, and [download the outputs](managed-agents-self-hosted-files.md#download-outputs) that you need, because the old release can’t serve them. Then, have clients stop sending the `self-hosted-files-2026-12-09` beta, which the old release can refuse.
+
+You can leave [scheduled deployments](managed-agents-self-hosted-scheduled-deployments.md) as they are, but they don’t run until you upgrade again.
+
 ## Redeploy the old release
 
 Plan for an outage. Stop your clients and let running sessions finish if they can. Then, stop any workers that you started yourself.
 
-If the old release is 0.16.x or earlier, [copy the files that you need](managed-agents-self-hosted-restore-a-backup.md#copy-files) now, because sessions can lose them when it starts.
+If the old release is 0.16.x or earlier, [copy the files that you need](managed-agents-self-hosted-restore-a-backup.md#copy-files) now, because sessions can lose them when it starts. You can [recover the files only on Docker Compose](#files-missing).
+
+KubernetesKubernetes
+
+Docker ComposeDocker Compose
 
 Kubernetes
 
-Docker Compose
+First, set `server.resources.limits.memory` in the old server values file to the limit that you run now, which is `6Gi` unless you changed it. With the old chart’s 4 GiB limit, a session that has a thread larger than 512 MiB ends permanently.
 
-Kubernetes
+If a tool such as Argo CD manages your deployment, turn off its automated sync, or it can undo your changes and restart what you stop. Leave it off until everything runs again and the tool’s source matches what you deployed.
 
 Set `$server` to the name of your server’s Deployment:
 
@@ -179,7 +211,7 @@ Then, replace the new stack with the old one:
 
 1.  Run `unset CMA_SANDBOX_WORKSPACE_KEEP`, because a value in your terminal overrides the `0` in `.env`.
 
-2.  Wait 2 minutes for idle sandboxes to save their memory store files. If you set `CMA_SANDBOX_MAX_IDLE`, wait 1 minute longer than its value instead.
+2.  Let idle sandboxes save their memory store files. Wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` in the new `.env`. By default, the wait is 2 minutes.
 
 3.  In the new Compose directory, stop the sandboxes and then the rest of the stack:
 
@@ -211,11 +243,15 @@ While idle cleanup is off, idle sessions keep their files, so watch your disk sp
 - **You run 0.17.x or earlier:** Wait until you upgrade again.
 - **You recently restored a backup:** Wait until your usual idle limit, such as 7 days, has passed since the restore.
 
-When neither applies, put your limit back:
+
 
-Kubernetes
+Days with cleanup off count as idle time. Within minutes of applying the limit, you can lose the `/workspace` files of every session that’s past it.
 
-Docker Compose
+When neither case applies, [copy the files that you want to keep](managed-agents-self-hosted-restore-a-backup.md#copy-files). Then, put your limit back:
+
+KubernetesKubernetes
+
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -235,6 +271,16 @@ Then, change the limit and apply it:
 2.  Wait until no session is running, because the next command stops running sandboxes.
 3.  In that release’s Compose directory, run `docker compose up --build -d`.
 
+## Recover files on Docker Compose
+
+Releases 0.16.x and earlier don’t mount session volumes. Earlier files are missing from `/workspace`, and new ones last only until the sandbox stops. The volumes are still on disk, so you can [copy the files](managed-agents-self-hosted-restore-a-backup.md#copy-files).
+
+
+
+Before you upgrade again, copy the volumes of sessions that were archived, deleted, or lost in a restore. The upgrade deletes those volumes, even with idle cleanup off.
+
+For other sessions, upgrading again returns the files to `/workspace` as they were before the rollback.
+
 ## Next steps
 
 
@@ -248,3 +294,5 @@ Finish the rollback when the old release refuses your database.
 [Upgrade self-hosted Claude Managed Agents](managed-agents-self-hosted-upgrade.md)
 
 Upgrade again after you’ve fixed the problem.
+
+[PreviousSpecial cases](managed-agents-self-hosted-upgrade-special-cases.md)[NextRestore a backup](managed-agents-self-hosted-restore-a-backup.md)

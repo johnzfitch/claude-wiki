@@ -2,21 +2,13 @@
 title: "Optimizing for cost and intelligence - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence"
 category: "20-Models"
-fetched_at: "2026-12-16T06:21:08Z"
+fetched_at: "2026-12-23T06:26:20Z"
 tags: ["models"]
 ---
 
 # Optimizing for cost and intelligence
 
-Copy page
-
-
-
 Balance cost and intelligence on the Claude Platform, with measured results for prompt caching, effort, model choice, output caps, and multimodel strategies.
-
-Copy page
-
-
 
 The most capable model can be too expensive at scale, and the least expensive model can fall short on quality. The Claude Platform gives you direct control over that tradeoff. You choose the model, the effort level, and the architecture for each request, which lets you place a workload almost anywhere on the cost-to-intelligence frontier.
 
@@ -31,6 +23,8 @@ A [workspace spend limit](../04-API-Reference/Endpoints/rate-limits.md#setting-l
 
 Each lever comes with measured results and the rule for when it pays. In Anthropic’s measurements, prompt caching was usually the largest lever. The multimodel levers are narrower; a second model was measured in two shapes, an advisor and an orchestrator.
 
+From lowest to highest cost and capability, the newest models measured here are Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, and Claude Fable 5.2 (the frontier model). A model newer than these can raise or lower your cost per task, so [test the upgrade](#upgrade-the-model) before you switch.
+
 ## Start here
 
 Match your situation to a row.
@@ -40,7 +34,7 @@ Match your situation to a row.
 | Any workload, any model | Turn on prompt caching and trim unneeded tokens; both are free | [Cache repeated context](#cache-repeated-context) · [Trim tokens](#trim-input-and-context-tokens) |
 | A person waits between turns | Count the gaps between your requests, then pick the cache duration from the table in that section | [Pick the cache duration](#pick-the-cache-duration) |
 | Costs are too high; quality is fine | Try lower effort on the model you use now | [Tune effort](#tune-effort) |
-| You are not on the latest model | Upgrade; on the coding benchmarks in that section each newer model solved at least as many tasks as the one before it, usually for less per solved task | [Upgrade the model](#upgrade-the-model) |
+| Your model has a newer version | Test the upgrade on your own tasks: in Anthropic’s coding tests, most upgrades cost less per solved task | [Upgrade the model](#upgrade-the-model) |
 | You are choosing or switching models | Compare on cost per completed task, not per token | [Compare models](#compare-models-on-cost-per-task) |
 | High-volume work with outputs you can check | Try Claude Haiku 5.5 first | [Compare models](#compare-models-on-cost-per-task) |
 | Quality isn’t good enough | If you lowered effort, restore it; otherwise try the next tier up at its default effort | [Tune effort](#tune-effort) · [Compare models](#compare-models-on-cost-per-task) |
@@ -64,7 +58,7 @@ Prompt caching, token hygiene, batch processing, and a prompt audit against your
 Turn on [prompt caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md) before any other lever, because by default every turn of an agentic task resends the entire growing conversation: system prompt, tool definitions, and every prior turn.
 
 - A 40-turn task sends its first turn 40 times, so task cost grows with roughly the square of turn count.
-- Caching does not stop the resending, but each resend costs about a tenth as much (a twentieth on Claude Opus 5.5 and Claude Sonnet 5.5, a fortieth on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1) and processes faster.
+- Caching does not stop the resending, but each resend costs a tenth as much or less and processes faster.
 - The prefix is billed at the [cache-read rate](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#pricing) instead of the input price, and each turn pays the 1.25x cache-write rate only for what is new.
 
 [Message threads](../04-API-Reference/Guides/build-with-claude-message-threads.md), in beta, stop the resending while a thread lasts. They lower time to first token, not cost: the model still reads the whole conversation, so keep `cache_control` on every request. Threads don’t support compaction on demand or most context editing. On the Claude API, Claude Platform on AWS, and Claude in Microsoft Foundry, they accept one form of threshold compaction (see [Features that threads don’t support](../04-API-Reference/Guides/build-with-claude-message-threads.md#unsupported)).
@@ -140,7 +134,7 @@ The following chart adds the 5-minute cache kept warm by keep-alive requests, on
 **What to know.**
 
 - The 1-in-20 rule leaves a margin over the break-even of about 1 turn in 30. At 1 turn in 20 the 5-minute and the 1-hour setting cost about the same on Claude Sonnet 5.5, within run-to-run variation; at 1 turn in 10 the 5-minute setting cost 54% more (reference 16).
-- On models other than Claude Sonnet 5.5 and Claude Opus 5.5, prices put the break-even in the same range: every current model uses the same cache-write multipliers, and every model but Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5 the same read price.
+- On models other than Claude Sonnet 5.5 and Claude Opus 5.5, prices put the break-even in the same range. Every current model uses the same cache-write multipliers, and a [cache read](../17-Billing-Plans/about-claude-pricing.md#prompt-caching) costs at most a tenth of the input price.
 - The Claude Opus 5.5 and Claude Sonnet 5.5 keep-alive figures come from requests sent with `max_tokens: 1`. A `max_tokens: 0` request also refreshed an existing cache entry on Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 (reference 16).
 
 To keep the cache warm:
@@ -174,8 +168,6 @@ jq '.max_tokens = 0 | del(.stream)' last_request.json | \
 #### Turn on caching
 
 Setup takes little work. [Automatic caching](../04-API-Reference/Guides/build-with-claude-prompt-caching.md#automatic-caching) places breakpoints for you; otherwise, the [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code can add caching to an existing integration from one prompt:
-
-Let Claude Code add caching for you
 
 /claude-api add prompt caching to this integration
 
@@ -242,7 +234,7 @@ Pasted into the prompt, the table is about 91,000 input tokens on every request,
 
 The context levers only pay on a session long enough to need them:
 
-Anthropic measured these levers on an earlier model^([28](#refs)):
+Anthropic measured these levers on an earlier model without [preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md)^([28](#refs)):
 
 - In these runs, the prune was a short function in the issue-triage agent’s own code: at each task boundary, it replaced each search result of over 2,000 characters with a one-line extract.
 - On the 20-issue run the levers saved little or nothing, and context editing made the run cost more.
@@ -251,7 +243,13 @@ Anthropic measured these levers on an earlier model^([28](#refs)):
 
 
 
-Don’t use the prune on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, or Claude Haiku 5.5. On these models, if your application rewrites an earlier tool result, that invalidates every thinking block already in the history after the result (see [What must stay the same, and why](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check)), and the request might fail (see [What each model does when the prefix check fails](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes)). The prune was measured on an earlier model without [preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md). Use [compaction](../04-API-Reference/Guides/build-with-claude-compaction.md) instead: in the same test, it also cut the cost of the long run. Compaction and [context editing](../04-API-Reference/Guides/build-with-claude-context-editing.md) both run on the server, so neither invalidates thinking blocks. [Send assistant turns back exactly](../04-API-Reference/Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md#append-assistant-turns-exactly-as-returned): dropping their thinking blocks costs output tokens on every turn, because Claude [re-creates the reasoning](../04-API-Reference/Guides/build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
+Don’t use the prune on [models with preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes), which include the newest models measured here. On these models, if your application edits an earlier turn, such as a tool result, the thinking blocks that already follow it become invalid. The request can then get a [400 error](../04-API-Reference/Endpoints/errors.md#thinking-block-conversation-mismatch).
+
+On models with preserved thinking:
+
+- Use [server-side compaction](../04-API-Reference/Guides/build-with-claude-compaction.md) instead of the prune. Like server-side [context editing](../04-API-Reference/Guides/build-with-claude-context-editing.md), it doesn’t count as rewriting a tool result.
+- [Send assistant turns back exactly](../04-API-Reference/Guides/build-with-claude-preserved-thinking-change-tools-or-instructions.md#append-assistant-turns-exactly-as-returned): dropping their thinking blocks can fail the request or [cost more output tokens](../04-API-Reference/Guides/build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
+- Turns that you keep after a compaction’s summary follow their own rules, and the request can still fail. [Compaction and preserved thinking](../04-API-Reference/Guides/build-with-claude-compaction-thinking-blocks.md) says when to send their thinking back and when to remove it.
 
 ### Batch work that can wait
 
@@ -269,8 +267,6 @@ Audit prompts against the model you run now, and again whenever you change model
 - A newer model follows such instructions to the letter, producing extra tool rounds and extra writing that you pay for with no gain in accuracy.
 
 The audit is one command. The [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md) that ships with Claude Code has a `prompt-audit` command that reads a project’s prompts and request code and reports what was written for a different model:
-
-Let Claude Code audit your prompts for you
 
 /claude-api prompt-audit
 
@@ -324,11 +320,11 @@ The same patterns tend to appear in tool descriptions and skills, which are wort
 
 ## Trade cost against intelligence
 
-These levers set where a single model sits between cost and intelligence: model choice, effort, re-running failures at a higher setting, the budgets and caps it works within, and whether it can see how much time has passed. If you are a model or two behind, upgrade first ([Upgrade the model](#upgrade-the-model)); otherwise, start with an effort sweep on your current model ([Tune effort](#tune-effort)). From lowest to highest cost and capability, the current models are Claude Haiku 5.5, Claude Sonnet 5.5, Claude Opus 5.5, and Claude Fable 5.2 (the frontier model); [Models overview](about-claude-models-overview.md) has the full lineup and prices.
+These levers set where a single model sits between cost and intelligence. They are model choice, effort, re-running failures at a higher setting, budgets and caps, and an elapsed-time clock. If your model has a newer version, test the upgrade first ([Upgrade the model](#upgrade-the-model)). Otherwise, start with an effort sweep on your current model ([Tune effort](#tune-effort)). [Models overview](about-claude-models-overview.md) has the full lineup and prices.
 
 ### Compare models on cost per task
 
-Compare models on cost per completed task, not per token, because you pay for completed tasks. For most agent workloads, start with Claude Opus 5.5 at its default effort (`medium`).
+Compare models on cost per completed task, not per token, because you pay for failed attempts too. Some models, such as Claude Fable 5.2, have [data retention requirements](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), so check a model’s requirements before you try it. For most agent workloads, start with the [newest Claude Opus model](about-claude-models-overview.md#latest-models-comparison) at its default effort, and [measure it on your own workload](#measure-on-your-own-workload).
 
 A more capable model can finish a task with less work, which can offset much of the per-token premium. Anthropic measured this on the SWE-bench Pro^([3](#refs)) subset, whose scores are not comparable to the public leaderboard, priced as a customer is billed:
 
@@ -349,9 +345,9 @@ On 463 of the 478 problems in the SWE-bench Pro subset, the ones whose reference
 
 **What to do.**
 
-- Start with Claude Opus 5.5 at its default effort: on the SWE-bench Pro subset it matched Claude Fable 5.1 at its default, inside run-to-run noise, for about a fifth of the cost per solved task. Opus 5.5 and Fable 5.1 both largely saturate the SWE-bench Pro subset. Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short.
+- Use Claude Fable 5.2 for demanding reasoning and long-horizon agentic work, or when your evals on the newest Opus at higher effort still fall short. On the SWE-bench Pro subset, Claude Opus 5.5 cost about a fifth as much per solved task as Claude Fable 5.1, each at its default. Their scores matched, inside run-to-run noise, and both largely saturate that subset.
 - At the other end, Claude Haiku 5.5 suits high-volume and latency-sensitive work with checkable outputs.
-- Price every candidate in cost per completed task on your own traffic, including Claude Opus 5.5 at its default effort and the frontier model at reduced effort. Each of Claude Opus 5.5’s token prices, cache reads included, is twice Claude Sonnet 5.5’s, but on the SWE-bench Pro subset Opus 5.5 at `low` solved about the same share of tasks as Sonnet 5.5 at its default, inside run-to-run noise, for about 7% more per solved task.
+- Price every candidate in cost per completed task on your own traffic, including a stronger model at lower effort. Each of Claude Opus 5.5’s token prices, cache reads included, is twice Claude Sonnet 5.5’s. Yet on the SWE-bench Pro subset, Opus 5.5 at `low` cost about 7% more per solved task than Sonnet 5.5 at its default. It solved about the same share of tasks, inside run-to-run noise.
 - Measure what a more expensive model buys on your own workload. On the 44 DeepResearch Bench II^([7](#refs)) tasks scored for every model, at default effort on the Messages API, Claude Opus 5.5 scored 2.4 points above Claude Sonnet 5.5 for 1.5 times the cost per task. Claude Fable 5.2 cost 4.3 times as much as Claude Sonnet 5.5 for no measurable gain in score, and 2.9 times as much as Claude Opus 5.5 for a score 1.9 points lower. Against Claude Fable 5.1, it cost 20% to 61% less at each effort level and scored 4.7 to 7.0 points lower. On all 50 tasks, Claude Opus 5.5 is not measurably ahead of Claude Sonnet 5.5: safeguards nearly always stopped it on four biology tasks that Claude Sonnet 5.5 answered, and a stopped attempt counts as a failure.
 - Price the tail of your workload, not the median: compare models on the hardest tenth of your tasks, not the typical one.
 
@@ -361,7 +357,19 @@ The [multimodel strategies](#combine-models) exist to spend frontier intelligenc
 
 ### Upgrade the model
 
-If you are a model or two behind, the cheapest lever is the model string. On the coding benchmarks in this section and in [Compare models](#compare-models-on-cost-per-task), each newer model solved at least as many tasks as the one before it; most cost less per solved task, and Claude Fable 5.2, at `high`, cost more than Claude Fable 5.1. On a research benchmark, Claude Fable 5.2 did the reverse: it cost less per task than Claude Fable 5.1 at each effort level and scored lower ([Compare models](#compare-models-on-cost-per-task)). The chart plots recent Claude models on two benchmarks in which an agent works alone on one written task and tests check the result: the SWE-bench Pro^([3](#refs)) subset, where every model ran through the same test setup, and Terminal-Bench 3^([20](#refs)). The table lists what each upgrade changed:
+If your model has a newer version, test the newest one before you switch:
+
+1.  Check whether it has [data retention requirements](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
+2.  Work through its guide in [Migration guides](about-claude-models-migration-guide.md): changing only the model ID can cause errors.
+3.  [Audit your prompts](#audit-prompts-against-the-current-model) against it.
+4.  [Sweep effort](#tune-effort) on it: the default level, and how much the model thinks at each level, can differ.
+5.  Compare its score and [cost per completed task](#measure-on-your-own-workload) with your current model’s.
+
+On the coding benchmarks in this section and in [Compare models](#compare-models-on-cost-per-task), no upgrade within a family solved fewer tasks. Most cost less per solved task. On SWE-bench Pro problems, two cost more per solved task and solved more: Claude Opus 5 against Claude Opus 4.8^([3](#refs)), and Claude Fable 5.2 at `high` against Claude Fable 5.1. On a research benchmark, Claude Fable 5.2 cost less per task than Claude Fable 5.1 at each effort level and scored lower. Both Fable results are in Compare models.
+
+On the SWE-bench Pro^([3](#refs)) subset and Terminal-Bench 3^([20](#refs)), an agent works alone on one written task and tests check the result.
+
+The following table lists selected upgrades:
 
 | Benchmark | Upgrade | Effort | Score | Cost |
 |:---|:---|:---|:---|:---|
@@ -382,9 +390,11 @@ If you are a model or two behind, the cheapest lever is the model string. On the
 
 ### Tune effort
 
-Sweep effort on your own workload before you add a second model. Lower effort costs less and is often faster, and how much accuracy it gives up depends on the task: on long-horizon coding, effort bought accuracy, and on research tasks it bought a lot in one measurement and a little in another. The [`effort`](../04-API-Reference/Guides/build-with-claude-effort.md) parameter governs how much thinking, tool calling, and self-verification the model does; on the Messages API, `high` is the default on most models, and `medium` on Claude Opus 5.5 and Claude Haiku 5.5.
+Sweep effort on your own workload before you add a second model. Lower effort usually costs less per task and is often faster. How much accuracy it gives up depends on the task and the model.
 
-The following table lists Anthropic’s measurements on two benchmarks with current models; scores and costs are not comparable between the two benchmarks. Costs are per task, not per solved task as in [Compare models on cost per task](#compare-models-on-cost-per-task). Each score pools two runs on SWE-bench Pro and three on DeepResearch Bench II, unless its cell says otherwise:
+The [effort parameter](../04-API-Reference/Guides/build-with-claude-effort.md) governs how much thinking, tool calling, and self-verification the model does. Its default on the Messages API differs by model (see [Effort levels](../04-API-Reference/Guides/build-with-claude-effort.md#effort-levels)).
+
+The following table lists Anthropic’s measurements on two benchmarks; scores and costs are not comparable between the two benchmarks. Costs are per task, not per solved task as in [Compare models on cost per task](#compare-models-on-cost-per-task). Each score pools two runs on SWE-bench Pro and three on DeepResearch Bench II, unless its cell says otherwise:
 
 | Benchmark | Model | Effort | Score | Cost per task |
 |:---|:---|:---|:---|:---|
@@ -402,7 +412,7 @@ The following chart plots rubric score against cost per task for Claude Fable 5.
 
 **What to do.**
 
-- Sweep two or three effort levels on a sample of your own traffic, each in a separate session: changing top-level effort mid-session [invalidates the cache](#cache-repeated-context) and distorts the comparison. The curve is the baseline any multimodel strategy must beat ([step 2 of measuring on your own workload](#measure-on-your-own-workload)).
+- Sweep two or three effort levels on a sample of your own traffic, each in a separate session. Changing top-level effort mid-session [invalidates the cache](#what-breaks-the-cache) and distorts the comparison. The curve is the baseline any multimodel strategy must beat ([step 2 of measuring on your own workload](#measure-on-your-own-workload)).
 - On long-horizon coding, effort is a real tradeoff, which [re-running failures at higher effort](#re-run-failures-at-higher-effort) turns back into a saving. At `medium`, Claude Sonnet 5.5 scored about 7 points lower than at its default, `high`, on the SWE-bench Pro^([3](#refs)) subset for about 59% of the cost per task (2 runs each), and scored 62.7% compared with 77.8% on the internal agentic-coding benchmark^([11](#refs)) (1 attempt per task).
 - At `xhigh` and `max`, Claude Sonnet 5.5 can start its own rounds of review after it finishes a task, which takes more time and tokens. To keep that work on the task, add the prompt under “Thoroughness at `xhigh` and `max` effort” in [Prompting Claude Sonnet 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md#steer-initiative-and-scope) to your system prompt.
 - On research tasks, measure the model you ship. Claude Fable 5.2 scored 3.3 points higher at `high` than at `low` on DeepResearch Bench II, for 3.2 times the cost, and not measurably higher at `medium` than at `low`; Claude Opus 5.5 scored 13.3 points lower at `low` than at `medium` on DRACO^([21](#refs)). The two results come from different models on different benchmarks, so they show that the answer varies, not why.
@@ -436,7 +446,7 @@ Two controls do two different jobs: a session budget caps what one Claude Manage
 - At the cap, or a fraction past it, the session pauses with `stop_reason: budget_reached`; raising the budget resumes it. It is platform-enforced and works on any model with a list price. Deployments apply the same budget to each session they start.
 - **`max_tokens`** caps a single response, invisibly to the model, so lowering it does not make the model economize. The turns that needed the room are discarded and still billed. Retrying capped attempts rarely helps: at the same cap most of them fail again, and at a higher one you also pay for the wasted attempt.
 - Set `max_tokens` to 64,000 for agentic work, or to 128,000, the maximum, when a single cut-off attempt is costly. [Stream responses](../04-API-Reference/Guides/build-with-claude-streaming.md) that large, treat [`stop_reason: max_tokens`](../04-API-Reference/Guides/build-with-claude-handling-stop-reasons.md#max-tokens) as a failure, and save money with effort, which the model can see.
-- On Claude Haiku 5.5, raise a small `max_tokens` or lower effort: thinking is on by default and counts toward the cap, so a response can end before any text (see the [Claude Haiku 5.5 migration guide](models-haiku-5-5-migration-guide.md#configure-thinking)).
+- Leave room for thinking in `max_tokens`, even for a one-word answer. Thinking counts toward the cap, and [many models think by default](../04-API-Reference/Guides/build-with-claude-thinking-reference-configuration.md#thinking-types-by-model), so a response can end before any text (see [Thinking troubleshooting](../04-API-Reference/Guides/build-with-claude-thinking-troubleshooting.md#stopped-at-max-tokens)). You pay for the tokens generated, not for the cap, and lower effort usually generates fewer.
 
 The following table shows what each model solved and what a solved task cost at each cap on an internal repository-task benchmark^([12](#refs)), one attempt per task, each model at its default effort on the Messages API. The rows at 16,384 average two runs, and the other rows are one run each:
 
@@ -571,6 +581,10 @@ PHP
 
 Ruby
 
+Rust
+
+LanguagePython
+
 Python
 
 
@@ -618,7 +632,7 @@ The following table lists the levers in the order to try them. The figures come 
 | Data files through code execution | 92% on a data task of 25 questions, with prompt caching off | A gain: 25 of 25 correct instead of 7 | Faster | [Trim input and context tokens](#trim-input-and-context-tokens) |
 | Batch API | 50% | None | Results within 24 hours | [Batch work that can wait](#batch-work-that-can-wait) |
 | Prompt audit against the current model | 14% on both model upgrades tested | None; a gain on one | Faster (fewer tool rounds) | [Audit prompts against the current model](#audit-prompts-against-the-current-model) |
-| Upgrade the model | Usually less: up to 40% less on typical workloads, and up to 87% less per solved task on a coding benchmark | None on coding, a gain on most; lower on one research benchmark for Claude Fable 5.2 | Neutral | [Upgrade the model](#upgrade-the-model) |
+| Upgrade the model | On this page’s upgrades, up to 40% less on typical workloads and up to 87% less per solved task on a coding benchmark; two cost more in some tests | None on SWE-bench Pro or Terminal-Bench 3, a gain on most; a lower score on one research benchmark for Claude Fable 5.2 | Neutral | [Upgrade the model](#upgrade-the-model) |
 | Lower effort | On long coding tasks, `medium` cost about 30% to 52% less than `high`, and `low` about two thirds less | Up to 34 points lower, depending on the task and the model; 3.3 on one research agent | Faster | [Tune effort](#tune-effort) |
 | Re-run failures | About 40% less than running everything at `high`, at the same pass rate or slightly better | None | A second attempt on the tasks that fail | [Re-run failures at higher effort](#re-run-failures-at-higher-effort) |
 | Ask for shorter answers | About 13% less, from 39% fewer output tokens | None | Faster | [Set budgets and output caps](#set-budgets-and-output-caps) |
@@ -631,8 +645,6 @@ The following table lists the levers in the order to try them. The figures come 
 
 Run the [Claude API skill](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-claude-api-skill.md)’s `cost-optimize` command before you search for savings. It profiles where your tokens go and applies the levers in order, caching first:
 
-Let Claude Code find savings for you
-
 /claude-api cost-optimize
 
 claude.ai/codeWeb
@@ -640,8 +652,6 @@ Let Claude Code find savings for you
 
 
 Then run the `hillclimb` command in the directory that holds your evaluation:
-
-Let Claude Code run the search for you
 
 /claude-api hillclimb
 
@@ -664,6 +674,8 @@ Two settings determine whether you can trust the search’s answer:
 
 Except where a reference says otherwise, measurements are Anthropic-internal runs of these benchmarks. Unless noted, costs are USD at the list prices in effect when each benchmark ran; Claude Sonnet 5 figures use \$2 USD and \$10 USD per million input and output tokens. Claude Sonnet 5.5 figures from the September 24, 2026, runs use the same input and output prices and its current cache-read price, \$0.10 USD per million tokens, rather than its launch price of \$0.20 USD, applied to each run’s recorded token counts. Those runs used a pre-release build of Claude Sonnet 5.5, and no attempt in them was answered by a fallback model. Charts labeled “notional USD” price each request’s token counts at those rates rather than reporting invoices.
 
+Many of these benchmarks are public, so models might have seen their tasks in training. That can raise scores and change costs by different amounts for different models and settings. Treat the comparisons on this page as a guide, and confirm them on your own tasks. Reference 3 describes a check for recall on SWE-bench Pro.
+
 1.  **WideSearch:** Wong et al., “WideSearch: Benchmarking Agentic Broad Info-Seeking,” arXiv:2508.07999, 2025. Broad web-research tasks graded on a many-row table’s completeness and accuracy; 200 problems, 3 runs per configuration, run August 1 to 2, 2026. With Claude Fable 5 on this benchmark, DeepWideSearch (reference 6), BrowseComp (reference 4), and GDPval (reference 2), `low` effort gave up 1 to 3 points for a third to a half off the cost per task, `medium` matched the default’s accuracy at about 70% to 87% of its cost, and the default bought nothing measurable over `medium` on any of the four. The cost-concentration chart is a separate 20-problem run, 3 runs per problem, run August 3 to 4, 2026, costed from per-request billing records. It covers 59 of the 60 runs. The sixtieth, billed \$10.91 USD of the \$432.31 USD total, has no cost recorded with its result and is not included.
 2.  **GDPval:** OpenAI, “GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks,” 2025. Knowledge-work deliverables graded against task rubrics; a 210-task run of the released gold set, one attempt per task, run August 2, 2026. A Claude model grades, so absolute scores may differ from published results.
 3.  **SWE-bench Pro:** Scale AI, “SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?”, 2025.
@@ -671,6 +683,7 @@ Except where a reference says otherwise, measurements are Anthropic-internal run
     - **How priced:** Costs on this subset are priced as a customer’s organization is metered: each request’s prior prompt as a cache read and its new tokens as a 5-minute cache write, from the runs’ own usage records, checked against a customer ledger.
     - **Claude Opus 5.5 runs:** Claude Opus 5.5 figures average two runs at `low`, `medium` (its default), and `high`, and use one run at `xhigh`, all run September 19 to 20, 2026, with the same 16,384-token cap per turn as the August Claude Opus 5 runs; the cap cut off 2 `xhigh` attempts and none at other settings. Measured against `high`, Claude Opus 5.5 scored about 2.5 points lower at its default, `medium`, for about 70% of the cost per task, and about 8 points lower at `low` for about a third of the cost; `xhigh` scored about 1.4 points higher for 2.5 times the cost of `high`. The ratios come from unrounded costs.
     - **The 478 problems:** The Opus 5.5 runs used a version of the benchmark whose grading containers can reach only internal package mirrors. That version drops one problem whose test needs a live website, and on three more the reference solution fails there, so Opus 5.5 comparisons, and the Claude Fable 5.1 figures set beside them, use the remaining 478 problems.
+    - **Recall:** SWE-bench Pro is public, and models can reproduce parts of its tasks from training. A model judge found strong signs of recall on some of the problems. On the subset without those problems, Anthropic recounted the cost and score comparisons in [Why caching comes first](#why-caching-comes-first), [Compare models](#compare-models-on-cost-per-task), and [Tune effort](#tune-effort). It also recounted the table in [Upgrade the model](#upgrade-the-model) and the re-run policies in [Re-run failures at higher effort](#re-run-failures-at-higher-effort). Every comparison kept its direction, and every tie stayed a tie. Score gaps moved by less than 2 points, and no cost ratio changed by more than 11% of its value. Models might have seen the unflagged problems too, so the recount doesn’t rule out an effect of recall.
     - **Claude Sonnet 5.5 runs:** Claude Sonnet 5.5 ran the same version of the benchmark: two runs at its default, `high`, and two at `medium`, all on September 24, 2026, with the same 16,384-token cap per turn, which cut off none of its attempts. Its figures use the 478 problems, and so do the Claude Sonnet 5 figures set beside them, counted over those problems from their August runs.
     - **Claude Opus 5 runs:** The Claude Opus 5 SWE-bench Pro figures in [Upgrade the model](#upgrade-the-model) and in this reference average two runs at its default effort and use one run at `low`, all run August 4, 2026.
     - **Advisor, Claude Sonnet 5 pairings:** The Claude Sonnet 5 executor pairings with a Claude Opus 5 advisor behind the consult-rate examples in [Advisor strategy](#advisor-strategy-escalate-hard-decisions) ran on this subset through the same test setup: the pairing at the default effort was run twice (August 7 and August 8, 2026, a run and an exact replication), the low-effort pairing once (August 8, 2026), and, ten days later, Claude Sonnet 5 alone twice at its default effort (77.4%, the baseline for both pairings).
@@ -700,7 +713,7 @@ Except where a reference says otherwise, measurements are Anthropic-internal run
     - **Tools:** Every agent used the benchmark’s own shell and file tools, in an isolated virtual machine. Before any agent started, the evaluation removed installed copies of the corpus’s packages from that machine and checked that no connection from it succeeded.
     - **Results:** Mean F1 (range) and mean cost per run. Claude Haiku 5.5 alone: 0.577 (0.550 to 0.606), \$25 USD. Claude Sonnet 5.5 alone: 0.760 (0.669 to 0.788), \$103 USD. Claude Opus 5.5 alone at `low`: 0.489 (0.437 to 0.551), \$38 USD; at `medium`: 0.827 (0.797 to 0.850), \$200 USD; at `high`: 0.850 (0.829 to 0.876), \$236 USD. Claude Fable 5.1 alone at `low`: 0.829 (0.807 to 0.841), \$527 USD; at `medium`: 0.839 (0.817 to 0.856), \$603 USD; at `high`: 0.847 (0.829 to 0.861), \$716 USD. Claude Fable 5.2 alone at `low`: 0.866 (0.852 to 0.884), \$357 USD; at `medium`: 0.877 (0.863 to 0.884), \$378 USD; at `high`: 0.909 (0.896 to 0.925), \$563 USD. Claude Opus 5.5 with Claude Sonnet 5.5 subagents: 0.831 (0.814 to 0.850), \$139 USD; with Claude Haiku 5.5 subagents: 0.677 (0.640 to 0.718), \$47 USD. Claude Fable 5.1 with Claude Sonnet 5.5 subagents: 0.825 (0.812 to 0.858), \$172 USD; with Claude Haiku 5.5 subagents: 0.687 (0.660 to 0.723), \$88 USD. Claude Fable 5.2 with Claude Sonnet 5.5 subagents: 0.833 (0.795 to 0.856), \$165 USD; with Claude Haiku 5.5 subagents: 0.716 (0.683 to 0.773), \$85 USD. Among the other models’ configurations that score above 0.80, every pair of ranges overlaps. Differences in mean F1, with 95% intervals: Claude Opus 5.5 with Claude Sonnet 5.5 subagents scored 0.4 points higher than Claude Opus 5.5 alone at `medium` (1.1 lower to 1.9 higher), 1.9 lower than alone at `high` (0.6 to 3.2), and 7.1 higher than Claude Sonnet 5.5 alone (4.6 to 9.7). Alone, Claude Opus 5.5 scored 2.3 points higher at `high` than at `medium` (0.7 to 3.9). Claude Fable 5.1 alone scored 1.8 points lower at `low` than at `high` (0.8 to 2.8); at `high` it scored 2.0 points higher than Claude Opus 5.5 alone at `medium` (0.7 to 3.4) and 0.3 lower than Claude Opus 5.5 alone at `high` (1.5 lower to 1.0 higher). With Claude Sonnet 5.5 subagents, Claude Fable 5.1 scored 0.6 points lower than Claude Opus 5.5 (1.9 lower to 0.6 higher). Against Claude Opus 5.5 alone at `medium` and at `high`, Claude Fable 5.2 alone scored higher at each level, differences taken before rounding: at `low`, by 3.9 points (2.4 to 5.3) and 1.6 (0.3 to 2.9), for 1.8 and 1.5 times the cost; at `medium`, by 5.0 (3.6 to 6.3) and 2.7 (1.5 to 3.8), for 1.9 and 1.6 times; at `high`, by 8.2 (6.8 to 9.6) and 5.9 (4.7 to 7.1), for 2.8 and 2.4 times. It scored higher than Claude Fable 5.1 alone at the same level: by 3.6 points at `low` (2.6 to 4.7), 3.8 at `medium` (2.8 to 4.8), and 6.1 at `high` (5.3 to 7.0), for 32%, 37%, and 21% less. It scored 4.3 points lower at `low` than at `high` (3.3 to 5.3), for 37% less. With Claude Sonnet 5.5 subagents, Claude Fable 5.2 scored 0.2 points higher than Claude Opus 5.5 (1.3 lower to 1.7 higher), for 19% more, and scored 3.2 points lower than Claude Fable 5.2 alone at `low` (1.8 to 4.7), 4.3 lower than at `medium` (3.0 to 5.7), and 7.5 lower than at `high` (6.1 to 9.0), for 54%, 56%, and 71% less. One run of Claude Fable 5.2 alone at `high` ended early, without a score, and was replaced. The Claude Opus 5.5 pairing cost 31% less than Claude Opus 5.5 alone at `medium` and 41% less than alone at `high`. Alone, Claude Opus 5.5 cost 15% less at `medium` than at `high`. All seven of November’s runs of Claude Sonnet 5.5 alone scored below October’s three (0.669 to 0.775, compared with 0.783 to 0.788); the cause is not known, and every run counts. Claude Fable 5.1 with Claude Haiku 5.5 subagents cost \$85.77 USD per run in October and \$89.06 USD in November.
     - **How priced:** The platform’s list cost of each run’s sessions: tokens with prompt caching, plus session runtime. Five of Claude Opus 5.5’s runs at `high` are priced only from their token counts, at 5-minute cache prices, because each ran partly with the 1-hour cache duration, whose cache writes cost more. Claude Fable 5.2’s own tokens are priced from their counts, at list prices with 5-minute cache writes; in its runs alone, the runtime of its sessions, under 0.2% of a run’s cost, is left out. The cost of an extra check on tool calls, part of the evaluation’s safety setup, is left out.
-9.  **GPQA Diamond:** Rein et al., “GPQA: A Graduate-Level Google-Proof Q&A Benchmark,” 2023. The 198-question Diamond subset, model-graded against reference answers, advisor tokens metered per request. Claude Haiku 5.5 and Claude Sonnet 5.5, each alone and with a Claude Opus 5.5 advisor, and Claude Opus 5.5 alone ran two runs per configuration on October 7, 2026, all with [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) off, at each model’s default effort, and with refusals counted as wrong. A platform safety check refused one biology question per run on Claude Haiku 5.5 and Claude Sonnet 5.5 alone, one in two runs on Haiku 5.5 with the advisor, none on Sonnet 5.5 with the advisor, and six per run on Opus 5.5, which scored 91% with them counted as wrong and 93.5% on the questions it answered. Claude Haiku 5.5 alone scored 85%, 6 points below Opus 5.5. The advisor configurations added the tool without a prompt asking for consultations, and neither executor called the advisor on any question. The pairings scored 0.5 points (Claude Haiku 5.5) and 1.0 points (Claude Sonnet 5.5) above the executor alone, both within run-to-run noise.
+9.  **GPQA Diamond:** Rein et al., “GPQA: A Graduate-Level Google-Proof Q&A Benchmark,” 2023. The 198-question Diamond subset, model-graded against reference answers, advisor tokens metered per request. Claude Haiku 5.5 and Claude Sonnet 5.5, each alone and with a Claude Opus 5.5 advisor, and Claude Opus 5.5 alone ran two runs per configuration on October 7, 2026, all with [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) off, at each model’s default effort, and with refusals counted as wrong. A platform safety check refused one biology question per run on Claude Haiku 5.5 and Claude Sonnet 5.5 alone, one in two runs on Haiku 5.5 with the advisor, none on Sonnet 5.5 with the advisor, and six per run on Opus 5.5, which scored 91% with them counted as wrong and 93.5% on the questions it answered. Claude Haiku 5.5 alone scored 85%, 6 points below Opus 5.5. The advisor configurations added the tool without a prompt asking for consultations, and neither executor called the advisor on any question. The pairings scored 0.5 points (Claude Haiku 5.5) and 1.0 points (Claude Sonnet 5.5) above the executor alone, both within run-to-run noise.
 10. **DeepSWE:** Datacurve, “DeepSWE: Measuring Frontier Coding Agents on Original, Long-Horizon Engineering Tasks,” arXiv:2607.07946, 2026. The set has 113 original tasks across five languages with program-based verifiers. Pairings are two runs each, run August 7, 2026, with advisor tokens metered per request, and used a client-side advisor loop rather than the advisor tool, with identical accounting. Single-model effort sweeps are single runs priced from token counts, a cache-aware approximation. Costs per task are run totals divided by 113. On this benchmark a low-effort Claude Sonnet 5 executor with an advisor scored 23 points above the same executor alone.
 11. **Internal agentic-coding benchmark:**
     - **What was measured:** Anthropic-internal: 370 repository tasks graded by the repositories’ own tests. The API figures were measured with a plain API agent and a 128,000-token output cap, one run per configuration: Opus 5 alone at the default effort August 9 to 10, 2026, and at `low` and `medium` August 10, 2026; Claude Fable 5.1 alone at five explicitly set effort values August 20, 2026 (the chart shows three of them); and the pairing August 24 to 25, 2026.
@@ -801,7 +814,7 @@ Except where a reference says otherwise, measurements are Anthropic-internal run
     - **When:** The two searches ran on September 6, 2026, driven by the Claude API skill’s `hillclimb` command. The caching before-and-after pair ran on September 8, 2026.
     - **How scored:** In the searches, the starting points and the confirmed configuration are the mean of three held-out runs, kept steps were judged on two runs, and other candidates were scored on one or two runs. The caching pair: three runs each on all 114 tasks with only the harness’s cache breakpoints toggled, the configuration the `cost-optimize` command produced in an earlier run. Held-out numbers are on 57 tasks the search never read.
     - **How priced:** Cost per task prices the agent’s and the simulated user’s token counts at list prices (Claude Opus 5 \$5 USD and \$25 USD, Claude Sonnet 5 \$2 USD and \$10 USD per million input and output tokens, cache reads and writes at their published rates) and excludes the judge; percent changes come from unrounded costs; the monthly figure is the agent’s tokens alone, \$0.135 USD and \$0.047 USD per task, times 10,000. At 10,000 conversations a month, that is about \$1,350 USD before the first search and \$470 USD after.
-    - **Caveats:** These measurements ran on the previous Claude Opus and Claude Sonnet models: the caching pair ran on Claude Sonnet 5, the second search started from Claude Sonnet 5, and the first search went from Claude Opus 5 to Claude Sonnet 5.
+    - **Caveats:** These measurements ran on earlier Claude Opus and Claude Sonnet models. The caching pair ran on Claude Sonnet 5, and the second search started from that model. The first search went from Claude Opus 5 to Claude Sonnet 5.
     - **Caching pair:** The pair ran on Claude Sonnet 5 at the default effort. The public harness, as shipped, sends the whole conversation uncached on every turn. The cached configuration has one breakpoint on the system prompt and one on the latest message. Both searches ran with that caching on. Cost per task went from \$0.223 USD uncached to \$0.062 USD cached, a 72% saving, and the pass rate from 79.2% to 76.0%. Identical cached runs of that configuration ranged from 85 to 93 of 114 across days. Every cached run scored at or below every uncached run, but the gap of under 4 tasks sits inside the spread of identical cached runs, so the accuracy change is too small to measure at this sample size.
     - **How the search ran.** The `hillclimb` command asks four questions, presents a plan, and waits for approval before it spends anything. In the first search, the plan left the user simulator, grader, caching, temperature, and tasks unchanged. The last of the four questions began: `One pass over the full set is 114 cases x 1 rep on claude-opus-5, roughly 22 minutes.` Each round, the search proposes one change and runs the full set. It keeps the change only when the number moved and the predicted mechanism shows in the usage data. It stops when three rounds in a row bring nothing, then confirms the winner on fresh runs.
     - **First search, result.** The search cut cost per task by 61% while holding the pass rate within a 2-point band set before the search: from Claude Opus 5 at the default effort (\$0.142 USD a task, 76.0% passed) to Claude Sonnet 5 at `low` with one cost-neutral prompt edit (\$0.055 USD, 74.3%). The search cost \$179 USD in evaluation runs and \$228 USD in its own tokens.
@@ -900,3 +913,5 @@ Apply these levers one at a time to a working agent in a runnable notebook, with
 [Webinar: Building on the Claude Platform](https://www.anthropic.com/webinars/building-on-the-claude-platform-claude-fable-5-and-model-orchestration-patterns)
 
 Watch a walkthrough of the advisor and orchestrator patterns.
+
+[PreviousDefine success and build evaluations](../04-API-Reference/Test-Evaluate/test-and-evaluate-develop-tests.md)[NextReducing latency](../04-API-Reference/Test-Evaluate/test-and-evaluate-strengthen-guardrails-reduce-latency.md)

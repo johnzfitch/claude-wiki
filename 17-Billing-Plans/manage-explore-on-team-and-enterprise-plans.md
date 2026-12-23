@@ -2,7 +2,7 @@
 title: "Manage Explore on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944548-manage-explore-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-20T06:23:47Z"
+fetched_at: "2026-12-23T06:26:24Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -217,7 +217,7 @@ In **Organization settings \> Artifacts**, turn on **Achievements** to let users
 
 Select "Edit role access" next to **Organization artifacts in Explore**, or use "Edit role access" on a role's **Capabilities** tab. A role also needs Artifacts. Owners, Admins, Users, and roles set to "All capabilities" always have access.
 
-People without access can still open artifacts by link, and "Show on Explore" is hidden for them unless their artifact is already showing. Learn more about **[managing custom roles](https://support.claude.com/en/articles/13930452)**.
+People without access can still open artifacts by link, and "Show on Explore" is hidden for them unless their artifact is already showing. Learn more about **[managing custom roles](manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
 
 ### Labels
 

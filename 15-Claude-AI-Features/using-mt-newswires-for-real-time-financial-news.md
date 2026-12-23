@@ -1,153 +1,116 @@
 ---
-title: "Using MT Newswires for real-Time financial news · Claude Academy"
+title: "MT Newswires plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12663693-using-mt-newswires-for-real-time-financial-news"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:40Z"
-tags: ["claude-ai"]
+fetched_at: "2026-12-23T06:26:49Z"
+tags: ["claude-ai", "plugins"]
 ---
 
-# Using MT Newswires for real-Time financial news
+# MT Newswires
 
-Set up and use MT Newswires for real-time financial news delivering original multi-asset class market intelligence.
+Trusted real-time global financial news provider
 
-15 minClaude
+[Add to Claude](https://claude.ai/directory/441c79ad-8a68-4d73-9263-7cfcadd5d8cf)
 
-[Open Claude](https://claude.ai/new)
+(opens in new tab)
 
-The MT Newswires integration provides Claude with access to a premium real-time financial news service delivering original, unbiased multi-asset class market intelligence. This article explains how to set up and use MT Newswires to monitor breaking news and stay informed about market-moving events. The MT Newswires integration relies upon Claude’s ability to use remote connectors.
+- 
 
-## What This Integration Provides[](#what-this-integration-provides)
+  Developer tier
 
-### Capabilities[](#capabilities)
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
 
-The MT Newswires integration enables Claude to access premium real-time financial news and market intelligence covering multi-asset class markets.
+  Verified
+- 
 
-- **Real-Time Financial News Feeds:** Access live breaking news and corporate updates with original reporting covering 45,000+ securities globally. Claude retrieves the latest market-moving news when you ask.
+  Categories [Financial services](https://support.claude.com/marketplace/plugins?industry=industry-financial-services), [Papers and articles](https://support.claude.com/marketplace/plugins?topic=topic-papers-articles)
+- 
 
-- **Company-Specific News and Announcements:** Search for and monitor news related to specific companies or securities, including corporate actions, earnings announcements, and material events that impact market prices.
+  Made by [MT Newswires](https://www.mtnewswires.com/)
 
-- **Multi-Asset Class Coverage:** Access curated financial news across equities, fixed income, commodities, currencies, and other asset classes, providing comprehensive market coverage for diverse investment strategies.
+  (opens in new tab)
+- 
 
-- **Original Reporting:** Benefit from 28,000+ original stories per month, providing unique insights and analysis not available through aggregated news sources. MT Newswires maintains editorial independence and produces unbiased market intelligence.
+  Sign-in Required
 
-- **Noise-Free Content:** Receive curated, relevant financial news filtered to focus on material market events and company developments, reducing information overload and allowing Claude to surface the most important updates for your needs.
+Plugin URL
 
-## How Claude Uses MT Newswires Data[](#how-claude-uses-mt-newswires-data)
+`https://mcp.mtnewswires.com/mcp`
 
-Claude applies real-time financial news from MT Newswires to support your market analysis and investment research.
+ListedNovember 2025
 
-- **Real-Time Market Monitoring:** Claude pulls the latest financial news when you ask and flags market-moving events affecting specific securities, sectors, or portfolios you’re tracking.
+More info[Documentation (opens in new tab)](https://www.mtnewswires.com/mcp-server)[Support (opens in new tab)](https://www.mtnewswires.com/contact-us#Individual-Subscribers)[Privacy policy (opens in new tab)](https://www.mtnewswires.com/privacy-policy)
 
-- **Trading Application News Feeds:** Integrate current news directly into trading workflows, providing context for price movements and helping identify trading opportunities based on breaking developments.
+MT Newswires' MCP server delivers real-time, low-latency financial news across equities, fixed income, commodities, FX, and macroeconomics. Structured and machine-readable, it integrates seamlessly into AI, trading, and analytics systems, providing scalable, reliable, event-driven intelligence from MT Newswires' global newsroom trusted by leading banks, brokerages, and data providers.
 
-- **Research Platform Content:** Access original financial journalism and analysis to supplement investment research, providing additional perspectives on companies, industries, and market trends beyond traditional data sources.
+## Tools
 
-- **Multi-Asset Intelligence:** Access comprehensive news coverage across asset classes to support diversified investment strategies, from equity research to fixed income analysis and commodity market insights.
+- fetch_news_by_security
+- fetch_news_batch
+- search_news
+- search_news_by_metacode
+- list_metacodes
+- format_news
+- onboarding
 
-## Setting Up MT Newswires Integration[](#setting-up-mt-newswires-integration)
+Only use plugins from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won’t change.
 
-### For Organization Owners[](#for-organization-owners)
+## Related plugins
 
-You will need to contact MT Newswires to get access to the MCP server.
+[View all plugins](https://support.claude.com/marketplace/plugins)
 
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+### [PubMed](https://support.claude.com/marketplace/plugins/pubmed-connector)
 
-2.  Use the Add button to browse all available connectors, then find **MT Newswires** and add it for your team.
+Anthropic verified
 
-### For Individual Users[](#for-individual-users)
+Search biomedical literature from PubMed
 
-Open [MT Newswires in the connectors directory(opens in new tab)](https://claude.ai/directory/mt-newswires), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
 
-## Common Use Cases[](#common-use-cases)
+Add PubMed in Claude (opens in new tab)
 
-### Real-Time Market News Integration[](#real-time-market-news-integration)
+### [Firecrawl](https://support.claude.com/marketplace/plugins/firecrawl-connector)
 
-Example input prompt:
+Anthropic verified
 
-What’s the latest breaking news on Tesla (TSLA)? Focus on any news from the past 24 hours that could impact the stock price.
+Search and extract web data
 
-
 
-Open in Claude
+Add Firecrawl in Claude (opens in new tab)
 
-**When to use:** Monitor breaking news for specific securities you’re tracking or analyzing, particularly during trading hours or around major events.
+### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 
-**Tip:** Request news for specific time windows (past hour, past day) to focus on the most recent and relevant developments.
+Anthropic verified
 
-### Portfolio Monitoring[](#portfolio-monitoring)
+Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources that move markets.
 
-Example input prompt:
 
-Check the latest news for my portfolio holdings: AAPL, MSFT, GOOGL, AMZN, and NVDA. Flag any material corporate announcements or market-moving news affecting these companies.
+Add Bigdata.com in Claude (opens in new tab)
 
-
+### [Morningstar](https://support.claude.com/marketplace/plugins/morningstar-connector)
 
-Open in Claude
+Anthropic verified
 
-**When to use:** Check the news on your portfolio positions regularly to stay informed about developments that may impact your investments.
+Up-to-date investment and market insights
 
-**Why it matters:** Early awareness of material news allows you to respond quickly to market-moving events and make informed portfolio decisions.
 
-### Sector-Specific News Analysis[](#sector-specific-news-analysis)
+Add Morningstar in Claude (opens in new tab)
 
-Example input prompt:
+### [Moody's Credit MCP](https://support.claude.com/marketplace/plugins/moodys-analytics)
 
-What are the major news stories affecting the semiconductor industry today? Include companies like NVDA, AMD, INTC, and TSM.
+Anthropic verified
 
-
+Risk insights, analytics, and decision intelligence
 
-Open in Claude
 
-**When to use:** Research sector trends and identify common themes or developments affecting multiple companies within an industry.
+Add Moody's Credit MCP in Claude (opens in new tab)
 
-**Typical focus:** Major industry developments, regulatory changes, supply chain news, or competitive dynamics that impact the sector broadly.
+### [Fitch Solutions](https://support.claude.com/marketplace/plugins/fitch-solutions)
 
-### Event-Driven Research[](#event-driven-research)
+Anthropic verified
 
-Example input prompt:
+Fitch credit intelligence, inside your AI workflow
 
-Summarize the key developments and market reaction to Apple’s earnings announcement yesterday. What were the main highlights and how did analysts respond?
 
-
+Add Fitch Solutions in Claude (opens in new tab)
 
-Open in Claude
-
-**When to use:** Quickly understand market reactions and key takeaways following earnings releases, product launches, or other corporate events.
-
-**Key benefit:** Rapidly synthesize multiple news sources to get a complete picture of how markets are interpreting major company events.
-
-### Breaking News Alerts[](#breaking-news-alerts)
-
-Example input prompt:
-
-Find the latest breaking news related to Federal Reserve policy announcements, interest rate decisions, or inflation data releases.
-
-
-
-Open in Claude
-
-**When to use:** Stay informed about macroeconomic developments that could impact broader market conditions and investment strategies.
-
-**Note:** MT Newswires provides curated financial news, helping filter out noise and focus on material market-moving events.
-
-## Tips for Using MT Newswires[](#tips-for-using-mt-newswires)
-
-- Specify time windows for news searches (past hour, day, week) to focus on relevant updates
-
-- Use specific ticker symbols or company names for targeted news retrieval
-
-- Request news summaries for quick overviews or detailed analysis for in-depth research
-
-- Combine MT Newswires with other financial data integrations for comprehensive analysis
-
-- Check the news on portfolio holdings or watchlist securities regularly
-
-- Consider news freshness - MT Newswires provides real-time updates as events unfold
-
-- Focus on material events and filter out noise by requesting curated, relevant news only
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [How Claude Uses MT Newswires Data](#how-claude-uses-mt-newswires-data)
-- [Setting Up MT Newswires Integration](#setting-up-mt-newswires-integration)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using MT Newswires](#tips-for-using-mt-newswires)
+View more

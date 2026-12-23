@@ -67,7 +67,7 @@ Two MDM keys let you restrict Cowork's scope on managed devices. Both are device
 
 - **Disable desktop extensions:** Set `isDesktopExtensionEnabled` to false to block MCPB and DXT extension servers from running.
 
-Both controls are described in **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
+Both controls are described in **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
 
 These MDM keys govern the Claude Desktop app, so they apply to local sessions and to anything a session in the cloud reaches through the desktop app. Local MCP servers don't run in sessions in the cloud.
 
@@ -105,7 +105,7 @@ Not by default. Sessions in the cloud run in isolated environments on Anthropic'
 
 Yes. Cowork via Claude, Claude Desktop, and Claude Mobile is captured in Compliance API. Learn more about **[retrieving remote sessions in the Compliance API](../04-API-Reference/Other/manage-claude-compliance-content-data.md)**.  
 ​  
-If you're a Team or Enterprise plan admin, you can **[use OpenTelemetry (OTel) to monitor Claude Cowork activity](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry)** across your organization.
+If you're a Team or Enterprise plan admin, you can **[use OpenTelemetry (OTel) to monitor Claude Cowork activity](monitor-claude-cowork-activity-with-opentelemetry.md)** across your organization.
 
 ### Can endpoint detection (EDR) tools inspect activity inside the VM?
 

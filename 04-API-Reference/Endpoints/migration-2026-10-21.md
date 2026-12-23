@@ -2,25 +2,17 @@
 title: "Migrating to API version 2026-10-21 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/api/migration-2026-10-21"
 category: "04-API-Reference/Endpoints"
-fetched_at: "2026-12-16T06:21:15Z"
+fetched_at: "2026-12-23T06:25:42Z"
 tags: ["api", "cli", "sdk"]
 ---
 
+2.  [API versions](versioning.md)
+
 # Migrating to API version 2026-10-21
-
-Copy page
-
-
 
 Upgrade a Claude API integration from API version 2023-06-01 to 2026-10-21: the SDK version to install and the code changes to make.
 
-Copy page
-
-
-
 This guide lists the code changes for moving from API version `2023-06-01` to `2026-10-21`. The [upgrade steps](#migration-checklist) say what to do, in order.
-
-The easiest way to upgrade your code
 
 /claude-api api-version
 
@@ -36,15 +28,15 @@ The easiest way to upgrade your code
 
     If you use an SDK, your requests use the API version that was current when your SDK’s major version was released. The versions shown for your language are the first to use `2026-10-21`, so upgrade to them. If you call the API without an SDK, set the `anthropic-version` header to `2026-10-21`.
 
-    cURL
-    CLI
-    Python
-    TypeScript
-    C#
-    Go
-    Java
-    PHP
-    Ruby
+    cURLcURL
+    CLICLI
+    PythonPython
+    TypeScriptTypeScript
+    C#C#
+    GoGo
+    JavaJava
+    PHPPHP
+    RubyRuby
 
     Python
 
@@ -143,19 +135,19 @@ Earlier SDK and CLI versions sent `anthropic-version: 2023-06-01` with every req
 
 In earlier versions, `MessageParam` was one type for all roles. Each role now has a type of its own: `UserMessageParam`, `AssistantMessageParam`, and `SystemMessageParam`. `BetaMessageParam` is split the same way, into `BetaUserMessageParam`, `BetaAssistantMessageParam`, and `BetaSystemMessageParam`. The requests that the SDK sends have the same fields and values as before.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 Python
 
@@ -203,17 +195,17 @@ Two more apply to `BetaMessageParam` only:
 
 This affects the C#, Go, Java, PHP, and Ruby SDKs and one CLI flag. In earlier versions, a required field that can hold only one value had an enum type of its own with a single member. These fields are now constants, and the enum types are gone. The JSON that the SDK sends and reads is the same.
 
-CLI
+CLICLI
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 CLI
 
@@ -223,9 +215,9 @@ CLI
 
 This affects the TypeScript and Ruby SDKs. Client-side compaction in the tool runner is removed in favor of server-side compaction, which summarizes the conversation inside the API instead of with an extra request from the client.
 
-TypeScript
+TypeScriptTypeScript
 
-Ruby
+RubyRuby
 
 TypeScript
 
@@ -264,21 +256,21 @@ The legacy Text Completions API is removed from the TypeScript, Go, Java, and Ru
 
 The non-beta Models methods no longer take `betas`, and the `ant models` commands no longer take `--beta`. To send beta headers, call the same methods on `client.beta.models`, or `ant beta:models` in the CLI. In the SDK, those methods return `BetaModelInfo` where the non-beta ones return `ModelInfo`.
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 Python
 
@@ -308,21 +300,21 @@ Authorization: Bearer <key>
 
 
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 Python
 
@@ -332,21 +324,21 @@ This applies to the `api_key` argument and the `ANTHROPIC_API_KEY` environment v
 
 #### If a proxy or gateway reads `X-Api-Key`
 
-CLI
+CLICLI
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 Python
 
@@ -377,15 +369,15 @@ This affects the Python, TypeScript, Go, PHP, and Ruby SDKs.
 
 If you removed `X-Api-Key` so that a request sent only an authentication token, delete that code instead of changing it, because removing `Authorization` would remove the token. [A client holds one credential](#sdk-one-credential), so make sure that it’s the token: with none passed in code and both `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` set, the client uses the key.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-Go
+GoGo
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 Python
 
@@ -397,19 +389,19 @@ Code that passes `extra_headers={"X-Api-Key": omit}` to keep the key off a reque
 
 An API key and an authentication token now share a header, so an SDK client holds one credential. With none passed in code, it follows the [credential precedence](../Other/manage-claude-wif-reference.md#credential-precedence) order.
 
-Python
+PythonPython
 
-TypeScript
+TypeScriptTypeScript
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 Python
 
@@ -439,17 +431,17 @@ If you relied on sending both, for example a token for a gateway and a key for t
 
 These changes each affect one SDK or the CLI.
 
-CLI
+CLICLI
 
-C#
+C#C#
 
-Go
+GoGo
 
-Java
+JavaJava
 
-PHP
+PHPPHP
 
-Ruby
+RubyRuby
 
 CLI
 
@@ -485,3 +477,5 @@ Starting with the versions under [Switch to 2026-10-21](#upgrade), the SDK and t
 - **TypeScript:** The platform packages (`@anthropic-ai/bedrock-sdk`, `@anthropic-ai/vertex-sdk`, `@anthropic-ai/foundry-sdk`, `@anthropic-ai/aws-sdk`, and `@anthropic-ai/google-cloud-sdk`) change license in their own 1.0.0 releases.
 - **C#:** The other packages (`Anthropic.Bedrock`, `Anthropic.Vertex`, `Anthropic.Foundry`, `Anthropic.Aws`, `Anthropic.GoogleCloud`, and `Anthropic.Mcp`) change license in their own 1.0.0 releases.
 - **Java:** The change covers every `com.anthropic` artifact.
+
+[PreviousAPI versions](versioning.md)[NextIP addresses](ip-addresses.md)

@@ -489,7 +489,7 @@ Price and plans are subject to change at Anthropic's discretion.
 
 You'll need usage credits enabled before you can purchase bundles. If you haven't set up usage credits yet, see the relevant guide for your plan:
 
-- **[Manage usage credits for paid Claude plans](../17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md)** (Pro, Max, and Ultra)
+- **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans)** (Pro, Max, and Ultra)
 
 - **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-extra-usage-for-team-and-seat-based-enterprise-plans)** (Team)
 
@@ -579,7 +579,7 @@ There is no single correct architecture for a child safety program. The viable a
 
 **Detection & blocking services.** If your deployment allows users to upload or generate images or videos, or interact with other users, you can implement detection on your own infrastructure. Organizations may choose to build custom classifiers tailored to their threat model, though for many, a vendor or partner solution may be the more practical path. There are several providers that offer hash-matching, image, video, or text classifier solutions. For example, one widely deployed option is **[Thorn's Safer](https://safer.io/solutions/)**, which provides hash-matching against known CSAM and classifiers for novel material and grooming signals. The **[Internet Watch Foundation](https://www.iwf.org.uk/our-technology/our-services/)** (IWF) offers its member companies a **[suite of services](https://www.iwf.org.uk/our-technology/our-services/)** for detecting, blocking, and responding to CSAM on their platforms, including hash lists and a URL blocklist. The Tech Coalition's Pathways program (described below) can help companies evaluate and access detection options suited to their platform.
 
-**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#ed8089ad99888e85838281828a948e828c818499848283c3829f8a)** for an initial consultation.
+**Program development and operational guidance.** The **[Tech Coalition](https://technologycoalition.org/)** is an industry alliance focused on preventing online child sexual exploitation and abuse. Its free **[Pathways](https://technologycoalition.org/programs/pathways/)** program is designed for startups and small to mid-sized platforms and provides templates for building a child safety program, guidance on CSAM detection and NCMEC reporting, insight into global regulatory requirements, and support on emerging risks such as financial sextortion and AI-generated harms. Anthropic is a Tech Coalition member. You can contact the **[Tech Coalition team](https://support.claude.com/cdn-cgi/l/email-protection#3e535a7e4a5b5d565051525159475d515f52574a57515010514c59)** for an initial consultation.
 
 **Reporting.** US-based platforms with actual knowledge of apparent CSAM are legally required to report to **[NCMEC's CyberTipline](https://report.cybertip.org/)**. Platforms can **[register with NCMEC](https://esp.ncmec.org/registration)** to gain access to the CyberTipline reporting system, and NCMEC publishes additional **[legal resources](https://www.missingkids.org/gethelpnow/support/legalresources)** on reporting obligations. Platforms operating in other jurisdictions should consult local reporting requirements; INHOPE maintains a **[directory of national hotlines](https://www.inhope.org/EN#hotlineReferral)**. As you build your program, consider incorporating logging for the purposes of transparency reporting.
 
@@ -1111,19 +1111,21 @@ This produces a complete, ordered transcript of the interaction in both deployme
 
 ---
 
-## Configuring session security settings | Claude Help Center
+## Configure session security settings | Claude Help Center
 
-Source: https://support.claude.com/en/articles/13163631-configuring-session-security-settings
-Path: 22-Safety-Policy/configuring-session-security-settings.md
+Source: https://support.claude.com/en/articles/13163631-configure-session-security-settings
+Path: 22-Safety-Policy/configure-session-security-settings.md
 
-# Configuring session security settings
+# Configure session security settings
+
+Updated today
 
 
 This feature is available to Owners, Primary Owners, and members with a custom role that has the Identity & Access permission set to "Can manage" on Enterprise plans. It is also available to Console Admins.
 
 Session duration controls allow you to set a maximum session length for all users in your organization. When enabled, users will need to sign in again after the specified period, even if they've been actively using Claude. This helps protect your organization by limiting how long a compromised session could remain valid.
 
-## Enabling session length settings
+## Enable session length settings
 
 ### For Enterprise Admins
 
@@ -1131,7 +1133,7 @@ Session duration controls allow you to set a maximum session length for all user
 
 2.  Navigate to **[Organization settings \> Organization and access](https://claude.ai/admin-settings/organization)**.
 
-3.  Locate the **Session security** section.
+3.  Locate the **Security** section.
 
 4.  Click "Enable" next to **Shortened session length**, then select a duration from the dropdown: 1 day, 7 days, 14 days, or 28 days.
 
@@ -1141,9 +1143,9 @@ Session duration controls allow you to set a maximum session length for all user
 
 1.  Log in to your Console account as an Admin.
 
-2.  Navigate to **[Settings \> Organization and access](../04-API-Reference/Other/spending-rate-limits.md)**.
+2.  Go to the **[Security](../04-API-Reference/Other/playground.md)** page.
 
-3.  Locate the **Session security** section.
+3.  Locate the **Policies** section.
 
 4.  Click "Enable" next to **Shortened session length**, then select a duration from the dropdown: 1 day, 3 days, or 7 days.
 
@@ -1157,7 +1159,7 @@ Session duration controls allow you to set a maximum session length for all user
 
 - Users whose sessions expire will be directed to sign in again.
 
-## Updating session duration
+## Update session duration
 
 You can change the session duration at any time by selecting a new value from the dropdown. If you select a shorter duration:
 
@@ -1165,7 +1167,7 @@ You can change the session duration at any time by selecting a new value from th
 
 - Sessions scheduled to expire beyond the new duration will have their expiration shortened accordingly.
 
-## Disabling session length settings
+## Disable session length settings
 
 To disable session duration, select "Disable" next to **Shortened session length**. Existing active sessions will continue to expire at their scheduled time. New sessions will return to default behavior, where sessions remain active as long as the user stays active.
 
@@ -1467,7 +1469,7 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#bacfc9dfc8c9dbdcdfcec3fadbd4ced2c8d5cad3d994d9d5d7).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f28781978081939497868bb2939c869a809d829b91dc919d9f).
 
 ---
 
@@ -1503,80 +1505,6 @@ Our evaluation of whether to tailor use restrictions to the mission and legal au
 
 ---
 
-## Export your Claude data | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9450526-export-your-claude-data
-Path: 22-Safety-Policy/export-your-claude-data.md
-
-# Export your Claude data
-
-
-Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. On Pro, Max, and Ultra plans, they include your Claude Duet chats, working notes, and scheduled tasks, but not your files. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](../15-Claude-AI-Features/see-your-monthly-recap.md)**. Exports list artifacts as links.
-
-If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
-
-Individual Claude users can export user information and chat history from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
-
-To export your data:
-
-1.  Go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
-
-2.  Click “Export data”.
-
-Once the export has been processed, you will receive a download link via email.
-
-Please note:
-
-- There may be a small delay while the export is generated.
-
-- The email will be sent to the address associated with your account.
-
-- You must be signed in to your account to download your data using this link.
-
-- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
-
-- Some newer chats may be in a separate ZIP file. Unzip each file into its own folder, because files with the same name may overwrite each other. In these chats, long tool results may be shortened and some details left out.
-
-- The export we email when a personal account closes may be missing some newer chats or their messages, so export your data before it closes.
-
-- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
-
-------------------------------------------------------------------------
-
-## Export your data on a Team or Enterprise plan
-
-If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats and links to artifacts you own. It doesn’t include the contents of files you uploaded. If you leave the organization, you may not be able to open those links. Your export doesn't have a separate Claude Meetings (beta) folder yet.
-
-**Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
-
-------------------------------------------------------------------------
-
-## Artifacts in your export
-
-**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
-
-Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
-
-Your export also includes your Claude profile, a list of the artifacts you added or asked to add to your profile or Explore, and your hearts. Each heart shows when you gave it, plus the artifact's link if it's still public.
-
-The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
-
-To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
-
-A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
-
-**Important:** Save any artifacts you want to keep before you delete or close your account. You can’t open the links afterward. The export we email you when your personal account closes doesn’t include copies of your artifacts. Even if it lists them as links, don’t rely on the links to open.
-
-------------------------------------------------------------------------
-
-## Can I import or migrate this data to another Claude account?
-
-Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
-
-If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
-
----
-
 ## Get started with Claude Data | Claude Help Center
 
 Source: https://support.claude.com/en/articles/17454700
@@ -1591,7 +1519,7 @@ Claude Data turns questions about your company’s data into dashboards, data st
 
 This guide covers connecting your data, creating and refining your work, and sharing it. Claude Data was previously called Claude Dashboards, and dashboards you’ve already made keep working.
 
-Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or zero data retention (ZDR), certified queries stay off until an owner turns them on. Claude Data isn't available to organizations with a hybrid deployment.
+Claude Data is available on Pro, Max, Ultra, Team, and Enterprise plans. It's on by default on Team plans and for most Enterprise organizations. Certified queries and live sharing are available on Team and Enterprise plans, and both are on by default on Team plans. On Enterprise plans, live sharing is off by default, and certified queries turn on by default for most organizations on January 6, 2027, unless an owner has already saved a setting. For organizations with customer-managed encryption keys (CMEK) or organization-wide zero data retention (ZDR), certified queries stay off until an owner turns them on. Claude Data isn't available to organizations with a hybrid deployment.
 
 ## How Claude Data works
 
@@ -1617,7 +1545,7 @@ Before you create anything, connect the data you want to ask about:
 
 - **Other apps you’ve connected to Claude:** For example, ask for a dashboard of your Salesforce opportunities.
 
-Learn more about **[connecting your apps to Claude](https://support.claude.com/en/articles/11176164)**.
+Learn more about **[connecting your apps to Claude](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
 
 ## Create with Claude Data
 
@@ -1870,8 +1798,6 @@ Path: 22-Safety-Policy/holiday-2026-usage-promotion.md
 
 # Holiday 2026 usage promotion
 
-Updated today
-
 
 From December 21, 2026 at 11am PT to January 3, 2027 at 4pm PT, your usage goes twice as far on Pro, Max, Ultra, Team and seat-based Enterprise plans. It's a limited-time thank-you. The 2x applies by itself. Plans that started before December 21 at 10am PT also get one limit reset to use.
 
@@ -1919,15 +1845,17 @@ While supplies last, one per person. 18+. Ships only where Brilliant ships. Void
 
 ## How can I create and manage projects? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects
-Path: 22-Safety-Policy/how-can-i-create-and-manage-projects.md
+Source: https://support.claude.com/en/articles/9519177
+Path: 22-Safety-Policy/how-can-i-create-and-manage-projects-claude-help-center.md
 
 # How can I create and manage projects?
+
+Updated today
 
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 
-This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**.
 
 ## How to create a project
 
@@ -2049,7 +1977,7 @@ Each project has its own memory. While working in a project, Claude uses the pro
 
 You can turn memory off for a single chat, inside or outside a project, by turning off "Memory" in the "+" menu before you send your first message. A project chat started this way doesn't use or add to the project's memory.
 
-Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_82126ebcc9)**
+Refer to our article on chat search and memory for more information: **[What is Claude’s memory?](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_82126ebcc9)**
 
 ------------------------------------------------------------------------
 
@@ -2103,7 +2031,7 @@ There are two ways to make archived project active again:
 
 ## Delete projects
 
-**Important:** Deleting a project is permanent. You can't restore a deleted project or its chats, files, and instructions. If you might need the project again, **[archive it instead](#h_b7ab8bdcf4)**. It's not possible to delete archived projects. To see the option to delete an archived project, you must unarchive it first.
+**Important:** Deleting a project is permanent. You can't restore a deleted project or its chats, files, and instructions. If you might need the project again, **[archive it instead](#h_b7ab8bdcf4)**. It's not possible to delete archived projects. To see the option to delete an archived project, you must unarchive it first. If you upgraded a project, keep the original. If you delete it, its chats are permanently deleted and disappear from the new project too.
 
 ### From the “Projects” page
 
@@ -2124,6 +2052,84 @@ There are two ways to make archived project active again:
 3.  Select "Delete."
 
 4.  Confirm deletion in the pop-up by clicking "Yes, delete."
+
+---
+
+## Export your Claude data | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data
+Path: 22-Safety-Policy/how-can-i-export-my-claude-data.md
+
+# Export your Claude data
+
+Updated today
+
+
+Data exports are available to individual Claude users on Free, Pro, Max, and Ultra plans. Data exports include conversation data and the user data for your account, along with any voice recordings you've shared with Anthropic. They don't include the original files you uploaded. Data exports don’t yet include your saved Personal Finance dashboard. On Pro, Max, and Ultra plans, they include your Claude Duet chats, working notes, and scheduled tasks, but not your files. They include your saved monthly recaps, with some exceptions. For details, see **Is my recap in my data export?** in **[See your monthly recap](https://support.claude.com/en/articles/15672559-see-your-monthly-recap)**. Exports list artifacts as links.
+
+If you’re on a Team or Enterprise plan, you can export your own data once an organization Owner or Primary Owner turns this on. Primary Owners export the whole organization’s data instead.
+
+Individual Claude users can export user information and chat history from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)** on the web app or Claude Desktop. It's not possible to run an export from Claude for iOS or Android.
+
+To export your data:
+
+1.  Go to **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**.
+
+2.  Click “Export data”.
+
+Once the export has been processed, you will receive a download link via email.
+
+Please note:
+
+- There may be a small delay while the export is generated.
+
+- The email will be sent to the address associated with your account.
+
+- You must be signed in to your account to download your data using this link.
+
+- The download link will expire 24 hours after it's created, and it may work only once, so download the file right away.
+
+- If only a small file called `manifest.json` downloads, open it to find the links to your data. While you're signed in to the same account, open one link at a time and let each file finish downloading.
+
+- Some newer chats may be in a separate ZIP file. Unzip each file into its own folder, because files with the same name may overwrite each other. In these chats, long tool results may be shortened and some details left out.
+
+- The export we email when a personal account closes may be missing some newer chats or their messages, so export your data before it closes.
+
+- If your link expires, you can request a new one by repeating the export process. If the link was emailed to you because your personal account closed, you can't repeat the export. If it has expired or won't open, **[contact Support](../15-Claude-AI-Features/how-to-get-support.md#h_d6fc679aa4)** soon: once the account's data is deleted, the export can't be sent again. An owner of your organization may need to reach out for you.
+
+------------------------------------------------------------------------
+
+## Export your data on a Team or Enterprise plan
+
+If you’re on a Team or Enterprise plan, you can export your own chats by following the steps above once an owner turns on the “Allow members to export their own data” setting for your organization. If you don’t see the “Export data” button, ask an owner whether the setting is on. The export includes your own chats and links to artifacts you own. It doesn’t include the contents of files you uploaded. If you leave the organization, you may not be able to open those links. Your export doesn't have a separate Claude Meetings (beta) folder yet.
+
+**Important:** Primary Owners don’t see the “Export data” button in their personal settings. Primary Owners export the whole organization’s data from **[Organization settings \> Data and privacy](https://claude.ai/admin-settings/data-privacy-controls)** instead. Learn more about **[exporting your organization’s data](https://support.claude.com/en/articles/13346720)**.
+
+------------------------------------------------------------------------
+
+## Artifacts in your export
+
+**Note:** We’re removing artifacts’ saved data from exports. Until this change reaches you, your export may still include it.
+
+Your export includes a list of artifacts with a link to each one. The list can also include details such as title, description, type, dates, view counts, and how many people each artifact is shared with.
+
+Your export also includes your Claude profile, a list of the artifacts you added or asked to add to your profile or Explore, and your hearts. Each heart shows when you gave it, plus the artifact's link if it's still public.
+
+The export doesn’t include artifacts’ text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
+
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_1403132eb8)**.
+
+A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
+
+**Important:** Save any artifacts you want to keep before you delete or close your account. You can’t open the links afterward. The export we email you when your personal account closes doesn’t include copies of your artifacts. Even if it lists them as links, don’t rely on the links to open.
+
+------------------------------------------------------------------------
+
+## Can I import or migrate this data to another Claude account?
+
+Exported data can't be imported into another personal Claude account, and we don't support migrating data between personal accounts.
+
+If you're joining a Team or Enterprise organization, you can bring much of your work directly into the organization's workspace without an export. Not everything moves. You can do this only if you use the same email address for your personal account and your organization. For details, see **[Move your personal Claude account to a Team or Enterprise organization](../21-Account-Support/can-individuals-with-pro-or-max-plan-accounts-migrate-them-to-team-or-enterprise-plan.md)**.
 
 ---
 
@@ -2211,118 +2217,12 @@ If you need custom rate limits, monthly invoicing, or hands-on support, **[conta
 
 ---
 
-## How do usage and length limits work? | Claude Help Center
-
-Source: https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work
-Path: 22-Safety-Policy/how-do-usage-and-length-limits-work.md
-
-# How do usage and length limits work?
-
-
-When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
-
-- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
-
-- **[Pro plan](../17-Billing-Plans/what-is-the-pro-plan.md#h_62ccc00135)**
-
-- **[Max plan](../17-Billing-Plans/what-is-the-max-plan.md#h_cfd2904008)**
-
-- **[Ultra plan](../17-Billing-Plans/what-is-the-ultra-plan.md)**
-
-- **[Team plan](../17-Billing-Plans/what-is-the-team-plan.md#h_b59203dff2)**
-
-- **[Enterprise plan](../17-Billing-Plans/what-is-the-enterprise-plan.md#h_8294bce903)**
-
-## What are usage limits?
-
-Usage limits control how much you can interact with Claude over a specific time period. Think of this as your "conversation budget" that determines how many messages you can send to Claude, or how long you can work with Claude Code, before needing to wait for your limit to reset. Paid plans have two types of usage limits: a session limit that resets every five hours, and weekly limits that reset once every week.
-
-Your usage is affected by several factors, including the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected. Different subscription plans (Pro, Max, Ultra, Team, etc.) have different usage allowances, with paid plans offering higher limits.
-
-Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop, Claude Duet) counts towards the same usage limit. Claude Duet's proactive work, like the morning brief and check-ins, counts toward your weekly limit but not your five-hour limit.
-
-Learn more about **[changing model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.
-
-### How does the five-hour limit work?
-
-The five-hour limit controls how much you can use Claude within a five-hour period. The period starts when you send your first message, and your limit resets in full five hours later. If you reach the limit before then, you can use Claude again once it resets.
-
-You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
-
-Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
-
-### How do weekly limits work?
-
-Weekly limits apply across all models, and some plans also have a separate weekly limit for Fable. Weekly limits reset at a fixed time each week that is assigned to your account. Your reset day and time stay the same regardless of when you start using Claude or when your subscription begins, and you receive your full weekly allowance each cycle. You can see your next reset time in **[Settings \> Usage](https://claude.ai/settings/usage)**.
-
-### Can usage limits change?
-
-Yes. We may adjust usage limits at our discretion to manage capacity and ensure fair access to all users. For example, we may limit your usage with weekly and monthly caps or model and feature usage. We don't guarantee uninterrupted service.
-
-## How can I get unlimited usage?
-
-There are a couple of different ways to increase your usage depending on your plan:
-
-- If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
-
-  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
-
-  - **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/12005970.md)**
-
-- If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
-
-For strategies to maximize your message allotment, see **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
-
-## What are length limits?
-
-Length limits relate to Claude's context window—the amount of information Claude can work with in a single chat. Think of the context window as Claude's working memory that determines how much content it can process and remember at once.
-
-**Note**: The context window size depends on which model you're using. On paid plans, the newest models support up to a 1M token context window, while others support 500K or 200K tokens. A portion of the context window is always reserved for Claude's response, so the longest possible conversation is slightly smaller than the full window. For the current per-model breakdown, refer to **[How large is the context window on paid Claude plans?](../17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)**
-
-## Automatic context management
-
-For users with code execution enabled, Claude now automatically manages long conversations. When your conversation approaches the context window limit, Claude summarizes earlier messages to continue the conversation seamlessly. This means you can have longer, more natural conversations with fewer interruptions.
-
-Your full chat history is preserved so Claude can reference it even after summarization. You may occasionally see that Claude is "organizing its thoughts" during long conversations—this indicates automatic context management is working.
-
-Longer conversations that trigger automatic context management consume more of your usage limit. Try starting a new conversation if you're approaching your usage limit in a longer chat.
-
-**Note:** **[Code execution must be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)** for automatic context management. Rare edge cases (such as very large first messages) may still encounter context limits.
-
-## How can I increase the size of Claude’s context window?
-
-While you can't increase the fixed context window size for your plan, you can use these strategies to maximize available context space and optimize both your context window and usage limits:
-
-- **Utilize projects effectively:** Projects use retrieval-augmented generation (RAG), which allows Claude to work with larger amounts of information more efficiently by only loading relevant content into the context window.
-
-- **Shorten project instructions:** Keep your project instructions concise and focused on essential information. Claude performs best when you use project instructions for general context around your project, key guidelines, and Claude's role. Reserve task-specific instructions for the chat itself.
-
-- **Remove unused project files:** Regularly clean up files you're no longer actively using in your projects.
-
-- **Turn thinking off:** On models that offer a thinking toggle, turn it off when you don’t need Claude’s enhanced reasoning. On models where thinking is always on, such as Claude Opus 5.5 and Sonnet 5.5, choose a lower effort level instead.
-
-- **Lower the effort level:** Choose a lower effort level for routine tasks that don't need Claude's most thorough responses. Higher effort uses more tokens.
-
-- **Turn off tools you don't need:** Turn off apps you've connected when a conversation doesn't need them, and ask Claude not to search the web when you don't need current information.
-
-**Note:** Tools and connectors are token-intensive, so managing them helps both maximize your available context window and optimize your usage limits.
-
-## Key differences
-
-The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
-
-If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you reach your weekly limit, Claude Duet's morning brief and check-ins pause until it resets, unless a Team plan admin lets them use usage credits. If you hit a length limit, you can start a new conversation or use **[features like projects](https://support.claude.com/en/articles/9517075-what-are-projects)** to work with larger amounts of information more efficiently.
-
----
-
 ## How up-to-date is Claude's training data? | Claude Help Center
 
 Source: https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data
 Path: 22-Safety-Policy/how-up-to-date-is-claude-s-training-data.md
 
 # How up-to-date is Claude's training data?
-
-Updated today
 
 
 While we're constantly updating Claude's data, each model has a knowledge cutoff:
@@ -2367,8 +2267,8 @@ You can refer to **[Models overview](https://docs.claude.com/en/docs/about-claud
 
 ## I think a user is infringing my copyright. How do I report it? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-how-do-i-report-it
-Path: 22-Safety-Policy/i-think-a-user-is-infringing-my-copyright-how-do-i-report-it.md
+Source: https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it
+Path: 22-Safety-Policy/i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report.md
 
 # I think a user is infringing my copyright. How do I report it?
 
@@ -2385,7 +2285,7 @@ San Francisco, CA 94104-5401
 
 Attn: Legal / Copyright Agent
 
-Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#e2868f8183a2838c968a908d928b81cc818d8f)
+Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7a1e17191b3a1b140e1208150a131954191517)
 
 Phone: (415) 326-6303
 
@@ -2411,7 +2311,7 @@ Where possible, we'll confirm we received your notice, review it, and tell you o
 
 If we took action on your content or account as a result of a copyright report, you can submit an appeal or, where available, a counter-notification. You received instructions on how to do that in the communications you received about the action taken. If you are uncertain about whether you should appeal or submit a counter-notification, you may want to consult a lawyer. If you filed a report and disagree with our decision, the decision notice we sent you explains the review options available to you.
 
-Rightsholders with concerns under the EU AI Act Code of Practice: see our Code of Practice complaints form on our **[EU point of contact page](https://support.claude.com/en/articles/11595103-designated-point-of-contact-for-users-in-the-eu)**.
+Rightsholders with concerns under the EU AI Act Code of Practice: see our Code of Practice complaints form on our **[EU point of contact page](../21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md)**.
 
 ---
 
@@ -2439,7 +2339,7 @@ Path: 22-Safety-Policy/law-enforcement-requests.md
 March 16, 2026
 
 
-Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2c404d5b0149424a435e4f4941494258015e495d59495f585f6c4d4258445e435c454f024f4341).
+Anthropic PBC discloses account records solely in accordance with our Terms of Service and applicable law. For more information about Anthropic’s policies for handling governmental requests for user information, see [here](what-is-anthropic-s-policy-for-handling-governmental-requests-for-user-information.md). If you are a law enforcement agent who is authorized to gather evidence in connection with an official investigation, you may request records from Anthropic by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7418150359111a121b06171119111a0059061105011107000734151a001c061b041d175a171b19).
 
 Please include the following information with your request:
 
@@ -2593,7 +2493,7 @@ Owners and Primary Owners can change this setting at any time. To turn it on or 
 
 The Compliance API records changes to this setting. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
 
-**Note:** If your organization has a HIPAA-ready configuration, the toggle is locked and shows "Your organization's policy doesn't allow changing this setting." Your users can still sign in to Claude Academy and view courses. Learn more about **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)**.
+**Note:** If your organization has a HIPAA-ready configuration, the toggle is locked and shows "Your organization's policy doesn't allow changing this setting." Your users can still sign in to Claude Academy and view courses. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
 ## Use Claude in Claude Academy
 
@@ -2732,18 +2632,20 @@ Path: 22-Safety-Policy/manage-cowork-plugins-for-your-organization.md
 
 # Manage plugins for your organization
 
+Updated today
+
 
 Plugin marketplaces let Team and Enterprise plan owners distribute curated plugins to everyone in their organization. You create a marketplace, add plugins to it, and control exactly which plugins your team members can see and use. Plugins you distribute appear in chat (on the web and the Chat tab in Claude Desktop), in Claude Cowork, and in Claude Code sessions where members sign in with the same Claude account.
 
 Owners and Primary Owners of Team and Enterprise plans can manage organization plugins in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)**. On Enterprise plans, members with a custom role that includes managing the organization's libraries can too.
 
-**Requirements:** Cowork and Skills must both be enabled for your organization before you can use plugin marketplaces.
+**Requirements:** To use plugin marketplaces, turn on **Plugins and skills** (previously **Skills**) for your organization. To use plugins in chat, also turn on **Cloud code execution and file creation**. Cowork doesn't need to be on, including in organizations that use **Chat and Cowork unified**. It's only needed to use plugins in separate Cowork tasks.
 
 For a reference version of these controls, see **[Manage plugins for your organization](../08-Plugins-Skills/plugins-org.md)** in the Claude Code docs.
 
 **Note:** Turning off Skills for your organization also stops skills and plugins from syncing to Claude Code, and removes the ones that already synced there. Turning off Cowork doesn't affect the sync to Claude Code. To keep skills and plugins in Claude but stop only the sync, set `syncClaudeAiSkills` and `syncClaudeAiPlugins` to `false` in Claude Code managed settings. Learn more about **[Claude Code admin setup](../01-Getting-Started/setup.md#advanced-setup)**.
 
-**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** and **[letting users publish skills and plugins to your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)**[.](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)
+**Note:** Marketplaces are how owners distribute plugins to their organization. Users can also share a plugin they built with specific colleagues or groups, or submit it to be published to your organization's library. Sharing and publishing are controlled by the settings in **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** in the “Policy” tab, and plugin submissions are reviewed there on the "Requests" tab. Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)** and **[letting users publish skills and plugins to your organization](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)**[.](../15-Claude-AI-Features/provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)
 
 ------------------------------------------------------------------------
 
@@ -2857,11 +2759,7 @@ Additional resources:
 
 **Connect the repository**
 
-1.  Make sure both Cowork and Skills are enabled for your organization.
-
-    1.  **[Enable Cowork](https://support.claude.com/en/articles/13455879-use-cowork-on-team-and-enterprise-plans#h_71cdc52dfc)**
-
-    2.  **[Enable Skills](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_7673241237)**
+1.  Make sure **Plugins and skills** (previously **Skills**) is on for your organization. To use plugins in chat, **Cloud code execution and file creation** must be on too.
 
 2.  Go to **[Organization settings \> Plugins & skills](https://claude.ai/admin-settings/skills)** and click the “Marketplaces” tab.
 
@@ -3167,7 +3065,7 @@ Common causes: the file exceeds 200 MB, it isn't a valid ZIP file, or the market
 
 ### Plugin not appearing for members
 
-Check the plugin's installation preference in your marketplace settings. If it's set to **Not available**, members won't see it. Also confirm that Cowork and Skills are both enabled for your organization.
+Check the plugin's installation preference in your marketplace settings. If it's set to **Not available**, members won't see it. Also confirm that **Plugins and skills** (previously **Skills**) is on for your organization. If the plugin is missing only in chat, check that **Cloud code execution and file creation** is on too.
 
 ### Updated plugin not reflecting for members
 
@@ -3309,8 +3207,8 @@ To enable Plugins, you'll need to be an owner:
 
 ## Manage user feedback settings on Claude Console | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10504853-managing-user-feedback-settings-on-claude-console
-Path: 22-Safety-Policy/managing-user-feedback-settings-on-claude-console.md
+Source: https://support.claude.com/en/articles/10504853-manage-user-feedback-settings-on-claude-console
+Path: 22-Safety-Policy/manage-user-feedback-settings-on-claude-console.md
 
 # Manage user feedback settings on Claude Console
 
@@ -3526,8 +3424,6 @@ Path: 22-Safety-Policy/our-approach-to-user-safety.md
 
 # Our Approach to User Safety
 
-Updated today
-
 
 User safety is core to Anthropic’s mission of creating reliable, interpretable, and steerable AI systems. As we launch new ways for people to interact with Claude, we also expect to see new types of potential harm materialize, whether through the generation of misinformation, objectionable content, hate speech or other misuses. We are actively investing in and experimenting with additional safety features to supplement our existing model safety efforts and are working to provide helpful tools to a wide audience while also doing our best to mitigate harm. Launching new products in open beta allows us to experiment, iterate and hear your feedback. Here are some of the safety features we’ve introduced:
 
@@ -3537,13 +3433,13 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#047177617677656261707d44656a706c766b746d672a676b69) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#522721372021333437262b12333c263a203d223b317c313d3f) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ## Checks on images
 
 Claude also uses automated checks on images. If a check flags an image in a response, Claude stops that response and tells you. A flagged image may be a violation of our **[Usage Policy](https://www.anthropic.com/legal/aup)**. These checks can also make mistakes, so a flag doesn't always mean you did anything wrong. You can edit your message and try again, or use "Send feedback" so we can improve them. If you're blocked again, an earlier image may be the cause. Try starting a new chat without it.
 
-These checks apply to Claude Opus 5.6 and Claude Sonnet 5.6 on individual and Team plans. To learn more, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)** and **[Why Claude switched models in your conversation with Sonnet models](https://support.claude.com/en/articles/17161993)**.
+These checks apply to Claude Opus 5.6 and Claude Sonnet 5.6 on individual and Team plans. To learn more, see **[Why Claude switched models in your conversation with Opus models](../20-Models/why-claude-switched-models-in-your-conversation-with-opus-models-claude-help-center.md)** and **[Why Claude switched models in your conversation with Sonnet models](../15-Claude-AI-Features/why-claude-switched-models-in-your-conversation-with-sonnet-models-claude-help-center.md)**.
 
 ---
 
@@ -3559,7 +3455,7 @@ October 15, 2026
 
 # Designated Point of Contact for Authorities and Regulators
 
-Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#6a180f0d1f060b1e05184703041b1f0318030f192a0b041e0218051a030944090507). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
+Government authorities and regulators can contact Anthropic directly by emailing [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#8efcebe9fbe2effae1fca3e7e0fffbe7fce7ebfdceefe0fae6fce1fee7eda0ede1e3). This is reserved for government authorities and regulators seeking a point of contact, for official requests for information or documentation, and for governmental submissions to remove content.
 
  For other types of inquiries, please use the mechanisms described below. ￼
 
@@ -3626,8 +3522,8 @@ red.anthropic.com is Anthropic's dedicated cybersecurity research site, publishi
 
 ## Report, block, and remove content from Claude | Claude Help Center
 
-Source: https://support.claude.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude
-Path: 22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md
+Source: https://support.claude.com/en/articles/7996906
+Path: 22-Safety-Policy/report-block-and-remove-content-from-claude-claude-help-center.md
 
 # Report, block, and remove content from Claude
 
@@ -3638,7 +3534,7 @@ Please note, we reserve the right to suspend users who frequently provide manife
 
 ## How to report safety issues
 
-We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#681d1b0d1a1b090e0d1c112809061c001a0718010b460b0705) with enough detail for us to replicate the issue.
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#d8adabbdaaabb9bebdaca198b9b6acb0aab7a8b1bbf6bbb7b5) with enough detail for us to replicate the issue.
 
 ## How to block or remove content
 
@@ -3708,7 +3604,7 @@ The setting is managed outside Claude's admin settings, for example in your devi
 
 ### Who can see the security center?
 
-Owners and the Primary Owner can open it, as can users whose custom role includes Security posture access through **[role-based access control (RBAC)](https://support.claude.com/en/articles/13930452)**. Some organizations, including HIPAA-ready ones, can't give Security posture access through custom roles.
+Owners and the Primary Owner can open it, as can users whose custom role includes Security posture access through **[role-based access control (RBAC)](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**. Some organizations, including HIPAA-ready ones, can't give Security posture access through custom roles.
 
 **Important:** Security center is guidance, not a guarantee. Its checks compare your settings with Anthropic's recommended configuration, and neither the page nor its PDF report is a security certification. Results Claude checks automatically are labeled separately from controls confirmed manually.
 
@@ -3946,7 +3842,7 @@ Path: 22-Safety-Policy/understanding-claude-error-messages.md
 
 # Troubleshoot Claude error messages
 
-October 30, 2026
+Updated today
 
 
 This article explains common error messages and warnings you may encounter when using Claude and provides guidance on how to address them.
@@ -3956,6 +3852,8 @@ This article explains common error messages and warnings you may encounter when 
 Your plan has a weekly limit and, except on verified Ultra accounts, a five-hour session limit. Some plans have an additional weekly limit that applies specifically to Fable. Usage limit warnings appear when you’re approaching any of your plan's limits: *“Approaching session limit”* or "Approaching weekly limit." When the percentage is available, the warning shows how much of your limit you've used instead, for example "You've used X% of your weekly limit."
 
 If you reach a limit and don’t have usage credits enabled, you’ll see an error message letting you know when you can use Claude again: "5-hour limit reached - resets \[time\]" or "You've reached your weekly limit. It resets \[day\] at \[time\]."
+
+If you see "You've reached your team's shared daily usage limit" or "You've reached your team's shared weekly usage limit," your Team plan has a limit on the whole team's total usage. It's separate from your own limits, so you can see this even if you have usage left. You'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets.
 
 Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
@@ -4011,12 +3909,122 @@ Service incidents are disruptions where Claude is unavailable or significantly d
 
 ---
 
+## How do usage and length limits work? | Claude Help Center
+
+Source: https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits
+Path: 22-Safety-Policy/understanding-usage-and-length-limits.md
+
+# How do usage and length limits work?
+
+Updated today
+
+
+When working with Claude, you may encounter two different types of limits that work in distinct ways: **usage limits** and **length limits**. Understanding the difference between these can help you use Claude more effectively. For more information on your plan’s usage, refer to the following resources.
+
+- **[Free Claude](../01-Getting-Started/getting-started-with-claude.md#h_57262af5ae)**
+
+- **[Pro plan](../17-Billing-Plans/what-is-the-pro-plan.md#h_62ccc00135)**
+
+- **[Max plan](../17-Billing-Plans/what-is-the-max-plan.md#h_cfd2904008)**
+
+- **[Ultra plan](../17-Billing-Plans/what-is-the-ultra-plan.md)**
+
+- **[Team plan](../17-Billing-Plans/what-is-the-team-plan.md#h_b59203dff2)**
+
+- **[Enterprise plan](../17-Billing-Plans/what-is-the-enterprise-plan.md#h_8294bce903)**
+
+## What are usage limits?
+
+Usage limits control how much you can interact with Claude over a specific time period. Think of this as your "conversation budget" that determines how many messages you can send to Claude, or how long you can work with Claude Code, before needing to wait for your limit to reset. Paid plans have two types of usage limits: a session limit that resets every five hours, and weekly limits that reset once every week.
+
+Your usage is affected by several factors, including the length and complexity of your conversations, the features you use, which Claude model you're chatting with, and the effort level you've selected. Different subscription plans (Pro, Max, Ultra, Team, etc.) have different usage allowances, with paid plans offering higher limits.
+
+Note that your usage of all different Claude product surfaces (claude.ai, Claude Code, Claude Desktop, Claude Duet) counts towards the same usage limit. Claude Duet's proactive work, like the morning brief and check-ins, counts toward your weekly limit but not your five-hour limit.
+
+Learn more about **[changing model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+
+### How does the five-hour limit work?
+
+The five-hour limit controls how much you can use Claude within a five-hour period. The period starts when you send your first message, and your limit resets in full five hours later. If you reach the limit before then, you can use Claude again once it resets.
+
+You can see how much you've used and the time remaining under Current session in **[Settings \> Usage](https://claude.ai/settings/usage)**.
+
+Verified Ultra accounts don't have a five-hour limit. Learn more about **[verified Ultra accounts](../17-Billing-Plans/what-is-the-ultra-plan.md#h_ff4fcea367)**.
+
+### How do weekly limits work?
+
+Weekly limits apply across all models, and some plans also have a separate weekly limit for Fable. Weekly limits reset at a fixed time each week that is assigned to your account. Your reset day and time stay the same regardless of when you start using Claude or when your subscription begins, and you receive your full weekly allowance each cycle. You can see your next reset time in **[Settings \> Usage](https://claude.ai/settings/usage)**.
+
+Some Team plans also have shared daily and weekly limits on the whole team's total usage. If your team reaches one, you'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets, even if you have usage left on your own limits.
+
+### Can usage limits change?
+
+Yes. We may adjust usage limits at our discretion to manage capacity and ensure fair access to all users. For example, we may limit your usage with weekly and monthly caps or model and feature usage. We don't guarantee uninterrupted service.
+
+## How can I get unlimited usage?
+
+There are a couple of different ways to increase your usage depending on your plan:
+
+- If you're using a paid plan, including Pro, Max, Ultra, Team, or seat-based Enterprise plans, see these articles for details about purchasing usage credits:
+
+  - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
+
+  - **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/12005970.md)**
+
+- If your organization has a usage-based Enterprise plan, your usage is based on consumption. See this article for additional information: **[How am I billed for my Enterprise plan?](../17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md)**
+
+For strategies to maximize your message allotment, see **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
+
+## What are length limits?
+
+Length limits relate to Claude's context window—the amount of information Claude can work with in a single chat. Think of the context window as Claude's working memory that determines how much content it can process and remember at once.
+
+**Note**: The context window size depends on which model you're using. On paid plans, the newest models support up to a 1M token context window, while others support 500K or 200K tokens. A portion of the context window is always reserved for Claude's response, so the longest possible conversation is slightly smaller than the full window. For the current per-model breakdown, refer to **[How large is the context window on paid Claude plans?](../17-Billing-Plans/how-large-is-the-context-window-on-paid-claude-plans.md)**
+
+## Automatic context management
+
+For users with code execution enabled, Claude now automatically manages long conversations. When your conversation approaches the context window limit, Claude summarizes earlier messages to continue the conversation seamlessly. This means you can have longer, more natural conversations with fewer interruptions.
+
+Your full chat history is preserved so Claude can reference it even after summarization. You may occasionally see that Claude is "organizing its thoughts" during long conversations—this indicates automatic context management is working.
+
+Longer conversations that trigger automatic context management consume more of your usage limit. Try starting a new conversation if you're approaching your usage limit in a longer chat.
+
+**Note:** **[Code execution must be enabled](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_1c99382190)** for automatic context management. Rare edge cases (such as very large first messages) may still encounter context limits.
+
+## How can I increase the size of Claude’s context window?
+
+While you can't increase the fixed context window size for your plan, you can use these strategies to maximize available context space and optimize both your context window and usage limits:
+
+- **Utilize projects effectively:** On paid plans, once a project's files near the context window, projects use retrieval-augmented generation (RAG), which allows Claude to work with larger amounts of information more efficiently by only loading relevant content into the context window.
+
+- **Shorten project instructions:** Keep your project instructions concise and focused on essential information. Claude performs best when you use project instructions for general context around your project, key guidelines, and Claude's role. Reserve task-specific instructions for the chat itself.
+
+- **Remove unused project files:** Regularly clean up files you're no longer actively using in your projects.
+
+- **Turn thinking off:** On models that offer a thinking toggle, turn it off when you don’t need Claude’s enhanced reasoning. On models where thinking is always on, such as Claude Opus 5.5 and Sonnet 5.5, choose a lower effort level instead.
+
+- **Lower the effort level:** Choose a lower effort level for routine tasks that don't need Claude's most thorough responses. Higher effort uses more tokens.
+
+- **Turn off tools you don't need:** Turn off apps you've connected when a conversation doesn't need them, and ask Claude not to search the web when you don't need current information.
+
+**Note:** Tools and connectors are token-intensive, so managing them helps both maximize your available context window and optimize your usage limits.
+
+## Key differences
+
+The main distinction is that usage limits control *how much* you can use Claude across all your conversations, while length limits control *how long* any single conversation can become. Usage limits are about quantity over time, while length limits are about the depth and complexity of individual conversations.
+
+If you hit your session limit or weekly limit, you can wait for it to reset or upgrade your plan. If you upgrade, your new plan’s limits apply right away. With usage credits enabled, your work continues on usage credits instead of stopping. If you reach your weekly limit, Claude Duet's morning brief and check-ins pause until it resets, unless a Team plan admin lets them use usage credits. If you hit a length limit, you can start a new conversation or use **[features like projects](../15-Claude-AI-Features/what-are-projects.md)** to work with larger amounts of information more efficiently.
+
+---
+
 ## Unified Claude Coverage for HIPAA customers | Claude Help Center
 
 Source: https://support.claude.com/en/articles/17318731
 Path: 22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md
 
 # Unified Claude Coverage for HIPAA customers
+
+Updated today
 
 
 The unified HIPAA configuration is an organization setting on Enterprise plans. It includes chat, Claude Code, and Claude Cowork on members' computers, and several cloud features, and your Business Associate Agreement (BAA) with Anthropic can cover them under one configuration. This article is for the Primary Owner, who applies the configuration, and for Owners who help prepare for it.
@@ -4129,7 +4137,7 @@ No setting turns these on after you apply:
 
 - The plugin directory, team memory, and memory sync in Claude Code, and export of Cowork and local sessions
 
-Chat, Projects in chat, web search, and Research keep working. Claude Code in the terminal stays available, with the limits above.
+Chat, web search, and Research keep working. Projects in chat keep working only while **Chat and Cowork unified** is off. Claude Code in the terminal stays available, with the limits above.
 
 ### Do these first
 
@@ -4183,7 +4191,7 @@ Next: **[Apply the configuration](#h_bb86e1da33)**.
 
 ## Enable HIPAA for the first time
 
-Use this section if your organization hasn’t enabled unified HIPAA. When the Primary Owner enables unified HIPAA, the unified HIPAA configuration is applied in the same step. Enabling HIPAA for chat only does not confer coverage for unified Claude, please review your settings to configure the correct coverage. For eligibility and steps, see **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)**.
+Use this section if your organization hasn’t enabled unified HIPAA. When the Primary Owner enables unified HIPAA, the unified HIPAA configuration is applied in the same step. Enabling HIPAA for chat only does not confer coverage for unified Claude, please review your settings to configure the correct coverage. For eligibility and steps, see **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
 
 Everything in **[Move from chat only](#h_8fa7e371d8)** applies, with these differences:
 
@@ -4193,7 +4201,7 @@ Everything in **[Move from chat only](#h_8fa7e371d8)** applies, with these diffe
 
 - **Also unavailable:** Computer use, feedback, ratings and surveys, sharing chats outside your organization, and some other features.
 
-Enabling HIPAA can't be undone from organization settings. Before you enable it, download and review the BAA and the Implementation Guide, and follow the steps in **[Do these first](#h_b88fe29411)**.
+Enabling HIPAA can't be undone from organization settings. Before you enable it, download and review the BAA and the Implementation Guide, and follow the steps in **[Do these first](#h_b88fe29411)**. Also ask members to save any files they need from chats, Cowork tasks, and Claude Code cloud sessions. Some of those files may not be available afterward.
 
 ------------------------------------------------------------------------
 
@@ -4235,7 +4243,7 @@ Keep PHI out of these features, even after an Owner turns them on:
 
 - Claude Code extensions for VS Code and JetBrains
 
-- Claude Code through a cloud provider, LLM gateway, or custom base URL
+- Claude Code or Cowork through a cloud provider, or Claude Code through an LLM gateway or custom base URL
 
 - Claude Code with a Claude Console API key, unless that Console organization has ZDR
 
@@ -4291,7 +4299,7 @@ If the button is grayed out, check that you're the Primary Owner and that your e
 
 Turn on only what your policies allow. To restore a setting that turned off, use the table for your path. For new cloud features, wait one hour after you apply, then use this order. If you use custom roles, also check that each role includes the feature.
 
-1.  **Unified Claude:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)** [\> **Capabilities**](https://claude.ai/admin-settings/capabilities). Make sure chat and code execution are on, then turn on **Chat and Cowork unified**.
+1.  **Unified Claude:** Go to **[Organization settings](https://claude.ai/admin-settings/capabilities)** [\> **Capabilities**](https://claude.ai/admin-settings/capabilities). Make sure chat and code execution are on, then turn on **Chat and Cowork unified**. If members rely on projects, leave this off for now. While it's on, Claude can't use a project's instructions or files in chats. If it's already on, ask members to download any files they need from their chats and tasks before you turn it off. While it's off, those chats are read-only and cloud tasks are hidden. Files kept only in a chat or task are deleted about 30 days after it started.
 
 2.  **Cloud sessions and Remote Control:** Go to **[Organization settings](https://claude.ai/admin-settings/claude-code)** [\> **Claude Code**](https://claude.ai/admin-settings/claude-code). Turn on cloud sessions before Remote Control.
 
@@ -4627,7 +4635,7 @@ Each finding contains the following fields:
 
 **What do I need before I can use Claude Security?**
 
-An active Claude Enterprise plan and **[a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md)** for each Claude Security user. On seat-based Enterprise plans, usage credits must also be turned on. An owner whose seat includes Claude Code enables Claude Security in **[Organization settings \> Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
+An active Claude Enterprise plan and **[a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan)** for each Claude Security user. On seat-based Enterprise plans, usage credits must also be turned on. An owner whose seat includes Claude Code enables Claude Security in **[Organization settings \> Claude Security](https://claude.ai/admin-settings/claude-security)**. See the **[getting started guide](https://academy.claude.com/tutorials/getting-started-with-claude-security)** for setup steps.
 
 **How do I give Claude Security access to my repositories?**
 
@@ -4775,7 +4783,7 @@ Create a webhook under Claude Security settings to push new-finding events into 
 
 **How do admins control who can use Claude Security?**
 
-A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**.
+A member on a custom role needs both the **Claude Security** and the **Claude Code** capabilities. While Claude Security is in beta, the "All generally available" capability setting doesn't include it. Admins can decide which RBAC roles can create projects and which can view, triage, or manage all projects by configuring the capabilities in **[custom roles](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
 
 **How do I share a project, and what can each role do?**
 
@@ -4913,7 +4921,7 @@ Two-step verification helps protect your Claude account if someone else gets acc
 
 Two-step verification by text message is available on Free, Pro, Max, Ultra, and Team plans. It isn't available to users in an organization on the Enterprise plan or in an organization that requires single sign-on (SSO).
 
-Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](../21-Account-Support/verify-your-phone-number.md)**.
+Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](https://support.claude.com/en/articles/8287232-verify-your-phone-number)**.
 
 ## Turn on two-step verification
 
@@ -5289,520 +5297,10 @@ Claude might then respond with a breach risk analysis, organized by company and 
 
 ---
 
-## Using Egnyte for data room management with Claude · Claude Academy
-
-Source: https://support.claude.com/en/articles/12651659-using-egnyte-for-data-room-management-with-claude
-Path: 22-Safety-Policy/using-egnyte-for-data-room-management-with-claude.md
-
-# Using Egnyte for data room management with Claude
-
-Set up and use the Egnyte connector with Claude for secure document management, search, analysis, and AI-powered content retrieval.
-
-15 minClaude
-
-[Open Claude](https://claude.ai/new)
-
-The Egnyte connector provides Claude with secure access to your organization’s content stored in Egnyte, enabling advanced document search, AI-powered analysis, and intelligent content management. Through the Egnyte Remote MCP Server, Claude can search for files, retrieve document content, ask questions about specific documents, generate summaries, and interact with Egnyte AI capabilities like AI Assistant and Agents.
-
-## What This Connector Provides[](#what-this-connector-provides)
-
-### Integration Capabilities[](#integration-capabilities)
-
-Through the Egnyte integration, Claude can access content and leverage AI capabilities in your Egnyte workspace:
-
-- **Search and Discovery:** Claude can search for documents and files using both basic and advanced search capabilities. Advanced search includes extensive filtering options such as metadata, date ranges, file types, and similarity search to help locate specific content across your organization’s file repository.
-- **Document Analysis:** Using Egnyte AI, Claude can ask questions about specific documents, generate AI-powered summaries, and extract key information from files. This allows for quick comprehension of lengthy documents without reading the entire content.
-- **Intelligent Content Access:** Claude can fetch and summarize the full content of specific documents, making it easy to work with multiple files simultaneously or extract relevant information for analysis.
-- **AI Assistant Integration:** Through Egnyte AI Assistant, Claude can ask questions with optional context from specific files or folders, enabling comprehensive analysis across related documents.
-- **Agent Queries:** Claude can send questions to Egnyte Agents, which answer from their own instructions and content sources. Only Egnyte Power Users and Admins can use Agents.
-- **Governed Access:** All data access through the connector respects your organization’s Egnyte permissions. Claude can only access files and folders that your user account has permission to view, ensuring data security and compliance with organizational policies.
-
-## How Claude Uses Egnyte Content[](#how-claude-uses-egnyte-content)
-
-Claude applies Egnyte capabilities in several ways to support comprehensive content management and analysis:
-
-- **Multi-Document Research:** Claude combines search results, document content, and AI-powered analysis to provide comprehensive insights. For example, when researching a topic, Claude might search across multiple folders, retrieve relevant documents, and use Egnyte AI to extract key information from each file.
-- **Contextual Understanding:** By using tools like ask_document and summarize_document, Claude can understand the context and content of files before providing answers or recommendations. This ensures responses are grounded in your organization’s actual documents rather than general knowledge.
-- **Efficient Information Retrieval:** Claude uses advanced search filters to narrow down results based on metadata, date ranges, file types, and custom fields. This targeted approach helps locate specific information quickly, even in large content repositories.
-- **Cross-Document Analysis:** Claude can analyze multiple related documents by asking questions across different files, comparing information, and synthesizing insights from various sources within your Egnyte workspace.
-- **Agent Utilization:** Claude can ask the Egnyte Agents you created or that are shared with you for specific information, making it efficient to access specialized or frequently referenced content.
-
-## Setting up the Egnyte Connector[](#setting-up-the-egnyte-connector)
-
-For technical details of the Egnyte connector, see [Egnyte’s MCP Server Documentation(opens in new tab)](https://developers.egnyte.com/integration/cfs/api-docs/remote-mcp-server). You authenticate through OAuth 2.0, which provides secure access to your Egnyte content.
-
-### Prerequisites[](#prerequisites)
-
-Before setting up the Egnyte connector, ensure you have:
-
-- An active Egnyte account on a supported plan. [Egnyte’s MCP Server Documentation(opens in new tab)](https://developers.egnyte.com/integration/cfs/api-docs/remote-mcp-server) lists the supported plans and says which tools need the AI Add-On.
-- An MCP-compatible AI client ([Claude.ai(opens in new tab)](http://claude.ai/) or Claude Desktop)
-- Your Egnyte domain name and credentials for authentication
-
-### Adding the Connector as an Organization Owner[](#adding-the-connector-as-an-organization-owner)
-
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors)
-2.  Use the Add button to browse all available connectors, then find **Egnyte** and add it for your team
-3.  Open [Egnyte in the connectors directory(opens in new tab)](https://claude.ai/directory/egnyte) and connect it to Claude. You will be redirected to the authentication page.
-4.  Enter your Egnyte domain and authenticate with your Egnyte credentials
-5.  Grant the necessary permissions for the integration
-6.  Egnyte tools should now appear in Claude
-
-### For Individual Users[](#for-individual-users)
-
-Open [Egnyte in the connectors directory(opens in new tab)](https://claude.ai/directory/egnyte), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
-
-## Common Use Cases[](#common-use-cases)
-
-### Contract Review and Analysis[](#contract-review-and-analysis)
-
-**Use Case:** Legal teams need to review multiple contracts for specific clauses and terms.
-
-For this analysis, Claude might use the following workflow:
-
-1.  **Advanced Search:** Use the advanced_search tool to locate all contracts in a specific folder, filtering by file type (e.g., PDF) and date range to find relevant documents.
-2.  **Document Interrogation:** Apply the ask_document tool to query specific clauses or terms within each contract, such as “What are the termination conditions?” or “What is the liability cap?”
-3.  **Content Summarization:** Generate summaries of key terms using summarize_document to create concise overviews of each contract’s main provisions.
-4.  **Cross-Document Comparison:** Compare multiple contracts by asking questions across documents to identify common terms, variations in clauses, or outlier provisions.
-
-Claude would then provide a comprehensive analysis showing key findings, comparisons across contracts, and any notable clauses requiring attention.
-
-### Due Diligence Research[](#due-diligence-research)
-
-**Use Case:** Investment teams need to analyze company documents during due diligence processes.
-
-Example input prompt:
-
-Search our due diligence folder for documents related to TechCorp’s financials and operations. Summarize the key financial metrics and operational risks.
-
-
-
-Open in Claude
-
-For this task, Claude might:
-
-1.  Search: Use advanced_search with metadata filters to find all TechCorp-related documents in the due diligence folder
-2.  Content Review: Fetch key documents and use ask_document to extract specific information about financials, revenue, expenses, and operational metrics
-3.  Risk Analysis: Query documents about operational challenges, market risks, or compliance issues
-4.  Agent Query: If available, ask relevant Agents for industry benchmarks or comparative analysis
-5.  Synthesis: Compile findings into a structured summary with key metrics, identified risks, and relevant citations
-
-Claude would deliver a comprehensive due diligence summary with financial highlights, operational insights, and risk factors drawn directly from the reviewed documents.
-
-### Policy and Compliance Documentation[](#policy-and-compliance-documentation)
-
-**Use Case:** HR or compliance teams need to quickly reference organizational policies and ensure compliance.
-
-Example input prompt:
-
-What is our company’s remote work policy? Are there any recent updates to travel expense guidelines?
-
-
-
-Open in Claude
-
-For this request, Claude might:
-
-1.  Agent Query: Ask the HR Agent (if configured) about policy documents
-2.  Document Search: Use search tools to locate policy handbooks and recent policy updates
-3.  Specific Questions: Apply ask_document to extract relevant policy sections
-4.  Recent Changes: Filter by date to identify recent policy modifications
-5.  AI Assistant Query: Use ask_ai_assistant with context from specific policy folders for comprehensive answers
-
-Claude would respond with clear policy information, citing specific documents and highlighting any recent changes to ensure teams have current, accurate guidance.
-
-### Customer Document Repository Search[](#customer-document-repository-search)
-
-**Use Case:** Customer success teams need to find specific deliverables, contracts, or correspondence across client folders.
-
-Example input prompt:
-
-Find all project deliverables for Acme Corp from Q4 2024, and summarize the project outcomes.
-
-
-
-Open in Claude
-
-For this analysis, Claude might:
-
-1.  Targeted Search: Use advanced_search with folder path (Acme Corp), date filters (Q4 2024), and file type filters to locate deliverables
-2.  Content Retrieval: Fetch identified documents to access full content
-3.  AI Summarization: Apply summarize_document to each deliverable to extract project outcomes and key results
-4.  Consolidated Report: Compile summaries into a unified overview of all Q4 2024 deliverables
-
-Claude would provide a comprehensive summary of all project deliverables with key outcomes, making it easy for customer success teams to review project history and results.
-
-## Tips for Using Egnyte[](#tips-for-using-egnyte)
-
-- Be specific about file locations and criteria when searching. Including folder paths, date ranges, and file types helps Claude locate the exact documents you need.
-  - Example: Instead of “Find the contract”, try “Search for PDF contracts in the Legal/Vendor folder from 2024”
-- Use natural language when asking questions about documents. The ask_document and AI Assistant tools understand conversational queries.
-  - Example: “What are the payment terms?” or “Summarize the main risks outlined in this document”
-- Use Agents for frequently accessed information. If your organization has set up Agents and you are an Egnyte Power User or Admin, reference them for access to curated content.
-  - Example: “Ask the HR Agent about our vacation policy”
-- Remember that all access respects your Egnyte permissions. Claude can only access files and folders you have permission to view, ensuring security and proper access control.
-- For complex analyses involving multiple documents, consider providing folder paths or specific file IDs to help Claude locate the right content efficiently.
-- When working with large document sets, use filters and metadata to narrow results before asking Claude to analyze or summarize content.
-
-- [What This Connector Provides](#what-this-connector-provides)
-- [How Claude Uses Egnyte Content](#how-claude-uses-egnyte-content)
-- [Setting up the Egnyte Connector](#setting-up-the-egnyte-connector)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using Egnyte](#tips-for-using-egnyte)
-
----
-
-## Using LSEG for financial market data analysis · Claude Academy
-
-Source: https://support.claude.com/en/articles/12662116-using-lseg-for-financial-market-data-analysis
-Path: 22-Safety-Policy/using-lseg-for-financial-market-data-analysis.md
-
-# Using LSEG for financial market data analysis
-
-Set up and use LSEG's financial market data integration with Claude for real-time pricing, analytics, and valuation tools across asset classes.
-
-15 minClaude
-
-[Open Claude](https://claude.ai/new)
-
-The LSEG integration provides Claude with access to LSEG’s comprehensive financial market data ecosystem, spanning across asset classes and domains. This article explains how to set up and use LSEG to retrieve real-time market data, analytics, and perform complex financial calculations. The LSEG integration relies upon Claude’s ability to use remote connectors.
-
-## What This Integration Provides[](#what-this-integration-provides)
-
-### Capabilities[](#capabilities)
-
-The LSEG integration enables Claude to access institutional-grade market data, analytics, and valuation tools directly into conversational AI workflows.
-
-- **FX Spot Price Calculation:** Get the latest FX spot rates for currency pairs, enabling real-time foreign exchange analysis and multi-currency calculations.
-
-- **FX Forward Price Calculation:** Compute tenor FX forward rates for currency pairs and display FX forward points between currency pairs for different tenors, supporting hedging strategies and forward contract analysis.
-
-- **Interest Rate Curve Analysis:** Calculate interest rate curves for specific curve references and access comprehensive lists of all interest rate curves maintained by LSEG for yield curve construction and rate projections.
-
-- **FX Forward Curve Points:** Calculate FX forward curve points using LSEG-defined forward curves with specific valuation dates, providing detailed term structure analysis for currency derivatives.
-
-- **Bond Pricing:** Price bonds using ISIN codes to retrieve current market valuations, yield calculations, and spread measures for fixed income analysis.
-
-- **Comprehensive Asset Class Coverage:** Access data and analytics across equities, fixed income, FX, commodities, and other asset classes through LSEG’s extensive database.
-
-## How Claude Uses LSEG Data[](#how-claude-uses-lseg-data)
-
-Claude applies LSEG’s market data to support your financial analysis.
-
-- Real-Time FX Analysis: Retrieves current spot rates and forward prices for currency pairs to analyze exchange rate movements, calculate cross-rates, and evaluate currency exposures.
-
-- Yield Curve Construction: Pulls interest rate curve data to build term structures, calculate forward rates, and analyze the shape of yield curves for interest rate forecasting.
-
-- Fixed Income Valuation: Uses bond pricing tools to value securities, compare yields across issuers, and assess credit spreads for portfolio management and trading decisions.
-
-- Cross-Asset Analysis: Combines data from multiple asset classes to identify relationships, correlations, and trading opportunities across markets.
-
-- Hedging Strategy Development: Leverages forward curve data to structure currency hedges, evaluate hedge effectiveness, and optimize hedging costs.
-
-- Market Data Validation: Provides authoritative pricing and reference data to verify quotes, reconcile positions, and ensure data accuracy.
-
-## Setting Up LSEG Integration[](#setting-up-lseg-integration)
-
-Contact LSEG to get access to the MCP server and its technical documentation.
-
-### For Organization Owners[](#for-organization-owners)
-
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
-
-2.  Use the Add button to browse all available connectors, then find **LSEG** and add it for your team.
-
-### For Individual Users[](#for-individual-users)
-
-Open [LSEG in the connectors directory(opens in new tab)](https://claude.ai/directory/london-stock-exchange-group), connect it to Claude, and sign in when asked. If an owner added it earlier by URL, connect it from [your connectors(opens in new tab)](https://claude.ai/customize/connectors/yours) instead. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
-
-## Common Use Cases[](#common-use-cases)
-
-### Currency Exchange Rate Analysis[](#currency-exchange-rate-analysis)
-
-Example input prompt:
-
-What’s the current USD/EUR spot rate, and what are the 3-month and 6-month forward rates? Calculate the implied forward points for each tenor.
-
-
-
-Open in Claude
-
-**When to use:** Evaluating currency positions, pricing FX forwards, or analyzing currency basis.
-
-**Tip:** Compare spot vs. forward rates to understand market expectations for currency movements.
-
-### Interest Rate Curve Comparison[](#interest-rate-curve-comparison)
-
-Example input prompt:
-
-Show me the USD SOFR swap curve. Plot the curve and identify any unusual shapes or inflection points.
-
-
-
-Open in Claude
-
-**When to use:** Assessing interest rate risk, pricing swaps, or understanding monetary policy expectations.
-
-**Typical analysis:** Compare curves across different currencies or time periods to identify relative value opportunities.
-
-### Multi-Currency Bond Analysis[](#multi-currency-bond-analysis)
-
-Example input prompt:
-
-Price the following bonds using their ISIN codes: FR0014012II5 (French government bond) and US91282CNT44 (US Treasury). Compare their yields and calculate the spread.
-
-
-
-Open in Claude
-
-**When to use:** Portfolio construction, relative value analysis, or credit assessment across sovereign issuers.
-
-**Note:** Ensure proper currency conversion when comparing international bonds.
-
-### FX Forward Curve Construction[](#fx-forward-curve-construction)
-
-Example input prompt:
-
-For AUD/USD, show me the complete forward curve using AONIA and SOFR conventions. Display the forward points and implied forward rates for standard tenors.
-
-
-
-Open in Claude
-
-**When to use:** Structuring FX derivatives, pricing swaps, or analyzing currency carry strategies.
-
-**Works well with:** Custom valuation dates to assess forward pricing at specific points in time.
-
-### Cross-Asset Correlation Analysis[](#cross-asset-correlation-analysis)
-
-Example input prompt:
-
-Get the USD SOFR curve and EUR ESTR curve, then analyze how they’ve moved relative to each other. Are there any divergences that suggest trading opportunities?
-
-
-
-Open in Claude
-
-**When to use:** Identifying cross-currency basis trades or understanding global rate relationships.
-
-**Key benefit:** LSEG provides consistent data across asset classes for reliable correlation analysis.
-
-### Real-Time Market Data for Trading[](#real-time-market-data-for-trading)
-
-Example input prompt:
-
-I’m looking at pricing a currency swap. Get me the current EUR/USD spot rate and the EUR ESTR and USD SOFR curves for accurate valuation.
-
-
-
-Open in Claude
-
-**When to use:** Pre-trade analysis, pricing verification, or mark-to-market calculations.
-
-**Why it matters:** Real-time access ensures your analysis reflects current market conditions.
-
-## Tips for Using LSEG[](#tips-for-using-lseg)
-
-- Use specific currency pair conventions (USD/EUR, GBP/USD)
-
-- Specify tenors clearly for forward rates (3M, 6M, 1Y)
-
-- Reference bonds by ISIN codes for accurate pricing
-
-- Define valuation dates when working with forward curves
-
-- Understand curve conventions (SOFR, ESTR, AONIA) for different currencies
-
-- Cross-reference data across tools to validate analysis
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [How Claude Uses LSEG Data](#how-claude-uses-lseg-data)
-- [Setting Up LSEG Integration](#setting-up-lseg-integration)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using LSEG](#tips-for-using-lseg)
-
----
-
-## Using S&P Global data for financial analysis · Claude Academy
-
-Source: https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis
-Path: 22-Safety-Policy/using-s-p-global-data-for-financial-analysis.md
-
-# Using S&P Global data for financial analysis
-
-Use Claude's Kensho integration to access S&P Global's financial data for comprehensive market and fundamental analysis of public companies.
-
-15 minClaude
-
-[Open Claude](https://claude.ai/new)
-
-The S&P - Deterministic Retrieval connector, built on the Kensho LLM-ready API, provides Claude with access to S&P Global’s financial data, delivering comprehensive market and fundamental data for public companies. This article explains how to set up the connector and use S&P data for financial analysis, including price history, financial statements, segment data, and business relationships.
-
-## What This Integration Provides[](#what-this-integration-provides)
-
-### Capabilities[](#capabilities)
-
-The integration with Kensho’s LLM-ready API enables Claude to access multiple dimensions of S&P Global’s financial and market data:
-
-- **Company Identification and Information:** Retrieve company profiles using tickers, ISINs, or CUSIPs, including industry classifications, employee counts, headquarters locations, and operating status.
-
-- **Historical Price and Market Data:** Access OHLC prices, volumes, market cap, and enterprise value at daily, weekly, monthly, or yearly frequencies, with adjusted prices for accurate return calculations.
-
-- **Financial Statement Access:** Pull complete balance sheets, income statements, and cash flow statements for annual, quarterly, LTM, or YTD periods with customizable date ranges.
-
-- **Granular Financial Metrics:** Extract specific line items from 200+ available metrics including revenue, EBITDA, R&D expense, and calculated ratios like debt-to-equity.
-
-- **Segment Performance Data:** Access business unit and geographic breakdowns showing how revenue and operating income distribute across divisions (availability varies by company).
-
-- **Business Relationship Mapping:** Identify supplier relationships, customer dependencies, and strategic partnerships from SEC filings to assess operational risks.
-
-- **Competitor Intelligence:** Retrieve competitor lists from multiple sources including SEC filings, self-identification, and third-party analysis.
-
-- **Time Period Management:** Determine latest reporting periods and calculate historical quarters for consistent comparisons across companies with different fiscal years.
-
-### How Claude Uses S&P Global Data[](#how-claude-uses-sp-global-data)
-
-Claude applies Kensho's capabilities to support comprehensive financial analysis leveraging S&P Global data:
-
-- **Cross-Identifier Lookups:** Automatically handles tickers, ISINs, or CUSIPs, useful for international portfolios or fixed income securities.
-
-- **Multi-Period Analysis:** Constructs time series by pulling data across periods, calculating growth rates and identifying trend changes.
-
-- **Statement Reconciliation:** Combines data from different statements to calculate derived metrics and verify consistency.
-
-- **Peer Group Construction:** Retrieves identical metrics across companies for true apples-to-apples comparisons.
-
-- **Relationship Network Analysis:** Maps business ecosystems to reveal concentration risks and strategic positioning not apparent from financials alone.
-
-## Setting Up the Kensho Integration[](#setting-up-the-kensho-integration)
-
-For technical details of the Kensho integration, see the [Kensho Integration MCP Server Documentation(opens in new tab)](https://docs.kensho.com/llmreadyapi/mcp). Contact S&P Global to get access to the MCP server.
-
-### For Organization Owners[](#for-organization-owners)
-
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
-
-2.  Use the Add button to browse all available connectors, then find **S&P - Deterministic Retrieval** (the Kensho integration) and add it for your team.
-
-### For Individual Users[](#for-individual-users)
-
-Open [S&P - Deterministic Retrieval in the connectors directory(opens in new tab)](https://claude.ai/directory/s-p-global) (the Kensho integration), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
-
-## Common Use Cases[](#common-use-cases)
-
-### Comprehensive Company Profile[](#comprehensive-company-profile)
-
-Using the Kensho integration, create a complete profile for Microsoft (MSFT) including current market data, latest financial metrics, business segments, and key competitor data from S&P Global. Include market cap, enterprise value, trailing twelve-month revenue and margins, plus geographic revenue breakdown.
-
-
-
-Open in Claude
-
-This type of comprehensive profile combines multiple data types into a single analytical view. Claude retrieves current market metrics, pulls recent financial performance, and identifies segment breakdowns to show how the business operates across different units and geographies. The competitor identification adds context about the competitive environment.
-
-**When to use:** Initial company research or updating investment memos with current information.
-
-**Tip:** Request both market data and fundamentals together for a complete overview that includes valuation context alongside operational performance.
-
-### Historical Price Performance Analysis[](#historical-price-performance-analysis)
-
-Pull five years of weekly price data for Tesla (TSLA) and calculate the volatility, maximum drawdown, and performance versus the S&P 500. Include adjusted prices to account for any stock splits and show periods of highest volatility.
-
-
-
-Open in Claude
-
-Historical price analysis using S&P Global data goes beyond simple price charts. Claude can calculate risk metrics like volatility and maximum drawdown while comparing performance to benchmarks. Using adjusted prices ensures that return calculations properly account for corporate actions, providing accurate performance measurement over multi-year periods.
-
-**When to use:** Evaluating historical risk-return profiles or backtesting investment strategies.
-
-**Note:** Adjusted prices ensure accurate return calculations across corporate actions like splits and special dividends, which is essential for long-term performance analysis.
-
-### Financial Statement Deep Dive[](#financial-statement-deep-dive)
-
-Retrieve Apple's last 12 quarters of income statements and calculate the trend in gross margins, operating margins, and R&D as percentage of revenue. Show both the quarterly values and the rolling four-quarter averages to smooth seasonality.
-
-
-
-Open in Claude
-
-Financial statement analysis through Kensho allows examination of margin trends and cost structure evolution over time. Claude can pull specific line items from S&P Global datasets across multiple quarters, calculate relevant ratios, and apply smoothing techniques to identify underlying trends beyond seasonal fluctuations. This granular approach reveals operational changes that might be obscured in annual reports.
-
-**When to use:** Analyzing margin trends, cost structure changes, or earnings quality.
-
-**Tip:** LTM calculations help normalize for seasonal businesses, providing clearer trend analysis for companies with significant quarterly variations.
-
-### Competitor Benchmarking[](#competitor-benchmarking)
-
-Identify Netflix's competitors from their SEC filings and compare key metrics including subscriber growth, content costs, average revenue per user, and free cash flow margins. Focus on direct streaming competitors they specifically mention as competitive threats.
-
-
-
-Open in Claude
-
-Competitor analysis combines Kensho's relationship mapping with financial metric comparisons. Claude first identifies competitors from various sources, then retrieves comparable metrics for each company. This approach provides both the competitive landscape view and quantitative performance comparisons, helping assess relative positioning and competitive advantages.
-
-**When to use:** Industry analysis or relative valuation work.
-
-**Note:** Different source filters provide varying perspectives on competition—SEC filings show who companies view as threats, while third-party sources may identify less obvious competitive dynamics.
-
-### Segment Performance Tracking[](#segment-performance-tracking)
-
-Show Amazon's segment breakdown for the last eight quarters, including revenue and operating income by segment. Calculate the growth rates for AWS, North America retail, and International retail, and identify which segments are driving overall margin expansion.
-
-
-
-Open in Claude
-
-Segment analysis reveals the underlying drivers of consolidated performance. Claude retrieves segment-level financial data to show how different business units contribute to overall results. By tracking segment metrics over time, you can identify which divisions are accelerating or decelerating, understand margin mix shifts, and assess the quality of revenue growth.
-
-**When to use:** Understanding business mix changes and identifying growth drivers.
-
-**Tip:** Segment data reveals trends not visible in consolidated statements, particularly for conglomerates or companies undergoing business model transitions.
-
-### Supply Chain Analysis[](#supply-chain-analysis)
-
-Map NVIDIA's key business relationships including their primary chip manufacturers, major customers, and strategic technology partners. Focus on relationships mentioned in their latest 10-K filing to understand supply chain dependencies and customer concentration risks.
-
-
-
-Open in Claude
-
-Business relationship mapping through Kensho provides insights into operational dependencies and strategic positioning. Claude identifies suppliers, customers, and partners from regulatory filings in S&P Global datasets, revealing concentration risks and potential vulnerabilities. This network view complements financial analysis by highlighting operational factors that could impact future performance.
-
-**When to use:** Assessing operational risks or understanding industry value chains.
-
-**Key benefit:** Reveals dependencies not apparent from financial statements alone, such as single-source supplier risks or customer concentration that could impact revenue stability.
-
-## Tips for Using S&P Global Data[](#tips-for-using-sp-global-data)
-
-- Use any identifier format (ticker, ISIN, CUSIP) - Claude handles conversion automatically
-
-- Request specific date ranges to manage data volume and focus analysis
-
-- Combine market data with fundamentals for comprehensive analysis
-
-- Check data availability periods using the latest reporting period function
-
-- Note that segment data availability varies by company reporting practices
-
-- Be specific about which financial statement items you need from the 200+ available metrics
-
-- Consider using LTM periods for companies with significant seasonality
-
-- Remember that business relationship data comes from disclosed sources and may not capture all partnerships
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [Setting Up the Kensho Integration](#setting-up-the-kensho-integration)
-- [Common Use Cases](#common-use-cases)
-- [Tips for Using S&P Global Data](#tips-for-using-sp-global-data)
-
----
-
 ## What are customer-managed encryption keys (CMEK)? | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15505325
-Path: 22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek-claude-help-center.md
+Source: https://support.claude.com/en/articles/15505325-what-are-customer-managed-encryption-keys-cmek
+Path: 22-Safety-Policy/what-are-customer-managed-encryption-keys-cmek.md
 
 # What are customer-managed encryption keys (CMEK)?
 

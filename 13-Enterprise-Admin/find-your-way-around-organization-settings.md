@@ -2,7 +2,7 @@
 title: "Find your way around Organization settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18926031-find-your-way-around-organization-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-20T06:23:47Z"
+fetched_at: "2026-12-23T06:26:23Z"
 tags: ["enterprise"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Claude for Startups program | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/startups"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:29:59Z"
-last_modified: "Tue, 22 Dec 2026 06:17:49 GMT"
+fetched_at: "2026-12-23T06:28:29Z"
+last_modified: "Wed, 23 Dec 2026 06:21:17 GMT"
 tags: ["claude-ai"]
 ---
 

@@ -2,40 +2,45 @@
 title: "Compaction and preserved thinking - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks"
 category: "04-API-Reference/Guides"
-fetched_at: "2026-12-16T06:21:20Z"
+fetched_at: "2026-12-23T06:26:23Z"
 tags: ["api", "prompting"]
 ---
 
+2.  [Compaction](build-with-claude-compaction.md)
+
 # Compaction and preserved thinking
-
-Copy page
-
-
 
 When thinking in turns kept after compaction, or after your own summary or cut, stays valid on models with preserved thinking, and how to check.
 
-Copy page
+Summary
 
-
+Thinking in kept turnValid
 
-Compaction and preserved thinking
+Feature of  
+- [On-demand compaction](build-with-claude-compaction-on-demand.md)
 
-- Feature of [On-demand compaction](build-with-claude-compaction-on-demand.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudGoogle managed
-  - Microsoft Foundry
-- [Beta header](#feature-availability) 
-  - 
-    Copy`compact-2026-09-04`
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudGoogle managed
+- Microsoft Foundry
+
+Header  
+- 
+  Copy`compact-2026-09-04`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Skip this page unless you send thinking blocks back to a model with [preserved thinking](build-with-claude-preserved-thinking.md) and keep turns after the compaction block, or after your own summary or cut. Kept turns are the turns that follow the block. They’re either recent turns you left out of the compaction request, as in [Compaction that keeps recent turns](build-with-claude-compaction-keep-recent-turns.md), or turns that arrived while the API was writing the summary, as in [Compaction in the background](build-with-claude-compaction-background.md).
 
@@ -53,7 +58,7 @@ If a condition doesn’t hold, the API still accepts the compaction block on lat
 
 ## Compact again without breaking older thinking
 
-You can [compact again](build-with-claude-compaction-on-demand.md#compact-again) and keep turns: the new block covers the old summary and every message that follows it in the compaction request, and any turns you leave out of that request are kept turns of the new block.
+You can [compact again](build-with-claude-compaction-on-demand.md#compact-again) and keep turns. The new block covers the old summary and every message that follows it in the compaction request. Any turns you leave out of that request are kept turns of the new block.
 
 For a turn’s thinking to stay valid through two compactions, both must have run on a model with preserved thinking.
 
@@ -90,7 +95,7 @@ If your code writes the summary, the thinking in turns you keep after it fails t
 
 The same goes for turns you keep by [pausing after compaction](build-with-claude-compaction-threshold.md#pausing-after-compaction) at a token threshold, turns Claude produced while your code summarized in the background, and turns after a cut.
 
-Remove those turns’ `thinking` and [`redacted_thinking`](build-with-claude-thinking.md#redacted-thinking-blocks) blocks and keep their other blocks, or send [`"drop_block"`](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) on every request that includes them. Either way, Claude reads those turns without that thinking, and [output tokens can increase](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
+Remove those turns’ `thinking` and [`redacted_thinking`](build-with-claude-thinking-reference-blocks.md#redacted-thinking-blocks) blocks and keep their other blocks, or send [`"drop_block"`](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) on every request that includes them. Either way, Claude reads those turns without that thinking, and [output tokens can increase](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
 
 If you send only your summary and the next instruction, as one user message, no earlier thinking is sent, and later thinking is valid.
 
@@ -124,6 +129,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -178,7 +187,7 @@ print(f"Thinking blocks in the kept turn: {thinking_blocks}")
 # 2. Summarize the first turn. The second turn stays out of the request.
 summary = client.beta.messages.create(
     model=MODEL,
-    max_tokens=4096,
+    max_tokens=16000,
     system=SYSTEM,
     betas=BETAS,
     thinking=THINKING,
@@ -216,128 +225,151 @@ Thinking blocks in the kept turn: 1
 Dropped thinking blocks: 0
 ```
 
-In production, `"drop_block"` keeps requests succeeding when a condition doesn’t hold, and the response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#monitor). On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
+In production, you can set `prefix_mismatch_behavior` to `"drop_block"` so that requests succeed when a condition doesn’t hold. The response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#monitor).
+
+On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
 
 ## Availability
 
-Compaction and preserved thinking
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+
+[PreviousCompact in the background](build-with-claude-compaction-background.md)[NextThreshold compaction](build-with-claude-compaction-threshold.md)

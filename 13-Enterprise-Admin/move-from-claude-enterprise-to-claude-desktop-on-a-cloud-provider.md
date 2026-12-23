@@ -2,11 +2,13 @@
 title: "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18426225-move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:28:57Z"
+fetched_at: "2026-12-23T06:27:06Z"
 tags: ["desktop", "enterprise"]
 ---
 
 # Move from Claude Enterprise to Claude Desktop on a cloud provider
+
+Updated today
 
 
 This guide explains how to move, or migrate, from Claude Enterprise to Claude Desktop on your own cloud provider. It covers what moves, what changes for users and admins, and the steps to take for Chat, Claude Cowork, and Claude Code.
@@ -39,7 +41,7 @@ You'll need:
 
 - **Your cloud provider bills you.** You pay for the tokens you use, and there are no seat licenses. See **[the feature comparison](https://claude.com/docs/third-party/claude-desktop/feature-matrix)**.
 
-- **Your provider determines who processes your data.** On Amazon Bedrock and Google Cloud, the cloud provider processes conversation data in the region or routing option you choose, and the app **[doesn't send user data, prompts, or completions to Anthropic](https://claude.com/docs/third-party/claude-desktop/overview)**. On Microsoft Foundry, **[Anthropic operates the Claude models](https://claude.com/docs/third-party/claude-desktop/foundry)** as an independent processor for Microsoft. Some models add their own data retention and data sharing requirements. See **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
+- **Your provider determines who processes your data.** On Amazon Bedrock and Google Cloud's Agent Platform, the cloud provider processes conversation data in the region or routing option you choose, and the app doesn't send prompts or completions to Anthropic. On Microsoft Foundry, **[Anthropic operates the Claude models](https://claude.com/docs/third-party/claude-desktop/foundry)** as an independent processor for Microsoft. On **[Claude Platform on AWS](https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws)** and **[Claude Models on Google Cloud (Anthropic managed)](https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed)**, your users' conversations are sent to Anthropic and governed by Anthropic's **[Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms)**. Anthropic's BAA doesn't cover Claude Desktop on these two providers, even with HIPAA readiness enabled, so keep PHI out of those sessions. This guide's provider-specific details, including who to contact about the inference service, don't cover these two providers. Some models add their own data retention and data sharing requirements. See **[Compare cloud providers](https://support.claude.com/en/articles/18466110)**.
 
 
 You can run Claude Enterprise and Claude Desktop on 3P side by side during the move. Claude Desktop on 3P keeps its application data in a separate directory, **[so the two can coexist on one computer](https://claude.com/docs/third-party/claude-desktop/data-storage)**. They share a few folders, such as `~/Claude/` and `~/.claude/`. If you need to go back later, see **[Migrate Claude Desktop from a cloud provider to Claude Enterprise](https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise)**.
@@ -56,7 +58,7 @@ The import is a one-time copy. It doesn't stay in sync with claude.ai, but you c
 
 [TABLE]
 
-**Note:** Primary Owners **[don't see the personal "Export data" button](../22-Safety-Policy/export-your-claude-data.md)**. Use your pilot to test how the Primary Owner's own history will move.
+**Note:** Primary Owners **[don't see the personal "Export data" button](https://support.claude.com/en/articles/9450526-export-your-claude-data)**. Use your pilot to test how the Primary Owner's own history will move.
 
 **Important:** Content that a user has deleted, or that your retention settings have removed, **[isn't included in any export](https://support.claude.com/en/articles/13346720-export-your-organization-s-data)**. Check your retention period before you set your timeline.
 
@@ -70,7 +72,7 @@ In Claude Desktop on 3P, **[projects live on each user's computer and aren't sha
 
 ### Move memory by hand
 
-In claude.ai, each user can **[ask Claude to write out their memories](../15-Claude-AI-Features/import-and-export-your-memory-from-claude.md)** and copy the text. They then paste what they want to keep into one of these places in Claude Desktop:
+In claude.ai, each user can **[ask Claude to write out their memories](https://support.claude.com/en/articles/12123587-import-and-export-your-memory-from-claude)** and copy the text. They then paste what they want to keep into one of these places in Claude Desktop:
 
 - **Global instructions:** Go to **[Settings \> Cowork](https://claude.com/docs/third-party/claude-desktop/data-storage)** and click "Edit" next to Global instructions. They're included in every session.
 
@@ -150,7 +152,7 @@ Most day-to-day work stays the same. Chat, Cowork, projects, artifacts, memory, 
 
 [TABLE]
 
-**Note:** **[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude)** combines Chat and Cowork into one experience. It's on by default in current versions of Claude Desktop, even if you turned Cowork off earlier. Turning it off turns off both Chat and Cowork. Code isn't affected. Where your earlier settings leave only Code on, the newest versions keep it that way until December 17, 2026. Base your screenshots and training on the Unified Claude layout.
+**Note:** **[Unified Claude](https://claude.com/docs/third-party/claude-desktop/unified-claude)** combines Chat and Cowork into one experience. It's on by default in current versions of Claude Desktop, even if you turned Cowork off earlier. Turning it off turns off both Chat and Cowork. Code isn't affected. To keep only Code on, set `desktopHome` to off. If your Enterprise Admin Console settings left only Code on, the console does this for you. Base your screenshots and training on the Unified Claude layout.
 
 ## What changes for admins
 
@@ -176,9 +178,9 @@ To learn how we approach prompt injection, see **[Mitigating the risk of prompt 
 
 Read these if they apply to you:
 
-- **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
+- **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md):** For organizations whose developers use the Claude Code CLI. It covers how policy reaches each device, what carries over, and a checklist for developers.
 
-- **[Plan identity and sign-in](../21-Account-Support/plan-identity-and-sign-in-claude-help-center.md):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
+- **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091):** Every sign-in your users will see, and what to do if you're also changing identity providers (IdPs).
 
 - **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md):** For organizations in the Cyber Verification Program or another access program, or that use custom roles to limit models.
 
@@ -202,7 +204,7 @@ Then settle the rest:
 
 - What **[telemetry](https://claude.com/docs/third-party/claude-desktop/telemetry)** to send to Anthropic and to your own collector.
 
-- How to handle data on devices: **[retention and legal hold](https://claude.com/docs/third-party/claude-desktop/data-storage)**, and session export for device changes. For a legal hold, set the chat, Cowork, and Code retention periods to 3650 days for the users on hold. The `sessionRetentionHold` setting stops working on December 17, 2026.
+- How to handle data on devices: **[retention and legal hold](https://claude.com/docs/third-party/claude-desktop/data-storage)**, and session export for device changes. For a legal hold, set the chat, Cowork, and Code retention periods to 3650 days for the users on hold. The `sessionRetentionHold` setting no longer works. If you relied on it, set these periods now, because Claude Desktop can permanently delete those users' idle sessions.
 
 - How to **configure Claude Code CLI users**.
 
@@ -230,7 +232,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Count who uses the Claude Code CLI. Note the server-managed settings, cloud sessions, and claude.ai connectors they depend on.
 
-- List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](../21-Account-Support/plan-identity-and-sign-in-claude-help-center.md)**.
+- List every sign-in your users will see, and note any IdP change planned for the same period. See **[Plan identity and sign-in](https://support.claude.com/en/articles/18466091)**.
 
 - List the access programs, restricted models, and custom roles you use today. See **[Plan for restricted models and access programs](../17-Billing-Plans/plan-for-restricted-models-and-access-programs-claude-help-center.md)**.
 
@@ -258,7 +260,7 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Set budget alerts with your provider, and turn on cost attribution before the first user signs in.
 
-- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](https://support.claude.com/en/articles/18466061)**.
+- For CLI users, deploy Claude Code managed settings with the provider variables, pinned models, model limits, and `allowedProviders`. See **[Move Claude Code CLI users](../02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md)**.
 
 - If you hold an access program grant, link the cloud account in the Verification Portal and turn on access. Allow for the lead time.
 
@@ -308,11 +310,11 @@ We recommend moving in **waves**, one set of users at a time, with an **overlap 
 
 - Control personal accounts on your domain and network with **[Restrict organization creation](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso)** and **[Tenant Restrictions](enforce-network-level-access-control-with-tenant-restrictions.md)**. If you use the console, include the new organization's ID in the allowed list.
 
-- Run a final organization export and **[audit log export](https://support.claude.com/en/articles/9970975-access-audit-logs)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Run a final organization export and **[audit log export](access-audit-logs.md)**. A removed user's data **[is still included in the Primary Owner's exports](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - Some work may have to stay on Claude Enterprise, for example under an access program your cloud provider doesn't support yet, or for users who need the mobile apps. If so, keep those seats and reduce the size of the organization instead of closing it.
 
-- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
+- Remove users. With SCIM, users you remove from your IdP app **[are removed automatically](set-up-jit-or-scim-provisioning.md)**. With JIT, they stay in your member list until an admin removes them. A user you remove only in Claude is added again the next time they log in with SSO. If your Enterprise Admin Console organization shares the SCIM directory, check how removing users from the IdP app affects it first. Removed users **[lose access immediately](https://support.claude.com/en/articles/13133750-manage-members-on-team-and-enterprise-plans)**, but removal **[doesn't delete their account or data](what-happens-to-a-user-s-data-when-they-are-removed-from-a-team-or-enterprise-organization.md)**.
 
 - To clear stored data sooner, you can shorten your **[custom data retention period](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans)**. Anything outside the new period is scheduled for permanent deletion as soon as you save, so finish your exports first. The minimum period is 30 days, and it doesn't cover the memory of users you've already removed. Chats in projects follow the project retention period instead, and artifacts published with a public link aren't deleted.
 

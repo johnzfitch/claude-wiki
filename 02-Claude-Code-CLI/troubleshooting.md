@@ -2,8 +2,8 @@
 title: "Troubleshooting - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/troubleshooting"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:26:37Z"
-last_modified: "Fri, 18 Dec 2026 05:38:18 GMT"
+fetched_at: "2026-12-23T06:26:12Z"
+last_modified: "Wed, 23 Dec 2026 06:14:43 GMT"
 tags: ["claude-code"]
 ---
 
@@ -188,11 +188,7 @@ To confirm the switch took effect, run `claude doctor` in your terminal and chec
 
 ### [](#slow-or-incomplete-search-results-on-wsl)Slow or incomplete search results on WSL
 
-Disk read performance penalties when [working across file systems on WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) may result in fewer-than-expected matches when using Claude Code on WSL.
-
-`claude doctor` shows Search as OK in this case.
-
-**Solutions:**
+Disk read performance penalties when [working across file systems on WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) may result in fewer-than-expected matches when using Claude Code on WSL. **Solutions:**
 
 1.  **Submit more specific searches**: reduce the number of files searched by specifying directories or file types: “Search for JWT validation logic in the auth-service package” or “Find use of md5 hash in JS files”.
 2.  **Move project to Linux filesystem**: if possible, ensure your project is located on the Linux filesystem (`/home/`) rather than the Windows filesystem (`/mnt/c/`).

@@ -2,7 +2,7 @@
 title: "Claude Fable 5.2 launch offers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:56Z"
+fetched_at: "2026-12-23T06:27:02Z"
 tags: ["claude-ai"]
 ---
 
@@ -35,7 +35,7 @@ For example, say you’ve used 80% of your weekly limit: 50% on Fable models and
 
 A reset doesn’t raise your limits. It restores usage so you can keep working within your existing limits.
 
-Once you use a reset, you can't undo it. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. For more information, see **[What is a limit reset?](https://support.claude.com/en/articles/17007452)**
+Once you use a reset, you can't undo it. Once a cancellation or downgrade takes effect, any reset you haven't used is no longer available on the Free plan or the lower plan. For more information, see **[What is a limit reset?](what-is-a-limit-reset-claude-help-center.md)**
 
 **Note:** You can use a reset at any time before it expires. You don’t have to wait until you hit a limit.
 

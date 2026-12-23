@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:50Z"
+fetched_at: "2026-12-23T06:27:04Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 
@@ -69,7 +69,7 @@ The **Tasks** tab is a to-do list you share with Claude Duet. Your active tasks,
 
 ## Get the app
 
-1.  Go to the **[Claude Duet product page](product-claude-duet.md)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](https://support.claude.com/en/articles/18942477)**.
+1.  Go to the **[Claude Duet product page](product-claude-duet.md)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](install-and-use-claude-duet-for-mac-claude-help-center.md)**.
 
 2.  Sign in with your Claude account.
 
@@ -97,7 +97,7 @@ Claude Duet works with the apps you've connected in Claude, such as Gmail, Googl
 
 You start every connection yourself, and you can disconnect any app at any time. Disconnecting an app stops Claude Duet from accessing it from that point on, but information it already read can stay in your chats, tasks, and memory. You can reset what Claude remembers.
 
-Learn more about **[using connectors](https://support.claude.com/en/articles/11176164)**.
+Learn more about **[using connectors](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -119,7 +119,7 @@ Claude Duet is designed to ask before each purchase, and each purchase uses a on
 
 Claude Duet can search your past chats to pick up context from earlier work, so you don't have to repeat yourself. It searches your Claude Duet chats and your chats in Claude. When you delete a chat, it's removed from search.
 
-This uses the same **[Search and reference chats](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
+This uses the same **[Search and reference chats](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
 
 ------------------------------------------------------------------------
 
@@ -134,6 +134,28 @@ To choose what it can read and act on, go to **Change Claude's access**:
 - **iPhone and Android:** Settings
 
 - **Mac:** Settings \> Connections \> Other Claude apps
+
+------------------------------------------------------------------------
+
+## Edit a page by voice (beta)
+
+On a Claude Duet call, you can change the artifact you have open by saying the change, like "Make the title red." This works with web pages, decks, designs, docs, Whiteboards, and Motion films.
+
+Edit by voice is available on Pro, Max, Ultra, and Team plans. You can use it on the web, in Claude Desktop, and in the latest versions of Claude Duet for Mac, iPhone, iPad, and Android. It isn't available to HIPAA-enabled organizations, or to organizations with K-12 terms or customer-managed encryption keys (CMEK).
+
+Changes save automatically. If you've shared the artifact, people with access can see them right away.
+
+You can usually take a change back by saying "undo" or selecting "Undo" on the card, until you close the tab or leave the page. After that, ask Claude to restore the earlier version. Whiteboards and Motion films don't keep earlier versions, so you can't take back a change to one after you leave it.
+
+Keep these in mind:
+
+- Anyone near your microphone can ask for a change or confirm a delete.
+
+- To stop a change that's running, say "stop" or press "Stop." If you only mute, hang up, or close the page, it still saves.
+
+- When someone starts talking, the open page and what they say are sent to Claude. In a browser, a copy of what you ask is also kept in that tab for up to a day. What's said on a call, including by people nearby, can be saved in your Claude Duet chat, so let them know before you start.
+
+- Voice edits count toward your plan's usage limits.
 
 ------------------------------------------------------------------------
 
@@ -173,7 +195,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 - To use less, turn off the morning brief or check-ins, ask Claude Duet to stop a routine you no longer need, or pause all proactive background work in settings. You can turn it back on at any time.
 
-- Learn more about **[usage limits](../22-Safety-Policy/how-do-usage-and-length-limits-work.md#h_673be3815f)**.
+- Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
 
 ------------------------------------------------------------------------
 

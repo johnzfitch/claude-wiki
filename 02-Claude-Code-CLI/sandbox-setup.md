@@ -2,8 +2,8 @@
 title: "Set up Bash sandboxing - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/sandbox-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:41Z"
-last_modified: "Thu, 17 Dec 2026 06:12:23 GMT"
+fetched_at: "2026-12-23T06:25:36Z"
+last_modified: "Wed, 23 Dec 2026 06:09:34 GMT"
 tags: ["claude-code"]
 ---
 
@@ -158,7 +158,12 @@ If the file `~/sandbox-probe` appears, delete it. Then type `/sandbox` to check 
 
 ### [](#turn-off-sandboxing)Turn off sandboxing
 
-To turn sandboxing off for the project you’re in, run `/sandbox` and select the **No sandbox** option on the **Mode** tab.
+To turn sandboxing off for the project you’re in, run `/sandbox` and select the **No sandbox** option on the **Mode** tab. The **No sandbox** option can be missing when both of these are true:
+
+- Your administrator turned on the [`allowManagedDomainsOnly`](sandbox-admin-config.md#repository-settings-under-an-admin-required-sandbox) setting
+- You turned sandboxing on in your user settings file, `~/.claude/settings.json`
+
+To bring the option back, remove the `sandbox.enabled` key from your user settings file. Sandboxing then also turns off in other projects that rely on that file.
 
 ## [](#configure-sandboxing)Change what sandboxed commands can reach
 
@@ -226,7 +231,7 @@ To block Claude’s Read tool too, add a [`Read` deny rule](permissions.md#read-
 
 ## [](#control-what-runs-outside-the-sandbox)Control what runs outside the sandbox
 
-Some commands run outside the sandbox, with no sandbox limits, such as commands you exclude.
+Some commands can run outside the sandbox, with no sandbox limits, such as commands you exclude.
 
 ### [](#run-commands-outside-the-sandbox-with-excludedcommands)Run a program outside the sandbox
 

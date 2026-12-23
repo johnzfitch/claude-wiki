@@ -2,13 +2,13 @@
 title: "Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tahoe-lead-removal-project"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:53Z"
+fetched_at: "2026-12-23T06:28:20Z"
 tags: ["case-studies", "enterprise", "search"]
 ---
 
 # Tahoe Lead Removal Project cleans up Lake Tahoe with Claude
 
-[Try Claude](https://claude.ai)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Try Claude](https://claude.ai)
 
 Industry:  
 Beneficial Deployments

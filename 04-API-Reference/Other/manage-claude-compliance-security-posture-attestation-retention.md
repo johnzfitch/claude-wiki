@@ -2,21 +2,15 @@
 title: "Attestation retention and encryption - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/compliance-security-posture/attestation-retention"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:15Z"
+fetched_at: "2026-12-23T06:25:40Z"
 tags: ["api"]
 ---
 
+2.  [Compliance API](manage-claude-compliance-api.md)
+
 # Attestation retention and encryption
 
-Copy page
-
-
-
 Look up what Anthropic stores when someone attests on the Security posture page, for how long, and how your data-handling settings apply.
-
-Copy page
-
-
 
 This page lists the storage rules for [Security posture attestations](manage-claude-compliance-security-posture-overview.md#attestations), which record how your organization stands on a security control.
 
@@ -60,7 +54,7 @@ Anthropic stores attestations under each of the following data-handling settings
 |----|----|----|
 | [Customer-managed encryption keys](manage-claude-cmek.md) (CMEK) | Stored, not encrypted with your key | Stored, encrypted with your key |
 | [Zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md) (ZDR) for Claude Code | Stored | Stored |
-| [HIPAA-ready Enterprise plan](../../17-Billing-Plans/hipaa-ready-enterprise-plans.md) | Stored | Usually [cannot be saved](#if-your-organization-cannot-save-comments). Any saved comment is stored. |
+| [HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) | Stored | Usually [cannot be saved](#if-your-organization-cannot-save-comments). Any saved comment is stored. |
 
 With CMEK, your key might not take effect as soon as you set it up. A comment saved before [your key takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect) stays under Anthropic’s key.
 
@@ -73,3 +67,5 @@ A comment saved before those settings applied stays stored, but the page hides i
 
 
 An attestation made before those settings applied might have a hidden comment. Clearing the attestation deletes that comment, and attesting again can delete it if the save is not refused. If you might need the comment, contact your Anthropic account team first.
+
+[PreviousResults reference](manage-claude-compliance-security-posture-results-reference.md)[NextHandle Compliance API errors](manage-claude-compliance-errors.md)

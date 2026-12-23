@@ -2,21 +2,16 @@
 title: "Self-hosted Claude Managed Agents troubleshooting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:19Z"
+fetched_at: "2026-12-23T06:26:20Z"
 tags: ["agents", "api"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
+
 # Self-hosted Claude Managed Agents troubleshooting
 
-Copy page
-
-
-
 Fix failed upgrades and rollbacks, stalled sessions, and missing tools in self-hosted Claude Managed Agents.
-
-Copy page
-
-
 
 
 
@@ -28,9 +23,9 @@ Unless you’re partway through an upgrade or a rollback, first make sure that y
 
 The migration log covers the database schema change that runs before your servers start. The server log covers what happens afterward.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -78,16 +73,9 @@ Check on the migration before you run `helm upgrade` again. Its Job keeps runnin
 
 [Read the logs](#read-the-logs) and then check the Job’s status with `kubectl -n cma-server get job $server-migrate` in the same terminal. If the log shows no problem, a large database might only need more time. Wait for the Job to finish and then run `helm upgrade` again.
 
-If the migration log repeats `a migration still waits for {lock} (blocked by pid {pid}) after {time}`, a long query or an open transaction is blocking the migration. The migration continues when that transaction ends. To end it yourself, run `SELECT pg_terminate_backend(<pid>);` with the `pid` from the log line.
+If the migration log repeats `a migration still waits for {lock}` or `the database ended a migration's wait for {lock}`, another transaction is blocking the migration. Let that transaction finish if you can, because ending it discards its uncommitted work.
 
-### Client requests hang during an upgrade
-
-Stop the migration, which can block requests when you [upgrade without an outage](managed-agents-self-hosted-upgrade-special-cases.md#no-outage):
-
-1.  Stop `helm upgrade`. Otherwise, Helm can treat a deleted Job as finished and replace your servers.
-2.  Set `$server` as in [Read the logs](#read-the-logs) and run `kubectl -n cma-server delete job $server-migrate`.
-3.  If requests still hang, find the query that changes the schema in `pg_stat_activity`. End it with `SELECT pg_terminate_backend(<pid>);`.
-4.  When no long query or transaction remains, run `helm upgrade` again.
+To end it, run `SELECT pg_terminate_backend(<pid>);` with the `pid` from the log line. If the line has none, get it from `pg_blocking_pids(pid)` on the waiting migration’s row in `pg_stat_activity`. After the Job finishes or fails, run `helm upgrade` again.
 
 ### The log says `servers of another release are still running`
 
@@ -101,13 +89,20 @@ Delete the setting that the message names and run the same command again. A mess
 
 If `.spec.replicas` is the only field in conflict, run the same command again with `--force-conflicts`. The conflict means that something other than Helm last changed the number of replicas.
 
+### `tar` or `keep-names.sh` reports an error
+
+The commands that [prepare the new release](managed-agents-self-hosted-upgrade.md#before-you-upgrade) on Docker Compose overwrite the new `.env` and `compose.config.yaml` each time. Save any edits to those files and then retry in the same terminal. What you rerun depends on which command failed:
+
+- **`tar`:** Fix the cause and rerun all the commands.
+- **`keep-names.sh` or `cp`:** Do what the error says, and add database or volume names to the old `.env` only if it asks. Then, rerun only those two commands from the old Compose directory. Extracting the archive again would erase any fix to the new `docker-compose.yml`.
+
 ### Compose says that `CMA_PG_USER` is missing
 
 Run `keep-names.sh` again to record your database and volume names in `.env`. Without them, Compose stops with `required variable CMA_PG_USER is missing a value`.
 
 
 
-During an upgrade, don’t add `CMA_PG_USER` by hand. With only that variable, the stack starts with an empty database.
+During an upgrade, don’t add `CMA_PG_USER` or other names by hand unless [the script’s error](#prepare-fails) asks for them. With only that variable or with a wrong volume name, the stack starts with an empty database.
 
 To record the names, use a terminal that’s set up as in [Prepare the new release](managed-agents-self-hosted-upgrade.md#before-you-upgrade):
 
@@ -168,6 +163,13 @@ To confirm the cause and replace the key, follow these steps:
 3.  If the log says `Secret {namespace}/{name} records key {key}`, delete that Secret with `kubectl -n <namespace> delete secret <name>`. If the log shows another error, keep the Secret and fix that error instead.
 4.  Run the server’s `helm upgrade` once more. It recreates a deleted Secret with a new environment key.
 
+### Existing sessions fail after a rollback to 0.16.x or earlier
+
+Start a new session, because these releases can’t always continue one that the new release served. Whether you can get the earlier session back depends on its error:
+
+- **`model_request_failed_error` on every turn:** The session can continue after your next upgrade. The error says `The block is bound to a different conversation` on the Claude API or `the model request failed with status 400` on other providers.
+- **`unknown_error`:** The session has ended and can’t continue.
+
 ## Sessions and tools
 
 ### A session stalls at a tool call
@@ -175,6 +177,19 @@ To confirm the cause and replace the key, follow these steps:
 Check that a worker, the process that runs tools such as `bash`, is polling the session’s environment. Without one, Claude still replies, but the session waits with no error at the first call that needs a worker. It continues when a worker runs the call.
 
 A session also stalls when its [memory stores fail to mount](managed-agents-self-hosted-sandboxes-operations.md#memory-stores-fail-to-mount).
+
+### A turn ends with `tool_use_limit_reached_error`
+
+Send a `user.message` to continue. If your client does this automatically, set a [session budget](managed-agents-budgets.md), or the session can spend an unlimited amount.
+
+The error has two causes:
+
+- **Too many replies in a row called tools:** The primary thread reached 500 such replies with no answer from a worker or client between them, as when an agent calls only MCP tools. You can’t change this limit.
+- **Replies ran out of room during a tool call:** The error’s message begins with `This turn stopped because 5 model responses`. Ask for the work in smaller pieces.
+
+### A `bash` call is denied without a prompt
+
+Have the agent write any invisible or control characters in the command as escape sequences. Some of these characters can hide text, so your server denies the call under the `always_ask` permission policy. Windows line endings and pasted non-breaking spaces are likely causes.
 
 ### An agent’s MCP tools are missing
 
@@ -197,6 +212,140 @@ Change the agent to fit your server’s `web_tools` settings or change those set
 - **Web tools are off:** The message ends with a phrase such as `web_search is turned off`. Either [turn on web tools](managed-agents-self-hosted-web-tools.md#turn-on-web-tools) or set `"enabled": false` in the agent’s entry for that tool.
 - **The agent exceeds your limits:** The message names a domain that isn’t allowed or a maximum content size. Update the agent to stay within your [limits on what agents can read](managed-agents-self-hosted-web-tools.md#limit-web-tools).
 
+### `web_fetch` refuses a URL
+
+If the tool’s error is `url_not_in_prior_context`, have your client send the URL in a user message. The tool fetches only [URLs from certain sources](managed-agents-self-hosted-web-tools.md#considerations).
+
+If the fetch still fails, check whether the page redirects to another site. If it does, send the final URL instead.
+
+### A scheduled deployment stops starting sessions
+
+[Check the scheduled deployment’s runs](managed-agents-self-hosted-scheduled-deployments.md#check-runs) for an error. The fix depends on the scheduled deployment’s state:
+
+- **Paused:** Have its creator fix the error and unpause it. Your server pauses it when something that it uses, such as an environment or a vault, is archived or missing. A blocked MCP server host has the same effect.
+- **Archived:** Create another scheduled deployment with an active agent. Your server archives a scheduled deployment whose agent is archived.
+- **Active:** Fix the error that the runs report. The schedule continues, but every run fails until you do.
+
+If there’s no error, check these causes:
+
+- **Your servers were busy or down:** This causes [late and skipped runs](managed-agents-self-hosted-scheduled-deployments.md#late-and-skipped-runs).
+- **You use your own authorization service:** Schedules don’t run on such a server.
+
+### A deleted session’s last memory changes are missing
+
+You can’t recover changes that the sandbox hadn’t saved. To give it time to save, follow these steps whenever you delete a session that uses a memory store:
+
+1.  [Point your client at your server](managed-agents-self-hosted-call-the-api.md#point-your-client-at-your-server). In cURL samples, replace `https://api.anthropic.com` with `$ANTHROPIC_BASE_URL`, or you send your credential to Anthropic.
+2.  Wait until the session isn’t `running`, or your server can refuse to archive it.
+3.  [Copy any `/workspace` files that you need](managed-agents-self-hosted-restore-a-backup.md#copy-files), because archiving removes the volume.
+4.  [Archive the session](managed-agents-session-operations.md#archiving-a-session).
+5.  Wait 2 minutes and then [delete the session](managed-agents-session-operations.md#deleting-a-session).
+
+### Disk space is low on Docker Compose
+
+If the disk is already full, [recover from the full disk](#full-disk). Otherwise, remove session volumes with the following steps, which permanently delete their files. Don’t prune volumes instead, because that can [delete live sessions’ files](managed-agents-self-hosted-sandbox-files.md#disk-space).
+
+1.  [Copy the files that you need](managed-agents-self-hosted-restore-a-backup.md#copy-files) from sessions that you’ve finished with or that are past the [idle limit](managed-agents-self-hosted-sandbox-files.md#how-long-files-last).
+
+2.  From your API client, archive the sessions that you’ve finished with.
+
+3.  If your stack has a custom project name, export it as `COMPOSE_PROJECT_NAME`.
+
+4.  From the directory that holds `docker-compose.yml`, remove the volumes of sessions that are archived or past the idle limit:
+
+    ``` shiki
+    docker compose exec sandbox cma-clean-workspaces now
+    ```
+
+    
+
+### Requests return a `529` error on Docker Compose
+
+If the failing requests write data, check right away whether Docker’s disk is full, such as with `df -h` on Linux. Session volumes share that disk with the database. If the disk has room, retry the request, because your server might be under load.
+
+On a full disk, PostgreSQL can stop within minutes, and then reads fail too. To free space and restart it, follow these steps:
+
+1.  1
+
+    ### Choose a volume to delete
+
+    From `docker system df -v`, choose the volume of a session that you no longer need. Its name is `<project>-ws-<session-id>`.
+
+2.  2
+
+    ### Stop the containers
+
+    Find that session’s container with `docker ps --filter label=cma-server.session=<session-id>` and stop it with `docker stop`, which also removes it. Do the same for any session that’s filling the disk.
+
+3.  3
+
+    ### Copy its files (optional)
+
+    Copying through a container fails on a full disk. On Linux, copy the files directly to another disk:
+
+    ``` shiki
+    (umask 077 && sudo tar \
+      -C "$(docker volume inspect -f '{{.Mountpoint}}' <volume-name>)" \
+      -cf - . > <file-on-another-disk>)
+    ```
+
+    
+
+    Check and unpack the copy as in [Copy the files that you need](managed-agents-self-hosted-restore-a-backup.md#copy-files).
+
+4.  4
+
+    ### Delete the volume
+
+    
+    This step permanently deletes the volume’s files.
+
+    Run `docker volume rm <volume-name>`.
+
+5.  5
+
+    ### Restart the database
+
+    Set up the terminal where you run Compose commands:
+
+    - Run `unset ANTHROPIC_BASE_URL ANTHROPIC_API_KEY ANTHROPIC_AUTH_TOKEN`. Otherwise, Compose passes their values to your server, which uses them for model calls.
+    - If your stack uses extra Compose files, list every file in `COMPOSE_FILE`, including `docker-compose.yml` and any `docker-compose.override.yml`. For example, run `export COMPOSE_FILE=docker-compose.yml:docker-compose.egress.yml`.
+    - If your stack has a custom project name, export it as `COMPOSE_PROJECT_NAME`.
+
+    From the Compose directory, restart PostgreSQL and start the stack:
+
+    ``` shiki
+    docker compose restart postgres
+    docker compose up -d
+    ```
+
+    
+
+6.  6
+
+    ### Keep the disk from filling again
+
+    If an agent’s command filled the disk, it can run again, so immediately [interrupt its session](managed-agents-events-and-streaming.md#interrupt-the-agent). Then, [free more disk space](#low-disk-space).
+
+## Model gateways
+
+### Every turn fails
+
+Check the model gateway’s address and credential. If its log shows that it refuses part of the request, have it meet the [model gateway requirements](managed-agents-self-hosted-inference-provider.md#model-gateway).
+
+If your model gateway refuses streamed calls, every turn fails while streaming is on. If you can’t make it accept them, turn off streaming:
+
+1.  Raise the read timeouts of your model gateway and its proxies to match `limits.model_call_timeout` (20 minutes by default).
+2.  If you use another provider, remove any [settings that `gateway` doesn’t accept](managed-agents-self-hosted-configuration-reference.md#inference-provider), such as `inference.model_fallback`, or your server won’t start. Then, [switch to the `gateway` provider](managed-agents-self-hosted-inference-provider.md#model-gateway).
+3.  Set `inference.gateway.streaming` to `false` and [apply the change](managed-agents-self-hosted-configuration-reference.md#apply-a-change-to-the-settings-file).
+
+### Only long replies fail
+
+Replies stream unless you use the `gateway` provider with its [`streaming` setting](managed-agents-self-hosted-configuration-reference.md#model-gateway) off. It’s off by default for the `bedrock-invoke` and `vertex-raw-predict` formats. The fix depends on whether your replies stream:
+
+- **With streaming:** Turn off buffering in your model gateway or, if you can’t, [turn off streaming](#every-turn-fails). When buffering holds a reply past `limits.stream_idle_timeout` (5 minutes by default), your server retries until the turn fails. Each attempt might be billed.
+- **Without streaming:** Raise the read timeouts of your model gateway and its proxies to match `limits.model_call_timeout` (20 minutes by default).
+
 ## Next steps
 
 
@@ -208,3 +357,5 @@ Return to the old release if you can’t fix the new one.
 [Differences from the hosted service](managed-agents-self-hosted-differences.md)
 
 Check whether a feature works differently on your server.
+
+[PreviousProvider feature support](managed-agents-self-hosted-inference-provider-feature-support.md)[NextSecure your Managed Agents deployment](managed-agents-secure-deployment.md)

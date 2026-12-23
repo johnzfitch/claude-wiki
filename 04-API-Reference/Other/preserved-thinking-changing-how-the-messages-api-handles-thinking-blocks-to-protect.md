@@ -2,13 +2,11 @@
 title: "Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761192-preserved-thinking-changing-how-the-messages-api-handles-thinking-blocks-to-protect-against-distillation"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-22T06:28:54Z"
+fetched_at: "2026-12-23T06:26:15Z"
 tags: ["api"]
 ---
 
 # Preserved thinking: changing how the Messages API handles thinking blocks to protect against distillation
-
-Updated today
 
 
 We're changing how the Messages API handles thinking blocks to protect against distillation. A thinking block is a record of the reasoning Claude may produce while working on a response. With preserved thinking, affected API accounts can no longer edit the context around a thinking block, such as the messages, tools, or system prompt, during a multi-turn conversation. Which API accounts this applies to depends on the model. See **[Who will this impact?](#h_db6dad3a6a)** for the full list.

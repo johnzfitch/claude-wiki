@@ -2,8 +2,8 @@
 title: "Troubleshoot plugins - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/troubleshooting"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-22T06:27:34Z"
-last_modified: "Tue, 22 Dec 2026 06:12:14 GMT"
+fetched_at: "2026-12-23T06:25:59Z"
+last_modified: "Wed, 23 Dec 2026 06:09:25 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -133,11 +133,11 @@ Search for the exact message you saw. Each message is listed under the stage tha
 
 ## [](#find-where-/plugin-runs)Find where `/plugin` runs
 
-`/plugin` is a command you type inside a running Claude Code terminal session, and it opens an interactive panel. The entries in this section cover the places where you can type it but it can’t run, and the command spellings that don’t exist.
+`/plugin` is a command you type inside a running Claude Code session, and it opens an interactive panel.
 
 ### [](#plugin-isnt-available-in-this-environment)`/plugin isn't available in this environment`
 
-You typed `/plugin` somewhere other than a Claude Code terminal session, and Claude replied with this line. For example, you see this reply in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `claude -p` and in the Agent SDK. Install the plugin from the surface you’re on instead:
+You typed `/plugin` where it can’t run, such as in [non-interactive mode](../02-Claude-Code-CLI/headless.md) with `claude -p` or in the Agent SDK. Install the plugin from the surface you’re on instead:
 
 - **VS Code extension**: use the **VS Code** tab under [Install a plugin](discover-plugins.md#install-a-plugin)
 - **A terminal you have access to**: run `claude` and type `/plugin` there, or run `claude plugin install <plugin>@<marketplace>` in your shell without starting a session

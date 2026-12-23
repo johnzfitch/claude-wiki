@@ -2,7 +2,7 @@
 title: "Delight.ai Claude Code case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/delightai-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:13Z"
+fetched_at: "2026-12-23T06:27:00Z"
 tags: ["agents", "case-studies", "claude-code"]
 ---
 

@@ -8697,36 +8697,41 @@ Additional models
 Source: https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks
 Path: 04-API-Reference/Guides/build-with-claude-compaction-thinking-blocks.md
 
+2.  [Compaction](build-with-claude-compaction.md)
+
 # Compaction and preserved thinking
-
-Copy page
-
-
 
 When thinking in turns kept after compaction, or after your own summary or cut, stays valid on models with preserved thinking, and how to check.
 
-Copy page
+Summary
 
-
+Thinking in kept turnValid
 
-Compaction and preserved thinking
+Feature of  
+- [On-demand compaction](build-with-claude-compaction-on-demand.md)
 
-- Feature of [On-demand compaction](build-with-claude-compaction-on-demand.md)
-- [Status](#feature-availability) Beta
-- [Models](#feature-availability) 
-  - All latest models
-  - Limited support for other models; see details
-- [APIs](#feature-availability) 
-  - Messages API
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudGoogle managed
-  - Microsoft Foundry
-- [Beta header](#feature-availability) 
-  - 
-    Copy`compact-2026-09-04`
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+APIs  
+- Messages API
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudGoogle managed
+- Microsoft Foundry
+
+Header  
+- 
+  Copy`compact-2026-09-04`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Skip this page unless you send thinking blocks back to a model with [preserved thinking](build-with-claude-preserved-thinking.md) and keep turns after the compaction block, or after your own summary or cut. Kept turns are the turns that follow the block. They’re either recent turns you left out of the compaction request, as in [Compaction that keeps recent turns](build-with-claude-compaction-keep-recent-turns.md), or turns that arrived while the API was writing the summary, as in [Compaction in the background](build-with-claude-compaction-background.md).
 
@@ -8744,7 +8749,7 @@ If a condition doesn’t hold, the API still accepts the compaction block on lat
 
 ## Compact again without breaking older thinking
 
-You can [compact again](build-with-claude-compaction-on-demand.md#compact-again) and keep turns: the new block covers the old summary and every message that follows it in the compaction request, and any turns you leave out of that request are kept turns of the new block.
+You can [compact again](build-with-claude-compaction-on-demand.md#compact-again) and keep turns. The new block covers the old summary and every message that follows it in the compaction request. Any turns you leave out of that request are kept turns of the new block.
 
 For a turn’s thinking to stay valid through two compactions, both must have run on a model with preserved thinking.
 
@@ -8781,7 +8786,7 @@ If your code writes the summary, the thinking in turns you keep after it fails t
 
 The same goes for turns you keep by [pausing after compaction](build-with-claude-compaction-threshold.md#pausing-after-compaction) at a token threshold, turns Claude produced while your code summarized in the background, and turns after a cut.
 
-Remove those turns’ `thinking` and [`redacted_thinking`](build-with-claude-thinking.md#redacted-thinking-blocks) blocks and keep their other blocks, or send [`"drop_block"`](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) on every request that includes them. Either way, Claude reads those turns without that thinking, and [output tokens can increase](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
+Remove those turns’ `thinking` and [`redacted_thinking`](build-with-claude-thinking-reference-blocks.md#redacted-thinking-blocks) blocks and keep their other blocks, or send [`"drop_block"`](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls) on every request that includes them. Either way, Claude reads those turns without that thinking, and [output tokens can increase](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#drop-block-cost).
 
 If you send only your summary and the next instruction, as one user message, no earlier thinking is sent, and later thinking is valid.
 
@@ -8815,6 +8820,10 @@ Java
 PHP
 
 Ruby
+
+Rust
+
+LanguagePython
 
 Python
 
@@ -8869,7 +8878,7 @@ print(f"Thinking blocks in the kept turn: {thinking_blocks}")
 # 2. Summarize the first turn. The second turn stays out of the request.
 summary = client.beta.messages.create(
     model=MODEL,
-    max_tokens=4096,
+    max_tokens=16000,
     system=SYSTEM,
     betas=BETAS,
     thinking=THINKING,
@@ -8907,131 +8916,154 @@ Thinking blocks in the kept turn: 1
 Dropped thinking blocks: 0
 ```
 
-In production, `"drop_block"` keeps requests succeeding when a condition doesn’t hold, and the response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#monitor). On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
+In production, you can set `prefix_mismatch_behavior` to `"drop_block"` so that requests succeed when a condition doesn’t hold. The response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](build-with-claude-preserved-thinking-fix-bound-to-a-different-conversation.md#monitor).
+
+On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
 
 ## Availability
 
-Compaction and preserved thinking
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Amazon Bedrock
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Claude Platform on AWS
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Claude Models on Google Cloud (Google managed)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Azure)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Opus 5.5
+- Claude Sonnet 5.5
 
 Microsoft Foundry (hosted on Anthropic)
 
 Status  
-Beta
+Beta
 
 API  
-- Messages API
+- Messages API
 
 Beta header  
-Requires
+- 
+  Copy`compact-2026-09-04`
 
-compact-2026-09-04
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
 
-Models  
-- Claude Fable 5.2, Fable 5.1
-- Claude Mythos 5.2, Mythos 5.1
-- Claude Opus 5.5
-- Claude Sonnet 5.5
-- Claude Haiku 5.5
+Additional models  
+- Claude Fable 5.1
+- Claude Mythos 5.1
+- Claude Opus 5.5
+- Claude Sonnet 5.5
+
+[PreviousCompact in the background](build-with-claude-compaction-background.md)[NextThreshold compaction](build-with-claude-compaction-threshold.md)
 
 ---
 
@@ -27295,6 +27327,1382 @@ Additional models
 
 ---
 
+## Resumable Messages pricing - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption-pricing
+Path: 04-API-Reference/Guides/build-with-claude-resumption-pricing.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+3.  [Resumable Messages](build-with-claude-resumption.md)
+
+# Resumable Messages pricing
+
+See how the API bills the requests of a resumed turn, and how to limit what a turn costs.
+
+Feature  
+- [Resumable Messages](build-with-claude-resumption.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](build-with-claude-resumption.md#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](build-with-claude-resumption.md#feature-availability)[Details](build-with-claude-resumption.md#feature-availability)
+
+## Rates
+
+With [Resumable Messages](build-with-claude-resumption.md), the API bills each request of the turn that it serves, retries included. [Model pricing](../../17-Billing-Plans/about-claude-pricing.md#model-pricing) lists the rates of each model. For a cloud platform, see [Cloud platform pricing](../../17-Billing-Plans/about-claude-pricing.md#cloud-platform-pricing).
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## How usage is counted
+
+- **Output:** No output counts toward `output_tokens` twice. If another model [starts refused text again](build-with-claude-resumption-refusals.md#fallback-blocks), you pay for the output of both models.
+- **Input:** On a resuming request, the earlier output that the model sees is billed as input. The incomplete block counts toward `input_tokens`.
+- **Prompt caching:** With [prompt caching](build-with-claude-prompt-caching.md), complete blocks up to a cache breakpoint count as cache writes or cache reads. A 5-minute cache can expire during a long response, and the resuming request then writes the prompt to the cache again.
+- **A growing prompt:** Earlier output can trigger [long context pricing](../../17-Billing-Plans/about-claude-pricing.md#long-context-pricing) on some models, or leave the last cache write outside the [lookback window](build-with-claude-prompt-caching.md#how-automatic-prefix-checking-works) and cause another write.
+
+## Controlling spend
+
+If you resume every pause, add up `usage` and stop at your own limit for the turn. `max_tokens`, `server_timeout_minutes`, and a server tool’s `max_uses` limit only one request. If the SDK [resumes automatically](build-with-claude-resumption.md#resume-automatically), set its limit on resuming requests.
+
+## More on Resumable Messages
+
+
+
+[Resumable Messages](build-with-claude-resumption.md)
+
+Decide whether to use Resumable Messages, and resume a turn.
+
+
+
+[Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+Continue a turn that has no token, or fix a request that fails.
+
+## Reference
+
+
+
+[Resumable Messages requests and limits](build-with-claude-resumption-requests.md)
+
+Fields that can change, token lifetime and size, and stops with no token.
+
+
+
+[Resumable Messages responses and streams](build-with-claude-resumption-responses.md)
+
+Response fields, stop reasons, and stream events.
+
+
+
+[Resumable Messages with other features](build-with-claude-resumption-special-cases.md)
+
+Rules for the SDK, tools, message threads, and the Message Batches API.
+
+
+
+[Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md)
+
+How another model takes over a refused turn.
+
+[PreviousResumable Messages](build-with-claude-resumption.md)[NextRequests and limits](build-with-claude-resumption-requests.md)
+
+---
+
+## Refusals and fallback with Resumable Messages - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption-refusals
+Path: 04-API-Reference/Guides/build-with-claude-resumption-refusals.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+3.  [Resumable Messages](build-with-claude-resumption.md)
+
+# Refusals and fallback with Resumable Messages
+
+Look up how another model takes over a refused turn when the request enables Resumable Messages.
+
+Feature  
+- [Resumable Messages](build-with-claude-resumption.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](build-with-claude-resumption.md#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](build-with-claude-resumption.md#feature-availability)[Details](build-with-claude-resumption.md#feature-availability)
+
+Suppose Claude writes half of a long report and then refuses to continue.
+
+When Claude refuses a request that enables [Resumable Messages](build-with-claude-resumption.md), another model might be able to take over the turn. The resumption token replaces the [fallback credit](build-with-claude-fallback-credit.md) token and gives the same credit.
+
+Follow this page at a `refusal` stop or when the request uses server-side fallback. Where this page and [Refusals and fallback](build-with-claude-refusals-and-fallback.md) differ, follow this page.
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## Retry on another model
+
+Don’t run tool calls from a refused response. `stop_details.resumption` says whether another model can take over the turn:
+
+stop_details of a refusal
+
+
+
+```python
+{
+  "type": "refusal",
+  "category": "cyber",
+  "explanation": "This request was declined because it could enable cyber harm.",
+  "resumption": { "type": "available_on_other_model", "token": "Er0BCkYIBxgC..." }
+}
+```
+
+If the type is `available_on_other_model`, send the request again within 5 minutes with these changes:
+
+1.  Set `resumption.token` to the token.
+2.  Set `model` to a [model that a fallback credit retry allows](build-with-claude-refusals-and-fallback-reference-fallback-models.md#permitted-fallback-models), and leave `fallbacks` out.
+3.  Choose what `messages` holds:
+
+| `messages` | What the other model does |
+|----|----|
+| Ends in all the complete blocks of the turn, including those of the refused response | Takes over the turn. The response opens with a `fallback` block. Add the response’s `content` to the same `assistant` message, and follow [Fallback blocks](#fallback-blocks). |
+| Has none of them, or no block completed | Starts again, and server tools can run again. Discard those blocks, and send `container` as the first request of the turn did. |
+
+These rules apply to both choices:
+
+- The other model never sees the incomplete block, so remove it from your display.
+- Apart from `resumption`, the request can also change the fields that a fallback credit retry can change. The “Can change” and “Can be removed, not added” rows of [Fields that must match](build-with-claude-fallback-credit-redemption.md#fields-that-must-match) list them.
+- On a message thread, send the full conversation in a new create request or without `thread`.
+
+For the token’s limits and errors, see [Token lifetime, scope, and size](build-with-claude-resumption-requests.md#token-lifetime-scope-and-size), [Message Batches](build-with-claude-resumption-special-cases.md#message-batches), and [Resumable Messages errors](build-with-claude-resumption-troubleshooting.md#errors).
+
+If the type is `unavailable`, [continue without a token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token). If you start again on another model, you get no fallback credit.
+
+The type is always `unavailable` when Claude refuses a request that [resumes a turn](build-with-claude-resumption.md#resume-a-turn) paused at `max_tokens` or the [server timeout](build-with-claude-resumption-requests.md#server-timeout). In that case, start the turn again.
+
+## Server-side fallback
+
+When a request uses [server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md) and enables Resumable Messages, these rules apply:
+
+- The complete blocks of the model that refused stay in `content`. An incomplete block doesn’t, so remove it from your display.
+- In a stream, leave out any block that closes with `incomplete: true`. The `fallback` block then takes that block’s `index`.
+- A refusal inside a tool call can fall back.
+- To resume a paused turn, keep `model` and `fallbacks` the same. The model that paused continues the turn, even if it’s the fallback model.
+- A resuming request doesn’t fall back. If Claude refuses it, start the turn again. If the turn paused at `pause_turn`, you might be able to [retry on another model](#retry-on-another-model) instead.
+- A message thread doesn’t store a response from the fallback model. If that response pauses, resume with its token and the full conversation, as [Thread errors](build-with-claude-resumption-special-cases.md#thread-errors) describes. When the turn ends, follow [Use fallbacks with a thread](build-with-claude-message-threads.md#fallbacks).
+
+After a fallback, follow [Fallback blocks](#fallback-blocks).
+
+## Fallback blocks
+
+The other model sees text from the refused output only if a tool result comes after that text. It starts any other text again after the `fallback` block. Remove the earlier copy from your display, but not from `messages`.
+
+Send every complete block back as you received it, and keep the `resumption-2026-10-08` beta header on later requests. The API skips each tool call with no result that comes before a `fallback` block in the same `assistant` message. Don’t run a skipped call.
+
+## More on Resumable Messages
+
+
+
+[Resumable Messages](build-with-claude-resumption.md)
+
+Decide whether to use Resumable Messages, and resume a turn.
+
+[Resumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+See how the requests of a turn are billed.
+
+
+
+[Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+Continue a turn that has no token, or fix a request that fails.
+
+## More reference
+
+
+
+[Resumable Messages requests and limits](build-with-claude-resumption-requests.md)
+
+Fields that can change, token lifetime and size, and stops with no token.
+
+
+
+[Resumable Messages responses and streams](build-with-claude-resumption-responses.md)
+
+Response fields, stop reasons, and stream events.
+
+
+
+[Resumable Messages with other features](build-with-claude-resumption-special-cases.md)
+
+Rules for the SDK, tools, message threads, and the Message Batches API.
+
+[PreviousOther features](build-with-claude-resumption-special-cases.md)[NextResumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+---
+
+## Resumable Messages requests and limits - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption-requests
+Path: 04-API-Reference/Guides/build-with-claude-resumption-requests.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+3.  [Resumable Messages](build-with-claude-resumption.md)
+
+# Resumable Messages requests and limits
+
+Look up what a resuming request can change, the limits of a token, the server timeout, and the stops that have no token.
+
+Feature  
+- [Resumable Messages](build-with-claude-resumption.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](build-with-claude-resumption.md#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](build-with-claude-resumption.md#feature-availability)[Details](build-with-claude-resumption.md#feature-availability)
+
+These rules apply to a request that enables [Resumable Messages](build-with-claude-resumption.md). They replace the steps on other features’ pages for the same stop.
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## Fields that can change
+
+Apart from the appended blocks and the token, a resuming request can change only these fields:
+
+- `max_tokens`, `stream`, [`server_timeout_minutes`](#server-timeout), `service_tier`, and `thread`
+- `cache_control`, apart from the top-level value on a thread continue request
+- The [`thinking.block_binding` setting](build-with-claude-preserved-thinking-prefix-checks.md#preserved-thinking-controls)
+- The authorization tokens in `mcp_servers`
+
+Keep every other field, the beta headers, the [user profile](../Other/manage-claude-user-profiles.md), and the complete blocks the same. The exceptions are the latest `container` ID and the changes that [Resumable Messages with other features](build-with-claude-resumption-special-cases.md) and [Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md) describe.
+
+Keep the JSON keys in `tools` and `output_config` in the same order too. Some JSON libraries and databases reorder keys, and the request can then return `resumption_request_changed`.
+
+A change to a field such as `thinking.block_binding` can change the blocks that Claude sees. If it does, and the token is from a stop at `max_tokens` or the server timeout, the request returns `resumption_request_changed`.
+
+## Token lifetime, scope, and size
+
+- **Lifetime:** A resumption token expires 24 hours after the response that returned it. An [`available_on_other_model` token](build-with-claude-resumption-refusals.md#retry-on-another-model) expires after 5 minutes.
+- **Scope:** Only the organization and workspace that received a token can use it. An `available_on_other_model` token is also bound to the platform.
+- **Size:** A token grows with the incomplete block and counts toward the [request size limit](../Endpoints/overview.md#request-size-limits). Don’t store it in a column or header with a size limit.
+
+## Server timeout
+
+The server timeout is how long the API works on one request. It’s 60 minutes by default. To shorten it, send the beta header and set the top-level `server_timeout_minutes` field to an integer from 15 to 60.
+
+With Resumable Messages enabled, a request that reaches the server timeout ends in a 200 response with `stop_reason: "server_timeout"`, sometimes earlier than the value. If it has a token, resume it as you resume a `max_tokens` stop. The request ends in a [`timeout_error` response](../Endpoints/errors.md#http-errors) only when it has no new output or the API can’t stop it cleanly.
+
+## Stops with no token
+
+At `max_tokens`, `server_timeout`, or `pause_turn`, a stop with no token has `stop_details.resumption` of type `unavailable`. These requests can pause only directly after a server tool call or result:
+
+- Requests to a [model that can’t continue an incomplete block](build-with-claude-resumption.md#feature-availability)
+- Requests with a [strict tool](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md)
+- Requests with an [output format](build-with-claude-structured-outputs.md)
+- Some requests with `stop_sequences`
+
+A [compaction request](build-with-claude-compaction-on-demand.md) never gets a token. Neither does a response whose resuming request wouldn’t fit in the request size limit or the context window. A short response might not get a token. Other conditions can also prevent a token.
+
+To continue such a turn, see [The response has no token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token).
+
+## Cloud platforms
+
+On a [cloud platform that supports Resumable Messages](build-with-claude-resumption.md#feature-availability), send the beta header as [Beta features on other platforms](../Endpoints/beta-headers.md#beta-features-on-other-platforms) describes. The token counts toward the platform’s [request size limit](../Endpoints/overview.md#request-size-limits).
+
+### Amazon Bedrock (`bedrock-mantle` and `bedrock-runtime`)
+
+- The AWS account takes the place of the organization and the workspace in the [token’s scope](#token-lifetime-scope-and-size).
+- On [Amazon Bedrock (`bedrock-runtime`)](build-with-claude-claude-on-amazon-bedrock-legacy.md), use the InvokeModel API, with or without streaming, and not the Converse API.
+- A request in an Amazon Bedrock batch inference job doesn’t get a resumption token and can’t send one.
+- [Message threads](build-with-claude-message-threads.md) are not available, with or without Resumable Messages.
+
+### Claude Models on Google Cloud (Anthropic managed)
+
+- A request can end after 30 minutes, which is before the default server timeout, and then has no resumption token.
+- Set `server_timeout_minutes` to a value from 15 to 29 so that the turn can pause first.
+
+### Claude Models on Google Cloud (Google managed)
+
+- [Use streaming](build-with-claude-streaming.md) for the first request and every resuming request. Otherwise, you might not be able to resume the turn.
+- Put `resumption` after `messages` in every request body. Otherwise, a resuming request can miss the prompt cache and cost more.
+- The Google Cloud project takes the place of the organization and the workspace in the [token’s scope](#token-lifetime-scope-and-size).
+- A request in a Google Cloud batch prediction job doesn’t get a resumption token and can’t send one.
+- [Message threads](build-with-claude-message-threads.md) are not available, with or without Resumable Messages.
+
+## More on Resumable Messages
+
+
+
+[Resumable Messages](build-with-claude-resumption.md)
+
+Decide whether to use Resumable Messages, and resume a turn.
+
+[Resumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+See how the requests of a turn are billed.
+
+
+
+[Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+Continue a turn that has no token, or fix a request that fails.
+
+## More reference
+
+
+
+[Resumable Messages responses and streams](build-with-claude-resumption-responses.md)
+
+Response fields, stop reasons, and stream events.
+
+
+
+[Resumable Messages with other features](build-with-claude-resumption-special-cases.md)
+
+Rules for the SDK, tools, message threads, and the Message Batches API.
+
+
+
+[Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md)
+
+How another model takes over a refused turn.
+
+[PreviousResumable Messages pricing](build-with-claude-resumption-pricing.md)[NextResponses and streams](build-with-claude-resumption-responses.md)
+
+---
+
+## Resumable Messages responses and streams - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption-responses
+Path: 04-API-Reference/Guides/build-with-claude-resumption-responses.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+3.  [Resumable Messages](build-with-claude-resumption.md)
+
+# Resumable Messages responses and streams
+
+Look up the fields of a paused response, the stop reasons of the last response, and the stream events.
+
+Feature  
+- [Resumable Messages](build-with-claude-resumption.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](build-with-claude-resumption.md#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](build-with-claude-resumption.md#feature-availability)[Details](build-with-claude-resumption.md#feature-availability)
+
+A request that enables [Resumable Messages](build-with-claude-resumption.md) can pause with or without streaming.
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## Response fields
+
+| Field | What it holds at `max_tokens` or the server timeout |
+|----|----|
+| `content` | The complete blocks. It’s empty when no block completed. |
+| `incomplete_content` | A list that shows the incomplete block from its start, as an item whose type is `incomplete_` and the block’s type, such as `incomplete_text`. It’s empty when the response stops between blocks. |
+| `stop_details.resumption` | `{"type": "available", "token": "..."}` when you can resume. The other types are [`unavailable`](build-with-claude-resumption-requests.md#stops-with-no-token) and, at a refusal, [`available_on_other_model`](build-with-claude-resumption-refusals.md#retry-on-another-model). New types can be added, so check for `available`. |
+
+`incomplete_content` is for information only, and you can ignore it when you resume. Don’t send its items back in `messages`.
+
+## Incomplete block types
+
+An item of `incomplete_content` has one of these types, and new types can be added:
+
+- `incomplete_text`
+- `incomplete_thinking`
+- `incomplete_connector_text`
+- `incomplete_tool_use`
+- `incomplete_server_tool_use`
+- `incomplete_mcp_tool_use`
+
+A `redacted_thinking` block has no such type, so `incomplete_content` is empty when the response stops inside one.
+
+## Stop reasons
+
+With Resumable Messages enabled, every response has `stop_details`. When it has no `available` token, check `stop_reason`:
+
+- **A value such as `end_turn`:** The turn ends. Follow [Handle the last response](build-with-claude-resumption.md#handle-the-last-response).
+- **`tool_use`:** Add this response’s `content` to the turn’s `assistant` message. Then, follow [Client tools](build-with-claude-resumption-special-cases.md#client-tools), because earlier responses can have tool calls too.
+- **`refusal`:** Don’t run the response’s tool calls. Follow [Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md).
+- **`schema_enforcement_failed`:** In this rare case, discard the response, and don’t run its tool calls. See [Troubleshooting structured outputs](build-with-claude-structured-outputs-troubleshooting.md#schema-enforcement-failed).
+- **`model_context_window_exceeded`:** See [The response has no token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token).
+- **`max_tokens`, `server_timeout`, or `pause_turn`:** `stop_details.resumption` has another type, such as `unavailable`. See [Stops with no token](build-with-claude-resumption-requests.md#stops-with-no-token) and [The response has no token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token).
+
+## Stream events
+
+Two event fields tell you what to keep:
+
+- **`incomplete` on `content_block_stop`:** `true` when the block is incomplete. Leave that block out of `content`. A stream doesn’t fill `incomplete_content`.
+- **`replayed` on `content_block_delta`:** `true` when the paused response already returned this output.
+
+The SDK’s streaming helpers move an incomplete block from `content` to `incomplete_content`.
+
+The paused stream ends with these events. The token is in `message_delta`:
+
+Paused stream
+
+
+
+```python
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 1, "replayed": false, "delta": {"type": "text_delta", "text": "An ind"}}
+
+event: content_block_stop
+data: {"type": "content_block_stop", "index": 1, "incomplete": true}
+
+event: message_delta
+data: {"type": "message_delta", "delta": {"stop_reason": "max_tokens", "stop_sequence": null, "stop_details": {"type": "max_tokens", "resumption": {"type": "available", "token": "Er0BCkYIBxgC..."}}}, "usage": {"output_tokens": 32768}}
+
+event: message_stop
+data: {"type": "message_stop"}
+```
+
+The stream of the resuming request sends the incomplete block again from its start:
+
+Stream of the resuming request
+
+
+
+```python
+event: content_block_start
+data: {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "replayed": true, "delta": {"type": "text_delta", "text": "An ind"}}
+
+event: content_block_delta
+data: {"type": "content_block_delta", "index": 0, "replayed": false, "delta": {"type": "text_delta", "text": "ex speeds up"}}
+```
+
+Each response starts at `index` 0, so build each response’s blocks separately, from every delta. In your display, skip a replayed delta if you already showed that output.
+
+## More on Resumable Messages
+
+
+
+[Resumable Messages](build-with-claude-resumption.md)
+
+Decide whether to use Resumable Messages, and resume a turn.
+
+[Resumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+See how the requests of a turn are billed.
+
+
+
+[Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+Continue a turn that has no token, or fix a request that fails.
+
+## More reference
+
+
+
+[Resumable Messages requests and limits](build-with-claude-resumption-requests.md)
+
+Fields that can change, token lifetime and size, and stops with no token.
+
+
+
+[Resumable Messages with other features](build-with-claude-resumption-special-cases.md)
+
+Rules for the SDK, tools, message threads, and the Message Batches API.
+
+
+
+[Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md)
+
+How another model takes over a refused turn.
+
+[PreviousRequests and limits](build-with-claude-resumption-requests.md)[NextOther features](build-with-claude-resumption-special-cases.md)
+
+---
+
+## Resumable Messages with other features - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases
+Path: 04-API-Reference/Guides/build-with-claude-resumption-special-cases.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+3.  [Resumable Messages](build-with-claude-resumption.md)
+
+# Resumable Messages with other features
+
+Look up the rules for the SDK, tools, message threads, Message Batches, and other features when a request enables Resumable Messages.
+
+Feature  
+- [Resumable Messages](build-with-claude-resumption.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](build-with-claude-resumption.md#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](build-with-claude-resumption.md#feature-availability)[Details](build-with-claude-resumption.md#feature-availability)
+
+These rules apply to a request that enables [Resumable Messages](build-with-claude-resumption.md). They replace the steps on other features’ pages for the same stop.
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## SDK helpers
+
+The SDK accepts `resumption` in its beta Messages methods. These rules apply when you [resume a turn](build-with-claude-resumption.md#resume-a-turn) with the SDK:
+
+- Without automatic resuming, a [tool runner](../Agents-Tools/agents-and-tools-tool-use-tool-runner.md) stops at `max_tokens` or the server timeout.
+- To resume on the [thread helper](build-with-claude-message-threads.md#sdk-helper-handles), start the thread’s tool runner again or send a request with no messages.
+- The [fallback middleware](build-with-claude-refusals-and-fallback-client-side-fallback.md) returns an error for a request that enables Resumable Messages. Use [server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md) where it is available.
+
+These rules apply when the client has the [SDK middleware](../Other/cli-sdks-libraries-middleware.md) that [resumes automatically](build-with-claude-resumption.md#resume-automatically):
+
+- The tool runner and the thread helper resume a turn for you.
+- When a turn reaches your limit or has no token, you get the turn as it is. An incomplete block is in [`incomplete_content`](build-with-claude-resumption-responses.md#response-fields), and `content` can be empty.
+- If a resuming request fails, the call returns its error and no token, so start the turn again.
+- `usage` is the total of the turn. If more than one model served the turn, `usage` covers the last one, and `usage.iterations` covers them all.
+- Automatic resuming doesn’t apply to token counting, the Message Batches API, or requests where you set `thread` without the thread helper.
+- Automatic resuming doesn’t work with the fallback middleware.
+- Only the first request of a turn can [fall back on the server](build-with-claude-resumption-refusals.md#server-side-fallback).
+
+## Client tools
+
+A turn can pause inside a tool call. Don’t parse or run an incomplete call.
+
+1.  While the turn pauses, send each complete `tool_use` block back with the other complete blocks, without a `tool_result`.
+2.  When `stop_reason` is `tool_use`, run the calls from every response of the turn, apart from [skipped calls](build-with-claude-resumption-refusals.md#fallback-blocks). The last response might hold no `tool_use` block.
+3.  In a new `user` message, send one `tool_result` for each call that you ran. Keep `resumption` enabled, and leave the token out.
+
+## Server tools
+
+A [`pause_turn` response](../Agents-Tools/agents-and-tools-tool-use-server-tools.md#the-server-side-loop-and-pause-turn) has `stop_details.resumption` and no incomplete block. [Resume it with its token](build-with-claude-resumption.md#resume-a-turn), and the API runs each server tool call that has no result, apart from [skipped calls](build-with-claude-resumption-refusals.md#fallback-blocks). With no token, see [The response has no token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token).
+
+If a response of the turn returned a [`container` object](../Agents-Tools/agents-and-tools-tool-use-code-execution-tool.md#container-reuse), send the latest container ID on each resuming request.
+
+## Message threads
+
+A [message thread](build-with-claude-message-threads.md) stores the complete blocks, and you keep the token. A thread’s server storage expires long before the token does, so keep the conversation and the complete blocks too. If a turn ends with no complete block and you don’t resume it, keep its `assistant` message with empty `content` in your copy of the conversation. Send the `message-threads-2026-08-12` and `resumption-2026-10-08` beta headers on every request of the thread.
+
+To resume, send a continue request from the latest paused response, with empty `messages` and the token. Leave `system` and `tools` out:
+
+Resuming request on a thread
+
+
+
+```python
+{
+  "model": "claude-opus-5-6",
+  "max_tokens": 32768,
+  "messages": [],
+  "thread": { "type": "continue", "previous_message_id": "msg_01XFDUDYJgAACzvnptvVoYEL" },
+  "resumption": { "type": "enabled", "token": "Er0BCkYIBxgC..." }
+}
+```
+
+A response on a thread might not get a token. With no token, see [The response has no token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token).
+
+### Thread errors
+
+If the continue request returns an `error_code` that starts with `thread_`, follow the [thread error table](build-with-claude-message-threads.md#errors), with these additions:
+
+- To resume with the full conversation, in a new thread or without `thread`, include `system`, `tools`, the earlier turns, the complete blocks, the same token, and the same beta headers.
+- The limit on [fields that can change](build-with-claude-resumption-requests.md#fields-that-can-change) applies in a new thread too.
+- If you receive a newer response, handle it as the next response of the turn. If it paused, use its token from then on.
+
+For a `resumption_` code, a 429 error, or a 5xx error, see [Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md).
+
+## Message Batches
+
+Resumable Messages aren’t available in [Message Batches](build-with-claude-batch-processing.md). A batch request that enables them runs without them, so its response has no resumption token. A batch request that sends a token fails with `resumption_token_unusable`.
+
+## Other features
+
+| Feature | With Resumable Messages enabled |
+|----|----|
+| [Thinking](build-with-claude-thinking.md) | An incomplete `thinking` block has no signature. The signature arrives when the block completes. |
+| [Forced tool use](../Agents-Tools/agents-and-tools-tool-use-implement-tool-use.md#forcing-tool-use) | `tool_choice` applies to the turn, so the model that paused isn’t forced to make another call. |
+| [Context editing](build-with-claude-context-editing.md) | A request with an `available` token repeats the earlier edits. It makes new edits only after a server tool result. |
+| [Server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md) | See [Server-side fallback rules](build-with-claude-resumption-refusals.md#server-side-fallback) in Refusals and fallback with Resumable Messages. |
+| [Token counting](build-with-claude-token-counting.md) | The endpoint accepts `resumption`. The count includes the incomplete block, and the token stays usable. |
+
+## More on Resumable Messages
+
+
+
+[Resumable Messages](build-with-claude-resumption.md)
+
+Decide whether to use Resumable Messages, and resume a turn.
+
+[Resumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+See how the requests of a turn are billed.
+
+
+
+[Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+Continue a turn that has no token, or fix a request that fails.
+
+## More reference
+
+
+
+[Resumable Messages requests and limits](build-with-claude-resumption-requests.md)
+
+Fields that can change, token lifetime and size, and stops with no token.
+
+
+
+[Resumable Messages responses and streams](build-with-claude-resumption-responses.md)
+
+Response fields, stop reasons, and stream events.
+
+
+
+[Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md)
+
+How another model takes over a refused turn.
+
+[PreviousResponses and streams](build-with-claude-resumption-responses.md)[NextResuming after a refusal](build-with-claude-resumption-refusals.md)
+
+---
+
+## Resumable Messages troubleshooting - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption-troubleshooting
+Path: 04-API-Reference/Guides/build-with-claude-resumption-troubleshooting.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+3.  [Resumable Messages](build-with-claude-resumption.md)
+
+# Resumable Messages troubleshooting
+
+Continue a turn that has no resumption token, and fix a resuming request that fails.
+
+Feature  
+- [Resumable Messages](build-with-claude-resumption.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](build-with-claude-resumption.md#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](build-with-claude-resumption.md#feature-availability)[Details](build-with-claude-resumption.md#feature-availability)
+
+These fixes apply to a request that enables [Resumable Messages](build-with-claude-resumption.md). They replace the steps on other features’ pages for the same stop.
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## The response has no token
+
+Retry, start again, or ask Claude to continue when a turn is unfinished and you have no token that you can use. An `end_turn` or `tool_use` stop has its own steps in [Stop reasons](build-with-claude-resumption-responses.md#stop-reasons).
+
+If the context window is full, shorten the conversation and start again.
+
+On a message thread, send the full conversation in a new create request unless you only add a `user` message. Do the same if that request returns `thread_not_found`.
+
+You can do one of these:
+
+- **Retry:** Send an earlier resuming request again, with its token and its blocks, and discard the later responses. This works only until that token expires. Server tools can run again.
+- **Start again:** Send the request with no token and without the blocks of the turn. Remove the turn’s output from your display.
+- **Ask Claude to continue:** Send a `user` message after the complete blocks. First, follow [Prepare the turn for a new message](#prepare-the-turn-for-a-new-message).
+
+For common causes, see [Stops with no token](build-with-claude-resumption-requests.md#stops-with-no-token). On a cloud platform, see [Cloud platforms](build-with-claude-resumption-requests.md#cloud-platforms) too.
+
+### Prepare the turn for a new message
+
+Claude doesn’t see the incomplete block, unless you copy its text as the last step describes. Prepare the turn before you send the request:
+
+1.  Put a `tool_result` for each `tool_use` block at the start of the `user` message, apart from [skipped calls](build-with-claude-resumption-refusals.md#fallback-blocks). After a refusal, send error results, and don’t run the calls.
+2.  Remove each `server_tool_use` or `mcp_tool_use` block that has no result and isn’t skipped.
+3.  Remove each `connector_text` block that no tool call or `fallback` block follows.
+4.  To let Claude see the incomplete text, copy it into a `text` block at the end of the `assistant` message.
+
+## A resuming request fails or never returns
+
+The API bills each retry that it serves, and a retry can run server tools again. If a resuming request fails with a 429 error, a 5xx error, or a stream `error` event, send it again with the same token. This includes a 529 error with the code `resumption_token_check_unavailable`. Do the same if the response never arrives. For a 400 error with a `resumption_` code, use the fix in [Resumable Messages errors](#errors). For a `thread_` code, follow [Thread errors](build-with-claude-resumption-special-cases.md#thread-errors).
+
+Each retry that the API serves generates new output. Remove the new output of a failed stream from your display.
+
+A token arrives only at the end of a response, so you can’t resume a turn’s first request if its connection drops. Follow [Error recovery](build-with-claude-streaming.md#error-recovery) in Streaming messages instead.
+
+## A request on a message thread returns a `thread_` error code
+
+Follow [Thread errors](build-with-claude-resumption-special-cases.md#thread-errors) in Resumable Messages with other features.
+
+## Your display shows the same output twice
+
+In your display, skip a delta with `replayed: true` if you already showed that output, and still build the block from every delta. [Stream events](build-with-claude-resumption-responses.md#stream-events) shows why the output repeats.
+
+## Errors
+
+If the API can’t resume the turn, it returns an error and doesn’t start the turn over. These 400 `invalid_request_error` responses have a code in `error.details.error_code`:
+
+| Code | Cause | Fix |
+|----|----|----|
+| `resumption_request_changed` | A field, a beta header, the user profile, or a block differs from what the token allows, or `max_tokens` is too low. A [change in key order](build-with-claude-resumption-requests.md#fields-that-can-change) can count as a difference. | Correct it and send the same token. |
+| `resumption_token_invalid` | The token is malformed, or Anthropic didn’t issue it. | Send the token unchanged. |
+| `resumption_token_unusable` | The token expired, the request is outside the [token’s scope](build-with-claude-resumption-requests.md#token-lifetime-scope-and-size), or the API can’t use the token. | If the request is outside the scope, send it again from inside the scope. Otherwise, [continue without a token](#the-response-has-no-token). |
+| `resumption_token_required` | The request has no token, and `messages` ends in a server tool call, a server tool result, or an incomplete `thinking` block. Or, on a message thread, a continue request from a paused response has no token and empty `messages`. | Send the token. If you have none, [continue without a token](#the-response-has-no-token). |
+| `resumption_token_required` | The request has a [fallback credit](build-with-claude-fallback-credit.md) token and no resumption token. | A fallback credit token comes from a request without Resumable Messages. Send its retry without `resumption` too. |
+
+## Debugging tips
+
+- **Report an unexpected response:** Send its [request ID](../Endpoints/errors.md#request-id) to support.
+
+## More on Resumable Messages
+
+
+
+[Resumable Messages](build-with-claude-resumption.md)
+
+Decide whether to use Resumable Messages, and resume a turn.
+
+[Resumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+See how the requests of a turn are billed.
+
+## Reference
+
+
+
+[Resumable Messages requests and limits](build-with-claude-resumption-requests.md)
+
+Fields that can change, token lifetime and size, and stops with no token.
+
+
+
+[Resumable Messages responses and streams](build-with-claude-resumption-responses.md)
+
+Response fields, stop reasons, and stream events.
+
+
+
+[Resumable Messages with other features](build-with-claude-resumption-special-cases.md)
+
+Rules for the SDK, tools, message threads, and the Message Batches API.
+
+
+
+[Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md)
+
+How another model takes over a refused turn.
+
+[PreviousResuming after a refusal](build-with-claude-resumption-refusals.md)[NextManaged Agents](../Other/managed-agents-overview.md)
+
+---
+
+## Resumable Messages - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/resumption
+Path: 04-API-Reference/Guides/build-with-claude-resumption.md
+
+2.  [Messages API](../../01-Getting-Started/get-started.md)
+
+# Resumable Messages
+
+Continue a long response from where it stopped, with a resumption token.
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Status  
+Beta
+
+Models  
+- All latest models
+- [Some other models](#feature-availability)
+
+Platforms  
+- All platforms
+
+Header  
+- 
+  Copy`resumption-2026-10-08`
+
+[Availability details](#feature-availability)[Details](#feature-availability)
+
+Suppose you ask Claude for a 30,000-word guide, and the response reaches its length limit in the middle of a sentence. You want the rest of that guide, not a new one.
+
+Resumable Messages let one assistant turn span several requests. A long response can pause and finish in a later request, so Claude continues its work instead of starting again.
+
+Resumable Messages are in beta. This is a beta feature, provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the Beta Services section of the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
+
+## When to use Resumable Messages
+
+Use Resumable Messages when you:
+
+- Need more output in a turn than one request allows
+- Need more time for a turn than one request allows
+- Have long responses that stop in the middle of a sentence or a tool call
+
+Resumable Messages are intended for long responses, and a short response might not get a resumption token. In that case, follow [The response has no token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token) in Resumable Messages troubleshooting.
+
+## How Resumable Messages work
+
+When a response stops at `max_tokens`, at the [server timeout](build-with-claude-resumption-requests.md#server-timeout), or with `pause_turn`, the API can pause the turn and return a resumption token. The client can send the complete blocks back with the token, and Claude continues from where it stopped.
+
+The API replays incomplete blocks when you resume, so you don’t send them back. A resuming request can pause too: a turn can take several resuming requests when the output is large compared to `max_tokens` or the server timeout.
+
+## Resume automatically
+
+The SDK can resume for you. Pass `BetaAutoResumeMiddleware` when you create the client, with a limit on the resuming requests of each turn. For requests through `client.beta.messages`, the SDK enables Resumable Messages, sends the beta header, and returns the output of all the requests as one response. Its stream doesn’t repeat the output from before a pause. The API bills each of those requests. The points to check in [Resume a turn](#resume-a-turn) apply too, and [SDK helpers](build-with-claude-resumption-special-cases.md#sdk-helpers) lists the rules.
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+Python
+
+
+
+```python
+from anthropic import Anthropic, BetaAutoResumeMiddleware
+
+client = Anthropic(middleware=[BetaAutoResumeMiddleware(max_resumes=3)])
+
+with client.beta.messages.stream(
+    model="claude-opus-5-6",
+    max_tokens=32768,
+    messages=[{"role": "user", "content": "Write a 30,000-word guide to SQL indexes."}],
+) as stream:
+    response = stream.get_final_message()
+
+print(response.stop_details)
+```
+
+The response can be unfinished if the turn reaches your limit or gets no token. Check it as [Handle the last response](#handle-the-last-response) describes.
+
+## Resume a turn
+
+Without automatic resuming, send a request that enables Resumable Messages, then send back the token of each paused response until the turn ends. Check these points first, even if the SDK resumes for you:
+
+- **Credentials:** On the Claude API, sign in with the CLI, as [Interactive sign-in](../Other/cli-sdks-libraries-cli-authentication.md#interactive-login) describes. The requests on this page [take their access token from that sign-in](../Other/cli-sdks-libraries-cli-scripting.md#authenticate-curl-requests-with-cli-credentials). [Authentication](../Other/manage-claude-authentication.md) lists other credentials.
+- **Cloud platforms:** On a cloud platform, use that platform’s credentials, and read [Cloud platforms](build-with-claude-resumption-requests.md#cloud-platforms) first. Some of its rules prevent a lost token or a higher cost.
+- **SDK:** The SDK can [resume automatically](#resume-automatically). If you use the SDK, read [SDK helpers](build-with-claude-resumption-special-cases.md#sdk-helpers) first. Some helpers don’t work with Resumable Messages.
+- **Client timeout:** If your client limits the time of a whole request, set that timeout to the [server timeout](build-with-claude-resumption-requests.md#server-timeout) or higher, so that it waits for the response.
+
+### Send the first request
+
+Send the `resumption-2026-10-08` [beta header](../Endpoints/beta-headers.md) and `"resumption": {"type": "enabled"}`, with no token. Stream each request, as you do other [long requests](../Endpoints/errors.md#long-requests). Build each response from its [stream events](build-with-claude-resumption-responses.md#stream-events), and leave a block out of `content` if it closes with `incomplete: true`. With the SDK, read the [final message](build-with-claude-streaming.md#get-the-final-message-without-handling-events) instead. It has the same fields as a response without streaming.
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+client = anthropic.Anthropic()
+
+with client.beta.messages.stream(
+    model="claude-opus-5-6",
+    max_tokens=32768,
+    messages=[{"role": "user", "content": "Write a 30,000-word guide to SQL indexes."}],
+    resumption={"type": "enabled"},
+    betas=["resumption-2026-10-08"],
+) as stream:
+    response = stream.get_final_message()
+
+print(response.stop_details)
+```
+
+In this example, the response completes a [`thinking` block](build-with-claude-thinking.md), then reaches `max_tokens` inside a `text` block. Without streaming, the response looks like this:
+
+Paused response
+
+
+
+```python
+{
+  "id": "msg_01XFDUDYJgAACzvnptvVoYEL",
+  "type": "message",
+  "role": "assistant",
+  "content": [{ "type": "thinking", "thinking": "", "signature": "EqQBCgIYAhIM..." }],
+  "incomplete_content": [{ "type": "incomplete_text", "text": "An ind", "citations": null }],
+  "stop_reason": "max_tokens",
+  "stop_details": {
+    "type": "max_tokens",
+    "resumption": { "type": "available", "token": "Er0BCkYIBxgC..." }
+  }
+}
+```
+
+`content` holds the complete blocks, and `stop_details.resumption` holds the token. `incomplete_content` is for information only, so don’t send its items back in `messages`. [Response fields](build-with-claude-resumption-responses.md#response-fields) describes each field.
+
+### Send the token back
+
+The API bills each request that it serves, retries included, so [set a budget for the turn](build-with-claude-resumption-pricing.md#controlling-spend). While `stop_details.resumption` has the type `available`, repeat these steps:
+
+1.  Add the response’s `content` to one `assistant` message at the end of `messages`. Use the same message for every response of the turn. If no block of the paused turn is complete, leave `messages` as it is. Send a complete `tool_use` block back without a `tool_result`, as [Client tools](build-with-claude-resumption-special-cases.md#client-tools) describes.
+2.  Set `resumption.token` to the token of that response. If a response returned a `container`, [send the container ID](build-with-claude-resumption-special-cases.md#server-tools) too.
+3.  Send the request again. Change only the [fields that can change](build-with-claude-resumption-requests.md#fields-that-can-change).
+
+If the request fails, see [Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md). A retry can run server tools again.
+
+This example resumes the turn once. To resume again, add the new blocks to the same `assistant` message and use the new token. Where the example shows blocks and a token, use those of your paused response:
+
+cURL
+
+CLI
+
+Python
+
+TypeScript
+
+C#
+
+Go
+
+Java
+
+PHP
+
+Ruby
+
+Rust
+
+LanguagePython
+
+Python
+
+
+
+```python
+from anthropic.types.beta import BetaMessageParam
+
+client = anthropic.Anthropic()
+
+messages: list[BetaMessageParam] = [
+    {"role": "user", "content": "Write a 30,000-word guide to SQL indexes."}
+]
+
+with client.beta.messages.stream(
+    model="claude-opus-5-6",
+    max_tokens=32768,
+    messages=messages,
+    resumption={"type": "enabled"},
+    betas=["resumption-2026-10-08"],
+) as stream:
+    paused = stream.get_final_message()
+
+resumption = None
+if details := paused.stop_details:
+    match details.type:
+        case "max_tokens" | "server_timeout" | "pause_turn":
+            resumption = details.resumption
+
+if resumption and resumption.type == "available":
+    # Add the complete blocks, if any
+    if paused.content:
+        messages.append({"role": "assistant", "content": paused.content})
+
+    # Send the same request with the token
+    with client.beta.messages.stream(
+        model="claude-opus-5-6",
+        max_tokens=32768,
+        messages=messages,
+        resumption={"type": "enabled", "token": resumption.token},
+        betas=["resumption-2026-10-08"],
+    ) as stream:
+        resumed = stream.get_final_message()
+    print(resumed.stop_details)
+```
+
+When a block completes, it arrives in `content` with all of its output from every request. You never join two parts of a block.
+
+## Handle the last response
+
+Stop when `stop_details` has no `available` token. At a stop such as `end_turn` or `tool_use`, it has no `resumption` field at all.
+
+Then, check `stop_reason`. At `tool_use`, `refusal`, `model_context_window_exceeded`, `max_tokens`, `server_timeout`, or `pause_turn`, follow [Stop reasons](build-with-claude-resumption-responses.md#stop-reasons). Don’t run the tool calls of a refused response.
+
+With a value such as `end_turn`, the turn ends. Add this response’s `content` to the same `assistant` message, and send the next `user` message with no token. In the rare case of [`schema_enforcement_failed`](build-with-claude-structured-outputs-troubleshooting.md#schema-enforcement-failed), discard the response instead, and don’t run its tool calls.
+
+If the response stops inside a block, `content` leaves that block out and can be empty. Unless the stop is a `refusal`, you can show that output. Read it from [`incomplete_content`](build-with-claude-resumption-responses.md#response-fields), or from the [stream events](build-with-claude-resumption-responses.md#stream-events) of the block.
+
+## Show a resumed stream
+
+In your display only, skip output that you already showed. The stream of a resuming request sends the incomplete block again from its start and marks that output with `replayed: true`. Build the block itself from every delta, as [Stream events](build-with-claude-resumption-responses.md#stream-events) shows.
+
+## Best practices
+
+- **Set a limit for the turn:** A turn can pause many times, so stop at [your own limit](build-with-claude-resumption-pricing.md#controlling-spend).
+- **Keep what a later request needs:** To resume later, keep the request, the complete blocks, the latest `container` ID if there is one, and the last token, which [expires after 24 hours](build-with-claude-resumption-requests.md#token-lifetime-scope-and-size). Keep any incomplete text too, in case you have to [continue without a token](build-with-claude-resumption-troubleshooting.md#the-response-has-no-token).
+- **Pause sooner when you need to:** Shorten the [server timeout](build-with-claude-resumption-requests.md#server-timeout) if a request can’t run for 60 minutes.
+
+## Considerations
+
+- **Cost:** Each resuming request counts the earlier output as input, as [Resumable Messages pricing](build-with-claude-resumption-pricing.md) describes.
+- **Stops with no token:** Some requests, such as those with a strict tool or an output format, [pause at fewer points](build-with-claude-resumption-requests.md#stops-with-no-token).
+- **Other features:** [Resumable Messages with other features](build-with-claude-resumption-special-cases.md) has the rules for tools, message threads, and the Message Batches API. [Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md) has the rules for a refusal and for server-side fallback.
+
+## More on Resumable Messages
+
+[Resumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+See how the requests of a turn are billed.
+
+
+
+[Resumable Messages troubleshooting](build-with-claude-resumption-troubleshooting.md)
+
+Continue a turn that has no token, or fix a request that fails.
+
+## Reference
+
+
+
+[Resumable Messages requests and limits](build-with-claude-resumption-requests.md)
+
+Fields that can change, token lifetime and size, and stops with no token.
+
+
+
+[Resumable Messages responses and streams](build-with-claude-resumption-responses.md)
+
+Response fields, stop reasons, and stream events.
+
+
+
+[Resumable Messages with other features](build-with-claude-resumption-special-cases.md)
+
+Rules for the SDK, tools, message threads, and the Message Batches API.
+
+
+
+[Refusals and fallback with Resumable Messages](build-with-claude-resumption-refusals.md)
+
+How another model takes over a refused turn.
+
+## Related topics
+
+
+
+[Streaming messages](build-with-claude-streaming.md)
+
+Read every event type of a stream.
+
+
+
+[Handling stop reasons](build-with-claude-handling-stop-reasons.md)
+
+Handle each reason that a response stops.
+
+## Availability
+
+On the Claude API, Claude Opus 4.8 and Claude 5 and later models support Resumable Messages. Earlier models accept the request, but they [can pause only directly after a server tool call or result](build-with-claude-resumption-requests.md#stops-with-no-token). A cloud platform might support fewer models.
+
+Cloud platform  
+Cloud platform: Claude API
+
+Claude API
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Amazon Bedrock
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Note  
+Not available in AWS GovCloud.
+
+Amazon Bedrock (bedrock-runtime)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Note  
+Through InvokeModel only (not Converse). Not available in AWS GovCloud.
+
+Claude Platform on AWS
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Fable 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Claude Models on Google Cloud (Anthropic managed)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Claude Models on Google Cloud (Google managed)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Microsoft Foundry (hosted on Azure)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+Microsoft Foundry (hosted on Anthropic)
+
+Status  
+Beta
+
+API  
+- Messages API
+
+Beta header  
+- 
+  Copy`resumption-2026-10-08`
+
+Latest models  
+- Claude Fable 5.2
+- Claude Mythos 5.2
+- Claude Opus 5.6
+- Claude Sonnet 5.6
+- Claude Haiku 5.5
+
+Additional models  
+- Claude Fable 5.1, Fable 5
+- Claude Mythos 5.1, Mythos 5
+- Claude Opus 5.5, Opus 5, Opus 4.8
+- Claude Sonnet 5.5, Sonnet 5
+
+### Data handling
+
+Resumable Messages are eligible for [zero data retention (ZDR)](../Other/manage-claude-api-and-data-retention.md). A model’s own [data retention requirements](../Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) still apply. Under ZDR, a pause adds no retention, because you hold the token. The token is opaque, and its holder can’t read the output in it. Message threads and Message Batches aren’t eligible for ZDR, with or without Resumable Messages.
+
+[PreviousStop reasons](build-with-claude-handling-stop-reasons.md)[NextResumable Messages pricing](build-with-claude-resumption-pricing.md)
+
+---
+
 ## Search results - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/build-with-claude/search-results
@@ -30369,6 +31777,169 @@ Fix schema errors and output that doesn’t match your schema.
 
 ---
 
+## Structured outputs on Claude 5.5 and earlier - Claude Platform Docs
+
+Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models
+Path: 04-API-Reference/Guides/build-with-claude-structured-outputs-earlier-models.md
+
+2.  [Structured outputs](build-with-claude-structured-outputs.md)
+
+# Structured outputs on Claude 5.5 and earlier
+
+How responses, schema rules, complexity limits, and schema caching differ for structured outputs on Claude 5.5 and earlier models.
+
+Feature  
+- [Structured outputs](build-with-claude-structured-outputs.md)
+
+Feature of  
+- [Messages API](build-with-claude-working-with-messages.md)
+
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed Agents
+
+Platforms  
+- All platforms
+
+ZDR  
+- Eligible[With conditions](build-with-claude-structured-outputs.md#feature-data-handling)
+
+HIPAA  
+- Eligible
+
+[Availability details](build-with-claude-structured-outputs.md#feature-availability)[Details](build-with-claude-structured-outputs.md#feature-availability)
+
+This page covers Claude Mythos Preview and every model with a version number of 5.5 or lower, such as Claude Haiku 5.5 and Claude Fable 5.2.
+
+## Responses
+
+Responses differ in these ways:
+
+- **Stop reason:** These models don’t return `schema_enforcement_failed`.
+- **Enum values:** The capitalization of a value can differ from your schema. See [Enum value capitalization](#enum-value-casing).
+- **Optional properties:** Claude can [skip an optional property](#property-ordering) that your schema lists before a required one, even when your input has a value for it.
+- **Streaming:** Structured outputs stream in smaller pieces than on later models.
+
+### Enum value capitalization
+
+Compare enum values case-insensitively, and avoid enum values that differ only in capitalization.
+
+Structured outputs don’t guarantee the capitalization of string `enum` and `const` values. Claude might return a value that differs from your schema only in capitalization, typically in the first letter of a word following a space. For example, given this schema:
+
+```python
+{
+  "type": "string",
+  "enum": ["Conversation Topic 1", "Conversation Topic 2", "Conversation topic 3"]
+}
+```
+
+
+
+The output might contain `"Conversation Topic 3"` (capital “T”) even though that exact value isn’t in the enum. The response completes normally, with no error and no special `stop_reason`. This applies to both JSON outputs and strict tool use.
+
+### Property ordering
+
+Claude writes properties in the order that your schema lists them, whether they’re required or optional. It can skip an optional property, and it can’t go back to that property after it writes a later one.
+
+In this schema, the optional `notes` comes before the required properties:
+
+```python
+{
+  "type": "object",
+  "properties": {
+    "notes": { "type": "string" },
+    "name": { "type": "string" },
+    "email": { "type": "string" },
+    "age": { "type": "integer" }
+  },
+  "required": ["name", "email"],
+  "additionalProperties": false
+}
+```
+
+
+
+If Claude starts with `name`, the output can’t include `notes`, even when your input has a value for it. The request still succeeds:
+
+```python
+{
+  "name": "John Smith",
+  "email": "john@example.com",
+  "age": 35
+}
+```
+
+
+
+To avoid a lost value, mark all properties as required, and allow `null` for a value that your input might lack. Each property that allows `null` counts toward the [limit on union types](#complexity-limits). If you keep optional properties, list them after the required ones.
+
+## Schema rules
+
+The [JSON Schema limitations](build-with-claude-structured-outputs-schema-rules.md#json-schema-limitations) apply, with these differences:
+
+- **Nonstandard keywords:** These models accept most [keywords that aren’t part of JSON Schema](build-with-claude-structured-outputs-schema-rules.md#schema-keywords), such as OpenAPI’s `nullable`. Don’t rely on them, because later models return an error.
+- **Enum values:** The output can differ from an `enum` or `const` value in [capitalization](#enum-value-casing).
+- **References to the root schema:** The API accepts `"$ref": "#"` outside `$defs` and `definitions`, but Claude can’t nest a value there. The output has an empty or invalid value, with no error.
+
+### Complexity limits
+
+These limits apply along with the [additional internal limits](build-with-claude-structured-outputs-schema-rules.md#additional-internal-limits):
+
+| Limit | Value | Description |
+|----|----|----|
+| Strict tools per request | 20 | Maximum number of tools with `strict: true`. Non-strict tools don’t count toward this limit. |
+| Optional parameters | 24 | Total optional parameters across all strict tool schemas and JSON output schemas. Each parameter not listed in `required` counts toward this limit. |
+| Parameters with union types | 16 | Total parameters that use `anyOf` or type arrays (for example, `"type": ["string", "null"]`) across all strict schemas. These are especially expensive because they create exponential compilation cost. |
+
+These limits apply to the combined total across all strict schemas in a single request. For example, four strict tools with six optional parameters each reach the 24-parameter limit, even though no single tool seems complex.
+
+If a request reaches the limit on optional parameters or returns `Schema is too complex for compilation.`, make parameters `required` where possible. Each optional parameter roughly doubles a portion of the grammar’s state space. If a parameter always has a reasonable default, consider making it required and having Claude provide that default explicitly. For other ways to simplify a schema, see [The schema is too complex](build-with-claude-structured-outputs-troubleshooting.md#tips-for-reducing-schema-complexity).
+
+## Grammar compilation and caching
+
+The API compiles each schema into a grammar and caches it:
+
+- **First request latency:** The first time you use a specific schema, there is additional latency while the grammar compiles.
+- **Automatic caching:** Compiled grammars are cached for 24 hours from last use, making subsequent requests much faster.
+- **Cache invalidation:** Changing the JSON schema structure invalidates the grammar cache. When a request uses both structured outputs and tool use, changing its set of tools does too. Changing only `description` fields doesn’t.
+- **Grammar state:** Grammar state resets between sections, so [thinking](build-with-claude-thinking.md) stays free of the schema.
+
+## Aliases and fallbacks
+
+A request with a schema moves from one of these models to a later one only if you name the later model in `model` or in a `fallbacks` entry (see [Server-side fallback](build-with-claude-refusals-and-fallback-server-side-fallback.md)). A model alias or `fallbacks: "default"` doesn’t move it.
+
+## Sections for later models only
+
+These pages and sections describe only models later than Claude 5.5:
+
+- [Streaming structured outputs](build-with-claude-structured-outputs.md#streaming-structured-outputs), and the note on citations with web search in [Structured outputs](build-with-claude-structured-outputs.md#feature-compatibility)
+- [A strict tool call is missing or cut off](build-with-claude-structured-outputs-troubleshooting.md#a-strict-tool-call-is-missing-or-cut-off) in Troubleshooting structured outputs, except the advice to run tools only at `tool_use`
+- The notes in [The JSON is cut off](build-with-claude-structured-outputs-troubleshooting.md#the-json-is-cut-off) on leaving room for twice the output, on output that the response doesn’t return, and on stopping before the limit
+- [When a call doesn’t match](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md#when-a-call-does-not-match) and [Streaming strict tool calls](../Agents-Tools/agents-and-tools-tool-use-strict-tool-use.md#streaming-strict-tool-calls) in Strict tool use. The warning there about when to run tool calls applies to all models.
+- The notes on strict tool inputs in [Streaming messages](build-with-claude-streaming.md#input-json-delta) and [Fine-grained tool streaming](../Agents-Tools/agents-and-tools-tool-use-fine-grained-tool-streaming.md)
+- The order of properties in [Property ordering](build-with-claude-structured-outputs-schema-rules.md#property-ordering), and [Schema compilation](build-with-claude-structured-outputs-schema-rules.md#schema-compilation) in Structured outputs schema rules, except the 429 error, which applies to all models
+
+## Next steps
+
+
+
+[Structured outputs](build-with-claude-structured-outputs.md)
+
+What structured outputs are, when to use them, and a first request.
+
+
+
+[Migration guides](../../20-Models/about-claude-models-migration-guide.md)
+
+Move to another Claude model.
+
+[PreviousSDK helpers](build-with-claude-structured-outputs-sdk-helpers.md)[NextTool use](../Agents-Tools/agents-and-tools-tool-use-overview.md)
+
+---
+
 ## Extracting data with structured outputs - Claude Platform Docs
 
 Source: https://platform.claude.com/docs/en/build-with-claude/structured-outputs/extract-data
@@ -32411,7 +33982,7 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every [supporte
 
 Use task budgets through the Messages API with a [supported model](#feature-availability) and the `task-budgets-2026-03-13` [beta header](../Endpoints/beta-headers.md).
 
-Task budgets aren’t available in [Claude Code](../../01-Getting-Started/overview.md), [Cowork](https://claude.com/docs/cowork/overview), or [Claude Managed Agents](../Other/managed-agents-overview.md). To cap spend in Managed Agents, use [session budgets](../Other/managed-agents-budgets.md).
+Task budgets aren’t available in [Claude Code](../../02-Claude-Code-CLI/code-home.md), [Cowork](https://claude.com/docs/cowork/overview), or [Claude Managed Agents](../Other/managed-agents-overview.md). To cap spend in Managed Agents, use [session budgets](../Other/managed-agents-budgets.md).
 
 ## Next steps
 

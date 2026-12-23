@@ -2,21 +2,15 @@
 title: "Use the Cyber Verification Program with Enterprise Frontier Safeguards - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/cyber-verification-program"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:21Z"
+fetched_at: "2026-12-23T06:26:14Z"
 tags: ["api", "bedrock", "enterprise"]
 ---
 
+2.  [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md)
+
 # Use the Cyber Verification Program with Enterprise Frontier Safeguards
 
-Copy page
-
-
-
 Find where you can use the Cyber Verification Program with Enterprise Frontier Safeguards, and what it needs on your platform or with Legacy ZDR.
-
-Copy page
-
-
 
 
 
@@ -45,6 +39,8 @@ Without an exemption that covers the program, a workspace on Legacy ZDR gets no 
 
 Instead, send requests that need the program from a workspace that has it turned on and uses EFS or [Anthropic-managed storage](manage-claude-enterprise-frontier-safeguards-faq.md#glossary).
 
+If you don’t have an exemption that covers the program, contact your Anthropic account team to discuss your options. If you don’t have an account team, contact the [Anthropic sales team](https://claude.com/contact-sales).
+
 ## If you use Amazon Bedrock
 
 To use the program, your organization needs a [data retention exemption](#legacy-zdr) that covers it. [Enterprise Frontier Safeguards on Amazon Bedrock](manage-claude-enterprise-frontier-safeguards-setup-amazon-bedrock.md) doesn’t make the program available by itself.
@@ -59,3 +55,5 @@ To use the program with [Enterprise Frontier Safeguards on Google Cloud’s Agen
 The program must also be on for the project. Requests that EFS covers then get program access once encrypted copies of their prompts and responses go to your buckets.
 
 If your organization has a [data retention exemption](#legacy-zdr) that covers the program, the project doesn’t need to opt in.
+
+[PreviousSetup guide](manage-claude-enterprise-frontier-safeguards-setup-console.md)[NextEnterprise Frontier Safeguards FAQ](manage-claude-enterprise-frontier-safeguards-faq.md)

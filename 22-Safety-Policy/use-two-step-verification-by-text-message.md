@@ -2,7 +2,7 @@
 title: "Use two-step verification by text message | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-22T06:28:58Z"
+fetched_at: "2026-12-23T06:27:06Z"
 tags: ["enterprise", "safety"]
 ---
 
@@ -13,7 +13,7 @@ Two-step verification helps protect your Claude account if someone else gets acc
 
 Two-step verification by text message is available on Free, Pro, Max, Ultra, and Team plans. It isn't available to users in an organization on the Enterprise plan or in an organization that requires single sign-on (SSO).
 
-Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](../21-Account-Support/verify-your-phone-number.md)**.
+Two-step verification is separate from the phone verification you complete when you create an account. Learn more about that in **[Verify your phone number](https://support.claude.com/en/articles/8287232-verify-your-phone-number)**.
 
 ## Turn on two-step verification
 

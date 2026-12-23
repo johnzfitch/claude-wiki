@@ -1,131 +1,132 @@
 ---
-title: "Using PitchBook for investment research · Claude Academy"
+title: "PitchBook Premium plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12621857-using-pitchbook-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:27:39Z"
-tags: ["claude-ai", "search"]
+fetched_at: "2026-12-23T06:26:05Z"
+tags: ["claude-ai", "plugins"]
 ---
 
-# Using PitchBook for investment research
+# PitchBook Premium
 
-Set up and use PitchBook Premium's integration with Claude for accessing private capital market data, company profiles, investor information, and deal details.
+PitchBook data, embedded in the way you work.
 
-10 minClaude
+[Add to Claude](https://claude.ai/directory/79c545e3-8878-4557-bcbb-3add11c86890)
 
-[Open Claude](https://claude.ai/new)
+(opens in new tab)
 
-The PitchBook Premium integration gives Claude access to proprietary private capital market data and analytical metrics. This article outlines the steps to set up and use PitchBook data for financial research, including financial analysis, competitive benchmarking, network relationship mapping, and investor portfolio analysis.
+- 
 
-The PitchBook integration relies on Claude’s ability to use [remote connectors(opens in new tab)](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md).
+  Developer tier
 
-## What This Integration Provides[](#what-this-integration-provides)
+  Verified plugins come from developers whose identity Anthropic has verified. [Learn more](https://claude.com/docs/connectors/verification).
 
-The integrated dataset provided by this integration includes profiles for more than 8.5 million private companies, 2.8 million deals, 597k investors, and 154k funds. This integration excludes some proprietary 3rd-party data included in the PitchBook platform.
+  Verified
+- 
 
-## Capabilities[](#capabilities)
+  Categories [Financial services](https://support.claude.com/marketplace/plugins?industry=industry-financial-services), [Finances](https://support.claude.com/marketplace/plugins?topic=topic-finances)
+- 
 
-The PitchBook integration enables Claude to access private capital market data:
+  Made by [PitchBook](https://www.pitchbook.com/)
 
-- **Entity Search and Identification:** Search PitchBook's database for companies, investors, funds, people, limited partners (LPs), and deals by name or ticker, retrieving unique PitchBook identifiers (PBIDs).
+  (opens in new tab)
+- 
 
-- **Company Data Access:** Retrieve company profiles, including business descriptions, ownership status, complete financing history, financial statements (income statement, balance sheet, cash flow), team members, and current/former investors.
+  Sign-in Required
 
-- **Investor and Fund Information:** Access investor profiles with AUM and investment focus, portfolio holdings showing current and exited investments, funds raised by each investor, and limited partner commitments to specific funds.
+Plugin URL
 
-- **Deal and Transaction Details:** Pull complete deal information including participants, investment amounts, valuations, terms, lead investor status, and detailed cap tables showing ownership percentages and liquidation preferences across rounds.
+`https://premium.mcp.pitchbook.com/mcp`
 
-- **Relationship and Network Data:** Find connections between entities, such as co-investors in deals, shared portfolio companies between investors, team member histories across companies, and LP participation across multiple funds.
+ListedNovember 2025
 
-## How Claude Uses PitchBook's Data[](#how-claude-uses-pitchbooks-data)
+More info[Documentation (opens in new tab)](https://help.pitchbook.com/s/article/PitchBook-Premium-for-Claude-by-Anthropic)[Support (opens in new tab)](mailto:support@pitchbook.com)[Privacy policy (opens in new tab)](https://pitchbook.com/privacy-policy)
 
-Claude accesses PitchBook data to help build your analyses. Here are several examples of tasks where Claude may decide to use data provided by PitchBook:
+Bring the depth of PitchBook's industry-leading private capital market intelligence into Claude. Powered by our MCP server, PitchBook clients can seamlessly search and analyze firms, deals, funds, and key players—unlocking trusted insights for confident decisions, actionable intelligence, and market benchmarking, all within their AI workflows.
 
-- **Funding Timeline Construction:** Claude retrieves a company's deal history to show how valuations changed, which investors participated in each round, and how ownership diluted over time.
+## Tools
 
-- **Peer Group Benchmarking:** When comparing companies, Claude pulls financial metrics, valuation multiples, and funding amounts to identify which companies are valued higher or lower than similar ones.
+- pitchbook_search
+- pitchbook_get_profile
+- pitchbook_get_company_deals
+- pitchbook_get_company_investors
+- pitchbook_get_company_financials
+- pitchbook_get_deal_participants
+- pitchbook_get_deal_cap_table
+- pitchbook_get_investor_funds
+- pitchbook_get_investor_investments
+- pitchbook_get_fund_lp_commitments
+- pitchbook_get_team_members
+- pitchbook_get_news_analysis
+- pitchbook_get_call_transcripts_analysis
+- pitchbook_get_private_market_reports_analysis
+- pitchbook_get_public_market_reports_analysis
+- pitchbook_get_help_center_analysis
+- pitchbook_get_vc_exit_predictor
+- pitchbook_get_valuation_estimates
+- pitchbook_get_fund_portfolio_holdings
+- pitchbook_get_employee_counts
+- pitchbook_get_similar_companies
+- pitchbook_get_public_equity_data
+- pitchbook_search_document_titles
 
-- **Investor Portfolio Analysis:** Claude examines an investor's portfolio to identify their typical investment sizes, preferred sectors, and stage focus.
+Only use plugins from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won’t change.
 
-- **Connection Discovery:** Claude traces relationships between companies and investors to find warm introduction paths, like identifying mutual connections through board members or past deals.
+## Related plugins
 
-- **Exit Pattern Recognition:** Claude analyzes past exits in your sector to show typical acquisition multiples, common buyers, and average holding periods for similar companies.
+[View all plugins](https://support.claude.com/marketplace/plugins)
 
-## Setting Up PitchBook Integration[](#setting-up-pitchbook-integration)
+### [Small Business](https://support.claude.com/marketplace/plugins/small-business)
 
-For technical details of the PitchBook integration, see PitchBook’s help article, [PitchBook Premium Connector for Claude by Anthropic(opens in new tab)](https://pitchbook.com/help/pitchbook-premium-connector-for-claude-by-anthropic). Users must possess Single Sign-On (SSO) credentials and a seat-based, unlimited, or trial PitchBook license.
+Anthropic verified
 
-If your account does not have access to the connector, please contact your account representative.
+Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then ask Claude to help you get onboarded.
 
-### For Organization Owners[](#for-organization-owners)
 
-1.  Navigate to [Organization settings \> Connectors(opens in new tab)](https://claude.ai/admin-settings/connectors).
+Add Small Business in Claude (opens in new tab)
 
-2.  Use the Add button to browse all available connectors, then find **PitchBook Premium** and add it for your team.
+### [Stripe](https://support.claude.com/marketplace/plugins/stripe-connector)
 
-### For Individual Users[](#for-individual-users)
+Anthropic verified
 
-Open [PitchBook Premium in the connectors directory(opens in new tab)](https://claude.ai/directory/pitchbook), connect it to Claude, and sign in when asked. Learn about [finding and connecting tools(opens in new tab)](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md).
+Payment processing and financial infrastructure tools
 
-## Common Use Cases[](#common-use-cases)
 
-### Discover Company Info[](#discover-company-info)
+Add Stripe in Claude (opens in new tab)
 
-Using PitchBook data, tell me about Plaid’s funding status, including the most recent investment date, round type, and use of proceeds. Include a list of lenders, active and former investors, and relevant news coverage about previous investment rounds.
+### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
 
-
+Anthropic verified
 
-Open in Claude
+Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
 
-Streamline the financial research journey from search to insight. Claude can retrieve comprehensive PitchBook data on a specific company, including an overview, financials, deal history, key personnel, and investors. When comparing multiple companies from a user- or Claude-generated list, Claude retrieves PitchBook data from each company before compiling results into a single list to spot deal opportunities.
 
-**When to use:** Researching specific companies for deal sourcing, market intelligence gathering, benchmarking, asset allocation, and business development.
+Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
 
-## Competitive Analysis[](#competitive-analysis)
+### [Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks-labs)
 
-Using PitchBook data, help me identify investment opportunities by benchmarking companies in the healthtech wearables market. Provide details on each company’s recent investment history, profitability, liquidity, and growth rates.
+Anthropic verified
 
-
+Do your QuickBooks Online bookkeeping in Claude. New to QuickBooks? Create your company right in Claude and connect your bank to get started. Categorize and match transactions, reconcile accounts, and run reports like P&L, balance sheet, cash flow and A/R and A/P aging. Create and send invoices, estimates and payment links, and record bills, expenses and payments, always with a preview and your confirmation first. Switch between companies in one conversation.
 
-Open in Claude
 
-Quickly compare targets to identify promising opportunities for investments, mergers and acquisitions, and partnerships. Claude performs this action using company and deal lists provided by users, or by generating company lists from the web and other sources. The LLM accesses PitchBook’s comprehensive company intelligence, including investment history, product details, financial performance, and more, to retrieve critical details for each company on the list. Users can accelerate deal flow by comparing these metrics in a convenient and readable output.
+Add Intuit QuickBooks in Claude (opens in new tab)
 
-**When to use:** Comparing financial and performance metrics across multiple companies to find new opportunities, accelerate market mapping, identify acquisition targets, and streamline deal sourcing workflows.
+### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 
-## Relationship Mapping[](#relationship-mapping)
+Anthropic verified
 
-Using PitchBook data, identify Instacart investors. Then, pull portfolios for each investor’s top 3 VCs to see other companies in this space, and analyze those VC companies’ investors to map the competitive landscape.
+Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources that move markets.
 
-
 
-Open in Claude
+Add Bigdata.com in Claude (opens in new tab)
 
-Discover unexpected connections between companies, investors, and professionals by using Claude to transform PitchBook’s comprehensive private capital market data into market maps that demonstrate complex relationships within the industry. Claude accesses PitchBook’s proprietary data to accelerate financial research by extracting these insights and producing easy-to-read competitive clusters.
+### [Financial Datasets](https://support.claude.com/marketplace/plugins/financial-datasets)
 
-**When to use:** Visualizing the business, investment, and product relationships between companies to inform deal sourcing, supply chain management, strategic partnerships, investor sourcing, and more.
+Anthropic verified
 
-## Tips for Using PitchBook's Data[](#tips-for-using-pitchbooks-data)
+Access stock market data
 
-- Start prompts with “Use PitchBook data to...” to ensure that Claude returns results based on PitchBook’s comprehensive dataset of private capital market intelligence.
 
-- Ask detailed, multi-part questions to receive comprehensive answers to complex queries. For example, to build a market map you should (1) start with a company, (2) pick key investors, (3) analyze portfolio companies, and (4) ask to identify patterns across the network.
+Add Financial Datasets in Claude (opens in new tab)
 
-- Use PitchBook’s data as a reference for deal sourcing, due diligence, and deal execution, rather than as the sole source of information.
-
-- Combine data retrieval with analysis from PitchBook researchers to build a complete view of the market and identify opportunities with full context.
-
-- PitchBook's private capital market data is sourced directly from funds, companies, filings, and relationships.
-
-## Contact[](#contact)
-
-If you are having trouble completing the PitchBook Premium integration, you can contact [support@pitchbook.com(opens in new tab)](mailto:support@pitchbook.com) for help.
-
-- [What This Integration Provides](#what-this-integration-provides)
-- [Capabilities](#capabilities)
-- [How Claude Uses PitchBook's Data](#how-claude-uses-pitchbooks-data)
-- [Setting Up PitchBook Integration](#setting-up-pitchbook-integration)
-- [Common Use Cases](#common-use-cases)
-- [Competitive Analysis](#competitive-analysis)
-- [Relationship Mapping](#relationship-mapping)
-- [Tips for Using PitchBook's Data](#tips-for-using-pitchbooks-data)
-- [Contact](#contact)
+View more

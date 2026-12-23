@@ -2,7 +2,7 @@
 title: "TAMKO CEO Q & A| Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/tamko"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:30Z"
+fetched_at: "2026-12-23T06:27:21Z"
 tags: ["case-studies"]
 ---
 

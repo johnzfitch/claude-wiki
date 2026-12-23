@@ -2,7 +2,7 @@
 title: "Customer story | Spring.new | Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/spring-new"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-22T06:29:52Z"
+fetched_at: "2026-12-23T06:28:19Z"
 tags: ["case-studies", "vertex"]
 ---
 

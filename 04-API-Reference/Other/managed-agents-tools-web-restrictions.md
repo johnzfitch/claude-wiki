@@ -2,35 +2,38 @@
 title: "Restrict web search and web fetch domains - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/tools-web-restrictions"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:46Z"
+fetched_at: "2026-12-23T06:25:44Z"
 tags: ["agents", "api", "search"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Agents](managed-agents-agent-setup.md)
+4.  [Tools](managed-agents-tools.md)
+
 # Restrict web search and web fetch domains
-
-Copy page
-
-
 
 Control which sites an agent’s web search and web fetch tools can reach, cap fetched content, and localize search results.
 
-Copy page
+`docs.example.com`**
 
-
+`api.example.com`**
 
-Web domain restrictions
+`ads.example.net`**
 
-- [Models](#feature-availability) 
-  - All models
-- [APIs](#feature-availability) 
-  - Messages API
-  - Managed Agents[\* Beta](#availability-beta-on-claude-api)
-- [Cloud platforms](#feature-availability) 
-  - Claude API
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-  - Claude Models on Google CloudGoogle managed
-  - Microsoft Foundry
+Models  
+- All models
+
+APIs  
+- Messages API
+- Managed AgentsBeta
+
+Platforms  
+- Claude API
+- Claude Platform on AWS
+- Google Cloud
+- Microsoft Foundry
+
+[Availability details](#feature-availability)[Details](#feature-availability)
 
 Usage differs by product
 
@@ -79,7 +82,11 @@ PHP
 
 Ruby
 
+Rust
+
 Terraform
+
+LanguageCLI
 
 CLI
 
@@ -98,7 +105,7 @@ agent.md
 ```python
 ---
 name: Research Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: agent_toolset_20260401
     configs:
@@ -277,63 +284,50 @@ Coordinate multiple agents within a single session.
 
 ## Availability
 
-Web domain restrictions
-
-Cloud platform
-
+Cloud platform  
 Cloud platform: Claude API
 
 Claude API
 
 APIs  
-- Messages API
-- 
-  Managed Agents
-  Beta
-  requires
-  managed-agents-2026-04-01
+- Messages API
+- Managed AgentsBetaRequires `managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Platform on AWS
 
 APIs  
-- Messages API
-- 
-  Managed Agents
-  Beta
-  requires
-  managed-agents-2026-04-01
+- Messages API
+- Managed AgentsBetaRequires `managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Anthropic managed)
 
 APIs  
-- Messages API
-- 
-  Managed Agents
-  Beta
-  requires
-  managed-agents-2026-04-01
+- Messages API
+- Managed AgentsBetaRequires `managed-agents-2026-04-01`
 
 Models  
-- All models
+- All models
 
 Claude Models on Google Cloud (Google managed)
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
 
 Microsoft Foundry
 
 API  
-- Messages API
+- Messages API
 
 Models  
-- All models
+- All models
+
+[PreviousTools](managed-agents-tools.md)[NextMCP connector](managed-agents-mcp-connector.md)

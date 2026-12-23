@@ -2,21 +2,16 @@
 title: "What's new in Claude Haiku 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5"
 category: "20-Models"
-fetched_at: "2026-12-16T06:21:47Z"
+fetched_at: "2026-12-23T06:26:21Z"
 tags: ["models"]
 ---
 
+2.  [Claude models](about-claude-models-overview.md)
+3.  [Claude Haiku 5.5](models-haiku-5-5-overview.md)
+
 # What’s new in Claude Haiku 5.5
 
-Copy page
-
-
-
 Overview of new capabilities, breaking changes, and behavior changes in Claude Haiku 5.5, with a link to each feature’s guide and to the migration guide for code changes.
-
-Copy page
-
-
 
 Claude Haiku 5.5 is built for high-volume, latency-sensitive work such as classification, routing, extraction, and subagent tasks. It supports adaptive thinking with the effort parameter, a 1M token context window, and up to 128k output tokens. It uses the same newer tokenizer as Claude 4.7 and later models, so the same text counts as approximately 30 percent more tokens than on Claude Haiku 4.5. Its thinking blocks work only in the account that produced them, or in an account linked to it.
 
@@ -63,7 +58,7 @@ Adaptive thinking is on by default, so a response can start with one or more `th
 
 ### Earlier thinking blocks stay in context
 
-Claude Haiku 5.5 keeps thinking blocks from all earlier assistant turns in context, and they count as input tokens. Claude Haiku 4.5 kept only the latest turn’s blocks. Multi-turn conversations therefore carry more input tokens than the tokenizer change alone explains. To remove older blocks, use [thinking block clearing](../04-API-Reference/Guides/build-with-claude-context-editing.md#thinking-block-clearing). See [Thinking block preservation by model](../04-API-Reference/Guides/build-with-claude-thinking.md#thinking-block-preservation-by-model).
+Claude Haiku 5.5 keeps thinking blocks from all earlier assistant turns in context, and they count as input tokens. Claude Haiku 4.5 kept only the latest turn’s blocks. Multi-turn conversations therefore carry more input tokens than the tokenizer change alone explains. To remove older blocks, use [thinking block clearing](../04-API-Reference/Guides/build-with-claude-context-editing.md#thinking-block-clearing). See [Blocks kept by model](../04-API-Reference/Guides/build-with-claude-thinking-reference-context-and-caching.md#blocks-kept-by-model).
 
 ### Same text counts as more tokens
 
@@ -72,3 +67,5 @@ Claude Haiku 5.5 uses the same newer tokenizer as Claude 4.7 and later models. A
 ### Replaying thinking blocks across accounts
 
 Thinking blocks from Claude Haiku 5.5 work only in the account that produced them, or in an account linked to it. This matters only if you store conversations and replay them through a different account. See [Replay thinking blocks through the account that produced them](models-haiku-5-5-migration-guide.md#replay-thinking-blocks-through-the-producing-account).
+
+[PreviousClaude Haiku 5.5](models-haiku-5-5-overview.md)[NextPrompting Claude Haiku 5.5](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-haiku-5-5.md)

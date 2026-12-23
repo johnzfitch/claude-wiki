@@ -2,7 +2,7 @@
 title: "Use plugins in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13837440-use-plugins-in-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-22T06:28:49Z"
+fetched_at: "2026-12-23T06:26:52Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
@@ -109,7 +109,7 @@ To enable plugin sharing:
 
 3.  To enable sharing with groups, toggle on **Share with groups**. If you have custom roles, you also need to enable the **Share skills with groups** capability in the custom role.
 
-To let users publish plugins to the organization library, use the **Publishing** setting on the same "Policy" tab. Learn more about **[letting users publish skills and plugins to your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization#h_1abc45a27c)**.
+To let users publish plugins to the organization library, use the **Publishing** setting on the same "Policy" tab. Learn more about **[letting users publish skills and plugins to your organization](provision-and-manage-skills-for-your-organization.md#h_1abc45a27c)**.
 
 ------------------------------------------------------------------------
 

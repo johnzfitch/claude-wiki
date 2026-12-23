@@ -2,8 +2,8 @@
 title: "Hooks reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks"
 category: "07-Hooks"
-fetched_at: "2026-12-22T06:27:58Z"
-last_modified: "Tue, 22 Dec 2026 06:10:38 GMT"
+fetched_at: "2026-12-23T06:25:35Z"
+last_modified: "Wed, 23 Dec 2026 06:09:30 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting", "security"]
 ---
 
@@ -2172,7 +2172,7 @@ The top-level `decision` and `reason` fields are deprecated for PreToolUse.Use t
 
 #### [](#pretooluse-updatedinput-in-auto-mode)PreToolUse `updatedInput` in auto mode
 
-When your hook returns `updatedInput` with no `permissionDecision` in [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), Claude Code can deny the changed call. [The server reviewed](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) the input Claude wrote, not the input your hook returned. In interactive terminal sessions and VS Code sessions on a direct connection to the Anthropic API, the denial includes this text:
+When your hook returns the `updatedInput` field with no `permissionDecision` field in [auto mode](../02-Claude-Code-CLI/permission-modes.md#eliminate-prompts-with-auto-mode), Claude Code can deny the call if [server-side classifier review](../02-Claude-Code-CLI/permission-modes.md#server-side-classifier-review) hasn’t covered the changed input. In interactive terminal sessions and VS Code sessions on a direct connection to the Anthropic API, the denial includes this text:
 
 ```python
 a hook changed this call's input after auto mode reviewed it

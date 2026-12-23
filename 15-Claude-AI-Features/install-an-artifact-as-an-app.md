@@ -19,7 +19,7 @@ On Team plans, it's on by default, but the highest permission tier, full access 
 
 An installed app shows your artifact in a window of its own. It's still the same artifact: when you or another editor changes it, the app changes too. To open an app, you need to be online and signed in to Claude Desktop.
 
-An app can use Claude and your connectors the same way the artifact does. In addition, when you explicitly allow it, installed artifacts can interact with the operating system. This lets them run programs, read files, send notifications, or add macOS menu bar items, depending on what you allow. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them.md)**.
+An app can use Claude and your connectors the same way the artifact does. In addition, when you explicitly allow it, installed artifacts can interact with the operating system. This lets them run programs, read files, send notifications, or add macOS menu bar items, depending on what you allow. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
 
 **Note:** "Add to Dock," "Add browser shortcut," and "Add to Home Screen" in your browser only add a shortcut. They don't have the desktop features described here.
 
@@ -111,7 +111,7 @@ Uninstalling removes the permissions you allowed, it doesn't delete the artifact
 
 ## Usage limits
 
-Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
+Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
 
 ## Current limitations
 

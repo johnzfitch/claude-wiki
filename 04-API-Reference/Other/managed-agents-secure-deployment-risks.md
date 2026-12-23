@@ -2,37 +2,43 @@
 title: "Security risks and sandbox boundaries - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/secure-deployment-risks"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:24Z"
+fetched_at: "2026-12-23T06:26:31Z"
 tags: ["api", "security"]
 ---
 
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Security](managed-agents-secure-deployment.md)
+
 # Security risks and sandbox boundaries
-
-Copy page
-
-
 
 Why an agent’s settings matter for security, and what the Managed Agents sandbox can and cannot do.
 
-Copy page
+Feature  
+- [Managed Agents](managed-agents-overview.md)
 
-
-
-[Managed Agents](managed-agents-overview.md)
-
+Status  
 Beta
 
-- [Models](managed-agents-overview.md#feature-availability) 
-  - All models
-- [Cloud platforms](managed-agents-overview.md#feature-availability) 
-  - Claude API
-  - Amazon Bedrock
-  - Claude Platform on AWS
-  - Claude Models on Google CloudAnthropic managed
-- [Beta header](managed-agents-overview.md#feature-availability) 
-  - 
-    Copy`managed-agents-2026-04-01`
-- [Data handling](managed-agents-overview.md#feature-data-handling) ZDRNot ZDR eligibleHIPAANot HIPAA eligible
+Models  
+- All models
+
+Platforms  
+- Claude API
+- Amazon Bedrock
+- Claude Platform on AWS
+- Google CloudAnthropic managed
+
+Header  
+- 
+  Copy`managed-agents-2026-04-01`
+
+ZDR  
+- Not eligible
+
+HIPAA  
+- Not eligible
+
+[Availability details](managed-agents-overview.md#feature-availability)[Details](managed-agents-overview.md#feature-availability)
 
 This page explains why the settings in [Secure your Managed Agents deployment](managed-agents-secure-deployment.md) matter, and what the sandbox can and cannot do.
 
@@ -67,3 +73,5 @@ Managed Agents keeps the agent loop, session history, and vault secrets outside 
 In a cloud environment, sessions do not share filesystem state. Sessions that attach the same memory store share it.
 
 These limits do not replace each other. For example, limiting the environment’s hosts does not stop the agent from using a credential on a host you allowed.
+
+[PreviousReview and monitor sessions](managed-agents-secure-deployment-monitoring.md)[NextBuild in Console](managed-agents-onboarding.md)

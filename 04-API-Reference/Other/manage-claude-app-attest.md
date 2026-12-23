@@ -2,21 +2,15 @@
 title: "App Attest for iOS and macOS apps - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/app-attest"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-16T06:21:20Z"
+fetched_at: "2026-12-23T06:26:26Z"
 tags: ["api"]
 ---
 
+2.  [Connect to the API](manage-claude-authentication.md)
+
 # App Attest for iOS and macOS apps
 
-Copy page
-
-
-
 Let genuine installations of your iOS or macOS app call the Claude API without shipping an API key or running a proxy, using Apple’s App Attest service.
-
-Copy page
-
-
 
 App Attest authenticates iOS and macOS apps that call the Claude API directly from the device, with usage billed to your workspace. This page explains how App Attest works, how to register your app in the Claude Console, and how to revoke an app integration.
 
@@ -70,3 +64,5 @@ Configure App Attest in the Claude for Foundation Models Swift package
 [Authentication](manage-claude-authentication.md)
 
 Compare CLI sign-in, Workload Identity Federation, App Attest, and API keys
+
+[PreviousConnect to the API](manage-claude-authentication.md)[NextWorkload Identity Federation](manage-claude-workload-identity-federation.md)
