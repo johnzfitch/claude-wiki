@@ -2,8 +2,8 @@
 title: "Self-hosted environments - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-environments"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:27:15Z"
-last_modified: "Tue, 22 Dec 2026 06:10:30 GMT"
+fetched_at: "2026-12-24T06:23:56Z"
+last_modified: "Thu, 24 Dec 2026 06:09:03 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 

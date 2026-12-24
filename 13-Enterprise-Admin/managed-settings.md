@@ -2,8 +2,8 @@
 title: "Deploy managed settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/managed-settings"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:25:56Z"
-last_modified: "Wed, 23 Dec 2026 06:10:29 GMT"
+fetched_at: "2026-12-24T06:23:54Z"
+last_modified: "Thu, 24 Dec 2026 06:09:10 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 

@@ -2,20 +2,18 @@
 title: "Delete your Claude account | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9028421"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:27:12Z"
+fetched_at: "2026-12-24T06:24:31Z"
 tags: ["account"]
 ---
 
 # Delete your Claude account
 
-Updated today
-
 
 This article shows you how to permanently delete your account on the web and in the Claude mobile apps, and explains what happens to your data when you do.
 
-**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Download every file in your export first, because the links may not work after your account is deleted. Save any files you uploaded too, because your export doesn't include the original files. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. A download or export may not include the artifact's saved data. Learn more about **[exporting your Claude data](../22-Safety-Policy/how-can-i-export-my-claude-data.md)**.
+**Important:** Deleting your account is permanent. You'll lose access to your conversations, projects, and other saved data, and you can't recover the account afterward. If you want to keep your data, export it on web or desktop before you delete. Download every file in your export first, because the links may not work after your account is deleted. Save any files you uploaded too, because your export doesn't include the original files. Exports list artifacts as links, so save a separate copy of any artifact you want to keep. A download or export may not include the artifact's saved data. Learn more about **[exporting your Claude data](https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-data)**.
 
-If you use your Claude account to sign in to other apps, add another way to log in to each app before you delete your account. Learn more about **[using your Claude account to sign in to other apps](use-your-claude-account-to-sign-in-to-other-apps-claude-help-center.md)**.
+If you use your Claude account to sign in to other apps, add another way to log in to each app before you delete your account. Learn more about **[using your Claude account to sign in to other apps](https://support.claude.com/en/articles/19079089)**.
 
 ## Before you delete a paid account
 

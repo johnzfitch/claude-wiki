@@ -2,7 +2,7 @@
 title: "Manage Explore on Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944548-manage-explore-on-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:24Z"
+fetched_at: "2026-12-24T06:24:07Z"
 tags: ["billing", "enterprise"]
 ---
 

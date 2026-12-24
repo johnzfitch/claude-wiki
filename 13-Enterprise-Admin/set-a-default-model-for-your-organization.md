@@ -2,13 +2,11 @@
 title: "Set a default model for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15330088-set-a-default-model-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:26:13Z"
+fetched_at: "2026-12-24T06:24:29Z"
 tags: ["claude-code", "enterprise"]
 ---
 
 # Set a default model for your organization
-
-Updated today
 
 
 This guide explains how to choose the Claude model that new conversations start on across your organization. You can set one default for your whole organization, or set different defaults for specific custom roles. You can also make every new conversation start on your default model and effort level, even after users pick a different model.

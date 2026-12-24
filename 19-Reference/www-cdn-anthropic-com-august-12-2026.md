@@ -2,7 +2,7 @@
 title: "August 12, 2026"
 source_url: "https://www-cdn.anthropic.com/4ef47f859bc67be739a14f5d40b43927eecacdb6/WorkerRetraining.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:26:37Z"
+fetched_at: "2026-12-24T06:24:51Z"
 tags: ["news-research"]
 ---
 

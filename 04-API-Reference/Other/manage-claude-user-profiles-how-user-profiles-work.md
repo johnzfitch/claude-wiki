@@ -2,17 +2,15 @@
 title: "How user profiles work - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:19:47Z"
+fetched_at: "2026-12-24T06:23:38Z"
 tags: ["api"]
 ---
+
+2.  [User profiles](manage-claude-user-profiles.md)
 
 # How user profiles work
 
 User profiles let Anthropic tell your customers’ traffic apart from yours and from each other, with no identifying information required. Learn when you need them.
-
-Copy page
-
-
 
 A user profile lets Anthropic tell one customer’s requests apart from yours and other customers’, whether that customer is a person or a company. It matters when your customers (“end customers”) use Claude through your product or platform, because their requests arrive under your organization. With a user profile for each end customer, a safety restriction or ban can apply to one user profile instead of your whole organization. Creating and using a user profile doesn’t require identifying information about the end customer.
 
@@ -62,12 +60,19 @@ Whether you need user profiles depends on who the requests are for:
 
 | Requests | User profiles |
 |----|----|
+| For end customers who get [zero data retention (ZDR)](manage-claude-user-profiles-offer-zero-data-retention.md) from you on [certain models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) | Required |
 | For end customers who use an Anthropic program, such as the Cyber Verification Program, through your platform | Required |
 | For your other end customers | Required if Anthropic has told you that your platform must use user profiles |
 | For your own usage | Not needed |
 
-An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
+On [certain models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), you need terms before you offer end customers ZDR in [promptable offerings](manage-claude-user-profiles-promptable-offerings.md). Ask your account team whether this applies to the models you offer and by what date to set up user profiles. You don’t need the [ZDR terms](manage-claude-user-profiles-offer-zero-data-retention.md) to offer any model with standard data retention.
+
+An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
 
 If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 End users are the people outside your company who use your product or service. If your end users cannot direct or prompt the model, ask your account team before you create any user profiles.
+
+If you offer end customers [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) or offer them zero data retention on [certain models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), first [classify each offering](manage-claude-user-profiles-promptable-offerings.md#classify-an-offering). The classification sets how many user profiles you need.
+
+[PreviousUser profiles](manage-claude-user-profiles.md)[NextPromptable offerings](manage-claude-user-profiles-promptable-offerings.md)

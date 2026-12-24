@@ -2,7 +2,7 @@
 title: "Claude for Financial Advisors | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/financial-advisors"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-23T06:28:11Z"
+fetched_at: "2026-12-24T06:25:52Z"
 tags: ["case-studies", "cli"]
 ---
 
@@ -298,4 +298,4 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

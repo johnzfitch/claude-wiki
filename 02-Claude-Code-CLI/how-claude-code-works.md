@@ -2,8 +2,8 @@
 title: "How Claude Code works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/how-claude-code-works"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:07Z"
-last_modified: "Tue, 22 Dec 2026 06:10:34 GMT"
+fetched_at: "2026-12-24T06:23:53Z"
+last_modified: "Thu, 24 Dec 2026 06:09:27 GMT"
 tags: ["agents", "claude-code"]
 ---
 

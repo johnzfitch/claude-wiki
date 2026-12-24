@@ -2,7 +2,7 @@
 title: "Integral points on norm–one tori and the Erdős unit–distance"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/ca35f196125c899a5ad11f011080202a652aef02.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:26:50Z"
+fetched_at: "2026-12-24T06:25:07Z"
 tags: ["news-research"]
 ---
 

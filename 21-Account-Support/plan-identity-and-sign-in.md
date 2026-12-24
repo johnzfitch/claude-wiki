@@ -2,7 +2,7 @@
 title: "Plan identity and sign-in | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466091-plan-identity-and-sign-in"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:26:22Z"
+fetched_at: "2026-12-24T06:24:06Z"
 tags: ["account"]
 ---
 
@@ -13,7 +13,7 @@ A Claude Desktop on 3P deployment has several separate sign-ins, and most can us
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
 
 ## Sign-ins your users will see
 
@@ -55,7 +55,7 @@ We recommend this order:
 
 - **Sign-in screen:** Users can choose claude.ai or your provider configuration. **[`deploymentMode`](https://claude.com/docs/third-party/claude-desktop/mdm#restrict-a-device-to-one-deployment-mode)** set to `3p` hides the claude.ai option (Claude Desktop 4.16336.0 or later). Set it in a device profile that also sets your connection. For earlier versions, also set `disableDeploymentModeChooser` to `true`. You can't set either key in the console. Don't set them on a device the console manages, because they **[make the app stop using the console](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)**.
 
-- **Organization lock:** **[`forceLoginOrgUUID`](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)** limits standard sign-in on the device to your organization. It also accepts **[a list of organization IDs](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**. With the console, include your Enterprise Admin Console organization's ID as well as your Claude Enterprise organization's, and update devices to 2.37337.0 or later first. Otherwise, the console's settings don't apply.
+- **Organization lock:** **[`forceLoginOrgUUID`](https://claude.com/docs/third-party/claude-desktop/admin-console#keep-a-device-on-its-managed-profile)** limits standard sign-in on the device to your organization. It also accepts **[a list of organization IDs](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**. With the console, include your Enterprise Admin Console organization's ID as well as your Claude Enterprise organization's, and update devices to 2.37337.0 or later first. Otherwise, the console's settings don't apply.
 
 - **Network allowlist:** **[Tenant Restrictions](../13-Enterprise-Admin/enforce-network-level-access-control-with-tenant-restrictions.md)** uses a header that lists allowed organization IDs. Make sure it includes every organization your users still sign in to.
 

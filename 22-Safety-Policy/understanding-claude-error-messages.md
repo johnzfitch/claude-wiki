@@ -2,13 +2,11 @@
 title: "Troubleshoot Claude error messages | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12466728-understanding-claude-error-messages"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-23T06:26:43Z"
+fetched_at: "2026-12-24T06:24:09Z"
 tags: ["safety"]
 ---
 
 # Troubleshoot Claude error messages
-
-Updated today
 
 
 This article explains common error messages and warnings you may encounter when using Claude and provides guidance on how to address them.
@@ -21,7 +19,7 @@ If you reach a limit and don’t have usage credits enabled, you’ll see an err
 
 If you see "You've reached your team's shared daily usage limit" or "You've reached your team's shared weekly usage limit," your Team plan has a limit on the whole team's total usage. It's separate from your own limits, so you can see this even if you have usage left. You'll continue on usage credits if they're turned on. Otherwise, you'll need to wait until the limit resets.
 
-Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
+Looking for ways to maximize your Claude usage? Refer to **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
 
 ### Usage credits
 
@@ -33,7 +31,7 @@ Refer to these articles for more information about this feature depending on you
 
 - **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-)**
 
-- **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/12005970.md)**
+- **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 ## Length limit errors
 

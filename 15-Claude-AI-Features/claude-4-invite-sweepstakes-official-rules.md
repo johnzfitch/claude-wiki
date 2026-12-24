@@ -2,7 +2,7 @@
 title: "Claude 4 Invite Sweepstakes Official Rules | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11140763-claude-4-invite-sweepstakes-official-rules"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:42Z"
+fetched_at: "2026-12-24T06:24:06Z"
 tags: ["claude-ai"]
 ---
 

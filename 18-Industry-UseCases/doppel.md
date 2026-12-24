@@ -2,8 +2,7 @@
 title: "Doppel Claude Platform case study | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/doppel"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-23T06:27:04Z"
-last_modified: "Wed, 23 Dec 2026 06:17:37 GMT"
+fetched_at: "2026-12-24T06:24:48Z"
 tags: ["case-studies"]
 ---
 

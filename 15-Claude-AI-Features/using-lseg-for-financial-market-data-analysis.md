@@ -2,8 +2,7 @@
 title: "LSEG plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12662116-using-lseg-for-financial-market-data-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:06Z"
-last_modified: "Wed, 23 Dec 2026 06:17:40 GMT"
+fetched_at: "2026-12-24T06:24:19Z"
 tags: ["claude-ai", "plugins"]
 ---
 

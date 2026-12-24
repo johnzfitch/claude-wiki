@@ -2,13 +2,11 @@
 title: "Export your organization's data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:26:53Z"
+fetched_at: "2026-12-24T06:24:14Z"
 tags: ["enterprise"]
 ---
 
 # Export your organization's data
-
-Updated today
 
 
 Organization data exports are only available to Team and Enterprise plan Primary Owners and, on Enterprise plans, to users with a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)** that has the Privacy permission set to "Can manage." Data exports include conversation data and the user data for your organization. Exports list artifacts as links. If your organization uses Claude Meetings (beta), exports can also include meeting summaries, transcripts, and attendee lists, and each user's Claude Meetings settings. Learn more in the **[Claude Meetings in your export](#h_c81f1f77d0)** section below.
@@ -45,7 +43,7 @@ Please note:
 
 - If your link expires or won't open, you can request a new one by repeating the export process.
 
-If you're an Enterprise Primary Owner looking to export audit logs, see **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**.
+If you're an Enterprise Primary Owner looking to export audit logs, see **[How to access audit logs](how-to-access-audit-logs.md)**.
 
 **Important:** Data exports don’t include the Word, Excel, PowerPoint, or PDF files that Claude creates. Users can download these files from the chat while they’re available. Enterprise organizations using the Compliance API may also be able to retrieve them. Exports also don’t include security center attestation data.
 
@@ -61,7 +59,7 @@ The export also includes each shared artifact's Explore status and labels, what 
 
 The export doesn’t include artifacts' text, files, saved data, comments, or earlier versions. It also doesn’t include files uploaded to artifacts. The list doesn’t include deleted artifacts or legacy artifacts (made in a chat before September 16, 2026). The text of a legacy artifact is usually in its chat.
 
-To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_1403132eb8)**.
+To open a link, sign in with an active Claude account that has access to the artifact. A link won’t open if the artifact is no longer available. To keep your own copy, open the artifact, then export or download it, if that’s available. A download or export may not include the artifact’s saved data. Learn more about **[viewing and exporting artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8)**.
 
 A large export may split the list across several ZIP files. Unzip each file into its own folder, because the parts may overwrite each other.
 

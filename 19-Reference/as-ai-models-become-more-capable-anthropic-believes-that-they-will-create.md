@@ -1,8 +1,8 @@
 ---
 title: "As AI models become more capable, Anthropic believes that they will create…"
-source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/1adf000c8f675958c2ee23805d91aaade1cd4613.pdf"
+source_url: "https://www-cdn.anthropic.com/1adf000c8f675958c2ee23805d91aaade1cd4613/responsible-scaling-policy-1.0.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:27:28Z"
+fetched_at: "2026-12-24T06:24:49Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "This memo is a summary of research conducted by the Alignment Science team at…"
 source_url: "https://www-cdn.anthropic.com/e0eef5363a1315db01193a57636d7b685eb19cca.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:27:37Z"
+fetched_at: "2026-12-24T06:24:31Z"
 tags: ["news-research", "search"]
 ---
 

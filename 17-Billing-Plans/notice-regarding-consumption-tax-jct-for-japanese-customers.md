@@ -2,7 +2,7 @@
 title: "Notice regarding consumption tax (JCT) for Japanese customers | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14051822-notice-regarding-consumption-tax-jct-for-japanese-customers"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:12Z"
+fetched_at: "2026-12-24T06:23:55Z"
 tags: ["billing"]
 ---
 

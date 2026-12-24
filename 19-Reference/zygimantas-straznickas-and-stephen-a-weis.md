@@ -2,7 +2,7 @@
 title: "Zygimantas Straznickas and Stephen A. Weis"
 source_url: "https://www-cdn.anthropic.com/e8d50c167ad47beeb03d6109a4a484be95cb38ea/hawk_key_recovery.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:26:41Z"
+fetched_at: "2026-12-24T06:24:56Z"
 tags: ["news-research"]
 ---
 

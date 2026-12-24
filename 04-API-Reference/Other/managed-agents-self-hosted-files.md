@@ -2,17 +2,16 @@
 title: "Files API for self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/files"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:19:48Z"
+fetched_at: "2026-12-24T06:24:04Z"
 tags: ["agents", "api"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
 
 # Files API for self-hosted Claude Managed Agents
 
 Give your server a file store so that clients can give files to an agent and download the files that it writes.
-
-Copy page
-
-
 
 
 
@@ -45,9 +44,9 @@ The file store holds each file’s contents. A database backup doesn’t include
 
 Give only this deployment access to the store. A server that runs on a copy of your database, such as for staging, can delete your files.
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -221,8 +220,9 @@ A session can go idle before your server has stored its outputs, and deleting a 
     Ruby
     Rust
 
-    Python
+    LanguagePython
 
+    Python
     
 
     ``` shiki
@@ -266,8 +266,9 @@ A session can go idle before your server has stored its outputs, and deleting a 
     Ruby
     Rust
 
-    Python
+    LanguagePython
 
+    Python
     
 
     ``` shiki
@@ -300,3 +301,5 @@ If the wait reached its time limit, your server might still be copying outputs. 
 [Call the API on a self-hosted server](managed-agents-self-hosted-call-the-api.md)
 
 Start a session and send it a message.
+
+[PreviousDynamic workflows](managed-agents-self-hosted-dynamic-workflows.md)[NextConfiguration reference](managed-agents-self-hosted-configuration-reference.md)

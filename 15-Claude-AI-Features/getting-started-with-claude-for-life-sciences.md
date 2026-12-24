@@ -24,7 +24,7 @@ Individuals can access Claude for Life Sciences features and tools from a [Claud
 
 ## **Connectors for the life sciences development cycle**[](#connectors-for-the-life-sciences-development-cycle)
 
-Through Model Context Protocol (MCP) [connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities) and [desktop extensions(opens in new tab)](../16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop.md), Claude connects directly to leading platforms and databases, enabling you to query data using natural language and receive responses with source citations.
+Through Model Context Protocol (MCP) [connectors(opens in new tab)](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md) and [desktop extensions(opens in new tab)](../16-Mobile-Desktop/getting-started-with-local-mcp-servers-on-claude-desktop.md), Claude connects directly to leading platforms and databases, enabling you to query data using natural language and receive responses with source citations.
 
 **Scientific research & discovery**
 
@@ -49,7 +49,7 @@ Through Model Context Protocol (MCP) [connectors(opens in new tab)](https://supp
 
 Claude also includes connectors to other workplace and productivity platforms like Microsoft 365, Gmail, Google Drive, Box, Databricks, Slack, and many more. Explore [all available Claude connectors(opens in new tab)](../04-API-Reference/Other/partners-mcp.md).
 
-You can add custom connectors to connect Claude directly to the tools and data sources that matter most to your workflows. Learn more about [setting up custom connectors(opens in new tab)](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+You can add custom connectors to connect Claude directly to the tools and data sources that matter most to your workflows. Learn more about [setting up custom connectors(opens in new tab)](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
 ## Common research & discovery use cases[](#common-research-discovery-use-cases)
 

@@ -2,17 +2,16 @@
 title: "Dynamic workflows for self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:29Z"
+fetched_at: "2026-12-24T06:23:59Z"
 tags: ["agents", "api"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
 
 # Dynamic workflows for self-hosted Claude Managed Agents
 
 See where workflow scripts run on your server, limit what a run spends, end a run, or turn dynamic workflows off.
-
-Copy page
-
-
 
 
 
@@ -58,9 +57,9 @@ To limit spending further, lower these [dynamic workflow settings](managed-agent
 
 A run that you end can’t be resumed. First, list the open runs to find the session ID and the run ID:
 
-Kubernetes
+KubernetesKubernetes
 
-Docker Compose
+Docker ComposeDocker Compose
 
 Kubernetes
 
@@ -131,3 +130,5 @@ With the default `scheduler.max_concurrent_turns`, each server runs up to 128 wo
 [Workflow runs](managed-agents-workflow-runs.md)
 
 Follow a run’s states and events from your client.
+
+[PreviousScheduled runs](managed-agents-self-hosted-scheduled-deployments.md)[NextFiles API for self-hosted Claude Managed Agents](managed-agents-self-hosted-files.md)

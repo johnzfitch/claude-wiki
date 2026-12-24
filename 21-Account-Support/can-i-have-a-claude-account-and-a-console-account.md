@@ -2,7 +2,7 @@
 title: "Can I have a Claude account and a Console account? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8987223-can-i-have-a-claude-account-and-a-console-account"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:26:28Z"
+fetched_at: "2026-12-24T06:24:41Z"
 tags: ["account"]
 ---
 

@@ -2,17 +2,15 @@
 title: "Safety Cases API troubleshooting - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:50Z"
+fetched_at: "2026-12-24T06:23:58Z"
 tags: ["api"]
 ---
+
+2.  [Safety Cases](manage-claude-enterprise-frontier-safeguards-flagged-cases.md)
 
 # Safety Cases API troubleshooting
 
 Fix Safety Cases API requests that fail, and investigate flagged messages that you can’t read.
-
-Copy page
-
-
 
 Cloud platform
 
@@ -45,7 +43,23 @@ Find `error.details.error_code` in the following list, fix the cause, and try ag
 
 If the error continues, [contact your Anthropic account team](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#get-help).
 
+## A message read returns a 401 error
+
+Your credential is invalid, expired, or revoked, so get a new one.
+
+That credential is an [access token for flagged messages](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message). Unset `ANTHROPIC_AUTH_TOKEN` if it holds an old token.
+
+## A message read returns a 403 error
+
+Check your setup against each step in [Get access](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#get-access).
+
+Send an [access token for flagged messages](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message). It needs the `flagged_messages:read` scope, and its user or service account needs the admin role. Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` if they hold other credentials.
+
+If your organization has an [IP allowlist](manage-claude-ip-allowlist.md), send the request from an address on it.
+
 ## Every message read returns a 404 error
+
+Send an [access token for flagged messages](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-a-message). A Developer API key returns this error. Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` if they hold other credentials.
 
 Check your requests against the [limits on message reads](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md#read-limits), and try again later. If the errors continue, [contact your Anthropic account team](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#get-help) about these possible causes:
 
@@ -59,7 +73,8 @@ Check the request against the [limits on message reads](manage-claude-enterprise
 The possible causes of a lasting error include these:
 
 - The message has expired or is no longer flagged.
-- You sent the message with a [user profile](manage-claude-user-profiles.md), and your key can’t read such messages.
+- None of your Safety Cases lists the message.
+- You sent the message with a [user profile](manage-claude-user-profiles.md), and your credential can’t read such messages.
 - The `anthropic-user-profile-id` header doesn’t match the message.
 
 - The message has expired or is no longer flagged.
@@ -89,3 +104,5 @@ When Anthropic can’t return a message’s text, `details.content` is `null`, a
 If the workspace has a [Case bucket](manage-claude-enterprise-frontier-safeguards-faq.md#glossary), look for the message’s [Transcript](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#transcript) in that bucket. The [Safety Case file](manage-claude-enterprise-frontier-safeguards-safety-case-files.md#safety-case-file) gives the Transcript’s location in `transcripts[].object_key`.
 
 If there’s no Transcript, use your own logs. Either way, [respond to the Safety Case](manage-claude-enterprise-frontier-safeguards-flagged-cases.md#respond-to-a-case) within its 7 days.
+
+[PreviousSafety Cases API](manage-claude-enterprise-frontier-safeguards-safety-cases-api.md)[NextEncryption keys (CMEK)](manage-claude-cmek.md)

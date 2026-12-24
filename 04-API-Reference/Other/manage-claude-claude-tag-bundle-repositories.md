@@ -2,36 +2,50 @@
 title: "Manage a Claude Tag Bundle's repositories - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:29Z"
+fetched_at: "2026-12-24T06:23:57Z"
 tags: ["api"]
 ---
 
+**Beta**The Claude Tag API is available to Claude Enterprise organizations only.
+
+1.  [Admin](manage-claude-administering-claude.md)
+2.  [Claude Tag API](manage-claude-claude-tag-api.md)
+
 # Manage a Claude Tag Bundle’s repositories
 
-Read and replace the GitHub repositories that a Claude Tag Access bundle lets Claude write to or only read.
+Read and replace the GitHub repositories a Bundle lets Claude write to or only read.
 
-Copy page
+A [Claude Tag Bundle](manage-claude-claude-tag-api-bundles.md) can give Claude access to GitHub repositories wherever you attach the Bundle in Slack. Manage a Bundle’s repositories from your own systems so that Claude can work with each team’s code from Slack.
 
-
+## When to use Bundle repositories
 
-[Claude Tag](https://claude.com/docs/claude-tag/overview) is Claude working as a teammate in Slack. A Bundle, which claude.ai calls an [Access bundle](https://claude.com/docs/claude-tag/admins/add-connections), is a named set of access that Claude can use there. A Bundle has two lists of GitHub repositories:
+Use Bundle repositories when you:
 
-- **`repositories`:** Claude can read and write to these.
-- **`read_only_repositories`:** Claude can only read these.
+- Keep a version-controlled list of the repositories that Claude can use from Slack
+- Grant or remove a team’s repositories from a pipeline
+- Want Claude to read a repository but not write to it
 
-The endpoints on this page are part of the [Claude Tag API](manage-claude-claude-tag-api.md), which is in beta and available to Claude Enterprise organizations only. Its scopes, required headers, rate limits, and error format apply here too.
+For a one-time change, [edit the Bundle in claude.ai](https://claude.com/docs/claude-tag/admins/configure-github#grant-repositories-through-a-bundle).
+
+## How Bundle repositories work
+
+A Bundle might let Claude write to your app’s repository but only read your documentation’s. Each Bundle has a write access list and a read-only list. Write access includes reading.
+
+Claude reaches repositories through its GitHub App, installed in a [connected GitHub organization](manage-claude-claude-tag-api-bundle-rules-and-limits.md#connected-organizations). The installation determines which repositories the GitHub App reaches.
 
 ## Before you begin
 
-To call these endpoints, you need the following:
+In addition to the [Claude Tag API prerequisites](manage-claude-claude-tag-api.md#prerequisites), you need the following:
 
-- **A key:** Use an Enterprise Admin API key with `read:claude_tag` to read and `write:claude_tag` to replace. See [Claude Tag API prerequisites](manage-claude-claude-tag-api.md#prerequisites). The samples read the key from `ANTHROPIC_API_KEY`.
-- **A connected GitHub organization:** You add repositories from it. On github.com, it has Claude’s GitHub App installed and is connected in claude.ai. On a GitHub Enterprise host that is set up in claude.ai, every GitHub organization that has the host’s App installed is connected. A personal account or a suspended installation does not count.
-- **A Bundle ID:** It starts with `capp_`. To find it, see [List Bundles](manage-claude-claude-tag-api.md#list-bundles).
+- **An Enterprise Admin API key:** Put it in `ANTHROPIC_API_KEY`. It needs these scopes:
+  - `read:claude_tag`, to read the lists
+  - `write:claude_tag`, to change them
+- **A Bundle ID:** [Find a Bundle](manage-claude-claude-tag-api-bundles.md#list-bundles) to get its `capp_` ID.
+- **GitHub:** Each repository that you add must be in a connected GitHub organization, where the GitHub App reaches it.
 
 ## Read a Bundle’s repositories
 
-`GET /v1/organizations/claude_tag/bundles/{bundle_id}/repositories` returns both lists in one response. There is no pagination.
+Send the Bundle’s ID. One request returns both lists:
 
 cURL
 
@@ -52,6 +66,8 @@ PHP
 Ruby
 
 Rust
+
+LanguagePython
 
 Python
 
@@ -68,6 +84,8 @@ for repository in result.repositories:
     print(repository)
 ```
 
+The JSON response has the write access list in `repositories` and the read-only list in `read_only_repositories`:
+
 Response
 
 
@@ -81,35 +99,19 @@ Response
 }
 ```
 
-Each entry in `repositories` has one of the following forms:
+Each entry has one of the [repository entry forms](manage-claude-claude-tag-api-bundle-rules-and-limits.md#entry-forms). An `owner/*` entry, such as `acme-labs/*`, covers every repository that the GitHub App reaches in that GitHub organization, including ones that it reaches later.
 
-| Entry | Grants access to |
-|----|----|
-| `owner/repo` | One repository on github.com. |
-| `owner/*` | Every repository that the App reaches in the GitHub organization `owner`, including repositories that it reaches later. |
-| `host/owner/repo` or `host/owner/*` | The same, on a GitHub Enterprise host. `host` is never `github.com`. |
+## Add or remove a repository
 
-Entries in `read_only_repositories` always have the form `owner/repo`. A repository with write access is listed only in `repositories`.
+An update replaces each list that you send and keeps the other.
 
-The App reaches the repositories that its installation on GitHub covers. Entries use the names that GitHub has at the time of the request, so an entry changes when a repository or GitHub organization is renamed. Each list is sorted by Unicode code point, ignoring case.
-
-The lists are not a full audit of the Bundle’s GitHub access, and two empty lists do not mean that it grants none. They leave out the following:
-
-- Access to a personal account’s repositories, which can be write access.
-- Access through a GitHub Enterprise host that uses a port other than 443 or is set up twice, which can be write access.
-- Access to a GitHub organization that is no longer connected or to a repository that the App no longer reaches. This access can work again, and be listed again, if the connection or the repository comes back.
-
-## Replace a Bundle’s repositories
-
-`POST /v1/organizations/claude_tag/bundles/{bundle_id}/repositories` replaces each list that you send and returns both.
+If you store a list, update its names from a fresh read first. A [renamed repository’s former name](manage-claude-claude-tag-api-bundle-rules-and-limits.md#renamed-repositories) can grant access to another repository that took the name.
 
 
 
-The request removes every repository that you leave out of a list you send, including one that a person added in claude.ai after you read the list.
+Updating a Bundle’s repositories removes every repository that you leave out of a list you send. That includes one added in claude.ai after you read the list.
 
-The request can leave Claude some access to a repository that you remove, and a stored name can grant a different repository. See [Access that a removal leaves](#access-that-a-removal-leaves) and [Send a list that you store](#send-a-list-that-you-store).
-
-To add one repository, read the current list and send it back with the new entry. This request adds `acme/web` to the list in the previous response:
+To add a repository, send every current entry and the new one. This request adds `acme/web` to the write access list from the previous response:
 
 cURL
 
@@ -130,6 +132,8 @@ PHP
 Ruby
 
 Rust
+
+LanguagePython
 
 Python
 
@@ -147,6 +151,8 @@ for repository in result.repositories:
     print(repository)
 ```
 
+The response holds both lists with the new entry:
+
 Response
 
 
@@ -160,41 +166,15 @@ Response
 }
 ```
 
-The body takes `repositories`, `read_only_repositories`, or both. What you send in each field determines the result:
+Before you remove a repository, check for [access that a removal leaves](manage-claude-claude-tag-api-bundle-rules-and-limits.md#access-that-a-removal-leaves), such as access through another Bundle. Then, send its list without it. To remove every entry, [send an empty list](manage-claude-claude-tag-api-bundle-rules-and-limits.md#what-you-can-send).
 
-| Value | Result |
-|----|----|
-| A list of entries | Replaces the list. Order and letter case are ignored, and an entry sent twice counts once. |
-| An empty list or a `null` in the request body | Clears the list. |
-| Left out | Leaves the list unchanged. |
+If an `owner/*` entry covers the repository, replace that entry with the repositories to keep. That counts as adding them, which [organizations with restricted changes](manage-claude-claude-tag-api-bundle-rules-and-limits.md#restricted-organizations) can’t do. The list then doesn’t cover repositories that the GitHub App reaches later.
 
-To clear `repositories`, send `[]`. To clear `read_only_repositories`, send `[]`.
+## Change between write and read-only access
 
-An **added** entry is one that a read does not return now in the same list. Narrowing `acme/*` to `acme/api` adds an entry, and so does sending a name that a read no longer returns. These rules apply:
+To move a repository from one list to the other, send both lists in one request. The lists can’t overlap, so to make a repository read-only, also [replace any `owner/*` entry](#replace) that covers it.
 
-- Each added entry must be either `owner/*` for a connected GitHub organization or a repository that the App reaches in one.
-- `repositories` cannot hold both `owner/*` and a repository of that same owner.
-- `read_only_repositories` takes only repositories on github.com, named one by one. It cannot name one that `repositories` in the same request covers.
-- If any entry is refused, nothing is stored.
-
-The change also reaches Claude’s sessions that are already running, but not at once. A session keeps what it has already copied from a repository that you removed.
-
-Some changes are refused:
-
-- **In some Claude organizations:** They cannot add repositories or cannot change the lists. See [Organizations with restricted changes](#organizations-with-restricted-changes).
-- **For some Bundles:** They can be changed only in claude.ai. See `bundle_on_call` and `bundle_attachment_not_supported` in [Error responses](manage-claude-claude-tag-api.md#error-responses).
-
-### Access that a removal leaves
-
-Removing entries does not always remove all access:
-
-- The access that the lists leave out (see [Read a Bundle’s repositories](#read-a-bundles-repositories)) stays in the Bundle, even when you clear both lists. Change it in claude.ai. The one exception is that adding `owner/*` drops the Bundle’s grants to repositories that the App no longer reaches in that GitHub organization.
-- A repository that a person gave both write and read-only access in claude.ai keeps read-only access if you remove it from `repositories` alone. A read then lists it in `read_only_repositories`. To remove that access too, [send both lists](#change-between-write-and-read-only-access) without it.
-- When a session can use several Bundles, it can write to a repository if any of them grants write access. This holds even if another Bundle grants only read-only access to it. One of them can be a [channel’s own Bundle](manage-claude-claude-tag-api.md#bundles), which this API does not list.
-
-### Change between write and read-only access
-
-To move a repository from one list to the other, send both lists in one request. After the previous request, this one makes `acme/api` read-only:
+This request makes `acme/api` read-only:
 
 cURL
 
@@ -215,6 +195,8 @@ PHP
 Ruby
 
 Rust
+
+LanguagePython
 
 Python
 
@@ -233,6 +215,8 @@ for repository in result.read_only_repositories:
     print(repository)
 ```
 
+The response shows `acme/api` in the read-only list:
+
 Response
 
 
@@ -246,100 +230,37 @@ Response
 }
 ```
 
-If an `owner/*` entry covers the repository, replace that entry with the repositories that should keep write access. Write access then no longer extends to repositories that the App reaches later. Another Bundle can also still grant write access (see [Access that a removal leaves](#access-that-a-removal-leaves)).
+Claude can still write to a read-only repository in any channel where another Bundle grants write access.
 
-### Send a list that you store
+If a request fails, find the fix in [Claude Tag API troubleshooting](manage-claude-claude-tag-api-troubleshooting.md).
 
-Access follows the names you send. A name that moved to another repository can grant that repository instead, so compare a stored list with a fresh read before you send it. See [If a repository is renamed on GitHub](#if-a-repository-is-renamed-on-github).
+## Considerations
 
-A person can also change a Bundle’s repositories in claude.ai, which [read-only mode](manage-claude-claude-tag-api.md#read-only-mode) does not prevent. The later change wins.
+Plan for the following:
 
-## Limits
+- **The lists aren’t a full audit:** Even with two empty lists, a Bundle can hold [access the lists leave out](manage-claude-claude-tag-api-bundle-rules-and-limits.md#unlisted-access), such as to a personal account’s repositories.
+- **You can’t lock the lists:** People can edit them in claude.ai even when you [limit manual changes](manage-claude-claude-tag-api-read-only-mode.md). The later change wins.
+- **Some organizations can’t add repositories:** [Organizations with restricted changes](manage-claude-claude-tag-api-bundle-rules-and-limits.md#restricted-organizations) include ones that store data outside the US.
+- **Some Bundles change only in claude.ai:** Edit [Bundles that the API can’t change](manage-claude-claude-tag-api-bundle-rules-and-limits.md#claude-ai-only) there.
 
-These limits apply only to a request that adds an entry. A request over a limit returns `400` with `error_code: "repository_limit_exceeded"`.
+## Reference
 
-| Limit | Maximum |
-|----|----|
-| Distinct entries in each list that gains an entry | 1,000 |
-| GitHub organizations and personal accounts in which the Bundle holds access | 32 |
-| Repositories with write access, named one by one in a single GitHub organization or personal account | 5,000 |
-| Repositories with read-only access in a single GitHub organization or personal account | 5,000 |
+
 
-An `owner/*` entry counts as one entry. The other limits also count access that a read leaves out.
+[Bundle repositories endpoints](https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/repositories)
 
-A Bundle that was filled in claude.ai can hold more than 1,000 entries in a list. You can read that list, send it back, and remove entries from it. To add an entry, bring the list down to 1,000 in the same request.
+Get and update a Bundle’s repositories
 
-## Organizations with restricted changes
+
 
-If more than one row describes your Claude organization, the first one determines the response.
+[Claude Tag Bundle rules and limits](manage-claude-claude-tag-api-bundle-rules-and-limits.md)
 
-| Your organization | A request that adds | A request that only removes |
-|----|----|----|
-| Has a restricted compliance configuration, such as zero data retention | `403` `compliance_configuration_restricted` | The same `403`, as for every `POST` |
-| Uses a [customer-managed encryption key](manage-claude-cmek.md) (CMEK) | `403` `compliance_configuration_restricted`, `400` `cmek_operation_unsupported`, or `400` `cmek_not_ruled_out` | Can return `403` |
-| Is approved for CMEK or has a setup in which Anthropic cannot rule out such a key | `400` `cmek_not_ruled_out` | Allowed |
-| Stores its data outside the US | `503` on every try | Allowed |
-| Is not enabled to run Claude’s sessions in the cloud | Can return `403` `remote_sessions_not_enabled` | Allowed |
+Look up entry rules, limits, and what a rename does
 
-A request that both adds and removes is refused whole. These checks do not apply to reads, but an organization that uses CMEK can get a `403` with no `error_code` on any request. To find out what your organization can change, ask your Anthropic account team.
+
 
-## Troubleshooting
+[Claude Tag Activity Feed events](manage-claude-claude-tag-api-activity-feed-events.md)
 
-The Claude Tag API’s [Error responses](manage-claude-claude-tag-api.md#error-responses) apply. A replace request can also return `400` with one of these values in `error.details.error_code`:
+Look up the event that a repository change records
 
-| `error_code` | Meaning | What to do |
-|----|----|----|
-| `repository_not_available` | An added entry names nothing that the App reaches in a connected GitHub organization. | Check each entry in `error.details.repositories` against the connection in claude.ai and the App’s installation. |
-| `repository_read_only` | You sent only `repositories`, and an added entry covers a repository that this Bundle grants read-only access to. | To give write access, [send both lists](#change-between-write-and-read-only-access). Otherwise, drop the entries in `error.details.repositories`. |
-| `repository_writable` | You sent only `read_only_repositories`, and an added entry names a repository that this Bundle grants write access to. | To make it read-only, [send both lists](#change-between-write-and-read-only-access). Otherwise, drop the entries in `error.details.repositories`. |
-| `repository_renamed` | An added entry is a former name. | See [If a repository is renamed on GitHub](#if-a-repository-is-renamed-on-github). |
-| `repository_limit_exceeded` | The request is over a limit. | See [Repository limits](#limits). |
-
-These responses carry no `error_code`:
-
-| Status | Meaning | What to do |
-|----|----|----|
-| 400 | The request is malformed, such as an entry in none of the accepted forms. | Correct what the message names. |
-| 409 | Another change overlapped your request while it ran, and nothing was stored. A change made between your read and your replace request does not cause it. | Read the list again and resend the change if it is still needed. |
-| 503 | GitHub failed or refused Claude’s requests, or Anthropic could not complete a check. A replace request might have been stored in part or whole. | Read the list again, then retry with exponential backoff. |
-
-A `503` that does not clear has a lasting cause. If the request adds an entry, your organization might [store data outside the US](#organizations-with-restricted-changes). On any request, a GitHub organization in the Bundle might block the App, such as with an IP allow list. Stop retrying. If neither cause applies, contact support.
-
-## Technical details and special cases
-
-### What the Activity Feed records
-
-A change records a `ccr_agent_proxy_profile_updated` event on the [Activity Feed](manage-claude-claude-tag-api.md#activity-feed-events). A request that returns `503` can record one too. The event holds the Bundle’s `id` in `profile_id` and lists `github_installation_permissions` in `updated_fields`.
-
-`github_access_changes` has one item for each GitHub organization whose access changed. Each item has the following fields:
-
-- **Write access:** Repositories that gained or lost it are listed by name in `repos_added` and `repos_removed`, and by GitHub ID in `repo_ids_added` and `repo_ids_removed`. Rely on the IDs, because a name can be out of date. `repos_truncated` is `true` when a long list was cut.
-- **Read-only access:** Repositories that became read-only or stopped being read-only are listed by GitHub ID in `read_only_repo_ids_added` and `read_only_repo_ids_removed`. `read_only_repo_ids_truncated` is `true` when a long list was cut.
-
-There are three exceptions:
-
-- When the change adds or removes `owner/*`, the item lists no repositories that gained or lost write access. Read `access_mode` and `previous_access_mode`, where `all` stands for `owner/*`.
-- Removed repositories are listed only by ID in some organizations. These organizations use or might use CMEK, store data outside the US, or could not be checked for CMEK.
-- After a `503`, `github_access_changes` can be empty. Read the list to see what was stored.
-
-### If a repository is renamed on GitHub
-
-A request that adds a repository’s former name returns `400` with `error_code: "repository_renamed"`. `error.details.current_names` maps each such entry to its current name. Update your list and send it again. A repository that was transferred to another connected GitHub organization can return this error too. After a GitHub organization is renamed, its former `owner/*` entry returns `repository_not_available` instead.
-
-The Bundle stores each repository’s name as of the last change to its list. For example, a Bundle holds `acme/api`, that repository is renamed `acme/api-v1`, and another repository takes the name `acme/api`:
-
-| `repositories` sent | Result |
-|----|----|
-| `["acme/api"]` | `400` `repository_renamed`, with `current_names` set to `{"acme/api": "acme/api-v1"}` |
-| `["acme/api-v1"]` | Nothing changes |
-| `["acme/api", "acme/api-v1"]` | The Bundle grants both repositories |
-
-To grant only the new `acme/api`, send both entries in one request and `["acme/api"]` in the next.
-
-In the following cases, if a repository or GitHub organization that you could add has taken the old name, the request is not refused. It grants the one that took the name, and removes a renamed one that you left out:
-
-- You also send the renamed repository’s current name, as in the last row of the table.
-- The list that holds the repository changed after the rename, so the Bundle stores the new name.
-- The repository was renamed twice with no change to the list in between, and you send the middle name. A request that changes nothing does not update the stored names. In some organizations, neither does a request that only removes entries. These organizations use or might use CMEK, store data outside the US, or could not be checked for CMEK.
-- The repository was deleted or transferred.
-- The entry is `owner/*`, and another connected GitHub organization took the name.
+[PreviousBundles](manage-claude-claude-tag-api-bundles.md)[NextPlugins](manage-claude-claude-tag-bundle-plugins.md)

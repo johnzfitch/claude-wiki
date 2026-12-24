@@ -2,8 +2,8 @@
 title: "Deploy Claude apps gateway on Google Cloud - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-on-gcp"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:26:31Z"
-last_modified: "Fri, 18 Dec 2026 05:38:26 GMT"
+fetched_at: "2026-12-24T06:23:29Z"
+last_modified: "Thu, 24 Dec 2026 06:22:55 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 

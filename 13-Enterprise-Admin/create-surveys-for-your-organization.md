@@ -2,13 +2,11 @@
 title: "Create surveys for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:27:00Z"
+fetched_at: "2026-12-24T06:24:29Z"
 tags: ["enterprise"]
 ---
 
 # Create surveys for your organization
-
-Updated today
 
 
 **[Surveys](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)** let admins ask users short, in-product questions about how they're using Claude and review the aggregated answers in the Admin console. This article explains how to create a survey, choose who sees it, and review the results.

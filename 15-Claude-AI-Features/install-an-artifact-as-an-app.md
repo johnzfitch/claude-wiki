@@ -2,7 +2,7 @@
 title: "Install an artifact as an app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-21T06:27:55Z"
+fetched_at: "2026-12-24T06:24:26Z"
 tags: ["claude-ai"]
 ---
 
@@ -19,7 +19,7 @@ On Team plans, it's on by default, but the highest permission tier, full access 
 
 An installed app shows your artifact in a window of its own. It's still the same artifact: when you or another editor changes it, the app changes too. To open an app, you need to be online and signed in to Claude Desktop.
 
-An app can use Claude and your connectors the same way the artifact does. In addition, when you explicitly allow it, installed artifacts can interact with the operating system. This lets them run programs, read files, send notifications, or add macOS menu bar items, depending on what you allow. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**.
+An app can use Claude and your connectors the same way the artifact does. In addition, when you explicitly allow it, installed artifacts can interact with the operating system. This lets them run programs, read files, send notifications, or add macOS menu bar items, depending on what you allow. Learn more about **[artifacts and how to use them](what-are-artifacts-and-how-do-i-use-them.md)**.
 
 **Note:** "Add to Dock," "Add browser shortcut," and "Add to Home Screen" in your browser only add a shortcut. They don't have the desktop features described here.
 
@@ -45,7 +45,7 @@ To install an artifact as an app:
 
 4.  Select "Install" to confirm.
 
-You can also find **Install as app** under **Share**. Artifacts can also build their own install button, if asked to do so. Claude asks you to confirm installation no matter which path you take.
+Artifacts can also build their own install button, if asked to do so. Claude asks you to confirm installation no matter which path you take.
 
 If you don't see "Install as app," update Claude Desktop. On macOS, go to **Claude \> Check for Updates**. On Windows, go to **Help \> Check for Updates** under the menu button (☰). On Team and Enterprise plans, ask an owner if it's turned on. Some kinds of artifacts can't be installed. See **Current limitations** below.
 
@@ -111,7 +111,7 @@ Uninstalling removes the permissions you allowed, it doesn't delete the artifact
 
 ## Usage limits
 
-Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
+Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
 
 ## Current limitations
 

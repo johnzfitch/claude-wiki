@@ -2,13 +2,11 @@
 title: "Claude Team plan for scientists | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:27:01Z"
+fetched_at: "2026-12-24T06:24:28Z"
 tags: ["billing"]
 ---
 
 # Claude Team plan for scientists
-
-Updated today
 
 
 **Note:** Our promotional pricing has reached capacity for labs in the following fields: Computer Science, AI/ML, Data Science and Informatics, and Software, Computer and Electrical Engineering. We encourage you to check back soon as we continue to make updates to this program. Promotional pricing has limited availability and is not guaranteed; final pricing is confirmed after verification at sign up, and **[terms apply](https://www.anthropic.com/legal/team-plan-for-scientists-terms)**.

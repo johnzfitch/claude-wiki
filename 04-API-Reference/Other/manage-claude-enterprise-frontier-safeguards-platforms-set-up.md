@@ -90,7 +90,7 @@ This rule includes PHI that you send on behalf of your customers. [Plan your set
 
 To use a workspace that already exists, follow [Existing workspaces and Legacy ZDR](manage-claude-enterprise-frontier-safeguards-platforms-workspace-rules.md#existing-workspaces) instead. If it carries traffic, some requests can stay uncovered by Access Transparency for as long as they’re kept.
 
-Follow **Create workspace** on the [Workspaces](settings-workspaces.md) page. Select **Enterprise Frontier Safeguards**, your bucket for [both storage settings](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#the-two-storage-settings), and your key if you use one.
+Follow **Create workspace** on the [Workspaces](platform-claude-com-settings-users.md) page. Select **Enterprise Frontier Safeguards**, your bucket for [both storage settings](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#the-two-storage-settings), and your key if you use one.
 
 If the page asks a question about your end users, answer it with the test in [Promptable and non-promptable offerings](manage-claude-user-profiles-promptable-offerings.md#classify-an-offering). If you answer **No**, pick a [user profile for your whole application](manage-claude-enterprise-frontier-safeguards-platforms-whole-application.md) or let setup create one, which sends Anthropic your answer.
 
@@ -104,7 +104,7 @@ Before you serve a customer who [isn’t eligible](manage-claude-enterprise-fron
 
 ## Verify
 
-In the workspace’s side panel on the [Workspaces](settings-workspaces.md) page, check that **Case review by** reads **My organization** or **My organization (approved user profiles only)**.
+In the workspace’s side panel on the [Workspaces](platform-claude-com-settings-users.md) page, check that **Case review by** reads **My organization** or **My organization (approved user profiles only)**.
 
 Before you send real traffic, [confirm that the bucket change took effect](manage-claude-enterprise-frontier-safeguards-external-storage.md#how-long-changes-take). Until then, Sealed Safety Data might go to Anthropic-managed storage.
 

@@ -2,7 +2,7 @@
 title: "I think a user is infringing my copyright. How do I report it? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10023646-i-think-a-user-is-infringing-my-copyright-or-other-intellectual-property-how-do-i-report-it"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-23T06:25:55Z"
+fetched_at: "2026-12-24T06:24:08Z"
 tags: ["safety"]
 ---
 
@@ -21,7 +21,7 @@ San Francisco, CA 94104-5401
 
 Attn: Legal / Copyright Agent
 
-Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#7a1e17191b3a1b140e1208150a131954191517)
+Email: [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#66020b0507260708120e1409160f054805090b)
 
 Phone: (415) 326-6303
 
@@ -47,4 +47,4 @@ Where possible, we'll confirm we received your notice, review it, and tell you o
 
 If we took action on your content or account as a result of a copyright report, you can submit an appeal or, where available, a counter-notification. You received instructions on how to do that in the communications you received about the action taken. If you are uncertain about whether you should appeal or submit a counter-notification, you may want to consult a lawyer. If you filed a report and disagree with our decision, the decision notice we sent you explains the review options available to you.
 
-Rightsholders with concerns under the EU AI Act Code of Practice: see our Code of Practice complaints form on our **[EU point of contact page](../21-Account-Support/designated-point-of-contact-for-users-in-the-eu.md)**.
+Rightsholders with concerns under the EU AI Act Code of Practice: see our Code of Practice complaints form on our **[EU point of contact page](https://support.claude.com/en/articles/11595103-designated-point-of-contact-for-users-in-the-eu)**.

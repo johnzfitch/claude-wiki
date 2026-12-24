@@ -2,8 +2,8 @@
 title: "How Claude remembers your project - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/memory"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:29Z"
-last_modified: "Tue, 22 Dec 2026 06:10:46 GMT"
+fetched_at: "2026-12-24T06:23:55Z"
+last_modified: "Thu, 24 Dec 2026 06:08:59 GMT"
 tags: ["agents", "claude-code"]
 ---
 

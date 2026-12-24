@@ -2,13 +2,13 @@
 title: "Miro Claude Cowork case study | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/miro-qa"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-23T06:27:13Z"
+fetched_at: "2026-12-24T06:24:57Z"
 tags: ["case-studies"]
 ---
 
 # How Miro’s champions run their week with Claude Cowork
 
-[Contact sales](https://www.claude.com/contact-sales)
+[See Enterprise plan](../17-Billing-Plans/pricing.md#team-&-enterprise)[Contact sales](https://www.claude.com/contact-sales)
 
 Industry:  
 Software
@@ -125,7 +125,7 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
 
 ## Related stories
 

@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:27:05Z"
+fetched_at: "2026-12-24T06:24:36Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -49,13 +49,13 @@ Computer use in Claude Duet for Mac also isn't available to organizations that h
 
 ## Before you turn on computer use
 
-Review **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely.md)** and keep the following in mind:
+Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)** and keep the following in mind:
 
 - Computer use has no sandbox between Claude and a user's applications. Content on the screen, such as web pages or emails, could cause Claude to take unintended actions.
 
 - Computer use isn't limited to the folders a user has connected. Through the apps a user approves, Claude can open, change, or delete files outside those folders.
 
-- If you **[limit which folders users can connect](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
+- If you **[limit which folders users can connect](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**, that limit doesn't apply to computer use. Marking a folder "Read only" doesn't apply to computer use either.
 
 - If you're on an Enterprise plan and want to keep computer use from some users, read **Limit computer use to certain users** below before you turn it on.
 
@@ -77,7 +77,7 @@ To turn computer use on or off for your organization:
 
 5.  On Enterprise plans, if a list of roles opens, clear every role that shouldn't have computer use, then click "Turn on."
 
-Only an Owner or Primary Owner can change this setting. If the setting isn't there or can't be turned on, it hasn't reached your organization yet, or your organization can't have it. See **Availability** above. This setting also covers computer use and folders in Claude Duet for Mac. Learn more about **[Claude Duet for Mac](../15-Claude-AI-Features/install-and-use-claude-duet-for-mac-claude-help-center.md)**.
+Only an Owner or Primary Owner can change this setting. If the setting isn't there or can't be turned on, it hasn't reached your organization yet, or your organization can't have it. See **Availability** above. This setting also covers computer use and folders in Claude Duet for Mac. Learn more about **[Claude Duet for Mac](https://support.claude.com/en/articles/18942477)**.
 
 When you turn computer use off, the change can take about an hour, sometimes longer, to reach each user's Claude Desktop. Until then, Claude can still see their screen and use the apps they allow.
 
@@ -333,4 +333,4 @@ Preparing these permissions doesn't turn computer use on.
 
 Users who can use computer use in chats but not yet in the Code tab see this under the **Computer use** heading in **Settings** in Claude Desktop: "For your organization, computer use works in the new Claude experience. It isn’t available in Cowork tasks or Claude Code in the desktop app." The message goes away once they can use it in the Code tab.
 
-For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)**.
+For users who can't turn it on, the toggle is grayed out and says why when they hover over it. For each message and what to do, see **[Let Claude use your computer in Cowork](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md)**.

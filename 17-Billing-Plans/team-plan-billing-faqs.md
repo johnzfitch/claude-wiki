@@ -2,7 +2,7 @@
 title: "Team plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12997503-team-plan-billing-faqs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:47Z"
+fetched_at: "2026-12-24T06:23:50Z"
 tags: ["api", "billing"]
 ---
 

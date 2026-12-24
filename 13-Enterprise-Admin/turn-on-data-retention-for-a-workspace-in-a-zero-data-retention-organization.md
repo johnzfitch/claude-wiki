@@ -2,7 +2,7 @@
 title: "Turn on data retention for a Workspace in a zero data retention organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16824617-turn-on-data-retention-for-a-workspace-in-a-zero-data-retention-organization"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:26:18Z"
+fetched_at: "2026-12-24T06:24:32Z"
 tags: ["enterprise"]
 ---
 
@@ -51,7 +51,7 @@ To turn on data retention for a Workspace:
 
 ## See which Workspaces have retention on
 
-To see which Workspaces have data retention on, navigate to the **Workspaces** page ([https://platform.claude.com/settings/workspaces](../04-API-Reference/Other/settings-workspaces.md)) and click the menu button to the right of the Workspace you want to check. Select "Data retention" to see if the Workspace is using either **Zero data retention** or **30 day retention**.
+To see which Workspaces have data retention on, navigate to the **Workspaces** page ([https://platform.claude.com/settings/workspaces](../04-API-Reference/Other/platform-claude-com-settings-users.md)) and click the menu button to the right of the Workspace you want to check. Select "Data retention" to see if the Workspace is using either **Zero data retention** or **30 day retention**.
 
 ## What changes after you turn it on
 

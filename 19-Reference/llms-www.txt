@@ -32751,7 +32751,7 @@ References
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/31021aea87c30ccaecbd2e966e49a03834bfd1d2/pricing.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/31021aea87c30ccaecbd2e966e49a03834bfd1d2.pdf
 Path: 19-Reference/www-cdn-anthropic-com-model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -34938,7 +34938,7 @@ Appendix to “Agentic Coding and Persistent Returns to Expertise”            
 
 ## Product overview
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/4b29cc317c727542642b5056e412cf8e779e13d8.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/c95395f754f3ca24d46eb352f0c0a71266c36c13.pdf
 Path: 19-Reference/www-cdn-anthropic-com-product-overview.md
 
 Product overview                         4
@@ -35509,7 +35509,7 @@ IV.​   Enforcement
 
 ## ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos…
 
-Source: https://www-cdn.anthropic.com/7624816413e9b4d2e3ba620c5a5e091b98b190a5.pdf
+Source: https://www-cdn.anthropic.com/53566bf5440a10affd749724787c8913a2ae0841.pdf
 Path: 19-Reference/www-cdn-anthropic-com-removed-a-quote-from-section-7-9-that-was-attributed-to-claude-mythos.md
 
 ●​ Removed a quote from Section 7.9 that was attributed to Claude Mythos Preview but
@@ -44920,7 +44920,7 @@ Responsible Scaling Policy, Anthropic                                           
 
 ## ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
 
-Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf
+Source: https://www-cdn.anthropic.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37/Responsible-Scaling-Policy-2024-10-15.pdf
 Path: 19-Reference/www-cdn-anthropic-com-supplementary-info-available-atw-ww-anthropic-com-rsp-updates.md
 
 ‭Supplementary info available at‬‭w ww.anthropic.com/rsp-updates‬
@@ -48735,7 +48735,7 @@ constitution curated by Anthropic.
 
 ## This system card describes Claude Opus 5, the latest large language model from…
 
-Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48.pdf
+Source: https://www-cdn.anthropic.com/c5fbac3f0b1280a933ebd26d3cb8bb9f5bdeaf48/Claude%2520Opus%25205%2520System%2520Card.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-describes-claude-opus-5-the-latest-large-language-model-from.md
 
 This system card describes Claude Opus 5, the latest large language model from Anthropic.
@@ -59162,7 +59162,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid…
 
-Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/Claude_4_System_Card.pdf
+Source: https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf
 Path: 19-Reference/www-cdn-anthropic-com-this-system-card-introduces-claude-opus-4-and-claude-sonnet-4-two-new-hybrid.md
 
 This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid reasoning

@@ -2,13 +2,11 @@
 title: "Artifacts admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:27:03Z"
+fetched_at: "2026-12-24T06:24:02Z"
 tags: ["billing", "enterprise"]
 ---
 
 # Artifacts admin guide for Team and Enterprise plans
-
-Updated today
 
 
 This guide is for Owners and Primary Owners of Team and Enterprise plans, and explains how to turn on artifacts for your organization, choose which templates users can start from, control who has access, and manage whether or not artifacts can be shared outside your organization.
@@ -105,7 +103,7 @@ Keep these limits in mind:
 
 - We recommend read-only roles for connectors that people share.
 
-Learn more in **[Get started with Claude Data](../22-Safety-Policy/get-started-with-claude-data-claude-help-center.md)**.
+Learn more in **[Get started with Claude Data](https://support.claude.com/en/articles/17454700)**.
 
 ## Projects from standalone Claude Design
 
@@ -193,7 +191,7 @@ Invited people can be given Viewer, Commenter, or Editor access.
 
 **How invited people are treated**
 
-Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](../15-Claude-AI-Features/share-artifacts.md#h_13ad8c9c2c)**.
+Apart from who can be invited, people invited this way are treated like anyone invited from outside your organization. Learn more about **[what people you invite can do](https://support.claude.com/en/articles/9547008-share-artifacts#h_13ad8c9c2c)**.
 
 - **Finding people:** Names in other organizations aren't suggested. Users type or paste the full email address.
 
@@ -321,7 +319,7 @@ Set a key to `false` (macOS) or DWORD `0` (Windows). The keys apply to every acc
 
 - Setting any key marks the computer as managed. Among other changes, this hides the **Release channel** setting, and turns off some features, such as WSL sessions, unless you allow them.
 
-Learn more about **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
+Learn more about **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
 
 ### Limits
 
@@ -377,7 +375,7 @@ On Enterprise plans, custom roles control who can create design systems. Turn **
 
 Design systems moved from standalone Claude Design can arrive already shared with everyone. If **Organization-wide sharing** is on, most published design systems that weren't private in the standalone version are shared with everyone in your organization. If your organization's default design system is one of them, it also becomes the default in **Artifacts**, unless you've already set one. A design system that moved while the setting was on stays shared after you turn the setting off. It stays shared until someone who manages it stops sharing it.
 
-Learn more about **[setting up your design system](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md)**.
+Learn more about **[setting up your design system](https://support.claude.com/en/articles/14604397)**.
 
 ------------------------------------------------------------------------
 
@@ -461,4 +459,4 @@ In Artifacts, an organization Owner or Primary Owner can share a design system w
 
 ### Can users export what they make?
 
-Yes. For more information, refer to **[View and export](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_71205f2c4b)** in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)**
+Yes. For more information, refer to **[View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_71205f2c4b)** in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/17153992)**

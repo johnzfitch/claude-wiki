@@ -2,7 +2,7 @@
 title: "Aiera plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12651818-using-aiera-for-earnings-intelligence-and-market-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:49Z"
+fetched_at: "2026-12-24T06:23:48Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -117,13 +117,13 @@ Payment processing and financial infrastructure tools
 
 Add Stripe in Claude (opens in new tab)
 
-### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
+### [Quartr](https://support.claude.com/marketplace/plugins/quartr)
 
 Anthropic verified
 
-Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
+Financial data and AI infrastructure for company research.
 
 
-Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
+Add Quartr in Claude (opens in new tab)
 
 View more

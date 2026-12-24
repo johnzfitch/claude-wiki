@@ -2,17 +2,15 @@
 title: "Developer API keys - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/api-keys"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:49Z"
+fetched_at: "2026-12-24T06:23:56Z"
 tags: ["api"]
 ---
+
+2.  [Connect to the API](manage-claude-authentication.md)
 
 # Developer API keys
 
 Compare the types of Developer API key, use a key, select a workspace, and manage expiration.
-
-Copy page
-
-
 
 A Developer API key is a secret that you create in the Claude Console and send with each request. Keys suit tools that need one and servers where no [identity provider](manage-claude-authentication.md#workload-identity-federation) is available.
 
@@ -76,7 +74,7 @@ An organization admin can turn off key creation on the [Security](playground.md)
 
 If you can’t create the key you need, what to do depends on why:
 
-- **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](platform-claude-com-playground.md) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else** or **Continue with an API key**. Then, set **Scope** to that workspace.
+- **You have the organization user role:** Use a workspace where you’re a Workspace Developer, Workspace Limited Developer, or Workspace Admin. On the [API keys](platform-claude-com-playground.md) page, click **Create key**. If the dialog first offers other ways to connect, click **Somewhere else**. Then, set **Scope** to that workspace.
 - **Create key is missing or disabled, or the Console says you don’t have permission:** Ask an organization admin. They can change your role, change the key creation settings, or create a service account key for your workload.
 
 ## Create and use a key
@@ -118,6 +116,8 @@ Ruby
 
 Rust
 
+LanguagePython
+
 Python
 
 
@@ -144,7 +144,7 @@ Whether a request names a workspace depends on the key’s scope:
 
 To find a workspace’s ID, use either of these:
 
-- The **ID** column on the [Workspaces](settings-workspaces.md) page in the Claude Console. The page lists the default workspace too.
+- The **ID** column on the [Workspaces](platform-claude-com-settings-users.md) page in the Claude Console. The page lists the default workspace too.
 - [List Workspaces](../Endpoints/organization-workspaces-list.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. in the Admin API. It includes the default workspace only when you pass `include_default=true`.
 
 The following samples set the header on one request. With the SDK, you can also set it once for every request from a client:
@@ -169,6 +169,8 @@ Ruby
 
 Rust
 
+LanguagePython
+
 Python
 
 
@@ -179,7 +181,7 @@ client = Anthropic()  # reads ANTHROPIC_API_KEY
 # Required on every Claude API request for a key scoped to the organization.
 # Omit extra_headers for a key scoped to one workspace.
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
     extra_headers={"anthropic-workspace-id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx"},
@@ -256,3 +258,5 @@ These endpoints return a partly hidden hint of a key’s secret, never the secre
 ### If you use Claude Platform on AWS
 
 Claude Platform on AWS uses its own keys, which you create in the AWS Console. To send one, see [API key authentication](../Guides/build-with-claude-claude-platform-on-aws.md#api-key-authentication) on the Claude Platform on AWS page.
+
+[PreviousOkta](manage-claude-wif-providers-okta.md)[NextGet an API key](get-api-key.md)

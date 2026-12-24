@@ -2,17 +2,15 @@
 title: "Enterprise Admin API key scopes - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:50Z"
+fetched_at: "2026-12-24T06:24:02Z"
 tags: ["api", "enterprise"]
 ---
+
+2.  [Connect to the Admin API](manage-claude-admin-api-keys.md)
 
 # Enterprise Admin API key scopes
 
 See what Enterprise Admin API key scopes allow, who can select them, and which organizations a key reaches.
-
-Copy page
-
-
 
 This page lists scopes that an [Enterprise Admin API key](manage-claude-admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) can hold, what each one allows, and who can select it.
 
@@ -50,6 +48,10 @@ For the endpoints these scopes cover, see [Classify Claude Enterprise usage and 
 
 The [IP allowlist endpoints](manage-claude-ip-allowlist-api.md) are in beta.
 
+### Admin API Claude Academy enrollments
+
+With the `read:academy` scope, a key can [read Claude Academy enrollments](manage-claude-academy-enrollments.md), including members’ email addresses.
+
 ### Plugins API
 
 - `read:plugins`: Read plugins and their settings, and download plugin files.
@@ -66,10 +68,10 @@ The Connectors API is in beta. For what its read endpoints return, see [Read con
 
 ### Claude Tag API
 
-Claude Tag is Claude working as a teammate in Slack. An Access bundle is a named set of access, such as connectors and repositories, that Claude can use in a Slack channel or workspace.
+Claude Tag is Claude working as a teammate in Slack. A [Claude Tag Bundle](manage-claude-claude-tag-api-bundles.md) is a named set of access, such as connectors and repositories, that Claude can use in a Slack channel or workspace.
 
-- `read:claude_tag`: Read Claude Tag’s Slack settings and Access bundles.
-- `write:claude_tag`: Set up and remove channels; change settings; change Access bundles’ instructions, repositories, plugins, and credentials; and attach and detach Access bundles.
+- `read:claude_tag`: Read Claude Tag’s Slack settings and Bundles.
+- `write:claude_tag`: Set up and remove channels; change settings; change Bundles’ instructions, repositories, plugins, credentials, and domains; and attach and detach Bundles.
 
 For the endpoints these scopes cover, see [Claude Tag API](manage-claude-claude-tag-api.md).
 
@@ -116,7 +118,7 @@ For the endpoints these scopes cover, see [Spend Limits API](manage-claude-spend
   - Every Plugins API `GET` endpoint
   - Every [Connectors API](manage-claude-compliance-org-data.md#read-connectors-and-connector-requests) `GET` endpoint (in beta)
 
-For the endpoints these scopes cover, see [Compliance API](manage-claude-compliance-api.md).
+For the endpoints these scopes cover, see [Compliance API](manage-claude-compliance-api.md). These scopes work only while the Compliance API is on.
 
 ### Across several APIs
 
@@ -145,3 +147,5 @@ Most scopes act only on the organization you create the key in. A Claude Enterpr
 - **Compliance API scopes:** On a new key, these reach all linked organizations only if you create it at admin.claude.com. See [Keys under Centralized Management](manage-claude-admin-api-keys.md#keys-under-centralized-management).
 - **Group scopes (`read:rbac_groups` and `write:rbac_groups`):** These scopes act on groups. Groups belong to the parent organization, and its linked organizations share them. For which keys can hold these scopes, see [Groups and roles](manage-claude-user-management.md#groups-and-roles) on the User management page.
 - **Audit scope (`read:org_audit`):** Only the primary owner can create a key with this scope. A new key reaches only the organization you create it in. A key that reaches all linked organizations can read the Compliance API of every linked organization and the Plugins API of any that has access to it. See [Reading another organization under the same parent](manage-claude-plugins-api.md#reading-another-organization-under-the-same-parent) on the Plugins API page.
+
+[PreviousConnect to the Admin API](manage-claude-admin-api-keys.md)[NextAdmin API](manage-claude-admin-api.md)

@@ -2,7 +2,7 @@
 title: "Morningstar plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12220057-using-morningstar-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:42Z"
+fetched_at: "2026-12-24T06:23:46Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -76,6 +76,15 @@ Search and extract web data
 
 Add Firecrawl in Claude (opens in new tab)
 
+### [Consensus](https://support.claude.com/marketplace/plugins/consensus-connector)
+
+Anthropic verified
+
+Explore scientific research
+
+
+Add Consensus in Claude (opens in new tab)
+
 ### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 
 Anthropic verified
@@ -102,14 +111,5 @@ Fitch credit intelligence, inside your AI workflow
 
 
 Add Fitch Solutions in Claude (opens in new tab)
-
-### [MT Newswires](https://support.claude.com/marketplace/plugins/mt-newswires)
-
-Anthropic verified
-
-Trusted real-time global financial news provider
-
-
-Add MT Newswires in Claude (opens in new tab)
 
 View more

@@ -2,13 +2,11 @@
 title: "Use Explore to find and make your own artifacts | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18944521"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:09Z"
+fetched_at: "2026-12-24T06:24:27Z"
 tags: ["claude-ai"]
 ---
 
 # Use Explore to find and make your own artifacts
-
-Updated today
 
 
 This article explains how to use Explore to get ideas from artifacts that people made with Claude, make your own versions of them, and share your work with others in your organization.

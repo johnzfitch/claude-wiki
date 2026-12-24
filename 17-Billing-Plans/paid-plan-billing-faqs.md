@@ -2,7 +2,7 @@
 title: "Paid plan billing FAQs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325618-paid-plan-billing-faqs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:27:12Z"
+fetched_at: "2026-12-24T06:24:10Z"
 tags: ["api", "billing"]
 ---
 

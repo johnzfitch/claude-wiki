@@ -223,7 +223,7 @@ Organizations with a ZDR arrangement can make these models available in a specif
 
     ### Open the workspace's privacy controls
 
-    In [Claude Console \> Settings \> Workspaces](../Other/settings-workspaces.md), select the workspace and open its **Privacy controls** tab.
+    In [Claude Console \> Settings \> Workspaces](../Other/platform-claude-com-settings-users.md), select the workspace and open its **Privacy controls** tab.
 
 2.  2
 

@@ -2,8 +2,8 @@
 title: "Development containers - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/devcontainer"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-18T06:27:17Z"
-last_modified: "Fri, 18 Dec 2026 06:04:40 GMT"
+fetched_at: "2026-12-24T06:23:53Z"
+last_modified: "Thu, 24 Dec 2026 06:09:09 GMT"
 tags: ["authentication", "claude-code", "containers", "prompting"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Set up the self-hosted Agent Proxy - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-agent-proxy-setup"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:35Z"
-last_modified: "Sat, 19 Dec 2026 04:40:56 GMT"
+fetched_at: "2026-12-24T06:24:00Z"
+last_modified: "Thu, 24 Dec 2026 06:22:51 GMT"
 tags: ["agents", "claude-code"]
 ---
 

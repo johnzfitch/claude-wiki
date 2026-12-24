@@ -2,7 +2,8 @@
 title: "Claude Frontier Academy | Claude by Anthropic"
 source_url: "https://www.claude.com/programs/frontier-academy"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:30Z"
+fetched_at: "2026-12-24T06:25:14Z"
+last_modified: "Thu, 24 Dec 2026 06:21:24 GMT"
 tags: ["claude-ai", "enterprise"]
 ---
 

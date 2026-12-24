@@ -2,20 +2,18 @@
 title: "How is my Team plan bill calculated? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267289-how-is-my-team-plan-bill-calculated"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:29Z"
+fetched_at: "2026-12-24T06:24:42Z"
 tags: ["billing"]
 ---
 
 # How is my Team plan bill calculated?
-
-Updated today
 
 
 Prices shown are for US customers and exclude applicable taxes. Pricing, currency, and tax handling vary by region. Visit **[claude.ai/upgrade](https://claude.ai/upgrade)** to see current pricing for your location.
 
 For current pricing by seat type and billing interval, see **[What is the Team plan?](what-is-the-team-plan.md)** or our **[pricing page](pricing.md)**.
 
-For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](purchasing-and-managing-seats.md)**.
+For information on seat types and what's included, see **[Purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354-purchasing-and-managing-seats)**.
 
 ------------------------------------------------------------------------
 
@@ -25,7 +23,7 @@ For information on seat types and what's included, see **[Purchasing and managin
 
 **Removing members:** You will not receive an immediate credit or refund. The seat becomes available to assign to another member.
 
-For instructions to add and remove members, see **[Manage members on Team and Enterprise plans](https://support.claude.com/en/articles/13133750)**.
+For instructions to add and remove members, see **[Manage members on Team and Enterprise plans](manage-members-on-team-and-enterprise-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

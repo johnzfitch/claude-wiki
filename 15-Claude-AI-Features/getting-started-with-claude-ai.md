@@ -51,7 +51,7 @@ The work product itself, made in the conversation and opened beside the chat. Se
 - **Claude Motion:** an animated explainer, chart or product walkthrough you can download as an MP4 file. On Team and Enterprise plans.
 - **Interactive artifacts:** ask for a planner, a calculator or a small tool and Claude builds it to use right there.
 
-Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them).
+Ask Claude to change any of them, or edit a design, deck, doc, sheet, board or dashboard directly. You can share them with your team, and you'll find them again in the Artifacts tab in the sidebar. On an Enterprise plan, an organization Owner chooses which of these are on. [More on artifacts(opens in new tab)](what-are-artifacts-and-how-do-i-use-them.md).
 
 ### Files[](#files)
 
@@ -69,9 +69,9 @@ Loading
 
 The + menu has a few more options for when a task needs them:
 
-- **[Connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities):** let Claude read and act in the apps you already use, such as your email, calendar, drive, chat and CRM. Turn one on once and every conversation can search it, quote from it and, where you allow it, write back. [Browse the directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md).
+- **[Connectors(opens in new tab)](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md):** let Claude read and act in the apps you already use, such as your email, calendar, drive, chat and CRM. Turn one on once and every conversation can search it, quote from it and, where you allow it, write back. [Browse the directory(opens in new tab)](../04-API-Reference/Other/partners-mcp.md).
 - **[Web search(opens in new tab)](https://support.claude.com/en/articles/10684626-enable-and-use-web-search):** on by default for Free, Pro, Max, and Ultra plans. On Team and Enterprise plans it's off by default, and an admin can turn it on. When the answer should come only from your documents, turn it off or, if your + menu has no web search toggle, tell Claude in your prompt not to search.
-- **[Research(opens in new tab)](https://support.claude.com/en/articles/11088861-use-research-on-claude):** runs many searches and returns one cited brief. It takes minutes, so save it for the big questions. Available on paid plans.
+- **[Research(opens in new tab)](use-research-on-claude.md):** runs many searches and returns one cited brief. It takes minutes, so save it for the big questions. Available on paid plans.
 - **[Skills(opens in new tab)](../02-Claude-Code-CLI/what-are-skills.md):** saved instructions for work you do the same way every time, including a tone or format you want on demand. On most paid plans, you can also [record yourself(opens in new tab)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) doing a task once in the Claude desktop app and keep it as a skill.
 - **Add folder** ([desktop app(opens in new tab)](https://support.claude.com/tutorials/navigating-the-claude-desktop-app)): hand Claude a whole folder on your computer to read from and save into, instead of uploading files one at a time. Available on paid plans.
 
@@ -81,9 +81,9 @@ The + menu has a few more options for when a task needs them:
 
 Once you've explained your project, your team, or how you like to work, you shouldn't have to explain it again. A few features carry the important things forward so each conversation starts where the last one left off:
 
-- **[Projects(opens in new tab)](what-are-projects.md):** a place for one ongoing piece of work. Add the files Claude should always have on hand, write a few lines of instruction (the brand voice, the format, the things to never forget), and every conversation inside starts already knowing them. Make one when you keep re-uploading the same files or re-explaining the same rules.
-- **[Instructions for Claude(opens in new tab)](understanding-claude-s-personalization-features.md):** a short note in Settings that Claude keeps in mind in every conversation, such as who you are, what to assume and how to talk to you. Set it once and it applies everywhere.
-- **[Memory(opens in new tab)](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md):** what Claude remembers about you across conversations, such as your team, your projects and how you like to work. It fills in as you go, and you can read or edit it any time. If it isn't on yet, turn it on in Settings.
+- **[Projects(opens in new tab)](https://support.claude.com/en/articles/9517075-what-are-projects):** a place for one ongoing piece of work. Add the files Claude should always have on hand, write a few lines of instruction (the brand voice, the format, the things to never forget), and every conversation inside starts already knowing them. Make one when you keep re-uploading the same files or re-explaining the same rules.
+- **[Instructions for Claude(opens in new tab)](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features):** a short note in Settings that Claude keeps in mind in every conversation, such as who you are, what to assume and how to talk to you. Set it once and it applies everywhere.
+- **[Memory(opens in new tab)](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context):** what Claude remembers about you across conversations, such as your team, your projects and how you like to work. It fills in as you go, and you can read or edit it any time. If it isn't on yet, turn it on in Settings.
 
 ## Beyond the chat window[](#beyond-the-chat-window)
 

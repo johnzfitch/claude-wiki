@@ -2,8 +2,7 @@
 title: "Moody's Credit MCP plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12651668-using-moody-s-for-financial-analysis"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:02Z"
-last_modified: "Wed, 23 Dec 2026 06:17:37 GMT"
+fetched_at: "2026-12-24T06:24:14Z"
 tags: ["billing", "mcp", "plugins"]
 ---
 
@@ -140,14 +139,14 @@ Payment processing and financial infrastructure tools
 
 Add Stripe in Claude (opens in new tab)
 
-### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
+### [Consensus](https://support.claude.com/marketplace/plugins/consensus-connector)
 
 Anthropic verified
 
-Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
+Explore scientific research
 
 
-Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
+Add Consensus in Claude (opens in new tab)
 
 ### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 

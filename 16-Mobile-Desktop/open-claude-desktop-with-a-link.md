@@ -2,7 +2,7 @@
 title: "Open Claude Desktop with a link | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-23T06:26:12Z"
+fetched_at: "2026-12-24T06:24:28Z"
 tags: ["claude-code", "desktop"]
 ---
 

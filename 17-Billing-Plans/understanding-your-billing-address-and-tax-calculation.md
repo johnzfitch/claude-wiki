@@ -2,13 +2,11 @@
 title: "Understanding your billing address and tax calculation | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:50Z"
+fetched_at: "2026-12-24T06:24:12Z"
 tags: ["billing"]
 ---
 
 # Understanding your billing address and tax calculation
-
-Updated today
 
 
 Your billing address determines how taxes are calculated on your Claude purchases. This address should represent the primary place of business receiving the product.
@@ -53,7 +51,7 @@ Starting January 1, 2027, we'll add California sales tax, where it applies, to i
 
 If you qualify for an exemption or will pay the tax directly to the state, send us your certificate and organization ID:
 
-- **Enterprise plans and sales-assisted accounts:** Follow the instructions in the California sales tax notice we emailed to your billing or primary contact. If you don't have the notice, email your certificate and organization ID to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#b9d8cbf9d8d7cdd1cbd6c9d0da97dad6d4).
+- **Enterprise plans and sales-assisted accounts:** Follow the instructions in the California sales tax notice we emailed to your billing or primary contact. If you don't have the notice, email your certificate and organization ID to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#92f3e0d2f3fce6fae0fde2fbf1bcf1fdff).
 
 - **All other plans and API accounts:** Log in (as an owner or admin, if you're part of an organization), click your initials or name in the lower left corner, and select "Get help." Then select "Send us a message" and attach your certificate.
 

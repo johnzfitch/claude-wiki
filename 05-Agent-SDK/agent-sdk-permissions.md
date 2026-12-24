@@ -2,8 +2,8 @@
 title: "Configure permissions - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/permissions"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-20T06:22:34Z"
-last_modified: "Sat, 19 Dec 2026 19:30:50 GMT"
+fetched_at: "2026-12-24T06:23:28Z"
+last_modified: "Thu, 24 Dec 2026 06:22:55 GMT"
 tags: ["agents", "claude-code", "sdk"]
 ---
 

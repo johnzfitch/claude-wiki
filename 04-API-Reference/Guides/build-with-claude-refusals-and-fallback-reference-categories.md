@@ -93,7 +93,7 @@ Finding vulnerabilities in source code is allowed, and high-risk dual-use cybers
 
 | Category | Program |
 |----|----|
-| `cyber` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
+| `cyber` | [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) |
 | `bio` | [Life Sciences Verification Program](../../19-Reference/life-sciences-verification-program.md) |
 
 ## Cryptography research

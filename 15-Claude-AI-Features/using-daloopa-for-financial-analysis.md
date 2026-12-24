@@ -2,8 +2,7 @@
 title: "Daloopa plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12220011-using-daloopa-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:02Z"
-last_modified: "Wed, 23 Dec 2026 06:20:50 GMT"
+fetched_at: "2026-12-24T06:24:11Z"
 tags: ["claude-ai"]
 ---
 

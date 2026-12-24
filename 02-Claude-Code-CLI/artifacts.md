@@ -244,7 +244,7 @@ By default, when a published page calls a connector, the call uses the account o
 
 When you plan to share a connector-backed page, ask Claude to include a fallback message in each live section that names the connector it needs. A viewer who’s missing the connection then sees what to connect instead of an empty section. You can [share a connector-backed page](#share-an-artifact) within your organization or publicly, as your plan and organization settings allow. Connector calls don’t run for a viewer who opens the public link without signing in to claude.ai, or from outside your organization. That viewer sees the page without its live sections.
 
-If you turn on [live sharing](https://support.claude.com/en/articles/17454700-get-started-with-claude-data#h_9b12806a2a) for a dashboard, the calls you share run through your account. Check what data the dashboard shows before you share it.
+If you turn on [live sharing](../22-Safety-Policy/get-started-with-claude-data.md#h_9b12806a2a) for a dashboard, the calls you share run through your account. Check what data the dashboard shows before you share it.
 
 ### [](#the-page-shows-no-live-data-for-a-viewer)The page shows no live data for a viewer
 
@@ -325,7 +325,7 @@ Claude treats your design system as higher precedence than its own choices, and 
 
 ## [](#start-from-a-slides-design-or-docs-template)Start an artifact from a template
 
-The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
+The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
 
 - A session where [artifacts are available](#availability)
 - On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
@@ -333,7 +333,7 @@ The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-
 - For the Docs and Sheets templates, the [Claude Docs connector](#write-a-document-with-claude-docs), which Claude uses to write the content of both. If you [turned the connector off](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors), turn it back on first.
 - Claude Code v2.1.265 or later, if you start the Design template with its [`/design` command](#draft-a-design-canvas)
 
-To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_1403132eb8).
+To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8).
 
 ### [](#draft-a-design-canvas)Draft a design canvas
 
@@ -351,7 +351,7 @@ Claude Docs reaches Claude Code as a claude.ai [connector](../06-MCP-Tools/Gener
 
 ## [](#sync-a-design-system-from-your-repository)Sync a design system from your repository
 
-[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
+[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](https://support.claude.com/en/articles/14604397), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
 
 ```python
 /design-sync Acme DS

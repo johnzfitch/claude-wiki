@@ -2,7 +2,7 @@
 title: "Restrict access to Claude Mobile apps | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:27:08Z"
+fetched_at: "2026-12-24T06:24:27Z"
 tags: ["api", "enterprise", "mobile"]
 ---
 
@@ -95,7 +95,7 @@ This setting is a policy control for official Claude apps and mobile browsers. I
 
 Organizations that enable HIPAA for the first time starting December 2, 2026 begin with **Block all mobile apps**, which also covers mobile browsers that we can detect. Users' phone apps may hide your organization and later remove its saved copy.
 
-Owners, Primary Owners, and users in custom roles with Owner access can change the **Mobile app restriction** setting. Changing this setting doesn't change which features your BAA covers. Learn more about **[HIPAA-ready Enterprise plans](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans)**.
+Owners, Primary Owners, and users in custom roles with Owner access can change the **Mobile app restriction** setting. Changing this setting doesn't change which features your BAA covers. Learn more about **[HIPAA-ready Enterprise plans](../17-Billing-Plans/hipaa-ready-enterprise-plans.md)**.
 
 Organizations that enabled HIPAA before December 2, 2026 start with **No restriction**. Applying the HIPAA configuration later doesn't change the setting.
 

@@ -2,7 +2,7 @@
 title: "CSAM Detection and Reporting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9020328-csam-detection-and-reporting"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-23T06:26:28Z"
+fetched_at: "2026-12-24T06:24:42Z"
 tags: ["safety"]
 ---
 
@@ -15,4 +15,4 @@ Anthropic strictly prohibits Child Sexual Abuse Material (CSAM) on our services.
 
 As just one example of how we are combatting CSAM distribution: on our first-party services, we use a hash-matching tool to detect and report known CSAM that is included in a user or organization’s inputs. This tool provides access to NCMEC’s database of known CSAM hash values. When an image is sent in an input to our services, we will calculate a perceptual hash of the image. This hash will be automatically compared against the database. In the case of a match, we will notify and provide NCMEC information about the input and the related Account.
 
-As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#f28781978081939497868bb2939c869a809d829b91dc919d9f).
+As part of Anthropic’s safety process, we will also send a notice to the user or organization any time we report CSAM to NCMEC. If you receive a notification from us about CSAM detection and believe we’ve made an error, please email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#93e6e0f6e1e0f2f5f6e7ead3f2fde7fbe1fce3faf0bdf0fcfe).

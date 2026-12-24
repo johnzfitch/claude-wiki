@@ -2,7 +2,7 @@
 title: "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \\ Anthropic"
 source_url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:44Z"
+fetched_at: "2026-12-24T06:24:59Z"
 tags: ["claude-ai"]
 ---
 
@@ -188,9 +188,11 @@ Samaya
 
 Diode
 
-01/24
+Rogo
 
-KlarnaTownStripeUnityRampBoxWakefieldSketchProGitLabTenableJetBrainsCosmonHubSpotiGentMozillaHebbiaCarvanaQuantiumAlphaSenseOdeLegoraFactorySamayaDiode
+01/25
+
+KlarnaTownStripeUnityRampBoxWakefieldSketchProGitLabTenableJetBrainsCosmonHubSpotiGentMozillaHebbiaCarvanaQuantiumAlphaSenseOdeLegoraFactorySamayaDiodeRogo
 
 > I replayed nine past production investigations with Claude Opus 5.6, debugging and root-cause analysis across our purchase-flow systems. Each run was blind. At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims. Every false claim in an investigation costs an engineer time on the wrong lead. It never contradicted a core finding.
 
@@ -336,6 +338,12 @@ Lenny Khazan
 
 CTO
 
+> Opus 5.6 just feels more finance-native in its decks. It adds company logos and director headshots, lays out pages logically and fills the slide. Opus 5.5 was already a leader in PowerPoint, but 91% of our blind evals still preferred Opus 5.6. That’s a true testament to the polish finance expects.
+
+Georg Meinhardt
+
+Applied AI
+
 ## Safety
 
 Below, we discuss the safeguards we’re launching with Claude Opus 5.6 and Claude Sonnet 5.6, and also what we learned about the models’ behavior in our prerelease safety testing.
@@ -406,7 +414,7 @@ Opus 5.6 is available with Zero Data Retention (ZDR) for enterprise customers on
 
 Data retention is important for safety because it allows us to identify and interrupt sophisticated attacks that are often spread across multiple sessions. (In such cases, each request might look harmless on its own.) We [don’t train Claude](../13-Enterprise-Admin/data-usage.md) on commercial customers’ data without their explicit permission, but we understand many customers have additional legal, contractual, or internal requirements that restrict outside vendors like Anthropic from storing their data. To make sure we can continue to combat abuse while honoring those requirements, we developed [Enterprise Frontier Safeguards](https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards) (EFS). With EFS, customers encrypt and store their own data, and our automated systems monitor it for abuse. Neither Anthropic personnel nor your cloud provider’s personnel can access your inputs and outputs. We recommend that customers begin the process to implement EFS, though it is not required for Opus 5.6.
 
-For self-serve Claude Platform customers, Opus 5.6 is available with data retention. Data is stored for 30 days by Anthropic or your cloud provider. It is then deleted, except in [limited cases](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models). Companies that do not currently have an account team can apply for ZDR through our [Verification Portal](https://portal.anthropic.com/programs/efs-application).
+For self-serve Claude Platform customers, Opus 5.6 is available with data retention. Data is stored for 30 days by Anthropic or your cloud provider. It is then deleted, except in [limited cases](../20-Models/data-retention-practices-for-covered-models.md). Companies that do not currently have an account team can apply for ZDR through our [Verification Portal](https://portal.anthropic.com/programs/efs-application).
 
 ## Availability and features
 

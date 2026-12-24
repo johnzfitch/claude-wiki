@@ -395,7 +395,7 @@ Always carefully review and verify Claude’s image interpretations, especially 
 
 ## Turn off images and PDFs by URL
 
-An organization admin can turn off **Allow images and PDFs by URL** on the [**Capabilities**](../Other/settings-workspaces.md) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+An organization admin can turn off **Allow images and PDFs by URL** on the [**Capabilities**](../Other/platform-claude-com-settings-users.md) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
 
 - A Messages API request that includes an image or PDF with a `url` source fails with the error code `organization_media_urls_disabled`.
 - In a [message batch](build-with-claude-batch-processing.md), each such request gets an `errored` result.

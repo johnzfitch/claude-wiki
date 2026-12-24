@@ -2,7 +2,7 @@
 title: "Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:59Z"
+fetched_at: "2026-12-24T06:24:31Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -27,7 +27,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 - **Claude in Chrome.** Claude works in the user's own Chrome browser through the Claude in Chrome extension, on the page they're already on, with the accounts they're already signed in to. Your users' browsers need the extension deployed or installed. Cowork sessions on web and mobile can also use Claude in Chrome when it's the user's preferred browser.
 
-Both run the same safety layers: per-site permission prompts before Claude acts on a new site, a blocklist for high-risk sites, and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. Both are also designed to hide some sensitive information users enter, such as passwords and credit card information, but detection won't catch everything. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** and **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
+Both run the same safety layers: per-site permission prompts before Claude acts on a new site, a blocklist for high-risk sites, and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. Both are also designed to hide some sensitive information users enter, such as passwords and credit card information, but detection won't catch everything. Learn more in **[Use the built-in browser in Claude Cowork](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)** and **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
 
 You can enable one, both, or neither.
 
@@ -37,7 +37,7 @@ You can enable one, both, or neither.
 
 - **Enterprise plans:** On by default unless you've turned it off.
 
-  - In organizations that have enabled HIPAA, the built-in browser stays off until an owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md)**, the built-in browser isn't available, and no setting turns it on.
+  - In organizations that have enabled HIPAA, the built-in browser stays off until an owner turns it on in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. With the **[HIPAA configuration applied to Claude Code (local mode) and Cowork (local mode)](https://support.claude.com/en/articles/17318731)**, the built-in browser isn't available, and no setting turns it on.
 
 To turn the built-in browser on or off for your organization:
 
@@ -89,7 +89,7 @@ The secure sign-in form and sign-in codes aren't available in some organizations
 
 Claude in Chrome has its own toggle, next to the one for the built-in browser. Navigate to **[Organization settings \> Capabilities](https://claude.ai/admin-settings/browser-extension)** and find **Claude in Chrome** under **Browser access**. It's on by default on Team plans. On Enterprise plans, it turns on by default unless you've already disabled it. In organizations that have enabled HIPAA, the Claude in Chrome extension stays off until an Owner or Primary Owner turns it on in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
 
-The site allowlist and blocklist apply to both the extension and the built-in browser, including the browser in Claude Code. To edit them, select "Manage site permissions" under **Browser access**. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
+The site allowlist and blocklist apply to both the extension and the built-in browser, including the browser in Claude Code. To edit them, select "Manage site permissions" under **Browser access**. The same list governs both, so there's no separate list to maintain. For setup, deployment, and pilot guidance, see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
 **Note:** If you don't find **Browser access**, your organization has the older layout. Select "Claude in Chrome" in the **Organization settings** menu instead. There, the toggle is labeled **Enable for your team**, and the site lists are under **Site permissions**.
 

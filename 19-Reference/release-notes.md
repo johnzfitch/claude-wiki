@@ -2,8 +2,8 @@
 title: "Changelog | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12138966-release-notes"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:26:02Z"
-last_modified: "Wed, 23 Dec 2026 06:22:57 GMT"
+fetched_at: "2026-12-24T06:24:10Z"
+last_modified: "Thu, 24 Dec 2026 06:21:56 GMT"
 tags: ["agents", "api", "claude-code", "connectors", "mcp", "news-research"]
 ---
 

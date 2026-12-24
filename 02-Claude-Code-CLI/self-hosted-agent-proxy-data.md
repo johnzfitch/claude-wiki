@@ -2,8 +2,8 @@
 title: "What the self-hosted Agent Proxy sends to Anthropic - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/self-hosted-agent-proxy-data"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:33Z"
-last_modified: "Sat, 19 Dec 2026 04:41:02 GMT"
+fetched_at: "2026-12-24T06:23:59Z"
+last_modified: "Thu, 24 Dec 2026 06:14:08 GMT"
 tags: ["agents", "api", "claude-code", "git", "github"]
 ---
 

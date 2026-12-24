@@ -38,7 +38,7 @@ Learn about [where Claude Code loads skills from(opens in new tab)](../08-Plugin
 2.  Open [Organization settings(opens in new tab)](https://claude.ai/admin-settings), search for “Skills” and click the first result. Make sure the switches for skills and code execution are both turned on.
 3.  Open [your organization’s skills and plugins(opens in new tab)](https://claude.ai/admin-settings/skills), select the add button at the top, and upload the skill zip file
 
-[Learn about turning on skills for your team(opens in new tab)](https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization)
+[Learn about turning on skills for your team(opens in new tab)](provisioning-and-managing-skills-for-your-organization.md)
 
 **For Individual Claude Users**
 

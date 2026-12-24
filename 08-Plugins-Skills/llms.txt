@@ -12591,7 +12591,7 @@ With this skill active, Claude's output improves across several types of fronten
 
 ## **Improving artifact quality in [claude.ai](http://claude.ai) with Skills**
 
-Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
+Design taste isn't the only limitation. Claude also faces architectural constraints when building artifacts. [Artifacts](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md) are interactive, editable content (like code or documents) that Claude creates and displays alongside your chat.
 
 In addition to the issue with design taste explored above, Claude has another default behavior that limits its ability to generate fantastic frontend artifacts in [claude.ai](http://claude.ai). Currently, when asked to create a frontend, Claude just builds a single HTML file with CSS and JS. This is because Claude understands that frontends must be single HTML files to be properly rendered as artifacts.
 
@@ -21460,6 +21460,7 @@ Back to top
   - [Change the colors of the Desktop app](#change-the-colors-of-the-desktop-app)
   - [Ask Claude for a colors mod](#ask-claude-for-a-colors-mod)
   - [Write a colors mod yourself](#write-a-colors-mod-yourself)
+  - [Color the title bar of a session window](#color-the-title-bar-of-a-session-window)
   - [Fix missing mod colors in the Desktop app](#fix-missing-mod-colors-in-the-desktop-app)
   - [Remove mod colors from the Desktop app](#remove-mod-colors-from-the-desktop-app)
   - [Style messages in the Desktop app](#style-messages-in-the-desktop-app)
@@ -22138,6 +22139,17 @@ To use your own colors, replace the hex values with other six-digit hex colors.
 Check the colors
 
 Start a new local session in the Code tab. With the example’s values, the background is cream in light mode and dark brown in dark mode. If nothing changes, see [Fix missing mod colors](#fix-missing-mod-colors-in-the-desktop-app).
+
+#### [](#color-the-title-bar-of-a-session-window)Color the title bar of a session window
+
+To tint the title bar of a session [in its own window](../16-Mobile-Desktop/desktop.md#work-in-parallel-with-sessions), add a six-digit hex color named `bg-title-bar` to the light and dark colors that [`makeColors`](#write-a-colors-mod-yourself) returns. This requires [Claude Desktop v19.28495.1 or later](../16-Mobile-Desktop/desktop.md#check-your-version). With a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md), the title bar color requires v19.56994.1 or later. This example tints the title bar blue in the `paper` mod from [Write a colors mod yourself](#write-a-colors-mod-yourself). In that mod’s `register.js`, add these lines right after the `makeColors` call:
+
+```python
+Object.assign(theme.inputs.light, { 'bg-title-bar': '#1d5fd1' })
+Object.assign(theme.inputs.dark, { 'bg-title-bar': '#7fb0ff' })
+```
+
+Start a new local session, then open it in its own window. The title bar is a faint blue, because the app uses only a little of the color. If it stays gray, see [Fix missing mod colors](#fix-missing-mod-colors-in-the-desktop-app). To override the mod’s tint, choose a color or no color with the **Window options** button in the window’s title bar.
 
 ### [](#fix-missing-mod-colors-in-the-desktop-app)Fix missing mod colors in the Desktop app
 
@@ -27662,7 +27674,7 @@ Loading reference
 
 ## Plugins overview - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins
+Source: https://code.claude.com/docs/en/plugins/overview
 Path: 08-Plugins-Skills/plugins.md
 
 ## On this page

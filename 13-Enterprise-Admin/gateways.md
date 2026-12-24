@@ -2,8 +2,8 @@
 title: "Run Claude Code through a gateway - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/gateways"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:26:42Z"
-last_modified: "Fri, 18 Dec 2026 06:13:19 GMT"
+fetched_at: "2026-12-24T06:23:52Z"
+last_modified: "Thu, 24 Dec 2026 06:09:01 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 

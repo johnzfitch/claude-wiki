@@ -2,7 +2,7 @@
 title: "How to create custom skills | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12512198"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:44Z"
+fetched_at: "2026-12-24T06:24:10Z"
 tags: ["claude-ai", "security", "skills"]
 ---
 
@@ -79,7 +79,7 @@ Skills you save from a recording appear in **[your skills list](https://claude.a
 
 The video and audio from your recording aren't retained. After you send your recording to Claude, Claude reviews the recording to build the skill. What's saved afterward is a set of screenshots from the session, which you can view by expanding the **Recorded demonstration** step in the task.
 
-Because those screenshots live in the Cowork task, deleting the task removes them. See **[Get started with Claude Cowork](get-started-with-claude-cowork.md)** for how task deletion and retention work.
+Because those screenshots live in the Cowork task, deleting the task removes them. See **[Get started with Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)** for how task deletion and retention work.
 
 ------------------------------------------------------------------------
 
@@ -225,9 +225,9 @@ my-skill.zip
 
 4.  Iterate on the description if Claude isn't using it when expected.
 
-When you're iterating on a skill with Claude in chat, you can edit the skill files directly where they open beside the conversation. Highlight the text you want changed, click "Edit with Claude," and type your request. For skills with multiple files, leave edit requests across the files and send them together, and Claude applies them in one pass. Learn more about **[editing artifacts](https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them#h_9cbf05e668)**.
+When you're iterating on a skill with Claude in chat, you can edit the skill files directly where they open beside the conversation. Highlight the text you want changed, click "Edit with Claude," and type your request. For skills with multiple files, leave edit requests across the files and send them together, and Claude applies them in one pass. Learn more about **[editing artifacts](what-are-artifacts-and-how-do-i-use-them.md#h_9cbf05e668)**.
 
-**Note for Team and Enterprise plans:** To make a skill available to all users in your organization, see **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization)**.
+**Note for Team and Enterprise plans:** To make a skill available to all users in your organization, see **[Provision and manage skills for your organization](provisioning-and-managing-skills-for-your-organization.md)**.
 
 ------------------------------------------------------------------------
 

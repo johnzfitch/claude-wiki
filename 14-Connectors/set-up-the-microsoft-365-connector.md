@@ -2,7 +2,7 @@
 title: "Set up the Microsoft 365 connector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector"
 category: "14-Connectors"
-fetched_at: "2026-12-23T06:26:04Z"
+fetched_at: "2026-12-24T06:24:18Z"
 tags: ["connectors", "security"]
 ---
 

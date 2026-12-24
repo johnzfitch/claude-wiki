@@ -2,8 +2,8 @@
 title: "Extend Claude Code - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/features-overview"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-17T06:20:29Z"
-last_modified: "Thu, 17 Dec 2026 05:45:31 GMT"
+fetched_at: "2026-12-24T06:23:53Z"
+last_modified: "Thu, 24 Dec 2026 06:09:03 GMT"
 tags: ["agents", "claude-code", "hooks", "mcp", "plugins", "skills", "subagents"]
 ---
 

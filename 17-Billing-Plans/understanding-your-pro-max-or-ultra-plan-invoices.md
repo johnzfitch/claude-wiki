@@ -2,13 +2,11 @@
 title: "Understanding your Pro, Max, or Ultra plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:17Z"
+fetched_at: "2026-12-24T06:24:01Z"
 tags: ["billing"]
 ---
 
 # Understanding your Pro, Max, or Ultra plan invoices
-
-Updated today
 
 
 This article explains the invoices you'll receive for a Pro, Max, or Ultra plan, where to find them, and how to read the charges on them.
@@ -21,7 +19,7 @@ This article covers Pro, Max, and Ultra plans purchased on the web. If you subsc
 
 **Plan change invoices.** If you upgrade your plan in the middle of a billing cycle, you'll reset your billing cycle and receive an immediate invoice for the change rather than waiting for your next renewal. For example, upgrading from Pro to Max charges you one full month of Max, less the unused value in your current billing cycle on your old plan.
 
-Learn more about **[signing up for the Max or Ultra plan](how-do-i-sign-up-for-the-max-plan-claude-help-center.md)**.
+Learn more about **[signing up for the Max or Ultra plan](https://support.claude.com/en/articles/11049752)**.
 
 **Usage credit receipts.** If you've enabled usage credits, each usage credit purchase is charged separately from your subscription and has its own receipt. This includes purchases made automatically by auto-reload and any usage bundles you buy.
 

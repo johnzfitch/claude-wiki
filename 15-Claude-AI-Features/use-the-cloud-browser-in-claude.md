@@ -2,13 +2,11 @@
 title: "Use the cloud browser in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:22Z"
+fetched_at: "2026-12-24T06:24:05Z"
 tags: ["claude-ai"]
 ---
 
 # Use the cloud browser in Claude
-
-Updated today
 
 
 The cloud browser is a browser that runs on Anthropic’s servers. This article explains how to take control of it, what Claude can see, and what to do before you hand it back.

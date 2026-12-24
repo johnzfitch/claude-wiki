@@ -2,7 +2,7 @@
 title: "Save logins so Claude can sign in for you | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:26:24Z"
+fetched_at: "2026-12-24T06:24:27Z"
 tags: ["account"]
 ---
 
@@ -65,7 +65,7 @@ To save a login in this mode, confirm it’s you by signing in to Claude again. 
 
 Claude may still ask you to approve a sign-in. For example, it may ask if your message doesn’t name the site, on a new device, if you haven't signed in to Claude recently, or when a site splits sign-in across multiple pages.
 
-**Important:** With "Always allow," Claude can sign in and act on your behalf on that site without confirming with you first. Only use it for sites where you're comfortable with this level of autonomy. Learn more in **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely.md)**.
+**Important:** With "Always allow," Claude can sign in and act on your behalf on that site without confirming with you first. Only use it for sites where you're comfortable with this level of autonomy. Learn more in **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**.
 
 ## Scheduled tasks
 

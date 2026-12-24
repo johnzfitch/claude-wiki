@@ -2,8 +2,8 @@
 title: "Data usage - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/data-usage"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:27:25Z"
-last_modified: "Tue, 22 Dec 2026 06:18:28 GMT"
+fetched_at: "2026-12-24T06:23:53Z"
+last_modified: "Thu, 24 Dec 2026 06:09:08 GMT"
 tags: ["api", "claude-code", "enterprise"]
 ---
 

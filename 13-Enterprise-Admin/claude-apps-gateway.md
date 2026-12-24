@@ -2,8 +2,8 @@
 title: "Claude apps gateway for Amazon Bedrock, Claude Platform on AWS, Google Cloud, and Microsoft Foundry - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-22T06:26:32Z"
-last_modified: "Tue, 22 Dec 2026 06:21:31 GMT"
+fetched_at: "2026-12-24T06:23:29Z"
+last_modified: "Thu, 24 Dec 2026 06:22:55 GMT"
 tags: ["bedrock", "claude-code", "enterprise"]
 ---
 

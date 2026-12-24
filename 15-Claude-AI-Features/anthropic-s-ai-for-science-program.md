@@ -2,7 +2,7 @@
 title: "Anthropic's AI for Science Program | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:25:59Z"
+fetched_at: "2026-12-24T06:24:07Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,8 +2,8 @@
 title: "Claude Approvals - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/approvals"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:01Z"
-last_modified: "Sat, 19 Dec 2026 06:24:36 GMT"
+fetched_at: "2026-12-24T06:23:49Z"
+last_modified: "Thu, 24 Dec 2026 06:09:07 GMT"
 tags: ["claude-code"]
 ---
 
@@ -114,7 +114,7 @@ For the other cases, see [Merges without human review](approvals-github-rules.md
 
 ### [](#billing-for-approvals)Billing for Approvals
 
-Approvals bills your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), by tokens, for the Code Reviews and classifier runs that a policy starts. See [what starts a charge](approvals-setup.md#what-approvals-costs).
+Approvals bills your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), by tokens, for the Code Reviews and classifier runs that a policy starts. See [what starts a charge](approvals-setup.md#what-approvals-costs).
 
 ## [](#set-up-claude-approvals)Set up Claude Approvals
 

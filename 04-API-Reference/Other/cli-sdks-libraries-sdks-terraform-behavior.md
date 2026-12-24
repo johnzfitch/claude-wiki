@@ -54,7 +54,7 @@ provider "anthropic" {
 
 
 
-Find the ID under [Workspaces in the Claude Console](settings-workspaces.md).
+Find the ID under [Workspaces in the Claude Console](platform-claude-com-settings-users.md).
 
 The credential determines which workspace the provider acts in, and `workspace_id` only checks it. If the credential acts in a different workspace, the provider stops with an error. The exception is a [personal or service account key](manage-claude-api-keys.md#key-types) scoped to the organization, which acts in the workspace that `workspace_id` names. If the key can’t use that workspace, the provider stops with an error.
 

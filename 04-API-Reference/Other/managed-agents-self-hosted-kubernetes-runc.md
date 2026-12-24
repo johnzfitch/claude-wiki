@@ -2,17 +2,16 @@
 title: "Run sandboxes under runc - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:52Z"
+fetched_at: "2026-12-24T06:24:00Z"
 tags: ["api"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
 
 # Run sandboxes under runc
 
 Set up sandboxes as ordinary containers on Kubernetes nodes that can’t run gVisor or Kata.
-
-Copy page
-
-
 
 
 
@@ -117,3 +116,5 @@ After you move to gVisor or Kata, earlier sessions still run under `runc`. To en
 [Deploy on Kubernetes](managed-agents-self-hosted-kubernetes.md#put-tls-in-front-of-the-server)
 
 Put TLS in front of the server and limit what sandboxes can reach.
+
+[PreviousDeploy on Kubernetes](managed-agents-self-hosted-kubernetes.md)[NextDifferences from hosted](managed-agents-self-hosted-differences.md)

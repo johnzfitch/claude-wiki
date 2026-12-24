@@ -2,7 +2,7 @@
 title: "How to get support | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9015913-how-to-get-support"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:13Z"
+fetched_at: "2026-12-24T06:24:11Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -163,7 +163,7 @@ If you're a paid subscriber having trouble accessing your account, our team can:
 
 ## Designated point of contact for users in the EU
 
-Users in the EU can find instructions on how to find the single point of contact for users in the EU under the DSA here: **[Designated point of contact for users in the EU](https://support.claude.com/en/articles/11595103-)**.
+Users in the EU can find instructions on how to find the single point of contact for users in the EU under the DSA here: **[Designated point of contact for users in the EU](../21-Account-Support/11595103.md)**.
 
 ## Report compliance concerns - UK and Australian users
 

@@ -2,8 +2,8 @@
 title: "Run Claude Code programmatically - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/headless"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-21T06:27:08Z"
-last_modified: "Sun, 20 Dec 2026 21:04:49 GMT"
+fetched_at: "2026-12-24T06:23:53Z"
+last_modified: "Thu, 24 Dec 2026 06:09:01 GMT"
 tags: ["claude-code"]
 ---
 
@@ -107,12 +107,12 @@ Before v2.1.286, these limits held only partly: an interactive `--bare` session 
 
 ### [](#background-tasks-at-exit)Background tasks at exit
 
-After Claude finishes its turn and stdin has closed, a `claude -p` run can stay open to wait for background work that Claude started. Unless a background command that the main conversation started is still running, Claude Code stops whatever is still running after 10 minutes of continuous idle waiting by default and drops its partial result. To change the 10-minute cap, set [`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`](env-vars.md), or set it to `0` to wait without one. The run waits for background work such as background commands, subagents and workflows, Monitor watches, and pending `/loop` wakeups:
+After Claude finishes its turn and stdin has closed, a `claude -p` run can stay open to wait for background work that Claude started. By default, Claude Code stops background work 10 minutes after Claude’s most recent turn and discards that work’s partial results. Work can continue past this 10-minute cap while a [self-paced `/loop` wakeup](scheduled-tasks.md#let-claude-choose-the-interval) is pending or a [background command](tools-reference.md#background-commands) from the main conversation is running. To change the cap, set [`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`](env-vars.md) in milliseconds, or to `0` for no cap. The run waits for background work such as background commands, subagents and workflows, Monitor watches, and pending `/loop` wakeups:
 
 - **[Background commands](tools-reference.md#background-commands)**: for a command that the main conversation started, for example a dev server or a watch build, the run waits until the command exits or reaches its [time limit](tools-reference.md#time-limit-for-background-commands). Claude then takes one more turn with the outcome. While the command runs, the 10-minute cap doesn’t end the wait.
 - **Background [subagents](../09-Agents-Patterns/sub-agents.md) and workflows**: the run stays open until each one finishes or the 10-minute cap ends the wait.
 - **[Monitor](tools-reference.md#monitor-tool) watches**: the run waits until the watch times out or the 10-minute cap ends the wait, whichever comes first. While it waits, Claude keeps responding to what the watch reports. By default, a watch times out five minutes after Claude starts it.
-- **Pending wakeups**: in a run whose prompt you passed as text rather than with `--input-format stream-json`, when Claude has scheduled a [self-paced `/loop` wakeup](scheduled-tasks.md#let-claude-choose-the-interval), the run waits for each wakeup to fire and runs its iteration until the [loop ends](scheduled-tasks.md#stop-a-loop), even past the 10-minute cap.
+- **Pending wakeups**: if you use the default `--input-format text`, Claude Code waits for each [self-paced `/loop` wakeup](scheduled-tasks.md#let-claude-choose-the-interval) that Claude schedules. Wakeups continue until the [loop ends](scheduled-tasks.md#stop-a-loop), even past the 10-minute cap. To cap other background work while a wakeup is pending, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` explicitly, for example to `600000` for 10 minutes.
 
 When stderr is a terminal and the run has waited five seconds, Claude Code prints a line to stderr that starts with `Waiting for background work to finish` and names the work. With [`json` or `stream-json` output](#get-structured-output), the line prints only when stdout isn’t a terminal, so the JSON your script reads never carries it. Background work can stop before it finishes or times out, for example:
 

@@ -2,8 +2,8 @@
 title: "Prompt library - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/prompt-library"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-16T06:21:03Z"
-last_modified: "Wed, 16 Dec 2026 05:20:15 GMT"
+fetched_at: "2026-12-24T06:23:58Z"
+last_modified: "Thu, 24 Dec 2026 06:09:31 GMT"
 tags: ["claude-code", "prompting"]
 ---
 

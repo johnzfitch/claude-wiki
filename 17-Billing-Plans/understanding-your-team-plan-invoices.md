@@ -2,13 +2,11 @@
 title: "Understanding your Team plan invoices | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:59Z"
+fetched_at: "2026-12-24T06:24:31Z"
 tags: ["billing"]
 ---
 
 # Understanding your Team plan invoices
-
-Updated today
 
 
 This article explains the invoices your organization receives for a Team plan, where to find them, and how to read the charges on them.
@@ -75,7 +73,7 @@ An owner added members or upgraded seats. Those changes are invoiced immediately
 
 Removing a member frees up the seat but doesn't reduce your bill or generate a credit. You're charged for the seats on your plan at the start of each billing cycle, so to lower your next invoice, an owner needs to reduce your plan's total seat allocation before it renews.
 
-Learn more about **[purchasing and managing seats on Team plans](https://support.claude.com/en/articles/12004354)**.
+Learn more about **[purchasing and managing seats on Team plans](purchase-and-manage-seats-on-team-plans-claude-help-center.md)**.
 
 ### Why did we get two receipts in the same month?
 

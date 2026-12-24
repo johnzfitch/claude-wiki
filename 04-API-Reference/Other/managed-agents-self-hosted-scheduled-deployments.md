@@ -2,17 +2,16 @@
 title: "Scheduled deployments for self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:30Z"
+fetched_at: "2026-12-24T06:23:38Z"
 tags: ["agents", "api"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
 
 # Scheduled deployments for self-hosted Claude Managed Agents
 
 Check that scheduled runs start on your server, see whose access they use, and stop the runs of someone who leaves.
-
-Copy page
-
-
 
 
 
@@ -87,3 +86,5 @@ To find skipped runs, search the server’s log for `skipped a deployment's sche
 [Scheduled deployments](managed-agents-scheduled-deployments.md)
 
 Write a schedule, set a budget on each run, and start a run manually.
+
+[PreviousWeb tools](managed-agents-self-hosted-web-tools.md)[NextDynamic workflows](managed-agents-self-hosted-dynamic-workflows.md)

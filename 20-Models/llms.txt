@@ -340,7 +340,7 @@ The following models suit this approach:
 
 - **Claude Opus 5.6** (`claude-opus-5-6`) is built for long-running agentic coding and knowledge work.
 - **Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work.
-- **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+- **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md).
 
 All three models have [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) always on. For their context windows, output limits, and prices, see the [All models](about-claude-models-overview.md#all-models) table.
 
@@ -3761,9 +3761,9 @@ Below are a set of strategies and recommendations for adapting to model transiti
 
 - When a model deprecation is announced, we suggest experimenting with newer models as soon as possible. You can test different models and run side-by-side comparisons with the kinds of prompts and conversations that matter the most to you, to identify the best alternative model prior to retirement.
 
-- **[Enabling memory and allowing Claude to search past chats](https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context)** can help new models to learn and immediately adapt to your preferences and communication style.
+- **[Enabling memory and allowing Claude to search past chats](../15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md)** can help new models to learn and immediately adapt to your preferences and communication style.
 
-- **[Projects](https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
+- **[Projects](../22-Safety-Policy/how-can-i-create-and-manage-projects.md)** offer another means of personalization, and can include custom instructions for Claude as well as custom context, which again can help new models understand and adapt to your needs and preferences.
 
 - Using these personalization strategies can be thought of as giving feedback to new models. If you find that a new model is more or less talkative than you’d prefer, or has a different tone, you can shape the model’s behavior within a conversation, within a project, or across your entire account using the strategies above. If you’re not sure how to describe the qualities you’re looking for, you can ask Claude to review some of the conversations you’ve most appreciated and to craft instructions for itself based on those.
 
@@ -5819,8 +5819,8 @@ Company
 
 ## Data retention practices for Covered Models | Claude Help Center
 
-Source: https://support.claude.com/en/articles/15425996
-Path: 20-Models/data-retention-practices-for-covered-models-claude-help-center.md
+Source: https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models
+Path: 20-Models/data-retention-practices-for-covered-models.md
 
 # Data retention practices for Covered Models
 
@@ -6604,7 +6604,7 @@ Run in
 
 
 
-[Claude Fable 5.1](models-fable-5-1-whats-new-fable-5-1.md) succeeds Claude Fable 5 at the same input and output prices, with cache reads at a quarter of the cost. It’s available on the Claude API, [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). Claude Fable 5.1 doesn’t require access approval. [Claude Mythos 5.1](models-mythos-5-1-overview.md) shares the same capabilities and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). To request access, apply to the program that covers your use case or contact your Anthropic account team. For behavioral differences and prompting patterns, see [Prompting Claude Fable 5.1](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-1.md).
+[Claude Fable 5.1](models-fable-5-1-whats-new-fable-5-1.md) succeeds Claude Fable 5 at the same input and output prices, with cache reads at a quarter of the cost. It’s available on the Claude API, [Amazon Bedrock](../04-API-Reference/Guides/build-with-claude-claude-in-amazon-bedrock.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). Claude Fable 5.1 doesn’t require access approval. [Claude Mythos 5.1](models-mythos-5-1-overview.md) shares the same capabilities and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). To request access, apply to the program that covers your use case or contact your Anthropic account team. For behavioral differences and prompting patterns, see [Prompting Claude Fable 5.1](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-1.md).
 
 The baseline settings shared by `claude-fable-5-1` and `claude-mythos-5-1`:
 
@@ -7059,7 +7059,7 @@ model = "claude-mythos-5-1"  # After
 
 ## Migrating to Claude Mythos 5.1 from Claude Mythos 5
 
-[Claude Mythos 5.1](models-mythos-5-1-overview.md) is the counterpart to Claude Fable 5.1 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Confirm that your organization has access to Claude Mythos 5.1 before you switch model IDs.
+[Claude Mythos 5.1](models-mythos-5-1-overview.md) is the counterpart to Claude Fable 5.1 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). Confirm that your organization has access to Claude Mythos 5.1 before you switch model IDs.
 
 Everything in [Migrating to Claude Fable 5.1 from Claude Fable 5](#migrating-from-claude-fable-5-to-claude-fable-5-1) applies, with `claude-mythos-5` and `claude-mythos-5-1` in place of the Claude Fable model IDs. Claude Mythos 5.1 reads Claude Mythos 5’s thinking blocks; Claude Mythos 5 can’t read Claude Mythos 5.1’s. On Claude Mythos 5.1, a request that sends back an invalid thinking block and leaves `prefix_mismatch_behavior` unset gets a 400 error (see [When `prefix_mismatch_behavior` is unset](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md#enforcement)).
 
@@ -7142,7 +7142,7 @@ Although Claude Fable 5.1 is still available, you should consider migrating to C
 
 ## Claude Fable 5.1 and Claude Mythos 5.1
 
-[Claude Mythos 5.1](models-mythos-5-1-overview.md) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It shares Claude Fable 5.1’s specifications and pricing. To request access, apply to the program that covers your use case, or contact your Anthropic, AWS, or Google Cloud account team.
+[Claude Mythos 5.1](models-mythos-5-1-overview.md) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It shares Claude Fable 5.1’s specifications and pricing. To request access, apply to the program that covers your use case, or contact your Anthropic, AWS, or Google Cloud account team.
 
 ## How it compares to the current lineup
 
@@ -7290,7 +7290,7 @@ Overview of new features, breaking changes, and capability improvements in Claud
 
 
 
-Claude Fable 5.1 extends Claude Fable 5 at the same input and output prices, with cache reads at a quarter of the cost, and brings stronger long-running agentic coding, multistep research, and document, spreadsheet, and slide work. For most workloads, start with Claude Opus 5.5 (see [Choosing a model](about-claude-models-choosing-a-model.md)). Use Claude Fable 5.1 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still don’t meet your requirements. Claude Mythos 5.1 offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+Claude Fable 5.1 extends Claude Fable 5 at the same input and output prices, with cache reads at a quarter of the cost, and brings stronger long-running agentic coding, multistep research, and document, spreadsheet, and slide work. For most workloads, start with Claude Opus 5.5 (see [Choosing a model](about-claude-models-choosing-a-model.md)). Use Claude Fable 5.1 for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still don’t meet your requirements. Claude Mythos 5.1 offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md).
 
 If you already call Claude Fable 5, four changes are breaking:
 
@@ -7312,7 +7312,7 @@ Five changes are additive:
 | Model | Claude API ID | Description | Availability |
 |:---|:---|:---|:---|
 | Claude Fable 5.1 | claude-fable-5-1 | Successor to Claude Fable 5, for long-running agentic coding, knowledge work, and research | All customers, on the Claude API and partner platforms |
-| Claude Mythos 5.1 | claude-mythos-5-1 | Same capabilities as Claude Fable 5.1. Successor to Claude Mythos 5. | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
+| Claude Mythos 5.1 | claude-mythos-5-1 | Same capabilities as Claude Fable 5.1. Successor to Claude Mythos 5. | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md) |
 
 Claude Fable 5.1 and Claude Mythos 5.1 share specs and pricing:
 
@@ -7522,7 +7522,7 @@ Claude Fable 5.1 is available on:
 - **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), as `claude-fable-5-1`, and [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), as `claude-fable-5-1`
 - **Microsoft Foundry:** [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md), on Anthropic infrastructure
 
-Claude Mythos 5.1 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). To request access, apply to the program that covers your use case, or contact your Anthropic, AWS, or Google Cloud account team.
+Claude Mythos 5.1 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). To request access, apply to the program that covers your use case, or contact your Anthropic, AWS, or Google Cloud account team.
 
 Claude Fable 5.1 and Claude Mythos 5.1 carry 30-day data retention and aren’t available under zero data retention unless expressly authorized by Anthropic. Both are [Covered Models](https://support.claude.com/en/articles/15425695), like Claude Fable 5 and Claude Mythos 5. See [Model-specific data retention requirements](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements).
 
@@ -7622,7 +7622,7 @@ For an overview of the release, see [What’s new in Claude Fable 5.2](models-fa
 
 ## Availability and baseline settings
 
-Claude Fable 5.2 is available on the Claude API, [Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). [Claude Mythos 5.2](models-mythos-5-2-overview.md) has the same capabilities and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+Claude Fable 5.2 is available on the Claude API, [Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). [Claude Mythos 5.2](models-mythos-5-2-overview.md) has the same capabilities and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md).
 
 Requests to `claude-fable-5-2` and `claude-mythos-5-2` follow the same rules:
 
@@ -7725,7 +7725,7 @@ For the other behaviors to check when you carry prompts over, see [Behavior diff
 
 ## Migrating to Claude Mythos 5.2 from Claude Mythos 5.1
 
-[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
+[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
 
 On Claude Mythos 5.2, a request that fails the [prefix check](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check) gets a 400 error. On Amazon Bedrock, this error is a breaking change from Claude Mythos 5.1. If your code changes `system`, `tools`, or earlier messages between requests, see [Editing earlier turns invalidates thinking blocks](#fable-5-2-edited-history) for what to change and how to test, and run the test against `claude-mythos-5-2`.
 
@@ -7877,7 +7877,7 @@ model = "claude-fable-5-2"  # After
 
 ## Migrating to Claude Mythos 5.2 from Claude Mythos 5
 
-[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
+[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
 
 Four of the changes in [Migrating to Claude Fable 5.2 from Claude Fable 5](#migrating-from-claude-fable-5-to-claude-fable-5-2) apply as written:
 
@@ -8091,7 +8091,7 @@ Claude Fable 5.2 is built for demanding reasoning and long-horizon agentic work.
 
 ## Claude Fable 5.2 and Claude Mythos 5.2
 
-[Claude Mythos 5.2](models-mythos-5-2-overview.md) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It shares Claude Fable 5.2’s specifications and pricing. To request access, apply to the program that covers your use case, or contact your account team.
+[Claude Mythos 5.2](models-mythos-5-2-overview.md) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It shares Claude Fable 5.2’s specifications and pricing. To request access, apply to the program that covers your use case, or contact your account team.
 
 ## How it compares
 
@@ -8259,7 +8259,7 @@ Four changes from Claude Fable 5.1 can break your code:
 | Model | Claude API ID | Description | Availability |
 |:---|:---|:---|:---|
 | Claude Fable 5.2 | `claude-fable-5-2` | For demanding reasoning and long-horizon agentic work | All customers on the Claude API (for other platforms, see [Availability](#availability)) |
-| Claude Mythos 5.2 | `claude-mythos-5-2` | Same capabilities as Claude Fable 5.2 | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
+| Claude Mythos 5.2 | `claude-mythos-5-2` | Same capabilities as Claude Fable 5.2 | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md) |
 
 Claude Fable 5.2 and Claude Mythos 5.2 share these specs:
 
@@ -8379,7 +8379,7 @@ Claude Fable 5.2 is available on:
 - **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), as `claude-fable-5-2`, and [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), as `claude-fable-5-2`
 - **Microsoft Foundry:** [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md), as `claude-fable-5-2`, on Anthropic infrastructure (see [Hosting options](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options))
 
-Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It’s available on:
+Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It’s available on:
 
 - **Claude API:** as `claude-mythos-5-2`
 - **Amazon Bedrock:** `global.anthropic.claude-mythos-5-2` or `us.anthropic.claude-mythos-5-2`, on the [`bedrock-runtime` endpoint](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids) only
@@ -9018,7 +9018,7 @@ Although Claude Fable 5 is still available, you should consider migrating to Cla
 
 ## Fable versus Mythos
 
-[Claude Mythos 5](models-mythos-5-overview.md) is offered separately for defensive cybersecurity workflows and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It shares Claude Fable 5’s specifications and pricing.
+[Claude Mythos 5](models-mythos-5-overview.md) is offered separately for defensive cybersecurity workflows and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It shares Claude Fable 5’s specifications and pricing.
 
 ## How it compares to the current lineup
 
@@ -19284,7 +19284,7 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 
 ### November 9, 2026
 
-- We’ve launched **Claude Fable 5.2** (`claude-fable-5-2`) and **Claude Mythos 5.2** (`claude-mythos-5-2`), built for demanding reasoning and long-horizon agentic work. Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Both cost \$8 USD per MTok of input and \$40 USD per MTok of output. Claude Fable 5.2 is available on the Claude API, [Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). See [What’s new in Claude Fable 5.2](models-fable-5-2-whats-new-fable-5-2.md), the [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](models-fable-5-2-migration-guide.md), and [Prompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md).
+- We’ve launched **Claude Fable 5.2** (`claude-fable-5-2`) and **Claude Mythos 5.2** (`claude-mythos-5-2`), built for demanding reasoning and long-horizon agentic work. Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). Both cost \$8 USD per MTok of input and \$40 USD per MTok of output. Claude Fable 5.2 is available on the Claude API, [Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). See [What’s new in Claude Fable 5.2](models-fable-5-2-whats-new-fable-5-2.md), the [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](models-fable-5-2-migration-guide.md), and [Prompting Claude Fable 5.2](../10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-fable-5-2.md).
 - Four changes from Claude Fable 5.1 can break code on these models. With `prefix_mismatch_behavior` unset, a request that fails the [prefix check](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#outcomes) gets a 400 error on every account. Before you switch, [check whether your code changes `system`, `tools`, or earlier messages](models-fable-5-2-migration-guide.md#fable-5-2-preserved-thinking). No other model reads their thinking blocks, so the API [drops those blocks on a switch](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md#switching-models), with no error. The earlier `computer_20251124` tool returns a 400 error everywhere except Amazon Bedrock, so [move to the computer use toolset](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-computer-use-tool.md#migrate-from-computer-20251124). As [advisor tool](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-advisor-tool.md#model-compatibility) executors, they accept only Claude Fable 5.2 or Claude Mythos 5.2 as the advisor, and any other advisor returns a 400 error.
 - Thinking blocks from both models [work only in the account that produced them](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md#account-bound-thinking) or in an account linked to it. Both models require [30-day data retention](../04-API-Reference/Other/manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements) and aren’t available under zero data retention unless expressly authorized by Anthropic.
 - [Dreams](../04-API-Reference/Other/managed-agents-dreams.md) (research preview) now supports Claude Fable 5.2. See [Supported models](../04-API-Reference/Other/managed-agents-dreams.md#feature-availability).
@@ -19342,9 +19342,9 @@ For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/a
 - [Inference hooks](../04-API-Reference/Other/manage-claude-inference-hooks.md) are out of beta for Claude Enterprise organizations.
 - We’ve launched [user profiles](../04-API-Reference/Other/manage-claude-user-profiles.md), so you can tell Anthropic which of your end customers each API request is for. If you operate a platform or gateway, or resell API access, a safety enforcement action can then apply to one end customer instead of your whole organization. The SDK and the `ant` CLI support the new [`/v1/user_profiles` endpoints](../04-API-Reference/Endpoints/user-profiles.md).
 - We’ve added [organization webhooks](../04-API-Reference/Other/manage-claude-organization-webhooks.md) to the [Admin API](../04-API-Reference/Other/manage-claude-admin-api.md), in beta with the `webhooks-2026-10-07` beta header. Its [`/v1/organizations/webhooks` endpoints](../04-API-Reference/Admin/beta-organization-webhooks.md) register webhook endpoints for two event types: one for when Anthropic restricts or bans one of your organization’s user profiles, and one for when the restriction or ban ends. To request access, contact your Anthropic account team.
-- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/settings-workspaces.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
-- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/settings-workspaces.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
-- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/settings-workspaces.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- Organization admins can now turn off web fetch for their organization on the [**Capabilities**](../04-API-Reference/Other/platform-claude-com-settings-users.md) page of the Claude Console. With web fetch off, a Messages API request that includes the web fetch tool fails with a 400 error. In a Claude Managed Agents session, `web_fetch` calls return an error result to the agent instead. With web fetch on, admins can also set allowed or blocked domains for web fetch on the same page. See [How to use web fetch](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-web-fetch-tool.md#how-to-use-web-fetch) and [Domain filtering](../04-API-Reference/Agents-Tools/agents-and-tools-tool-use-server-tools.md#domain-filtering).
+- In Claude Managed Agents, the [`web_fetch` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) now follows your organization’s web fetch domain restrictions set on the [**Capabilities**](../04-API-Reference/Other/platform-claude-com-settings-users.md) page of the Claude Console. A URL, including one reached by a redirect, must pass both the organization’s list and the `allowed_domains` or `blocked_domains` list on the agent’s `web_fetch` tool. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
+- In Claude Managed Agents, sessions follow your organization’s web search settings on the [**Capabilities**](../04-API-Reference/Other/platform-claude-com-settings-users.md) page of the Claude Console: the **Allow web search** setting since October 6, and its web search domain restrictions since October 14. The agent receives only the search results that both the organization’s domain restrictions and the `allowed_domains` or `blocked_domains` list on the agent’s [`web_search` tool](../04-API-Reference/Other/managed-agents-tools.md#available-tools) allow. See [Restrict web search and web fetch domains](../04-API-Reference/Other/managed-agents-tools-web-restrictions.md).
 
 ### October 15, 2026
 
@@ -30196,7 +30196,7 @@ Use a separate workspace for each group. All three can be in the same organizati
 
 To create your workspaces in the Claude Console:
 
-1.  Go to the **[Workspaces page](../04-API-Reference/Other/settings-workspaces.md)**.
+1.  Go to the **[Workspaces page](../04-API-Reference/Other/platform-claude-com-settings-users.md)**.
 
 2.  Click "Create workspace."
 
@@ -30346,9 +30346,9 @@ After the switch, the model picker stays on the fallback model for the rest of t
 
 ## If the fallback request is also blocked
 
-Opus has its own safety systems. To learn about fallbacks in Claude Opus models, see **[Why Claude switched models in your conversation with Opus models](why-claude-switched-models-in-your-conversation-with-opus-models-claude-help-center.md)**.
+Opus has its own safety systems. To learn about fallbacks in Claude Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**.
 
-If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
+If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md)**.
 
 ## Manage automatic model switching
 
@@ -30411,14 +30411,14 @@ Automatic model switching works the same way everywhere you can use Claude Fable
 
 For more information about Fable models, refer to this page: **[Claude Fable](../15-Claude-AI-Features/claude-fable.md)**.
 
-Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus models](why-claude-switched-models-in-your-conversation-with-opus-models-claude-help-center.md)**. For more information about safeguards on Sonnet models, see **[Why Claude switched models in your conversation with Sonnet models](../15-Claude-AI-Features/why-claude-switched-models-in-your-conversation-with-sonnet-models-claude-help-center.md)**.
+Our safeguards are built to match the capabilities of a model. For how safeguards work on Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**. For more information about safeguards on Sonnet models, see **[Why Claude switched models in your conversation with Sonnet models](https://support.claude.com/en/articles/17161993)**.
 
 ---
 
 ## Why Claude switched models in your conversation with Opus models | Claude Help Center
 
-Source: https://support.claude.com/en/articles/16049681
-Path: 20-Models/why-claude-switched-models-in-your-conversation-with-opus-models-claude-help-center.md
+Source: https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models
+Path: 20-Models/why-claude-switched-models-in-your-conversation-with-opus-models.md
 
 # Why Claude switched models in your conversation with Opus models
 

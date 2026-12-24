@@ -2,8 +2,8 @@
 title: "Get a pull request ready with /ship and /steward - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/ship-command"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-19T06:26:37Z"
-last_modified: "Sat, 19 Dec 2026 04:41:00 GMT"
+fetched_at: "2026-12-24T06:24:00Z"
+last_modified: "Thu, 24 Dec 2026 06:21:17 GMT"
 tags: ["claude-code"]
 ---
 

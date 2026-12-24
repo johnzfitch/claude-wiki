@@ -2,13 +2,11 @@
 title: "What is the Team plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9266767-what-is-the-team-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:26:29Z"
+fetched_at: "2026-12-24T06:24:42Z"
 tags: ["billing"]
 ---
 
 # What is the Team plan?
-
-Updated today
 
 
 The Team plan is a paid plan for our Claude chat experience built for ambitious teams. It is currently available in certain **[supported locations](../15-Claude-AI-Features/where-can-i-access-claude.md)**.
@@ -21,7 +19,7 @@ Users with Standard seats on the Team plan can access the following:
 
 - **Option to purchase usage credits:** Prepay for usage credits, allowing team members to continue working after reaching limits.
 
-  - Read more here: **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**
+  - Read more here: **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**
 
 - **Admin tools and billing management:** Manage access and billing in a centralized place.
 
@@ -71,7 +69,7 @@ In addition to all features of Standard seats listed above, Premium seats offer 
 
 Organizations can mix and match seat types, assigning Premium seats to power users who need more usage while keeping other team members on Standard seats.
 
-Refer to this article for more information about Premium seats: **[Purchase and manage seats on Team plans](https://support.claude.com/en/articles/12004354)**.
+Refer to this article for more information about Premium seats: **[Purchase and manage seats on Team plans](purchase-and-manage-seats-on-team-plans-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 
@@ -126,4 +124,4 @@ If your team reaches a shared limit, you'll continue on usage credits if they're
 
 ### How do I increase my Team plan usage limits?
 
-Your Team plan organization can enable usage credits to allow team members on all seat types to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](12005970.md)**.
+Your Team plan organization can enable usage credits to allow team members on all seat types to continue working with Claude, Cowork, and Claude Code after reaching their included usage limits. For more information, see **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-)**.

@@ -2,7 +2,7 @@
 title: "September 24, 2026"
 source_url: "https://www-cdn.anthropic.com/3818cf6119b88f9714d995f6549fa8aac0bd5ab5/Project-Swap.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:26:35Z"
+fetched_at: "2026-12-24T06:24:48Z"
 tags: ["news-research"]
 ---
 

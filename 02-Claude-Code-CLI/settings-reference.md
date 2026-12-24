@@ -2,8 +2,8 @@
 title: "All settings - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/settings-reference"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-23T06:26:05Z"
-last_modified: "Wed, 23 Dec 2026 06:09:33 GMT"
+fetched_at: "2026-12-24T06:23:59Z"
+last_modified: "Thu, 24 Dec 2026 06:11:43 GMT"
 tags: ["agents", "authentication", "claude-code", "desktop", "enterprise", "git", "hooks", "mcp"]
 ---
 

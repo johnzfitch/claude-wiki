@@ -2,13 +2,11 @@
 title: "Cancel your Pro, Max, or Ultra subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:27:10Z"
+fetched_at: "2026-12-24T06:24:30Z"
 tags: ["billing", "desktop"]
 ---
 
 # Cancel your Pro, Max, or Ultra subscription
-
-Updated today
 
 
 You may cancel your Pro, Max, or Ultra plan subscription at any time by following the cancellation instructions for the platform you signed up on. Your cancellation will take effect at the end of your current billing period and you can continue using your paid plan until then. If you cancel a gifted plan, you keep it until the gift's end date, and then your account moves to the Free plan. If you resubscribe before then, the gift still ends on that date, but the paid plan you had before it won't restart.

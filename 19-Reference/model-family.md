@@ -1,8 +1,8 @@
 ---
 title: "Model family"
-source_url: "https://www-cdn.anthropic.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6/model_pricing_nov2023.pdf"
+source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:27:19Z"
+fetched_at: "2026-12-24T06:24:57Z"
 tags: ["news-research"]
 ---
 

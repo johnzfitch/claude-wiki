@@ -2,7 +2,7 @@
 title: "OneLogin SSO setup | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13917899-onelogin-sso-setup"
 category: "21-Account-Support"
-fetched_at: "2026-12-21T06:27:24Z"
+fetched_at: "2026-12-24T06:23:55Z"
 tags: ["account"]
 ---
 

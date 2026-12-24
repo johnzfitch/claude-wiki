@@ -55,7 +55,7 @@ To set up [PR Steward](pr-steward.md), turn it on for your Claude organization a
 Check that your organization [qualifies for PR Steward](pr-steward.md#availability). In your Claude organization, which you manage at [claude.ai](https://claude.ai/admin-settings), you need:
 
 - An [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](claude-ship.md#delegate-claude-ship-administration)
-- [Usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), which pay for PR Steward’s work
+- [Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), which pay for PR Steward’s work
 - The GitHub connector, turned on at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). With it on, people in your organization can [connect their GitHub accounts](web-quickstart.md#connect-github) to Claude
 
 If you have only the Claude Ship Admin permission, ask an Owner to add usage credits and turn on the GitHub connector before you start. During setup, ask that Owner to set the [monthly spend limit](#set-pr-steward%E2%80%99s-spend-limits) and to choose a [build environment](#set-up-pr-steward%E2%80%99s-build-environment) if PR Steward needs one. On GitHub, you need this access, or someone who has it:

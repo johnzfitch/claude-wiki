@@ -2,7 +2,7 @@
 title: "Our approach to rate limits for the Claude API | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8243635-our-approach-to-rate-limits-for-the-claude-api"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:10Z"
+fetched_at: "2026-12-24T06:24:39Z"
 tags: ["api", "claude-ai"]
 ---
 

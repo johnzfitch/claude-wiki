@@ -2,17 +2,16 @@
 title: "Sandbox files and time limit in self-hosted Claude Managed Agents - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:43Z"
-tags: ["agents", "api"]
+fetched_at: "2026-12-24T06:24:01Z"
+tags: ["agents", "api", "docker"]
 ---
+
+2.  [Managed Agents](managed-agents-overview.md)
+3.  [Self-hosted Managed Agents](managed-agents-self-hosted.md)
 
 # Sandbox files and time limit in self-hosted Claude Managed Agents
 
 Move files in and out of a session, see how long they last, and prepare for the 1-hour limit on a sandbox.
-
-Copy page
-
-
 
 
 
@@ -36,9 +35,9 @@ On Kubernetes and Docker Compose, you can also [use the Files API](managed-agent
 
 On Kubernetes and Docker Compose, each session has its own `/workspace` volume. A sandbox stops when its session is idle, and the next sandbox finds the same files.
 
-Docker Compose
+Docker ComposeDocker Compose
 
-Kubernetes
+KubernetesKubernetes
 
 Docker Compose
 
@@ -48,8 +47,10 @@ The stack removes a volume, with every file in it, in these cases:
 |--------------------------------------------|----------------------------|
 | Archived                                   | Within about 1 hour        |
 | Deleted                                    | Within about 2 hours       |
-| Idle                                       | 7 days after its last turn |
+| Idle with no tool call waiting             | 7 days after its last turn |
 | Ended by a failure, even if you archive it | 7 days after its last turn |
+
+A session that’s [waiting for your client or a worker](managed-agents-self-hosted-call-the-api.md#send-a-message-and-read-the-reply) to answer a tool call keeps its volume for as long as it waits.
 
 A session that continues without its volume gets new clones of its repositories and none of its other files.
 
@@ -61,6 +62,16 @@ Two variables in `.env` control idle time:
 Kubernetes
 
 A volume stays until its session ends or passes an idle limit that you set. To remove one or set that limit, follow [Free a session’s volume](managed-agents-self-hosted-kubernetes.md#free-a-sessions-volume).
+
+Deleting a session loses any [changes to memory stores](managed-agents-self-hosted-sandboxes-memory.md#how-the-worker-handles-memory) that its sandbox hasn’t saved. [Archiving the session first](managed-agents-self-hosted-troubleshooting.md#archive-before-deleting) gives the sandbox time to save them.
+
+## Disk space on Docker Compose
+
+Session volumes share the database’s disk and have no size limit, so they can fill it and stop the database. Watch that disk and [free space when it runs low](managed-agents-self-hosted-troubleshooting.md#low-disk-space). The `docker system df -v` command shows each volume’s size.
+
+
+
+Never run `docker volume prune --all` on the Docker host. It deletes the files of live sessions that are between turns.
 
 ## The 1-hour limit
 
@@ -77,3 +88,5 @@ The new sandbox usually starts within about 2 minutes on Docker Compose and 6 mi
 | The interrupted tool call | Runs again from the start, or returns an error if your client approved it |
 
 In a long turn, have the agent upload or push its work as it goes. Avoid commands that cause harm if they run twice.
+
+[PreviousDifferences from hosted](managed-agents-self-hosted-differences.md)[NextUpgrade](managed-agents-self-hosted-upgrade.md)

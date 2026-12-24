@@ -64,7 +64,7 @@ Although Claude Fable 5 is still available, you should consider migrating to Cla
 
 ## Fable versus Mythos
 
-[Claude Mythos 5](models-mythos-5-overview.md) is offered separately for defensive cybersecurity workflows and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It shares Claude Fable 5’s specifications and pricing.
+[Claude Mythos 5](models-mythos-5-overview.md) is offered separately for defensive cybersecurity workflows and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It shares Claude Fable 5’s specifications and pricing.
 
 ## How it compares to the current lineup
 

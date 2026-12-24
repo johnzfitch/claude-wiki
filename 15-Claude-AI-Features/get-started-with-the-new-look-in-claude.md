@@ -2,7 +2,7 @@
 title: "Get started with the new look in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:22Z"
+fetched_at: "2026-12-24T06:24:37Z"
 tags: ["claude-ai"]
 ---
 
@@ -43,7 +43,7 @@ Use this table to find features that moved:
 
 [TABLE]
 
-Learn more about **[using artifacts](what-are-artifacts-and-how-do-i-use-them-claude-help-center.md)**, **[sharing chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats)**, and **[deleting conversations](https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation)**.
+Learn more about **[using artifacts](what-are-artifacts-and-how-do-i-use-them.md)**, **[sharing chats](https://support.claude.com/en/articles/10593882-share-and-unshare-chats)**, and **[deleting conversations](https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation)**.
 
 ## On iPhone and iPad
 

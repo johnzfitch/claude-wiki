@@ -2,7 +2,7 @@
 title: "Cancel your organization's Team plan subscription | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267323-cancel-your-organization-s-team-plan-subscription"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-23T06:27:13Z"
+fetched_at: "2026-12-24T06:24:31Z"
 tags: ["billing"]
 ---
 

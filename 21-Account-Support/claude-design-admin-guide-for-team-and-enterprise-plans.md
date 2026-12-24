@@ -2,13 +2,11 @@
 title: "Claude Design admin guide for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:26:55Z"
+fetched_at: "2026-12-24T06:23:57Z"
 tags: ["account", "enterprise"]
 ---
 
 # Claude Design admin guide for Team and Enterprise plans
-
-Updated today
 
 
 Claude Design lets your team create on-brand designs, prototypes, and interactive microsites through conversation with Claude. Presentations now have their own tool, Claude Slides.
@@ -65,7 +63,7 @@ For best results, we recommend pulling in designers across both brand and produc
 
 2.  Gather brand assets, such as codebases, slide decks, or other design references.
 
-3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)**.
+3.  Create the design system from a chat or from Claude Code. See **[Set up your design system in Claude Design](set-up-your-design-system-in-claude-design.md)**.
 
 4.  Validate that Claude generates designs consistent with your brand.
 

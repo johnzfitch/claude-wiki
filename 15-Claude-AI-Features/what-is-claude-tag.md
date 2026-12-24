@@ -2,7 +2,7 @@
 title: "What is Claude Tag? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15594475-what-is-claude-tag"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:00Z"
+fetched_at: "2026-12-24T06:24:00Z"
 tags: ["claude-ai"]
 ---
 

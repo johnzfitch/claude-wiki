@@ -2,19 +2,18 @@
 title: "Prompting Claude Sonnet 5.5 - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5"
 category: "10-Prompting-Guides"
-fetched_at: "2026-12-17T06:19:47Z"
+fetched_at: "2026-12-24T06:24:01Z"
 tags: ["prompting"]
 ---
+
+2.  [Claude models](../20-Models/about-claude-models-overview.md)
+3.  [Claude Sonnet 5.5](../20-Models/models-sonnet-5-5-overview.md)
 
 # Prompting Claude Sonnet 5.5
 
 Prompting patterns specific to Claude Sonnet 5.5: effort, initiative and scope, running without up-front thinking, JSON output, progress updates, tool use, mid-turn messages, coding verification, tool calls, visual inputs, and refusals.
 
-Copy page
-
-
-
-This guide covers the prompting patterns specific to Claude Sonnet 5.5. For the model’s API changes, see [What’s new in Claude Sonnet 5.5](../20-Models/models-sonnet-5-5-whats-new-sonnet-5-5.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
+This guide covers the prompting patterns specific to Claude Sonnet 5.5. For the model’s specifications, see [Claude Sonnet 5.5](../20-Models/models-sonnet-5-5-overview.md). For techniques that apply across all current Claude models, see [Prompting best practices](build-with-claude-prompt-engineering-claude-prompting-best-practices.md).
 
 Existing Claude Sonnet 5 prompts should perform well without changes, and the patterns in [Prompting Claude Sonnet 5](build-with-claude-prompt-engineering-prompting-claude-sonnet-5.md) remain a reasonable starting point. For the hardest long-horizon work, an Opus model is the better choice. Start with the section that matches what you observe:
 
@@ -29,10 +28,6 @@ Existing Claude Sonnet 5 prompts should perform well without changes, and the pa
 - The model calls a tool with the wrong letter case or passes a parameter under a slightly different name: [Tolerant tool-call handling](#tolerant-tool-call-handling)
 - Answers about dense charts or technical drawings miss detail: [Tools for complex visual inputs](#tools-for-complex-visual-inputs)
 - Requests return `stop_reason: "refusal"`: [Safeguard refusals](#safeguard-refusals)
-
-
-
-For the five breaking API changes when migrating from Claude Sonnet 5, see the [Claude Sonnet 5.5 migration guide](../20-Models/models-sonnet-5-5-migration-guide.md#migrating-from-claude-sonnet-5).
 
 ## Calibrate effort
 
@@ -122,11 +117,24 @@ If you can’t use structured outputs, ask for JSON in the prompt instead. The m
 
 ## User-facing progress updates
 
-Between tool calls, Claude Sonnet 5.5 writes user-facing notes about what it just found and what it’s doing next. Notes longer than a sentence or two come back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking.md#progress-updates). Shorter remarks stay `text`. At the default `thinking.display`, a progress-update block’s text is empty, so a client that renders only `text` blocks can look silent during a long agentic turn. This matters most in chat interfaces and other products where the user follows the model’s work in real time.
+Between tool calls, Claude Sonnet 5.5 writes user-facing notes about what it just found and what it’s doing next. Notes longer than a sentence or two come back as [progress-update `thinking` blocks](../04-API-Reference/Guides/build-with-claude-thinking-progress-updates.md). Shorter remarks stay `text`. At the default `thinking.display`, a progress-update block’s text is empty, so a client that renders only `text` blocks can look silent during a long agentic turn. This matters most in chat interfaces and other products where the user follows the model’s work in real time.
 
-To show these notes, set `display: "updates"` (beta, `thinking-display-updates-2026-08-18` header). With `between_tools`, the notes come back with their summary text, so no `display` field is needed. `between_tools` takes no other field: `display`, `budget_tokens`, or `block_binding` sent with it returns a 400 error. The migration guide’s section on [text between tool calls](../20-Models/models-sonnet-5-5-migration-guide.md#text-between-tool-calls) shows how to render the notes. Sometimes the model needs to show the user exact text partway through a long turn, such as a code snippet or a question it needs answered. For that case, give it a simple tool for sending the user a message. Tell the model to use that tool only for such content. Declare the tool in the first request of the session, so the `tools` list doesn’t change later.
+### Show the model’s notes
 
-Next, remove older instructions such as “hold all findings for the final response.” If you then want updates at predictable points, for example a line on what the model is about to do before its first tool call and a short recap at the end, say so in the system prompt. The model follows instructions like this. Updates at set points help most in human-in-the-loop work.
+To show users a summary of each note, render each `thinking` block that has text. How you get that text depends on the thinking type:
+
+- **Adaptive thinking:** Set `display` to `"updates"` and send the `thinking-display-updates-2026-08-18` beta in the [`anthropic-beta` header](../04-API-Reference/Endpoints/beta-headers.md).
+- **[No up-front thinking](#running-without-up-front-thinking) (`between_tools`):** The blocks already hold their summaries. Don’t send `display`, because any `thinking` field besides `type` returns a 400 error with `between_tools`.
+
+### Send exact text through a tool
+
+Sometimes the model needs to show the user exact text partway through a long turn, such as a code snippet or a question it needs answered. For that case, give it a tool for sending the user a message. Tell the model to use that tool only for such content. Declare the tool in the first request of the session, so the `tools` list doesn’t change later.
+
+### Ask for updates at set points
+
+Remove any instruction that holds updates back, such as “hold all findings for the final response.” Then, if you want updates at set points, say so in the system prompt. For example, ask for a line on what the model is about to do before its first tool call and a short recap at the end. The model follows instructions like this, and the updates help most in human-in-the-loop work.
+
+### Remind the model during long silences
 
 If long tool-calling turns still go quiet for longer than you want, your harness can prompt an update. Have it count consecutive tool-calling steps that send the user no text or progress update. After several in a row, for example five, append a one-turn reminder after the latest tool results. Send it as a [turn-scoped system message](../04-API-Reference/Guides/build-with-claude-mid-conversation-system-messages.md#turn-scoped-system-messages) (in beta), with text such as the following:
 
@@ -136,7 +144,10 @@ The user hasn't heard from you in a while: say in a few words what you're doing,
 
 
 
-If the turn stays quiet, stop sending reminders after the second or third. Frequent harness text after tool results can lead the model to treat that text as a possible prompt injection, as [Mid-turn user messages](#mid-turn-user-messages-and-task-budgets) explains. Leave each reminder in `messages` on later requests. Because the reminder is appended rather than inserted and later deleted, the prompt cache and [preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md) stay intact. At `high` effort, with a tool for sending the user a message available, the reminder leads the model to update the user more often and shortens its longest silent stretches, with no measurable change in task quality.
+At `high` effort, when the model has a tool for messaging the user, this reminder brings more frequent updates and shortens the longest silences, with no measurable change in task quality. When you send reminders, follow these rules:
+
+- **Stop after two or three if the turn stays quiet.** The model can treat frequent harness text after tool results as a [possible prompt injection](#mid-turn-user-messages-and-task-budgets).
+- **Leave each reminder in the conversation history on later requests.** This keeps the prompt cache and [preserved thinking](../04-API-Reference/Guides/build-with-claude-preserved-thinking.md) intact.
 
 ## Tool use in chat and knowledge work
 
@@ -188,16 +199,16 @@ For dense charts and technical drawings, give Claude Sonnet 5.5 a way to crop, z
 
 ## Safeguard refusals
 
-Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline arrives as a normal response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#refusal-response):
+Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline arrives as a normal response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md):
 
 - `cyber`: the request could enable cyber harm, such as malware or exploit development. Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity work isn’t allowed.
 - `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected.
-- `frontier_llm`: the request could help with the development of competing AI models.
+- `frontier_llm`: the request might involve work that could speed up frontier AI development.
 - `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 - `general_harms`: the request falls under another usage-policy area. Benign work can also trigger this category.
 
-If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). If the `bio` classifier blocks your organization’s life sciences work, you can apply to the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md).
+If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). If the `bio` classifier blocks your organization’s life sciences work on the Claude API, you can apply to the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md).
 
-If you turn on [server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#server-side-fallback) (in beta), it retries `cyber` and `frontier_llm` declines on Claude Sonnet 5. It doesn’t retry `bio`, `reasoning_extraction`, or `general_harms` declines. See [Refusals, fallback, and billing](../20-Models/models-sonnet-5-5-whats-new-sonnet-5-5.md#refusals-fallback-and-billing).
+[Server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) (in beta) can retry a declined request on another model. With `fallbacks: "default"`, the API retries `cyber` and `frontier_llm` declines on Claude Sonnet 5. It doesn’t retry `bio`, `reasoning_extraction`, or `general_harms` declines. For what a declined request costs, see [Refusals and fallback pricing](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-pricing.md).
 
-If your prompts ask the model to include its reasoning in the response, remove those instructions, because they invite `reasoning_extraction` declines. With adaptive thinking, read the reasoning from [summarized thinking](../04-API-Reference/Guides/build-with-claude-thinking.md#summarized-thinking) blocks instead (`display: "summarized"`). You can still ask for a short explanation of the answer or a summary of the actions taken; see [Keep reasoning in thinking blocks](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback.md#keep-reasoning-in-thinking-blocks).
+If your prompts ask the model to include its reasoning in the response, remove those instructions, because they invite `reasoning_extraction` declines. With adaptive thinking, read the reasoning from [summarized thinking](../04-API-Reference/Guides/build-with-claude-thinking-reference-blocks.md#summaries) blocks instead (`display: "summarized"`). You can still ask for a short explanation of the answer or a summary of the actions taken; see [Reasoning extraction](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-reference-categories.md#reasoning-extraction).

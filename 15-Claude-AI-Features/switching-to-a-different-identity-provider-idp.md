@@ -2,13 +2,11 @@
 title: "Switch to a different Identity Provider (IdP) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:54Z"
+fetched_at: "2026-12-24T06:24:14Z"
 tags: ["claude-ai"]
 ---
 
 # Switch to a different Identity Provider (IdP)
-
-Updated today
 
 
 If your parent organization is enrolled in Centralized Management, parent Owners and Admins manage identity providers, SSO certificates, and verified domains at **admin.claude.com** instead. Learn more about **[getting started with Centralized Management](https://support.claude.com/en/articles/18232924)**.
@@ -35,7 +33,7 @@ This guide walks you through the process of migrating your Claude or Console org
 
 1.  **Disable SCIM pushes from your current IdP** (if applicable): Stop Create/Update events on your current IdP's side to prevent any sync signals from being sent during the migration.
 
-    1.  For more information about SCIM, see **[Setting up JIT or SCIM provisioning](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)**.
+    1.  For more information about SCIM, see **[Setting up JIT or SCIM provisioning](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md)**.
 
 2.  **Switch provisioning mode to "Invite only"** (if applicable): Wait approximately one hour after disabling SCIM pushes, then navigate to the "Organization and access" page on **all** connected Claude organizations (claude.ai/admin-settings/organization) and the "Security" page on **all** connected Console organizations (platform.claude.com/settings/security). Under **User provisioning**, set the provisioning mode to "Invite only."
 
@@ -45,10 +43,10 @@ This guide walks you through the process of migrating your Claude or Console org
 
 4.  **Delete the SSO connection**: Turn off **Require SSO for Claude** and **Require SSO for Console** if they're on. Otherwise, people can be blocked from signing in until the change takes effect. Then click "Manage SSO," select "Delete connection" under **Danger zone**, and type DELETE CONNECTION to confirm.
 
-    1.  **Important:** This can't be undone. It will sign out everyone with an email address on your verified domains. They will be able to **[sign in via email link](https://support.claude.com/en/articles/13189465-logging-in-to-your-claude-account#h_869b162f56)** until you turn Require SSO back on.
+    1.  **Important:** This can't be undone. It will sign out everyone with an email address on your verified domains. They will be able to **[sign in via email link](../21-Account-Support/logging-in-to-your-claude-account.md#h_869b162f56)** until you turn Require SSO back on.
 
 5.  **Verify the deletion**: Refresh the page and confirm that the button state has changed from "Manage SSO" to "Setup SSO."
 
-6.  **Set up your new IdP for SSO and provisioning**: Follow the **[SSO setup steps](../21-Account-Support/setting-up-single-sign-on-sso.md)** and **[configure JIT or SCIM](https://support.claude.com/en/articles/13133195-setting-up-jit-or-scim-provisioning)** with group mappings enabled (if needed) to ensure all users are assigned in the new IdP with the correct groups for all your connected Claude and/or Console organizations. If applicable, after setup you can click "Manage SCIM" to verify which users have synced to the directory and confirm they're associated with the correct groups. If you required SSO before the switch, turn it back on after you test the new connection. It stays off until you do.
+6.  **Set up your new IdP for SSO and provisioning**: Follow the **[SSO setup steps](../21-Account-Support/setting-up-single-sign-on-sso.md)** and **[configure JIT or SCIM](../13-Enterprise-Admin/setting-up-jit-or-scim-provisioning.md)** with group mappings enabled (if needed) to ensure all users are assigned in the new IdP with the correct groups for all your connected Claude and/or Console organizations. If applicable, after setup you can click "Manage SCIM" to verify which users have synced to the directory and confirm they're associated with the correct groups. If you required SSO before the switch, turn it back on after you test the new connection. It stays off until you do.
 
 7.  **Re-enable provisioning** (if applicable): Select "Approve automatically (JIT)" or "Sync with SCIM" to switch the provisioning mode and click "Save Changes" to apply.

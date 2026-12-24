@@ -27,7 +27,7 @@ Four changes from Claude Fable 5.1 can break your code:
 | Model | Claude API ID | Description | Availability |
 |:---|:---|:---|:---|
 | Claude Fable 5.2 | `claude-fable-5-2` | For demanding reasoning and long-horizon agentic work | All customers on the Claude API (for other platforms, see [Availability](#availability)) |
-| Claude Mythos 5.2 | `claude-mythos-5-2` | Same capabilities as Claude Fable 5.2 | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
+| Claude Mythos 5.2 | `claude-mythos-5-2` | Same capabilities as Claude Fable 5.2 | Organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md) |
 
 Claude Fable 5.2 and Claude Mythos 5.2 share these specs:
 
@@ -147,7 +147,7 @@ Claude Fable 5.2 is available on:
 - **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), as `claude-fable-5-2`, and [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), as `claude-fable-5-2`
 - **Microsoft Foundry:** [Claude in Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md), as `claude-fable-5-2`, on Anthropic infrastructure (see [Hosting options](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md#hosting-options))
 
-Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It’s available on:
+Claude Mythos 5.2 is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It’s available on:
 
 - **Claude API:** as `claude-mythos-5-2`
 - **Amazon Bedrock:** `global.anthropic.claude-mythos-5-2` or `us.anthropic.claude-mythos-5-2`, on the [`bedrock-runtime` endpoint](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md#api-model-ids) only

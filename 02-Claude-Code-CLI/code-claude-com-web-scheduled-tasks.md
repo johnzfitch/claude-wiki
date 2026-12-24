@@ -1,9 +1,9 @@
 ---
 title: "Automate work with scheduled tasks - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/web-scheduled-tasks"
+source_url: "https://code.claude.com/docs/en/routines"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-23T06:26:12Z"
-last_modified: "Wed, 23 Dec 2026 06:19:06 GMT"
+fetched_at: "2026-12-24T06:23:58Z"
+last_modified: "Thu, 24 Dec 2026 06:09:05 GMT"
 tags: ["claude-code"]
 ---
 
@@ -398,10 +398,10 @@ When you create a scheduled task, all of your currently connected connectors are
 
 For a task that runs in your organization’s self-hosted environment, see [Permissions and tool approval](../13-Enterprise-Admin/self-hosted-environments-configuration.md#permissions-and-tool-approval).
 
-When a run starts a new session on Anthropic’s cloud, that session begins in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) unless auto mode is unavailable. In auto mode, a classifier model allows or blocks actions that would otherwise wait for your approval. A run still stops and waits for an answer in cases such as these:
+When a run starts a new session on Anthropic’s cloud, that session begins in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) unless auto mode is unavailable. In auto mode, a classifier model allows or blocks actions that would otherwise wait for your approval. A run can still stop and wait for you to answer a permission prompt, for example:
 
 - **Actions that prompt even in auto mode**: for example, an action that matches an [ask rule](permissions.md#manage-permissions). See [How auto mode evaluates actions](permission-modes.md#how-auto-mode-evaluates-actions)
-- **Repeated blocks**: once blocks reach auto mode’s [repeated-block thresholds](permission-modes.md#repeated-block-thresholds), a permission prompt appears in the run’s session and waits until someone answers it
+- **Repeated blocks**: once blocks reach auto mode’s [repeated-block thresholds](permission-modes.md#repeated-block-thresholds), a permission prompt can appear in the run’s session
 
 If auto mode is unavailable, such as when your organization turned it off or the task’s model doesn’t support it, the run keeps the permission mode it launched in. To answer a waiting prompt, open the run from the task’s [detail page](#view-and-interact-with-runs).
 

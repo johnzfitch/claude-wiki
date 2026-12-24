@@ -2,7 +2,7 @@
 title: "Create a Claude profile and choose a username | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18519800-create-a-claude-profile-and-choose-a-username"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:07Z"
+fetched_at: "2026-12-24T06:24:06Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,13 +2,11 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:27:04Z"
+fetched_at: "2026-12-24T06:24:04Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 
 # Get started with Claude Duet
-
-Updated today
 
 
 **[Claude Duet](product-claude-duet.md)** is an app where you message Claude the way you'd message a person, and Claude can start work before you ask. Type or say what you need, and it gets to work in your connected apps. It lets you know when it needs something from you, and it's designed to ask before important actions, like sending an email or making a payment. This article explains what Claude Duet does, who can get access, how to get the app, and what it can't do yet.
@@ -69,7 +67,7 @@ The **Tasks** tab is a to-do list you share with Claude Duet. Your active tasks,
 
 ## Get the app
 
-1.  Go to the **[Claude Duet product page](product-claude-duet.md)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](install-and-use-claude-duet-for-mac-claude-help-center.md)**.
+1.  Go to the **[Claude Duet product page](product-claude-duet.md)** and get the app for iPhone, Android, or Mac. You can also use Claude Duet on the web at **[claude.ai/duet](https://claude.ai/duet)**. On a Mac, see **[Install and use Claude Duet for Mac](https://support.claude.com/en/articles/18942477)**.
 
 2.  Sign in with your Claude account.
 
@@ -97,7 +95,7 @@ Claude Duet works with the apps you've connected in Claude, such as Gmail, Googl
 
 You start every connection yourself, and you can disconnect any app at any time. Disconnecting an app stops Claude Duet from accessing it from that point on, but information it already read can stay in your chats, tasks, and memory. You can reset what Claude remembers.
 
-Learn more about **[using connectors](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**.
+Learn more about **[using connectors](https://support.claude.com/en/articles/11176164)**.
 
 ------------------------------------------------------------------------
 
@@ -107,7 +105,7 @@ Claude Duet also works with a few partner services:
 
 - **Stripe:** Check your Stripe account for unpaid invoices and draft reminder emails for you to approve. This uses the **[Stripe connector](https://claude.com/marketplace/connectors/stripe)**, which is separate from Link.
 
-- **Link:** Pay for purchases you approve with Link, Stripe's digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
+- **Link:** Pay for purchases you approve with Link, Stripe's digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](how-to-use-link-by-stripe-with-claude-duet-claude-help-center.md)**.
 
 - **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify's wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
 
@@ -119,7 +117,7 @@ Claude Duet is designed to ask before each purchase, and each purchase uses a on
 
 Claude Duet can search your past chats to pick up context from earlier work, so you don't have to repeat yourself. It searches your Claude Duet chats and your chats in Claude. When you delete a chat, it's removed from search.
 
-This uses the same **[Search and reference chats](use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
+This uses the same **[Search and reference chats](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_a11816bb20)** setting as Claude. To stop Claude Duet from searching your past chats, turn off **Search and reference chats** in **Settings \> Your Claude** (or **Settings \> Memory** in the older Settings layout).
 
 ------------------------------------------------------------------------
 
@@ -195,7 +193,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 - To use less, turn off the morning brief or check-ins, ask Claude Duet to stop a routine you no longer need, or pause all proactive background work in settings. You can turn it back on at any time.
 
-- Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
+- Learn more about **[usage limits](../22-Safety-Policy/how-do-usage-and-length-limits-work.md#h_673be3815f)**.
 
 ------------------------------------------------------------------------
 

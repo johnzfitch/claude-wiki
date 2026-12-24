@@ -2,8 +2,7 @@
 title: "S&P - Deterministic Retrieval plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:25:59Z"
-last_modified: "Wed, 23 Dec 2026 06:20:20 GMT"
+fetched_at: "2026-12-24T06:24:16Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -93,15 +92,6 @@ Payment processing and financial infrastructure tools
 
 Add Stripe in Claude (opens in new tab)
 
-### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
-
-Anthropic verified
-
-Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
-
-
-Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
-
 ### [Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks-labs)
 
 Anthropic verified
@@ -128,5 +118,14 @@ PitchBook data, embedded in the way you work.
 
 
 Add PitchBook Premium in Claude (opens in new tab)
+
+### [Equity Research](https://support.claude.com/marketplace/plugins/equity-research)
+
+Anthropic verified
+
+Equity research tools: earnings analysis, initiating coverage reports, and research workflows
+
+
+Add Equity Research in Claude (opens in new tab)
 
 View more

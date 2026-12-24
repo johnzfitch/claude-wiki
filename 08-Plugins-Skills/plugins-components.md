@@ -2,8 +2,8 @@
 title: "Add components to a plugin - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/components"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-18T06:26:51Z"
-last_modified: "Fri, 18 Dec 2026 05:57:24 GMT"
+fetched_at: "2026-12-24T06:23:57Z"
+last_modified: "Thu, 24 Dec 2026 06:22:51 GMT"
 tags: ["claude-code", "plugins"]
 ---
 

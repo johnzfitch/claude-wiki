@@ -54,7 +54,7 @@ Anthropic stores attestations under each of the following data-handling settings
 |----|----|----|
 | [Customer-managed encryption keys](manage-claude-cmek.md) (CMEK) | Stored, not encrypted with your key | Stored, encrypted with your key |
 | [Zero data retention](../../02-Claude-Code-CLI/zero-data-retention.md) (ZDR) for Claude Code | Stored | Stored |
-| [HIPAA-ready Enterprise plan](https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans) | Stored | Usually [cannot be saved](#if-your-organization-cannot-save-comments). Any saved comment is stored. |
+| [HIPAA-ready Enterprise plan](../../17-Billing-Plans/hipaa-ready-enterprise-plans.md) | Stored | Usually [cannot be saved](#if-your-organization-cannot-save-comments). Any saved comment is stored. |
 
 With CMEK, your key might not take effect as soon as you set it up. A comment saved before [your key takes effect](manage-claude-cmek-how-it-works.md#when-your-key-takes-effect) stays under Anthropic’s key.
 

@@ -2,8 +2,8 @@
 title: "How the agent loop works - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/agent-loop"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-18T06:27:07Z"
-last_modified: "Fri, 18 Dec 2026 05:38:45 GMT"
+fetched_at: "2026-12-24T06:23:51Z"
+last_modified: "Thu, 24 Dec 2026 06:13:07 GMT"
 tags: ["agents", "claude-code", "hooks", "sdk"]
 ---
 

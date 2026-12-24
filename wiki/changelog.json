@@ -1,6 +1,759 @@
 {
  "entries": [
   {
+   "date": "2026-12-24",
+   "added": [
+    {
+     "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+     "title": "Tools for building a golden library for all of mathematics \\ Anthropic",
+     "path": "19-Reference/tools-for-a-golden-library.md"
+    }
+   ],
+   "changed": [
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/administering-claude",
+     "title": "Administering Claude - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-administering-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12651818-using-aiera-for-earnings-intelligence-and-market-analysis",
+     "title": "Aiera plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-aiera-for-earnings-intelligence-and-market-analysis.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/aig-case-study",
+     "title": "AIG Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/aig-case-study.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9767949-api-key-best-practices-keeping-your-keys-safe-and-secure",
+     "title": "API key best practices: keep your keys safe and secure | Claude Help Center",
+     "path": "04-API-Reference/Other/api-key-best-practices-keeping-your-keys-safe-and-secure.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans",
+     "title": "Artifacts admin guide for Team and Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console",
+     "title": "Assign a program to workspaces in Claude Console | Claude Help Center",
+     "path": "21-Account-Support/assign-a-program-to-workspaces-in-claude-console.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/audience-strategies",
+     "title": "Audience Strategies Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/audience-strategies.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/routines",
+     "title": "Automate work with scheduled tasks - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/routines",
+     "title": "Automate work with scheduled tasks - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/blank-metal-qa",
+     "title": "Blank Metal Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/blank-metal-qa.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/bristol-myers-squibb",
+     "title": "Bristol Myers Squibb Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/bristol-myers-squibb.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8325617-how-do-i-cancel-my-paid-claude-subscription",
+     "title": "Cancel your Pro, Max, or Ultra subscription | Claude Help Center",
+     "path": "17-Billing-Plans/how-do-i-cancel-my-paid-claude-subscription.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/canva",
+     "title": "Canva Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/customers-canva.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/canva",
+     "title": "Canva Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/customers-canva.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12083917-how-to-change-your-team-plan-from-monthly-to-annual-billing",
+     "title": "Change your Team plan from monthly to annual billing | Claude Help Center",
+     "path": "17-Billing-Plans/how-to-change-your-team-plan-from-monthly-to-annual-billing.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12662597-using-chronograph-for-portfolio-monitoring",
+     "title": "Chronograph plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-chronograph-for-portfolio-monitoring.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/github-actions",
+     "title": "Claude Code GitHub Actions - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/github-actions.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14604406-claude-design-admin-guide-for-team-and-enterprise-plans",
+     "title": "Claude Design admin guide for Team and Enterprise plans | Claude Help Center",
+     "path": "21-Account-Support/claude-design-admin-guide-for-team-and-enterprise-plans.md"
+    },
+    {
+     "url": "https://www.claude.com/pricing/enterprise",
+     "title": "Claude Enterprise | Enterprise AI software and solutions",
+     "path": "17-Billing-Plans/pricing-enterprise.md"
+    },
+    {
+     "url": "https://www.claude.com/solutions/enterprise",
+     "title": "Claude Enterprise | Enterprise AI software and solutions",
+     "path": "18-Industry-UseCases/enterprise.md"
+    },
+    {
+     "url": "https://www.claude.com/solutions/enterprise",
+     "title": "Claude Enterprise | Enterprise AI software and solutions",
+     "path": "18-Industry-UseCases/enterprise.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls",
+     "title": "Claude in Chrome admin controls | Claude Help Center",
+     "path": "13-Enterprise-Admin/claude-in-chrome-admin-controls.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting",
+     "title": "Claude in Chrome troubleshooting | Claude Help Center",
+     "path": "15-Claude-AI-Features/claude-for-chrome-troubleshooting.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8241188-claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or-produced-external-documents-what-s-going-on",
+     "title": "Claude is producing links that don’t work and falsely claiming that it has sent emails or produced external documents. What’s going on? | Claude Help Center",
+     "path": "15-Claude-AI-Features/claude-is-producing-links-that-don-t-work-and-falsely-claiming-that-it-has-sent-emails-or.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16634237-claude-team-plan-for-scientists",
+     "title": "Claude Team plan for scientists | Claude Help Center",
+     "path": "17-Billing-Plans/claude-team-plan-for-scientists.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18466110-compare-cloud-providers",
+     "title": "Compare cloud providers | Claude Help Center",
+     "path": "15-Claude-AI-Features/compare-cloud-providers.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/auto-mode-config",
+     "title": "Configure auto mode - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/auto-mode-config.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13163631-configuring-session-security-settings",
+     "title": "Configure session security settings | Claude Help Center",
+     "path": "22-Safety-Policy/configuring-session-security-settings.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/remote-control",
+     "title": "Continue local sessions from any device with Remote Control - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/remote-control.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/managed-mcp",
+     "title": "Control MCP server access for your organization - Claude Code Docs",
+     "path": "06-MCP-Tools/General/managed-mcp.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/cox-communications-qa",
+     "title": "Cox Communications Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/cox-communications-qa.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9796807-creating-and-managing-workspaces-in-the-claude-console",
+     "title": "Create and manage Workspaces in the Claude Console | Claude Help Center",
+     "path": "13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16764057-create-surveys-for-your-organization",
+     "title": "Create surveys for your organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/create-surveys-for-your-organization.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/attribute-requests",
+     "title": "Create user profiles and attribute requests - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-user-profiles-attribute-requests.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/microsoft-foundry-data-handling",
+     "title": "Data handling on Claude in Microsoft Foundry - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-microsoft-foundry-data-handling.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/deepgram",
+     "title": "Deepgram Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/deepgram.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9028421",
+     "title": "Delete your Claude account | Claude Help Center",
+     "path": "21-Account-Support/delete-your-claude-account-claude-help-center.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+     "title": "Developer API keys - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-api-keys.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/plugins/mods/interface",
+     "title": "Draw in the interface with a mod - Claude Code Docs",
+     "path": "08-Plugins-Skills/plugins-mods-interface.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/dynamic-workflows",
+     "title": "Dynamic workflows for self-hosted Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-dynamic-workflows.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes",
+     "title": "Enterprise Admin API key scopes - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-admin-api-key-scopes.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop",
+     "title": "Enterprise configuration for Claude Desktop | Claude Help Center",
+     "path": "13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/evenup",
+     "title": "EvenUp Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/evenup.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9450526-export-your-claude-data",
+     "title": "Export your Claude data | Claude Help Center",
+     "path": "22-Safety-Policy/export-your-claude-data.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data",
+     "title": "Export your organization's data | Claude Help Center",
+     "path": "13-Enterprise-Admin/how-can-i-export-my-organization-s-data.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12220212-using-factset-for-comprehensive-financial-research",
+     "title": "FactSet AI-Ready Data plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-factset-for-comprehensive-financial-research.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/files",
+     "title": "Files API for self-hosted Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-files.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14793921-find-and-join-a-console-organization",
+     "title": "Find and join a Console organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/find-and-join-a-console-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17454700-get-started-with-claude-data",
+     "title": "Get started with Claude Data | Claude Help Center",
+     "path": "22-Safety-Policy/get-started-with-claude-data.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14604416-get-started-with-claude-design",
+     "title": "Get started with Claude Design | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-claude-design.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16923645-get-started-with-claude-docs",
+     "title": "Get started with Claude Docs | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-claude-docs.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+     "title": "Get started with Claude Duet | Claude Help Center",
+     "path": "15-Claude-AI-Features/get-started-with-claude-duet.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12012173-getting-started-with-claude-for-chrome",
+     "title": "Get started with Claude in Chrome | Claude Help Center",
+     "path": "15-Claude-AI-Features/getting-started-with-claude-for-chrome.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9267247-get-started-with-the-team-plan",
+     "title": "Get started with the Team plan | Claude Help Center",
+     "path": "17-Billing-Plans/get-started-with-the-team-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13296973-hipaa-ready-enterprise-plans",
+     "title": "HIPAA-ready Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/hipaa-ready-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan",
+     "title": "How am I billed for my Enterprise plan? | Claude Help Center",
+     "path": "17-Billing-Plans/how-am-i-billed-for-my-enterprise-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects",
+     "title": "How can I create and manage projects? | Claude Help Center",
+     "path": "22-Safety-Policy/how-can-i-create-and-manage-projects.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+     "title": "How do usage and length limits work? | Claude Help Center",
+     "path": "22-Safety-Policy/how-do-usage-and-length-limits-work.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9267289-how-is-my-team-plan-bill-calculated",
+     "title": "How is my Team plan bill calculated? | Claude Help Center",
+     "path": "17-Billing-Plans/how-is-my-team-plan-bill-calculated.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10185996-how-to-change-your-pro-plan-from-monthly-to-annual-billing",
+     "title": "How to change your Pro plan from monthly to annual billing | Claude Help Center",
+     "path": "17-Billing-Plans/how-to-change-your-pro-plan-from-monthly-to-annual-billing.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12938695-how-to-redeem-a-claude-gift-subscription",
+     "title": "How to redeem a Claude gift subscription | Claude Help Center",
+     "path": "17-Billing-Plans/how-to-redeem-a-claude-gift-subscription.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work",
+     "title": "How user profiles work - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-user-profiles-how-user-profiles-work.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/ig-group",
+     "title": "IG Group Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/ig-group.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/impel",
+     "title": "Impel Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/impel.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/10276682-important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning",
+     "title": "Important considerations before enabling single sign-on (SSO) and JIT/SCIM provisioning | Claude Help Center",
+     "path": "21-Account-Support/important-considerations-before-enabling-single-sign-on-sso-and-jit-scim-provisioning.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app",
+     "title": "Install an artifact as an app | Claude Help Center",
+     "path": "15-Claude-AI-Features/install-an-artifact-as-an-app.md"
+    },
+    {
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+     "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \\ Anthropic",
+     "path": "15-Claude-AI-Features/claude-opus-5-6-and-sonnet-5-6.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/jamf",
+     "title": "Jamf Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/jamf.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/league",
+     "title": "League Claude case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/league.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/league-qa",
+     "title": "League Q&A | Claude Enterprise | Claude by Anthropic",
+     "path": "18-Industry-UseCases/league-qa.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/claude-projects",
+     "title": "Let Claude coordinate ongoing work with Projects - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/claude-projects.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins",
+     "title": "Manage a Claude Tag Bundle's plugins - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-claude-tag-bundle-plugins.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories",
+     "title": "Manage a Claude Tag Bundle's repositories - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-claude-tag-bundle-repositories.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18520573-manage-anthropic-email-updates-for-your-organization-members",
+     "title": "Manage Anthropic email updates for your organization members | Claude Help Center",
+     "path": "22-Safety-Policy/manage-anthropic-email-updates-for-your-organization-members.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15694740-manage-model-access-for-your-organization",
+     "title": "Manage model access for your organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/manage-model-access-for-your-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization",
+     "title": "Manage plugins for your organization | Claude Help Center",
+     "path": "22-Safety-Policy/manage-plugins-for-your-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans",
+     "title": "Manage usage credits for paid Claude plans | Claude Help Center",
+     "path": "17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12005970-manage-extra-usage-for-team-and-seat-based-enterprise-plans",
+     "title": "Manage usage credits for Team and seat-based Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/manage-extra-usage-for-team-and-seat-based-enterprise-plans.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles",
+     "title": "Manage user profiles - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-user-profiles-manage-profiles.md"
+    },
+    {
+     "url": "https://platform.claude.com/settings/users",
+     "title": "Members | Claude Platform",
+     "path": "04-API-Reference/Other/platform-claude-com-settings-users.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/mercado-libre",
+     "title": "Mercado Libre Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/mercado-libre.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/prosper-global-qa",
+     "title": "Mercy Corps Q&A | Claude by Anthropic",
+     "path": "18-Industry-UseCases/prosper-global-qa.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13779868-migrate-your-organization-from-team-to-enterprise",
+     "title": "Migrate your organization from Team to Enterprise | Claude Help Center",
+     "path": "13-Enterprise-Admin/migrate-your-organization-from-team-to-enterprise.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/miro-qa",
+     "title": "Miro Claude Cowork case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/miro-qa.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12651668-using-moody-s-for-financial-analysis",
+     "title": "Moody's Credit MCP plugin | Claude by Anthropic",
+     "path": "17-Billing-Plans/using-moody-s-for-financial-analysis.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12220057-using-morningstar-for-investment-research",
+     "title": "Morningstar plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-morningstar-for-investment-research.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18426225",
+     "title": "Move from Claude Enterprise to Claude Desktop on a cloud provider | Claude Help Center",
+     "path": "13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12663693-using-mt-newswires-for-real-time-financial-news",
+     "title": "MT Newswires plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-mt-newswires-for-real-time-financial-news.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/nbim",
+     "title": "NBIM Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/nbim.md"
+    },
+    {
+     "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+     "title": "OSS Scanner: Early results and updates \\ Anthropic",
+     "path": "19-Reference/oss-scanner-dec-2026.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12621857-using-pitchbook-for-investment-research",
+     "title": "PitchBook Premium plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-pitchbook-for-investment-research.md"
+    },
+    {
+     "url": "https://www.claude.com/pricing",
+     "title": "Plans & pricing | Claude by Anthropic",
+     "path": "17-Billing-Plans/pricing.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://www.claude.com/partners/mcp",
+     "title": "Plugins | Claude Marketplace | Claude by Anthropic",
+     "path": "04-API-Reference/Other/partners-mcp.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+     "title": "Prompting Claude Sonnet 5.5 - Claude Platform Docs",
+     "path": "10-Prompting-Guides/build-with-claude-prompt-engineering-prompting-claude-sonnet-5-5.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/prosper-global",
+     "title": "Prosper Global’s Claude for Nonprofits case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/prosper-global.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization",
+     "title": "Provision and manage skills for your organization | Claude Help Center",
+     "path": "15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans",
+     "title": "Purchase and manage seats on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12004354",
+     "title": "Purchase and manage seats on Team plans | Claude Help Center",
+     "path": "17-Billing-Plans/purchase-and-manage-seats-on-team-plans-claude-help-center.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/quantium-qa",
+     "title": "Quantium Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/quantium-qa.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12386328-requesting-a-refund-for-a-paid-claude-plan",
+     "title": "Request a refund for a paid Claude plan | Claude Help Center",
+     "path": "17-Billing-Plans/requesting-a-refund-for-a-paid-claude-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/14625626-respond-to-an-enterprise-domain-claim-on-your-claude-account",
+     "title": "Respond to an Enterprise domain claim on your Claude account | Claude Help Center",
+     "path": "21-Account-Support/respond-to-an-enterprise-domain-claim-on-your-claude-account.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9267276-roles-and-permissions",
+     "title": "Roles and permissions | Claude Help Center",
+     "path": "13-Enterprise-Admin/roles-and-permissions.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/headless",
+     "title": "Run Claude Code programmatically - Claude Code Docs",
+     "path": "02-Claude-Code-CLI/headless.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc",
+     "title": "Run sandboxes under runc - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-kubernetes-runc.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17828685-run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop",
+     "title": "Run your endpoint detection and response (EDR) sensor in Claude Cowork on Claude Desktop | Claude Help Center",
+     "path": "15-Claude-AI-Features/run-your-endpoint-detection-and-response-edr-sensor-in-claude-cowork-on-claude-desktop.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis",
+     "title": "S&P - Deterministic Retrieval plugin | Claude by Anthropic",
+     "path": "15-Claude-AI-Features/using-s-p-global-data-for-financial-analysis.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting",
+     "title": "Safety Cases API troubleshooting - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-enterprise-frontier-safeguards-safety-cases-api-troubleshooting.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/salesforce",
+     "title": "Salesforce Case Study | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/salesforce.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/sandbox-files",
+     "title": "Sandbox files and time limit in self-hosted Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-sandbox-files.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/satispay",
+     "title": "Satispay Claude Code case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/satispay.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/scheduled-deployments",
+     "title": "Scheduled deployments for self-hosted Claude Managed Agents - Claude Platform Docs",
+     "path": "04-API-Reference/Other/managed-agents-self-hosted-scheduled-deployments.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/15330088-set-a-default-model-for-your-organization",
+     "title": "Set a default model for your organization | Claude Help Center",
+     "path": "13-Enterprise-Admin/set-a-default-model-for-your-organization.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13930458-set-up-role-based-permissions-on-enterprise-plans",
+     "title": "Set up role-based permissions on Enterprise plans | Claude Help Center",
+     "path": "17-Billing-Plans/set-up-role-based-permissions-on-enterprise-plans.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13132885-setting-up-single-sign-on-sso",
+     "title": "Set up single sign-on (SSO) | Claude Help Center",
+     "path": "21-Account-Support/setting-up-single-sign-on-sso.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts",
+     "title": "Share artifacts | Claude Help Center",
+     "path": "15-Claude-AI-Features/publishing-and-sharing-artifacts.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/smartsheet",
+     "title": "Smartsheet Claude Platform (API) case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/smartsheet.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/sourcegraph-claude-for-work",
+     "title": "Sourcegraph Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/sourcegraph-claude-for-work.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/13443687-switching-to-a-different-identity-provider-idp",
+     "title": "Switch to a different Identity Provider (IdP) | Claude Help Center",
+     "path": "15-Claude-AI-Features/switching-to-a-different-identity-provider-idp.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/syracuse",
+     "title": "Syracuse University Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/syracuse.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/tahoe-lead-removal-project",
+     "title": "Tahoe Lead Removal Project Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/tahoe-lead-removal-project.md"
+    },
+    {
+     "url": "https://code.claude.com/docs/en/desktop-ios-simulator",
+     "title": "Test iOS apps in the simulator - Claude Code Docs",
+     "path": "16-Mobile-Desktop/desktop-ios-simulator.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/irc",
+     "title": "The IRC turns fragmented health data into faster decisions with Claude | Claude by Anthropic",
+     "path": "18-Industry-UseCases/irc.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/tribe-ai",
+     "title": "Tribe AI Q and A | Claude by Anthropic | Claude by Anthropic",
+     "path": "18-Industry-UseCases/tribe-ai.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12466728-understanding-claude-error-messages",
+     "title": "Troubleshoot Claude error messages | Claude Help Center",
+     "path": "22-Safety-Policy/understanding-claude-error-messages.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12997130-understanding-your-billing-address-and-tax-calculation",
+     "title": "Understanding your billing address and tax calculation | Claude Help Center",
+     "path": "17-Billing-Plans/understanding-your-billing-address-and-tax-calculation.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16607638-understanding-your-pro-max-or-ultra-plan-invoices",
+     "title": "Understanding your Pro, Max, or Ultra plan invoices | Claude Help Center",
+     "path": "17-Billing-Plans/understanding-your-pro-max-or-ultra-plan-invoices.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16607668-understanding-your-team-plan-invoices",
+     "title": "Understanding your Team plan invoices | Claude Help Center",
+     "path": "17-Billing-Plans/understanding-your-team-plan-invoices.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17318731-unified-claude-coverage-for-hipaa-customers",
+     "title": "Unified Claude Coverage for HIPAA customers | Claude Help Center",
+     "path": "22-Safety-Policy/unified-claude-coverage-for-hipaa-customers.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/8241126-upload-files-to-claude",
+     "title": "Upload files to Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/upload-files-to-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan",
+     "title": "Use Claude Code with your Pro, Max, or Ultra plan | Claude Help Center",
+     "path": "17-Billing-Plans/using-claude-code-with-your-pro-or-max-plan.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely",
+     "title": "Use Claude in Chrome safely | Claude Help Center",
+     "path": "15-Claude-AI-Features/using-claude-in-chrome-safely.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-context",
+     "title": "Use Claude’s chat search and memory to build on previous context | Claude Help Center",
+     "path": "15-Claude-AI-Features/using-claude-s-chat-search-and-memory-to-build-on-previous-context.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+     "title": "Use connectors to extend Claude's capabilities | Claude Help Center",
+     "path": "14-Connectors/use-connectors-to-extend-claude-s-capabilities.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18944521",
+     "title": "Use Explore to find and make your own artifacts | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-explore-to-find-and-make-your-own-artifacts-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude",
+     "title": "Use Intuit QuickBooks in Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-intuit-quickbooks-in-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude",
+     "title": "Use skills in Claude | Claude Help Center",
+     "path": "02-Claude-Code-CLI/using-skills-in-claude.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/16607400",
+     "title": "Use the built-in browser in Claude Cowork | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude",
+     "title": "Use the cloud browser in Claude | Claude Help Center",
+     "path": "15-Claude-AI-Features/use-the-cloud-browser-in-claude.md"
+    },
+    {
+     "url": "https://platform.claude.com/docs/en/manage-claude/user-profiles/platforms",
+     "title": "Use user profiles on a cloud platform - Claude Platform Docs",
+     "path": "04-API-Reference/Other/manage-claude-user-profiles-platforms.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/11101966-using-voice-mode-on-claude-mobile-apps",
+     "title": "Use voice mode | Claude Help Center",
+     "path": "15-Claude-AI-Features/using-voice-mode-on-claude-mobile-apps.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+     "title": "What are artifacts and how do I use them? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them",
+     "title": "What are artifacts and how do I use them? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9517075",
+     "title": "What are projects? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-are-projects-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/17007452",
+     "title": "What is a limit reset? | Claude Help Center",
+     "path": "15-Claude-AI-Features/what-is-a-limit-reset-claude-help-center.md"
+    },
+    {
+     "url": "https://support.claude.com/en/articles/9266767-what-is-the-team-plan",
+     "title": "What is the Team plan? | Claude Help Center",
+     "path": "17-Billing-Plans/what-is-the-team-plan.md"
+    },
+    {
+     "url": "https://www.claude.com/customers/zapier",
+     "title": "Zapier Claude Enterprise case study | Claude by Anthropic",
+     "path": "18-Industry-UseCases/zapier.md"
+    }
+   ],
+   "removed": []
+  },
+  {
    "date": "2026-12-23",
    "added": [
     {

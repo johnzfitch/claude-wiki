@@ -2,8 +2,8 @@
 title: "Test iOS apps in the simulator - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/desktop-ios-simulator"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-22T06:27:25Z"
-last_modified: "Tue, 22 Dec 2026 06:17:07 GMT"
+fetched_at: "2026-12-24T06:23:53Z"
+last_modified: "Thu, 24 Dec 2026 06:09:01 GMT"
 tags: ["claude-code", "desktop"]
 ---
 
@@ -165,7 +165,7 @@ If Device Hub or Apple’s Simulator app is running at any of these times, Claud
 
 ## [](#grant-claude-access-to-a-device)Grant Claude access to a device
 
-Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. To remove Claude’s access entirely, [turn off simulator access](#turn-off-simulator-access).
+Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. To remove Claude’s access entirely, [turn off simulator access](#turn-off-simulator-access). When you give Claude access to a device, Claude can receive screenshots of it and app debugging data, such as the text of the elements on its screen.
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 

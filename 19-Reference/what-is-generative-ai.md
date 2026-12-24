@@ -2,7 +2,7 @@
 title: "What is Generative AI?"
 source_url: "https://www-cdn.anthropic.com/9b7dd41bd7919c70a506e4ec600a60d3268d1dfb.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:27:33Z"
+fetched_at: "2026-12-24T06:24:28Z"
 tags: ["news-research"]
 ---
 

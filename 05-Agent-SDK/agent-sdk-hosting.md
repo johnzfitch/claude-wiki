@@ -2,8 +2,8 @@
 title: "Hosting the Agent SDK - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/agent-sdk/hosting"
 category: "05-Agent-SDK"
-fetched_at: "2026-12-16T06:20:41Z"
-last_modified: "Wed, 16 Dec 2026 05:20:36 GMT"
+fetched_at: "2026-12-24T06:23:51Z"
+last_modified: "Thu, 24 Dec 2026 06:13:07 GMT"
 tags: ["agents", "claude-code", "containers", "sdk"]
 ---
 

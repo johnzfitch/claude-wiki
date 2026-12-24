@@ -2,8 +2,8 @@
 title: "Hooks reference - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/hooks"
 category: "07-Hooks"
-fetched_at: "2026-12-23T06:25:35Z"
-last_modified: "Wed, 23 Dec 2026 06:09:30 GMT"
+fetched_at: "2026-12-24T06:23:56Z"
+last_modified: "Thu, 24 Dec 2026 06:09:25 GMT"
 tags: ["agents", "claude-code", "hooks", "prompting", "security"]
 ---
 

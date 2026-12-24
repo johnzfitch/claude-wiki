@@ -2,8 +2,8 @@
 title: "Draw in the interface with a mod - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/plugins/mods/interface"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-19T06:26:21Z"
-last_modified: "Sat, 19 Dec 2026 04:46:14 GMT"
+fetched_at: "2026-12-24T06:23:33Z"
+last_modified: "Thu, 24 Dec 2026 06:22:55 GMT"
 tags: ["claude-code", "plugins"]
 ---
 
@@ -25,6 +25,7 @@ Back to top
   - [Change the colors of the Desktop app](#change-the-colors-of-the-desktop-app)
   - [Ask Claude for a colors mod](#ask-claude-for-a-colors-mod)
   - [Write a colors mod yourself](#write-a-colors-mod-yourself)
+  - [Color the title bar of a session window](#color-the-title-bar-of-a-session-window)
   - [Fix missing mod colors in the Desktop app](#fix-missing-mod-colors-in-the-desktop-app)
   - [Remove mod colors from the Desktop app](#remove-mod-colors-from-the-desktop-app)
   - [Style messages in the Desktop app](#style-messages-in-the-desktop-app)
@@ -703,6 +704,17 @@ To use your own colors, replace the hex values with other six-digit hex colors.
 Check the colors
 
 Start a new local session in the Code tab. With the example’s values, the background is cream in light mode and dark brown in dark mode. If nothing changes, see [Fix missing mod colors](#fix-missing-mod-colors-in-the-desktop-app).
+
+#### [](#color-the-title-bar-of-a-session-window)Color the title bar of a session window
+
+To tint the title bar of a session [in its own window](../16-Mobile-Desktop/desktop.md#work-in-parallel-with-sessions), add a six-digit hex color named `bg-title-bar` to the light and dark colors that [`makeColors`](#write-a-colors-mod-yourself) returns. This requires [Claude Desktop v19.28495.1 or later](../16-Mobile-Desktop/desktop.md#check-your-version). With a [third-party provider](../02-Claude-Code-CLI/third-party-integrations.md), the title bar color requires v19.56994.1 or later. This example tints the title bar blue in the `paper` mod from [Write a colors mod yourself](#write-a-colors-mod-yourself). In that mod’s `register.js`, add these lines right after the `makeColors` call:
+
+```python
+Object.assign(theme.inputs.light, { 'bg-title-bar': '#1d5fd1' })
+Object.assign(theme.inputs.dark, { 'bg-title-bar': '#7fb0ff' })
+```
+
+Start a new local session, then open it in its own window. The title bar is a faint blue, because the app uses only a little of the color. If it stays gray, see [Fix missing mod colors](#fix-missing-mod-colors-in-the-desktop-app). To override the mod’s tint, choose a color or no color with the **Window options** button in the window’s title bar.
 
 ### [](#fix-missing-mod-colors-in-the-desktop-app)Fix missing mod colors in the Desktop app
 

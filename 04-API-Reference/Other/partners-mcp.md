@@ -2,8 +2,7 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-23T06:27:28Z"
-last_modified: "Wed, 23 Dec 2026 06:22:06 GMT"
+fetched_at: "2026-12-24T06:25:12Z"
 tags: ["api", "plugins", "skills"]
 ---
 
@@ -178,7 +177,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2290
+Show all 2349
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -291,51 +290,18 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [Shopify](https://www.claude.com/marketplace/plugins/shopify)
+### [ElevenLabs](https://www.claude.com/marketplace/plugins/elevenlabs)
 
 Anthropic verified
 
-Build, manage, and analyze your Shopify store
+Manage your ElevenAgents voice agents in your chat
 
 
-Add Shopify in Claude (opens in new tab)
-
-## Trending
-
-Show all 3
-
-### [Intuit Accountant Suite](https://www.claude.com/marketplace/plugins/intuit-accountant-suite-connector)
-
-Anthropic verified
-
-Beta
-
-Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
-
-
-Add Intuit Accountant Suite in Claude (opens in new tab)
-
-### [Modal](https://www.claude.com/marketplace/plugins/modal)
-
-Anthropic verified
-
-Train models, build agents, and serve AI applications at scale on Modal
-
-
-Add Modal in Claude (opens in new tab)
-
-### [Taskaid](https://www.claude.com/marketplace/plugins/taskaid-connector)
-
-Anthropic verified
-
-Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
-
-
-Add Taskaid in Claude (opens in new tab)
+Add ElevenLabs in Claude (opens in new tab)
 
 ## Plugins with skills
 
-Show all 808
+Show all 866
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -427,15 +393,6 @@ Unity's official plugin for Claude Code, with curated skills for game developmen
 
 Add Unity in Claude (opens in new tab)
 
-### [Slack](https://www.claude.com/marketplace/plugins/slack)
-
-Anthropic verified
-
-Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps.
-
-
-Add Slack in Claude (opens in new tab)
-
 ### [Adobe](https://www.claude.com/marketplace/plugins/adobe-for-creativity)
 
 Anthropic verified
@@ -445,145 +402,154 @@ Brings together Adobe Creative Cloud tools for images, vectors, design, and vide
 
 Add Adobe in Claude (opens in new tab)
 
+### [Slack](https://www.claude.com/marketplace/plugins/slack)
+
+Anthropic verified
+
+Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps.
+
+
+Add Slack in Claude (opens in new tab)
+
 ## New plugins
 
-Show all 291
+Show all 335
 
-### [Auxi](https://www.claude.com/marketplace/plugins/auxi-auxi-ai)
-
-Anthropic verified
-
-New
-
-Work on PowerPoint presentations through auxi: the auxi connector plus a skill that teaches Claude which tool answers which request. The auxi add-in must be running in PowerPoint for most tools.
-
-
-Add Auxi in Claude (opens in new tab)
-
-### [/call Me](https://www.claude.com/marketplace/plugins/call-me)
+### [MRPeasy](https://www.claude.com/marketplace/plugins/mrpeasy)
 
 Anthropic verified
 
 New
 
-Claude calls or texts your phone (iPhone or Android) when it needs you, and what you say or type comes back into the session. Needs the /call-me app. Runs a local MCP server, hooks and background monitors, keeps its files in ~/.aiphone, and contacts only callmemcp.com.
+Read-only access to your MRPeasy manufacturing ERP account through MRPeasy's MCP server: customer orders, inventory and low stock, purchase orders, manufacturing orders, BOMs and routings, shipments, invoices and reports. Sign in with your MRPeasy account; you see only what your MRPeasy user rights allow.
 
 
-Add /call Me in Claude (opens in new tab)
+Add MRPeasy in Claude (opens in new tab)
 
-### [CallMeMCP Phone](https://www.claude.com/marketplace/plugins/callmemcp-phone)
-
-Anthropic verified
-
-New
-
-Your agent calls or texts your phone (iPhone or Android) and gets your spoken answer back as text. Hosted MCP at callmemcp.com, no code in this plugin. Needs the /call-me app from callmemcp.com.
-
-
-Add CallMeMCP Phone in Claude (opens in new tab)
-
-### [Coinbase](https://www.claude.com/marketplace/plugins/coinbase-coinbase)
+### [Modify Your Claude Code Desktop by MakeBox](https://www.claude.com/marketplace/plugins/modify-your-claude-code-desktop-by-makebox)
 
 Anthropic verified
 
 New
 
-Read-only Coinbase MCP access to market data, authorized balances and holdings, and order history.
+Customize how Claude Code looks in the Claude desktop app: 39 themes with moving backgrounds, or your own design with your colors, logo, sound, buttons and links. This plugin is a mod: it loads its own code inside Claude Code.
 
 
-Add Coinbase in Claude (opens in new tab)
+Add Modify Your Claude Code Desktop by MakeBox in Claude (opens in new tab)
 
-### [Scapegoat](https://www.claude.com/marketplace/plugins/scapegoat)
-
-Anthropic verified
-
-New
-
-Consistent code for Claude. Eight gates every task passes, hard lines such as test first and nothing silent, a guard that blocks commits, pushes, terraform apply and remote writes until you type yes, a guard that refuses edits that cross a line, a check that no change ends without a commit message and a tag, and an audit that says which tests are noise, so the same nitpick is never said twice.
-
-
-Add Scapegoat in Claude (opens in new tab)
-
-### [Windsor.ai for Shopping Feeds](https://www.claude.com/marketplace/plugins/windsor-ai-for-shopping-feeds)
+### [SVG Logo & Icon Maker](https://www.claude.com/marketplace/plugins/svg-logo-icon-maker)
 
 Anthropic verified
 
 New
 
-Find and fix product feed and Shopping ads problems from Claude through Windsor.ai, with Meta Ads, Google Ads, Google Analytics 4, Google Search Console, Google Merchant Center, Shopify, Microsoft Ads (Bing Ads) and WooCommerce on one server. See which products are disapproved or demoted and why, product status by country and destination, and spend, revenue and ROAS per product in Google Shopping and Performance Max, Microsoft Shopping and Meta catalog ads, next to free listing clicks and
+Get a logo, icon, badge or label as a PNG, PDF or EPS file. Claude draws it as SVG, or takes an SVG you already have, exports it at the size you need and gives you the SVG code to change later.
 
 
-Add Windsor.ai for Shopping Feeds in Claude (opens in new tab)
+Add SVG Logo & Icon Maker in Claude (opens in new tab)
 
-### [Windsor.ai for Local Business](https://www.claude.com/marketplace/plugins/windsor-ai-for-local-business)
-
-Anthropic verified
-
-New
-
-Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings and the search keywords that find each location, with reviews, ratings and reply rates. Answer Google reviews, publish local posts and keep hours, holiday hours, services and photos current after you approve. Add Instagram, TikTok, Facebook Pages, YouTube, LinkedIn Pages
-
-
-Add Windsor.ai for Local Business in Claude (opens in new tab)
-
-### [Windsor.ai for Web Analytics](https://www.claude.com/marketplace/plugins/windsor-ai-for-web-analytics)
+### [LaTeX to PDF](https://www.claude.com/marketplace/plugins/latex-to-pdf)
 
 Anthropic verified
 
 New
 
-Ask about your website and organic search traffic from Claude through Windsor.ai. Report on Google Analytics 4 sessions, users, engagement, key events and revenue by channel and landing page, Google Search Console clicks, impressions, CTR and position by query and page, AI assistant referral traffic, traffic drops, Core Web Vitals, and keyword rankings and backlinks. Works with GA4, Search Console, Google Business Profile, Microsoft Clarity, Bing Webmaster Tools, Yandex Metrica, PageSpeed
+Get a resume, CV, cover letter, paper or set of slides as a PDF. Claude writes the LaTeX, or takes your .tex file or zipped project from a link, compiles it, checks the first page and the warnings, and gives you the PDF.
 
 
-Add Windsor.ai for Web Analytics in Claude (opens in new tab)
+Add LaTeX to PDF in Claude (opens in new tab)
 
-### [Windsor.ai for CRM & Pipeline](https://www.claude.com/marketplace/plugins/windsor-ai-for-crm-pipeline)
-
-Anthropic verified
-
-New
-
-Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with Meta Ads, GA4, Google Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign.
-
-
-Add Windsor.ai for CRM & Pipeline in Claude (opens in new tab)
-
-### [Bondery](https://www.claude.com/marketplace/plugins/bondery)
+### [PCB Checker for KiCad](https://www.claude.com/marketplace/plugins/pcb-checker-for-kicad)
 
 Anthropic verified
 
 New
 
-A personal relationship manager (PRM) for the people who matter. Brief yourself before a meeting, get to know someone, save a conversation, and know who to reach out to.
+Check a KiCad PCB or schematic before you order the circuit board. Claude runs KiCad's own rule checks, tells you what to fix and where, and exports Gerber and drill files, a schematic PDF, a picture of the board or a parts list.
 
 
-Add Bondery in Claude (opens in new tab)
+Add PCB Checker for KiCad in Claude (opens in new tab)
 
-### [Flume](https://www.claude.com/marketplace/plugins/flume)
-
-Anthropic verified
-
-New
-
-Find and price ceramic and porcelain floor and wall tile and vinyl flooring for projects in the US: products that look like a photo, the tiles in a room photo, alternatives to a pasted product link or a product name, shortlists, product specs, where each product can go and instant quotes to ZIP codes in the contiguous US. Price whole spec lists, finish schedules and bid packages, save products and instant quotes to Flume projects, and send pricing requests and messages to Flume's sales team.
-
-
-Add Flume in Claude (opens in new tab)
-
-### [Studytote](https://www.claude.com/marketplace/plugins/studytote)
+### [MSApps Mac Agent Hygiene](https://www.claude.com/marketplace/plugins/msapps-mac-agent-hygiene)
 
 Anthropic verified
 
 New
 
-Study help for university students aged 18+: homework, assignments and exams from your own courses, plus flashcards, quizzes, exam prep and study plans. Connects the Studytote MCP server and adds five study-coaching skills.
+Keeps a Mac that runs Claude Code agents from filling its disk: a daily LaunchAgent plus an MCP server that clears regenerable caches (Xcode DerivedData, leftover plugin clones, browser-profile caches) and reaps stale git worktrees that are clean and already pushed. Plan first, apply on confirm.
 
 
-Add Studytote in Claude (opens in new tab)
+Add MSApps Mac Agent Hygiene in Claude (opens in new tab)
+
+### [Research Report Writer](https://www.claude.com/marketplace/plugins/research-report-writer)
+
+Anthropic verified
+
+New
+
+Ask a question and get a short report with the source beside each figure. Claude takes your links or finds sources, reads the text of the most important PDFs and web pages, shows where they disagree and lists what it could not read.
+
+
+Add Research Report Writer in Claude (opens in new tab)
+
+### [Bluesky Posts Skills by Automations.app](https://www.claude.com/marketplace/plugins/bluesky-posts-skills-by-automations-app)
+
+Anthropic verified
+
+New
+
+Independent writing skills developed by Automations.app for use with Bluesky. Not affiliated with, sponsored by, or endorsed by Bluesky. Fifteen instruction-only workflows for drafting, accessibility, threads, editorial planning, public evidence and review; no live integration or posting.
+
+
+Add Bluesky Posts Skills by Automations.app in Claude (opens in new tab)
+
+### [Discord Messages Skills by Automations.app](https://www.claude.com/marketplace/plugins/discord-messages-skills-by-automations-app)
+
+Anthropic verified
+
+New
+
+Independent writing skills developed by Automations.app for use with Discord. Not affiliated with, sponsored by, or endorsed by Discord. Draft channel messages, announcements, replies, forum posts, event reminders and community notices. 15 instruction-only skills; no account connection or sending.
+
+
+Add Discord Messages Skills by Automations.app in Claude (opens in new tab)
+
+### [Tumblr Posts Skills - Automations.app](https://www.claude.com/marketplace/plugins/tumblr-posts-skills-automations-app)
+
+Anthropic verified
+
+New
+
+14 practical Agent Skills for writing, formatting, tagging, planning and reviewing Tumblr posts, media, reblogs, community discussions and queue-ready editorial calendars.
+
+
+Add Tumblr Posts Skills - Automations.app in Claude (opens in new tab)
+
+### [Meta Ads by OG: Facebook & Instagram Ads](https://www.claude.com/marketplace/plugins/meta-ads-by-og-facebook-instagram-ads)
+
+Anthropic verified
+
+New
+
+Connect your Meta ad account and run Facebook Ads and Instagram ads from Claude: create campaigns, ad sets and ads, manage budgets, audiences and creatives, get live performance reports by age, country and placement, see where ads cost more or were rejected, and check your Meta Pixel. New campaigns start paused, and account changes show a preview first.
+
+
+Add Meta Ads by OG: Facebook & Instagram Ads in Claude (opens in new tab)
+
+### [OG for Google Ads: Manage, Audit & Report](https://www.claude.com/marketplace/plugins/og-for-google-ads-manage-audit-report)
+
+Anthropic verified
+
+New
+
+Manage your live Google Ads account in plain words. Audit the account, see which search terms waste budget, add negative keywords, create campaigns and ads, change budgets and bids, research keywords and check conversion tracking. New campaigns start paused, and account changes show a preview first.
+
+
+Add OG for Google Ads: Manage, Audit & Report in Claude (opens in new tab)
 
 ## All plugins
 
-2290 plugins
+2349 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -696,15 +662,6 @@ Manage databases, authentication, and storage
 
 Add Supabase in Claude (opens in new tab)
 
-### [Shopify](https://www.claude.com/marketplace/plugins/shopify)
-
-Anthropic verified
-
-Build, manage, and analyze your Shopify store
-
-
-Add Shopify in Claude (opens in new tab)
-
 ### [ElevenLabs](https://www.claude.com/marketplace/plugins/elevenlabs)
 
 Anthropic verified
@@ -713,6 +670,15 @@ Manage your ElevenAgents voice agents in your chat
 
 
 Add ElevenLabs in Claude (opens in new tab)
+
+### [Shopify](https://www.claude.com/marketplace/plugins/shopify)
+
+Anthropic verified
+
+Build, manage, and analyze your Shopify store
+
+
+Add Shopify in Claude (opens in new tab)
 
 ### [Frontend Design](https://www.claude.com/marketplace/plugins/frontend-design)
 
@@ -765,6 +731,15 @@ Manage issues, projects & team workflows in Linear
 
 Add Linear in Claude (opens in new tab)
 
+### [PubMed](https://www.claude.com/marketplace/plugins/pubmed-connector)
+
+Anthropic verified
+
+Search biomedical literature from PubMed
+
+
+Add PubMed in Claude (opens in new tab)
+
 ### [Granola](https://www.claude.com/marketplace/plugins/granola)
 
 Anthropic verified
@@ -775,15 +750,6 @@ The AI notepad for meetings, now in Claude. Ask about your notes, transcripts an
 
 
 Add Granola in Claude (opens in new tab)
-
-### [PubMed](https://www.claude.com/marketplace/plugins/pubmed-connector)
-
-Anthropic verified
-
-Search biomedical literature from PubMed
-
-
-Add PubMed in Claude (opens in new tab)
 
 ### [Firecrawl](https://www.claude.com/marketplace/plugins/firecrawl-connector)
 

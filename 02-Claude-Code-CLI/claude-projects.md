@@ -2,8 +2,8 @@
 title: "Let Claude coordinate ongoing work with Projects - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-projects"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-22T06:27:23Z"
-last_modified: "Tue, 22 Dec 2026 06:10:56 GMT"
+fetched_at: "2026-12-24T06:23:52Z"
+last_modified: "Thu, 24 Dec 2026 06:09:03 GMT"
 tags: ["claude-code"]
 ---
 
@@ -199,7 +199,7 @@ On Team and Enterprise plans, you don’t see a **Continue in project** option i
 A session on your own machine gets the same sidebar menu at claude.ai/code once you connect it through [Remote Control](remote-control.md#start-a-remote-control-session). From a project, Claude can’t read the transcript of a session that connected while the [**Require trusted devices**](remote-control.md#trusted-devices) setting was on for your account. If that setting is off:
 
 1.  If the session isn’t connected yet, run `/remote-control` in it. If it connected while that setting was on, disconnect it and connect it again first.
-2.  In a browser, find the session’s row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Continue in project** submenu.
+2.  In a browser, find the session’s row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Move \> Continue in project** submenu.
 
 #### [](#bring-work-into-a-project-yourself)Bring a session’s work into a project yourself
 
@@ -550,9 +550,9 @@ Projects aren’t available to some organizations, including those that have:
 - [HIPAA enabled](hipaa-setup.md)
 - [Zero Data Retention](zero-data-retention.md)
 - Customer-managed encryption keys (CMEK)
-- Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
+- Some [custom data retention](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
-On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
+On Enterprise, members need a [seat type](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
@@ -620,7 +620,7 @@ Several Claude Code features let more than one session work at the same time, so
 
 ### [](#classic-projects)Classic projects
 
-A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](../15-Claude-AI-Features/what-are-projects.md). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
+A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
 
 ## [](#limitations)Limitations
 

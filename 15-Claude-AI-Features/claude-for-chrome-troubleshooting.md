@@ -2,13 +2,11 @@
 title: "Claude in Chrome troubleshooting | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:50Z"
+fetched_at: "2026-12-24T06:24:11Z"
 tags: ["claude-ai", "claude-code", "desktop"]
 ---
 
 # Claude in Chrome troubleshooting
-
-Updated today
 
 
 This article helps you resolve common issues with Claude in Chrome and explains how to provide feedback.
@@ -21,11 +19,11 @@ Claude in Chrome is available on paid plans (Pro, Max, Ultra, Team, and Enterpri
 
 On Pro, Max, Ultra, and Team plans, and on Enterprise plans where an admin has enabled it, the side panel now runs as a Claude Cowork session, so it uses the same interface as Cowork on the web and desktop. Your conversations are saved to your history and can be reopened on your other devices. The Cowork side panel also defaults to "Automatically approve" mode, so Claude works continuously and pauses only when an action needs your approval.
 
-For details, see **[Get started with Claude in Chrome](get-started-with-claude-in-chrome-claude-help-center.md)**.
+For details, see **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173)**.
 
 ## I don't see the Cowork side panel
 
-If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls-claude-help-center.md)**.
+If you're on an Enterprise plan, the Cowork side panel requires your admin to enable Cowork in the cloud and Claude in Chrome for your organization. Contact your admin, or see **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128)**.
 
 ## Claude can't see the webpage
 
@@ -61,7 +59,7 @@ If you're on an Enterprise plan, the Cowork side panel requires your admin to en
 
 ## Claude can't access a website
 
-- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](claude-for-chrome-permissions-guide.md)**).
+- Check that you've granted permission for the site (see **[Claude in Chrome permissions guide](https://support.claude.com/en/articles/12902446-claude-for-chrome-permissions-guide)**).
 
 - The site may be in Claude's default blocked categories, such as adult content or pirated content.
 
@@ -93,7 +91,7 @@ Your feedback directly shapes how we improve Claude's browser capabilities and s
 
 - **Report suspected prompt injection** if Claude behaves unexpectedly.
 
-  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#710402140302101714050831101f0519031e0118125f121e1c)** to report any safety issues.
+  - **Email [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#a4d1d7c1d6d7c5c2c1d0dde4c5cad0ccd6cbd4cdc78ac7cbc9)** to report any safety issues.
 
 - **[Contact Support](how-to-get-support.md)** for technical issues or account problems.
 

@@ -2,8 +2,8 @@
 title: "Deploy Claude apps gateway on AWS - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/claude-apps-gateway-on-aws"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-18T06:26:40Z"
-last_modified: "Fri, 18 Dec 2026 06:20:00 GMT"
+fetched_at: "2026-12-24T06:23:50Z"
+last_modified: "Thu, 24 Dec 2026 06:22:49 GMT"
 tags: ["claude-code", "enterprise"]
 ---
 

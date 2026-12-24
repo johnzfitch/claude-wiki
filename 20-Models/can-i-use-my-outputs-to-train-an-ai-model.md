@@ -2,7 +2,7 @@
 title: "Can I use my Outputs to train an AI model? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12326764-can-i-use-my-outputs-to-train-an-ai-model"
 category: "20-Models"
-fetched_at: "2026-12-23T06:26:42Z"
+fetched_at: "2026-12-24T06:24:16Z"
 tags: ["models"]
 ---
 

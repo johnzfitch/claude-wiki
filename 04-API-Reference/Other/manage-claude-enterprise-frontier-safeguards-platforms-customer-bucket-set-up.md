@@ -203,7 +203,7 @@ If the customer already has a linked workspace, follow [Workspaces already linke
 
 ### Create the workspace
 
-Follow **Create workspace** on the [Workspaces](settings-workspaces.md) page. Select **Use this workspace exclusively for one of your customers**, **Enterprise Frontier Safeguards**, their bucket for [both storage settings](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#the-two-storage-settings), and any key.
+Follow **Create workspace** on the [Workspaces](platform-claude-com-settings-users.md) page. Select **Use this workspace exclusively for one of your customers**, **Enterprise Frontier Safeguards**, their bucket for [both storage settings](manage-claude-enterprise-frontier-safeguards-customer-owned-storage.md#the-two-storage-settings), and any key.
 
 [Create the workspace](manage-claude-enterprise-frontier-safeguards-external-storage.md#api-create-workspace-attached)[Create the workspace](manage-claude-enterprise-frontier-safeguards-external-storage.md#gcs-api-create-workspace-attached) with a credential that can attach storage, and set these fields:
 

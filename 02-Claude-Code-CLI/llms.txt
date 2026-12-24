@@ -4,146 +4,6 @@
 
 ---
 
-## Use Claude Code in the cloud | Claude Help Center
-
-Source: https://support.claude.com/en/articles/12618689-claude-code-on-the-web
-Path: 02-Claude-Code-CLI/12618689-claude-code-on-the-web.md
-
-# Use Claude Code in the cloud
-
-October 27, 2026
-
-
-A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can start one from Claude Desktop, from Claude Code on the web at claude.ai/code, from Claude Mobile, or from your terminal with `claude --cloud`. This article explains how cloud sessions work, when to use them instead of a local session in Claude Desktop, your terminal, or your IDE, and what workflows they enable.
-
-## What cloud sessions provide
-
-Cloud sessions let you delegate tasks to Claude that run without your active supervision. You select a GitHub repository, describe what you want done, and Claude works on the task in the cloud. Once Claude Code has started working on a task, you can leave the page completely; Claude will continue its work. When finished, Claude will automatically create a pull request with changes for you to review.
-
-This feature works with repositories you may not have on your local machine. You can kick off tasks on any GitHub repository you have access to without needing to clone it locally or set up a development environment. This makes it useful for projects you contribute to occasionally or for exploring codebases you're still learning about.
-
-Cloud sessions enable asynchronous development workflows. In a local session in your terminal or editor, you typically work synchronously: you make a request, wait for Claude to respond, review the changes, then make another request. Synchronous work like this gives you fine-grained control but requires your attention throughout the process. A cloud session handles this differently: you can assign a larger task, let Claude work independently, and return later to review the completed work.
-
-
-You can also run multiple tasks in parallel. Since each task runs in its own isolated environment, you can have Claude working on several different issues or repositories simultaneously. Each task proceeds independently and creates its own pull request when complete. More than one task can work on the same repository at the same time.
-
-------------------------------------------------------------------------
-
-## How it works
-
-When you start a cloud session, Claude Code creates an isolated virtual machine for your work. Your GitHub repository is cloned into this environment, which comes pre-configured with common development tools and language ecosystems.
-
-
-Claude prepares the environment by running any setup commands you've defined in your repository's configuration. This includes installing dependencies, setting up databases, or running other initialization steps your project needs. If your task requires network access, maybe to install packages or fetch data, you can configure the level of internet access the environment has.
-
-Once the environment is ready, Claude begins working on your task. Claude reads your code, makes changes, writes tests, and runs commands to verify the work. You can monitor progress and provide guidance through the web interface if needed.
-
-
-When Claude completes the task, it pushes the changes to a new branch in your GitHub repository. You receive a notification and can review the changes, then create a pull request directly from the interface. The pull request includes all of Claude's work, ready for your review and any additional changes you want to make.
-
-Each task runs in complete isolation. The virtual machine exists only for that specific task and includes security controls like restricted network access and protected credential handling. Your GitHub authentication is managed through a secure proxy, so credentials never exist directly in the environment where Claude is working.
-
-------------------------------------------------------------------------
-
-## When to use cloud sessions vs. local sessions
-
-Some tasks are well suited to running asynchronously in the cloud, while others are best run locally in Claude Desktop, your terminal, or your IDE.
-
-### Use cloud sessions for:
-
-- **Well-defined tasks with clear requirements:** When you can describe exactly what needs to be done and don't expect to need to steer Claude mid-task, a cloud session lets you start the work and return when it's complete.
-
-- **Background work on bug backlogs:** You can assign Claude multiple issues from your backlog and let them run in parallel. Each task proceeds independently, allowing you to tackle several fixes at once without monitoring each one individually.
-
-- **Repositories you don't have locally:** If you need to make changes to a repository you haven't cloned or don't want to set up on your machine, a cloud session handles the environment setup for you.
-
-- **Tasks you want to queue up:** When you have a list of changes to make but don't want to work on them right now, you can start them in the cloud and review the results later. This lets you batch similar work or delegate tasks during times when you're focused on something else.
-
-### Use local sessions in Claude Desktop, your terminal, or your IDE for:
-
-- **Tasks needing frequent course correction:** When you're not sure exactly what the right approach is or expect you'll need to redirect Claude based on what you see, a local session gives you immediate feedback. You can adjust direction as Claude works rather than waiting for a complete result.
-
-- **Exploratory work with unclear requirements:** If you're figuring out how to solve a problem or investigating different approaches, a local session lets you refine your request as you learn. The back-and-forth helps clarify requirements that weren't obvious at the start.
-
-- **Local development with uncommitted changes:** When you're actively developing and have uncommitted work in your local repository, using Claude Code locally keeps everything in one place. You can iterate quickly on changes without needing to commit or push work that isn't ready yet.
-
-- **Tasks requiring immediate feedback:** If you need to see results quickly and want to iterate rapidly, a local session provides lower latency. You can watch Claude work in real-time and stop or redirect if something goes wrong early in the process.
-
-------------------------------------------------------------------------
-
-## Example use cases
-
-### Backend changes with test-driven development
-
-Let Claude write tests that define the expected behavior, then implement the code to make those tests pass. This works particularly well for backend changes where behavior can be validated through automated testing.
-
-**Example prompt:**
-
-    Add rate limiting to the /api/search endpoint. 
-
-    The rate limiter should: 
-    - Allow 100 requests per minute per API key 
-    - Return 429 status when limit exceeded 
-    - Reset limits after 60 seconds 
-    - Track different API keys independently 
-
-    Use a TDD approach: write comprehensive tests first, then implement the rate limiting logic to pass them.
-
-**When to use this approach:** This works well in a cloud session because the tests give Claude clear validation criteria to work towards. You don't need to monitor Claude's progress since the tests will catch issues and guide iteration toward a working solution. The self-contained nature of the task, where Claude writes tests then makes them pass, doesn't require your input once started.
-
-**What makes this effective:** Claude can iterate on the implementation without your supervision, using test failures to identify and fix problems. The task runs longer than a simple code change, but you can let it complete in the background. When you review the pull request, both the tests and implementation are ready, and you have confidence the solution works because the tests pass.
-
-### Documentation updates
-
-Generate or update technical documentation such as README files, API documentation, code comments, or user guides.
-
-**Example prompt:**
-
-    Update CHANGELOG.md with all changes since the v2.3.0 release:
-      - Review commits on main branch since that tag. 
-      - Categorize changes into "Added, "Changed, "Fixed", and "Removed" sections. 
-      - Include the commit hash for each entry.
-
-**When to use this approach:** Changelog updates are well suited to a cloud session because Claude can review commit history independently and format entries without guidance. The task is tedious to do manually but straightforward enough that Claude can complete it without questions about which commits to include or how to categorize them.
-
-**What makes this effective:** You can delegate the entire changelog update and review the result when complete. Claude reads through commits, extracts meaningful changes, and follows your existing changelog format.
-
-### Refactoring with clear scope
-
-Restructure code to improve organization or readability when you can define clear boundaries for the change. This includes extracting code, splitting up large files, or organizing module structure.
-
-**Example prompt:**
-
-    The UserService class in /src/services/user.go has 800 lines long.
-    Split it into three focused services: 
-      - UserAuthService (login/logout/sessions) 
-      - UserProfileService (profile CRUD operations)
-      - UserPreferencesService (settings/preferences)
-
-    Ensure all tests still pass.
-
-**When to use this approach:** Refactoring with clear constraints works well in a cloud session because you can set clear boundaries for Claude to follow. Test suites can provide validation, allowing Claude to verify the refactor didn't break any existing functionality.
-
-**What makes this effective:** The task takes time, but doesn't need your active input once the structure is defined. You can start the refactor and review the organized result later, rather than monitoring Claude as it works through the task. The clear scope means Claude is unlikely to need guidance mid-task.
-
-------------------------------------------------------------------------
-
-## Tips for effective use
-
-- Consider adding a test suite to your repository so Claude more easily verify that it has successfully completed a task
-
-- Specify success criteria rather than vague goals like "improve" or "fix"
-
-- Define what should change and what should stay the same in your prompt
-
-- Scope tasks with clear boundaries so Claude doesn't need guidance mid-task
-
-- f you’re thinking “I’ll need to see how this goes first,” consider a local session instead
-
-- Use "Open in CLI" if you realize mid-task that you need to provide guidance
-
----
-
 ## Use Claude Code with a screen reader - Claude Code Docs
 
 Source: https://code.claude.com/docs/en/accessibility
@@ -2371,7 +2231,7 @@ Copy pageCopy page
 
 To set up and enforce Approvals, you need:
 
-- A Claude organization that [qualifies](approvals.md#availability), with [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) to pay for the model runs that a policy starts
+- A Claude organization that [qualifies](approvals.md#availability), with [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) to pay for the model runs that a policy starts
 - The [Claude GitHub App](https://github.com/apps/claude), installed on the repository and [linked to your Claude organization](../13-Enterprise-Admin/admin-setup.md#connected-github-accounts)
 - Permission to merge into the default branch
 - Admin access to the repository on GitHub, to require the **Claude Approvals** check. A private repository also needs a [paid GitHub plan](https://docs.github.com/en/get-started/learning-about-github/githubs-plans)
@@ -2817,7 +2677,7 @@ For the other cases, see [Merges without human review](approvals-github-rules.md
 
 ### [](#billing-for-approvals)Billing for Approvals
 
-Approvals bills your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), by tokens, for the Code Reviews and classifier runs that a policy starts. See [what starts a charge](approvals-setup.md#what-approvals-costs).
+Approvals bills your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), by tokens, for the Code Reviews and classifier runs that a policy starts. See [what starts a charge](approvals-setup.md#what-approvals-costs).
 
 ## [](#set-up-claude-approvals)Set up Claude Approvals
 
@@ -3081,7 +2941,7 @@ By default, when a published page calls a connector, the call uses the account o
 
 When you plan to share a connector-backed page, ask Claude to include a fallback message in each live section that names the connector it needs. A viewer who’s missing the connection then sees what to connect instead of an empty section. You can [share a connector-backed page](#share-an-artifact) within your organization or publicly, as your plan and organization settings allow. Connector calls don’t run for a viewer who opens the public link without signing in to claude.ai, or from outside your organization. That viewer sees the page without its live sections.
 
-If you turn on [live sharing](https://support.claude.com/en/articles/17454700-get-started-with-claude-data#h_9b12806a2a) for a dashboard, the calls you share run through your account. Check what data the dashboard shows before you share it.
+If you turn on [live sharing](../22-Safety-Policy/get-started-with-claude-data.md#h_9b12806a2a) for a dashboard, the calls you share run through your account. Check what data the dashboard shows before you share it.
 
 ### [](#the-page-shows-no-live-data-for-a-viewer)The page shows no live data for a viewer
 
@@ -3162,7 +3022,7 @@ Claude treats your design system as higher precedence than its own choices, and 
 
 ## [](#start-from-a-slides-design-or-docs-template)Start an artifact from a template
 
-The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
+The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_11d5a9a5fa) on your claude.ai account also work from Claude Code. For example, use the [Claude Design](../15-Claude-AI-Features/get-started-with-claude-design.md) template for a visual design, or the [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) template for a document other people will read and edit. Your account can include others, such as Sheets, Whiteboards, or Data. To see which ones your session has, ask Claude to list the artifact templates available to you. To use a template from Claude Code, you need:
 
 - A session where [artifacts are available](#availability)
 - On Team and Enterprise plans, the template turned on for your organization. If it’s off, ask an Owner to [turn the template on](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md#h_6e06d8f1a8) under [**Organization settings \> Artifacts**](https://claude.ai/admin-settings/artifacts) on claude.ai.
@@ -3170,7 +3030,7 @@ The [artifact templates](../15-Claude-AI-Features/what-are-artifacts-and-how-do-
 - For the Docs and Sheets templates, the [Claude Docs connector](#write-a-document-with-claude-docs), which Claude uses to write the content of both. If you [turned the connector off](../06-MCP-Tools/General/mcp.md#disable-claude-ai-connectors), turn it back on first.
 - Claude Code v2.1.265 or later, if you start the Design template with its [`/design` command](#draft-a-design-canvas)
 
-To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_1403132eb8).
+To start from a template, name it or describe what you want, such as “write this plan up as a doc for the team” or “make a shared task spreadsheet”. Claude picks the matching template, fills it from your request and from what the session already has, and gives you the link. To get a file instead, name the format, such as `.csv`. To edit the artifact yourself, open the link, which goes to that template’s editor on claude.ai. You can also keep asking Claude for changes from your session. For export formats, see [View and export](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_1403132eb8).
 
 ### [](#draft-a-design-canvas)Draft a design canvas
 
@@ -3188,7 +3048,7 @@ Claude Docs reaches Claude Code as a claude.ai [connector](../06-MCP-Tools/Gener
 
 ## [](#sync-a-design-system-from-your-repository)Sync a design system from your repository
 
-[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](../21-Account-Support/set-up-your-design-system-in-claude-design-claude-help-center.md), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
+[`/design-sync`](commands.md#all-commands) publishes the components in a React design system’s repository to claude.ai as a [Design System artifact](https://support.claude.com/en/articles/14604397), so your designs use your real components. Run `/design-sync` at the Claude Code prompt in the repository, optionally with a hint such as the design system’s name:
 
 ```python
 /design-sync Acme DS
@@ -4065,9 +3925,9 @@ The command summarizes what it will remove and asks `Reset auto mode configurati
 
 If Claude stops and you see a prompt that says `Blocked by auto mode` for an action you intended, allow the action from that prompt so Claude can retry it. If you choose **Always allow** for a shell command, Claude Code can also add a [permission rule](permissions.md#manage-permissions) for that exact command.
 
-In the desktop app, `/permissions` has no **Recently blocked** tab. If you don’t see a prompt in the app for a blocked action you intended, [name the action and its specifics](permission-modes.md#approvals-you-state-in-conversation) in your next message to let Claude retry it.
+In the [desktop app](../16-Mobile-Desktop/desktop.md), you can also [name the action and its specifics](permission-modes.md#approvals-you-state-in-conversation) in your next message to let Claude retry it.
 
-If you don’t see the `Blocked by auto mode` prompt in the terminal, or the prompt offers no way to allow the action, use the **Recently blocked** tab in `/permissions`:
+In the terminal, you can also approve a blocked action from the **Recently blocked** tab in `/permissions`:
 
 1
 
@@ -4108,7 +3968,7 @@ You can’t approve an action from the tab when its row can’t show all of its 
 
 Notices read like `bash blocked by auto mode · /permissions · Auto mode: [Data Exfiltration]`. To read the command or URL behind one, use the **Recently blocked** tab, a hook, or the conversation:
 
-- **Recently blocked tab**: highlight the action’s row. In [screen reader mode](accessibility.md), every command and input appears before the list.
+- **Recently blocked tab**: in the terminal, highlight the action’s row. In [screen reader mode](accessibility.md), every command and input appears before the list.
 - **Hook**: to capture the exact input of denials programmatically, add a [`PermissionDenied` hook](../07-Hooks/hooks.md#permissiondenied), which receives it as `tool_input`. If your hook reads `reason`, expect no `Auto mode:` prefix, and text such as `Blocked by classifier` instead of `No reason provided`.
 - **Conversation**: find the tool call. If the call appears shortened or folded into a summary line, press `Ctrl+O` to open the [transcript viewer](interactive-mode.md#transcript-viewer).
 
@@ -25644,7 +25504,7 @@ While there isn't a turnkey PR reviewer solution yet, you can use the **[Claude 
 
 ## I’m getting an error message that Claude Max, Ultra, or Pro is required to connect to Claude Code but I should have access through my organization’s Team or Enterprise plan. How can I troubleshoot?
 
-This indicates that you selected the wrong login method from the Claude Code setup screen. Try running /login again and selecting the account associated with your primary work email address. If you’re still unable to connect, see **[Having trouble using your Team or Enterprise account to access Claude Code?](../17-Billing-Plans/using-claude-code-with-your-team-or-enterprise-plan.md#h_540f9e65d8)**
+This indicates that you selected the wrong login method from the Claude Code setup screen. Try running /login again and selecting the account associated with your primary work email address. If you’re still unable to connect, see **[Having trouble using your Team or Enterprise account to access Claude Code?](https://support.claude.com/en/articles/11845131-using-claude-code-with-your-team-or-enterprise-plan#h_540f9e65d8)**
 
 ## What data is sent to Anthropic when using Claude Code with Bedrock/Vertex API keys?
 
@@ -25772,7 +25632,7 @@ Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or 
 
 Copy pageCopy page
 
-Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). If [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md). If [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) govern your access, you also need a role with the cloud sessions permission to start sessions on Anthropic’s infrastructure from the browser, apps, or terminal. Ask an Owner to add it to one of your roles at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 
 A cloud session is a Claude Code session that runs on cloud infrastructure. By default it runs on infrastructure Anthropic manages, or on your organization’s [self-hosted environment](../13-Enterprise-Admin/self-hosted-environments.md) when routed there. The session keeps running after you close your laptop, and you can check on it or steer it from any device. It counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. To let cloud sessions clone your code from GitHub and push branches, connect GitHub with one of the [GitHub connection methods](#github-authentication-options). If your repository is on GitLab, Bitbucket, or another host, see [Platform restrictions](#limitations) for what works. You can start a cloud session from any of these surfaces:
 
@@ -26138,7 +25998,7 @@ To find the work that could make or save you the most money, run `/big-bets` at 
 /big-bets cut our cloud bill
 ```
 
-The dialog that opens tells you if the run uploads your repository. After you confirm the run, Claude works in a cloud session for about an hour and publishes the results as an [artifact](artifacts.md). Claude might use your [connectors](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code). An Enterprise [retention policy](artifacts.md#set-a-retention-policy) can delete the artifact. The policy [generally doesn’t apply](../13-Enterprise-Admin/custom-data-retention-controls-for-enterprise-plans.md) to the cloud session. Where `/big-bets` is available on Team and Enterprise, an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) turns it on or off with the **Big bets** toggle at [**Organization settings \> Claude Code**](https://claude.ai/admin-settings/claude-code). The toggle is off by default on Enterprise. If [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) govern your access, you also need a role with the **Big bets** permission.
+The dialog that opens tells you if the run uploads your repository. After you confirm the run, Claude works in a cloud session for about an hour and publishes the results as an [artifact](artifacts.md). Claude might use your [connectors](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code). An Enterprise [retention policy](artifacts.md#set-a-retention-policy) can delete the artifact. The policy [generally doesn’t apply](https://support.claude.com/en/articles/10440198-custom-data-retention-controls-for-enterprise-plans) to the cloud session. Where `/big-bets` is available on Team and Enterprise, an [Owner](../13-Enterprise-Admin/server-managed-settings.md#access-control) turns it on or off with the **Big bets** toggle at [**Organization settings \> Claude Code**](https://claude.ai/admin-settings/claude-code). The toggle is off by default on Enterprise. If [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md) govern your access, you also need a role with the **Big bets** permission.
 
 While the [**Allow self-hosted environments** setting](../13-Enterprise-Admin/self-hosted-environments.md#availability-and-limitations) is on for your organization, a run that needs to upload your repository stops with `Your organization doesn’t allow this upload`. To avoid the upload, push the repository to github.com and install the [Claude GitHub App](#github-authentication-options) on it.
 
@@ -27457,7 +27317,7 @@ The Wrap-Up Allowance does not apply when you use Claude Code with an API key or
 
 ## If you have usage credits turned on
 
-The included Wrap-Up Allowance is used first. After that, the response continues on usage credits at your standard rates, subject to your usage settings and any spend limit you or your admin have set. The Wrap-Up Allowance does not turn on usage credits or change your usage settings. Usage credits are governed by the **[Usage Credit Terms](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md)** and, where applicable, the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**. The included amount may differ when usage credits are enabled.
+The included Wrap-Up Allowance is used first. After that, the response continues on usage credits at your standard rates, subject to your usage settings and any spend limit you or your admin have set. The Wrap-Up Allowance does not turn on usage credits or change your usage settings. Usage credits are governed by the **[Usage Credit Terms](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans)** and, where applicable, the **[Supplemental Credit Terms](https://www.anthropic.com/legal/credit-terms)**. The included amount may differ when usage credits are enabled.
 
 ## What it is not
 
@@ -30238,7 +30098,7 @@ Claude Code deletes the files in the paths below once they’re older than [`cle
 | `projects/<project>/<session>/subagents/` | [Subagent](../09-Agents-Patterns/sub-agents.md) transcripts in the same format as the session transcript, removed with the parent session transcript when it ages out |
 | `projects/<project>/<session>/tool-results/` | Large tool outputs spilled to separate files, your messages that were too long to send in full, and full-size copies of [images that MCP tools return](../06-MCP-Tools/General/mcp.md#images-in-tool-results) |
 | `projects/<project>/<session>/mcp-tasks/` | What a resumed session needs to follow its running [MCP tasks](../06-MCP-Tools/General/mcp.md#mcp-tasks-that-run-on-the-server) again, and the results of finished tasks that Claude hasn’t read yet |
-| `projects/<project>.<hash>/connector-downloads/` | Files Claude [saved from a connector](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them#h_4c5bd074f6) |
+| `projects/<project>.<hash>/connector-downloads/` | Files Claude [saved from a connector](../15-Claude-AI-Features/send-files-to-connected-apps-and-save-files-from-them.md#h_4c5bd074f6) |
 | `file-history/<session>/` | Pre-edit snapshots of files Claude changed, used for [checkpoint restore](checkpointing.md). Holds snapshots for the 100 most recent checkpoints; snapshot files that no retained checkpoint references are deleted, except each file’s first snapshot |
 | `plans/` | Plan files written during [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) |
 | `debug/` | Per-session debug logs, written while debug logging is on, such as when you start with [`--debug`](cli-reference.md#cli-flags) or run `/debug` |
@@ -31011,7 +30871,7 @@ On Team and Enterprise plans, you don’t see a **Continue in project** option i
 A session on your own machine gets the same sidebar menu at claude.ai/code once you connect it through [Remote Control](remote-control.md#start-a-remote-control-session). From a project, Claude can’t read the transcript of a session that connected while the [**Require trusted devices**](remote-control.md#trusted-devices) setting was on for your account. If that setting is off:
 
 1.  If the session isn’t connected yet, run `/remote-control` in it. If it connected while that setting was on, disconnect it and connect it again first.
-2.  In a browser, find the session’s row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Continue in project** submenu.
+2.  In a browser, find the session’s row in the sidebar at [claude.ai/code](https://claude.ai/code), open its menu, and pick from the **Move \> Continue in project** submenu.
 
 #### [](#bring-work-into-a-project-yourself)Bring a session’s work into a project yourself
 
@@ -31362,9 +31222,9 @@ Projects aren’t available to some organizations, including those that have:
 - [HIPAA enabled](hipaa-setup.md)
 - [Zero Data Retention](zero-data-retention.md)
 - Customer-managed encryption keys (CMEK)
-- Some [custom data retention](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
+- Some [custom data retention](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) settings. If yours is one of them, you see “Projects isn’t available for organizations with a custom data retention period” when you turn on the **Project coordinator** setting.
 
-On Enterprise, members need a [seat type](https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
+On Enterprise, members need a [seat type](../17-Billing-Plans/purchase-and-manage-seats-on-enterprise-plans.md) other than **Lite**, such as **Standard** or **Chat**. To change a member’s seat type, go to [**Organization settings \> Members**](https://claude.ai/admin-settings/members).
 
 ### [](#give-custom-roles-access-to-projects)Give custom roles access to Projects
 
@@ -31432,7 +31292,7 @@ Several Claude Code features let more than one session work at the same time, so
 
 ### [](#classic-projects)Classic projects
 
-A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](../15-Claude-AI-Features/what-are-projects.md). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
+A classic project is the earlier kind of project in claude.ai chat and Cowork. It groups conversations and reference files, without threads or a [Project coordinator](#how-a-project-is-organized). To use or upgrade one, see [What are projects?](https://support.claude.com/en/articles/9517075-what-are-projects). If you’re an Owner, see [Members keep classic projects](#members-keep-classic-projects).
 
 ## [](#limitations)Limitations
 
@@ -31993,7 +31853,7 @@ Code Review is generally available. PR Steward and Claude Approvals are in publi
 
 ### [](#how-each-claude-ship-agent-is-billed)How each Claude Ship agent is billed
 
-Each agent is billed on token usage through your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), separately from your plan’s included usage. Approvals bills for [classifier](approvals-classifiers.md) runs and the Code Reviews that a policy asks for.
+Each agent is billed on token usage through your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), separately from your plan’s included usage. Approvals bills for [classifier](approvals-classifiers.md) runs and the Code Reviews that a policy asks for.
 
 Eligible Enterprise organizations can claim promotional Claude Ship credits. For who qualifies, the amount, and the dates, see the [credit terms](https://support.claude.com/en/articles/17603594-free-code-review-promotional-credits-for-claude-enterprise).
 
@@ -32227,7 +32087,7 @@ Configure cloud environments for Claude Code cloud sessions: network access leve
 
 Copy pageCopy page
 
-Cloud environments apply to [cloud sessions](claude-code-on-the-web.md), which are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Cloud environments apply to [cloud sessions](claude-code-on-the-web.md), which are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 Each [cloud session](claude-code-on-the-web.md) runs in a cloud environment. You can configure an environment to allow or deny [network access](#access-levels), [set environment variables](#set-environment-variables) for the session, store [network secrets](#add-network-secrets), and run a [setup script](#setup-scripts) before Claude starts working. The same environments apply wherever you start a cloud session:
 
@@ -33146,7 +33006,7 @@ Self-hosted environments
 
 ## Automate work with scheduled tasks - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/web-scheduled-tasks
+Source: https://code.claude.com/docs/en/routines
 Path: 02-Claude-Code-CLI/code-claude-com-web-scheduled-tasks.md
 
 ## On this page
@@ -33540,10 +33400,10 @@ When you create a scheduled task, all of your currently connected connectors are
 
 For a task that runs in your organization’s self-hosted environment, see [Permissions and tool approval](../13-Enterprise-Admin/self-hosted-environments-configuration.md#permissions-and-tool-approval).
 
-When a run starts a new session on Anthropic’s cloud, that session begins in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) unless auto mode is unavailable. In auto mode, a classifier model allows or blocks actions that would otherwise wait for your approval. A run still stops and waits for an answer in cases such as these:
+When a run starts a new session on Anthropic’s cloud, that session begins in [auto mode](permission-modes.md#eliminate-prompts-with-auto-mode) unless auto mode is unavailable. In auto mode, a classifier model allows or blocks actions that would otherwise wait for your approval. A run can still stop and wait for you to answer a permission prompt, for example:
 
 - **Actions that prompt even in auto mode**: for example, an action that matches an [ask rule](permissions.md#manage-permissions). See [How auto mode evaluates actions](permission-modes.md#how-auto-mode-evaluates-actions)
-- **Repeated blocks**: once blocks reach auto mode’s [repeated-block thresholds](permission-modes.md#repeated-block-thresholds), a permission prompt appears in the run’s session and waits until someone answers it
+- **Repeated blocks**: once blocks reach auto mode’s [repeated-block thresholds](permission-modes.md#repeated-block-thresholds), a permission prompt can appear in the run’s session
 
 If auto mode is unavailable, such as when your organization turned it off or the task’s model doesn’t support it, the run keeps the permission mode it launched in. To answer a waiting prompt, open the run from the task’s [detail page](#view-and-interact-with-runs).
 
@@ -34383,7 +34243,7 @@ Copy pageCopy page
 
 ## [](#pricing)Pricing
 
-Code Review is billed on token usage through [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), separately from your plan’s included usage. Reviews are billed to your organization, not to the developer who opened the PR or requested the review. Costs appear on your Anthropic bill regardless of whether your organization uses Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry for other Claude Code features.
+Code Review is billed on token usage through [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), separately from your plan’s included usage. Reviews are billed to your organization, not to the developer who opened the PR or requested the review. Costs appear on your Anthropic bill regardless of whether your organization uses Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry for other Claude Code features.
 
 ### [](#how-often-reviews-run)How often reviews run
 
@@ -35398,7 +35258,7 @@ This title on the **Claude Code Review** check means that the repository has a [
 When your organization’s budget can’t cover a review, Code Review skips the review and Claude posts a comment on the pull request that begins with “⚠️ Code review skipped”. In some of these cases a check run titled **Code review declined** also appears. The comment’s wording tells you why the review was skipped:
 
 - **“has reached its monthly code review spending cap”**: the [monthly spend limit for Code Review](code-review-costs.md#limit-your-spend) was reached. Reviews resume at the start of the next billing period. To get them sooner, ask an Owner to raise the limit.
-- **“has no extra usage available to pay for this review”**: your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) balance is empty, or its overall monthly spend limit was reached. Ask an Owner to [add usage credits or raise that limit](code-review-costs.md#limit-your-spend).
+- **“has no extra usage available to pay for this review”**: your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) balance is empty, or its overall monthly spend limit was reached. Ask an Owner to [add usage credits or raise that limit](code-review-costs.md#limit-your-spend).
 - **“is too low to start another review”**: what’s left of the budget or balance is less than the expected cost of one review. Ask an Owner to [raise the limit or add usage credits](code-review-costs.md#limit-your-spend).
 
 After the budget is restored, comment `@claude review` on the pull request to get the review that was skipped. The [conditions for comment commands](code-review-pull-requests.md#comment-commands) apply, so the commenter needs write access.
@@ -35651,7 +35511,7 @@ Not every command appears for every user. Availability depends on your platform,
 
 | Command | Purpose |
 |:---|:---|
-| `/access` | Open a read-only list of the verification programs your account is in, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program.md). Requires a Claude subscription and Claude Code v2.1.334 or later |
+| `/access` | Open a read-only list of the verification programs your account is in, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program). Requires a Claude subscription and Claude Code v2.1.334 or later |
 | `/add-dir <path>` | Add a working directory for file access. Type a partial path to see matching directory suggestions; press `Tab` to accept one. Most `.claude/` configuration [isn’t discovered](permissions.md#additional-directories-grant-file-access-not-configuration) from the added directory. You can’t add most [network paths](errors.md#working-directory-is-a-network-path), such as `\\server\share`. After a successful add, your [`DirectoryAdded` hooks](../07-Hooks/hooks.md#directoryadded) run. If you run `/add-dir` while Claude is responding, Claude’s next tool call can access the directory once you confirm the add |
 | `/advisor [model|off]` | The advisor is deprecated and turns off starting in January 2027. Enable or disable the [advisor tool](advisor.md), which consults a second model for guidance at key moments during a task. Accepts `fable`, `opus`, `sonnet`, or a full model ID. `fable` requires [Fable access](advisor.md#choose-an-advisor-model) |
 | `/agents` | Print a reminder to ask Claude to create or manage [subagents](../09-Agents-Patterns/sub-agents.md), or to edit `.claude/agents/` or `~/.claude/agents/` directly. On v2.1.197 and earlier, opens an interactive interface for creating and managing subagent configurations |
@@ -35756,7 +35616,7 @@ Not every command appears for every user. Availability depends on your platform,
 | `/simplify [target]` | **[Skill](../08-Plugins-Skills/skills.md#bundled-skills).** Review the changed code for cleanup opportunities and apply the fixes. Four review [agents](../09-Agents-Patterns/sub-agents.md) run in parallel, covering reuse of existing helpers, simplification, efficiency, and whether the change is at the right level of abstraction. The review doesn’t look for correctness bugs. Use `/code-review` to find bugs. Pass a path or PR reference to review a specific target |
 | `/skill-doctor` | Show what each of your [skills](../08-Plugins-Skills/skills.md) costs in context and how often it gets used, so you can [find skills to turn off](../08-Plugins-Skills/skills.md#find-unused-skills). Requires Claude Code v2.1.252 or later and [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) |
 | `/skills` | List available [skills](../08-Plugins-Skills/skills.md). Type to filter the list by name, description, or source. Press `t` to sort by token count, `Space` or `Enter` to [cycle a skill’s visibility to Claude and the `/` menu](../08-Plugins-Skills/skills.md#override-skill-visibility-from-settings), and `Esc` to save and close. You can’t cycle plugin skills, skills whose frontmatter sets `disable-model-invocation: true`, or skills with a `skillOverrides` entry in managed settings or the `--settings` flag |
-| `/slides [brief]` | **[Skill](../08-Plugins-Skills/skills.md#bundled-skills).** Make a new presentation as a [Claude Slides](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them-claude-help-center.md#h_11d5a9a5fa) artifact filled from your brief, for example `/slides a quarterly review of the platform team`. Requires Claude Code v2.1.265 or later, a session where [artifacts are available](artifacts.md#availability), and an account where the [Slides template is available](artifacts.md#start-from-a-slides-design-or-docs-template); otherwise the command doesn’t appear. Available on the Anthropic API. On Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, and Claude Platform on AWS, artifacts aren’t available, so the command is unavailable there |
+| `/slides [brief]` | **[Skill](../08-Plugins-Skills/skills.md#bundled-skills).** Make a new presentation as a [Claude Slides](../15-Claude-AI-Features/what-are-artifacts-and-how-do-i-use-them.md#h_11d5a9a5fa) artifact filled from your brief, for example `/slides a quarterly review of the platform team`. Requires Claude Code v2.1.265 or later, a session where [artifacts are available](artifacts.md#availability), and an account where the [Slides template is available](artifacts.md#start-from-a-slides-design-or-docs-template); otherwise the command doesn’t appear. Available on the Anthropic API. On Amazon Bedrock, Google Cloud’s Agent Platform, Microsoft Foundry, and Claude Platform on AWS, artifacts aren’t available, so the command is unavailable there |
 | `/stats` | Alias for `/usage`. Opens on the Stats tab |
 | `/status` | Open the Settings interface on the Status tab, showing version, model, account, and connectivity. A `Session kind` row reads `background job · attached` or `background job · unattended` in a [background session](../09-Agents-Patterns/agent-view.md), depending on whether a terminal is attached, and `interactive` in any other session. Works while Claude is responding |
 | `/statusline` | Configure Claude Code’s [status line](statusline.md). Describe what you want, or run without arguments to auto-configure from your shell prompt |
@@ -35772,7 +35632,7 @@ Not every command appears for every user. Availability depends on your platform,
 | `/theme` | Change the color theme. Includes an `auto` option that matches your terminal’s light or dark background, light and dark variants, colorblind-accessible (daltonized) themes, ANSI themes that use your terminal’s color palette, and any [custom themes](terminal-config.md#create-a-custom-theme) from `~/.claude/themes/` or plugins. Select **New custom theme…** to create one |
 | `/tui [classic|fullscreen]` | Set the terminal UI renderer and relaunch into it. `fullscreen` enables the [flicker-free alt-screen renderer](fullscreen.md). `default`, or `classic` on v2.1.327 or later, selects the classic renderer. With no argument, prints the active renderer |
 | `/ultraplan <prompt>` | Removed. Use [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode) instead. Previously sent a planning task to a [cloud session](claude-code-on-the-web.md) for review in your browser |
-| `/ultrareview [PR or branch]` | Run a deep, multi-agent code review in a cloud sandbox with [ultrareview](ultrareview.md). Pass a PR reference to review that pull request, or a base branch or commit to change the comparison base. The preferred invocation is `/code-review ultra`, and `/ultrareview` is an alias. Includes 3 free runs on Pro, Max, and Ultra, then requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| `/ultrareview [PR or branch]` | Run a deep, multi-agent code review in a cloud sandbox with [ultrareview](ultrareview.md). Pass a PR reference to review that pull request, or a base branch or commit to change the comparison base. The preferred invocation is `/code-review ultra`, and `/ultrareview` is an alias. Includes 3 free runs on Pro, Max, and Ultra, then requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 | `/update-config [request]` | **[Skill](../08-Plugins-Skills/skills.md#bundled-skills).** Describe a settings change, such as allowing a command, setting an environment variable, or adding a [hook](../07-Hooks/hooks.md), and Claude edits the matching [`settings.json`](settings.md) file. For options such as theme and model, use `/config` instead |
 | `/upgrade` | Open the upgrade page in your browser to switch to a higher plan tier. When no browser can open the page, for example over SSH, the command prints the page’s URL above its sign-in prompt. Printing the URL requires Claude Code v2.1.323 or later |
 | `/usage` | Show session cost, plan usage limits, and activity stats. On a Pro, Max, Ultra, Team, or Enterprise plan, includes a [breakdown of what counts against your plan limits](../17-Billing-Plans/costs.md#plan-usage-breakdown). Behind a Claude apps gateway that tracks spend, shows [your spend through the gateway](../13-Enterprise-Admin/claude-apps-gateway-spend-limits.md#usage-warnings-in-claude-code). `/cost` and `/stats` are aliases |
@@ -38216,7 +38076,7 @@ Each variable’s row also states its own rule.
 | `DO_NOT_TRACK` | Set to `1` to opt out of telemetry, with the same effect as `DISABLE_TELEMETRY`, including on [feature-flag fetching](#features-that-need-feature-flag-fetching). Claude Code reads this variable as a standard boolean, so `0` leaves telemetry on, and honors it as the cross-tool convention recognized by many developer CLIs |
 | `ENABLE_BETA_TRACING_DETAILED` | Set to `1`, and set `BETA_TRACING_ENDPOINT` to your OTLP/HTTP collector endpoint, to turn on [detailed beta tracing](../13-Enterprise-Admin/monitoring-usage.md#traces-beta), which adds content-bearing span attributes and the `claude_code.hook` span. Interactive CLI sessions also require your organization to be allowlisted for the beta. Both variables are ignored in [project and local settings](settings-reference.md#variables-claude-code-ignores-in-env) |
 | `ENABLE_CLAUDEAI_MCP_SERVERS` | Set to `false` to stop Claude Code from fetching [claude.ai MCP servers](../06-MCP-Tools/General/mcp.md#use-mcp-servers-from-claude-ai). Enabled by default for logged-in users. To turn them off from a settings file, use the [`disableClaudeAiConnectors`](settings-reference.md#disableclaudeaiconnectors) setting instead |
-| `ENABLE_PROMPT_CACHING_1H` | Set to `1` to request a 1-hour [prompt cache TTL](prompt-caching.md#cache-lifetime) instead of the default 5 minutes. Intended for API key, [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md), and [Claude Platform on AWS](claude-platform-on-aws.md) users. For subscription users within included usage, Claude Code requests the 1-hour TTL automatically on the [main conversation](prompt-caching.md#which-ttl-each-request-gets). Subscription users drawing on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) can set it to keep the 1-hour TTL. 1-hour cache writes are billed at a higher rate. To choose the TTL separately for the main conversation and for requests outside it, use `CLAUDE_CODE_PROMPT_CACHE_TTL` and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`, which take precedence over this variable |
+| `ENABLE_PROMPT_CACHING_1H` | Set to `1` to request a 1-hour [prompt cache TTL](prompt-caching.md#cache-lifetime) instead of the default 5 minutes. Intended for API key, [Amazon Bedrock](amazon-bedrock.md), [Google Cloud’s Agent Platform](google-vertex-ai.md), [Microsoft Foundry](microsoft-foundry.md), and [Claude Platform on AWS](claude-platform-on-aws.md) users. For subscription users within included usage, Claude Code requests the 1-hour TTL automatically on the [main conversation](prompt-caching.md#which-ttl-each-request-gets). Subscription users drawing on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) can set it to keep the 1-hour TTL. 1-hour cache writes are billed at a higher rate. To choose the TTL separately for the main conversation and for requests outside it, use `CLAUDE_CODE_PROMPT_CACHE_TTL` and `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`, which take precedence over this variable |
 | `ENABLE_PROMPT_CACHING_1H_BEDROCK` | Deprecated. Use `ENABLE_PROMPT_CACHING_1H` instead. Has no effect on [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions, even when the gateway routes to Amazon Bedrock |
 | `ENABLE_TOOL_SEARCH` | Controls [MCP tool search](../06-MCP-Tools/General/mcp.md#scale-with-mcp-tool-search). Unset or `true` defers MCP tools, except in the [cases that keep tool search off](../06-MCP-Tools/General/mcp.md#configure-tool-search). `auto` turns tool search on once definitions reach 10% of the context window. `auto:N` sets a custom threshold, such as `auto:5` for 5%. `false` loads all tools upfront. If a gateway rejects tool search, see [Tool search through an LLM gateway](../06-MCP-Tools/General/mcp.md#tool-search-through-a-gateway) |
 | `FORCE_AUTOUPDATE_PLUGINS` | Set to `1` to force plugin auto-updates even when the main auto-updater is disabled via `DISABLE_AUTOUPDATER` |
@@ -39888,7 +39748,7 @@ Claude Code blocks further requests until the reset time shown in the message. T
 - In the Code tab of the [Desktop app](../16-Mobile-Desktop/desktop.md), the session-limit card offers an **Auto-continue when limits reset** checkbox. When it’s checked, the Desktop app retries the interrupted turn after the reset and shows the retry time on the card. To turn automatic continue off, uncheck the checkbox, and also [turn it off in the CLI](interactive-mode.md#turn-automatic-continue-off).
 - For the Opus or Sonnet limit, run `/model` and switch to a model outside that family to keep working. Each model has its own prompt cache, so the next request re-reads the whole conversation with no cache hits; see [Switching models](prompt-caching.md#switching-models)
 - Run `/usage` to see your plan limits and when they reset
-- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) for how this is billed.
+- Run `/usage-credits` to buy additional usage on Pro, Max, and Ultra, or to request it from your admin on Team and Enterprise. See [usage credits for paid plans](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) for how this is billed.
 - To upgrade your plan for higher base limits, see [claude.com/pricing](../17-Billing-Plans/pricing.md)
 
 Before a window runs out, Claude Code can warn you that you’ve used most of it, with a message such as `You've used 85% of your session limit · resets 3:45pm`. To watch your remaining allowance, add the `rate_limits` fields to a [custom status line](statusline.md#rate-limit-usage), or in the Desktop app click the [usage ring](../16-Mobile-Desktop/desktop.md#check-usage).
@@ -39957,7 +39817,7 @@ The trailing sentence names where to check service health and varies by provider
 
 ### [](#youve-hit-your-monthly-spend-limit)You’ve hit your monthly spend limit
 
-Your plan’s included usage can’t cover this request, and the [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
+Your plan’s included usage can’t cover this request, and the [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) that would otherwise pay for it have reached a spend limit. Your plan can’t cover a request when one of its usage windows has run out, or when only usage credits pay for the request. One example is a request to a model that [bills to usage credits](model-config.md#fable-and-usage-credits). The words before the `·` name the limit that blocked you, such as your org’s monthly spend limit, and the text after it says how to get that limit increased. In a cloud session or under [Remote Control](remote-control.md), that text gives no URL, and a message about your own `monthly spend limit` doesn’t say how to raise it. Other sessions show forms like these:
 
 ```python
 You've hit your monthly spend limit · raise it at https://claude.ai/settings/usage?from=cc_cli_limit_message
@@ -40028,7 +39888,7 @@ If a failure such as a dropped connection comes with no reason from the server, 
 
 - If the message includes a reason, choose a limit that satisfies it, such as a lower amount
 - If the message shows only the generic form, retry; the failure may be transient
-- If the change keeps failing, make it from your [claude.ai billing settings](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) in the browser instead
+- If the change keeps failing, make it from your [claude.ai billing settings](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) in the browser instead
 
 ## [](#authentication-errors)Authentication errors
 
@@ -45775,7 +45635,7 @@ If you authenticate through a cloud provider or an Anthropic Console API key, th
 | [Compliance API](../04-API-Reference/Admin/compliance.md) | ✗ | ✗ | ✗ | ✗ | ✓ |
 | [Zero Data Retention](zero-data-retention.md) | ✗ | ✗ | ✗ | ✗ | ✓ ^([7](#fn7)) |
 
-⁶ On Enterprise, requires [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
+⁶ On Enterprise, requires [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md). See [Use Claude Code in the cloud](claude-code-on-the-web.md).  
 ⁷ Not included in the standard Enterprise plan. Requires separate enablement by Anthropic for qualified accounts. See [Zero Data Retention](zero-data-retention.md). For pricing and the full plan comparison, see [Team plans](../17-Billing-Plans/what-is-the-team-plan.md) and [Enterprise plans](../17-Billing-Plans/what-is-the-enterprise-plan.md).
 
 ### [](#ultra-plan)Ultra plan
@@ -46879,7 +46739,7 @@ With quick setup or manual setup, you configure one repository at a time. To rol
 - Store the authentication secret as an organization-level Actions secret so each repository doesn’t need its own copy
 - Add the workflow file to each repository that should run the Claude Code GitHub Action, or define the job once as a [reusable workflow](https://docs.github.com/en/actions/using-workflows/reusing-workflows) that each repository calls
 
-For a secret shared across repositories, authenticate with an API key from the [Claude Console](../04-API-Reference/Other/platform-claude-com-playground.md) rather than an OAuth token, since an OAuth token is tied to the subscription of the person who ran `claude setup-token`. To avoid storing a long-lived secret entirely, authenticate through workload identity federation, where the Claude Code GitHub Action exchanges the workflow’s GitHub OpenID Connect (OIDC) token for Claude API access through a Claude Console service account. Set these inputs:
+For a secret shared across repositories, use a Claude Console API key that keeps working after its creator leaves, such as a [service account key](../04-API-Reference/Other/manage-claude-api-keys.md#key-types) scoped to one [Console workspace](../04-API-Reference/Other/manage-claude-workspaces.md). Avoid an OAuth token, which is tied to the subscription of the person who ran `claude setup-token`. To avoid storing a long-lived secret entirely, authenticate through workload identity federation, where the Claude Code GitHub Action exchanges the workflow’s GitHub OpenID Connect (OIDC) token for Claude API access through a Claude Console service account. Set these inputs:
 
 - `anthropic_federation_rule_id`: the federation rule ID, `fdrl_...`
 - `anthropic_organization_id`: your Anthropic organization ID
@@ -48969,12 +48829,12 @@ Before v2.1.286, these limits held only partly: an interactive `--bare` session 
 
 ### [](#background-tasks-at-exit)Background tasks at exit
 
-After Claude finishes its turn and stdin has closed, a `claude -p` run can stay open to wait for background work that Claude started. Unless a background command that the main conversation started is still running, Claude Code stops whatever is still running after 10 minutes of continuous idle waiting by default and drops its partial result. To change the 10-minute cap, set [`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`](env-vars.md), or set it to `0` to wait without one. The run waits for background work such as background commands, subagents and workflows, Monitor watches, and pending `/loop` wakeups:
+After Claude finishes its turn and stdin has closed, a `claude -p` run can stay open to wait for background work that Claude started. By default, Claude Code stops background work 10 minutes after Claude’s most recent turn and discards that work’s partial results. Work can continue past this 10-minute cap while a [self-paced `/loop` wakeup](scheduled-tasks.md#let-claude-choose-the-interval) is pending or a [background command](tools-reference.md#background-commands) from the main conversation is running. To change the cap, set [`CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`](env-vars.md) in milliseconds, or to `0` for no cap. The run waits for background work such as background commands, subagents and workflows, Monitor watches, and pending `/loop` wakeups:
 
 - **[Background commands](tools-reference.md#background-commands)**: for a command that the main conversation started, for example a dev server or a watch build, the run waits until the command exits or reaches its [time limit](tools-reference.md#time-limit-for-background-commands). Claude then takes one more turn with the outcome. While the command runs, the 10-minute cap doesn’t end the wait.
 - **Background [subagents](../09-Agents-Patterns/sub-agents.md) and workflows**: the run stays open until each one finishes or the 10-minute cap ends the wait.
 - **[Monitor](tools-reference.md#monitor-tool) watches**: the run waits until the watch times out or the 10-minute cap ends the wait, whichever comes first. While it waits, Claude keeps responding to what the watch reports. By default, a watch times out five minutes after Claude starts it.
-- **Pending wakeups**: in a run whose prompt you passed as text rather than with `--input-format stream-json`, when Claude has scheduled a [self-paced `/loop` wakeup](scheduled-tasks.md#let-claude-choose-the-interval), the run waits for each wakeup to fire and runs its iteration until the [loop ends](scheduled-tasks.md#stop-a-loop), even past the 10-minute cap.
+- **Pending wakeups**: if you use the default `--input-format text`, Claude Code waits for each [self-paced `/loop` wakeup](scheduled-tasks.md#let-claude-choose-the-interval) that Claude schedules. Wakeups continue until the [loop ends](scheduled-tasks.md#stop-a-loop), even past the 10-minute cap. To cap other background work while a wakeup is pending, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` explicitly, for example to `600000` for 10 minutes.
 
 When stderr is a terminal and the run has waited five seconds, Claude Code prints a line to stderr that starts with `Waiting for background work to finish` and names the work. With [`json` or `stream-json` output](#get-structured-output), the line prints only when stdout isn’t a terminal, so the JSON your script reads never carries it. Background work can stop before it finishes or times out, for example:
 
@@ -49357,8 +49217,8 @@ Copy pageCopy page
 
 The unified HIPAA configuration is an organization setting on Claude Enterprise plans, for organizations that handle protected health information (PHI) and have a Business Associate Agreement (BAA) with Anthropic. It includes chat, Claude Code (local mode), Cowork (local mode), unified Claude, Claude Code cloud sessions, scheduled tasks that run in the cloud, and Remote Control. It also restricts features in these products. Applying the unified HIPAA configuration doesn’t turn on cloud sessions, cloud scheduled tasks, or Remote Control. Your BAA covers cloud sessions, cloud scheduled tasks, and Remote Control only after the unified HIPAA configuration is applied and an Owner has the feature turned on. Instead of the unified configuration, your organization might have one of these:
 
-- **[The earlier HIPAA configuration](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md#h_0661d987dc)** for Claude Code (local mode) and Cowork (local mode): cloud sessions, cloud scheduled tasks, and Remote Control aren’t available under it
-- **[HIPAA enabled for chat only](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md#h_8fa7e371d8)**: no HIPAA configuration is applied to Claude Code or Cowork. See [Healthcare compliance (BAA)](../13-Enterprise-Admin/legal-and-compliance.md#healthcare-compliance-baa) for when your BAA extends to Claude Code.
+- **[The earlier HIPAA configuration](https://support.claude.com/en/articles/17318731#h_0661d987dc)** for Claude Code (local mode) and Cowork (local mode): cloud sessions, cloud scheduled tasks, and Remote Control aren’t available under it
+- **[HIPAA enabled for chat only](https://support.claude.com/en/articles/17318731#h_8fa7e371d8)**: no HIPAA configuration is applied to Claude Code or Cowork. See [Healthcare compliance (BAA)](../13-Enterprise-Admin/legal-and-compliance.md#healthcare-compliance-baa) for when your BAA extends to Claude Code.
 
 To find out whether the unified one is applied, see [Check which configuration is applied](#check-which-configuration-is-applied). On this page, “the HIPAA configuration” means the unified one or the earlier one.
 
@@ -49370,7 +49230,7 @@ To find out whether the unified one is applied, see [Check which configuration i
 
 The Claude Code extensions for VS Code and JetBrains aren’t part of (local mode). They keep working with the HIPAA configuration applied, but your BAA doesn’t cover them. See the [Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for the full list of Eligible Services.
 
-This page is for the IT or security administrator who prepares developers’ computers, and for the Owner who turns on cloud features. The Primary Owner of your Claude organization applies the configuration itself. [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md) explains what your BAA includes, which settings turn off, and how to apply the configuration. If members of your organization also use Cowork, follow [Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup) as well. The table shows when to do each part of the setup:
+This page is for the IT or security administrator who prepares developers’ computers, and for the Owner who turns on cloud features. The Primary Owner of your Claude organization applies the configuration itself. [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731) explains what your BAA includes, which settings turn off, and how to apply the configuration. If members of your organization also use Cowork, follow [Set up Cowork (local mode) for a HIPAA-ready organization](https://claude.com/docs/cowork/hipaa-setup) as well. The table shows when to do each part of the setup:
 
 | When | What to do |
 |:---|:---|
@@ -49391,7 +49251,7 @@ With the HIPAA configuration applied, ask members to back up local work before y
 
 ### [](#check-how-developers-sign-in-and-connect)Check how developers sign in and connect
 
-The HIPAA configuration takes effect only in sessions where a developer signs in with a Claude Enterprise account and Claude Code connects directly to the Claude API. On any other connection, developers can keep using Claude Code, but it doesn’t apply the [HIPAA configuration](#what-developers-see-in-claude-code). The table shows which connections are eligible. To find out whether your BAA covers a session in a “No” row, see [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md).
+The HIPAA configuration takes effect only in sessions where a developer signs in with a Claude Enterprise account and Claude Code connects directly to the Claude API. On any other connection, developers can keep using Claude Code, but it doesn’t apply the [HIPAA configuration](#what-developers-see-in-claude-code). The table shows which connections are eligible. To find out whether your BAA covers a session in a “No” row, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
 
 | How Claude Code connects | Eligible for the HIPAA configuration |
 |:---|:---|
@@ -49496,7 +49356,7 @@ Even with these keys deployed, some sessions can still run without the HIPAA con
 - **Server-managed settings**: if your organization also uses [server-managed settings](../13-Enterprise-Admin/server-managed-settings.md), have an Owner add the same keys there. [How Claude Code combines managed sources](../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) explains which source applies.
 - **Versions older than v2.1.285**: these versions ignore `allowedProviders`, so they can still start on a cloud provider or a gateway. To make v2.1.163 through v2.1.284 refuse to start, you can add [`requiredMinimumVersion`](settings-reference.md#requiredminimumversion) set to `"2.1.285"` to the same managed settings as the [sample keys](#deploy-managed-settings). Versions before v2.1.163 ignore `requiredMinimumVersion` as well as `allowedProviders`, so [update those computers](#update-claude-code-and-claude-desktop).
 
-To find out whether your BAA covers a session that runs without the HIPAA configuration, see [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md).
+To find out whether your BAA covers a session that runs without the HIPAA configuration, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
 
 ### [](#restrict-claude-desktop-sign-in)Restrict Claude Desktop sign-in
 
@@ -49640,7 +49500,7 @@ These limits apply even after an Owner turns cloud sessions on:
 
 ## [](#what-developers-see-in-claude-code)What developers see in Claude Code
 
-With the HIPAA configuration applied, some Claude Code features are off or behave differently in the terminal. The table lists the changes developers are most likely to ask you about. For the earlier configuration, the [HIPAA feature availability table](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md) lists Claude Code and Cowork features, including the ones an Owner can turn back on. For the unified one, see [Unified Claude Coverage for HIPAA customers](../22-Safety-Policy/unified-claude-coverage-for-hipaa-customers-claude-help-center.md).
+With the HIPAA configuration applied, some Claude Code features are off or behave differently in the terminal. The table lists the changes developers are most likely to ask you about. For the earlier configuration, the [HIPAA feature availability table](../13-Enterprise-Admin/business-associate-agreements-baa-for-commercial-customers.md) lists Claude Code and Cowork features, including the ones an Owner can turn back on. For the unified one, see [Unified Claude Coverage for HIPAA customers](https://support.claude.com/en/articles/17318731).
 
 | What a developer notices | Why |
 |:---|:---|
@@ -52235,8 +52095,8 @@ Path: 02-Claude-Code-CLI/llms.md
 
 ## Manage API key environment variables in Claude Code | Claude Help Center
 
-Source: https://support.claude.com/en/articles/12304248-managing-api-key-environment-variables-in-claude-code
-Path: 02-Claude-Code-CLI/managing-api-key-environment-variables-in-claude-code.md
+Source: https://support.claude.com/en/articles/12304248-manage-api-key-environment-variables-in-claude-code
+Path: 02-Claude-Code-CLI/manage-api-key-environment-variables-in-claude-code.md
 
 # Manage API key environment variables in Claude Code
 
@@ -53294,7 +53154,7 @@ On the Anthropic API, a Fable model appears in the `/model` picker unless [`avai
 
 #### [](#fable-and-usage-credits)Fable and usage credits
 
-Depending on your plan and seat tier, Fable usage can bill to [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) instead of drawing on your plan’s included limits. When it does, the `/model` picker shows “Requires usage credits” on the Fable row. To manage usage credits, see [Add usage credits to your subscription](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription). In interactive sessions, Claude Code can show a Fable usage-credits consent prompt. You can continue on Fable using usage credits or switch to your default model. You can also dismiss the prompt:
+Depending on your plan and seat tier, Fable usage can bill to [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) instead of drawing on your plan’s included limits. When it does, the `/model` picker shows “Requires usage credits” on the Fable row. To manage usage credits, see [Add usage credits to your subscription](../17-Billing-Plans/costs.md#add-usage-credits-to-your-subscription). In interactive sessions, Claude Code can show a Fable usage-credits consent prompt. You can continue on Fable using usage credits or switch to your default model. You can also dismiss the prompt:
 
 - When you select a Fable model with `/model`, you keep your current model.
 - Mid-session, Claude Code either [ends the turn](errors.md#the-prompt-to-confirm-went-unanswered) or continues it on your default model.
@@ -53787,7 +53647,7 @@ The fallback model must have a context window at least as large as the session�
 
 #### [](#security-research-and-biology-workloads)Security research and biology workloads
 
-Workloads in offensive security or biology, including penetration testing, Capture the Flag (CTF) exercises, and biology-adjacent codebases, trigger fallback frequently, often on the first request. If flagged requests block legitimate work, see the [Cyber Verification Program](../21-Account-Support/cyber-verification-program.md) and the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md), or ask your Anthropic account team.
+Workloads in offensive security or biology, including penetration testing, Capture the Flag (CTF) exercises, and biology-adjacent codebases, trigger fallback frequently, often on the first request. If flagged requests block legitimate work, see the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program) and the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md), or ask your Anthropic account team.
 
 ## [](#effort-and-thinking)Effort and thinking
 
@@ -53962,12 +53822,12 @@ You can’t turn thinking off on Opus 5.5 and later, Sonnet 5.5 and later, Haiku
 
 ## [](#extended-context)Extended context
 
-For long sessions with large codebases, you can use a 1 million token context window on [models that support it](../20-Models/about-claude-models-overview.md#all-models). Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with the 1M window by default, with no `[1m]` suffix needed. That includes sessions on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, and [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. To run them with a 200K window instead, see [Turn off 1M context](#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach 1M only through their `[1m]` variant, and access to that variant depends on your plan. On Max, Ultra, Team, and Enterprise plans, including both Team Standard and Team Premium seats, Opus 4.6 with 1M context is included with your subscription. Sonnet 4.6 with 1M context requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) on every subscription plan, including Max and Ultra.
+For long sessions with large codebases, you can use a 1 million token context window on [models that support it](../20-Models/about-claude-models-overview.md#all-models). Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with the 1M window by default, with no `[1m]` suffix needed. That includes sessions on Amazon Bedrock, Google Cloud’s Agent Platform, and Microsoft Foundry, and [Claude apps gateway](../13-Enterprise-Admin/claude-apps-gateway.md) sessions. To run them with a 200K window instead, see [Turn off 1M context](#turn-off-1m-context). Opus 4.6 and Sonnet 4.6 reach 1M only through their `[1m]` variant, and access to that variant depends on your plan. On Max, Ultra, Team, and Enterprise plans, including both Team Standard and Team Premium seats, Opus 4.6 with 1M context is included with your subscription. Sonnet 4.6 with 1M context requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) on every subscription plan, including Max and Ultra.
 
 | Plan | Opus 4.6 with 1M context | Sonnet 4.6 with 1M context |
 |----|----|----|
-| Max, Ultra, Team, and Enterprise | Included with subscription | Requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Pro | Requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) | Requires [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Max, Ultra, Team, and Enterprise | Included with subscription | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Pro | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) | Requires [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 | API and pay-as-you-go | Full access | Full access |
 
 Claude Code checks these plan requirements only when it connects to the Anthropic API directly. If you point `ANTHROPIC_BASE_URL` at an [LLM gateway](../13-Enterprise-Admin/llm-gateway.md#subscriptions-and-gateways) and your saved claude.ai login stays the active credential, Claude Code doesn’t check your plan’s usage credits. The `[1m]` options stay available in `/model`, and the gateway decides whether the request succeeds. Before v2.1.229, Claude Code rejected `/model sonnet[1m]` in that configuration when it couldn’t confirm usage credits on the account. For plans where extended context is included with your subscription, usage remains covered by your subscription. For plans that access extended context through usage credits, tokens are billed to usage credits. See [Long context pricing](../17-Billing-Plans/about-claude-pricing.md#long-context-pricing) for what long prompts cost on the Anthropic API.
@@ -54335,8 +54195,8 @@ Speed up responses with fast mode
 
 ## Move Claude Code CLI users | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18466061
-Path: 02-Claude-Code-CLI/move-claude-code-cli-users-claude-help-center.md
+Source: https://support.claude.com/en/articles/18466061-move-claude-code-cli-users
+Path: 02-Claude-Code-CLI/move-claude-code-cli-users.md
 
 # Move Claude Code CLI users
 
@@ -54347,7 +54207,7 @@ If your developers use the Claude Code CLI, set it up separately from the deskto
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
 
 **[The CLI and everything that runs locally work on every provider](feature-availability.md)**. After the move, developers sign in differently, your policies reach their computers differently, and some features aren't available.
 
@@ -56937,7 +56797,7 @@ To set up [PR Steward](pr-steward.md), turn it on for your Claude organization a
 Check that your organization [qualifies for PR Steward](pr-steward.md#availability). In your Claude organization, which you manage at [claude.ai](https://claude.ai/admin-settings), you need:
 
 - An [Owner role](../13-Enterprise-Admin/server-managed-settings.md#access-control) or the [Claude Ship Admin permission](claude-ship.md#delegate-claude-ship-administration)
-- [Usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), which pay for PR Steward’s work
+- [Usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), which pay for PR Steward’s work
 - The GitHub connector, turned on at [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). With it on, people in your organization can [connect their GitHub accounts](web-quickstart.md#connect-github) to Claude
 
 If you have only the Claude Ship Admin permission, ask an Owner to add usage credits and turn on the GitHub connector before you start. During setup, ask that Owner to set the [monthly spend limit](#set-pr-steward%E2%80%99s-spend-limits) and to choose a [build environment](#set-up-pr-steward%E2%80%99s-build-environment) if PR Steward needs one. On GitHub, you need this access, or someone who has it:
@@ -57516,7 +57376,7 @@ PR Steward works with repositories on github.com or a connected [GitHub Enterpri
 
 ### [](#what-pr-steward-costs)What PR Steward costs
 
-PR Steward’s usage is billed by tokens to your organization’s [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md). It has no spend limit of its own until you [set one](pr-steward-setup.md#set-pr-steward%E2%80%99s-spend-limits), which takes an Owner role.
+PR Steward’s usage is billed by tokens to your organization’s [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans). It has no spend limit of its own until you [set one](pr-steward-setup.md#set-pr-steward%E2%80%99s-spend-limits), which takes an Owner role.
 
 ## [](#next-steps)Next steps
 
@@ -57814,7 +57674,7 @@ Unless you choose a TTL yourself, Claude Code requests the one-hour TTL only on 
 | Main conversation | One hour | Five minutes |
 | Everything else | Five minutes, except the server-controlled helper requests, which get one hour | Five minutes |
 
-Once you go over your plan’s usage limit and Claude Code draws on [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
+Once you go over your plan’s usage limit and Claude Code draws on [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans), you are billed for that usage, so Claude Code drops the main conversation to the five-minute TTL, which charges a lower rate for cache writes. To keep the one-hour TTL there, [choose the TTL yourself](#choose-the-ttl-yourself).
 
 ### [](#choose-the-ttl-yourself)Choose the TTL yourself
 
@@ -58402,7 +58262,7 @@ While you type in the connected terminal, Claude Code skips mobile push notifica
   - `/focus`, from v2.1.281: pass `on` or `off` as an argument, for example `/focus on`, or run it with no argument to toggle the [focus view](commands.md#all-commands). Both forms apply to the current session only and leave your saved selection unchanged.
   - `/plan` and `/subtask`, from v2.1.345 with [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) on: pass the task as an argument, for example `/plan fix the auth bug`.
   - [`/autofix-pr`](claude-code-on-the-web.md#auto-fix-pull-requests), from v2.1.345 with feature-flag fetching on: select **Start auto-fix** when the app asks, then give your instructions in the cloud session that starts.
-  - [`/ultrareview`](ultrareview.md) in the mobile app only, from v2.1.345 with feature-flag fetching on: select **Run ultrareview** when the app asks.
+  - [`/ultrareview`](ultrareview.md), from v2.1.345 with feature-flag fetching on: select **Run ultrareview** when Claude Code asks.
 
 ## [](#authorize-a-connector-again-from-your-shell)Authorize a connector again from your shell
 
@@ -77208,9 +77068,9 @@ Ultrareview is a premium feature that bills against usage credits rather than yo
 
 | Plan | Included free runs | After free runs |
 |----|----|----|
-| Pro | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Max | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
-| Ultra | 3 free runs | billed as [usage credits](../17-Billing-Plans/extra-usage-for-paid-claude-plans.md) |
+| Pro | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Max | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
+| Ultra | 3 free runs | billed as [usage credits](https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans) |
 | Team and Enterprise | none | billed to your organization |
 
 - **Free runs**: the three Pro, Max, and Ultra runs are a one-time allotment per account and don’t refresh.
@@ -77346,14 +77206,152 @@ To explore comprehensive documentation regarding line markers, list navigation, 
 
 ---
 
+## Use Claude Code in the cloud | Claude Help Center
+
+Source: https://support.claude.com/en/articles/12618689-use-claude-code-in-the-cloud
+Path: 02-Claude-Code-CLI/use-claude-code-in-the-cloud.md
+
+# Use Claude Code in the cloud
+
+October 27, 2026
+
+
+A cloud session is a Claude Code session that runs on cloud infrastructure instead of on your machine, working with code from your GitHub repositories. You can start one from Claude Desktop, from Claude Code on the web at claude.ai/code, from Claude Mobile, or from your terminal with `claude --cloud`. This article explains how cloud sessions work, when to use them instead of a local session in Claude Desktop, your terminal, or your IDE, and what workflows they enable.
+
+## What cloud sessions provide
+
+Cloud sessions let you delegate tasks to Claude that run without your active supervision. You select a GitHub repository, describe what you want done, and Claude works on the task in the cloud. Once Claude Code has started working on a task, you can leave the page completely; Claude will continue its work. When finished, Claude will automatically create a pull request with changes for you to review.
+
+This feature works with repositories you may not have on your local machine. You can kick off tasks on any GitHub repository you have access to without needing to clone it locally or set up a development environment. This makes it useful for projects you contribute to occasionally or for exploring codebases you're still learning about.
+
+Cloud sessions enable asynchronous development workflows. In a local session in your terminal or editor, you typically work synchronously: you make a request, wait for Claude to respond, review the changes, then make another request. Synchronous work like this gives you fine-grained control but requires your attention throughout the process. A cloud session handles this differently: you can assign a larger task, let Claude work independently, and return later to review the completed work.
+
+
+You can also run multiple tasks in parallel. Since each task runs in its own isolated environment, you can have Claude working on several different issues or repositories simultaneously. Each task proceeds independently and creates its own pull request when complete. More than one task can work on the same repository at the same time.
+
+------------------------------------------------------------------------
+
+## How it works
+
+When you start a cloud session, Claude Code creates an isolated virtual machine for your work. Your GitHub repository is cloned into this environment, which comes pre-configured with common development tools and language ecosystems.
+
+
+Claude prepares the environment by running any setup commands you've defined in your repository's configuration. This includes installing dependencies, setting up databases, or running other initialization steps your project needs. If your task requires network access, maybe to install packages or fetch data, you can configure the level of internet access the environment has.
+
+Once the environment is ready, Claude begins working on your task. Claude reads your code, makes changes, writes tests, and runs commands to verify the work. You can monitor progress and provide guidance through the web interface if needed.
+
+
+When Claude completes the task, it pushes the changes to a new branch in your GitHub repository. You receive a notification and can review the changes, then create a pull request directly from the interface. The pull request includes all of Claude's work, ready for your review and any additional changes you want to make.
+
+Each task runs in complete isolation. The virtual machine exists only for that specific task and includes security controls like restricted network access and protected credential handling. Your GitHub authentication is managed through a secure proxy, so credentials never exist directly in the environment where Claude is working.
+
+------------------------------------------------------------------------
+
+## When to use cloud sessions vs. local sessions
+
+Some tasks are well suited to running asynchronously in the cloud, while others are best run locally in Claude Desktop, your terminal, or your IDE.
+
+### Use cloud sessions for:
+
+- **Well-defined tasks with clear requirements:** When you can describe exactly what needs to be done and don't expect to need to steer Claude mid-task, a cloud session lets you start the work and return when it's complete.
+
+- **Background work on bug backlogs:** You can assign Claude multiple issues from your backlog and let them run in parallel. Each task proceeds independently, allowing you to tackle several fixes at once without monitoring each one individually.
+
+- **Repositories you don't have locally:** If you need to make changes to a repository you haven't cloned or don't want to set up on your machine, a cloud session handles the environment setup for you.
+
+- **Tasks you want to queue up:** When you have a list of changes to make but don't want to work on them right now, you can start them in the cloud and review the results later. This lets you batch similar work or delegate tasks during times when you're focused on something else.
+
+### Use local sessions in Claude Desktop, your terminal, or your IDE for:
+
+- **Tasks needing frequent course correction:** When you're not sure exactly what the right approach is or expect you'll need to redirect Claude based on what you see, a local session gives you immediate feedback. You can adjust direction as Claude works rather than waiting for a complete result.
+
+- **Exploratory work with unclear requirements:** If you're figuring out how to solve a problem or investigating different approaches, a local session lets you refine your request as you learn. The back-and-forth helps clarify requirements that weren't obvious at the start.
+
+- **Local development with uncommitted changes:** When you're actively developing and have uncommitted work in your local repository, using Claude Code locally keeps everything in one place. You can iterate quickly on changes without needing to commit or push work that isn't ready yet.
+
+- **Tasks requiring immediate feedback:** If you need to see results quickly and want to iterate rapidly, a local session provides lower latency. You can watch Claude work in real-time and stop or redirect if something goes wrong early in the process.
+
+------------------------------------------------------------------------
+
+## Example use cases
+
+### Backend changes with test-driven development
+
+Let Claude write tests that define the expected behavior, then implement the code to make those tests pass. This works particularly well for backend changes where behavior can be validated through automated testing.
+
+**Example prompt:**
+
+    Add rate limiting to the /api/search endpoint. 
+
+    The rate limiter should: 
+    - Allow 100 requests per minute per API key 
+    - Return 429 status when limit exceeded 
+    - Reset limits after 60 seconds 
+    - Track different API keys independently 
+
+    Use a TDD approach: write comprehensive tests first, then implement the rate limiting logic to pass them.
+
+**When to use this approach:** This works well in a cloud session because the tests give Claude clear validation criteria to work towards. You don't need to monitor Claude's progress since the tests will catch issues and guide iteration toward a working solution. The self-contained nature of the task, where Claude writes tests then makes them pass, doesn't require your input once started.
+
+**What makes this effective:** Claude can iterate on the implementation without your supervision, using test failures to identify and fix problems. The task runs longer than a simple code change, but you can let it complete in the background. When you review the pull request, both the tests and implementation are ready, and you have confidence the solution works because the tests pass.
+
+### Documentation updates
+
+Generate or update technical documentation such as README files, API documentation, code comments, or user guides.
+
+**Example prompt:**
+
+    Update CHANGELOG.md with all changes since the v2.3.0 release:
+      - Review commits on main branch since that tag. 
+      - Categorize changes into "Added, "Changed, "Fixed", and "Removed" sections. 
+      - Include the commit hash for each entry.
+
+**When to use this approach:** Changelog updates are well suited to a cloud session because Claude can review commit history independently and format entries without guidance. The task is tedious to do manually but straightforward enough that Claude can complete it without questions about which commits to include or how to categorize them.
+
+**What makes this effective:** You can delegate the entire changelog update and review the result when complete. Claude reads through commits, extracts meaningful changes, and follows your existing changelog format.
+
+### Refactoring with clear scope
+
+Restructure code to improve organization or readability when you can define clear boundaries for the change. This includes extracting code, splitting up large files, or organizing module structure.
+
+**Example prompt:**
+
+    The UserService class in /src/services/user.go has 800 lines long.
+    Split it into three focused services: 
+      - UserAuthService (login/logout/sessions) 
+      - UserProfileService (profile CRUD operations)
+      - UserPreferencesService (settings/preferences)
+
+    Ensure all tests still pass.
+
+**When to use this approach:** Refactoring with clear constraints works well in a cloud session because you can set clear boundaries for Claude to follow. Test suites can provide validation, allowing Claude to verify the refactor didn't break any existing functionality.
+
+**What makes this effective:** The task takes time, but doesn't need your active input once the structure is defined. You can start the refactor and review the organized result later, rather than monitoring Claude as it works through the task. The clear scope means Claude is unlikely to need guidance mid-task.
+
+------------------------------------------------------------------------
+
+## Tips for effective use
+
+- Consider adding a test suite to your repository so Claude more easily verify that it has successfully completed a task
+
+- Specify success criteria rather than vague goals like "improve" or "fix"
+
+- Define what should change and what should stay the same in your prompt
+
+- Scope tasks with clear boundaries so Claude doesn't need guidance mid-task
+
+- f you’re thinking “I’ll need to see how this goes first,” consider a local session instead
+
+- Use "Open in CLI" if you realize mid-task that you need to provide guidance
+
+---
+
 ## Use skills in Claude | Claude Help Center
 
 Source: https://support.claude.com/en/articles/12512180-using-skills-in-claude
 Path: 02-Claude-Code-CLI/using-skills-in-claude.md
 
 # Use skills in Claude
-
-Updated today
 
 
 Skills extend Claude's capabilities by giving it access to specialized knowledge and workflows. This guide shows you how to enable, discover, and use skills in Claude.
@@ -77382,7 +77380,7 @@ Skills are available for users on Free, Pro, Max, Ultra, Team, and Enterprise pl
 
 ## Provision skills organization-wide
 
-Owners of Team and Enterprise organizations can provision skills for all users. These skills appear in your individual Skills list with a team indicator—you can toggle them on or off based on your preferences. For information on provisioning skills for your organization, see **[Provision and manage skills for your organization](https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization#h_4dea113421)**.
+Owners of Team and Enterprise organizations can provision skills for all users. These skills appear in your individual Skills list with a team indicator—you can toggle them on or off based on your preferences. For information on provisioning skills for your organization, see **[Provision and manage skills for your organization](../15-Claude-AI-Features/provisioning-and-managing-skills-for-your-organization.md#h_4dea113421)**.
 
 ## Use Anthropic skills
 
@@ -77585,7 +77583,7 @@ For Team and Enterprise plans, organization owners can provision skills for all 
 
 Note that skills may include, or instruct Claude to install, third-party packages and software for Claude to use when completing a task. See **[our guidance on Claude's container environment](../15-Claude-AI-Features/create-and-edit-files-with-claude.md#h_0ee9d698a1)** for details on Claude's container environment and **[the API documentation](https://docs.claude.com/en/docs/agents-and-tools/tool-use/code-execution-tool#containers)** for API's container environment.
 
-**Note:** If you're on the Enterprise plan and your organization has skill scanning turned on, each third-party skill you upload or edit is checked for malicious content before it can run. Most scans finish in about one to two minutes. If a skill is blocked, you can't use it until you fix what was flagged and upload it again. Learn more about **[skill and plugin scanning](../15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
+**Note:** If you're on the Enterprise plan and your organization has skill scanning turned on, each third-party skill you upload or edit is checked for malicious content before it can run. Most scans finish in about one to two minutes. If a skill is blocked, you can't use it until you fix what was flagged and upload it again. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
 
 ### What are the primary risks of using skills?
 
@@ -79051,7 +79049,7 @@ Run Claude Code in the cloud from your browser or phone. Connect a GitHub reposi
 
 Copy pageCopy page
 
-Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Cloud sessions are available on Pro, Max, Ultra, and Team plans, and for Enterprise users with [a seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 A cloud session runs Claude Code on cloud infrastructure, Anthropic-managed by default. This quickstart starts one from [claude.ai/code](https://claude.ai/code) in your browser. You can also start one from the Claude mobile app, the Desktop app, or your terminal with `claude --cloud`. Claude clones the [GitHub repository](#connect-github) you select into an isolated virtual machine, makes changes, and pushes a branch for you to review. Sessions persist across devices, so a task you start on your laptop is ready to review from your phone later. Each session counts toward your plan’s usage limits alongside the rest of your Claude and Claude Code usage, and there’s no separate charge for the cloud VM. Cloud sessions work well for:
 
@@ -79265,7 +79263,7 @@ To work in a GitHub repository in a cloud session, [connect your GitHub account]
 
 ### [](#”claude-code-isn’t-available-on-your-account”)”Claude Code isn’t available on your account”
 
-Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan).
+Your seat in the selected organization doesn’t include Claude Code. If you belong to another organization, click **Switch organization** on that page. Otherwise, ask an Owner of the organization to assign you a [seat that includes Claude Code](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md).
 
 ### [](#/web-setup-says-“not-signed-in-to-claude”)`/web-setup` says “Not signed in to Claude”
 
@@ -79410,7 +79408,7 @@ The Agent Skills specification is published as an open standard at **[agentskill
 
 ### Skills vs. projects
 
-**[Projects](../15-Claude-AI-Features/what-are-projects.md)** provide static background knowledge that's always loaded when you start chats within them. Skills provide specialized procedures that activate dynamically when needed and work everywhere across Claude.
+**[Projects](https://support.claude.com/en/articles/9517075-what-are-projects)** provide static background knowledge that's always loaded when you start chats within them. Skills provide specialized procedures that activate dynamically when needed and work everywhere across Claude.
 
 ### Skills vs. MCP (Model Context Protocol)
 
@@ -79418,7 +79416,7 @@ MCP connects Claude to external services and data sources. Skills provide proced
 
 ### Skills vs. custom instructions
 
-**[Custom instructions](../15-Claude-AI-Features/understanding-claude-s-personalization-features.md)** apply broadly to all your conversations. Skills are task-specific and only load when relevant, making them better for specialized workflows.
+**[Custom instructions](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features)** apply broadly to all your conversations. Skills are task-specific and only load when relevant, making them better for specialized workflows.
 
 ------------------------------------------------------------------------
 
@@ -79426,7 +79424,7 @@ MCP connects Claude to external services and data sources. Skills provide proced
 
 To discover available skills, go to **[the skills page](https://claude.ai/customize/skills).** You can click "+" then "Browse skills" to open the directory. For more information, see **[Browse skills, connectors, and plugins in one directory](../14-Connectors/browse-skills-connectors-and-plugins-in-one-directory.md)**.
 
-On the Enterprise plan, organizations can turn on skill scanning to check uploaded skills and plugins for malicious content. Learn more about **[skill and plugin scanning](../15-Claude-AI-Features/get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
+On the Enterprise plan, organizations can turn on skill scanning to check uploaded skills and plugins for malicious content. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
 
 For more details about how skills work, see **[Agent Skills](../04-API-Reference/Agents-Tools/agents-and-tools-agent-skills-overview.md)** in our Claude Docs.
 
@@ -83059,7 +83057,7 @@ ZDR does not extend to the following, even for organizations with ZDR enabled. E
 | Chat on claude.ai | Chat conversations through the Claude for Enterprise web interface are not covered by ZDR. |
 | Cowork | Cowork sessions are not covered by ZDR. |
 | Artifacts | Artifacts in chat conversations and Cowork sessions are not covered by ZDR, and are kept until deleted unless your organization sets a retention period for them. This includes [Claude Docs](../15-Claude-AI-Features/get-started-with-claude-docs.md) and [Claude Sheets](../15-Claude-AI-Features/get-started-with-claude-sheets.md). Artifacts are not available in Claude Code with ZDR. |
-| Claude in Chrome | The [Claude in Chrome](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) browser extension is not covered by ZDR. It is [not available in Claude Code](../03-IDE-Integrations/chrome.md#chrome-availability-with-hipaa-or-zero-data-retention) with ZDR, but members can still use it outside Claude Code where your organization allows it. |
+| Claude in Chrome | The [Claude in Chrome](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) browser extension is not covered by ZDR. It is [not available in Claude Code](../03-IDE-Integrations/chrome.md#chrome-availability-with-hipaa-or-zero-data-retention) with ZDR, but members can still use it outside Claude Code where your organization allows it. |
 | Claude Code Analytics | Does not store prompts or model responses, but collects productivity metadata such as account emails and usage statistics. Contribution metrics are not available for ZDR organizations; the [analytics dashboard](../13-Enterprise-Admin/analytics.md) shows usage metrics only. |
 | User and seat management | Administrative data such as account emails and seat assignments is retained under standard policies. |
 | Third-party integrations | Data processed by third-party tools, MCP servers, or other external integrations is not covered by ZDR. Review those services’ data handling practices independently. |

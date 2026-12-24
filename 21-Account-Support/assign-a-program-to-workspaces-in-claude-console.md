@@ -2,13 +2,11 @@
 title: "Assign a program to workspaces in Claude Console | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16764810-assign-a-program-to-workspaces-in-claude-console"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:27:02Z"
+fetched_at: "2026-12-24T06:24:02Z"
 tags: ["account"]
 ---
 
 # Assign a program to workspaces in Claude Console
-
-Updated today
 
 
 This article explains how to apply grants and enable programs for the Anthropic Console and API.
@@ -61,7 +59,7 @@ Some programs can’t be assigned to the default workspace. If your program is o
 
 **Important:** Some programs have a seat cap. If your organization goes over the cap, assigned workspaces lose access until it’s back under the limit. Learn more about **[creating and managing Workspaces in the Claude Console](../13-Enterprise-Admin/creating-and-managing-workspaces-in-the-claude-console.md)**.
 
-If support asks for your workspace ID, go to the **[Workspaces](../04-API-Reference/Other/settings-workspaces.md)** page and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **[Organization](../04-API-Reference/Other/spending-rate-limits.md)** page.
+If support asks for your workspace ID, go to the **[Workspaces](../04-API-Reference/Other/platform-claude-com-settings-users.md)** page and select your workspace. Workspace IDs start with `wrkspc_`. Your organization ID is on the **[Organization](../04-API-Reference/Other/spending-rate-limits.md)** page.
 
 ### 2. Enable access in your organization
 

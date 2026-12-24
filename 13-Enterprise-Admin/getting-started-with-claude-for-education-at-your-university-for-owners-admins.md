@@ -2,7 +2,7 @@
 title: "Get started with Claude for Education at your university (for Owners/Admins) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11139094-getting-started-with-claude-for-education-at-your-university-for-owners-admins"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-23T06:25:58Z"
+fetched_at: "2026-12-24T06:23:42Z"
 tags: ["enterprise"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["enterprise"]
 August 6, 2026
 
 
-This guide helps Admins, Owners, and Primary Owners set up and manage Claude for Education at universities. Account users can find more information in our **[FAQs for student](../15-Claude-AI-Features/faqs-on-using-claude-for-education-at-your-university.md)**[, **faculty**, **and other users**](../15-Claude-AI-Features/faqs-on-using-claude-for-education-at-your-university.md).
+This guide helps Admins, Owners, and Primary Owners set up and manage Claude for Education at universities. Account users can find more information in our **[FAQs for student](https://support.claude.com/en/articles/11139144-faqs-on-using-claude-for-education-at-your-university)**[, **faculty**, **and other users**](https://support.claude.com/en/articles/11139144-faqs-on-using-claude-for-education-at-your-university).
 
 **K-12 educator?** Claude for Teachers is built for you. **[Get started](../18-Industry-UseCases/teachers.md)**.
 
@@ -50,15 +50,15 @@ When enforcing SSO on your Education account, there are two distinct categories 
 
 After getting started with your plan, choose which Education features you’d like use and configure them in your account:
 
-- **[Project visibility and sharing](../15-Claude-AI-Features/project-visibility-and-sharing.md)**
+- **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**
 
-- **[Use connectors to extend Claude's capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities-claude-help-center.md)**
+- **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164)**
 
-- **[Enable and use web search](https://support.claude.com/en/articles/10684626)**
+- **[Enable and use web search](../15-Claude-AI-Features/enable-and-use-web-search-claude-help-center.md)**
 
 Familiarize yourself with audit logs, data retention controls, and other administrative features:
 
-- **[How to access audit logs](https://support.claude.com/en/articles/9970975-how-to-access-audit-logs)**
+- **[How to access audit logs](how-to-access-audit-logs.md)**
 
 - **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991)**
 
@@ -66,7 +66,7 @@ Familiarize yourself with audit logs, data retention controls, and other adminis
 
 - **[Manage user feedback settings](https://support.claude.com/en/articles/10504844)**
 
-- **[How can I disable public projects?](../15-Claude-AI-Features/how-can-i-disable-public-projects.md)**
+- **[How can I disable public projects?](https://support.claude.com/en/articles/9927533-how-can-i-disable-public-projects)**
 
 ## Set up support paths
 
@@ -80,7 +80,7 @@ Individual users should follow one of two paths to receive support:
 
 We recommend setting up a documented support channel for any user escalations prior to going live at your university.
 
-In addition, share the **[FAQs on using Claude for Education at your university](../15-Claude-AI-Features/faqs-on-using-claude-for-education-at-your-university.md)** to help users get started successfully.
+In addition, share the **[FAQs on using Claude for Education at your university](https://support.claude.com/en/articles/11139144-faqs-on-using-claude-for-education-at-your-university)** to help users get started successfully.
 
 ## Privacy and data retention
 

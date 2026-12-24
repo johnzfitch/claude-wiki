@@ -2,7 +2,7 @@
 title: "Foreword by Daniela Amodei .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .…"
 source_url: "https://www-cdn.anthropic.com/a9ceec76a54d28d27affffcdab6faf7c142cd587.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-23T06:27:33Z"
+fetched_at: "2026-12-24T06:24:28Z"
 tags: ["news-research"]
 ---
 

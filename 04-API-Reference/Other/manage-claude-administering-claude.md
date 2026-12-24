@@ -2,17 +2,13 @@
 title: "Administering Claude - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/administering-claude"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:41Z"
+fetched_at: "2026-12-24T06:23:37Z"
 tags: ["api", "enterprise"]
 ---
 
 # Administering Claude
 
 Find out which kind of Claude organization you have, how its parts fit together, and where to start managing it.
-
-Copy page
-
-
 
 The admin pages are for people who manage Claude for a company or team. A Claude Console organization is for building with the Claude API, and a Claude Enterprise organization is for using Claude apps such as claude.ai. The pages cover who can use your organization, what each member can do, what the organization spends, and what happens to its data. This page shows how an organization is arranged and where to start. To write code that calls Claude instead, see [Get started with Claude](../../01-Getting-Started/get-started.md).
 
@@ -87,3 +83,5 @@ Report either Claude Code use or how people use Claude in Claude Enterprise.
 [Compliance API](manage-claude-compliance-api.md)
 
 Read activity records. In Claude Enterprise, also read chats and files.
+
+[NextConnect to the Admin API](manage-claude-admin-api-keys.md)

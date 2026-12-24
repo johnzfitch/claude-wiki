@@ -6,8 +6,8 @@
 
 ## Access Claude for iOS on your Lock Screen, Control Center, and Action button | Claude Help Center
 
-Source: https://support.claude.com/en/articles/10302511-accessing-claude-app-on-ios-lock-screen-control-center-and-action-button
-Path: 16-Mobile-Desktop/accessing-claude-app-on-ios-lock-screen-control-center-and-action-button.md
+Source: https://support.claude.com/en/articles/10302511-access-claude-for-ios-on-your-lock-screen-control-center-and-action-button
+Path: 16-Mobile-Desktop/access-claude-for-ios-on-your-lock-screen-control-center-and-action-button.md
 
 # Access Claude for iOS on your Lock Screen, Control Center, and Action button
 
@@ -114,7 +114,7 @@ Upload the PKG to your MDM solution (Jamf, Kandji, Microsoft Intune) and deploy 
 
 ## Configuration
 
-To configure Claude Desktop settings such as auto-updates, extensions, and MCP servers, see the **[Enterprise Configuration](../13-Enterprise-Admin/enterprise-configuration.md)** article.
+To configure Claude Desktop settings such as auto-updates, extensions, and MCP servers, see the **[Enterprise Configuration](https://support.claude.com/en/articles/12622667-enterprise-configuration)** article.
 
 ## Troubleshooting
 
@@ -200,13 +200,13 @@ Claude Desktop can be deployed through various enterprise software distribution 
 
 By default, Claude Desktop checks for updates approximately every four hours and applies them automatically—independent of the version your MDM has assigned. To keep the in-app updater and your MDM from conflicting, choose one of these approaches before you deploy:
 
-**Option 1: Your MDM manages versions.** Set the `disableAutoUpdates` policy to `1` and push new MSIX builds through your MDM on your own schedule. See **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)** for the policy location.
+**Option 1: Your MDM manages versions.** Set the `disableAutoUpdates` policy to `1` and push new MSIX builds through your MDM on your own schedule. See **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)** for the policy location.
 
 **Option 2: Claude Desktop manages versions.** Leave `disableAutoUpdates` unset. Deploy the MSIX once via a Win32-wrapped `Add-AppxProvisionedPackage` install, then use a custom detection script that checks `Get-AppxPackage -Name Claude` for a version greater than or equal to the one you provisioned. This keeps your MDM reporting **Installed** after the app self-updates. If no Claude policy is set on the computer, users can also switch to the Latest release channel. Learn more about **[choosing a release channel](https://support.claude.com/en/articles/10065433-install-claude-desktop#h_ac219b3bde)**.
 
 ## Configuration
 
-To configure Claude Desktop settings such as auto-updates, extensions, and MCP servers, see **[Enterprise configuration](../13-Enterprise-Admin/enterprise-configuration.md)**.
+To configure Claude Desktop settings such as auto-updates, extensions, and MCP servers, see **[Enterprise configuration](https://support.claude.com/en/articles/12622667-enterprise-configuration)**.
 
 ------------------------------------------------------------------------
 
@@ -431,7 +431,7 @@ If Device Hub or Apple’s Simulator app is running at any of these times, Claud
 
 ## [](#grant-claude-access-to-a-device)Grant Claude access to a device
 
-Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. To remove Claude’s access entirely, [turn off simulator access](#turn-off-simulator-access).
+Claude asks for your consent before it controls a device, while building or launching the app or opening a URL on it follows your session’s permission mode. To remove Claude’s access entirely, [turn off simulator access](#turn-off-simulator-access). When you give Claude access to a device, Claude can receive screenshots of it and app debugging data, such as the text of the elements on its screen.
 
 ### [](#allow-a-device-the-first-time)Allow a device the first time
 
@@ -2853,7 +2853,7 @@ Outside Auto and Bypass permissions modes, a permission card appears before Clau
 - **Allow for this session**: approves that site in this session for up to 24 hours, ending sooner if you quit the app or archive the session
 - **Always allow**: saves the approval for that site on your device, and you can revoke it in Settings
 
-Each site needs its own approval. Your local dev servers and project files don’t need approval. On financial, high-risk, and internal company sites, Claude might ask for your approval even in Auto and Bypass permissions modes, sometimes for each action. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely) for how Claude handles sensitive sites and risky actions.
+Each site needs its own approval. Your local dev servers and project files don’t need approval. On financial, high-risk, and internal company sites, Claude might ask for your approval even in Auto and Bypass permissions modes, sometimes for each action. Even on an approved site, Claude won’t purchase items, create accounts, or bypass CAPTCHAs without your input. Browsing in the Browser pane uses the same safety model as the [Claude in Chrome extension](../03-IDE-Integrations/chrome.md). See [Using Claude in Chrome safely](../15-Claude-AI-Features/using-claude-in-chrome-safely.md) for how Claude handles sensitive sites and risky actions.
 
 #### [](#choose-between-the-browser-and-the-chrome-extension)Choose between the Browser and the Chrome extension
 
@@ -2861,7 +2861,7 @@ The Browser pane uses a browser profile separate from your personal browser. Use
 
 #### [](#restrict-external-browsing-for-your-organization)Restrict external browsing for your organization
 
-The Browser follows the same [site allowlist and blocklist controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
+The Browser follows the same [site allowlist and blocklist controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md) as the Claude in Chrome extension. If your organization already configured those lists for the extension, the Browser respects them automatically. Administrators can also turn off Claude’s tools on external pages with the [`browserExternalPageTools` managed setting](#managed-settings). With tools disabled, users can still visit external sites; Claude’s tools can’t read or act on them. To turn off external browsing entirely, set the [`disableBrowserExternalNavigation` managed setting](#managed-settings) to `true`. This blocks all external navigation in the Browser, including sites on your organization’s allowlist. Localhost dev servers and file previews keep working, but [HTML previews in SSH and WSL sessions](#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) don’t run scripts. Use `browserExternalPageTools` to let users keep browsing external sites without Claude’s tools, and `disableBrowserExternalNavigation` to block external sites for both users and Claude.
 
 #### [](#external-browsing-settings-also-apply-to-cowork-and-chat)External browsing settings also apply to Cowork and chat
 
@@ -2870,7 +2870,7 @@ If you set `browserExternalPageTools` or `disableBrowserExternalNavigation`, you
 - **`browserExternalPageTools` set to `"disabled"`**: Claude’s tools can’t open, read, or act on pages in the built-in browser, including localhost pages. Users can still browse in it themselves.
 - **`disableBrowserExternalNavigation` set to `true`**: the built-in browser is off for users and Claude, including for localhost pages
 
-The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls).
+The [Claude in Chrome extension](../03-IDE-Integrations/chrome.md) stays on when you set either key. To restrict the extension, use the [Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md).
 
 ### [](#review-changes-with-diff-view)Review changes with diff view
 
@@ -3241,7 +3241,7 @@ To continue a claude.ai chat in the **Code** tab, move it to a new [local sessio
 - **Move the chat**: right-click it in the sidebar’s list of chats and select **Move to Claude Code**. If the move succeeds, a new session opens and the original chat is archived. To restore it, select **Move back to Chat** in the [session menu](#continue-in-another-surface). If you move the chat back, the Code session remains.
 - **Add the chat**: type `@` in a local session’s prompt box and pick the chat. The original chat stays where it is.
 
-Claude Code saves a copy of the chat on your computer, which later sessions can read. The copy can include the chat’s files and tool results. Deleting the chat leaves the copy. If your organization sets a [custom data retention period](https://support.claude.com/en/articles/10440198-configure-custom-data-retention-controls-for-enterprise-plans) for chats, that period doesn’t apply to the copy. To remove the copy, delete the session, on [claude.ai/code](https://claude.ai/code) too if it’s listed there. Other copies may remain. Anthropic also keeps a copy of the session: see [Data usage](../13-Enterprise-Admin/data-usage.md) for how it’s used and [how to delete it](../13-Enterprise-Admin/data-usage.md#data-retention).
+Claude Code saves a copy of the chat on your computer, which later sessions can read. The copy can include the chat’s files and tool results. Deleting the chat leaves the copy. If your organization sets a [custom data retention period](../13-Enterprise-Admin/configure-custom-data-retention-controls-for-enterprise-plans.md) for chats, that period doesn’t apply to the copy. To remove the copy, delete the session, on [claude.ai/code](https://claude.ai/code) too if it’s listed there. Other copies may remain. Anthropic also keeps a copy of the session: see [Data usage](../13-Enterprise-Admin/data-usage.md) for how it’s used and [how to delete it](../13-Enterprise-Admin/data-usage.md#data-retention).
 
 ### [](#control-which-sessions-appear-on-your-other-devices)Control which sessions appear on your other devices
 
@@ -3298,7 +3298,7 @@ These cases are covered on other pages:
 - **Connectors is grayed out in a WSL session**: see [If the terminal or connectors are unavailable](desktop-wsl.md#check-for-the-terminal-and-connectors)
 - **Cloud sessions**: see [How connectors reach Claude Code](../06-MCP-Tools/General/mcp.md#how-connectors-reach-claude-code)
 
-Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, [add MCP servers manually](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](../14-Connectors/getting-started-with-custom-connectors-using-remote-mcp.md).
+Once connected, Claude can read your calendar, send messages, create issues, and interact with your tools directly. You can ask Claude what connectors are configured in your session. To manage or disconnect connectors, click **Customize** or **Plugins** in the sidebar and open the **Connectors** tab. If you don’t see a **Connectors** tab, find your connectors in the **Your plugins** section. For integrations not in the connector directory, [add MCP servers manually](../06-MCP-Tools/General/mcp.md#installing-mcp-servers). You can also [create custom connectors](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp).
 
 ### [](#use-skills)Use skills
 
@@ -3914,7 +3914,7 @@ Desktop can be distributed through enterprise deployment tools:
 - **macOS**: deploy the `.pkg` installer through your mobile device management (MDM) tool, as described in [Deploy Claude Desktop for macOS](deploy-claude-desktop-for-macos.md)
 - **Windows**: deploy via the MSIX package. See [Deploy Claude Desktop for Windows](deploy-claude-desktop-for-windows.md) for enterprise deployment options including silent installation
 
-For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](../13-Enterprise-Admin/enterprise-configuration.md).
+For the domains to allowlist in your firewall, see [network access requirements](#network-access-requirements) above. For proxy settings, custom certificate authorities, and LLM gateways, see [network configuration](../13-Enterprise-Admin/network-config.md). For the full enterprise configuration reference, see the [enterprise configuration guide](https://support.claude.com/en/articles/12622667-enterprise-configuration).
 
 #### [](#run-the-code-tab-on-windows-virtual-desktops-vdi)Run the Code tab on Windows virtual desktops (VDI)
 
@@ -4142,7 +4142,7 @@ This article introduces a desktop extension allowlist that Team and Enterprise p
 
 ## How to enable the allowlist
 
-**Important:** If you’ve previously configured Enterprise policy controls at the user-machine level, these will override the in-app allowlist. Ensure both `isDesktopExtensionDirectoryEnabled` and `isDesktopExtensionEnabled` are not set to "false" so the allowlist can populate the available registry. Refer to our **[desktop enterprise configuration documentation](../13-Enterprise-Admin/enterprise-configuration.md)** for more information.
+**Important:** If you’ve previously configured Enterprise policy controls at the user-machine level, these will override the in-app allowlist. Ensure both `isDesktopExtensionDirectoryEnabled` and `isDesktopExtensionEnabled` are not set to "false" so the allowlist can populate the available registry. Refer to our **[desktop enterprise configuration documentation](https://support.claude.com/en/articles/12622667-enterprise-configuration)** for more information.
 
 The desktop extension allowlist is disabled by default, so an organization Owner will need to switch it on manually. Note that **users will be able to access all desktop extensions in the registry until you enable the allowlist.** To prevent this, ensure you activate the allowlist to block all desktop extensions by default, then add only the extensions your team needs access to.
 
@@ -4158,7 +4158,7 @@ The desktop extension allowlist is disabled by default, so an organization Owner
 
 5.  Toggle **Allowlist** on.
 
-On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop)**.
+On the Enterprise plan, you can also choose "Block all desktop extensions" under the allowlist switch, which turns off installed extensions, even those on your list, and stops new installs. Learn more in **[Enterprise configuration for Claude Desktop](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md)**.
 
 ## What happens after enabling the allowlist?
 
@@ -4279,7 +4279,7 @@ Click “Install Extension…” and select the .mcpb file. Follow the prompts t
 
 **Note:** Enterprise policy controls at the user-machine level will override any in-app controls (blocklist and allowlist). If you want to use an in-app control, ensure `isDesktopExtensionEnabled` and `isDesktopExtensionDirectoryEnabled` are not set to "false" so the allowlist can populate the available registry.
 
-For controlling desktop extensions through system policies, please refer to our [desktop enterprise configuration documentation](../13-Enterprise-Admin/enterprise-configuration.md).
+For controlling desktop extensions through system policies, please refer to our [desktop enterprise configuration documentation](https://support.claude.com/en/articles/12622667-enterprise-configuration).
 
 ## Troubleshooting desktop extension installation issues
 
@@ -4381,36 +4381,6 @@ Note that if you have an active Claude Pro subscription and would like to uninst
 
 ---
 
-## Install Claude for Android | Claude Help Center
-
-Source: https://support.claude.com/en/articles/9612887-how-do-i-install-claude-for-android
-Path: 16-Mobile-Desktop/how-do-i-install-claude-for-android.md
-
-# Install Claude for Android
-
-October 30, 2026
-
-
-## Install the Claude for Android app
-
-You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
-
-## Why can’t I find Claude for Android in the Play Store?
-
-If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
-
-## What versions of Android are supported?
-
-We currently support Android 8.0 Oreo and above.
-
-## Uninstall the Claude for Android app
-
-To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
-
-Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
-
----
-
 ## How to update Claude for Android | Claude Help Center
 
 Source: https://support.claude.com/en/articles/11825394-how-to-update-claude-for-android
@@ -4456,6 +4426,36 @@ If you aren’t seeing the latest features on Claude for iOS, you may need to up
 4.  Tap "Update" next to Claude for iOS to update it to the newest version.
 
 **Note:** If you use Claude for Intune, the managed version of Claude for iOS for Enterprise plans, your IT team controls when it updates if your organization installed it through Intune. See **[Set up Claude for Intune](https://support.claude.com/en/articles/17203415)** for details.
+
+---
+
+## Install Claude for Android | Claude Help Center
+
+Source: https://support.claude.com/en/articles/9612887-install-claude-for-android
+Path: 16-Mobile-Desktop/install-claude-for-android.md
+
+# Install Claude for Android
+
+October 30, 2026
+
+
+## Install the Claude for Android app
+
+You can install the Claude app onto your device by navigating to the Play Store and searching for "Claude by Anthropic," or by navigating directly to our **[Play Store listing](https://play.google.com/store/apps/details?id=com.anthropic.claude)**. Click on “Install” from the app listing to prompt your download.
+
+## Why can’t I find Claude for Android in the Play Store?
+
+If you’re unable to locate Claude for Android in your Play Store, you may be located in an **[unsupported region](https://support.claude.com/en/articles/8461763)**, using an unsupported device, or using an unsupported version of Android.
+
+## What versions of Android are supported?
+
+We currently support Android 8.0 Oreo and above.
+
+## Uninstall the Claude for Android app
+
+To uninstall the Claude app from your Android device, hold down on the app from your screen until you see the menu options. Click on "App Info." From the next series of options, select "Uninstall."
+
+Note that if you have an active paid subscription and would like to uninstall the app, your subscription will not be automatically canceled. To cancel your subscription, follow the instructions here: **[Cancel your Pro, Max, or Ultra subscription on Claude for Android](https://support.claude.com/en/articles/8325617-cancel-your-pro-or-max-subscription#h_916bc20742)**.
 
 ---
 
@@ -4843,7 +4843,7 @@ Without credits, a widget that asks Claude says "Usage limit reached," and that 
 
 For content such as a morning digest, Claude sets up a scheduled task in the chat, and each run counts toward your usage limits. Claude is told not to send email or messages from a widget's task. It can save a Gmail draft, or show the text on the widget.
 
-The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task may keep running if you remove the widget from the home screen, sign out, or uninstall the app. To stop it, delete the task under **Scheduled**. Deleting the widget in the app usually does that too. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Your widget's data
 
@@ -4899,8 +4899,8 @@ Requests the widget already sent to Claude, including safety checks, are kept ac
 
 ## Make your own Home Screen widgets with Claude for iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/18999074
-Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md
+Source: https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios
+Path: 16-Mobile-Desktop/make-your-own-home-screen-widgets-with-claude-for-ios.md
 
 # Make your own Home Screen widgets with Claude for iOS
 
@@ -4909,7 +4909,7 @@ You can ask Claude to make a widget in a chat, then add it to the Home Screen on
 
 Widgets are in beta on the Pro, Max, and Ultra plans.
 
-These widgets are separate from the Claude widget that starts a new chat, dictation, or a photo. Learn more about **[using the Claude widget on iOS](use-claude-app-intents-shortcuts-and-widgets-on-ios.md)**.
+These widgets are separate from the Claude widget that starts a new chat, dictation, or a photo. Learn more about **[using the Claude widget on iOS](https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios)**.
 
 ## Before you begin
 
@@ -5075,7 +5075,7 @@ Past your plan's limit, new widgets, changes, answers, and safety checks use you
 
 For content such as a morning digest, Claude sets up a scheduled task. Each run counts toward your usage limits, and past them it uses usage credits if you have them on.
 
-The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)**.
+The task may keep running if you remove the widget from the Home Screen, sign out, or delete the app. To stop it, ask Claude, delete the task under **Scheduled**, or delete the widget. Deleting the widget doesn't stop a task in a project or a task you made yourself. Learn more about **[scheduled tasks](../15-Claude-AI-Features/schedule-recurring-tasks-in-claude-cowork.md)**.
 
 ## Report a widget
 
@@ -5480,7 +5480,7 @@ Once Claude can see a folder, you can ask Claude to:
 - *Sort a cluttered Downloads folder into clearly named subfolders.*
 - *Each month, add the new invoices to that same spreadsheet, building a running record.*
 
-A task like that can later [run on a schedule(opens in new tab)](../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md).
+A task like that can later [run on a schedule(opens in new tab)](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork).
 
 ### Apps[](#apps)
 
@@ -5498,7 +5498,7 @@ The built-in browser is a browser panel inside the desktop app, next to your tas
 
 1.  In Settings, set the built-in browser as your preferred browser.
 2.  Ask Claude to use a website.
-3.  The first time Claude acts on that site, you choose to allow it once, allow it always for that site, or deny it. In [Auto mode(opens in new tab)](../15-Claude-AI-Features/get-started-with-claude-cowork.md#h_c274f6c9b5), Claude acts on most sites without asking first.
+3.  The first time Claude acts on that site, you choose to allow it once, allow it always for that site, or deny it. In [Auto mode(opens in new tab)](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork#h_c274f6c9b5), Claude acts on most sites without asking first.
 
 Things to ask:
 
@@ -5512,7 +5512,7 @@ A task in Claude, on the web or the desktop app, can also work in your own Chrom
 
 
 
-Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](https://support.claude.com/en/articles/16607400).
+Some pages carry hidden text meant to mislead an AI, and safety checks reduce that risk without removing it. Start with sites you trust, and handle anything sensitive yourself, like bank accounts or health records. See [Use Claude in Chrome safely(opens in new tab)](https://support.claude.com/en/articles/12902428-using-claude-for-chrome-safely) and [Use the built-in browser(opens in new tab)](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md).
 
 ### Your screen, through computer use[](#your-screen-through-computer-use-beta)
 
@@ -5530,7 +5530,7 @@ Things to ask:
 
 
 
-By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork).
+By default, Claude asks before it uses an app. Once you approve, it can keep using that app in the same session without asking again, and you can stop Claude at any time. Through the apps you approve, Claude can open, change, or delete files outside the folders you've connected, and it may delete a file without asking you first. Claude can see what's on your screen while it works, so close anything sensitive first. See [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md).
 
 ### Record a skill[](#record-a-skill)
 
@@ -5558,7 +5558,7 @@ Working in your folders, the built-in browser, computer use, and Record a skill 
 
 - Folders come with every paid plan.
 - The built-in browser is on Pro, Max, Ultra, Team, and Enterprise. On Team and Enterprise plans, your admin controls whether it's available.
-- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
+- Computer use is on Mac and Windows. Check [Let Claude use your computer(opens in new tab)](../15-Claude-AI-Features/let-claude-use-your-computer-in-cowork.md) to see whether your plan includes it. On Team and Enterprise plans, it's in beta, and your admin decides whether to turn it on.
 - Record a skill is on Pro, Max, Ultra, and Team, on Mac.
 
 On Team and Enterprise plans, your admin can limit which extensions are allowed. See [Install Claude Desktop(opens in new tab)](https://support.claude.com/en/articles/10065433-install-claude-desktop).
@@ -5598,158 +5598,6 @@ Loading
 
 ---
 
-## Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center
-
-Source: https://support.claude.com/en/articles/10263469-use-claude-app-intents-shortcuts-and-widgets-on-ios
-Path: 16-Mobile-Desktop/use-claude-app-intents-shortcuts-and-widgets-on-ios.md
-
-# Use Claude app intents, shortcuts, and widgets on iOS
-
-
-The features described in this guide are available on iOS 18 and above.
-
-Claude for iOS supports multiple powerful features: the Claude widget, the "Analyze Photo with Claude" control, the "Ask Claude" App Intent, and the ability to use this intent within iOS Shortcuts. This guide will explain these features and show you how to make the most of them.
-
-## Ask Claude intent
-
-The "Ask Claude" intent is a standalone feature that lets you interact with Claude directly from:
-
-- Spotlight search
-
-- Siri
-
-- The Share menu
-
-- Any app that supports iOS intents
-
-You can use this intent on its own to quickly ask Claude questions or give it tasks without opening the Claude app. For example, you can:
-
-- Select text and use the Share menu to send it directly to Claude
-
-- Ask Siri to "Ask Claude” and it will prompt you for a message
-
-- Type "Ask Claude" in Spotlight search to quickly send a query
-
-## Use Ask Claude with shortcuts
-
-While the "Ask Claude" intent is powerful on its own, you can also use it as a building block within the Shortcuts app to create more complex workflows. Shortcuts allow you to:
-
-- Chain multiple "Ask Claude" actions together
-
-- Combine Claude's capabilities with other apps and actions
-
-- Create automated workflows
-
-- Process Claude's responses in various ways
-
-## Create your first Claude shortcut
-
-There are many customizable workflows you can set up within the Shortcuts app. Let's look at an example of a brief but useful shortcut that helps you summarize text:
-
-1.  Open the Shortcuts app on your iOS device
-
-2.  Tap the "+" button to create a new shortcut
-
-3.  Add the "Share" action and select your preferred input type
-
-4.  Add the "Ask Claude" action
-
-5.  In the "Ask Claude" action, create a prompt like: "Please summarize the following text: \[Shortcut Input\]"
-
-6.  Name your shortcut (e.g., "Summarize with Claude")
-
-7.  Optional: Add the shortcut to your Share Sheet for easy access
-
-Now you can select text anywhere in iOS, tap the Share button, and choose your "Summarize with Claude" shortcut to get an instant summary.
-
-When using "Ask Claude" intent and in shortcuts, the default model you see when opening the Claude app will be used.
-
-More information on setting up shortcuts on your iOS device can be found [here](https://support.apple.com/guide/shortcuts/welcome/ios).
-
-**Note:** When using the "Ask Claude" intent, messages to Claude will count towards your overall usage limit.
-
-## Add the Claude Widget
-
-The Claude widget provides quick access to chat and voice features directly from your Home Screen or Today View. The widget includes buttons for:
-
-- Starting a new chat
-
-- Instantly opening the app in dictation mode
-
-- Taking a photo to share with Claude
-
-You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](make-your-own-home-screen-widgets-with-claude-for-ios-claude-help-center.md)**.
-
-### Add the Claude widget to your Home Screen
-
-1.  From the Home Screen, touch and hold a widget or an empty area until the apps jiggle
-
-2.  Tap Edit in the upper-left corner
-
-3.  Tap Add Widget
-
-4.  Search for and select Claude
-
-5.  Tap Add Widget
-
-6.  Tap Done
-
-### Add the Claude widget to your Today View
-
-Swipe right from the Home Screen or Lock Screen, then follow the same steps as adding to the Home Screen.
-
-### Use the widget
-
-- Tap the chat button to start a new conversation with Claude.
-
-- Tap the microphone button to instantly open the app in dictation mode, allowing you to start speaking to Claude right away.
-
-- Tap the camera button to take a photo and share it with Claude for analysis.
-
-**Note:** Like the "Ask Claude" intent, interactions started through the widget will count toward your usage limit.
-
-## The Analyze Photo with Claude control
-
-The "Analyze Photo with Claude" control lets you quickly send images to Claude for analysis directly from Control Center or your Lock Screen.
-
-### Add to Control Center
-
-1.  Open Control Center (swipe down from the top-right corner on iPhones with Face ID, or swipe up from the bottom on iPhones with a Home button)
-
-2.  Tap the Add button (plus sign) at the top left of Control Center to begin editing
-
-3.  Tap "Add a Control" at the bottom of the screen to open the controls gallery
-
-4.  Find and tap "Analyze Photo with Claude" to add it to Control Center
-
-5.  You can rearrange its position by dragging it to your preferred location
-
-6.  When finished, close Control Center by swiping up from the bottom center of the screen
-
-Once added, you can quickly access it from Control Center by swiping down from the top-right corner of the screen.
-
-More information on using and setting up controls via Control Center can be found [here](https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios).
-
-### Add to your lock screen
-
-1.  On your Lock Screen, touch and hold until the customization screen appears
-
-2.  Tap "Customize"
-
-3.  Select the lock screen you want to modify
-
-4.  Remove one of the controls at the bottom of the screen using the Remove button (minus sign), then tap the Add button (plus sign) to open the controls gallery
-
-5.  From the available controls menu, scroll or search for "Analyze Photo with Claude"
-
-6.  Tap to select it
-
-7.  Tap "Done" to save your changes
-
-You can now quickly access the "Analyze Photo with Claude" control without needing to unlock your device or open the Claude app first.
-
----
-
 ## Use Claude Cowork on web, desktop, and mobile | Claude Help Center
 
 Source: https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile
@@ -5768,7 +5616,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Web and Claude Mobile:** Pro, Max, Ultra, and Team plans (in beta on Team), and Enterprise plans when an owner enables it.
 
-- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](https://support.claude.com/en/articles/13065128-claude-in-chrome-admin-controls#h_bdb63199e1)**.
+- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Claude in Chrome admin controls](../13-Enterprise-Admin/claude-in-chrome-admin-controls.md#h_bdb63199e1)**.
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
@@ -5848,7 +5696,7 @@ A few notes on the table:
 
 - \*Local file access, local connectors, browser use, and computer use from web and mobile work through the Claude Desktop app. A cloud session can read and write files in folders you've connected on your computer only while the desktop app is open on that computer. If the app is closed, the session keeps running but can't reach your local files.
 
-- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](../15-Claude-AI-Features/organize-your-tasks-with-projects-in-claude-cowork-claude-help-center.md)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- Projects are available on every surface. From a project you can start a chat or a Cowork session, and Claude uses the project's knowledge as context. Projects tied to a local folder support Cowork sessions on desktop only, and Cowork won't change a project's contents, so add anything you want to keep to the project yourself. For more information, see **[Organize your tasks with projects in Claude Cowork](https://support.claude.com/en/articles/14116274)** and **[Use live artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
 - Artifacts created on or after August 19, 2026 are available on the desktop app and web. Live artifacts created before that date are available on the desktop app only. For more information, see **[Use artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
 
@@ -5866,7 +5714,7 @@ Some capabilities reach things on your computer, so they need the Claude Desktop
 
 - **Local connectors.** This includes plugins using those connectors.
 
-- **Browser use.** On desktop, Claude uses a browser built into the Claude Desktop app by default, or your own Chrome browser through Claude in Chrome if that's your preferred browser. When the desktop app is online, the built-in browser is also available in Cowork on web or mobile. A session started on desktop can be steered from web or mobile while the desktop app stays open. In the Chrome side panel, Claude can read the tab you're on without the desktop app. Claude driving a browser as part of a task still needs the desktop app open. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)**.
+- **Browser use.** On desktop, Claude uses a browser built into the Claude Desktop app by default, or your own Chrome browser through Claude in Chrome if that's your preferred browser. When the desktop app is online, the built-in browser is also available in Cowork on web or mobile. A session started on desktop can be steered from web or mobile while the desktop app stays open. In the Chrome side panel, Claude can read the tab you're on without the desktop app. Claude driving a browser as part of a task still needs the desktop app open. Learn more in **[Use the built-in browser in Claude Cowork](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)**.
 
 - **Computer use.** Claude clicks, types, and navigates your screen directly.
 
@@ -5886,25 +5734,27 @@ When Claude finishes a task or needs your input, you'll get a notification on yo
 
 ---
 
-## Use Claude with iOS apps | Claude Help Center
+## Use Claude with Android apps | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps
-Path: 16-Mobile-Desktop/use-claude-with-ios-apps.md
+Source: https://support.claude.com/en/articles/11869629-use-claude-with-android-apps
+Path: 16-Mobile-Desktop/use-claude-with-android-apps.md
 
-# Use Claude with iOS apps
+# Use Claude with Android apps
+
+October 30, 2026
 
 
-Claude can now connect with your iOS device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, or calendar events, find locations, manage reminders, and analyze your health and fitness data — all seamlessly integrated with your mobile apps.
+Claude can now connect with your Android device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, calendar events, set alarms and timers, find locations, and more—all through your everyday apps without copy-paste.
 
-This feature is supported on all Claude plans and works with iOS system apps (Messages, Mail, Calendar, Maps, Reminders, and Location Services), as well as compatible third-party apps. Health features are currently in beta, require a Pro, Max, or Ultra plan, and are available in the US only.
+This feature is supported on all Claude plans and works with your device's native and third-party apps, including messaging, email, calendar, alarms, timers, location services, maps, and Health Connect (in beta on Pro, Max, and Ultra plans only).
 
-## What can Claude do with iOS apps?
+## What can Claude do with Android apps?
 
 Claude can help you:
 
-- **Draft and send messages** through the Messages app or any messaging platform like WhatsApp, Slack, or Messenger.
+- **Draft and send messages** through your default messaging app or third-party apps (e.g. WhatsApp, Slack, Messenger).
 
-- **Compose emails** that open directly in the Mail app or any other email platform like Gmail or Outlook with the subject and content pre-filled.
+- **Compose emails** that open directly in your Android device's email app with content pre-filled.
 
 - **Access your location** to provide contextual suggestions for nearby places and services.
 
@@ -5912,11 +5762,11 @@ Claude can help you:
 
 - **Read and manage your calendar** to check availability, create events, and schedule meetings.
 
-- **Create and manage reminders** to help you stay organized with tasks and lists.
+- **Set alarms** directly through your Clock app.
 
-- **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
+- **Set timers** directly for cooking, workouts, or any activity.
 
-**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](../15-Claude-AI-Features/use-claude-for-apple-watch-claude-help-center.md)**.
+- **Read and analyze your health data** through Health Connect to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts.
 
 ### Limitations
 
@@ -5924,37 +5774,35 @@ Claude can help you:
 
 - **Calendar:** Ability to edit events depends on your ownership of the event.
 
-- **Reminders:** Claude cannot create or edit reminder lists themselves, only items within existing lists.
+- **Reminders:** These are exclusively available on Claude for iOS, so Claude can’t create and manage reminders on Android.
 
 - **Contacts:** Claude does not have direct access to your contacts.
 
-- **Health:** Available in beta on Pro, Max, and Ultra plans only. Currently limited to users in the US. Claude can read health data but cannot write or modify entries in Apple Health.
+- **Health:** Available on Pro, Max, and Ultra plans only. Requires Android 14 or later and Health Connect. Currently limited to users in the US. Claude can read health data but cannot write or modify entries in Health Connect.
 
 ------------------------------------------------------------------------
 
 ## How Claude helps you take action
 
-When Claude determines that using one of these features would be helpful, it will automatically suggest it. You'll see a card or prompt within your conversation that lets you review and take action with Claude’s help.
+When Claude determines that using one of these features would be helpful, it will automatically offer to help. You'll see a card or prompt within your conversation that lets you review and take action with Claude’s help.
 
 ### Send texts and emails with Messages and Mail
 
-1.  Ask Claude to help draft a message or email (for example: "Help me write a text to my team about tomorrow's meeting").
+1.  Ask Claude to help draft a message or email (for example: "Draft an email to my supervisor about the project update").
 
-2.  Claude will prepare the message and show you a preview.
+2.  Claude will prepare the content and show you a preview.
 
-3.  Tap the message card to open your Messages app or Mail app.
-
-    1.  Third-party apps (WhatsApp, Messenger, Signal) are also supported.
+3.  Tap the message card to open your messaging or email app.
 
 4.  Review the pre-filled content and make any changes if needed.
 
 5.  Send the message as you normally would.
 
-**Example:** "Draft an email to my manager explaining that I'll be late to the morning meeting due to a doctor's appointment."
+**Example:** "Draft a message to my study group about canceling tonight's session."
 
 ### Use location for contextual suggestions
 
-1.  Ask Claude for location-based recommendations (for example: "What's nearby for dinner?").
+1.  Ask Claude for location-based recommendations (for example: "What restaurants are near me?").
 
 2.  Claude will request access to your location if not already granted.
 
@@ -5962,7 +5810,7 @@ When Claude determines that using one of these features would be helpful, it wil
 
 4.  You can view locations on a map and get navigation directions.
 
-**Example:** "Find good restaurants near me that are open now."
+**Example:** "Find nearby parks for jogging."
 
 ### Display locations with Maps
 
@@ -5970,11 +5818,11 @@ When Claude determines that using one of these features would be helpful, it wil
 
 2.  Tap on any location to see more details.
 
-3.  Select a location to open it in Apple Maps for navigation.
+3.  Select a location to open it in Google Maps for navigation.
 
 4.  Get turn-by-turn directions directly from the map.
 
-**Example:** "Show me coffee shops within walking distance on a map."
+**Example:** "Show me hardware stores within five miles on a map."
 
 ### Manage your calendar
 
@@ -5990,89 +5838,89 @@ When Claude determines that using one of these features would be helpful, it wil
 
 **Examples:**
 
-- "When am I free this week for a 30-minute meeting?"
+- "What meetings do I have tomorrow?"
 
-- "Schedule a dentist appointment for next Friday at 10 AM."
+- "Schedule a team lunch for next Thursday at noon."
 
-- "Add a weekly team standup every Monday at 9 AM."
+- "Create a recurring workout session every Tuesday and Thursday at 6 AM."
 
-### Create and manage reminders
+### Set alarms and timers using Clock apps
 
-1.  Ask Claude to create reminders or add items to lists.
+1.  Ask Claude to set an alarm or timer.
 
-2.  Claude will request Reminders access if not already granted.
+2.  Claude will automatically create the alarm or start the timer.
 
-3.  Claude can add items to existing lists or create new reminders.
+3.  Your device's Clock app will handle the alarm or timer.
 
-4.  Set due dates, priorities, and notes for reminders.
-
-5.  Manage recurring reminders for regular tasks.
+4.  You'll receive notifications as normal when the alarm goes off or timer ends.
 
 **Examples:**
 
-- "Add milk and eggs to my grocery list."
+- "Set an alarm for 7 AM tomorrow."
 
-- "Remind me to call the dentist tomorrow at 2 PM."
-
-- "Create a packing list for my trip next week."
-
-Note that when Claude uses tools to take these actions, their use is preserved in the conversation history in the same way as any tool.
+- "Start a 20-minute timer for my workout."
 
 ------------------------------------------------------------------------
 
 ## Access and analyze your health data
 
-**Note:** Health features are available in beta on Pro, Max, and Ultra plans only, and currently limited to users in the US.
+**Note:** Health features are available in beta on Pro, Max, and Ultra plans only, require Android 14 or later, and are limited to users in the US.
 
-Claude can read your health and fitness data from Apple Health to help you understand patterns, track progress, and make informed decisions about your wellbeing. When you ask Claude about your health data, it can display insights using native charts that feel integrated with iOS.
+Claude can read your health and fitness data from Health Connect to help you understand patterns, track progress, and make informed decisions about your wellbeing. When you ask Claude about your health data, it can display insights using native charts that feel integrated with Android.
 
 **Important:** We are not a medical device and cannot provide medical guidance. Always consult a licensed professional.
 
+### What is Health Connect?
+
+Health Connect is Android's centralized platform for health and fitness data. It aggregates information from various fitness apps and wearables (like Fitbit, Samsung Health, and Google Fit) into a single, secure location. Claude accesses your health data through Health Connect, which means it can see data from any app you've connected to Health Connect.
+
+If you haven't set up Health Connect yet, you can find it in your device settings or download it from the Google Play Store.
+
 ### What health data can Claude access?
 
-With your permission, Claude can read the following types of data from Apple Health:
+With your permission, Claude can read the following types of data from Health Connect:
 
-- **Activity metrics:** Steps, distance, flights climbed, active calories, exercise minutes, move and stand hours.
+- **Activity metrics:** Steps, distance, floors climbed, active calories, and exercise duration
 
-- **Workouts:** Type (running, cycling, strength, yoga, etc.), duration, distance, heart rate data, and calories burned.
+- **Workouts:** Type (running, cycling, strength training, etc.), duration, distance, heart rate data, and calories burned
 
-- **Vitals:** Heart rate, resting heart rate, heart rate variability (HRV), blood pressure, respiratory rate, and blood oxygen.
+- **Vitals:** Heart rate, resting heart rate, heart rate variability (HRV), blood pressure, respiratory rate, and blood oxygen
 
-- **Body measurements:** Weight, height, body mass index, and body fat percentage.
+- **Body measurements:** Weight, height, body mass index, and body fat percentage
 
-- **Sleep:** Total sleep time, sleep stages, time in bed, and sleep efficiency.
+- **Sleep:** Total sleep time, sleep stages, and time in bed
 
-- **Nutrition:** Calories consumed, macronutrients, water intake, and micronutrients (if tracked).
+- **Nutrition:** Calories consumed, macronutrients, hydration, and micronutrients (if tracked)
 
-**Note:** By default, Claude doesn't save health information to memory. If you turn on **Include sensitive topics in memory**, Claude may remember health-related context from your conversations. Learn more about **[sensitive topics in memory](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_6fe1d0e66f)**.
+**Note:** By default, Claude doesn't save health information to memory. If you turn on **Include sensitive topics in memory**, Claude may remember health-related context from your conversations. Learn more about **[sensitive topics in memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_6fe1d0e66f)**.
 
 ### How to use health features
 
-1.  Ask Claude a question about your health or fitness data (for example: "How have my runs been trending this month?" or "Show me my sleep patterns over the past two weeks").
+1.  Ask Claude a question about your health or fitness data (for example: "How active have I been this week?" or "Show me my sleep trends").
 
-2.  Claude will request access to your health data if not already granted.
+2.  Claude will request access to your health data through Health Connect if not already granted.
 
-3.  Review the permission prompt and select your preferred option.
+3.  Review the permission prompt and select the data types you want to share.
 
 4.  Claude analyzes your data and provides insights, often with visual charts to help you understand trends.
 
 ### Example prompts
 
-- "Help me create a training plan for my upcoming half-marathon based on my recent running data."
+- "Help me understand my workout patterns over the past month."
 
-- "Why have I been feeling tired lately? Can you look at my sleep and activity data?"
+- "I've been sleeping poorly—can you analyze my sleep data and look for patterns?"
 
-- "Show me how my resting heart rate has changed over the past three months."
+- "Show me how my daily step count compares week over week."
 
-- "Compare my workout consistency this month versus last month."
+- "What's my average resting heart rate, and how has it changed recently?"
 
-- "What patterns do you see in my step count throughout the week?"
+- "Create a summary of my fitness activity for the past 30 days."
 
 ### Understanding health visualizations
 
-Claude displays health insights using native iOS charts that appear directly in your conversation. These charts can show:
+Claude displays health insights using native Android charts that appear directly in your conversation. These charts can show:
 
-- **Bar charts** for comparing activity across days or weeks.
+- **Bar charts** for comparing activity across days or weeks
 
 - **Line charts** for tracking trends over time (pace, heart rate, weight)
 
@@ -6082,7 +5930,7 @@ Tap on chart elements to see more details about specific data points.
 
 ## Usage guidelines for optimal results
 
-To get the best results, be specific about what you want, include relevant details like dates, times, and locations in your requests, and review content before sending or saving. Claude understands natural language, so you can make requests conversationally.
+Be specific about what type of action you want Claude to take and include all relevant details like recipients, dates, times, and durations in your request. For alarms, specify AM/PM and any recurring days you need. For timers, mention what the timer is for to help with labeling. Always review content in the destination app before sending or saving.
 
 ------------------------------------------------------------------------
 
@@ -6096,33 +5944,32 @@ Claude only accesses the data necessary for each specific request:
 
 - **Messages/Email:** Claude does not read existing messages or emails, only creates new content.
 
-- **Reminders:** Existing lists and items to add/manage tasks.
+- **Alarms and timers:** Created directly without accessing personal data.
 
-- **Health:** Activity, workout, vital signs, body measurements, sleep, and nutrition data — only when you ask a question that requires this information and have granted permission.
+- **Health:** Activity, workout, vital signs, body measurements, sleep, and nutrition data from Health Connect — only when you ask a question that requires this information and have granted permission.
 
-Claude's connection to your iOS apps works through your device's built-in sharing and permission systems—the same secure methods you use with any iPhone app.
+Claude's connection to your Android apps works through your device's standard sharing system and intent system—the same secure methods used by all Android apps.
 
-## Do I need to grant permission to Claude for iOS?
+## Do I need to grant permissions to Claude for Android?
 
 Permission requirements vary by feature:
 
-- **Messages and Email:** No permissions required (uses your device’s built-in sharing system).
+- **Messages and Email:** No permissions required (uses Android's sharing system).
 
-- **Calendar Events:** Permission required for reading calendar; writing can use system UI without permission.
+- **Calendar Events:** Claude needs your permission to read your calendar and view events, but can write to your calendar or draft calendar events using just the system UI (no permissions required).
 
 - **Location and Maps:** Permission required when Claude needs to access your location.
 
-- **Reminders:** Prompted when Claude needs to access reminder lists.
+- **Alarms and Timers:** Uses your device's standard alarm and timer functions.
 
-- **Health:** Permission required. Claude will request access to specific health data categories when needed.
+- **Health Connect:** Permission required. Claude will request access to specific health data categories when needed.
 
 For features requiring permissions (like location or calendar access), Claude will request permission contextually with clear explanations of why the access is needed. You’ll be prompted to approve the action with three options: Allow once, Always allow, or Don't allow.
 
-These permissions can be managed at any time in your device settings by going to Settings \> Claude. You'll see all available permissions like Location, Calendar, and Reminders and can tap on each permission to adjust access levels. You can toggle between "While Using App” and “Ask next time” to change Claude’s access, or remove permissions by choosing “Never.”
 
-Health permissions work differently from other app permissions. When Claude requests health access, you'll see the standard iOS Health permissions screen where you can choose exactly which data types to share. You can modify these permissions at any time by going to Settings \> Health \> Data Access & Devices \> Claude.
+These permissions can be managed at any time in your device settings by going to Settings \> Apps \> Claude \> Permissions. Click into each permission listed under **Allowed** and **Not allowed** to make changes. You can toggle between “Allow only while using the app” or “Ask every time” to change Claude’s access, or remove permissions by choosing “Don’t allow.” Claude will only request permissions if needed for specific features, and you can always choose to decline while still using other capabilities.
 
-Claude will only request permissions if needed for specific features, and you can always choose to decline while still using other capabilities.
+Health Connect permissions are managed separately from other app permissions. When Claude requests health access, you'll see the Health Connect permissions screen where you can choose exactly which data types to share. You can modify these permissions at any time by going to Settings \> Apps \> Health Connect \> App permissions \> Claude.
 
 ------------------------------------------------------------------------
 
@@ -6130,27 +5977,31 @@ Claude will only request permissions if needed for specific features, and you ca
 
 ### Claude isn't offering to use my apps
 
-- Make sure you're using the latest version of the Claude iOS app. For instructions, see **[How to update Claude for iOS](https://support.claude.com/en/articles/11825384-).**
+- Make sure you're using the latest version of Claude for Android. For instructions, see **[How to update Claude for Android](how-to-update-claude-for-android.md)**.
 
-- Try being more specific in your request (refer to the examples listed above).
+- Try being more specific about wanting to send a message, create an event, or set a timer (see examples above).
 
-- Restart Claude for iOS and try again.
+- Restart Claude for Android and try again.
 
 ### Permission prompts don't appear
 
 - Check that the app for which Claude needs permissions is installed and set up on your phone.
 
-- Verify iOS system permissions by navigating to Settings \> Privacy & Security.
+- Navigate to Settings \> Apps \> Claude to verify that Claude for Android has the required permissions.
 
-- Ensure Claude for iOS has the necessary permissions enabled.
+- Ensure your Android OS is up to date.
 
-### Features aren't working as expected
+### Sharing options don't appear for messages or emails
 
-- Your iOS mobile apps may format content slightly differently than Claude.
+- Check that you have messaging and email apps installed and set up.
 
-- You can always edit the content in the destination app before sending or saving.
+- Try clearing the Claude for Android cache in your device settings:
 
-- Some features may vary based on your iOS version.
+  - Navigate to your app settings and select "Claude" from the list.
+
+  - Select "Storage & cache."
+
+  - Tap "Clear cache."
 
 ### Calendar events aren't opening correctly
 
@@ -6160,19 +6011,37 @@ Claude will only request permissions if needed for specific features, and you ca
 
 - Make sure the calendar app you’re trying to use is up to date.
 
+### Alarms or timers aren't being created
+
+- Ensure your device's Clock app is enabled and up to date.
+
+- Check that "Do Not Disturb" settings aren't preventing alarms.
+
+### Content appears different than expected
+
+- Your Android mobile apps may format content slightly differently than Claude.
+
+- You can always edit the content in the destination app before sending or saving.
+
+- Some features may vary depending on your specific Android version and device manufacturer.
+
 ### Health data isn't appearing or seems incomplete
 
 - Verify that you have a Pro, Max, or Ultra plan and are located in the US.
 
-- Check that you've granted Claude access to the relevant health data types in Settings \> Health \> Data Access & Devices \> Claude.
+- Ensure you're running Android 14 or later.
 
-- Ensure your health data is being recorded. Some data types require an Apple Watch or compatible device.
+- Check that Health Connect is installed and that your fitness apps are connected to it.
 
-- If you recently started tracking a metric, there may not be enough historical data for trend analysis.
+- Verify that you've granted Claude access to the relevant health data types in Settings \> Apps \> Health Connect \> App permissions \> Claude.
 
-- Try asking about a specific data type to confirm which categories Claude can access.
+- If you recently started using Health Connect, there may not be enough historical data for trend analysis.
 
-**Need more help?** If you're experiencing issues with these features, try restarting Claude for iOS or **[updating to the latest version from the App Store](https://support.claude.com/en/articles/11825384-)**.
+- Some data types require a compatible wearable device (like a Fitbit or Samsung Galaxy Watch).
+
+- Health Connect isn’t supported when using work profiles on Android devices.
+
+**Need more help?** If you're experiencing issues with these features, try restarting Claude for Android or **[updating the app to the latest version from the Google Play Store](how-to-update-claude-for-android.md)**.
 
 ---
 
@@ -6485,7 +6354,7 @@ Quick write is designed not to read password fields, clipboard entries a passwor
 
 Hold a little longer without pressing other keys. Check that **Dictate anywhere** is on, the key isn't set to **Off**, Claude has microphone access, and you're online.
 
-If you don't see Quick write in Settings, check your plan, update Claude Desktop, or ask whether your computer is managed. Learn more about **[controlling quick write on managed computers](https://support.claude.com/en/articles/12622667-enterprise-configuration-for-claude-desktop#h_4097e36d61)**.
+If you don't see Quick write in Settings, check your plan, update Claude Desktop, or ask whether your computer is managed. Learn more about **[controlling quick write on managed computers](../13-Enterprise-Admin/enterprise-configuration-for-claude-desktop.md#h_4097e36d61)**.
 
 ### How is quick write different from quick entry?
 
@@ -6493,27 +6362,177 @@ Quick entry starts a chat with Claude from anywhere on your Mac. Quick write typ
 
 ---
 
-## Use Claude with Android apps | Claude Help Center
+## Use Claude app intents, shortcuts, and widgets on iOS | Claude Help Center
 
-Source: https://support.claude.com/en/articles/11869629-using-claude-with-android-apps
-Path: 16-Mobile-Desktop/using-claude-with-android-apps.md
+Source: https://support.claude.com/en/articles/10263469-using-claude-app-intents-shortcuts-and-widgets-on-ios
+Path: 16-Mobile-Desktop/using-claude-app-intents-shortcuts-and-widgets-on-ios.md
 
-# Use Claude with Android apps
-
-October 30, 2026
+# Use Claude app intents, shortcuts, and widgets on iOS
 
 
-Claude can now connect with your Android device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, calendar events, set alarms and timers, find locations, and more—all through your everyday apps without copy-paste.
+The features described in this guide are available on iOS 18 and above.
 
-This feature is supported on all Claude plans and works with your device's native and third-party apps, including messaging, email, calendar, alarms, timers, location services, maps, and Health Connect (in beta on Pro, Max, and Ultra plans only).
+Claude for iOS supports multiple powerful features: the Claude widget, the "Analyze Photo with Claude" control, the "Ask Claude" App Intent, and the ability to use this intent within iOS Shortcuts. This guide will explain these features and show you how to make the most of them.
 
-## What can Claude do with Android apps?
+## Ask Claude intent
+
+The "Ask Claude" intent is a standalone feature that lets you interact with Claude directly from:
+
+- Spotlight search
+
+- Siri
+
+- The Share menu
+
+- Any app that supports iOS intents
+
+You can use this intent on its own to quickly ask Claude questions or give it tasks without opening the Claude app. For example, you can:
+
+- Select text and use the Share menu to send it directly to Claude
+
+- Ask Siri to "Ask Claude” and it will prompt you for a message
+
+- Type "Ask Claude" in Spotlight search to quickly send a query
+
+## Use Ask Claude with shortcuts
+
+While the "Ask Claude" intent is powerful on its own, you can also use it as a building block within the Shortcuts app to create more complex workflows. Shortcuts allow you to:
+
+- Chain multiple "Ask Claude" actions together
+
+- Combine Claude's capabilities with other apps and actions
+
+- Create automated workflows
+
+- Process Claude's responses in various ways
+
+## Create your first Claude shortcut
+
+There are many customizable workflows you can set up within the Shortcuts app. Let's look at an example of a brief but useful shortcut that helps you summarize text:
+
+1.  Open the Shortcuts app on your iOS device
+
+2.  Tap the "+" button to create a new shortcut
+
+3.  Add the "Share" action and select your preferred input type
+
+4.  Add the "Ask Claude" action
+
+5.  In the "Ask Claude" action, create a prompt like: "Please summarize the following text: \[Shortcut Input\]"
+
+6.  Name your shortcut (e.g., "Summarize with Claude")
+
+7.  Optional: Add the shortcut to your Share Sheet for easy access
+
+Now you can select text anywhere in iOS, tap the Share button, and choose your "Summarize with Claude" shortcut to get an instant summary.
+
+When using "Ask Claude" intent and in shortcuts, the default model you see when opening the Claude app will be used.
+
+More information on setting up shortcuts on your iOS device can be found [here](https://support.apple.com/guide/shortcuts/welcome/ios).
+
+**Note:** When using the "Ask Claude" intent, messages to Claude will count towards your overall usage limit.
+
+## Add the Claude Widget
+
+The Claude widget provides quick access to chat and voice features directly from your Home Screen or Today View. The widget includes buttons for:
+
+- Starting a new chat
+
+- Instantly opening the app in dictation mode
+
+- Taking a photo to share with Claude
+
+You can also ask Claude to make your own widgets, such as a water tracker or a trip countdown. This is in beta on the Pro, Max, and Ultra plans, and needs iOS 26.4 or later. Learn more about **[making your own Home Screen widgets with Claude](https://support.claude.com/en/articles/18999074)**.
+
+### Add the Claude widget to your Home Screen
+
+1.  From the Home Screen, touch and hold a widget or an empty area until the apps jiggle
+
+2.  Tap Edit in the upper-left corner
+
+3.  Tap Add Widget
+
+4.  Search for and select Claude
+
+5.  Tap Add Widget
+
+6.  Tap Done
+
+### Add the Claude widget to your Today View
+
+Swipe right from the Home Screen or Lock Screen, then follow the same steps as adding to the Home Screen.
+
+### Use the widget
+
+- Tap the chat button to start a new conversation with Claude.
+
+- Tap the microphone button to instantly open the app in dictation mode, allowing you to start speaking to Claude right away.
+
+- Tap the camera button to take a photo and share it with Claude for analysis.
+
+**Note:** Like the "Ask Claude" intent, interactions started through the widget will count toward your usage limit.
+
+## The Analyze Photo with Claude control
+
+The "Analyze Photo with Claude" control lets you quickly send images to Claude for analysis directly from Control Center or your Lock Screen.
+
+### Add to Control Center
+
+1.  Open Control Center (swipe down from the top-right corner on iPhones with Face ID, or swipe up from the bottom on iPhones with a Home button)
+
+2.  Tap the Add button (plus sign) at the top left of Control Center to begin editing
+
+3.  Tap "Add a Control" at the bottom of the screen to open the controls gallery
+
+4.  Find and tap "Analyze Photo with Claude" to add it to Control Center
+
+5.  You can rearrange its position by dragging it to your preferred location
+
+6.  When finished, close Control Center by swiping up from the bottom center of the screen
+
+Once added, you can quickly access it from Control Center by swiping down from the top-right corner of the screen.
+
+More information on using and setting up controls via Control Center can be found [here](https://support.apple.com/guide/iphone/use-and-customize-control-center-iph59095ec58/ios).
+
+### Add to your lock screen
+
+1.  On your Lock Screen, touch and hold until the customization screen appears
+
+2.  Tap "Customize"
+
+3.  Select the lock screen you want to modify
+
+4.  Remove one of the controls at the bottom of the screen using the Remove button (minus sign), then tap the Add button (plus sign) to open the controls gallery
+
+5.  From the available controls menu, scroll or search for "Analyze Photo with Claude"
+
+6.  Tap to select it
+
+7.  Tap "Done" to save your changes
+
+You can now quickly access the "Analyze Photo with Claude" control without needing to unlock your device or open the Claude app first.
+
+---
+
+## Use Claude with iOS apps | Claude Help Center
+
+Source: https://support.claude.com/en/articles/11869619-using-claude-with-ios-apps
+Path: 16-Mobile-Desktop/using-claude-with-ios-apps.md
+
+# Use Claude with iOS apps
+
+
+Claude can now connect with your iOS device's system apps to help you take action directly from your conversations. When you chat with Claude, it can draft messages, emails, or calendar events, find locations, manage reminders, and analyze your health and fitness data — all seamlessly integrated with your mobile apps.
+
+This feature is supported on all Claude plans and works with iOS system apps (Messages, Mail, Calendar, Maps, Reminders, and Location Services), as well as compatible third-party apps. Health features are currently in beta, require a Pro, Max, or Ultra plan, and are available in the US only.
+
+## What can Claude do with iOS apps?
 
 Claude can help you:
 
-- **Draft and send messages** through your default messaging app or third-party apps (e.g. WhatsApp, Slack, Messenger).
+- **Draft and send messages** through the Messages app or any messaging platform like WhatsApp, Slack, or Messenger.
 
-- **Compose emails** that open directly in your Android device's email app with content pre-filled.
+- **Compose emails** that open directly in the Mail app or any other email platform like Gmail or Outlook with the subject and content pre-filled.
 
 - **Access your location** to provide contextual suggestions for nearby places and services.
 
@@ -6521,11 +6540,11 @@ Claude can help you:
 
 - **Read and manage your calendar** to check availability, create events, and schedule meetings.
 
-- **Set alarms** directly through your Clock app.
+- **Create and manage reminders** to help you stay organized with tasks and lists.
 
-- **Set timers** directly for cooking, workouts, or any activity.
+- **Read and analyze your health data** to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts (Pro, Max, and Ultra plans only).
 
-- **Read and analyze your health data** through Health Connect to help you understand fitness patterns, track progress toward goals, and visualize trends with native charts.
+**Note:** On Apple Watch, Claude can read your location, calendar, and reminders but can't create or change them. Learn more about **[Claude for Apple Watch](https://support.claude.com/en/articles/18637277)**.
 
 ### Limitations
 
@@ -6533,35 +6552,37 @@ Claude can help you:
 
 - **Calendar:** Ability to edit events depends on your ownership of the event.
 
-- **Reminders:** These are exclusively available on Claude for iOS, so Claude can’t create and manage reminders on Android.
+- **Reminders:** Claude cannot create or edit reminder lists themselves, only items within existing lists.
 
 - **Contacts:** Claude does not have direct access to your contacts.
 
-- **Health:** Available on Pro, Max, and Ultra plans only. Requires Android 14 or later and Health Connect. Currently limited to users in the US. Claude can read health data but cannot write or modify entries in Health Connect.
+- **Health:** Available in beta on Pro, Max, and Ultra plans only. Currently limited to users in the US. Claude can read health data but cannot write or modify entries in Apple Health.
 
 ------------------------------------------------------------------------
 
 ## How Claude helps you take action
 
-When Claude determines that using one of these features would be helpful, it will automatically offer to help. You'll see a card or prompt within your conversation that lets you review and take action with Claude’s help.
+When Claude determines that using one of these features would be helpful, it will automatically suggest it. You'll see a card or prompt within your conversation that lets you review and take action with Claude’s help.
 
 ### Send texts and emails with Messages and Mail
 
-1.  Ask Claude to help draft a message or email (for example: "Draft an email to my supervisor about the project update").
+1.  Ask Claude to help draft a message or email (for example: "Help me write a text to my team about tomorrow's meeting").
 
-2.  Claude will prepare the content and show you a preview.
+2.  Claude will prepare the message and show you a preview.
 
-3.  Tap the message card to open your messaging or email app.
+3.  Tap the message card to open your Messages app or Mail app.
+
+    1.  Third-party apps (WhatsApp, Messenger, Signal) are also supported.
 
 4.  Review the pre-filled content and make any changes if needed.
 
 5.  Send the message as you normally would.
 
-**Example:** "Draft a message to my study group about canceling tonight's session."
+**Example:** "Draft an email to my manager explaining that I'll be late to the morning meeting due to a doctor's appointment."
 
 ### Use location for contextual suggestions
 
-1.  Ask Claude for location-based recommendations (for example: "What restaurants are near me?").
+1.  Ask Claude for location-based recommendations (for example: "What's nearby for dinner?").
 
 2.  Claude will request access to your location if not already granted.
 
@@ -6569,7 +6590,7 @@ When Claude determines that using one of these features would be helpful, it wil
 
 4.  You can view locations on a map and get navigation directions.
 
-**Example:** "Find nearby parks for jogging."
+**Example:** "Find good restaurants near me that are open now."
 
 ### Display locations with Maps
 
@@ -6577,11 +6598,11 @@ When Claude determines that using one of these features would be helpful, it wil
 
 2.  Tap on any location to see more details.
 
-3.  Select a location to open it in Google Maps for navigation.
+3.  Select a location to open it in Apple Maps for navigation.
 
 4.  Get turn-by-turn directions directly from the map.
 
-**Example:** "Show me hardware stores within five miles on a map."
+**Example:** "Show me coffee shops within walking distance on a map."
 
 ### Manage your calendar
 
@@ -6597,89 +6618,89 @@ When Claude determines that using one of these features would be helpful, it wil
 
 **Examples:**
 
-- "What meetings do I have tomorrow?"
+- "When am I free this week for a 30-minute meeting?"
 
-- "Schedule a team lunch for next Thursday at noon."
+- "Schedule a dentist appointment for next Friday at 10 AM."
 
-- "Create a recurring workout session every Tuesday and Thursday at 6 AM."
+- "Add a weekly team standup every Monday at 9 AM."
 
-### Set alarms and timers using Clock apps
+### Create and manage reminders
 
-1.  Ask Claude to set an alarm or timer.
+1.  Ask Claude to create reminders or add items to lists.
 
-2.  Claude will automatically create the alarm or start the timer.
+2.  Claude will request Reminders access if not already granted.
 
-3.  Your device's Clock app will handle the alarm or timer.
+3.  Claude can add items to existing lists or create new reminders.
 
-4.  You'll receive notifications as normal when the alarm goes off or timer ends.
+4.  Set due dates, priorities, and notes for reminders.
+
+5.  Manage recurring reminders for regular tasks.
 
 **Examples:**
 
-- "Set an alarm for 7 AM tomorrow."
+- "Add milk and eggs to my grocery list."
 
-- "Start a 20-minute timer for my workout."
+- "Remind me to call the dentist tomorrow at 2 PM."
+
+- "Create a packing list for my trip next week."
+
+Note that when Claude uses tools to take these actions, their use is preserved in the conversation history in the same way as any tool.
 
 ------------------------------------------------------------------------
 
 ## Access and analyze your health data
 
-**Note:** Health features are available in beta on Pro, Max, and Ultra plans only, require Android 14 or later, and are limited to users in the US.
+**Note:** Health features are available in beta on Pro, Max, and Ultra plans only, and currently limited to users in the US.
 
-Claude can read your health and fitness data from Health Connect to help you understand patterns, track progress, and make informed decisions about your wellbeing. When you ask Claude about your health data, it can display insights using native charts that feel integrated with Android.
+Claude can read your health and fitness data from Apple Health to help you understand patterns, track progress, and make informed decisions about your wellbeing. When you ask Claude about your health data, it can display insights using native charts that feel integrated with iOS.
 
 **Important:** We are not a medical device and cannot provide medical guidance. Always consult a licensed professional.
 
-### What is Health Connect?
-
-Health Connect is Android's centralized platform for health and fitness data. It aggregates information from various fitness apps and wearables (like Fitbit, Samsung Health, and Google Fit) into a single, secure location. Claude accesses your health data through Health Connect, which means it can see data from any app you've connected to Health Connect.
-
-If you haven't set up Health Connect yet, you can find it in your device settings or download it from the Google Play Store.
-
 ### What health data can Claude access?
 
-With your permission, Claude can read the following types of data from Health Connect:
+With your permission, Claude can read the following types of data from Apple Health:
 
-- **Activity metrics:** Steps, distance, floors climbed, active calories, and exercise duration
+- **Activity metrics:** Steps, distance, flights climbed, active calories, exercise minutes, move and stand hours.
 
-- **Workouts:** Type (running, cycling, strength training, etc.), duration, distance, heart rate data, and calories burned
+- **Workouts:** Type (running, cycling, strength, yoga, etc.), duration, distance, heart rate data, and calories burned.
 
-- **Vitals:** Heart rate, resting heart rate, heart rate variability (HRV), blood pressure, respiratory rate, and blood oxygen
+- **Vitals:** Heart rate, resting heart rate, heart rate variability (HRV), blood pressure, respiratory rate, and blood oxygen.
 
-- **Body measurements:** Weight, height, body mass index, and body fat percentage
+- **Body measurements:** Weight, height, body mass index, and body fat percentage.
 
-- **Sleep:** Total sleep time, sleep stages, and time in bed
+- **Sleep:** Total sleep time, sleep stages, time in bed, and sleep efficiency.
 
-- **Nutrition:** Calories consumed, macronutrients, hydration, and micronutrients (if tracked)
+- **Nutrition:** Calories consumed, macronutrients, water intake, and micronutrients (if tracked).
 
-**Note:** By default, Claude doesn't save health information to memory. If you turn on **Include sensitive topics in memory**, Claude may remember health-related context from your conversations. Learn more about **[sensitive topics in memory](../15-Claude-AI-Features/use-claude-s-chat-search-and-memory-to-build-on-previous-context.md#h_6fe1d0e66f)**.
+**Note:** By default, Claude doesn't save health information to memory. If you turn on **Include sensitive topics in memory**, Claude may remember health-related context from your conversations. Learn more about **[sensitive topics in memory](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context#h_6fe1d0e66f)**.
 
 ### How to use health features
 
-1.  Ask Claude a question about your health or fitness data (for example: "How active have I been this week?" or "Show me my sleep trends").
+1.  Ask Claude a question about your health or fitness data (for example: "How have my runs been trending this month?" or "Show me my sleep patterns over the past two weeks").
 
-2.  Claude will request access to your health data through Health Connect if not already granted.
+2.  Claude will request access to your health data if not already granted.
 
-3.  Review the permission prompt and select the data types you want to share.
+3.  Review the permission prompt and select your preferred option.
 
 4.  Claude analyzes your data and provides insights, often with visual charts to help you understand trends.
 
 ### Example prompts
 
-- "Help me understand my workout patterns over the past month."
+- "Help me create a training plan for my upcoming half-marathon based on my recent running data."
 
-- "I've been sleeping poorly—can you analyze my sleep data and look for patterns?"
+- "Why have I been feeling tired lately? Can you look at my sleep and activity data?"
 
-- "Show me how my daily step count compares week over week."
+- "Show me how my resting heart rate has changed over the past three months."
 
-- "What's my average resting heart rate, and how has it changed recently?"
+- "Compare my workout consistency this month versus last month."
 
-- "Create a summary of my fitness activity for the past 30 days."
+- "What patterns do you see in my step count throughout the week?"
 
 ### Understanding health visualizations
 
-Claude displays health insights using native Android charts that appear directly in your conversation. These charts can show:
+Claude displays health insights using native iOS charts that appear directly in your conversation. These charts can show:
 
-- **Bar charts** for comparing activity across days or weeks
+- **Bar charts** for comparing activity across days or weeks.
 
 - **Line charts** for tracking trends over time (pace, heart rate, weight)
 
@@ -6689,7 +6710,7 @@ Tap on chart elements to see more details about specific data points.
 
 ## Usage guidelines for optimal results
 
-Be specific about what type of action you want Claude to take and include all relevant details like recipients, dates, times, and durations in your request. For alarms, specify AM/PM and any recurring days you need. For timers, mention what the timer is for to help with labeling. Always review content in the destination app before sending or saving.
+To get the best results, be specific about what you want, include relevant details like dates, times, and locations in your requests, and review content before sending or saving. Claude understands natural language, so you can make requests conversationally.
 
 ------------------------------------------------------------------------
 
@@ -6703,32 +6724,33 @@ Claude only accesses the data necessary for each specific request:
 
 - **Messages/Email:** Claude does not read existing messages or emails, only creates new content.
 
-- **Alarms and timers:** Created directly without accessing personal data.
+- **Reminders:** Existing lists and items to add/manage tasks.
 
-- **Health:** Activity, workout, vital signs, body measurements, sleep, and nutrition data from Health Connect — only when you ask a question that requires this information and have granted permission.
+- **Health:** Activity, workout, vital signs, body measurements, sleep, and nutrition data — only when you ask a question that requires this information and have granted permission.
 
-Claude's connection to your Android apps works through your device's standard sharing system and intent system—the same secure methods used by all Android apps.
+Claude's connection to your iOS apps works through your device's built-in sharing and permission systems—the same secure methods you use with any iPhone app.
 
-## Do I need to grant permissions to Claude for Android?
+## Do I need to grant permission to Claude for iOS?
 
 Permission requirements vary by feature:
 
-- **Messages and Email:** No permissions required (uses Android's sharing system).
+- **Messages and Email:** No permissions required (uses your device’s built-in sharing system).
 
-- **Calendar Events:** Claude needs your permission to read your calendar and view events, but can write to your calendar or draft calendar events using just the system UI (no permissions required).
+- **Calendar Events:** Permission required for reading calendar; writing can use system UI without permission.
 
 - **Location and Maps:** Permission required when Claude needs to access your location.
 
-- **Alarms and Timers:** Uses your device's standard alarm and timer functions.
+- **Reminders:** Prompted when Claude needs to access reminder lists.
 
-- **Health Connect:** Permission required. Claude will request access to specific health data categories when needed.
+- **Health:** Permission required. Claude will request access to specific health data categories when needed.
 
 For features requiring permissions (like location or calendar access), Claude will request permission contextually with clear explanations of why the access is needed. You’ll be prompted to approve the action with three options: Allow once, Always allow, or Don't allow.
 
+These permissions can be managed at any time in your device settings by going to Settings \> Claude. You'll see all available permissions like Location, Calendar, and Reminders and can tap on each permission to adjust access levels. You can toggle between "While Using App” and “Ask next time” to change Claude’s access, or remove permissions by choosing “Never.”
 
-These permissions can be managed at any time in your device settings by going to Settings \> Apps \> Claude \> Permissions. Click into each permission listed under **Allowed** and **Not allowed** to make changes. You can toggle between “Allow only while using the app” or “Ask every time” to change Claude’s access, or remove permissions by choosing “Don’t allow.” Claude will only request permissions if needed for specific features, and you can always choose to decline while still using other capabilities.
+Health permissions work differently from other app permissions. When Claude requests health access, you'll see the standard iOS Health permissions screen where you can choose exactly which data types to share. You can modify these permissions at any time by going to Settings \> Health \> Data Access & Devices \> Claude.
 
-Health Connect permissions are managed separately from other app permissions. When Claude requests health access, you'll see the Health Connect permissions screen where you can choose exactly which data types to share. You can modify these permissions at any time by going to Settings \> Apps \> Health Connect \> App permissions \> Claude.
+Claude will only request permissions if needed for specific features, and you can always choose to decline while still using other capabilities.
 
 ------------------------------------------------------------------------
 
@@ -6736,31 +6758,27 @@ Health Connect permissions are managed separately from other app permissions. Wh
 
 ### Claude isn't offering to use my apps
 
-- Make sure you're using the latest version of Claude for Android. For instructions, see **[How to update Claude for Android](how-to-update-claude-for-android.md)**.
+- Make sure you're using the latest version of the Claude iOS app. For instructions, see **[How to update Claude for iOS](https://support.claude.com/en/articles/11825384-).**
 
-- Try being more specific about wanting to send a message, create an event, or set a timer (see examples above).
+- Try being more specific in your request (refer to the examples listed above).
 
-- Restart Claude for Android and try again.
+- Restart Claude for iOS and try again.
 
 ### Permission prompts don't appear
 
 - Check that the app for which Claude needs permissions is installed and set up on your phone.
 
-- Navigate to Settings \> Apps \> Claude to verify that Claude for Android has the required permissions.
+- Verify iOS system permissions by navigating to Settings \> Privacy & Security.
 
-- Ensure your Android OS is up to date.
+- Ensure Claude for iOS has the necessary permissions enabled.
 
-### Sharing options don't appear for messages or emails
+### Features aren't working as expected
 
-- Check that you have messaging and email apps installed and set up.
+- Your iOS mobile apps may format content slightly differently than Claude.
 
-- Try clearing the Claude for Android cache in your device settings:
+- You can always edit the content in the destination app before sending or saving.
 
-  - Navigate to your app settings and select "Claude" from the list.
-
-  - Select "Storage & cache."
-
-  - Tap "Clear cache."
+- Some features may vary based on your iOS version.
 
 ### Calendar events aren't opening correctly
 
@@ -6770,37 +6788,19 @@ Health Connect permissions are managed separately from other app permissions. Wh
 
 - Make sure the calendar app you’re trying to use is up to date.
 
-### Alarms or timers aren't being created
-
-- Ensure your device's Clock app is enabled and up to date.
-
-- Check that "Do Not Disturb" settings aren't preventing alarms.
-
-### Content appears different than expected
-
-- Your Android mobile apps may format content slightly differently than Claude.
-
-- You can always edit the content in the destination app before sending or saving.
-
-- Some features may vary depending on your specific Android version and device manufacturer.
-
 ### Health data isn't appearing or seems incomplete
 
 - Verify that you have a Pro, Max, or Ultra plan and are located in the US.
 
-- Ensure you're running Android 14 or later.
+- Check that you've granted Claude access to the relevant health data types in Settings \> Health \> Data Access & Devices \> Claude.
 
-- Check that Health Connect is installed and that your fitness apps are connected to it.
+- Ensure your health data is being recorded. Some data types require an Apple Watch or compatible device.
 
-- Verify that you've granted Claude access to the relevant health data types in Settings \> Apps \> Health Connect \> App permissions \> Claude.
+- If you recently started tracking a metric, there may not be enough historical data for trend analysis.
 
-- If you recently started using Health Connect, there may not be enough historical data for trend analysis.
+- Try asking about a specific data type to confirm which categories Claude can access.
 
-- Some data types require a compatible wearable device (like a Fitbit or Samsung Galaxy Watch).
-
-- Health Connect isn’t supported when using work profiles on Android devices.
-
-**Need more help?** If you're experiencing issues with these features, try restarting Claude for Android or **[updating the app to the latest version from the Google Play Store](how-to-update-claude-for-android.md)**.
+**Need more help?** If you're experiencing issues with these features, try restarting Claude for iOS or **[updating to the latest version from the App Store](https://support.claude.com/en/articles/11825384-)**.
 
 ---
 

@@ -2,7 +2,7 @@
 title: "PitchBook Premium plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12621857-using-pitchbook-for-investment-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:05Z"
+fetched_at: "2026-12-24T06:23:48Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -93,15 +93,6 @@ Payment processing and financial infrastructure tools
 
 Add Stripe in Claude (opens in new tab)
 
-### [\[Retiring\] Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks)
-
-Anthropic verified
-
-Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit QuickBooks to keep working in Claude.
-
-
-Add \[Retiring\] Intuit QuickBooks in Claude (opens in new tab)
-
 ### [Intuit QuickBooks](https://support.claude.com/marketplace/plugins/quickbooks-labs)
 
 Anthropic verified
@@ -119,6 +110,15 @@ Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment,
 
 
 Add Bigdata.com in Claude (opens in new tab)
+
+### [Equity Research](https://support.claude.com/marketplace/plugins/equity-research)
+
+Anthropic verified
+
+Equity research tools: earnings analysis, initiating coverage reports, and research workflows
+
+
+Add Equity Research in Claude (opens in new tab)
 
 ### [Financial Datasets](https://support.claude.com/marketplace/plugins/financial-datasets)
 

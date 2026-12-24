@@ -2,17 +2,15 @@
 title: "Manage user profiles - Claude Platform Docs"
 source_url: "https://platform.claude.com/docs/en/manage-claude/user-profiles/manage-profiles"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-17T06:20:51Z"
+fetched_at: "2026-12-24T06:24:03Z"
 tags: ["api"]
 ---
+
+2.  [User profiles](manage-claude-user-profiles.md)
 
 # Manage user profiles
 
 Check whether Anthropic has restricted or banned a user profile, update a user profile when an end customer’s details change, and delete a user profile.
-
-Copy page
-
-
 
 After you [create a user profile for each end customer](manage-claude-user-profiles-attribute-requests.md#create-a-profile-for-each-end-customer), you can check whether Anthropic has restricted or banned any of those user profiles. You can also update a user profile when an end customer’s details change. You can delete the user profile when they leave or ask you to erase their data.
 
@@ -25,7 +23,7 @@ You need two things:
 
 ## Check whether Anthropic has restricted or banned a user profile
 
-Anthropic can restrict or ban one of your user profiles. An enforcement action (“action”) is a restriction or a ban on a user profile. While an action is open, Anthropic refuses some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
+Anthropic can restrict or ban one of your user profiles. An enforcement action (“action”) is a restriction or a ban on a user profile. While an action is open, Anthropic can refuse some or all inference requests that carry the user profile’s ID. Your other end customers’ requests aren’t affected.
 
 - **A restriction** limits how Anthropic serves the end customer until it ends, and some of their requests might still succeed.
 - **A ban** means that Anthropic has stopped serving the end customer where the ban applies and doesn’t plan to serve them there again. It has no end date, and they can’t clear it.
@@ -84,7 +82,7 @@ The following example shows these two fields on a retrieved user profile and lea
 - `opened_at`: When Anthropic opened the action.
 - `expires_at`: When the action ends by itself. It’s `null` when the action has no end date.
 
-Anthropic can add values to these fields, so make sure your code can handle [a value it doesn’t recognize](#if-a-field-has-a-value-that-you-dont-recognize). An action drops off the `enforcement_actions` list once it ends, so if you need a history, store the actions you read.
+Anthropic can add values to these fields, so make sure your code can handle a [value it doesn’t recognize](#if-a-field-has-a-value-that-you-dont-recognize). An action drops off the `enforcement_actions` list once it ends, so if you need a history, store the actions you read.
 
 Even when `enforcement_status` is `unrestricted`, Anthropic can refuse a request that carries the user profile’s ID for a reason that the enforcement fields don’t show. If you ask Anthropic about a refused request, include its [request ID](../Endpoints/errors.md#request-id) and the user profile’s ID.
 
@@ -120,6 +118,8 @@ Ruby
 
 Rust
 
+LanguagePython
+
 Python
 
 
@@ -140,14 +140,14 @@ print(profile)
 
 ## Delete a user profile
 
-[`DELETE /v1/user_profiles/{id}`](../Endpoints/user-profiles-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID. You can delete user profiles on the Claude API and Claude Platform on AWS.
+[`DELETE /v1/user_profiles/{id}`](../Endpoints/user-profiles-delete.md)Preview with links to the API reference available — press Tab until focus enters the card, Escape to return. deletes a user profile and the details you supplied for it, including `name`, `external_user_details`, and `metadata`. It doesn’t remove the trust and safety records that Anthropic keeps about that user profile ID.
 
 A delete doesn’t remove your workspaces or the data stored in them, such as files and message batch results.
 
 Delete a user profile when an end customer closes their account or asks you to erase their data:
 
 - **The end customer leaves:** Stop sending the user profile’s ID on their requests, and then delete the user profile.
-- **The end customer stays with you after an erasure request:** Create a new user profile, switch their requests to its ID, and then delete the old user profile.
+- **The end customer stays with you after an erasure request:** If you offer them zero data retention (ZDR), first see [If you replace a user profile](manage-claude-user-profiles-check-eligibility.md#replace-a-user-profile). Create a new user profile, switch their requests to its ID, and then delete the old user profile.
 
 If the user profile is attached to a workspace, the API refuses the delete with a `400` until you archive that workspace. Archiving a workspace can’t be undone. It stops all requests through that workspace, and you can no longer reach its files or batch results. Before you switch IDs or delete, see [If the user profile is attached to a workspace](#if-the-user-profile-is-attached-to-a-workspace).
 
@@ -176,6 +176,8 @@ PHP
 Ruby
 
 Rust
+
+LanguagePython
 
 Python
 
@@ -232,3 +234,5 @@ With the SDK or the CLI, call `client.user_profiles` instead of `client.beta.use
 ### If you use Claude Platform on AWS
 
 On [Claude Platform on AWS](../Guides/build-with-claude-claude-platform-on-aws.md), don’t rely on the enforcement fields to report actions. A user profile there can show an open action, or it can show `unrestricted` and an empty `enforcement_actions` while one is open.
+
+[PreviousCloud platforms](manage-claude-user-profiles-platforms.md)[NextVerification Portal links](manage-claude-user-profiles-verification-portal.md)

@@ -2,7 +2,7 @@
 title: "MT Newswires plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12663693-using-mt-newswires-for-real-time-financial-news"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:49Z"
+fetched_at: "2026-12-24T06:23:49Z"
 tags: ["claude-ai", "plugins"]
 ---
 
@@ -77,6 +77,15 @@ Search and extract web data
 
 Add Firecrawl in Claude (opens in new tab)
 
+### [Consensus](https://support.claude.com/marketplace/plugins/consensus-connector)
+
+Anthropic verified
+
+Explore scientific research
+
+
+Add Consensus in Claude (opens in new tab)
+
 ### [Bigdata.com](https://support.claude.com/marketplace/plugins/bigdata)
 
 Anthropic verified
@@ -103,14 +112,5 @@ Risk insights, analytics, and decision intelligence
 
 
 Add Moody's Credit MCP in Claude (opens in new tab)
-
-### [Fitch Solutions](https://support.claude.com/marketplace/plugins/fitch-solutions)
-
-Anthropic verified
-
-Fitch credit intelligence, inside your AI workflow
-
-
-Add Fitch Solutions in Claude (opens in new tab)
 
 View more

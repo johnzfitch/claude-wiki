@@ -998,7 +998,7 @@ You can include `mcp_servers` in [Message Batches API](../Guides/build-with-clau
 
 ## Turn off the MCP connector for your organization
 
-An organization admin can turn off **Allow access to the MCP connector** on the [**Capabilities**](../Other/settings-workspaces.md) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
+An organization admin can turn off **Allow access to the MCP connector** on the [**Capabilities**](../Other/platform-claude-com-settings-users.md) page of the Claude Console. The setting is on by default, and a change can take up to an hour to apply. With the setting off:
 
 - A Messages API request that includes `mcp_servers` fails with the error code `organization_mcp_servers_disabled`.
 - In a message batch, each request that includes `mcp_servers` gets an `errored` result.

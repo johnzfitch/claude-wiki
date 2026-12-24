@@ -2,8 +2,8 @@
 title: "Work with PR Steward on a pull request - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/pr-steward-pull-requests"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-23T06:26:09Z"
-last_modified: "Wed, 23 Dec 2026 06:09:24 GMT"
+fetched_at: "2026-12-24T06:23:34Z"
+last_modified: "Thu, 24 Dec 2026 06:22:55 GMT"
 tags: ["claude-code"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Get started with Claude 3D Builds | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-23T06:26:25Z"
+fetched_at: "2026-12-24T06:24:37Z"
 tags: ["claude-ai"]
 ---
 
@@ -97,7 +97,7 @@ People with view-only access or a public link can't export your design directly,
 
 ## Usage
 
-3D Builds counts toward your plan's usage limits, and a design uses more than a typical chat. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
+3D Builds counts toward your plan's usage limits, and a design uses more than a typical chat. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
 
 ## Current limitations
 

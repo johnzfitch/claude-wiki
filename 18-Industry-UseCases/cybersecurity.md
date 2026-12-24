@@ -2,7 +2,7 @@
 title: "Claude for Cybersecurity | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/cybersecurity"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-23T06:28:29Z"
+fetched_at: "2026-12-24T06:25:36Z"
 tags: ["case-studies", "security"]
 ---
 
@@ -275,7 +275,7 @@ Frontier capabilities
 
 ### Leverage powerful models for defense
 
-Claude reads code carefully, understands real risks, and sustains the long workflows that continuous defense requires. Verified practitioners can request [adjusted safeguards](https://support.claude.com/en/articles/14604842) for dual-use work.
+Claude reads code carefully, understands real risks, and sustains the long workflows that continuous defense requires. Verified practitioners can request [adjusted safeguards](../21-Account-Support/cyber-verification-program-claude-help-center.md) for dual-use work.
 
 [Learn more (opens in new tab)](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)
 
@@ -350,4 +350,4 @@ Usage is charged at API rates, based on what your team uses. Annual commitment r
 
 Need help with your rollout? [Contact sales](https://www.claude.com/contact-sales)
 
-[Usage limits (opens in new tab)](../17-Billing-Plans/usage-limit-best-practices.md) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.
+[Usage limits (opens in new tab)](https://support.anthropic.com/en/articles/9797557-usage-limit-best-practices) apply. Prices shown don’t include applicable tax. Price and plans are subject to change at Anthropic's discretion.

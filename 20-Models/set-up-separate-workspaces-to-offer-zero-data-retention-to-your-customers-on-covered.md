@@ -2,7 +2,7 @@
 title: "Set up separate workspaces to offer zero data retention to your customers on Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18938217-set-up-separate-workspaces-to-offer-zero-data-retention-to-your-customers-on-covered-models"
 category: "20-Models"
-fetched_at: "2026-12-23T06:26:22Z"
+fetched_at: "2026-12-24T06:24:27Z"
 tags: ["models"]
 ---
 
@@ -33,7 +33,7 @@ Use a separate workspace for each group. All three can be in the same organizati
 
 To create your workspaces in the Claude Console:
 
-1.  Go to the **[Workspaces page](../04-API-Reference/Other/settings-workspaces.md)**.
+1.  Go to the **[Workspaces page](../04-API-Reference/Other/platform-claude-com-settings-users.md)**.
 
 2.  Click "Create workspace."
 
