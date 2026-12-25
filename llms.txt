@@ -1,0 +1,32 @@
+# Claude Wiki
+
+> Unofficial Markdown mirror of Anthropic's Claude documentation, checked daily. One file per upstream page.
+
+To find a page by its address or topic, search index.jsonl: one JSON object per page with path, url, aliases (its other addresses), title, description, published and updated. For code.claude.com and platform.claude.com the path mostly follows from the address: code.claude.com/docs/en/X is claude-code/X.md, code.claude.com/docs/en/agent-sdk/X is agent-sdk/X.md, platform.claude.com/docs/en/api/X is api-reference/X.md, and any other platform.claude.com/docs/en/X is api-guides/X.md. Underscores become hyphens and a few names are shortened; if there is no such file, search for the address. The README.md of each section lists its pages, each with a line on what it is about.
+
+## Sections
+
+- [Claude Code](claude-code/README.md): Claude Code docs: setup, settings, hooks, plugins, workflows, cloud and enterprise
+- [Agent SDK](agent-sdk/README.md): Build agents with the Claude Agent SDK (Python and TypeScript)
+- [API guides](api-guides/README.md): Claude Platform guides: models, prompting, tools, managed agents, administration
+- [API reference](api-reference/README.md): Every Claude API endpoint, plus errors, rate limits and versioning
+- [Model Context Protocol](mcp/README.md): MCP docs, specification versions, SEPs, registry, extensions and reference servers
+- [Agent Skills](agent-skills/README.md): The open Agent Skills format
+- [Cookbook](cookbook/README.md): Example notebooks, plus Claude Code plugins, mods and commands, from Anthropic's GitHub
+- [Claude apps](claude-apps/README.md): Docs for Claude on the web, desktop, Slack and Office: connectors, plugins, skills, Cowork, Claude Tag
+- [Help Center](help/README.md): Claude apps, plans, billing, accounts, connectors, privacy
+- [Claude Academy](academy/README.md): Step-by-step tutorials and use cases, with example prompts
+- [Product pages](product/README.md): Products, pricing, solutions, partners and programs on claude.com
+- [Release notes](release-notes/README.md): What Anthropic shipped, one page per change, by year (claude.com/changelog)
+- [Claude blog](blog/README.md): Articles from claude.com, by year
+- [Customer stories](customers/README.md): Case studies
+- [Anthropic news](news/README.md): Announcements from anthropic.com, by year
+- [Research](research/README.md): Research posts from anthropic.com, by year
+- [Engineering](engineering/README.md): Engineering posts from anthropic.com
+- [Papers](papers/README.md): Text of published PDFs: system cards, papers, policy documents, guides
+- [Company](company/README.md): Other anthropic.com pages: model overviews, policies, programs
+
+## Changes
+
+- [Changelog](CHANGELOG.md): one row per day, linking to the list of pages and sections that changed
+- [Agent guide](AGENTS.md): which folder answers which question

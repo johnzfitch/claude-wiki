@@ -1,0 +1,70 @@
+---
+title: "MCP servers can now ship skills, run tasks, and more with Claude"
+source_url: https://claude.com/resources/articles/skills-over-mcp-tasks-and-more
+description: "Skills over MCP is in public beta in Claude, so MCP servers can ship skills alongside their tools. Tasks and Elicitation are now generally available, and File Uploads is rolling out soon."
+published: 2026-11-24
+---
+
+# MCP servers can now ship skills, run tasks, and more with Claude
+
+***Update, December 18, 2026:** Skills over MCP is now generally available. [Learn more](../../release-notes/2026/skills-mcp-servers-generally-available.md).*
+
+Skills over MCP is now in public beta in Claude, so MCP servers can ship skills alongside their tools. We're also giving servers ways to handle longer, more interactive work with Claude: Tasks and Elicitation are now generally available, and File Uploads is rolling out soon.
+
+Two years ago, Anthropic [launched the Model Context Protocol (MCP)](../../news/2024/model-context-protocol.md) as a new standard for connecting AI agents to the systems where data lives. The spec has kept evolving to meet the connectivity needs of agents in production, and is becoming foundational for agentic messaging and orchestration.
+
+With today’s updates, Claude can work with a server more like it works with another agent: learning from it, delegating to it, and exchanging input and files along the way.
+
+## Ship expertise alongside tools with Skills over MCP
+
+Tool names and descriptions tell Claude what a server can do, but don't cover how to handle specific use cases. With [Skills over MCP](../../mcp/extensions/skills/overview.md), servers can publish skills alongside their tools to help Claude take on longer, multi-step work. Claude loads a skill only when it's needed, keeping context use low. Skills update with the server, so developers can ship tools and guidance together and users have nothing separate to install.
+
+Skills can cover best practices, step-by-step workflows, or even playbooks tailored to a user's account or organization. Using Skills over MCP:
+
+- [Shopify](https://claude.com/marketplace/connectors/shopify) helps Claude design and update a merchant's online store end to end.
+- [HubSpot](https://claude.com/marketplace/connectors/hubspot) onboards customers and gets them set up in Claude.
+- [Atlassian](https://claude.com/marketplace/connectors/atlassian) helps Claude draw on deep organizational context for insights and work analysis.
+- [Carta](https://claude.com/marketplace/connectors/carta) will help Claude draft and issue equity from an uploaded document (coming soon).
+
+Skills over MCP is generally available in Claude and Claude Code, on by default for Pro, Max, and Ultra plans. On Team and Enterprise plans, it is off by default, and your organization can turn it on.
+
+*[Image: Skills over MCP (beta): an MCP server ships three layers to Claude. Skills carry domain knowledge tailored to each user or org, tools are actions Claude can take, and resources are context Claude can pull in. Skills load only when needed and update with the server.]*
+
+## MCP servers can now take on long-running, interactive work with Claude
+
+Agents in production are taking on longer, more consequential jobs. Servers can now support that work by running it in the background, checking in with users, and receiving files from Claude.
+
+**Hand off long-running work with [Tasks](../../mcp/extensions/tasks/overview.md).** Tool calls used to have to finish before Claude could move on. With Tasks, servers can run operations that take time, or even full agent loops, while Claude keeps working and picks up the result when it's ready. Using Tasks, [ZoomInfo](https://claude.com/marketplace/connectors/zoominfo) runs deeper accounts and contact research that previously took several prompts.
+
+*[Image: Tasks: Claude hands off a long-running job to an MCP server, keeps working, and picks up the result when it's ready.]*
+
+**Ask for input mid-call with [Elicitation](../../mcp/spec/2026-07-28/client/elicitation.md).** Some actions need a user’s sign-off, like spending money or deleting data. With Elicitation, a server can pause to ask the user for input through a form or link, then continue where it left off. Using Elicitation:
+
+- [Supabase](https://claude.com/marketplace/connectors/supabase) confirms costs before creating a paid project and before running destructive SQL.
+- [Railway](https://claude.com/marketplace/connectors/railway) asks before making potentially destructive changes, like removing a service.
+- [GitHub](https://claude.com/marketplace/plugins/github) has users enter a repository's name before an agent deletes it.
+
+Tasks and Elicitation are now generally available in Claude and Claude Code for Pro, Max, and Ultra plans, and rolling out to Team and Enterprise organizations.
+
+**Send and receive files with [File Uploads](https://github.com/modelcontextprotocol/experimental-ext-file-uploads).** Claude will be able to pass files to MCP servers, not just text. The File Uploads extension sends PDFs, spreadsheets, and images to a server without passing them through the context window.
+
+File Uploads is rolling out soon in Claude and Claude Code to Pro, Max, Ultra, and eligible Team and Enterprise plans.
+
+## Add support to your plugins today
+
+These features are part of the open MCP spec and its extensions, so a server that supports them works in any compatible client, not just Claude. To add support, see the docs for [Skills over MCP](../../claude-code/mcp.md#use-skills-from-mcp-servers), [Tasks](../../claude-code/mcp.md#mcp-tasks-for-server-authors), [Elicitation](../../claude-code/mcp.md#respond-to-mcp-elicitation-requests), and [File Uploads](../../claude-apps/connectors/building/files.md).
+
+## Built on stronger foundations for connecting agents in production
+
+Thanks to contributions from across the AI ecosystem, MCP now sees over 700 million monthly SDK downloads, and there are over 10,000 MCP connectors for Claude. We've worked with the MCP community to improve how MCP works in Claude. Over the past year, it has become:
+
+- **More token efficient:** [Tool search](../../api-guides/agents-and-tools/tool-use/tool-search-tool.md) loads tool definitions only when needed, which can cut the context they use by over 85% in multi-server setups.
+- **Easier to scale:** The [latest MCP spec](bringing-mcp-2026-07-28-to-claude.md) is stateless and supported across Claude products, making it easier to build servers and maintain their reliability as they grow.
+- **Simpler to authorize:** The [Enterprise Managed Auth](../../claude-apps/connectors/building/enterprise-managed-auth.md) extension lets admins authorize supported servers once, so users connect automatically.
+- **More interactive:** The [MCP Apps](../../claude-apps/connectors/building/mcp-apps/quickstart.md) extension brings full interfaces into Claude, beside the conversation or full screen.
+
+Together, these improvements make MCP easier to build on and adopt, and give the standard a strong base to continue evolving for the needs of agents in production.
+
+## Thank you to the MCP community
+
+MCP is an open standard, hosted by the [Agentic AI Foundation](https://aaif.io/) and shaped by the people who build on it. [Two years of progress](https://blog.modelcontextprotocol.io/posts/mcp-turns-two) came from the maintainers, contributors, and developers who wrote the spec, built the SDKs, shipped servers, and added client support. Thank you for making MCP what it is today.

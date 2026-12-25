@@ -1,0 +1,69 @@
+---
+title: "How user profiles work"
+source_url: https://platform.claude.com/docs/en/manage-claude/user-profiles/how-user-profiles-work
+description: "User profiles let Anthropic tell your customers' traffic apart from yours and from each other, with no identifying information required. Learn when you need them."
+updated: 2026-12-24
+---
+
+# How user profiles work
+
+A user profile lets Anthropic tell one customer’s requests apart from yours and other customers’, whether that customer is a person or a company. It matters when your customers (“end customers”) use Claude through your product or platform, because their requests arrive under your organization. With a user profile for each end customer, a safety restriction or ban can apply to one user profile instead of your whole organization. Creating and using a user profile doesn’t require identifying information about the end customer.
+
+## How it works
+
+Suppose your platform serves two companies through your organization. You create a user profile for each and send that user profile’s ID on the company’s requests. If one company’s requests lead to a safety enforcement action, such as a [restriction or a ban](manage-profiles.md#check-whether-anthropic-has-restricted-or-banned-a-user-profile), it can apply to that company’s user profile. When it does, the other company’s requests are unaffected.
+
+Without user profiles, all of those requests arrive under your organization, and at most a free-text [`metadata.user_id`](../../../api-reference/messages/create.md) tells them apart. Anthropic runs automated safety classifiers over API traffic, so one end customer can then trigger an enforcement action that applies to your whole organization.
+
+You create a user profile once for each end customer, and Anthropic gives it an opaque ID that holds none of the details you provide. You send that ID on every request you make for that end customer. Any details you add, such as a name or metadata, are optional. To start, see [Create user profiles and attribute requests](attribute-requests.md).
+
+On their own, user profiles don’t change billing or pricing. If you use [Linked billing](../oauth-apps/linked-billing.md), a user profile is also how you identify the customer to bill.
+
+### What a user profile contains and how Anthropic uses it
+
+A user profile contains only what you send about the end customer, plus any [program status](../user-profiles-verification-portal.md#after-the-end-customer-links-the-user-profile) or enforcement status that Anthropic sets. It doesn’t contain conversation content. Anthropic uses the details you send to attribute requests, to monitor for abuse, for enforcement of the [Usage Policy](../../../company/legal/usage-policy.md), and to enable application and access to trusted access programs. Anthropic doesn’t verify the details.
+
+Anthropic processes user profiles in accordance with the [Privacy Policy](../../../company/legal/privacy.md). The [feature eligibility tables](../api-and-data-retention.md#feature-eligibility) cover how long Anthropic keeps user profile data.
+
+How much you send is up to you, because every field is optional. A [`POST /v1/user_profiles`](../../../api-reference/user-profiles/create.md) request can even send an empty JSON object, `{}`. Without an `access_type`, the request makes an [`application` user profile](attribute-requests.md#decide-who-gets-a-user-profile), the type for end customers who use your product. A fuller request adds other details:
+
+```json
+{
+  "external_user_details": {
+    "entity_type": "individual",
+    "country": "ES",
+    "reference_id": "user-4821",
+    "onboarded_at": "2026-03-15T10:00:00Z",
+    "account_status": "active",
+    "email_hash": "8fac453d04351152e705c17d1ce2a0f079400e2a0edf662e97d803427fd608c9"
+  },
+  "metadata": {
+    "plan": "pro"
+  }
+}
+```
+
+Either request returns the user profile with its `uprof_` ID, as in the [example response](attribute-requests.md#send-the-create-request). For the rules on these fields, see [Details that a user profile can hold](attribute-requests.md#details-that-a-user-profile-can-hold).
+
+## When to use it
+
+User profiles are for you if you offer Claude in a product or service to people outside your company. That goes for gateways, routers, and resellers too.
+
+Whether you need user profiles depends on who the requests are for:
+
+| Requests | User profiles |
+| --- | --- |
+| For end customers who get [zero data retention (ZDR)](offer-zero-data-retention.md) from you on [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements) | Required |
+| For end customers who use an Anthropic program, such as the Cyber Verification Program, through your platform | Required |
+| For your other end customers | Required if Anthropic has told you that your platform must use user profiles |
+| For your own usage | Not needed |
+
+On [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements), you need terms before you offer end customers ZDR in [promptable offerings](promptable-offerings.md). Ask your account team whether this applies to the models you offer and by what date to set up user profiles. You don’t need the [ZDR terms](offer-zero-data-retention.md) to offer any model with standard data retention.
+
+An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](../../../help/safeguards/cyber-verification-program.md), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](../user-profiles-verification-portal.md).
+
+If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../../help/account/get-support.md).
+
+End users are the people outside your company who use your product or service. If your end users cannot direct or prompt the model, ask your account team before you create any user profiles.
+
+If you offer end customers [Enterprise Frontier Safeguards](../enterprise-frontier-safeguards/overview.md) or offer them zero data retention on [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements), first [classify each offering](promptable-offerings.md#classify-an-offering). The classification sets how many user profiles you need.

@@ -1,0 +1,126 @@
+---
+title: "Download Claude"
+source_url: https://claude.com/download
+description: "Download Claude apps for Mac, Windows, iOS, and Android. Install extensions for Chrome, Excel, PowerPoint, and Slack."
+---
+
+# Download Claude
+
+Think, hand off tasks, and code, all in one place.
+
+## Get started
+
+Access all of Claude on desktop and mobile.
+
+## Desktop
+
+All of Claude, in one app. Works with your files and apps to get things done.
+
+- **macOS:** [Download](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect)
+- **Windows:** [Download](https://claude.ai/api/desktop/win32/x64/setup/latest/redirect)
+- **Microsoft Store:** [Download from the Microsoft Store](https://apps.microsoft.com/detail/9P6K58THS811)
+- **Linux:** [See docs](../claude-code/desktop-linux.md)
+
+Enterprise deployment [macOS](../help/desktop/deploy-claude-desktop-for-macos.md) [Windows](../help/desktop/deploy-claude-desktop-for-windows.md)
+
+## Mobile
+
+Take Claude anywhere. Pair with the desktop app.
+
+## Quick write (beta)
+
+Dictate, draft, or edit text in most apps and websites with the Claude desktop app.
+
+[Learn more](../help/desktop/use-quick-write-in-claude-desktop.md)
+
+## Claude Duet
+
+A proactive AI agent for work.
+
+## Go further
+
+Bring Claude to your workflow.
+
+## Claude extensions
+
+Put Claude to work across your apps.
+
+- **Chrome:** [Install](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn)
+- **Slack:** [Install](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)
+- **Excel:** [Install](https://marketplace.microsoft.com/en-us/product/saas/wa200009404?tab=overview)
+- **PowerPoint:** [Install](https://marketplace.microsoft.com/en-us/product/office/WA200010001?tab=Overview)
+- **Word:** [Install](https://marketplace.microsoft.com/en-us/product/office/WA200010453?tab=Overview)
+- **Outlook:** [Install](https://marketplace.microsoft.com/en-us/product/WA200010724)
+- **Google Workspace (beta):** [Install](https://workspace.google.com/marketplace/app/claude/12459801340)
+
+## Claude Code environments
+
+Build, debug, and ship where you work best.
+
+- **Desktop:** [Download](https://claude.ai/api/desktop/darwin/universal/dmg/latest/redirect)
+- **Terminal:** [Install](../claude-code/overview.md)
+- **VS Code:** [Install](https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code)
+- **JetBrains:** [Install](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
+- **Slack:** [Install](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)
+
+## Take Claude on the go
+
+Start a thought here, finish anywhere. Claude remembers across your phone, desktop, and the web.
+
+### Hand a task to your desktop
+
+Pair the desktop and mobile apps. Share a task on your phone and Claude can get started in Cowork.
+
+### Kick off a coding task from your phone
+
+Use Remote Control on mobile to send tasks from your phone to the Claude Code CLI. Access your local dev environment or files.
+
+## FAQ
+
+### Do I need a paid plan to use the desktop or mobile apps?
+
+No. Claude apps are available to all plan types: Free, Pro, Max, Ultra, Team, and Enterprise. Some features are only available to paid plans.
+
+### What’s the difference between the desktop app and using Claude in my browser?
+
+The desktop app is always accessible from your dock and includes quick entry for instant access from anywhere in your system. You also get desktop extensions to connect Claude with your local tools and files.
+
+### Can I use the same account across desktop, web, and mobile?
+
+Your conversations, projects, memory, and preferences sync across all devices when you’re signed in. In Claude Cowork, local sessions stay on-device.
+
+### How do I connect Claude to my tools?
+
+Connectors allow Claude to work with tools like your apps and databases. Web-based connectors like Google Drive and Slack work wherever you’re using Claude—web, desktop, or mobile. On mobile, Claude can also connect to device-specific apps like Maps and iMessage. The desktop app also supports desktop extensions, which are locally installed and provide access to your local file systems, browsers, and native applications.
+
+### How does Claude Desktop work with the Chrome extension?
+
+Claude in Chrome is included as a connector and is ready to use when you enable it. Turn it on in any conversation and Claude can navigate, click, and fill forms in your browser from the Desktop app. Start a task without switching windows. Learn more about [Claude in Chrome](claude-in-chrome.md).
+
+### Can I use Claude Code in the desktop app?
+
+Yes. Claude Code runs directly in the desktop app. You can preview running servers, review local code changes, and monitor pull request status without leaving the app. Your work moves with you. Bring a CLI conversation into the desktop app with `/desktop`, or continue from the web or your phone. [Learn more about Claude Code](claude-code.md).
+
+### How do I bring the desktop app to my organization?
+
+Claude desktop app supports standard enterprise deployment with MSIX installers (Windows) and PKG installers (Mac). You can control version updates to test and approve on your timeline, get automatic SSO authentication for managed devices, and pre-approve which desktop extensions your team can access.
+
+### Where can I get help or learn more?
+
+[Visit our Help Center](https://support.claude.com/en/) for setup guides, troubleshooting, and system requirements.
+
+### Which Linux distributions does Claude Desktop support?
+
+Claude Desktop for Linux is in beta and supports Ubuntu and Debian (x64 and arm64). Support for additional distributions is coming in the future.
+
+### Which plans include Claude Desktop for Linux?
+
+Chat is available on all plans, including Free. Claude Code and Claude Cowork are available on Pro, Max, Ultra, Team, and Enterprise.
+
+### Are all features available on Linux?
+
+Most are. Claude Code, Claude Cowork, and Chat are all available at launch. Computer Use is not yet available on Linux, and is coming soon. Dictation is also not available in this release. The Quick Entry global hotkey works on X11; on native Wayland it requires the desktop's GlobalShortcuts portal.
+
+### Looking for the standalone Claude Science app?
+
+Claude Science access is now in Claude. [Learn how to add your projects](../claude-apps/claude-science/migration-faq.md).

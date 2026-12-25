@@ -1,0 +1,791 @@
+---
+title: "Task budgets"
+source_url: https://platform.claude.com/docs/en/build-with-claude/task-budgets
+description: "Give Claude an advisory token budget for the full agentic loop to help the model self-regulate on long agentic tasks."
+---
+
+# Task budgets
+
+Task budgets let you tell Claude how many tokens it has for a full agentic loop, including thinking, tool calls, tool results, and output. The model receives a running countdown and uses it to prioritize work and finish gracefully as the budget is consumed.
+
+## When to use task budgets
+
+Task budgets work best for agentic workflows where Claude makes multiple tool calls and decisions before finalizing its output to await the next human response. Use them when:
+
+* You want Claude to self-regulate token spend on long-horizon tasks.
+* You have a predictable per-task cost or latency ceiling to enforce.
+* You want the model to finish gracefully (summarize findings, report progress) as it approaches the budget rather than cutting off mid-action.
+
+Task budgets complement the [effort parameter](effort.md): effort controls how thoroughly Claude reasons about each step, whereas task budgets cap the total work Claude can do across an agentic loop.
+
+## Setting a task budget
+
+Add `task_budget` to `output_config` and include the beta header:
+
+**cURL**
+
+```bash
+curl https://api.anthropic.com/v1/messages \
+  -N \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: task-budgets-2026-03-13" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-opus-5-6",
+    "max_tokens": 128000,
+    "stream": true,
+    "messages": [{
+      "role": "user",
+      "content": "Review the codebase and propose a refactor plan."
+    }],
+    "output_config": {
+      "effort": "high",
+      "task_budget": {"type": "tokens", "total": 64000}
+    }
+  }'
+```
+
+**CLI**
+
+```bash
+ant beta:messages create --beta task-budgets-2026-03-13 --stream <<'YAML'
+model: claude-opus-5-6
+max_tokens: 128000
+messages:
+  - role: user
+    content: Review the codebase and propose a refactor plan.
+output_config:
+  effort: high
+  task_budget:
+    type: tokens
+    total: 64000
+YAML
+```
+
+**Python**
+
+```python
+client = anthropic.Anthropic()
+
+with client.beta.messages.stream(
+    model="claude-opus-5-6",
+    max_tokens=128000,
+    output_config={
+        "effort": "high",
+        "task_budget": {"type": "tokens", "total": 64000},
+    },
+    messages=[
+        {"role": "user", "content": "Review the codebase and propose a refactor plan."}
+    ],
+    betas=["task-budgets-2026-03-13"],
+) as stream:
+    response = stream.get_final_message()
+
+print(response.usage)
+```
+
+**TypeScript**
+
+```typescript
+const client = new Anthropic();
+
+const stream = client.beta.messages.stream({
+  model: "claude-opus-5-6",
+  max_tokens: 128000,
+  output_config: {
+    effort: "high",
+    task_budget: { type: "tokens", total: 64000 }
+  },
+  messages: [{ role: "user", content: "Review the codebase and propose a refactor plan." }],
+  betas: ["task-budgets-2026-03-13"]
+});
+
+const response = await stream.finalMessage();
+console.log(response.usage);
+```
+
+**C#**
+
+```csharp
+
+var client = new AnthropicClient();
+
+var responseUpdates = client.Beta.Messages.CreateStreaming(new MessageCreateParams
+{
+    Model = Messages::Model.ClaudeOpus5_6,
+    MaxTokens = 128000,
+    Messages = [new BetaUserMessageParam { Content = "Review the codebase and propose a refactor plan." }],
+    OutputConfig = new BetaOutputConfig
+    {
+        Effort = Effort.High,
+        TaskBudget = new BetaTokenTaskBudget { Total = 64000 },
+    },
+    Betas = ["task-budgets-2026-03-13"],
+});
+
+var response = await responseUpdates.Aggregate();
+Console.WriteLine(response.Usage);
+```
+
+**Go**
+
+```go
+client := anthropic.NewClient()
+
+stream := client.Beta.Messages.NewStreaming(context.TODO(), anthropic.BetaMessageNewParams{
+	Model:     anthropic.ModelClaudeOpus5_6,
+	MaxTokens: 128000,
+	Betas:     []anthropic.AnthropicBeta{"task-budgets-2026-03-13"},
+	Messages: []anthropic.BetaMessageParam{
+		anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("Review the codebase and propose a refactor plan.")),
+	},
+	OutputConfig: anthropic.BetaOutputConfigParam{
+		Effort: anthropic.BetaOutputConfigEffortHigh,
+		TaskBudget: anthropic.BetaTokenTaskBudgetParam{
+			Total: 64000,
+		},
+	},
+})
+
+message := anthropic.BetaMessage{}
+for stream.Next() {
+	event := stream.Current()
+	if err := message.Accumulate(event); err != nil {
+		panic(err)
+	}
+}
+if stream.Err() != nil {
+	panic(stream.Err())
+}
+
+fmt.Printf("Usage: input_tokens=%d, output_tokens=%d\n", message.Usage.InputTokens, message.Usage.OutputTokens)
+```
+
+**Java**
+
+```java
+AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+MessageCreateParams params = MessageCreateParams.builder()
+    .model(Model.CLAUDE_OPUS_5_6)
+    .maxTokens(128000L)
+    .addUserMessage("Review the codebase and propose a refactor plan.")
+    .outputConfig(BetaOutputConfig.builder()
+        .effort(BetaOutputConfig.Effort.HIGH)
+        .taskBudget(BetaTokenTaskBudget.builder()
+            .total(64000L)
+            .build())
+        .build())
+    .addBeta("task-budgets-2026-03-13")
+    .build();
+
+BetaMessageAccumulator accumulator = BetaMessageAccumulator.create();
+try (StreamResponse<BetaRawMessageStreamEvent> stream =
+        client.beta().messages().createStreaming(params)) {
+    stream.stream().forEach(accumulator::accumulate);
+}
+
+BetaMessage response = accumulator.message();
+IO.println(response.usage());
+```
+
+**PHP**
+
+```php
+use Anthropic\Beta\Messages\BetaRawMessageDeltaEvent;
+use Anthropic\Messages\Model;
+
+$client = new Client();
+
+$stream = $client->beta->messages->createStream(
+    model: Model::CLAUDE_OPUS_5_6,
+    maxTokens: 128000,
+    messages: [
+        ['role' => 'user', 'content' => 'Review the codebase and propose a refactor plan.'],
+    ],
+    outputConfig: [
+        'effort' => 'high',
+        'taskBudget' => ['type' => 'tokens', 'total' => 64000],
+    ],
+    betas: ['task-budgets-2026-03-13'],
+);
+
+// The final message_delta event carries the cumulative token usage for the request.
+$usage = null;
+foreach ($stream as $event) {
+    if ($event instanceof BetaRawMessageDeltaEvent) {
+        $usage = $event->usage;
+    }
+}
+
+echo $usage;
+```
+
+**Ruby**
+
+```ruby
+client = Anthropic::Client.new
+
+stream = client.beta.messages.stream(
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
+  max_tokens: 128_000,
+  messages: [
+    { role: "user", content: "Review the codebase and propose a refactor plan." }
+  ],
+  output_config: {
+    effort: :high,
+    task_budget: { type: :tokens, total: 64_000 }
+  },
+  betas: ["task-budgets-2026-03-13"]
+)
+
+response = stream.accumulated_message
+
+puts response.usage
+```
+
+**Rust**
+
+```rust
+let client = Client::from_env()?;
+
+let output_config = BetaOutputConfig::new()
+    .effort(BetaEffortLevel::High)
+    .task_budget(BetaTokenTaskBudget::new(64_000));
+let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_6)
+    .max_tokens(128_000)
+    .messages([question])
+    .output_config(output_config)
+    .add_beta(AnthropicBeta::TaskBudgets2026_03_13)
+    .build();
+
+let call = client.beta().messages().create_stream(params);
+let response = call.accumulate().await?.final_message().await?;
+println!("{:#?}", response.usage);
+```
+
+The `task_budget` object has three fields:
+
+* `type`: always `"tokens"`.
+* `total`: the number of tokens Claude can spend across the agentic loop, including thinking, tool calls, tool results, and output.
+* `remaining` (optional): the budget remainder carried over from a prior request. Defaults to `total` when omitted.
+
+## How the budget countdown works
+
+Claude receives a budget-countdown marker injected server-side throughout the conversation. The marker shows how many tokens remain in the current agentic loop and updates as the model generates thinking, tool calls, and output, and as it processes tool results. Claude uses this signal to pace itself and finish gracefully as the budget is consumed.
+
+> [!NOTE]
+> **The countdown is visible only to the model.** API responses do not include a remaining-budget field: there is no `task_budget` information in the response `usage` object, and the SDK has no accessor for it. To track spend client-side, sum token usage across the requests in your loop as shown in [Measure your current usage](#measure-your-current-usage), or pass your own figure forward with `remaining` when [carrying a budget across compaction](#carrying-a-budget-across-compaction-with-remaining).
+
+> [!WARNING]
+> **The countdown reflects tokens Claude has processed in the current agentic loop, not tokens you resend between requests.** If your client sends the full conversation history on every follow-up request, your client-side token count might differ from the budget Claude is tracking. If you also decrement `remaining` while resending full history, the model receives an under-reported budget and the countdown drops faster than it should, causing Claude to finish earlier than the budget actually allows. Set a generous budget and let the model self-regulate against the countdown rather than trying to mirror it client-side.
+
+### What counts as a turn
+
+The budget covers one agentic turn, also called an agentic loop: everything Claude does in response to one user message that carries no tool results. A turn can span several requests.
+
+A user message that carries no tool results starts a new turn with a fresh budget. Today, the countdown still counts earlier turns’ history while it remains in the context. A common case is a follow-up after Claude has ended its turn, for example because the budget ran out:
+
+```json
+{ "role": "user", "content": "Continue." }
+```
+
+A user message that contains `tool_result` blocks continues the current turn, because your client is resolving tool calls that are part of that turn:
+
+```json
+{
+  "role": "user",
+  "content": [
+    { "type": "tool_result", "tool_use_id": "toolu_01", "content": "<npm audit output>" }
+  ]
+}
+```
+
+That holds even when the message adds new content alongside the tool results:
+
+```json
+{
+  "role": "user",
+  "content": [
+    { "type": "tool_result", "tool_use_id": "toolu_01", "content": "<npm audit output>" },
+    { "type": "text", "text": "Also check the Dockerfile." }
+  ]
+}
+```
+
+Server-side [compaction](compaction-threshold.md) during a turn does not reset the budget: tokens the turn consumed before the compaction still count against it. Tokens from before the turn do not count, even when a compaction at the start of a turn summarizes them. Today, that exclusion applies only to the budget carried across a server-side compaction; earlier turns’ history still counts while it remains in the context.
+
+### Worked example: budget counting across requests
+
+The task budget counts what Claude **sees** (thinking, tool calls and results, and text), not what’s in your request payload. In an agentic loop your client resends the full conversation on every request, so the payload keeps growing, but the budget only decrements by what is new: the tokens Claude generates and the content it has not seen before. The following example is one [agentic turn](#what-counts-as-a-turn) made of three requests: the first carries the user message, and the next two each resend the history with a tool result appended.
+
+Consider a loop with `task_budget: {type: "tokens", total: 100000}` and a single `bash` tool.
+
+**Request 1.** You send the initial request:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Audit this repo for security issues and report findings." }
+  ]
+}
+```
+
+Claude thinks, then emits a tool call and stops with `stop_reason: "tool_use"`:
+
+```json
+{
+  "role": "assistant",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "I'll start by listing dependencies to look for known-vulnerable packages..."
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01",
+      "name": "bash",
+      "input": { "command": "cat package.json && npm audit --json" }
+    }
+  ]
+}
+```
+
+Suppose this assistant message (thinking plus the tool call) totals 5,000 generated tokens. The countdown Claude received during generation ended near `remaining` ≈ 95,000.
+
+**Request 2.** Your client runs the tool, then resends the full history with the tool result appended:
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "Audit this repo for security issues and report findings." },
+    {
+      "role": "assistant",
+      "content": [
+        { "type": "thinking", "thinking": "I'll start by listing dependencies..." },
+        {
+          "type": "tool_use",
+          "id": "toolu_01",
+          "name": "bash",
+          "input": { "command": "cat package.json && npm audit --json" }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01",
+          "content": "<2,800 tokens of npm audit output>"
+        }
+      ]
+    }
+  ]
+}
+```
+
+The resent messages from request 1 are not counted again, but the 2,800-token tool result is new content and counts against the budget. Claude spends another 4,000 tokens on thinking and a second tool call (`grep -rn "eval(" src/`). The countdown ends near `remaining` ≈ 88,200.
+
+**Request 3.** Full history resent again with the second tool result (1,200 tokens of grep output) appended. Claude writes a 6,000-token final findings report and stops with `stop_reason: "end_turn"`. `remaining` ≈ 81,000.
+
+Putting the three requests side by side makes the distinction between payload size and budget spend explicit:
+
+| Request | Request payload (approx. input tokens you sent) | Tokens counted against budget this request | Budget `remaining` after |
+| --- | --- | --- | --- |
+| 1 | \~20 | 5,000 (thinking + `tool_use`) | \~95,000 |
+| 2 | \~7,800 (messages from request 1 + tool result) | 6,800 (2,800 tool result + 4,000 thinking and `tool_use`) | \~88,200 |
+| 3 | \~13,000 (full history + second tool result) | 7,200 (1,200 tool result + 6,000 `text`) | \~81,000 |
+| **Total** | **\~20,820 sent across requests** | **19,000 counted against budget** | N/A |
+
+Your client sent the original user message three times and the first assistant message twice, but each was counted once. The budget spent 19,000 of 100,000 tokens, even though the cumulative payload your client transmitted was larger and the prompt-cached input on requests 2 and 3 was larger still.
+
+### Carrying a budget across compaction with `remaining`
+
+If your own code compacts or rewrites the message history between requests (for example, by summarizing earlier messages), the server has no memory of how much budget was spent before compaction. Pass `remaining` on the next request so the countdown continues from where you left off rather than resetting to `total`:
+
+**Python**
+
+```python
+# Tokens spent before compaction, tracked client-side
+tokens_spent_so_far = 45000
+
+output_config = {
+    "effort": "high",
+    "task_budget": {
+        "type": "tokens",
+        "total": 128000,
+        "remaining": 128000 - tokens_spent_so_far,
+    },
+}
+```
+
+**TypeScript**
+
+```typescript
+// Tokens spent before compaction, tracked client-side
+const tokensSpentSoFar = 45000;
+
+const outputConfig = {
+  effort: "high",
+  task_budget: {
+    type: "tokens",
+    total: 128000,
+    remaining: 128000 - tokensSpentSoFar
+  }
+};
+```
+
+**C#**
+
+```csharp
+// Tokens spent before compaction, tracked client-side
+var tokensSpentSoFar = 45000;
+
+var outputConfig = new BetaOutputConfig
+{
+    Effort = Effort.High,
+    TaskBudget = new BetaTokenTaskBudget
+    {
+        Total = 128000,
+        Remaining = 128000 - tokensSpentSoFar,
+    },
+};
+```
+
+**Go**
+
+```go
+// Tokens spent before compaction, tracked client-side
+tokensSpentSoFar := int64(45000)
+
+outputConfig := anthropic.BetaOutputConfigParam{
+	Effort: anthropic.BetaOutputConfigEffortHigh,
+	TaskBudget: anthropic.BetaTokenTaskBudgetParam{
+		Total:     128000,
+		Remaining: anthropic.Int(128000 - tokensSpentSoFar),
+	},
+}
+```
+
+**Java**
+
+```java
+// Tokens spent before compaction, tracked client-side
+long tokensSpentSoFar = 45000;
+
+BetaOutputConfig outputConfig = BetaOutputConfig.builder()
+    .effort(BetaOutputConfig.Effort.HIGH)
+    .taskBudget(BetaTokenTaskBudget.builder()
+        .total(128000L)
+        .remaining(128000L - tokensSpentSoFar)
+        .build())
+    .build();
+```
+
+**PHP**
+
+```php
+// Tokens spent before compaction, tracked client-side
+$tokensSpentSoFar = 45000;
+
+$outputConfig = [
+    'effort' => 'high',
+    'taskBudget' => [
+        'type' => 'tokens',
+        'total' => 128000,
+        'remaining' => 128000 - $tokensSpentSoFar,
+    ],
+];
+```
+
+**Ruby**
+
+```ruby
+# Tokens spent before compaction, tracked client-side
+tokens_spent_so_far = 45_000
+
+output_config = {
+  effort: :high,
+  task_budget: {
+    type: :tokens,
+    total: 128_000,
+    remaining: 128_000 - tokens_spent_so_far
+  }
+}
+```
+
+**Rust**
+
+```rust
+// Tokens spent before compaction, tracked client-side
+let tokens_spent_so_far = 45_000;
+
+let task_budget = BetaTokenTaskBudget::new(128_000).remaining(128_000 - tokens_spent_so_far);
+let output_config = BetaOutputConfig::new()
+    .effort(BetaEffortLevel::High)
+    .task_budget(task_budget);
+```
+
+In this example, the tokens spent before compaction are the usage of all the messages you have removed from the history so far, measured as in [Measure your current usage](#measure-your-current-usage). Leave out anything still present in the messages you send, including any summary you added, because the server counts those tokens itself. Update this figure only when you replace the history this way; don’t decrement it on each request. Pass the resulting `remaining` on every request, not only the one that compacts.
+
+For loops that resend the full uncompacted history on every request, omit `remaining` and let the server track the countdown.
+
+## Changing the budget mid-conversation
+
+You can change the budget partway through a task, such as when the user asks for more work. On the next request, set a new `task_budget` (java, php: `taskBudget`; csharp, go: `TaskBudget`) in the top-level `output_config` (java, php: `outputConfig`; csharp, go: `OutputConfig`). The budget is part of the rendered prompt, so a changed value doesn’t match cache entries created under the old one (see [Prompt caching](prompt-caching.md)).
+
+## Task budgets are advisory, not enforced
+
+Task budgets are a **soft hint, not a hard cap**. Claude might occasionally exceed the budget if it is in the middle of an action that would be more disruptive to interrupt than to complete. The enforced limit on total output tokens is still `max_tokens`, which truncates the response with `stop_reason: "max_tokens"` when reached.
+
+For a hard cap on cost or latency, combine task budgets with a reasonable `max_tokens` value:
+
+* Use `task_budget` to give Claude a target to pace against.
+* Use `max_tokens` as the absolute ceiling that prevents runaway generation.
+
+Because `task_budget` spans the full agentic loop (potentially many requests) whereas `max_tokens` caps each individual request, the two values are independent; one is not required to be at or below the other.
+
+> [!WARNING]
+> **A budget that is too small for the task can cause refusal-like behavior.** When Claude receives a budget that is clearly insufficient for the work being asked (for example, a 20,000-token budget for a multihour agentic coding task), it might decline to attempt the task at all, scope it down aggressively, or stop early with a partial result rather than start work it cannot complete. If you observe unexpected refusals or premature stops after setting a budget, raise the budget before debugging other parameters. Size budgets against your actual task-length distribution rather than a fixed default; see [Choosing a budget](#choosing-a-budget).
+
+## Choosing a budget
+
+The right budget depends on how much work your agentic loop currently does. Rather than guessing, measure your existing token usage first and then tune from there.
+
+### Measure your current usage
+
+Run a representative sample of tasks **without** `task_budget` set and record the total tokens Claude spends for each task. For an agentic loop, sum `usage.output_tokens` across every request in the loop, plus the tokens of the tool results you append between requests:
+
+**cURL**
+
+```bash
+curl https://api.anthropic.com/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-opus-5-6",
+    "max_tokens": 4096,
+    "messages": [{
+      "role": "user",
+      "content": "Review the codebase and propose a refactor plan."
+    }]
+  }'
+```
+
+**CLI**
+
+```bash
+ant messages create <<'YAML'
+model: claude-opus-5-6
+max_tokens: 4096
+messages:
+  - role: user
+    content: Review the codebase and propose a refactor plan.
+YAML
+```
+
+**Python**
+
+```python
+client = anthropic.Anthropic()
+
+response = client.messages.create(
+    model="claude-opus-5-6",
+    max_tokens=4096,
+    messages=[
+        {"role": "user", "content": "Review the codebase and propose a refactor plan."}
+    ],
+)
+
+# Sum output_tokens (text + thinking + tool calls) across every request in your loop.
+print(response.usage.output_tokens)
+```
+
+**TypeScript**
+
+```typescript
+const client = new Anthropic();
+
+const response = await client.messages.create({
+  model: "claude-opus-5-6",
+  max_tokens: 4096,
+  messages: [{ role: "user", content: "Review the codebase and propose a refactor plan." }]
+});
+
+// Sum output_tokens (text + thinking + tool calls) across every request in your loop.
+console.log(response.usage.output_tokens);
+```
+
+**C#**
+
+```csharp
+
+var client = new AnthropicClient();
+
+var response = await client.Messages.Create(new MessageCreateParams
+{
+    Model = Model.ClaudeOpus5_6,
+    MaxTokens = 4096,
+    Messages = [new UserMessageParam { Content = "Review the codebase and propose a refactor plan." }],
+});
+
+// Sum OutputTokens (text + thinking + tool calls) across every request in your loop.
+Console.WriteLine(response.Usage.OutputTokens);
+```
+
+**Go**
+
+```go
+client := anthropic.NewClient()
+
+response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
+	Model:     anthropic.ModelClaudeOpus5_6,
+	MaxTokens: 4096,
+	Messages: []anthropic.MessageParam{
+		anthropic.NewUserMessage(anthropic.NewTextBlock("Review the codebase and propose a refactor plan.")),
+	},
+})
+if err != nil {
+	log.Fatal(err)
+}
+
+// Sum OutputTokens (text + thinking + tool calls) across every request in your loop.
+fmt.Println(response.Usage.OutputTokens)
+```
+
+**Java**
+
+```java
+AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+MessageCreateParams params = MessageCreateParams.builder()
+    .model(Model.CLAUDE_OPUS_5_6)
+    .maxTokens(4096L)
+    .addUserMessage("Review the codebase and propose a refactor plan.")
+    .build();
+
+Message response = client.messages().create(params);
+// Sum outputTokens (text + thinking + tool calls) across every request in your loop.
+IO.println(response.usage().outputTokens());
+```
+
+**PHP**
+
+```php
+$client = new Client();
+
+$response = $client->messages->create(
+    model: Model::CLAUDE_OPUS_5_6,
+    maxTokens: 4096,
+    messages: [
+        ['role' => 'user', 'content' => 'Review the codebase and propose a refactor plan.'],
+    ],
+);
+
+// Sum outputTokens (text + thinking + tool calls) across every request in your loop.
+echo $response->usage->outputTokens . "\n";
+```
+
+**Ruby**
+
+```ruby
+client = Anthropic::Client.new
+
+response = client.messages.create(
+  model: Anthropic::Model::CLAUDE_OPUS_5_6,
+  max_tokens: 4096,
+  messages: [
+    { role: "user", content: "Review the codebase and propose a refactor plan." }
+  ]
+)
+
+# Sum output_tokens (text + thinking + tool calls) across every request in your loop.
+puts response.usage.output_tokens
+```
+
+**Rust**
+
+```rust
+let client = Client::from_env()?;
+
+let question = MessageParam::user("Review the codebase and propose a refactor plan.");
+let params = MessageCreateParams::builder()
+    .model(Model::ClaudeOpus5_6)
+    .max_tokens(4096)
+    .messages([question])
+    .build();
+let response = client.messages().create(params).await?;
+
+// Sum output_tokens (text + thinking + tool calls) across every request in your loop.
+println!("{}", response.usage.output_tokens);
+```
+
+Start with a budget at the 99th percentile of your per-task token spend. Check how Claude’s behavior changes, and then adjust the budget up or down.
+
+The minimum accepted `task_budget.total` (java, php: `taskBudget.total`; csharp, go: `TaskBudget.Total`) is **20,000 tokens** on every [supported model](#availability). Smaller values return a 400 error.
+
+## Interaction with other parameters
+
+* **`max_tokens`:** Orthogonal to task budgets. `max_tokens` is a hard per-request cap on generated tokens, whereas `task_budget` is an advisory cap across the full agentic loop (potentially spanning many requests). At `xhigh` or `max` effort, set `max_tokens` to at least 64k to give Claude room to think and act on each request.
+* **[Effort](effort.md):** Effort controls how deeply Claude reasons about each step. Task budgets control how much total work Claude does across an agentic loop. The two are complementary: effort tunes depth, and task budgets tune breadth.
+* **[Adaptive thinking](thinking/adaptive.md):** Task budgets include thinking tokens in the count, so adaptive thinking scales down as the budget depletes.
+* **[Prompt caching](prompt-caching.md):** The budget-countdown marker is injected server-side on each request, so it does not match across requests. If your client decrements `task_budget.remaining` on each follow-up request, the changed value invalidates any cache prefix that contains it. To preserve caching, set the budget once on the initial request and let the model self-regulate against the server-side countdown rather than mutating the budget client-side.
+
+## Feature support
+
+Use task budgets through the Messages API with a [supported model](#availability) and the `task-budgets-2026-03-13` [beta header](../../api-reference/beta-headers.md).
+
+Task budgets aren’t available in [Claude Code](../../claude-code/overview.md), [Cowork](../../claude-apps/cowork/overview.md), or [Claude Managed Agents](../managed-agents/overview.md). To cap spend in Managed Agents, use [session budgets](../managed-agents/budgets.md).
+
+## Next steps
+
+- [Effort](effort.md): Control how thoroughly Claude reasons about each step of an agentic loop.
+- [Adaptive thinking](thinking/adaptive.md): Let Claude determine when and how much to use extended thinking.
+- [Compaction overview](compaction.md): Manage context in long-running conversations with server-side compaction.
+- [Prompt caching](prompt-caching.md): Reduce cost and latency on repeated prompts by caching prompt prefixes.
+
+## Availability
+
+Task budgets are in beta on select models.
+
+### API support
+
+* **[Messages API](working-with-messages.md)**: Advisory: set in `output_config.task_budget`. The API does not stop Claude at the budget.
+* **[Managed Agents](../managed-agents/overview.md)**: Not available. Use [Session budgets](../managed-agents/budgets.md) instead.
+
+#### Claude API
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.6](../models/opus-5-6/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Sonnet 5.6](../models/sonnet-5-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+### Required beta headers
+
+[Beta headers overview](../../api-reference/beta-headers.md)
+
+Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
+
+* `task-budgets-2026-03-13`

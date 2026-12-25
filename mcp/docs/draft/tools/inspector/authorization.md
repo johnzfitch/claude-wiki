@@ -1,0 +1,203 @@
+---
+title: "Authorization"
+source_url: https://modelcontextprotocol.io/docs/draft/tools/inspector/authorization
+description: "How the MCP Inspector performs OAuth, re-authorizes mid-session, and shares tokens between its clients"
+updated: 2026-12-16
+---
+
+# Authorization
+
+Remote MCP servers usually require authorization. The Inspector implements the full [authorization](../../../../spec/draft/basic/authorization.md) flow in all three clients, sharing the resulting tokens on disk so a login done once is usable everywhere.
+
+## The flow, end to end
+
+**1. Connect, and get refused**
+
+The Inspector connects to the server URL. The server answers `401`. When the
+response carries a `WWW-Authenticate` header, it points at the
+protected-resource metadata URL (`resource_metadata`) and, optionally, the
+scopes the request requires.
+
+**2. Discover the authorization server**
+
+The Inspector fetches the server's [protected-resource and
+authorization-server
+metadata](../../../../spec/draft/basic/authorization/server-discovery.md)
+to learn the endpoints and the supported grants.
+
+**3. Register or identify the client**
+
+The Inspector identifies itself to the authorization server through
+whichever mechanism is configured: [dynamic client
+registration](../../../../spec/draft/basic/authorization/client-registration.md#dynamic-client-registration),
+a pre-registered static client (`--client-id` / `--client-secret`), a
+[Client ID Metadata
+Document](../../../../spec/draft/basic/authorization/client-registration.md#client-id-metadata-documents)
+(`--client-metadata-url`), or an [enterprise-managed
+IdP](../../../../extensions/auth/enterprise-managed-authorization.md).
+
+**4. Authorize in the browser**
+
+The Inspector opens the authorization URL. You sign in and consent.
+
+**5. Receive the callback**
+
+The authorization server redirects to the Inspector's callback URL, carrying
+the authorization code.
+
+**6. Exchange and retry**
+
+The code is exchanged for tokens, the tokens are persisted, and the original
+connect is retried. For a [mid-session
+challenge](#mid-session-re-authorization), the CLI retries the refused
+request automatically, and the web client asks you to retry the action.
+
+Connection Info after a completed OAuth flow: the authorization status, the dynamically registered client, and the granted scopes.
+
+## Callback URLs
+
+The web app listens for the OAuth callback on its own URL, while the CLI and TUI deliberately share a second one:
+
+| Surface | Default callback | Why |
+| --- | --- | --- |
+| **Web** | `<origin you opened the Inspector at>/oauth/callback`, by default `http://127.0.0.1:6274/oauth/callback` | The main app server already has an HTTP listener. Copy the exact value from the **Redirect URI** field in Server Settings. The path can be changed (see below). |
+| **CLI** | `http://127.0.0.1:6276/oauth/callback` | A dedicated loopback listener, so it doesn't collide with a running web Inspector. |
+| **TUI** | `http://127.0.0.1:6276/oauth/callback` | The same listener as the CLI. |
+
+**Register `http://127.0.0.1:6276/oauth/callback`** on any IdP that requires pre-registered redirect URIs before using the CLI or TUI. A predictable default is the point: you register once and reuse it.
+
+For the CLI and TUI, override it with `--callback-url` or `MCP_OAUTH_CALLBACK_URL`. The web callback always follows the page's origin, so `localhost` and `127.0.0.1` produce different redirect URIs there too. Its **path** is configurable: when your registration lists a different same-origin path (a Client ID Metadata Document that registers `/callback`, say), set **Client Settings → OAuth Redirect → Callback path**, and the web client sends and listens on `<origin><path>` instead. It is saved as `oauthCallbackPath` in `client.json`, and must be a plain path starting with `/` that is not `/` itself, does not end in a file name with an extension, does not start with `/api`, and is not `/healthz`.
+
+The CLI and TUI listener acts only on the flow in progress. A callback whose `state` belongs to another flow, a repeat callback, or a request to the wrong path is ignored, and the browser gets a page saying sign-in has not finished rather than one claiming it did.
+
+> [!WARNING]
+> The callback URL **must bind a loopback host**: `localhost`, `127.0.0.0/8`, or
+> `[::1]`. The listener receives the authorization code over plaintext `http`,
+> so a non-loopback host is rejected with an error and there is no flag to
+> override that. If your browser runs on a different machine, forward the
+> callback port to it, or complete the login in a web Inspector instead:
+> `--print-handoff` (below) prints a `portForwardCmd` for the web Inspector's
+> ports.
+
+> [!NOTE]
+> Redirect URIs must match your registration **exactly**. `http://localhost:6276/...` and `http://127.0.0.1:6276/...` are different URIs to an authorization server, even though they reach the same listener.
+>
+> Only one process can hold the default port at a time; a second concurrent flow fails with `EADDRINUSE`. Use a different fixed port per instance, or `http://127.0.0.1:0/oauth/callback` for an OS-assigned ephemeral port when your authorization server supports dynamic redirect-URI registration.
+
+## Where credentials live
+
+| File | Contents |
+| --- | --- |
+| `~/.mcp-inspector/storage/oauth.json` | Non-secret OAuth state (discovery metadata, PKCE verifiers, granted scope, public client ids), keyed by canonicalized server URL. Written owner-only. |
+| `~/.mcp-inspector/storage/client.json` | Install-level client settings (client metadata URL, enterprise IdP, web callback path). The same file the web client's **Client Settings** dialog writes. |
+| The server's `oauth` block in the [catalog file](configuration.md#catalog-file-format) | Per-server client id/secret, scopes, the enterprise-managed flag, [DPoP](#dpop-sender-constrained-tokens), and the [step-up](#mid-session-re-authorization) policy. |
+
+The path to `oauth.json` is resolved in order: `MCP_INSPECTOR_OAUTH_STATE_PATH`, then `<MCP_STORAGE_DIR>/oauth.json` (see [Environment variables](configuration.md#environment-variables)), then the default above. All three clients resolve it the same way. Command-line `--client-id` / `--client-secret` / `--client-metadata-url` override `client.json`.
+
+The secrets themselves (access and refresh tokens, client secrets and private keys, registration access tokens, IdP session tokens, and DPoP keys) are not in `oauth.json`. They go to the [secret store](configuration.md#where-secrets-are-stored), which is the OS keychain when one is reachable. `MCP_INSPECTOR_PERSIST_TOKENS` limits which acquired tokens are kept: `all` (default), `access` (no refresh tokens), or `none` (re-authorize every run). See [Secret store variables](configuration.md#secret-store-variables).
+
+## Mid-session re-authorization
+
+A server can refuse a *single* request mid-session with a `401` or a `403 insufficient_scope`, and the Inspector handles both without dropping the connection:
+
+* **Re-authorization**: the token expired or was revoked. The Inspector parses the `WWW-Authenticate` challenge (a `DPoP`-scheme challenge is read the same way as a `Bearer` one) and re-runs the flow, then retries the failed request.
+* **Step-up**: the request needs scopes the current token doesn't carry. The Inspector re-authorizes for the union of the held and required scopes, so the new token covers everything the old one did plus the newly required scopes.
+
+In the **web** client, re-authorization shows a **Re-authentication required** banner, and step-up opens an **Additional permissions required** dialog listing the scopes, which you confirm with **Authorize**. Each server's **Insufficient-scope response** setting can turn step-up off so the `403` surfaces as an error instead. In the **CLI**, step-up prompts on stderr:
+
+```
+Proceed with step-up authorization? [y/N]
+```
+
+Answer **y** to continue. Piped input works (`echo y | ...`), as long as it's newline-terminated or stdin closes. **N**, or EOF with no answer, declines. A non-TTY stdin that sends nothing within 5 seconds fails with `auth_required`, which is distinct from an explicit decline. Enterprise-managed step-up re-mints silently, with no prompt.
+
+## DPoP (sender-constrained tokens)
+
+The Inspector can request [DPoP](https://datatracker.ietf.org/doc/html/rfc9449)-bound tokens, as adopted for MCP by [SEP-1932](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1932). It is off by default and set per server:
+
+| Client | How to turn it on |
+| --- | --- |
+| Web | **Use DPoP (sender-constrained tokens)** in Server Settings → OAuth Settings |
+| CLI | `--dpop` |
+| mcpdo | `mcpdo connect --dpop` |
+| TUI | **X** on the Auth tab |
+| File | `"oauth": { "dpop": true }` in the [catalog file](configuration.md#catalog-file-format) |
+
+With it on, the Inspector generates one ES256 key per server and signs a DPoP proof on every token request. When the authorization server answers with `token_type: DPoP`, the token is presented under the `DPoP` scheme with a fresh proof on every request to the MCP server, and a `use_dpop_nonce` challenge is answered once. An authorization server that ignores the proof and returns Bearer tokens is unaffected.
+
+The key is stored with the tokens and cleared with them: its private half goes to the secret store, never to `oauth.json`, and under `MCP_INSPECTOR_PERSIST_TOKENS=none` it is not persisted at all. The `DPoP` request header is redacted in the Network log like `Authorization`.
+
+## Custom headers on OAuth requests
+
+A server's custom `headers` are also sent on the OAuth requests the Inspector makes to **that server's own origin**: protected-resource and authorization-server discovery, client registration, the code exchange, refresh, and revocation. This keeps a deployment that routes by header (an `X-Environment: staging` selecting a tenant on one hostname) consistent between its MCP endpoint and the OAuth endpoints beside it.
+
+They are never sent to any other origin. An authorization server elsewhere was named by the server under test, not by you, and custom headers often carry credentials. A header the request already sets is never replaced, and `Authorization`, `Cookie` and the framing and content-negotiation headers are never copied.
+
+## Issuer checks
+
+Authorization-server metadata must carry an `issuer` equal to the URL it was fetched for ([RFC 8414 §3.3](https://datatracker.ietf.org/doc/html/rfc8414#section-3.3)), and discovery fails with `Issuer mismatch in authorization server metadata` when it does not. Some providers publish a non-matching issuer on purpose: Microsoft Entra ID's multi-tenant `organizations` and `common` endpoints name a `{tenantid}` template. For an authorization server you trust, check **Skip issuer metadata validation** in Server Settings → OAuth Settings (`oauth.skipIssuerMetadataValidation` in the file). It is per server, never turned on for you, and relaxes metadata discovery only: the [RFC 9207](https://datatracker.ietf.org/doc/html/rfc9207) `iss` check on the authorization response still runs.
+
+## Enterprise-managed authorization
+
+With **enterprise-managed authorization** on for a server (`oauth.enterpriseManaged`), the Inspector signs you in at the enterprise IdP configured in Client Settings, exchanges that sign-in for an ID-JAG whose audience is the resource authorization server's advertised issuer, and redeems the ID-JAG at the resource authorization server. See the [extension](../../../../extensions/auth/enterprise-managed-authorization.md) for the protocol.
+
+* **Client authentication at the resource authorization server.** With a **Resource AS Client Private Key** (`oauth.clientPrivateKey`, a PKCS#8 PEM or a private JWK) the redemption uses `private_key_jwt` ([RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523)) and sends no client secret. Otherwise a configured client secret is used, and with neither the client is public. The key is a secret, kept in the secret store like a client secret.
+* **Pinning the resource authorization server.** **Resource AS Expected Issuer** (`oauth.expectedIssuer`) limits those client credentials to the authorization server you name. On a mismatch the Inspector stops before the ID-JAG exchange, so no ID-JAG is minted and no client credential is sent. While it is set, **Skip issuer metadata validation** is ignored for the server.
+* **Transport rules.** Every enterprise-managed token request is refused unless its token endpoint is `https` (a loopback host may use `http`), and follows a redirect only when it stays on the token endpoint's own origin.
+* **DPoP.** With [DPoP](#dpop-sender-constrained-tokens) on, the ID-JAG redemption is signed and the resulting token is presented with proofs. The IdP sign-in and the ID-JAG exchange are not signed.
+
+## Non-interactive and CI runs
+
+Interactive OAuth requires a TTY on **stdin or stderr**, or [`MCP_AUTO_OPEN_ENABLED=true`](configuration.md#environment-variables). Redirecting stderr into a pipe, as in `2>&1 | tee`, still works because stdin stays a TTY. When neither is true, which is the normal CI shape, the CLI fails fast with `auth_required` rather than waiting up to fifteen minutes for a callback nobody will complete.
+
+For CI, be explicit:
+
+```bash
+mcp-inspector --cli "$URL" --transport http --stored-auth-only --method tools/list
+```
+
+`--stored-auth-only` never starts interactive OAuth or step-up, never opens a browser, uses the shared store if a token is there, and fails immediately otherwise.
+
+To see where a flow goes wrong, add `--oauth-debug` (the CLI, or `mcpdo connect`). Each OAuth step is printed to stderr as it happens, even under `--quiet`: the metadata URLs and their statuses, the client registration request and response, the authorization URL, and the token request and response. Tokens, codes, verifiers and client secrets are redacted.
+
+## Handing off from the web client to the CLI
+
+The common case: a human completed OAuth in the web Inspector on this machine, and now a script wants to use that token.
+
+| Flag | Behavior |
+| --- | --- |
+| `--use-stored-auth` | Read the stored auth for `--server-url` and inject `Authorization: Bearer`. When a refresh token is stored, run the refresh grant first and inject the **fresh** token, persisting the rotation. Exits `3` (`no_stored_token`, listing the stored server URLs) when nothing matches. |
+| `--wait-for-auth <sec>` | Poll the state file until a token for `--server-url` appears, then inject it. Times out at `<sec>` with exit `3` (`auth_wait_timeout`). Use after handing a login off to a human. |
+| `--list-stored-auth` | Print `{ oauthStatePath, storedServerUrls }` and exit without connecting. |
+| `--print-handoff` | Print a JSON block (`deepLink`, `portForwardCmd`, `oauthStatePath`, `apiToken`) for `--server-url` and exit; this is everything a remote script needs to drive the browser side. |
+| `--relogin` | Delete the stored OAuth for this server URL before connecting, and revoke the grant at the authorization server (skip with `--no-revoke`). HTTP/SSE only. |
+
+A typical remote-VM sequence. It assumes a web Inspector is running on the VM with a known `MCP_INSPECTOR_API_TOKEN`, and the same value is exported in the shell below; without it, the handoff's `deepLink` carries no `autoConnect` token and the web client rejects it.
+
+```bash
+# On the VM: print what the human needs in order to complete OAuth in their browser
+mcp-inspector --cli --server-url https://api.example/mcp --print-handoff
+
+# Then block until the token lands, and run the call with it
+mcp-inspector --cli --transport http --server-url https://api.example/mcp \
+  --wait-for-auth 120 --method tools/list
+```
+
+The `deepLink` in the handoff block navigates a browser straight to a *connected* Inspector; see [Deep links](web.md#deep-links).
+
+> [!NOTE]
+> Because the stored entry records no expiry, a stored refresh token is
+> exercised on **every** `--use-stored-auth` run. With rotating (single-use)
+> refresh tokens that opens two narrow failure windows: two concurrent
+> invocations against the same state file can race for the token, and a crash
+> between a successful refresh and the write-back leaves the rotated token
+> unsaved. Both are unlikely; re-authorize in the web client to recover.
+
+## Inspecting auth state
+
+* **Web**: the Connection Info panel shows the authorization status, the client registration type, the client ID, granted scopes, and the access token, and offers **Clear OAuth state and disconnect** for the active server. A server with stored credentials, connected or not, also has a **Clear OAuth** button on its card in the server list, and a **Clear OAuth** icon in the header beside **Disconnect**. Each asks for confirmation, saying whether the grant will be revoked too.
+* **TUI**: the **Auth** tab (`a`) shows the same fields, plus the access token's decoded (unverified) claims: issuer, audience, subject, scopes, and issued-at and expiry relative to now. It clears state the same way.
+* **CLI**: `--list-stored-auth` shows what's on disk, and `--relogin` revokes and discards it and starts over.
+* **mcpdo**: `mcpdo auth/show <url>` prints the decoded access-token claims (never the token), and `mcpdo auth/clear` clears stored state.
+
+Clearing in the web client or TUI also revokes the grant at the authorization server ([RFC 7009](https://datatracker.ietf.org/doc/html/rfc7009)) unless the server's **Revoke tokens on clear** setting is off. Revocation uses the authorization-server metadata the OAuth flow stored, including metadata that came from discovery, and a grant is revoked only where the endpoint can be shown to belong to the issuer that minted it. A token bound to a different issuer is cleared without being revoked, and reported as such, rather than sent to a server that never issued it.

@@ -1,0 +1,111 @@
+---
+title: "Claude Code on mobile"
+source_url: https://code.claude.com/docs/en/mobile
+description: "Start, monitor, and steer Claude Code tasks from your phone with the Claude app for iOS and Android."
+updated: 2026-12-22
+---
+
+# Claude Code on mobile
+
+The Claude app for [iOS](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684) and [Android](https://play.google.com/store/apps/details?id=com.anthropic.claude) is a client for Claude Code sessions. From your phone you reach [cloud sessions](#start-and-monitor-cloud-sessions) and [projects](claude-projects.md) in the cloud, or a session running on your own machine through [Remote Control](#continue-a-local-session-with-remote-control).
+
+## Get the app
+
+**1. Download the Claude app**
+
+Install the Claude app for [iOS](https://apps.apple.com/us/app/claude-by-anthropic/id6473753684) or [Android](https://play.google.com/store/apps/details?id=com.anthropic.claude). On an iPad, install the same iOS app.
+
+> [!TIP]
+> Run `/mobile` in a Claude Code session to show a QR code for [claude.ai/mobile](https://claude.ai/mobile), which opens the right app store for your phone. `/ios` and `/android` do the same thing.
+
+**2. Sign in**
+
+Sign in with the same claude.ai account you use for Claude Code, and the same organization if you belong to one. Cloud sessions and Remote Control require a claude.ai account, so they aren't reachable with an Anthropic Console API key or from a third-party provider such as Amazon Bedrock.
+
+**3. Open the Code tab**
+
+Tap **Code** in the app's navigation to reach your sessions, or open [claude.ai/code/new](https://claude.ai/code/new) on your phone to start a new Code session in the app. If the tabs show only icons, Code is the square with `< >` inside.
+
+If you don't see the Code tab, your plan or organization may not include these features; see [availability by subscription plan](feature-availability.md#availability-by-subscription-plan).
+
+If you see **Not available in this app** or **Not available in a mobile browser**, ask an [Owner](server-managed-settings.md#access-control) whether your organization [restricts access to the Claude mobile apps](../help/team-security/restrict-access-to-claude-mobile-apps.md).
+
+## Work from your phone
+
+From the app you can start cloud sessions, open a project, or drive a Claude Code session running on your computer.
+
+| Feature | What you connect to | When to use |
+| :--- | :--- | :--- |
+| [Cloud sessions](claude-code-on-the-web.md) | A session on cloud infrastructure, Anthropic-managed by default | Your repository is on GitHub and the task should keep running after you put your phone away. See the [cloud quickstart](web-quickstart.md) to set up. |
+| [Projects](claude-projects.md) | A conversation where Claude coordinates parallel threads of work and reports back | You have a stream of related work rather than one task and want to see which threads finished or need you. |
+| [Remote Control](remote-control.md) | A Claude Code session running on your computer | The work needs your local filesystem, tools, or MCP servers. |
+
+If your computer will be off, use cloud sessions or a project. Remote Control needs your machine on with Claude Code or the Desktop app running.
+
+For more options, see [work when you are away from your terminal](platforms.md#work-when-you-are-away-from-your-terminal).
+
+### Start and monitor cloud sessions
+
+To start a cloud session with [GitHub connected](web-quickstart.md#connect-github), select a repository and branch from the Code tab, then describe the task and submit it.
+
+Open a session in the app to check progress, answer Claude's questions, or steer it in a new direction. You can also tell Claude to [watch a pull request](claude-code-on-the-web.md#auto-fix-pull-requests) and fix CI failures or review comments as they arrive. To start a [voice call](desktop.md#talk-to-claude-in-a-voice-call), tap the voice button next to the microphone if you see it in the empty message box.
+
+### Continue a local session with Remote Control
+
+Remote Control connects the Claude app to a Claude Code session running on your machine, so code execution and filesystem access stay local while you drive the session from your phone. Start the session on your computer with `claude remote-control`, or run `/remote-control` in a session that's already open. Then scan the QR code the terminal can display, or open the Claude app, tap **Code**, and pick the session from the list. See [connect from another device](remote-control.md#connect-from-another-device) for each option.
+
+When you add an attachment in the Claude app, it reaches the local session too:
+
+* **Photos**: Claude sees attached photos directly as part of your message. Claude Code also saves each photo under `~/.claude/uploads/` and tells Claude the saved file path, so Claude can copy the image into files it creates.
+* **Other files**: Claude Code downloads them to your machine and passes them to Claude as `@` file references.
+
+For requirements, invocation modes, and troubleshooting, see the [Remote Control overview](remote-control.md).
+
+### Get push notifications
+
+When Remote Control is active, Claude can send push notifications to your phone when a long-running task finishes or when it needs a decision from you. You can also ask for one in your prompt, such as `notify me when the tests finish`. See [mobile push notifications](remote-control.md#mobile-push-notifications) for the two `/config` toggles and delivery troubleshooting.
+
+### Start a session from a link
+
+To send someone to the Claude mobile app's new-session page with a prompt, repository, branch, permission mode, or model filled in, add parameters to `https://claude.ai/code/new`.
+
+This link opens the page with `acme/web-gateway` selected, Plan mode on, and a prompt in the box, ready to review and send:
+
+```text
+https://claude.ai/code/new?repo=acme/web-gateway&mode=plan&q=Find%20why%20the%20deploy%20failed
+```
+
+URL-encode each value, with spaces written as `%20` rather than `+`.
+
+| Parameter | Value |
+| :--- | :--- |
+| `q` | Text for the prompt box. The alias `prompt` is also accepted |
+| `repo` | A GitHub repository to select, written `owner/name` |
+| `branch` | A branch of that repository to select. Requires `repo` |
+| `mode` | `plan` to select [Plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), or `code` to select Accept edits mode for a cloud session and Manual mode for a [Remote Control](#continue-a-local-session-with-remote-control) session |
+| `model` | A model ID such as `claude-sonnet-5-5`. The session runs on that model, and the default model of whoever opens the link doesn't change. Requires the Claude app for iOS, version 1.261109 or later, or for Android, version 1.261118 or later |
+
+The app ignores `model` and keeps the person's default model in any of these cases:
+
+* They can't choose the linked model in their model picker
+* Their organization sets the model for them
+* The linked model supports [Auto mode](permission-modes.md#eliminate-permission-prompts-with-auto-mode) and their default model doesn't, because the app doesn't let a link give anyone access to Auto mode
+
+On some Android accounts, the app also ignores `mode=code` and any linked model that doesn't support Auto mode.
+
+If the app isn't installed, the link opens in the browser instead, which reads the [prefill parameters for claude.ai/code](web-quickstart.md#pre-fill-sessions) and ignores `branch`, `mode`, and `model`.
+
+## Limitations
+
+The mobile client covers most of what a session needs, with a few limitations:
+
+* **Local-only commands**: commands such as `/resume` don't work from the app. The [Remote Control limitations](remote-control.md#limitations) list the commands that do work from mobile and how their behavior differs.
+* **Permission modes**: cloud sessions offer Accept edits, Plan, and Auto, and Remote Control sessions offer Manual, Accept edits, Plan, and Auto. You can't select Bypass permissions from the app in either case. See [switch permission modes](permission-modes.md#switch-permission-modes) for when Auto is available.
+
+## Related resources
+
+* [Platforms and integrations](platforms.md): compare every surface Claude Code runs on
+* [Use Claude Code in the cloud](claude-code-on-the-web.md): how cloud sessions run and how to move work to and from your terminal
+* [Configure cloud environments](cloud-environments.md): network access levels, environment variables, and setup scripts for cloud sessions
+* [Remote Control](remote-control.md): continue a local session from any device
+* [Channels](channels.md): ask Claude something from your phone via Telegram, Discord, or iMessage while the work runs on your machine

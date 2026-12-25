@@ -1,0 +1,146 @@
+---
+title: "Coding"
+source_url: https://claude.com/solutions/coding
+description: "Transform your engineering workflow with our powerful coding model, available in Claude.ai and through the Claude API."
+---
+
+# Coding
+
+**Leading AI for developers**
+
+Claude is the not-so-secret advantage for world class engineering teams and software companies.
+
+Augment Code, GitLab, Vercel, GitHub Copilot, Cursor, Sourcegraph, Replit, Cognition
+
+## Write code with Claude
+
+Get complete insight into your codebase and accelerate exceptional software.
+
+```
+I'll investigate the auth error. Let me look at the relevant files.
+
+Examining auth-related files...
+* src/services/authService.js
+* src/components/Login.jsx
+* src/store/authSlice.js
+
+Running the login flow...
+
+Error detected: "401 Unauthorized: Token expired"
+
+Root cause:
+* Token refresh mechanism not handling expired tokens correctly
+* Refresh token missing from request header
+* Improper error handling for 401 responses
+
+Updating authService.js with proper refresh logic...
+Updating request interceptor for 401 handling...
+Testing the fix...
+
+* Login successful ✓
+* Token refresh working ✓
+* Proper redirection on expired tokens ✓
+
+Authentication error fixed! The login flow now properly handles token expiration.
+```
+
+### Scale coding impact, not overhead
+
+Write, test, and debug complex software with [Claude](https://claude.ai), analyze codebases with expert-level reasoning via GitHub integration, delegate development tasks through computer use, and fast-track smarter engineering decisions in a shared workspace.
+
+### Explore agentic coding with Claude Code
+
+Claude Code brings the latest Claude models to your terminal, with deep codebase awareness and the ability to edit files and run commands directly in your environment.
+
+## Developers love Claude
+
+> “I taught a friend who has never written code in her life how to use Claude to build a simple app and deploy it on Cloudflare today. Watching someone realize that they can now build software is a great experience. Enable everyone to build anything.”
+>
+> — Logan Grasby, @LoganGrasby
+
+> “I introduced someone to Claude Code, Opus last night, and we were up til 4 am building a project. It was crazy! 20K lines of codes, audit logging, a full Prisma Database, complete architecture, and a complete roadmap with 4 phases for complete implementation.”
+>
+> — Teneika Askew, @teneikaask_you
+
+> “Just taught my fiancée how to use claude to write code that automates dumb tasks that have been making her work life miserable for months. She went from being downtrodden and skeptical to dancing around the room in about 15 minutes. END USER PROGRAMMING IS NOW.”
+>
+> — Kasey, @kaseyklimes
+
+> “I know this sounds cringe, but I literally have clammy hands and a racing heart because of how powerful Claude + Cursor is. Like I just made a whole new feature, frontend and backend, built on top of my own custom APIs without touching code, then I had it switch from a SwiftUI.”
+>
+> — Majd Taby, @jtaby
+
+> “Anthropic is leading the Industry with models - like Sonnet and Opus - and developer tools - like Claude Code.”
+>
+> — Jon Meyers, @jonmeyers_io
+
+> “With new Claude i officially feel like a fraud when i code, I’m the guy in the corner saying um nice job boss keep going.”
+>
+> — Nick, @nickcammarata
+
+## Build products with the Claude Platform
+
+Integrate Claude’s powerful AI capabilities into your apps and deliver production-grade solutions faster.
+
+> **Existing prompt:** Classify all customer support tickets into the most relevant category.  
+> Here is the list of categories to choose from:  
+> {{CATEGORY_LIST}}  
+> Here is the content of the support ticket:  
+> {{TICKET_CONTENT}}
+>
+> **What would you like to improve?:** Please include a rationale for the classification.
+
+### Deliver amazing AI experiences
+
+- Customize how Claude fits into your solution with our API
+- Improve and evaluate your prompts in the Workbench
+- Build frontier intelligence into your applications
+- Turn anyone into an AI developer with rich docs and tooling
+
+## See why companies choose Claude
+
+> “The model is in my head. It understands the intent behind every prompt I’ve given it. I haven’t had to say ‘No, I meant…’ a single time. Projects we’ve been pushing along with other models for weeks got finished and approved by our teammates in a few days with Claude Fable 5.2, and the humans reviewing its code had less to say.”
+>
+> — Joe Haddad, Member of Technical Staff, Vercel
+
+> “Claude Fable 5.2 says it doesn’t know things instead of hallucinating. At one point it told me its last estimate was wrong and that it wouldn’t give a number until it had measured the change. Very impressive!”
+>
+> — Adhyyan Sekhsaria, Member of Technical Staff, Cognition
+
+> “You can just throw Claude Fable 5.2 at new, ambiguous systems it has never seen before, and it will figure out how to actually work within them. It’s almost like an incident commander that can send out faster models to get quick signals and coordinate, which removes that burden from me as an operator.”
+>
+> — Matt Lee, Senior Staff Engineer, Datadog
+
+> “Claude Fable 5.2 is incredible at playing every major role within a research system: defining questions, interpreting, coordinating, and of course finding and implementing the key ideas. Definitely one of the strongest on taste and judgment that we’ve seen. In an internal research automation benchmark, it achieved a full 10% lower error than the next best model.”
+>
+> — Lucas Baker, Head of LLM R&D, Jump Trading
+
+> “Claude Fable 5.2 is great for taking a loose idea and refining it. Its answers are really well considered, and within a few turns I can almost always say ‘ok, go do that,’ and trust that it’ll complete it with little intervention. It feels like working with another staff-level engineer.”
+>
+> — Tom Pritchard, Staff Engineer, Shopify
+
+> “Claude Fable 5.2 is the strongest model we have measured on data-eng-bench, our open-source benchmark of 103 data engineering tasks. It solved tasks consistently across repeated runs and passed every interactive coding task we gave it.”
+>
+> — Bala Kasiviswanathan, VP of AI and Developer Experience, Snowflake
+
+> “I had Claude Fable 5.2 run a 10–12 hour security audit. It sent out about 170 reviewer agents and came back with a write-up, fix pull requests and a policy proposal. It works until the job is actually complete instead of stopping at a plausible checkpoint. Its self-correction and honesty about gaps impressed me. At high effort, I’d use this over what I run today for long unattended audits and doc-heavy work.”
+>
+> — Andrew Mager, Staff Engineer, Agentic Systems, Uber
+
+> “I replayed nine past production investigations with Claude Opus 5.6, debugging and root-cause analysis across our purchase-flow systems. Each run was blind. At Medium effort it beat Opus 5.5 on all nine cases, with about a third of the false or unsupported claims. Every false claim in an investigation costs an engineer time on the wrong lead. It never contradicted a core finding.”
+>
+> — Igor Slutskii, Director of Engineering, Klarna
+
+> “One of our tasks is to build a complete WebAssembly runtime from scratch. Every other model we’ve tried has capped out at around a 200x speedup. Claude Opus 5.6 did a full assembler JIT and got it up to 2,000x. It also kept its momentum for 24 hours from a single prompt on high-end creative work.”
+>
+> — Sean Ward, Co-Founder and CEO, iGent AI
+
+> “In early testing in Unity, Claude Opus 5.6 built beautiful interactive 3D worlds with more cohesion than we’ve seen from Opus 5.5. With it, I created an immersive real-time demo of our Montreal office and its surroundings. The buildings’ interiors match their exteriors nearly down to the last brick. It cross-referenced multiple data sources and iterated until the result matched the goal, designing optimized code systems robust enough to carry that complexity.”
+>
+> — Maxime Plantady, Principal AI Engineer, Unity
+
+## Coding resources
+
+- [Learn how to use Claude Code](../../claude-code/overview.md) (Developer docs)
+- [Start building with our quickstart guides](../../api-guides/get-started.md) (Quickstart)
+- [How Anthropic teams use Claude Code](../../blog/2025/how-anthropic-teams-use-claude-code.md) (Case study)

@@ -1,0 +1,229 @@
+---
+title: "Offer zero data retention to your end customers"
+source_url: https://platform.claude.com/docs/en/manage-claude/user-profiles/offer-zero-data-retention
+description: "Accept the terms, check which end customers are eligible, and split traffic into workspaces so you can offer them zero data retention (ZDR)."
+---
+
+# Offer zero data retention to your end customers
+
+Some companies can offer [zero data retention (ZDR)](../api-and-data-retention.md#legacy-zero-data-retention-legacy-zdr) to their customers (“end customers”) on [certain models](../api-and-data-retention.md#model-specific-data-retention-requirements). To offer it in [promptable offerings](promptable-offerings.md), you must accept terms and check which end customers are eligible.
+
+**Claude Platform:** On Claude Platform, ZDR applies to a workspace. For the steps, see [Set up ZDR for your end customers](#set-up-zdr-for-your-end-customers).
+
+**Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed):** On Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), ZDR applies to a workspace. For the steps, see [Set up ZDR for your end customers](#set-up-zdr-for-your-end-customers).
+
+**Amazon Bedrock:** On Amazon Bedrock, ZDR applies to a whole AWS account. For the steps, see [Set up ZDR for your end customers](#set-up-zdr-for-your-end-customers).
+
+**Claude Models on Google Cloud (Google managed):** On Claude Models on Google Cloud (Google managed), ZDR can cover a whole Google Cloud project. For the steps, see [Set up ZDR for your end customers](#set-up-zdr-for-your-end-customers).
+
+If Anthropic told you that your end customers apply to Anthropic directly, follow [Let end customers apply for zero data retention](end-customer-applications.md) instead.
+
+Complete the steps on this page before you offer an end customer ZDR on these models. If Anthropic has given you a later date for a specific model, complete them for that model by that date instead. You might need to accept the terms before that date.
+
+## When to offer ZDR
+
+Offer ZDR to eligible end customers when you run their requests on [models that require data retention](../api-and-data-retention.md#model-specific-data-retention-requirements). To find out whether your company can offer it, start with [Set up ZDR for your end customers](#set-up-zdr-for-your-end-customers).
+
+If the people who use your product can’t direct or prompt the model, first [check whether you need the terms](check-eligibility.md#if-your-end-users-cant-direct-or-prompt-the-model).
+
+## How offering ZDR works
+
+On the models that your terms cover, offer ZDR only to eligible business customers. Not all end customers are eligible, and having user profiles doesn’t make them eligible.
+
+For those models, you [separate requests into two groups](check-eligibility.md#separate-eligible-traffic), such as with a workspace for each:
+
+| End customers | Data retention for their requests |
+| --- | --- |
+| Eligible | ZDR |
+| Not eligible | Standard |
+
+If an end customer serves Claude to their own customers, only their internal use can get ZDR.
+
+## Before you begin
+
+To offer ZDR, you need the following. You can get the terms before you finish setting up the first two.
+
+* **An organization for end-customer traffic:** To find out whether your own usage needs a separate organization, see [Separate eligible traffic](check-eligibility.md#separate-eligible-traffic).
+* **User profile IDs on requests:** Send a user profile ID on requests for the end customers you offer ZDR to. To do that, [create user profiles and attribute requests](attribute-requests.md), then [check your traffic](attribute-requests.md#check-that-your-end-customers-requests-carry-a-user-profile-id). On a cloud platform, check [what to link first](platforms.md).
+* **An admin who can accept the terms:** Find out [who can accept the terms](check-eligibility.md#accept-the-terms) and how to open the Verification Portal.
+
+## Set up ZDR for your end customers
+
+> **Claude Platform, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), Claude Models on Google Cloud (Google managed):**
+>
+> Follow these steps to accept the terms, mark eligible end customers, and move their traffic to a workspace with ZDR:
+>
+> **1. Get the terms**
+>
+> If you accepted ZDR terms earlier, ask your account team whether you need to accept new ones. Then, look under **Platform Zero Data Retention terms** in the [Verification Portal](https://portal.anthropic.com/programs/platform-terms) for terms that cover your end customers’ traffic. For an organization on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, [open the portal from the Claude Console](check-eligibility.md#accept-the-terms).
+>
+> If the portal doesn’t show the terms, ask your account team whether you can offer ZDR, which terms apply, and how to accept them. If you don’t have an account team, ask the [Anthropic sales team](https://claude.com/contact-sales).
+>
+> On any cloud platform, contact your Anthropic account team before you accept, because they might need to set up access. Don’t assume that ZDR is on there until they confirm it. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription.
+>
+> **2. Accept the terms**
+>
+> > **Warning:** With [Legacy ZDR](../api-and-data-retention.md#legacy-zero-data-retention-legacy-zdr), accepting the terms in the portal turns on access with ZDR to the models that your terms cover. Access covers every workspace without 30-day retention in the organization that serves your end customers. Before you accept, read [Separate eligible traffic](check-eligibility.md#separate-eligible-traffic).
+>
+> On Claude Models on Google Cloud (Google managed), accepting can also give ZDR to a whole linked project: see [Keep ZDR off a Google Cloud project](check-eligibility.md#keep-zdr-off-a-google-cloud-project).
+>
+> Have an admin accept the terms in [each organization that needs them](check-eligibility.md#accept-the-terms).
+>
+> **3. Check eligibility and move traffic**
+>
+> Follow [Check which end customers are eligible](check-eligibility.md) to check eligibility, mark eligible end customers, and move their traffic.
+>
+> Don’t tell end customers that ZDR applies until access is on and you’ve recorded that they’re eligible, marked them, and moved their traffic.
+
+> **Amazon Bedrock:**
+>
+> Set up ZDR for each AWS account that serves your end customers.
+>
+> If Anthropic told you that your end customers apply to Anthropic directly, they’re eligible only after Anthropic approves them. Instead of checking eligibility yourself, [send each end customer an enrollment link and check for approval](end-customer-applications.md#3-create-user-profiles).
+>
+> If you already accepted the version of the terms that the Verification Portal shows, you don’t need to accept them again. AWS might also have turned on ZDR for some of your accounts. Ask your Anthropic account team which ones have it:
+>
+> * **Accounts with ZDR:** You don’t need to opt in. [Check which end customers are eligible](check-eligibility.md), and move all other traffic to an account without ZDR. Then, go on with **Check the models and set the retention mode**.
+> * **Other accounts:** Start with **Request access in AWS**, even if you already linked the account in the Verification Portal.
+>
+> Before you start, do the following:
+>
+> * **Ask your Anthropic account team:** Tell them which AWS accounts you plan to use and which of those serve Claude Fable. If one does, wait for their answer before you opt it in. Ask whether you can offer ZDR and whether terms that you accepted earlier cover it.
+> * **Choose the AWS accounts:** After you opt an account in, ZDR covers everything that it sends to the models in AWS’s program. The program might not include every model that your terms cover. You check that in **Check the models and set the retention mode**. [Use another account](check-eligibility.md#separate-eligible-traffic) for end customers who aren’t eligible and for your company’s own usage, and don’t opt that account in here. If an account already serves end customers with [Enterprise Frontier Safeguards](../enterprise-frontier-safeguards/platforms-amazon-bedrock.md), choose a different account for ZDR.
+> * **Create an organization if you don’t have one:** Your company might have no Anthropic organization if it uses Claude only through Amazon Bedrock. In that case, have the admin create a free account in the [Verification Portal](https://portal.anthropic.com) before you request access. The admin selects **Company or organization**. Later, you create your user profiles in that organization.
+> * **Choose the Anthropic organization:** Use the organization on the Claude API that holds your user profiles, because you can’t unlink an AWS account yourself. If your user profiles are on Claude Platform on AWS, ask your Anthropic account team how to get ZDR.
+> * **Check for Legacy ZDR:** If that organization has [Legacy ZDR](../api-and-data-retention.md#legacy-zero-data-retention-legacy-zdr) and also serves end customers on Claude Platform, accepting the terms turns on ZDR there too. It covers every workspace without 30-day retention. [Separate that traffic](check-eligibility.md#separate-eligible-traffic) first.
+> * **Have the admin ready:** After AWS opens the Verification Portal, an [admin who can accept the terms](check-eligibility.md#accept-the-terms) has 10 minutes to link the account in that browser. If the admin is someone else, use the AWS CLI in the first step. It gives you a link to send them.
+>
+> **1. Request access in AWS**
+>
+> Do this once for each account, not in every region, when the admin is ready. Use the AWS CLI if the admin is someone else, if the console doesn’t let you request access, or if you have many accounts.
+>
+> **Amazon Bedrock console**
+>
+> Sign in to the AWS account that you’re setting up. In the Amazon Bedrock console, open [**Trusted access programs**](https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs), and then:
+>
+> 1. On the **Zero Data Retention for Platforms** card, click **Request access**.
+> 2. Click **Generate token**, copy the application token, and click **Continue to Anthropic**. AWS opens the Anthropic Verification Portal.
+> 3. When the portal asks for the application token, paste it and click **Continue**.
+>
+> If the page doesn’t show this program or the **Request access** button, use the AWS CLI.
+>
+> **AWS CLI**
+>
+> You need the AWS CLI 2.42.0 or later. You also need a role in the account that can run the following commands. The role must have the `sts:GetWebIdentityToken` and `sts:TagGetWebIdentityToken` permissions. Your AWS session must have at least one hour left, so use a role that allows sessions longer than an hour. For details, see [AWS’s guide to trusted access programs](https://docs.aws.amazon.com/bedrock/latest/userguide/trusted-access-programs.html).
+>
+> 1. Turn on outbound identity federation in the account, which lets AWS confirm to Anthropic that the account is yours. If AWS returns a `FeatureEnabled` error, it’s already on.
+>
+>    ```bash
+>    aws iam enable-outbound-web-identity-federation
+>    ```
+>
+> 2. Request access. The response includes an `applicationToken`. If AWS returns a `ResourceNotFoundException`, it doesn’t offer the program to this account. Send the AWS account ID to your Anthropic account team.
+>
+>    ```bash
+>    aws bedrock start-trusted-access-program-account-application \
+>      --program-identifier anthropic-zdr-platform \
+>      --region us-east-1
+>    ```
+>
+> 3. Put the token in this link and send the link to the admin as a secret. It works for an hour. Also send the AWS account ID, the organization to sign in to, and the instructions in the next step.
+>
+>    ```text
+>    https://portal.anthropic.com/partner-login/aws#applicationToken=<application token>
+>    ```
+>
+> **2. Link the account and accept the terms**
+>
+> After the Verification Portal opens, the admin does the following within 10 minutes:
+>
+> 1. Sign in to the organization that you chose, even if the browser is already signed in.
+> 2. Link the AWS account, even if it’s already linked to this organization. If the portal asks what the account is used for, choose **Customer use**.
+> 3. Accept the **Platform Zero Data Retention terms**. If your company has already accepted them, linking the account is enough.
+>
+> If something goes wrong, find your case:
+>
+> * **The 10 minutes ran out:** Request access in AWS again.
+> * **The account is linked to another organization:** If that organization holds your user profiles, request access in AWS again and sign in to it. Otherwise, contact your Anthropic account team.
+> * **The portal doesn’t show the terms:** Contact your Anthropic account team.
+>
+> **3. Check and mark your end customers**
+>
+> Follow [Check which end customers are eligible](check-eligibility.md) to get the list and mark each eligible end customer. Then, move the traffic of everyone else out of the account.
+>
+> **4. Opt in**
+>
+> Opt in only after all traffic that isn’t eligible has left the account. First, wait until Anthropic approves the AWS account. The approval is about your AWS account, not about your end customers. It can take a few minutes after you accept the terms. If it takes more than an hour, contact your Anthropic account team.
+>
+> **Amazon Bedrock console**
+>
+> In the same AWS account, go back to [**Trusted access programs**](https://us-east-1.console.aws.amazon.com/bedrock-runtime/trusted-access-programs). Once Anthropic approves the account, the card shows **Opt in**. Click it, and click **Opt in** again to confirm. If the page doesn’t show the button, use the AWS CLI.
+>
+> **AWS CLI**
+>
+> 1. Check that the status is `eligible`:
+>
+>    ```bash
+>    aws bedrock get-trusted-access-program \
+>      --program-identifier anthropic-zdr-platform \
+>      --region us-east-1
+>    ```
+>
+> 2. Opt in. The account is opted in when the status is `enabled`:
+>
+>    ```bash
+>    aws bedrock put-trusted-access-program-account-enrollment \
+>      --program-identifier anthropic-zdr-platform \
+>      --opt-in enabled \
+>      --region us-east-1
+>    ```
+>
+> **5. Check the models and set the retention mode**
+>
+> Do this in each AWS region that you use, and only in accounts that have ZDR. If you set up the account or a project for [Enterprise Frontier Safeguards](../enterprise-frontier-safeguards/platforms-amazon-bedrock.md), ask your Anthropic account team before you change its mode.
+>
+> In this step, you set the account’s retention mode to `none`, so that Amazon Bedrock blocks any model that would store requests or responses. Check your models first:
+>
+> * **If the account or project serves Claude Fable:** Don’t change the mode, because `none` can block Claude Fable. Contact your Anthropic account team instead.
+>
+> * **For every other model that you use:** Send the request under “Check a model’s effective mode and allowed modes” in [AWS’s data retention guide](https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html). Only the `bedrock-mantle` endpoint has this request.
+>
+>   * If `allowed_modes` includes `none`, your account can use the model with ZDR. If it doesn’t, don’t change the mode, and contact your Anthropic account team.
+>   * If the request doesn’t find the model, Amazon Bedrock might offer it only on the `bedrock-runtime` endpoint. You test it after you set the mode.
+>
+> Then, set the mode:
+>
+> 1. Note the current mode, so that you can set it again. On `bedrock-runtime`, this command shows it:
+>
+>    ```bash
+>    aws bedrock get-account-data-retention --region us-east-1
+>    ```
+>
+> 2. Set the mode to `none`. Each endpoint has its own setting:
+>
+>    * **`bedrock-runtime`:**
+>
+>      ```bash
+>      aws bedrock put-account-data-retention --mode none --region us-east-1
+>      ```
+>
+>    * **`bedrock-mantle`:** Send the request under “Set account-wide data retention in a specific Region” in the same guide, with the mode `none`. A mode that you set on a project overrides the account’s mode, so change each project that has its own.
+>
+> 3. Send a test request to each model that the check didn’t find. If Amazon Bedrock answers, your account can use the model with ZDR. If it returns a `ValidationException` about the retention mode, set the earlier mode again and contact your Anthropic account team.
+>
+> **6. Confirm access and send traffic**
+>
+> Ask your Anthropic account team to confirm that ZDR is on. Then, move the traffic of eligible end customers to the account, with each one’s [user profile ID in the request body](platforms.md#send-the-id-in-the-request-body). Don’t tell end customers that ZDR applies before that.
+
+## Considerations
+
+Keep these points about user profiles in mind:
+
+* **What ZDR doesn’t cover:** ZDR doesn’t cover the user profiles themselves. For what Anthropic does with them, see [What a user profile contains and how Anthropic uses it](how-user-profiles-work.md#what-a-user-profile-contains-and-how-anthropic-uses-it).
+* **What doesn’t need the terms:** You can create user profiles and send their IDs without the terms.
+* **End customers who aren’t eligible:** To find out whether their requests need a user profile ID, see [when to use user profiles](how-user-profiles-work.md#when-to-use-it).
+
+## Related topics
+
+- [Check which end customers are eligible](check-eligibility.md): Check eligibility, separate traffic, and mark eligible end customers.
+- [Use user profiles on a cloud platform](platforms.md): Find where to create user profiles, what to link, and where the ID goes.

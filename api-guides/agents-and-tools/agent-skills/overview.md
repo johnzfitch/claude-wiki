@@ -1,0 +1,435 @@
+---
+title: "Agent Skills"
+source_url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+description: "Agent Skills are modular capabilities that extend Claude's functionality. Each Skill packages instructions, metadata, and optional resources (scripts, templates) that Claude uses automatically when relevant."
+updated: 2026-12-23
+---
+
+# Agent Skills
+
+**API support**: Usage differs by product.
+
+* **Messages API**: List each Skill’s `type` and `skill_id` in `container.skills`, and include the code execution tool, whose container the Skills run in.
+* **Managed Agents**: Attach skills in the agent’s `skills` array, or load them from a GitHub repository mounted on the session.
+
+## Why use Skills
+
+Skills are reusable, filesystem-based resources that give Claude domain-specific expertise: workflows, context, and best practices that turn a general-purpose agent into a specialist. Unlike prompts (conversation-level instructions for one-off tasks), Skills load on demand, so you don’t have to repeat the same guidance across conversations.
+
+**Key benefits:**
+
+* **Specialize Claude:** Tailor capabilities for domain-specific tasks
+* **Reduce repetition:** Create once, use automatically
+* **Compose capabilities:** Combine Skills for complex, multistep tasks
+
+> [!NOTE]
+> For more on the architecture and real-world applications of Agent Skills, see the engineering blog post [Equipping agents for the real world with Agent Skills](../../../engineering/equipping-agents-real-world-agent-skills.md).
+
+## Using Skills
+
+Anthropic provides pre-built Agent Skills for common document tasks (PowerPoint, Excel, Word, PDF), and you can create your own custom Skills. Both work the same way: once a Skill is available in your environment, Claude uses it automatically when relevant to your request.
+
+**Pre-built Agent Skills** are available on claude.ai, the Claude API, and [some cloud platforms](#availability). For the list of Skills, see [Available Skills](#available-skills).
+
+**Custom Skills** let you package domain expertise and organizational knowledge. Create them in Claude Code, upload them through the [Skills API](../../build-with-claude/skills-guide.md), or add them in claude.ai settings.
+
+> [!NOTE]
+> **Get started:**
+>
+> * For pre-built Agent Skills: See the [quickstart tutorial](quickstart.md) to start using PowerPoint, Excel, Word, and PDF Skills in the API
+> * For custom Skills: See the [Agent Skills Cookbook](../../../cookbook/skills/introduction.md) to learn how to create your own Skills
+
+## How Skills work
+
+Skills use Claude’s VM environment to provide capabilities beyond what’s possible with prompts alone. Claude operates in a virtual machine with filesystem access, allowing Skills to exist as directories containing instructions, executable code, and reference materials, organized like an onboarding guide you’d create for a new team member.
+
+This filesystem-based architecture allows **progressive disclosure:** Claude loads information in stages as needed, rather than consuming context upfront.
+
+Skills can contain three types of content, each loaded at a different time:
+
+### Level 1: Metadata (always loaded)
+
+The Skill’s YAML frontmatter provides discovery information:
+
+```yaml
+---
+name: pdf-processing
+description: Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+---
+```
+
+Claude loads this metadata at startup and includes it in the system prompt. The `description` is what Claude matches your request against when determining whether to trigger the Skill, so it must say both what the Skill does and when to use it. This lightweight approach means you can install many Skills without context penalty: until a Skill is triggered, only its name and description occupy context.
+
+### Level 2: Instructions (loaded when triggered)
+
+The main body of `SKILL.md` contains procedural knowledge: workflows, best practices, and guidance:
+
+````markdown
+# PDF Processing
+
+## Quick start
+
+Use pdfplumber to extract text from PDFs:
+
+```python
+import pdfplumber
+
+with pdfplumber.open("document.pdf") as pdf:
+    text = pdf.pages[0].extract_text()
+```
+
+For advanced form filling, see [FORMS.md](FORMS.md).
+````
+
+When you request something that matches a Skill’s description, Claude reads `SKILL.md` from the filesystem using bash. Only then does this content enter the context window.
+
+### Level 3: Resources and code (loaded as needed)
+
+Skills can bundle additional materials:
+
+* `pdf-processing/`
+
+  * `SKILL.md` (main instructions)
+  * `FORMS.md` (form-filling guide)
+  * `REFERENCE.md` (detailed API reference)
+  * `scripts/`
+    * `fill_form.py` (utility script)
+
+**Instructions:** Additional Markdown files (`FORMS.md`, `REFERENCE.md`) containing specialized guidance and workflows
+
+**Code:** Executable scripts (`fill_form.py`, `validate.py`) that Claude runs using bash, providing deterministic operations without loading their code into context
+
+**Resources:** Reference materials such as database schemas, API documentation, templates, or examples
+
+Claude accesses these files only when referenced. The filesystem model means each content type has different strengths: instructions for flexible guidance, code for reliability, resources for factual lookup.
+
+| Level | When loaded | Token cost | Content |
+| --- | --- | --- | --- |
+| **Level 1: Metadata** | Always (at startup) | \~100 tokens per Skill | `name` and `description` from YAML frontmatter |
+| **Level 2: Instructions** | When Skill is triggered | Under 5k tokens | `SKILL.md` body with instructions and guidance |
+| **Level 3+: Resources** | As needed | None until accessed | Bundled files. Reference files load into context when read. Scripts run through bash, and only their output enters context. |
+
+Progressive disclosure ensures only relevant content occupies the context window at any given time.
+
+### The Skills architecture
+
+Skills run in a code execution environment where Claude has filesystem access, bash commands, and code execution capabilities. Skills exist as directories on a virtual machine, and Claude interacts with them using the same bash commands you’d use to navigate files on your computer.
+
+*[Image: Agent Skills architecture, showing how Skills integrate with the agent's configuration and virtual machine]*
+
+* Agent + Skills + Computer
+* Agent configuration
+  * Core system prompt
+  * Equipped Skills
+    * bigquery
+    * docx
+    * nda-review
+    * pdf
+    * pptx
+    * and more
+    * xlsx
+  * Equipped MCP servers
+    * MCP server 1
+    * MCP server 2
+    * MCP server 3
+  * The equipped MCP servers connect to the remote MCP servers
+* Remote MCP servers (elsewhere on the internet)
+  * MCP server 1
+  * MCP server 2
+  * MCP server 3
+* use computer
+* From Agent configuration to Agent virtual machine
+* Agent virtual machine
+  * Bash
+  * Python
+  * Nodejs
+  * Contents of Skill directories live in the agent computer’s file system
+    * Describes the Skill directories that follow
+    * File system
+      * skills/bigquery/
+        * Contents of skills/bigquery/
+          * SKILL.md
+          * datasources.md
+          * rules.md
+      * skills/docx/
+        * Contents of skills/docx/
+          * SKILL.md
+          * ooxml/
+            * Contents of skills/docx/ooxml/
+              * spec.md
+              * editing.md
+      * skills/nda-review/
+        * Contents of skills/nda-review/
+          * SKILL.md
+      * skills/pdf/
+        * Contents of skills/pdf/
+          * SKILL.md
+          * forms.md
+          * reference.md
+          * extract_fields.py
+      * and more
+
+**How Claude accesses Skill content:**
+
+When a Skill is triggered, Claude uses bash to read `SKILL.md` from the filesystem, bringing its instructions into the context window. If those instructions reference other files (such as `FORMS.md` or a database schema), Claude reads those files too using additional bash commands. When instructions mention executable scripts, Claude runs them through bash and receives only the output (the script code itself never enters context).
+
+**What this architecture makes possible:**
+
+* **On-demand file access:** Claude reads only the files each task needs. A Skill can include dozens of reference files, but if your task only needs the sales schema, that’s the one file Claude loads. The rest stay on the filesystem and cost zero tokens.
+* **Efficient script execution:** When Claude runs `validate_form.py`, the script’s code never loads into the context window. Only its output (such as “Validation passed” or a specific error message) consumes tokens, which makes scripts far more efficient than having Claude generate equivalent code during the task.
+* **No practical limit on bundled content:** Files don’t consume context until accessed, so Skills can include comprehensive API documentation, large datasets, or extensive examples. There’s no context penalty for bundled content that isn’t used.
+
+### Example: Loading a PDF processing Skill
+
+Here’s how Claude loads and uses the custom `pdf-processing` Skill from the earlier examples (not the pre-built `pdf` Skill):
+
+1. **Startup:** System prompt includes: `pdf-processing - Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.`
+2. **User request:** “Extract the text from this PDF and summarize it.”
+3. **Claude calls:** `bash: cat pdf-processing/SKILL.md` → Instructions loaded into context.
+4. **Claude determines:** Form filling is not needed, so Claude doesn’t read `FORMS.md`.
+5. **Claude completes the task:** Uses the instructions from `SKILL.md`.
+
+*[Image: Skills loading into the context window: the progressive loading of Skill metadata and content]*
+
+* Skills and the context window
+* Context window, from top to bottom
+  * System prompt
+    * \<...contents of the agent’s core system prompt...>
+    * Short snippets from each Skill appended to the system prompt
+      * Describes the Skill snippets that follow
+      * Skills
+        * bigquery
+        * docx
+        * nda-review
+        * pdf
+        * pptx
+        * and more
+        * xlsx
+  * Conversation, in order
+    * Initial message from user
+      * Describes the message that follows
+      * User: Fill out this PDF based on what you know about me
+      * Attached: /mnt/uploads/order_form.pdf
+    * Claude decides to “trigger” the PDF Skill by reading it
+      * Describes the message that follows
+      * Claude: Certainly! I’ll use the PDF Skill to help
+      * Tool use: Bash (”cat /mnt/skills/pdf/SKILL.md”)
+    * Tool result: \{stdout: “...contents of the SKILL.md file...”}
+    * Claude decides to follow the reference from the SKILL.md to the forms.md file
+      * Describes the tool use that follows
+      * Tool use: Bash (”cat /mnt/skills/pdf/forms.md”)
+    * Tool result: \{stdout: “...contents of the forms.md file...”}
+
+## Where Skills work
+
+Skills are available across Claude’s agent products. For Claude Managed Agents, see its [Skills](../../managed-agents/skills.md) page.
+
+This page’s Claude API details also apply on the cloud platforms that offer Skills. For the exceptions, see [Sharing scope](#sharing-scope) and your platform’s entry in [Availability](#availability).
+
+### Claude API
+
+The Claude API supports both pre-built Agent Skills and custom Skills. Both work identically: list each Skill’s `type` and `skill_id` in `container.skills`.
+
+**Prerequisites:** Using Skills through the API requires the [code execution tool](../tool-use/code-execution-tool.md), whose container Skills run in.
+
+Use pre-built Agent Skills by referencing their `skill_id` (`pptx`, `xlsx`, `docx`, or `pdf`), or create and upload your own through the Skills API (`/v1/skills` endpoints). For how custom Skills are shared, see [Sharing scope](#sharing-scope).
+
+Skills on the API run in a sandboxed container with no network access and no runtime package installation. See [Limitations and constraints](#limitations-and-constraints) for details.
+
+To learn more, see [Using Agent Skills with the API](../../build-with-claude/skills-guide.md).
+
+### Claude Code
+
+[Claude Code](../../../claude-code/overview.md) supports custom Skills. The pre-built document Skills (PowerPoint, Excel, Word, PDF) are not available in Claude Code, though the open-source [Claude API skill](claude-api-skill.md) comes bundled with it. See the full list of [built-in commands and Skills](../../../claude-code/commands.md) that ship with Claude Code.
+
+**Custom Skills:** Create Skills as directories with `SKILL.md` files. Claude discovers and uses them automatically.
+
+Custom Skills in Claude Code are filesystem-based and don’t require API uploads: place them in `~/.claude/skills/` (personal) or `.claude/skills/` (project).
+
+To learn more, see [Use Skills in Claude Code](../../../claude-code/skills.md).
+
+### claude.ai
+
+[claude.ai](https://claude.ai) supports both pre-built Agent Skills and custom Skills.
+
+**Pre-built Agent Skills:** These Skills are active when you create documents. Claude uses them with no setup required.
+
+**Custom Skills:** Upload your own Skills as zip files. Available on Pro, Max, Ultra, Team, and Enterprise plans with [code execution enabled](../../../help/features/create-and-edit-files-with-claude.md).
+
+To learn more about using Skills in claude.ai, see the following resources in the Claude Help Center:
+
+* [What are Skills?](../../../help/features/what-are-skills.md)
+* [Using Skills in Claude](../../../help/features/use-skills-in-claude.md)
+* [How to create custom Skills](../../../help/features/create-custom-skills.md)
+* [Teach Claude your way of working using Skills](../../../academy/tutorials/teach-claude-your-way-of-working.md)
+
+## Skill structure
+
+Every Skill requires a `SKILL.md` file with YAML frontmatter:
+
+```markdown
+---
+name: your-skill-name
+description: Brief description of what this Skill does and when to use it
+---
+
+# Your Skill Name
+
+## Instructions
+[Clear, step-by-step guidance for Claude to follow]
+
+## Examples
+[Concrete examples of using this Skill]
+```
+
+**Required fields:** `name` and `description`
+
+**Field requirements:**
+
+`name`:
+
+* Maximum 64 characters
+* Must contain only lowercase letters, numbers, and hyphens
+* Cannot contain XML tags
+* Cannot contain reserved words: `anthropic`, `claude`
+
+`description`:
+
+* Must be non-empty
+* Maximum 1,024 characters
+* Cannot contain XML tags
+
+The `description` must include both what the Skill does and when Claude should use it. For complete authoring guidance, see [Skill authoring best practices](best-practices.md).
+
+## Security considerations
+
+Use Skills only from trusted sources: those you created yourself or obtained from Anthropic. Skills give Claude new capabilities through instructions and code, which also means a malicious Skill can direct Claude to call tools or run code in ways that don’t match the Skill’s stated purpose.
+
+> [!WARNING]
+> If you must use a Skill from an untrusted or unknown source, exercise extreme caution and thoroughly audit it before use. Depending on what access Claude has when running the Skill, malicious Skills could lead to data exfiltration, unauthorized system access, or other security risks.
+
+**Key security considerations:**
+
+* **Audit thoroughly:** Review all files bundled in the Skill: `SKILL.md`, scripts, images, and other resources. Look for unusual patterns such as unexpected network calls, file access patterns, or operations that don’t match the Skill’s stated purpose.
+* **External sources are risky:** Skills that fetch data from external URLs pose particular risk, as fetched content might contain malicious instructions. Even trustworthy Skills can be compromised if their external dependencies change over time.
+* **Tool misuse:** Malicious Skills can call tools (file operations, bash commands, code execution) in harmful ways.
+* **Data exposure:** Skills with access to sensitive data could be designed to leak information to external systems.
+* **Treat like installing software:** Be especially careful when integrating Skills into production systems with access to sensitive data or critical operations.
+
+For organization-scale governance, vetting, and deployment guidance, see [Skills for enterprise](enterprise.md). Claude Enterprise organizations can also turn on [Skill content scanning](enterprise.md#skill-content-scanning) for custom Skills uploaded in claude.ai and Claude Cowork. Scanning doesn’t cover Skills uploaded through the Skills API or the Claude Console.
+
+## Available Skills
+
+### Pre-built Agent Skills
+
+The following pre-built Agent Skills are available for immediate use:
+
+* **PowerPoint (pptx):** Create presentations, edit slides, analyze presentation content
+* **Excel (xlsx):** Create spreadsheets, analyze data, generate reports with charts
+* **Word (docx):** Create documents, edit content, format text
+* **PDF (pdf):** Generate formatted PDF documents and reports
+
+To start using them, see [Get started with Agent Skills in the API](quickstart.md).
+
+### Open-source Skills
+
+Anthropic also publishes open-source Skills in the [skills repository](https://github.com/anthropics/skills):
+
+* **[Claude API skill](claude-api-skill.md):** Provides Claude with up-to-date API reference material, SDK documentation, and best practices for eight programming languages. Bundled with Claude Code and also available for installation from the skills repository.
+
+### Custom Skills examples
+
+For complete examples of custom Skills, see the [Agent Skills Cookbook](../../../cookbook/skills/introduction.md).
+
+## Data retention
+
+Agent Skills is not covered by ZDR arrangements. Skill definitions and execution data are retained according to Anthropic’s standard data retention policy.
+
+For audit logging of Skills API operations, see [Audit logging](../../build-with-claude/skills-guide.md#audit-logging) in Using Agent Skills with the API.
+
+## Limitations and constraints
+
+Check these limits before you build or share a Skill. On a cloud platform, also check your platform’s entry in [Availability](#availability) for any hosting or endpoint limits.
+
+### Cross-surface availability
+
+**Custom Skills do not sync across surfaces**. Skills uploaded to one surface are not automatically available on others:
+
+* Skills uploaded to claude.ai must be separately uploaded to the API.
+* Skills uploaded through the API are not available on claude.ai.
+* Claude Code Skills are filesystem-based and separate from both claude.ai and the API.
+
+Manage and upload Skills separately for each surface where you want to use them.
+
+### Sharing scope
+
+Skills have different sharing models depending on where you use them:
+
+* **Claude API:** Workspace-wide. All workspace members can access uploaded Skills.
+* **Claude Code:** Personal (`~/.claude/skills/`) or project-based (`.claude/skills/`). Can also be shared through Claude Code plugins.
+* **[Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/google-cloud/anthropic-managed.md):** Each Skill belongs to one workspace. An IAM role applies to every workspace in the Google Cloud project, so workspaces don’t separate who can read, use, or manage Skills. For separate access, use separate projects, as [Workspaces](../../build-with-claude/google-cloud/anthropic-managed.md#workspaces) in Claude Models on Google Cloud (Anthropic managed) describes.
+
+### Runtime environment constraints
+
+The exact runtime environment available to your Skill depends on the product surface where you use it.
+
+* **claude.ai:**
+  * **Varying network access:** Depending on user/admin settings, Skills might have full, partial, or no network access. For more details, see the [Create and edit files with Claude](../../../help/features/create-and-edit-files-with-claude.md#security-and-network-access) support article.
+
+* **Claude API:**
+
+  * **No network access:** Skills cannot make external API calls or access the internet.
+  * **No runtime package installation:** Only pre-installed packages are available. You cannot install new packages during execution.
+  * **Pre-configured dependencies only:** Check the [Code execution tool](../tool-use/code-execution-tool.md) documentation for the list of available packages.
+
+* **Claude Code:**
+
+  * **Full network access:** Skills have the same network access as any other program on the user’s computer.
+  * **Global package installation discouraged:** Skills should only install packages locally to avoid interfering with the user’s computer.
+
+Plan your Skills to work within these constraints.
+
+## Next steps
+
+- [Get started with Agent Skills in the API](quickstart.md): Learn how to use Agent Skills to create documents with the Claude API in under 10 minutes.
+- [Using Agent Skills with the API](../../build-with-claude/skills-guide.md): Learn how to use Agent Skills to extend Claude’s capabilities through the API.
+- [Use Skills in Claude Code](../../../claude-code/skills.md): Create and manage custom Skills in Claude Code.
+- [Skill authoring best practices](best-practices.md): Learn how to write effective Skills that Claude can discover and use successfully.
+
+## Availability
+
+Agent Skills are available on every model.
+
+### API support
+
+* **[Messages API](../../build-with-claude/working-with-messages.md)**: List each Skill’s `type` and `skill_id` in `container.skills`, and include the code execution tool, whose container the Skills run in.
+* **[Managed Agents](../../managed-agents/overview.md)**: Attach skills in the agent’s `skills` array, or load them from a GitHub repository mounted on the session.
+
+#### Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/google-cloud/anthropic-managed.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | [All models](../../models/overview.md) |
+| [Managed Agents](../../managed-agents/overview.md) | Available | All models |
+
+#### [Microsoft Foundry (hosted on Anthropic)](../../build-with-claude/claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available<sup>1</sup> | All models |
+
+1. Hosted on Anthropic deployments only; the skill version download endpoint (`GET /v1/skills/{skill_id}/versions/{version}/content`) is not supported on Foundry.
+
+### Data handling
+
+[Data handling overview](../../manage-claude/api-and-data-retention.md#feature-eligibility)
+
+| Item | Zero data retention | HIPAA |
+| --- | --- | --- |
+| Status | Not eligible | Not eligible |
+| Details | Skill data retained according to standard policy. [Learn more](#data-retention) | — |
+
+Applicable endpoints:
+
+* `/v1/skills`
+* `/v1/messages` with `skills`

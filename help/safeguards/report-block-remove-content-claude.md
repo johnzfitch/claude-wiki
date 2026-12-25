@@ -1,0 +1,43 @@
+---
+title: "Report, block, and remove content from Claude"
+source_url: https://support.claude.com/en/articles/7996906-report-block-and-remove-content-from-claude
+description: "Anthropic supports a variety of ways to allow people to control their content and personal information."
+updated: 2026-12-09
+---
+
+# Report, block, and remove content from Claude
+
+Anthropic supports a variety of ways to allow people to control their content and personal information. As a site owner, you can control what shows up in Claude outputs that use web search. As a user or member of the public, you can report problematic content that another user shares publicly or that you receive in a Claude output. For each type of concern, follow the reporting instructions below.
+
+Please note, we reserve the right to suspend users who frequently provide manifestly illegal content and suspend the processing of notices for users who frequently submit notices which are manifestly unfounded. We will provide a warning before suspension.
+
+## How to report safety issues
+
+We welcome reports concerning safety issues so that we can enhance the safety and harmlessness of our models. We would also like to hear from you if you identify our safety mechanisms causing any user experience issues. Please report such issues to [usersafety@anthropic.com](mailto:usersafety@anthropic.com) with enough detail for us to replicate the issue.
+
+## How to block or remove content
+
+### Block or remove websites from Claude web search
+
+|  |  |
+| --- | --- |
+| Remove content from your site | Applicable: all content types<br>Removing content from your site is the best way to ensure that it won't appear in Claude outputs when Claude searches the web. |
+| Password-protect your files | Applicable: all content types<br>If you have confidential or private content on your site, you need to password protect it to ensure only authorized users can access it. This will also prevent that content from appearing in Claude outputs that rely on web search, or if it already appears, it will eventually remove that content from our search results. |
+| `noindex` tag | Applicable: all content types<br>The `noindex` robots meta tag is a rule that tells our partners not to index your content so that they don’t send it to us in response to your web search query. Your content can still be linked to and visited through other web pages, or directly visited by users with a link, but the content will not appear in Claude outputs that use web search. |
+| Disallow crawling with robots.txt | Applicable: images and video<br>Our search partners only index images and videos that their bots are allowed to crawl. To prevent them from accessing your media files, use robots.txt rules to block the files. |
+| Disallow Anthropic’s Bots | Applicable: all content types<br>Follow the instructions **[here](../privacy-center/web-crawling-and-how-to-block-it.md)**. |
+| Block access to a URL already appearing in Claude outputs | Applicable: all content types<br>If you are based in the United Kingdom and would like to make a complaint about a restriction regarding a URL or domain, taken as a result of our compliance with duties relating to illegal or harmful content, you can appeal our decision using our Content Reporting Form **[here](https://claude.com/form/anthropic-content-reporting)**. |
+
+### Block or remove content from shared Claude content
+
+|  |  |
+| --- | --- |
+| Report content in-product | Applicable: all content within a shared Claude conversation<br>Use the “report” button on the shared content. |
+| Report content on Explore | Applicable: artifacts on Explore<br>On Everyone, select the artifact, then "Report" in the preview. In Your org or on a profile, open the artifact's three-dot menu, then select "Report." To report an artifact for copyright infringement, use our **[Content Reporting Form](https://claude.com/form/anthropic-content-reporting)**. |
+| Report content through our standalone reporting form | Applicable: all content within a shared Claude conversation<br>Please report it through **[this form](https://claude.com/form/anthropic-content-reporting)**. |
+
+### Block or remove content from Claude outputs or shared Claude content
+
+|  |  |
+| --- | --- |
+| Report content | Applicable: all content types<br>If you believe content violates Anthropic’s usage policies or local laws and should be removed or restricted, you can report it through **[this form](https://claude.com/form/anthropic-content-reporting)**.<br>For copyright disputes, please follow the instructions **[here](../privacy-legal/think-user-infringing-copyright-report.md)**. For trademark or impersonation concerns about a Claude username or profile, use our **[Content Reporting Form](https://claude.com/form/anthropic-content-reporting)**. |

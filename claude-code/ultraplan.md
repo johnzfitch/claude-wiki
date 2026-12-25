@@ -1,0 +1,18 @@
+---
+title: "Ultraplan is no longer available"
+source_url: https://code.claude.com/docs/en/ultraplan
+description: "Replace the removed Ultraplan research preview with plan mode for local planning, or a cloud session to plan and review in your browser."
+---
+
+# Ultraplan is no longer available
+
+Anthropic has removed the Ultraplan research preview. Research previews are experimental and may change or be removed based on feedback. The removal covers:
+
+* The `/ultraplan` command
+* The `ultraplan` keyword trigger
+* The **No, refine with Ultraplan on Claude Code on the web** option in the plan approval dialog
+
+For planning workflows, use:
+
+* [Plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode): in your local session, have Claude research your codebase and present a plan for your approval before it makes any changes
+* [Use Claude Code in the cloud](claude-code-on-the-web.md): run Claude Code sessions in the cloud and review changes in your browser

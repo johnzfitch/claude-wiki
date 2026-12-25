@@ -1,0 +1,78 @@
+---
+title: "Get Workspace Member"
+source_url: https://platform.claude.com/docs/en/api/organization/workspaces/members/retrieve
+description: "GET /v1/organizations/workspaces/{workspace_id}/members/{user_id}"
+updated: 2026-12-11
+---
+
+# Get Workspace Member
+
+**GET** `/v1/organizations/workspaces/{workspace_id}/members/{user_id}`
+
+Get Workspace Member
+
+## Path parameters
+
+- `workspace_id: string`
+
+  ID of the Workspace.
+
+- `user_id: string`
+
+  ID of the User.
+
+## Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](../../../versioning.md).
+
+## Returns
+
+- `WorkspaceMember object`
+  - `type: "workspace_member"`
+
+    Object type.
+
+    For Workspace Members, this is always `"workspace_member"`.
+
+    default: workspace_member
+
+  - `user_id: string`
+
+    ID of the User.
+
+  - `workspace_id: string`
+
+    ID of the Workspace.
+
+  - `workspace_role: WorkspaceRole`
+
+    Role of the Workspace Member.
+
+    - `"workspace_admin"`
+    - `"workspace_billing"`
+    - `"workspace_developer"`
+    - `"workspace_restricted_developer"`
+    - `"workspace_user"`
+
+## Example
+
+```bash
+curl https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members/$USER_ID \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+### Response (200)
+
+```json
+{
+  "type": "workspace_member",
+  "user_id": "user_01WxYzAbCdEfGhJkMnPqRsTu",
+  "workspace_id": "wrkspc_01AbCdEfGhJkLmNpQrStUvWx",
+  "workspace_role": "workspace_admin"
+}
+```

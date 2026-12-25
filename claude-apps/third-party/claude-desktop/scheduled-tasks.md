@@ -1,0 +1,78 @@
+---
+title: "Scheduled tasks in Claude Desktop on 3P"
+source_url: https://claude.com/docs/third-party/claude-desktop/scheduled-tasks
+description: "What scheduled tasks in Claude Desktop on 3P need in order to run, what users are told when a run is late or fails, and the keys that control them"
+updated: 2026-12-23
+---
+
+# Scheduled tasks in Claude Desktop on 3P
+
+A scheduled task is a prompt that a user saves with a schedule, such as every weekday at 8:00 AM, on the **Scheduled** page in the Claude tab or the Code tab. Claude Desktop on third-party (3P) runs the prompt in a new session at each scheduled time, even when the user is away. A recurring task starts up to ten minutes after its scheduled time, unless the user turns on **Run at the exact time** for the task on the Claude tab's **Scheduled** page.
+
+Scheduled tasks run locally, in Claude Desktop on the user's device, which must be awake with the app open. The exception is a deployment that runs every session on a server and none on the device: that server keeps and runs the tasks, and this page doesn't describe them.
+
+## What a scheduled task needs to run
+
+A run needs each of the following:
+
+* **The device is awake and Claude Desktop is open**: a task that misses its scheduled time runs once after the device wakes or the app opens. If the task missed several scheduled times, it runs for the latest one only, and the task's **History** shows the earlier ones as one **Skipped** entry. A recurring task doesn't run for a missed time that is more than seven days old, and that time isn't listed.
+* **The device can reach your inference provider**: while the device has no network connection, the run waits. If your provider or gateway doesn't answer, or returns a server error such as 500, 503, or 529, before Claude starts to respond, Claude Desktop starts the run again up to eight times over three to four hours, stopping at the task's next scheduled time. The user is notified of the first failure and of the final outcome. Claude Desktop doesn't retry a 401, 403, or 429 response, or a failure after Claude starts to respond.
+* **The user is signed in**: where users sign in to your gateway, inference provider, or bootstrap server, runs wait while the sign-in has expired. Claude Desktop notifies the user to sign in again, and the runs start after that.
+* **The task's connectors are signed in**: otherwise the run continues without the connector, and its notification reads **Reconnect** or **Couldn’t use**, followed by the connector's name
+* **Each step that asks for approval gets an answer**: otherwise the run waits at the prompt, and the user is notified. In the Claude tab, Claude Desktop declines a prompt that goes unanswered for two hours, and then declines every later prompt in that run at once. The run goes on without those steps and reports **Scheduled task skipped a step**. Until then, the prompt delays the task's next scheduled run. In Code, Claude Desktop denies a prompt that goes unanswered for about 48 minutes, and the run stops.
+
+### Runs that a quit or an update interrupts
+
+In Claude Desktop 19.39161.0 or later, a run that a quit or an update interrupted in the last 24 hours can continue when the app next starts, even with nobody at the device. Tasks that a user starts in the Claude tab, and local Code sessions, can continue in the same way. To keep a run, task, or session from continuing, the user clicks **Stop** in it before quitting.
+
+### Keep the device awake and the app open
+
+The user goes to **Settings > Desktop app** and turns on two toggles:
+
+* **Keep computer awake**: while Claude Desktop is open, the device doesn't go to sleep when idle. Closing a laptop's lid still puts it to sleep.
+* **Run on startup**: Claude Desktop opens when the user logs in to the device
+
+## Approvals that last across runs
+
+Each run is a new session, so an approval for that run alone ends with it. The built-in browser has [separate rules for sites on your private network](browser.md#flagged-sites-and-private-networks). For a task to finish unattended, the user answers each prompt once with the option that lasts:
+
+* **Connector tools**: the user chooses **Allow for all scheduled runs** in the Claude tab or **Always allow** in the Code tab, or **Allow for 7 days**, for example, under your [time limit](configuration.md#tool-approvals-on-scheduled-tasks).
+  * A tool that your [`toolPolicy`](configuration.md#tool-permissions-for-managed-mcp-servers) sets to `"ask"` has no such option, so each run in which Claude calls the tool waits for the user.
+  * By default, a [built-in connector's write tools](built-in-connectors.md#how-built-in-servers-behave) also make the run wait, except in a task in the Claude tab that runs in **Auto**. In **Auto**, the safety classifier decides on most of these calls without asking the user. To keep the prompt, [set the tool to `"ask"`](built-in-connectors.md#write-tools-in-auto-mode).
+* **Built-in tools**: a lasting approval can also cover a shell command, a file path, or a website. It has no time limit.
+* **File deletion in the Claude tab**: the prompt that asks before Claude deletes files in a folder offers **Allow for 30 days**, or for the number of days in your time limit. The approval covers that folder and its subfolders until the date shown. It's offered only for a folder chosen on the task itself, and not when the task's permission mode is [**Auto**](configuration.md#automodeenabled).
+
+The task's page lists these approvals under **Always allowed**, where the user can remove them. An **Allow for all tasks** approval for a [plugin's own server](plugin-mcp-servers.md#approvals-that-users-keep-for-a-plugin-server) can also answer a run. The plugin's page lists it, not the task's page.
+
+In Claude Desktop 19.56994.0 or later, a scheduled task also needs an [approval to exchange files with a managed MCP server](managed-mcp-servers.md#let-a-scheduled-task-exchange-files). The task's page doesn't list that approval.
+
+In Claude Desktop 19.28495.1 or later, an unattended run of a recurring task in the Code tab can pause its own task without asking, in every permission mode. Claude Desktop notifies the user, and the task's page shows **Paused** with **By Claude**. A deny or ask rule for `mcp__scheduled-tasks__update_scheduled_task` still applies.
+
+### Permission mode of a scheduled task in the Claude tab
+
+In Claude Desktop 19.56994.0 or later, the mode in which a new scheduled task in the Claude tab starts depends on [`autoModeEnabled`](configuration.md#automodeenabled):
+
+* **`true`**: the task starts in **Auto**, whether Claude creates the task or the user creates it on the **Scheduled** page. A task that Claude creates in a [project chat's thread](data-storage.md#project-chats) starts in **Manual**.
+* **`false` or unset**: the task starts in **Manual**
+
+Before that release, every new scheduled task in the Claude tab starts in **Manual**. An update doesn't change the mode of a task that already exists. A new task doesn't take the mode that the user last picked for a session.
+
+Where `autoModeEnabled` is `true`, the user can choose **Auto** or **Manual** under **Permissions** when creating or editing the task. **Auto** needs a [model that supports it](../../../claude-code/permission-modes.md#eliminate-permission-prompts-with-auto-mode).
+
+## Where users see what ran
+
+Users can see how each task's latest run went without opening the run:
+
+* **Sidebar**: each scheduled task in the Claude tab that is turned on has its own row, marked when its latest run failed, is waiting for the user, is unread, or is running
+* **Scheduled pages in the Claude and Code tabs, and each task's page**: the status of the latest run, such as **Last run failed, will try again**, **Needs input**, **Waiting for you to sign in**, or **Didn’t run**. Code's **Scheduled** page leaves out a one-time task that has finished, until the user opens the page's sort menu and selects **Include completed**
+* **Notifications**: unless the user has turned them off, Claude Desktop sends a desktop notification when a run finishes, fails, waits for the user, or can't start
+
+For a support request, the [diagnostic report](installation-troubleshooting.md#generate-a-diagnostic-report) has a **Scheduled tasks** section.
+
+## Configuration keys for scheduled tasks
+
+These keys control scheduled tasks for your organization:
+
+* [`scheduledTasksEnabled`](configuration.md#scheduledtasksenabled): turns scheduled tasks on or off in the Claude and Code tabs
+* [`keepAwakeEnabled`](configuration.md#keepawakeenabled): allows keep-awake, or blocks it and hides its toggles
+* [`mcpScheduledTaskApprovalLifetimeDays`](configuration.md#mcpscheduledtaskapprovallifetimedays): sets how many days a task's approvals of connector tools and file deletion last. For its values and the approvals that it doesn't cover, see [Tool approvals on scheduled tasks](configuration.md#tool-approvals-on-scheduled-tasks).

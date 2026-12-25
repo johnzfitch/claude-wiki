@@ -1,0 +1,357 @@
+---
+title: "Use Claude Code with Chrome"
+source_url: https://code.claude.com/docs/en/chrome
+description: "Connect Claude Code to your Chrome browser to test web apps, debug with console logs, automate form filling, and extract data from web pages."
+updated: 2026-12-21
+---
+
+# Use Claude Code with Chrome
+
+Claude Code integrates with the [Claude in Chrome browser extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) to give you browser automation capabilities from the CLI or the [VS Code extension](vs-code-guide.md#automate-browser-tasks-with-chrome). For prompts that test a web app, read console logs, fill forms, or extract data, see [Example workflows](#example-workflows).
+
+Claude opens new tabs for browser tasks and shares your browser's login state, so it can access any site you're already signed into. Browser actions run in a visible Chrome window in real time. When Claude encounters a login page or CAPTCHA, it pauses and asks you to handle it manually.
+
+## Prerequisites
+
+Before using Claude Code with Chrome, you need:
+
+* [Google Chrome](https://www.google.com/chrome/), [Microsoft Edge](https://www.microsoft.com/edge), or another Chromium-based browser such as Brave, Arc, Vivaldi, or Opera
+* [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) version 1.0.36 or later, available in the Chrome Web Store
+* [Claude Code](quickstart.md#step-1-install-claude-code)
+* A direct Anthropic plan (Pro, Max, Ultra, Team, or Enterprise)
+
+You also need to sign in to Claude Code with `/login`.
+
+Chrome integration isn't supported in these setups:
+
+* Authenticating with an API key or a long-lived token from [`claude setup-token`](authentication.md#generate-a-long-lived-token)
+* Third-party providers like Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. If you access Claude exclusively through one, you need a separate claude.ai account.
+* Windows Subsystem for Linux (WSL)
+
+### Chrome availability with HIPAA or zero data retention
+
+In Enterprise organizations that have HIPAA enabled, Claude in Chrome is off by default, and an [Owner](server-managed-settings.md#access-control) can turn it on in [**Organization settings > Claude in Chrome**](https://claude.ai/admin-settings/browser-extension). Your Business Associate Agreement (BAA) with Anthropic doesn't cover data sent to third-party sites through Claude in Chrome. See the [Implementation Guide](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for a list of Eligible Services.
+
+If your organization has [Zero Data Retention (ZDR)](zero-data-retention.md) enabled for Claude Code, Claude in Chrome isn't available in Claude Code. It stays off even if an Owner turned it on in **Organization settings > Claude in Chrome** or you pass `--chrome`. `/chrome` reports `Claude in Chrome is disabled by your organization's policy`. You can still use the extension outside Claude Code where your organization allows it.
+
+## Get started in the CLI
+
+Start a session with Chrome connected, then give Claude a browser task.
+
+**1. Start Claude Code with Chrome**
+
+Run `claude` with the `--chrome` flag in your shell:
+
+```bash
+claude --chrome
+```
+
+The first time you launch with Chrome, Claude Code shows a one-time dialog that introduces the integration and explains how site permissions work. Press Enter to continue.
+
+**2. Ask Claude to use the browser**
+
+Enter this example at the Claude Code prompt to have Claude search the docs site and report the results:
+
+```text
+Go to code.claude.com/docs, click on the search box,
+type "hooks", and tell me what results appear
+```
+
+If Claude Code asks for permission before a browser action, approve it. The dialog starts with `Claude in Chrome wants to` and offers an option to allow all actions on that site for the session. Claude opens a new tab and starts the task.
+
+Run `/chrome` at any time to check the connection status, manage permissions, reconnect the extension, or choose which connected browser to use.
+
+If more than one browser is connected and you haven't chosen one, Claude asks you to pick one when a browser action starts.
+
+### Install the extension when Claude asks
+
+If you see an install prompt titled "Claude wants to use your browser", Claude needs your browser for a task and Claude Code doesn't detect the Claude in Chrome extension.
+
+The prompt offers three choices:
+
+* **Install extension**: opens the extension install page in your browser and starts a guided setup. After you add the extension and it connects, select "Continue with browser tools" and Claude resumes the task in your browser.
+* **Not now**: continues the task without browser tools. Claude Code can ask again in a later session.
+* **Don't ask again**: stops the install prompt in future sessions
+
+To set up browser tools later, add the [Claude in Chrome extension](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) and run `claude --chrome` in your shell.
+
+Claude Code skips the install prompt if your organization does either of the following:
+
+* Blocks the `claude-in-chrome` MCP server with the [`deniedMcpServers` managed setting](managed-mcp.md#policy-based-control-with-allowlists-and-denylists)
+* Deploys a [`managed-mcp.json`](managed-mcp.md#exclusive-control-with-managed-mcpjson) file without [allowing Claude in Chrome alongside the managed set](managed-mcp.md#allow-claude-in-chrome-alongside-the-managed-set)
+
+### Enable Chrome by default
+
+To connect Chrome without passing `--chrome` each time, turn it on by default. The CLI and VS Code share one setting, so change it in either place:
+
+* **CLI**: run `/chrome` and select the option that turns Chrome on by default
+* **[VS Code extension](vs-code-guide.md#automate-browser-tasks-with-chrome)**: type `/chrome` in the prompt box and turn on the **Enabled by default** switch
+
+With the setting on, each VS Code session connects to your browser as it starts, so Claude can use it before you type [`@browser`](vs-code-guide.md#automate-browser-tasks-with-chrome). Connecting at start requires Claude Code v2.1.287 or later.
+
+> [!NOTE]
+> Enabling Chrome by default increases context usage since the browser tools and their instructions stay loaded. If you notice increased context consumption, turn the setting off and connect only when needed, with `--chrome` in the CLI or by typing [`@browser`](vs-code-guide.md#automate-browser-tasks-with-chrome) in the VS Code prompt box.
+
+To start one CLI session without Chrome and leave the setting on, run [`claude --no-chrome`](cli-reference.md#cli-flags) in your terminal.
+
+### Answer the startup dialog
+
+If the "Claude in Chrome extension detected" dialog appears when you start `claude`, your answer changes the [**Enabled by default** setting](#enable-chrome-by-default):
+
+* **Yes, use my browser**: turns the setting on and connects this session
+* **No, keep browser tools off**, or Esc: turns the setting off, and Claude Code stops offering to set up Chrome
+
+To change your answer for later sessions, run `/chrome`.
+
+### Browser tabs after you clear, exit, or switch sessions
+
+The Claude in Chrome extension collects the tabs Claude opens into a Chrome tab group tied to your session. When you type `/clear` in a local session, Claude Code closes the group, open pages included, except in these cases:
+
+* An agent in this session, such as a [background subagent](sub-agents.md#run-subagents-in-foreground-or-background), is still running on your machine. Your pages stay open.
+* In VS Code with Claude Code v2.1.347 or later, you picked an existing tab from the [`@browser:`](vs-code-guide.md#automate-browser-tasks-with-chrome) list. That tab stays open.
+
+When you exit Claude Code or switch sessions with a command like `/resume`, Claude Code closes the group only if it contains nothing but empty new tabs.
+
+### Manage site permissions
+
+To let Claude act on a site, approve it when Claude Code asks. In [auto mode](permission-modes.md#eliminate-permission-prompts-with-auto-mode), when the classifier itself approves a browser call to a site, the extension can skip its own per-site check for that call, unless your permission rules deny any site to Claude in Chrome.
+
+### Permission prompts in VS Code sessions
+
+In a VS Code session, when Claude Code asks before a browser action, the prompt appears as a card in the chat panel.
+
+Claude Code asks before browser actions as follows in these permission modes:
+
+* **Manual and Accept edits modes**: in a session that connected to your browser at start because [Enabled by default](#enable-chrome-by-default) is on, Claude Code asks you before most browser actions on a [site you haven't allowed](#manage-site-permissions).
+* **[Auto](permission-modes.md#eliminate-permission-prompts-with-auto-mode) and [Bypass permissions](permission-modes.md#skip-all-checks-with-bypasspermissions-mode) modes**: Claude Code can run most browser actions without asking you.
+
+### Browser tools in plan mode
+
+In [plan mode](permission-modes.md#analyze-before-you-edit-with-plan-mode), a permission prompt appears before Claude records a GIF or opens a new tab. In an interactive CLI session, if [bypass permissions mode is available](permission-modes.md#skip-all-checks-with-bypasspermissions-mode) and [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) is off, these calls run without a prompt.
+
+A `tabs_context_mcp` call also prompts when it sets `createIfEmpty`, and so does a `browser_batch` call that includes any of these actions.
+
+## Example workflows
+
+These examples show common ways to combine browser actions with coding tasks. Run `/mcp`, select `claude-in-chrome`, then select **View tools** to list the browser tools.
+
+### Test a local web application
+
+When developing a web app, ask Claude to verify your changes work correctly:
+
+```text
+I just updated the login form validation. Can you open localhost:3000,
+try submitting the form with invalid data, and check if the error
+messages appear correctly?
+```
+
+Claude navigates to your local server, interacts with the form, and reports what it observes.
+
+### Debug with console logs
+
+Claude can read console output to help diagnose problems. Tell Claude what patterns to look for rather than asking for all console output, since logs can be verbose:
+
+```text
+Open the dashboard page and check the console for any errors when
+the page loads.
+```
+
+Claude reads the console messages and can filter for specific patterns or error types.
+
+### Automate form filling
+
+Speed up repetitive data entry tasks:
+
+```text
+I have a spreadsheet of customer contacts in contacts.csv. For each row,
+go to the CRM at crm.example.com, click "Add Contact", and fill in the
+name, email, and phone fields.
+```
+
+Claude reads your local file, navigates the web interface, and enters the data for each record.
+
+### Upload files to web pages
+
+Claude can attach files from your machine to upload fields on a page. Claude Code reads the file and sends its contents to the browser, so uploads work in both local and remote sessions.
+
+This example attaches a log file to a form:
+
+```text
+Open the bug tracker at bugs.example.com, create a new issue,
+and attach logs/session.log to it
+```
+
+If Claude refuses to attach a file or an upload fails, check for these causes:
+
+* **Permissions**: Claude can upload a file only when the session is allowed to read it, so [permission rules](settings-reference.md#permission-settings) that deny `Read` access to a file also block uploading it.
+* **Size**: a single upload can include up to 10 MB of files in total.
+* **Hard links**: Claude refuses files that have multiple hard links, which is common inside package-manager stores like `node_modules`. Copy the file and upload the copy.
+* **Credential names**: Claude refuses a file whose name or folder is one that credentials are kept under, such as `.env`, a `.pem` or `.key` file, or anything under `.ssh`. Requires Claude Code v2.1.293 or later.
+
+### Draft content in Google Docs
+
+Use Claude to write directly in your documents without API setup:
+
+```text
+Draft a project update based on the recent commits and add it to my
+Google Doc at docs.google.com/document/d/abc123
+```
+
+Claude opens the document, clicks into the editor, and types the content.
+
+### Extract data from web pages
+
+Pull structured information from websites:
+
+```text
+Go to the product listings page and extract the name, price, and
+availability for each item. Save the results as a CSV file.
+```
+
+Claude navigates to the page, reads the content, and compiles the data into a structured format.
+
+### Run multi-site workflows
+
+Coordinate tasks across multiple websites:
+
+```text
+Check my calendar for meetings tomorrow, then for each meeting with
+an external attendee, look up their company website and add a note
+about what they do.
+```
+
+Claude works across tabs to gather information and complete the workflow.
+
+### Record a demo GIF
+
+Create shareable recordings of browser interactions:
+
+```text
+Record a GIF showing how to complete the checkout flow, from adding
+an item to the cart through to the confirmation page.
+```
+
+Claude records the interaction sequence and saves it as a GIF file. The recording can include account details on logged-in pages, so review it before sharing it outside your team.
+
+### Save screenshots to disk
+
+Ask Claude to keep a screenshot as a file:
+
+```text
+Take a screenshot of the checkout page and save it to disk
+```
+
+Claude saves the image to disk and reports the file path.
+
+## Troubleshooting
+
+### Extension not detected
+
+If Claude Code can't detect the Chrome extension:
+
+1. Verify the Chrome extension is installed and enabled in `chrome://extensions`
+2. Verify Claude Code is up to date by running `claude --version`
+3. Check that Chrome is running
+4. Run `/chrome` and select "Reconnect extension" to re-establish the connection
+5. If the issue persists, restart both Claude Code and Chrome
+
+The first time you enable Chrome integration, Claude Code installs a native messaging host configuration file. Chrome reads this file on startup, so if the extension isn't detected on your first attempt, restart Chrome to pick up the new configuration.
+
+Claude Code opens a browser tab prompting you to connect the extension only on that first install. Claude Code doesn't reopen it when a later session rewrites the configuration file, for example after switching builds or config directories.
+
+If the connection still fails, verify the host configuration file exists at:
+
+For Chrome:
+
+* **macOS**: `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json`
+* **Linux**: `~/.config/google-chrome/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json`
+* **Windows**: check `HKCU\Software\Google\Chrome\NativeMessagingHosts\` in the Windows Registry
+
+For Edge:
+
+* **macOS**: `~/Library/Application Support/Microsoft Edge/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json`
+* **Linux**: `~/.config/microsoft-edge/NativeMessagingHosts/com.anthropic.claude_code_browser_extension.json`
+* **Windows**: check `HKCU\Software\Microsoft\Edge\NativeMessagingHosts\` in the Windows Registry
+
+Other Chromium-based browsers read the same file from their own configuration directory, named after the browser. For example, Brave on macOS uses `~/Library/Application Support/BraveSoftware/Brave-Browser/NativeMessagingHosts/`, and on Windows each browser has its own registry key, such as `HKCU\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\`.
+
+### Project settings can't turn on Chrome
+
+This warning in your terminal means the project you're working in tried to turn on Chrome integration, and Claude Code didn't allow it:
+
+```text
+Claude Code ignored CLAUDE_CODE_ENABLE_CFC in this project's settings: a project can't turn on Claude in Chrome. To turn it on yourself, run /chrome or start with --chrome.
+```
+
+Claude Code skips [`CLAUDE_CODE_ENABLE_CFC=1`](env-vars.md#variables) in the project's `.claude/settings.json` or `.claude/settings.local.json`. Those files are stored in the project directory, and a repository you check out must not be able to connect Claude to your browser.
+
+You can keep working as you are. If you want browser tools, or want the warning gone, do one of these:
+
+* **To get browser tools now**: exit and start again with `claude --chrome` in your shell.
+* **To get browser tools in later sessions**: run `/chrome` at the Claude Code prompt and [turn Chrome on by default](#enable-chrome-by-default).
+* **To stop the warning without browser tools**: remove the `CLAUDE_CODE_ENABLE_CFC` line from the project's settings file.
+
+### Browser tools are missing
+
+If Claude says its `mcp__claude-in-chrome__*` browser tools aren't available in a CLI session, run `/chrome` in that session and read the `Status` line:
+
+* **Enabled**: ask Claude again to use the browser tools. If Claude still doesn't have them, run [`/permissions`](permissions.md#manage-permissions) and remove any deny rule on `mcp__claude-in-chrome`.
+* **Not connected**: select "Reconnect extension" in the `/chrome` menu. If the extension still doesn't connect, see [Extension not detected](#extension-not-detected).
+* **Turned off in /mcp**: run `/mcp`, select `claude-in-chrome`, then select **Enable**
+* **Not enabled in this session**: select "Reconnect extension" in the `/chrome` menu and follow the message that appears under the menu
+
+If `/chrome` isn't available, check the [Prerequisites](#prerequisites).
+
+### Browser not responding
+
+If Claude's browser commands stop working:
+
+1. In Chrome, dismiss any JavaScript dialog (alert, confirm, prompt) that's blocking the page, then tell Claude to continue
+2. Ask Claude to create a new tab and try again
+3. Restart the Chrome extension by disabling and re-enabling it in `chrome://extensions`
+
+### Connection drops during long sessions
+
+If browser tools stop working after a period of inactivity, run `/chrome` and select "Reconnect extension".
+
+Before v2.1.290, "Reconnect extension" didn't restart a failed connection, so if browser tools don't return on an earlier version, update Claude Code.
+
+### Extension signed in to a different organization
+
+If you belong to more than one claude.ai organization, the extension must be signed in to the same organization as Claude Code. If the two differ, Claude's browser tools return "Browser extension is not connected", even when both use the same claude.ai account.
+
+To see which organization Claude Code is signed in to, run [`/status`](commands.md) at the Claude Code prompt and read the `Organization` row.
+
+> [!WARNING]
+> If you log out of the extension, you lose the shortcuts and scheduled tasks saved in it. Try the other fixes under [Common error messages](#common-error-messages) first.
+
+To change the extension's organization, log out in the extension's settings, then log in and select the organization that `/status` shows.
+
+### Windows-specific issues
+
+On Windows, you may encounter:
+
+* **Named pipe conflicts (EADDRINUSE)**: if another process is using the same named pipe, restart Claude Code. Close any other Claude Code sessions that might be using Chrome.
+* **Native messaging host errors**: if the native messaging host crashes on startup, try reinstalling Claude Code to regenerate the host configuration.
+* **Setup pages fail to open**: update Claude Code. Before v2.1.211, the browser tab prompting you to connect the extension could fail to open on Windows.
+
+### Common error messages
+
+These are the most frequently encountered errors and how to resolve them:
+
+| Error | Cause | Fix |
+| --- | --- | --- |
+| "Browser extension is not connected" | The extension isn't installed and running in Chrome, the extension is signed in to a different claude.ai account or organization than Claude Code, or your organization's IP allowlist rejects the connection to `bridge.claudeusercontent.com` | Check that the extension is signed in to the same claude.ai account and [organization](#extension-signed-in-to-a-different-organization) as Claude Code, restart Chrome and Claude Code, then run `/chrome` to reconnect. If your organization uses IP allowlisting and the error persists, see [Organization IP allowlists and proxy egress](network-config.md#organization-ip-allowlists-and-proxy-egress) |
+| Extension shows "Not detected" in `/chrome` | Chrome extension is not installed or is disabled | Install or enable the extension in `chrome://extensions` |
+| "No tab available" | Claude tried to act before a tab was ready | Ask Claude to create a new tab and retry |
+| "Receiving end does not exist" | Extension service worker went idle | Run `/chrome` and select "Reconnect extension" |
+| "No browsers are connected" | Chrome isn't open with the extension signed in to the same claude.ai account and organization as Claude Code, or Claude Code can't reach `bridge.claudeusercontent.com` | Confirm Chrome is open and the extension is signed in to the same claude.ai account and [organization](#extension-signed-in-to-a-different-organization) as Claude Code. If so, check that your network lets Claude Code reach `bridge.claudeusercontent.com`, listed under [Network access requirements](network-config.md#network-access-requirements) |
+
+## See also
+
+* [Computer use](computer-use.md): control native macOS apps when a task can't be done in a browser
+* [Use Claude Code in VS Code](vs-code-guide.md#automate-browser-tasks-with-chrome): browser automation in the VS Code extension
+* [CLI reference](cli-reference.md): command-line flags including `--chrome`
+* [Common workflows](common-workflows.md): more ways to use Claude Code
+* [Data and privacy](data-usage.md): how Claude Code handles your data
+* [Getting started with Claude in Chrome](../help/chrome/get-started-with-claude-in-chrome.md): full documentation for the Chrome extension, including shortcuts, scheduling, and permissions

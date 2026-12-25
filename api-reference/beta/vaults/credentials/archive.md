@@ -1,0 +1,244 @@
+---
+title: "Archive a Credential (Beta)"
+source_url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/archive
+description: "POST /v1/vaults/{vault_id}/credentials/{credential_id}/archive"
+updated: 2026-12-14
+---
+
+# Archive a Credential (Beta)
+
+**POST** `/v1/vaults/{vault_id}/credentials/{credential_id}/archive`
+
+Archive a Credential
+
+## Path parameters
+
+- `vault_id: string`
+
+  Identifier of the vault containing the credential.
+
+- `credential_id: string`
+
+  Unique identifier of the credential to archive.
+
+## Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](../../../versioning.md).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+  All values: [Anthropic Beta](../../../beta.md#anthropic-beta)
+
+- `"anthropic-workspace-id": optional string`
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+## Returns
+
+- `BetaManagedAgentsCredential object`
+
+  A credential stored in a vault. Sensitive fields are never returned in responses.
+
+  - `type: "vault_credential"`
+  - `id: string`
+
+    The unique ID of the credential (`vcrd_...`).
+
+  - `archived_at: string or null`
+
+    When the credential was archived. Null if not archived.
+
+    format: date-time
+
+  - `auth: BetaManagedAgentsMCPOAuthAuthResponse or BetaManagedAgentsStaticBearerAuthResponse or BetaManagedAgentsEnvironmentVariableAuthResponse`
+
+    Authentication configuration for this credential.
+
+    - `BetaManagedAgentsMCPOAuthAuthResponse object`
+
+      OAuth credential details for an MCP server.
+
+      - `type: "mcp_oauth"`
+      - `mcp_server_url: string`
+
+        URL of the MCP server this credential authenticates against.
+
+      - `expires_at: optional string or null`
+
+        When the credential's access token expires, in RFC 3339. Absent if the expiry isn't known.
+
+        format: date-time
+
+      - `refresh: optional BetaManagedAgentsMCPOAuthRefreshResponse or null`
+
+        Refresh token configuration, if the credential supports token refresh.
+
+        - `client_id: string`
+
+          The OAuth client ID used when refreshing the access token.
+
+        - `token_endpoint: string`
+
+          Token endpoint URL used to refresh the access token.
+
+        - `token_endpoint_auth: BetaManagedAgentsTokenEndpointAuthNoneResponse or BetaManagedAgentsTokenEndpointAuthBasicResponse or BetaManagedAgentsTokenEndpointAuthPostResponse`
+          - `BetaManagedAgentsTokenEndpointAuthNoneResponse object`
+
+            Token endpoint requires no client authentication.
+
+            - `type: "none"`
+          - `BetaManagedAgentsTokenEndpointAuthBasicResponse object`
+
+            Token endpoint uses HTTP Basic authentication with client credentials.
+
+            - `type: "client_secret_basic"`
+          - `BetaManagedAgentsTokenEndpointAuthPostResponse object`
+
+            Token endpoint uses POST body authentication with client credentials.
+
+            - `type: "client_secret_post"`
+        - `resource: optional string or null`
+
+          OAuth resource indicator.
+
+        - `scope: optional string or null`
+
+          OAuth scope for the refresh request.
+
+    - `BetaManagedAgentsStaticBearerAuthResponse object`
+
+      Static bearer token credential details for an MCP server.
+
+      - `type: "static_bearer"`
+      - `mcp_server_url: string`
+
+        URL of the MCP server this credential authenticates against.
+
+    - `BetaManagedAgentsEnvironmentVariableAuthResponse object`
+
+      Environment variable credential details. The secret value is never returned.
+
+      - `type: "environment_variable"`
+      - `injection_location: BetaManagedAgentsInjectionLocationResponse`
+
+        Where in the outbound request the secret value is substituted.
+
+        - `body: boolean`
+
+          Whether the placeholder is substituted in the request body.
+
+        - `header: boolean`
+
+          Whether the placeholder is substituted in request header values.
+
+      - `networking: BetaManagedAgentsUnrestrictedCredentialNetworkingResponse or BetaManagedAgentsLimitedCredentialNetworkingResponse`
+
+        Outbound hosts the secret value is substituted on.
+
+        - `BetaManagedAgentsUnrestrictedCredentialNetworkingResponse object`
+
+          The secret is substituted on any host the session's Environment network policy permits egress to.
+
+          - `type: "unrestricted"`
+        - `BetaManagedAgentsLimitedCredentialNetworkingResponse object`
+
+          The secret is substituted only on requests to the listed hosts.
+
+          - `type: "limited"`
+          - `allowed_hosts: array of string`
+
+            The destination hosts of the outbound requests that the credential's secret is substituted into.
+
+            An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself.
+
+      - `secret_name: string`
+
+        Name of the environment variable.
+
+  - `created_at: string`
+
+    A timestamp in RFC 3339 format
+
+    format: date-time
+
+  - `metadata: map[string]`
+
+    Arbitrary key-value metadata attached to the credential.
+
+  - `updated_at: string`
+
+    A timestamp in RFC 3339 format
+
+    format: date-time
+
+  - `vault_id: string`
+
+    Identifier of the vault this credential belongs to.
+
+  - `display_name: optional string or null`
+
+    Human-readable name for the credential.
+
+## Example
+
+```bash
+curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID/archive \
+    -X POST \
+    -H 'Content-Length: 0' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+### Response (200)
+
+```json
+{
+  "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  "archived_at": null,
+  "auth": {
+    "mcp_server_url": "https://example-server.modelcontextprotocol.io/sse",
+    "type": "static_bearer"
+  },
+  "created_at": "2026-03-15T10:00:00Z",
+  "metadata": {
+    "environment": "production"
+  },
+  "type": "vault_credential",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  "display_name": "Example credential"
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID/archive \
+    -X POST \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/vaults/$VAULT_ID/credentials/$CREDENTIAL_ID/archive \
+    -X POST \
+    -H 'Content-Length: 0' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
+```
