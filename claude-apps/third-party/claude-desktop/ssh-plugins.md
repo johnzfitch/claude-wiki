@@ -2,7 +2,7 @@
 title: "MCP servers, skills, and hooks in SSH remote sessions"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-plugins
 description: "See whether an MCP server or hook runs on the device or the SSH host, give a host's users skills, and keep plugin hooks off a host"
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # MCP servers, skills, and hooks in SSH remote sessions
@@ -82,7 +82,7 @@ Set one of these keys to `true`. For a host where no hook from any part of a cop
 Before you deploy a key, check the following:
 
 * **Managed hooks**: `disableAllHooks` also stops the hooks in the managed settings of the device or host where you set it.
-* **Your Claude Desktop policy**: in a [device's](ssh-access.md#add-a-key-to-claude-code-managed-settings) or a host's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](ssh-policy.md#managed-configuration-on-the-remote-host). Where managed settings exist already, add the key to them and leave `parentSettingsBehavior` as it is.
+* **Your Claude Desktop policy**: new managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 * **Running sessions**: a change to one of these keys on a device, or to `disableSideloadFlags` on a host, applies only to sessions that start after it. To stop the hooks of a session that is already running, [end its engine on the host](ssh-disconnects.md#when-an-idle-engine-ends).
 
 > [!WARNING]
@@ -132,7 +132,7 @@ When a user starts a remote session with **Worktree** turned on, Claude Desktop 
 The hook runs as the SSH user, outside the [sandbox](ssh-policy.md#sandbox-status-on-the-remote-host), so check the [hooks](../../../claude-code/hooks.md#configuration) on your hosts before devices update. To turn the hook off:
 
 * **For every host**: add `EnterWorktree` to [`disabledBuiltinTools`](configuration.md#disabledbuiltintools) in Claude Desktop's configuration.
-* **For one host**: set `disableAllHooks` in the host's Claude Code managed settings. If these are the host's first managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](ssh-policy.md#managed-configuration-on-the-remote-host).
+* **For one host**: set `disableAllHooks` in the host's Claude Code managed settings. New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 Claude Desktop doesn't run the hook in cases such as these:
 
@@ -156,5 +156,5 @@ With Claude Desktop 19.9903.1 or later, in **Auto mode**, a hook in the header o
 
 1. Check what the hook approves. After you move it, the hook runs in every session that loads it, not only after the skill or sub-agent starts.
 2. If the hook also denies or asks, split it and move only the part that approves, because [some sessions](#when-plugin-hooks-stay-on-the-device) run a plugin without its `hooks` directory.
-3. Move the hook to its plugin's `hooks` directory, within the [limits on plugin hooks](#plugin-hooks-on-the-remote-host), or to a [settings file on the host](ssh-disconnects.md#alert-the-user-with-hooks-on-the-host). In a host's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"`, or they replace the [policy that Claude Desktop supplies](ssh-policy.md#managed-configuration-on-the-remote-host).
+3. Move the hook to its plugin's `hooks` directory, within the [limits on plugin hooks](#plugin-hooks-on-the-remote-host), or to a [settings file on the host](ssh-disconnects.md#alert-the-user-with-hooks-on-the-host). If you use managed settings, follow [Add a key to Claude Code managed settings](code-managed-settings.md), because new managed settings can replace Claude Desktop's policy, including the sandbox.
 4. Take the moved hook out of the header. Once the skill has started, a copy that stays in the header runs in place of the plugin's copy, and its approval doesn't count.

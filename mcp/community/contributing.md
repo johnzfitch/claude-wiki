@@ -2,7 +2,7 @@
 title: "Contributing to MCP"
 source_url: https://modelcontextprotocol.io/community/contributing
 description: "How to contribute to the Model Context Protocol specification, docs and SDKs."
-updated: 2026-11-12
+updated: 2026-12-25
 ---
 
 # Contributing to MCP
@@ -119,6 +119,6 @@ To take on a bigger role, see the [Contributor Ladder](contributor-ladder.md). [
 ## Ground rules
 
 * The [Code of Conduct](policies.md#code-of-conduct) applies in every repository, channel and meeting.
-* [Disclose](policies.md#ai-assisted-contributions) any AI assistance in the pull request or issue.
+* [Disclose](ai-policy.md) any AI assistance.
 * AI agents must follow [AGENTS.md](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/AGENTS.md), which limits when they can open issues and pull requests.
 * Contributions are [licensed](policies.md#licensing-and-intellectual-property) under Apache-2.0 for code and specifications and CC-BY-4.0 for other documentation.

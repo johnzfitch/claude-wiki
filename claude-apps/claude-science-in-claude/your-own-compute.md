@@ -2,7 +2,7 @@
 title: "Your own compute in Claude Science in Claude"
 source_url: https://claude.com/docs/claude-science-in-claude/your-own-compute
 description: "Run Claude Science code on your own computer, server, lab machine, or cluster."
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 
 # Your own compute in Claude Science in Claude
@@ -108,6 +108,11 @@ With desktop app version 19.9903 or later, Claude Science code can use a Linux m
 Claude can export an analysis, and copy files between the machine and the chat. It can also copy large files from the machine to a folder you've added from your computer. These need version 19.9903 or later.
 
 With version 19.28495 or later, new chats that run sandboxed code on the same machine share package environments, unless the machine uses Slurm or a network home folder.
+
+> [!NOTE]
+> When SSH chats don't share environments, starting a chat can delete inactive chats' Python and R packages to free disk space. Your work files stay. If you return to one of those chats, Claude reinstalls the packages, except any added with shell commands.
+>
+> The cleanup can break a program you left running with those packages, such as in `tmux`. Before you start a long-running program, ask Claude to create a separate environment for it.
 
 ### Connect to WSL on Windows
 

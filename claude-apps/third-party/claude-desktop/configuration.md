@@ -1,8 +1,8 @@
 ---
 title: "Configuration reference"
 source_url: https://claude.com/docs/third-party/claude-desktop/configuration
-description: "Every managed-configuration key Claude Desktop on 3P supports, what it controls, and recommended security profiles"
-updated: 2026-12-23
+description: "Every managed-configuration key Claude Desktop on 3P supports, and what each key controls"
+updated: 2026-12-25
 ---
 
 # Configuration reference
@@ -4686,6 +4686,7 @@ Unless a label in its entry says otherwise, a key can be set in an MDM profile o
 
 * [Configuration implementation](configuration-format.md): how configuration differs between a device's own configuration and the Enterprise Admin Console, and how to write each value type.
 * [Configuration changelog](configuration-changelog.md): the desktop release each key first appeared in.
+* [Recommended security profiles](security-profiles.md): the Standard, Restricted, and Locked down example configurations.
 * [Models and effort levels](models.md): how the keys under **Models** work together.
 * [Unified Claude](unified-claude.md#how-unified-claude-interacts-with-other-settings): how `desktopHome` overrides `chatTabEnabled`, `chatAdvancedFileAnalysisEnabled`, and `coworkTabEnabled`.
 * [Automatic deletion of idle sessions](data-storage.md#automatic-deletion-of-idle-sessions): which key under **Session retention** covers a conversation started from the home screen.
@@ -4709,73 +4710,14 @@ Before Claude Desktop 19.28495.0, use the earlier names of these six keys. Later
 * **Both names in one source**: Claude Desktop uses the newer name's value, unless that value is blank. A macOS or Windows export from the [in-app configuration window](in-app-configuration.md) can hold a setting under both names. If you edit the exported file, keep both values the same.
 * **Claude apps gateway**: if a [Claude apps gateway](../../../claude-code/claude-apps-gateway.md) serves your Claude Desktop settings, use the earlier names there, because the gateway passes a newer name on without checking its value.
 
-### Recommended security profiles
-
-These profiles are examples, not built-in presets. Adjust them for your environment, and add the inference-provider keys for your cloud to the profile you choose.
-
-**Standard**
-
-Recommended for most enterprise deployments. Telemetry and auto-updates stay on so Anthropic can diagnose issues and ship fixes; users can extend Claude Desktop with their own connectors.
-
-| Key | Value |
-| --- | --- |
-| [`deploymentOrganizationUuid`](#deploymentorganizationuuid) | `<your-org-uuid>` |
-| [`autoUpdaterEnforcementHours`](#autoupdaterenforcementhours) | `24` |
-| [`isDesktopExtensionSignatureRequired`](#isdesktopextensionsignaturerequired) | `true` |
-| [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
-
-**Restricted**
-
-For regulated environments that need to control what users can connect Claude Desktop to, while keeping Anthropic supportability.
-
-| Key | Value |
-| --- | --- |
-| [`deploymentOrganizationUuid`](#deploymentorganizationuuid) | `<your-org-uuid>` |
-| [`deploymentMode`](#deploymentmode) | `3p` |
-| [`disableDeploymentModeChooser`](#disabledeploymentmodechooser) | `true` |
-| [`disableNonessentialTelemetry`](#disablenonessentialtelemetry) | `true` |
-| [`disableNonessentialServices`](#disablenonessentialservices) | `true` |
-| [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | `false` |
-| [`isDesktopExtensionEnabled`](#isdesktopextensionenabled) | `false` |
-| [`allowedWorkspaceFolders`](#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
-| [`allowedEgressHosts`](#allowedegresshosts) | `["*.example.corp"]` |
-| [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
-
-**Locked down**
-
-For air-gapped or maximally restricted environments. **The app's own traffic goes only to your inference endpoint and OTLP collector**, plus `downloads.claude.ai` for the VM bundle and Claude CLI binary at session start unless you deploy the [offline installer](offline-installation.md), plus GitHub and a repository's `origin` for Code sessions.
-
-* **Code sessions**: the app reads pull request status from GitHub with the user's own `gh` sign-in, and fetches from `origin`.
-* **Virtual machine**: Claude's virtual machine still [checks for its own updates](telemetry.md#hosts-to-allow-on-your-firewall) directly.
-* **Shell commands**: Code sessions on Windows, and on Linux without Claude Code's sandbox dependencies, [run shell commands unsandboxed](code.md#how-configuration-reaches-a-code-session), so those commands can reach any host your network allows. To prevent that, [turn off Code](code.md#turn-off-code) on those devices.
-* **Logs and updates**: with this profile, Anthropic receives no telemetry or logs from the app and does not deliver updates, so your team owns log collection and update distribution.
-* **Conversation content**: on Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](overview.md#data-handling-by-provider). The same is true on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
-
-| Key | Value |
-| --- | --- |
-| [`deploymentMode`](#deploymentmode) | `3p` |
-| [`disableDeploymentModeChooser`](#disabledeploymentmodechooser) | `true` |
-| [`disableEssentialTelemetry`](#disableessentialtelemetry) | `true` |
-| [`disableNonessentialTelemetry`](#disablenonessentialtelemetry) | `true` |
-| [`disableNonessentialServices`](#disablenonessentialservices) | `true` |
-| [`disableAutoUpdates`](#disableautoupdates) | `true` |
-| [`modelCatalogEnabled`](#modelcatalogenabled) | `false` |
-| [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | `false` |
-| [`isDesktopExtensionEnabled`](#isdesktopextensionenabled) | `false` |
-| [`skillCreationEnabled`](#skillcreationenabled) | `false` |
-| [`userPluginMarketplacesEnabled`](#userpluginmarketplacesenabled) | `false` |
-| [`userPluginUploadsEnabled`](#userpluginuploadsenabled) | `false` |
-| [`scheduledTasksEnabled`](#scheduledtasksenabled) | `false` |
-| [`disabledBuiltinTools`](#disabledbuiltintools) | `["WebSearch","WebFetch"]` |
-| [`allowedEgressHosts`](#allowedegresshosts) | `[]` |
-| [`allowedWorkspaceFolders`](#allowedworkspacefolders) | `[{"path":"~/Documents/Claude"}]` |
-| [`otlpEndpoint`](#otlpendpoint) | `<your-collector>` |
-
 ### Tool permissions for managed MCP servers
 
 Each [`managedMcpServers`](#managedmcpservers) entry can carry a `toolPolicy` that sets the approval state per tool, by the tool's name as the server lists it. A `toolPolicy` takes these values:
 
-* `"allow"`: in tasks, the tool runs without an approval prompt, except that some of a built-in server's [irreversible actions](built-in-connectors.md#approvals-for-built-in-tools) need an `"allow"` under the tool's exact name. In Claude Desktop 19.39161.1 or later, when a task runs in Auto mode, GitHub's irreversible actions don't need that entry: the safety classifier decides on them, and the user sees no prompt, as [Write tools in Auto mode](built-in-connectors.md#write-tools-in-auto-mode) describes. In local Code sessions and Code sessions on an SSH host, `"allow"` doesn't pre-approve the tool, so the user can see an approval prompt for it. For a server that a plugin provides, see [Set tool permissions for a plugin server](plugin-mcp-servers.md#set-tool-permissions-for-a-plugin-server).
+* `"allow"`: in tasks, the tool runs without an approval prompt, except that some of a built-in server's [irreversible actions](built-in-connectors.md#approvals-for-built-in-tools) need an `"allow"` under the tool's exact name.
+  * In Claude Desktop 19.39161.1 or later, when a task runs in Auto mode, GitHub's irreversible actions don't need that entry: the safety classifier decides on them, and the user sees no prompt, as [Write tools in Auto mode](built-in-connectors.md#write-tools-in-auto-mode) describes.
+  * In local Code sessions and Code sessions on an SSH host, `"allow"` doesn't pre-approve the tool, so the user can see an approval prompt for it.
+  * For a server that a plugin provides, see [Set tool permissions for a plugin server](plugin-mcp-servers.md#set-tool-permissions-for-a-plugin-server).
 * `"ask"`: every call that Claude makes needs approval; the prompt offers no approval that lasts for the session or longer. A plugin's [hook](extensions.md#provide-connectors-and-plugins) can answer the approval prompt in the user's place. To run only the hooks that your Claude Code managed settings provide, see [Turn off user hooks](extensions.md#provide-connectors-and-plugins).
 * `"blocked"`: the tool is removed from Claude's session; connector settings show it as blocked by your organization.
 

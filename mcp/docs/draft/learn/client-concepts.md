@@ -2,7 +2,7 @@
 title: "Understanding MCP clients"
 source_url: https://modelcontextprotocol.io/docs/draft/learn/client-concepts
 description: "MCP clients are instantiated by host applications to communicate with particular MCP servers."
-updated: 2026-11-16
+updated: 2026-12-25
 ---
 
 # Understanding MCP clients
@@ -203,6 +203,12 @@ The server completes the booking and returns a `CallToolResult`. Its `resultType
   }
 }
 ```
+
+#### When to Use Elicitation
+
+Use tool parameters for input that the model can take from the conversation. Use elicitation when the user has to decide or provide something while the server processes a request, such as confirming a deletion or choosing between two matching customers.
+
+If the client didn't declare the mode that the server needs, return a [`MissingRequiredClientCapabilityError`](../../../spec/draft/schema.md#missingrequiredclientcapabilityerror). If the user declines, cancels, or answers no, don't carry out the action.
 
 #### Example: Holiday Booking Approval
 

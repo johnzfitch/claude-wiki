@@ -2,7 +2,7 @@
 title: "Code in Claude Desktop on 3P"
 source_url: https://claude.com/docs/third-party/claude-desktop/code
 description: "Set up Code in Claude Desktop on 3P, keep your policy in effect beside Claude Code managed settings, and look up how each key applies"
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Code in Claude Desktop on 3P
@@ -64,7 +64,7 @@ You can also configure Claude Code directly, in any of these ways:
 
 If a Code session has any of these, Claude Code treats it as the administrator policy. By default, Claude Code then ignores the [managed policy](code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies, except in a Code session that gets [`code` settings from a Claude apps gateway](../../../claude-code/claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab). The [Always applied](code-keys.md#always-applied) keys are unaffected.
 
-Without any of those four sources, Claude Desktop's policy applies automatically and you don't need to set `parentSettingsBehavior`.
+Without any of those four sources, Claude Desktop's policy applies automatically and you don't need to set `parentSettingsBehavior`. When a guide has you set a key in Claude Code managed settings, follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 ### Merge the two policies
 

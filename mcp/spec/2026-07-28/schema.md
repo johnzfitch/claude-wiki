@@ -2,6 +2,7 @@
 title: "Schema Reference"
 source_url: https://modelcontextprotocol.io/specification/2026-07-28/schema
 description: "A response to a request that indicates an error occurred."
+updated: 2026-12-25
 ---
 
 # Schema Reference
@@ -627,7 +628,6 @@ In MCP, this error is returned in various contexts when request parameters fail 
 - **Prompts**: Unknown prompt name or missing required arguments
 - **Pagination**: Invalid or expired cursor values
 - **Logging** (deprecated): Invalid log level
-- **Elicitation**: Server requests an elicitation mode not declared in client capabilities
 - **Sampling** (deprecated): Missing tool result or tool results mixed with other content
 
 **`See`**

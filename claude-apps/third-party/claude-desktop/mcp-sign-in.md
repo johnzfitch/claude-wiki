@@ -2,7 +2,7 @@
 title: "Set up sign-in for managed MCP servers"
 source_url: https://claude.com/docs/third-party/claude-desktop/mcp-sign-in
 description: "Decide whether a managed MCP server needs an OAuth client that you register and whether it also needs that client's secret, fill in the OAuth fields, and read the sign-in error messages."
-updated: 2026-12-17
+updated: 2026-12-25
 ---
 
 # Set up sign-in for managed MCP servers
@@ -81,7 +81,12 @@ If the entry fails any of these requirements, Claude Desktop doesn't load the en
 
 For Microsoft Entra ID, write the scope in full. That is the Application ID URI shown under **Expose an API** on the app registration that represents the server's API, a slash, and the scope name, for example `api://<api-app-id>/<scope-name> offline_access`. Microsoft Entra ID treats a scope with no such prefix as a [Microsoft Graph scope](https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc), so the server could receive a token for Microsoft Graph.
 
-To check that a device applies the setting, go to **Plugins > Your plugins > Show all** in Claude Desktop on a device where the server isn't connected yet, and click **Connect** for the server. When sign-in opens in the system browser, the `opening authorize URL` line of `main.log`, in the [logs directory](data-storage.md#where-data-lives), records `resourceParameter: 'not sent: oauth.omitResource is true for this server'`. If the line records another value or has no `resourceParameter`, the device isn't applying the setting. Restart Claude Desktop so that it picks up the [configuration update](admin-console.md#configuration-updates), and check its version against the release that the [configuration changelog](configuration-changelog.md) lists for `omitResource`.
+To check that a device applies the setting:
+
+1. Go to **Plugins > Your plugins > Show all** in Claude Desktop on a device where the server isn't connected yet, and click **Connect** for the server.
+2. When sign-in opens in the system browser, check that the `opening authorize URL` line of `main.log`, in the [logs directory](data-storage.md#where-data-lives), records `resourceParameter: 'not sent: oauth.omitResource is true for this server'`.
+
+If the line records another value or has no `resourceParameter`, the device isn't applying the setting. Restart Claude Desktop so that it picks up the [configuration update](admin-console.md#configuration-updates), and check its version against the release that the [configuration changelog](configuration-changelog.md) lists for `omitResource`.
 
 ## Settings for common servers
 

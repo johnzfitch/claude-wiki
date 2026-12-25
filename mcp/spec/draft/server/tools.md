@@ -2,7 +2,7 @@
 title: "Tools"
 source_url: https://modelcontextprotocol.io/specification/draft/server/tools
 description: "The Model Context Protocol (MCP) allows servers to expose tools that can be invoked by language models."
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 # Tools
@@ -490,7 +490,7 @@ Embedded resources support the same [Resource annotations](resources.md#annotati
 
 #### Structured Content
 
-**Structured** content is returned as a JSON value in the `structuredContent` field of a result. This can be any JSON value (object, array, string, number, boolean, or null) that conforms to the tool's `outputSchema` if one is defined.
+**Structured** content is returned as a JSON value in the `structuredContent` field of a result. This can be any JSON value (object, array, string, number, boolean, or null).
 
 For backwards compatibility, a tool that returns structured content SHOULD also return the serialized JSON in a TextContent block.
 
@@ -501,7 +501,7 @@ For backwards compatibility, a tool that returns structured content SHOULD also 
 #### Output Schema
 
 Tools may also provide an output schema for validation of structured results.
-If an output schema is provided:
+If an output schema is provided, these rules apply unless `isError` is `true`:
 
 * Servers **MUST** provide structured results that conform to this schema.
 * Clients **SHOULD** validate structured results against this schema.

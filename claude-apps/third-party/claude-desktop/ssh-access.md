@@ -2,7 +2,7 @@
 title: "Control SSH connections and file downloads"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-access
 description: "Pre-configure SSH connections, allow jump hosts, turn off local Code sessions, and limit which files users download from a host"
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Control SSH connections and file downloads
@@ -39,7 +39,7 @@ For example, these keys in [Claude Desktop's Linux configuration file](configura
 
 ### Connections in Claude Code managed settings
 
-On devices where users applied the configuration locally, [add `sshConfigs` to Claude Code's managed settings](#add-a-key-to-claude-code-managed-settings). If you put the key in Claude Desktop's own profile, registry policy, or Linux file, the app [stops reading the configuration that users applied](mdm.md#update-keys-and-managed-precedence).
+On devices where users applied the configuration locally, [add `sshConfigs` to Claude Code's managed settings](code-managed-settings.md). If you put the key in Claude Desktop's own profile, registry policy, or Linux file, the app [stops reading the configuration that users applied](mdm.md#update-keys-and-managed-precedence).
 
 * **Connections from both sources**: the environment picker shows Claude Code's connections and those in your Claude Desktop configuration. Where two have the same `id`, it shows the Claude Desktop one.
 * **Invalid entries**: one invalid entry makes Claude Code drop the whole [`sshConfigs`](../../../claude-code/settings-reference.md#sshconfigs) key from that file or policy, and the app shows no message. The other keys, including `disableDesktopLocalSessions`, still apply.
@@ -53,22 +53,15 @@ To turn off Code sessions that run on the device:
 3. Set [`disableDesktopLocalSessions`](configuration.md#disabledesktoplocalsessions) to `true`. Choose the place by how devices get their configuration:
    * **Device management**: set the key alongside your other Claude Desktop settings.
    * **A bootstrap server or the Enterprise Admin Console**: set the key in the server's response or in the console. That configuration replaces the value from device management, even where it leaves the key out.
-   * **Applied locally by users**: add [Claude Code's key of the same name](../../../claude-code/settings-reference.md#disabledesktoplocalsessions) to [Claude Code's managed settings](#add-a-key-to-claude-code-managed-settings).
+   * **Applied locally by users**: add [Claude Code's key of the same name](../../../claude-code/settings-reference.md#disabledesktoplocalsessions) to [Claude Code's managed settings](code-managed-settings.md).
 
 If you set the key in both Claude Desktop's configuration and Claude Code's managed settings, `true` in either one turns local Code sessions off.
 
-### Add a key to Claude Code managed settings
-
-Put the key in a Claude Code [managed-settings file or OS policy](../../../claude-code/managed-settings.md#where-each-mechanism-stores-the-policy) on the device:
-
-* **If the device already has Claude Code managed settings**: add the key to those and leave `parentSettingsBehavior` as it is (set or unset).
-* **If the device has none yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create. Otherwise, they [replace the policy that Claude Desktop supplies](code.md#interaction-with-claude-codes-own-managed-settings) to Claude Code on the device.
-
-If you create a managed-settings file on Windows, users lose Windows Subsystem for Linux (WSL) sessions until you [allow them](../../../claude-code/admin-setup.md#wsl-sessions-in-claude-code-desktop) with the [`disableWslSessions`](configuration.md#disablewslsessions) registry value, which is an [app-behavior key](mdm.md#update-keys-and-managed-precedence).
+New Claude Code managed settings can replace Claude Desktop's policy, including the sandbox. To put a key in those settings, follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 ## Turn off scripts in HTML previews
 
-In Claude Desktop 19.56994.0 or later, most HTML files open as a preview by default, so a page's scripts run as soon as the user opens the file. To keep HTML previews in SSH remote sessions from running the scripts in the previewed file, set [`disableRemotePreviewScripts`](../../../claude-code/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) to `true` on the device. Follow [Add a key to Claude Code managed settings](#add-a-key-to-claude-code-managed-settings).
+In Claude Desktop 19.56994.0 or later, most HTML files open as a preview by default, so a page's scripts run as soon as the user opens the file. To keep HTML previews in SSH remote sessions from running the scripts in the previewed file, set [`disableRemotePreviewScripts`](../../../claude-code/desktop.md#turn-off-scripts-in-ssh-and-wsl-previews-for-your-organization) to `true` on the device. Follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 ## Change the allowlist
 

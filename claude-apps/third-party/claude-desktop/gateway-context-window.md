@@ -2,7 +2,7 @@
 title: "Context window and compaction on an LLM gateway"
 source_url: https://claude.com/docs/third-party/claude-desktop/gateway-context-window
 description: "Let Claude Desktop sessions use a model's full context window through an LLM gateway, and control when long conversations compact"
-updated: 2026-12-15
+updated: 2026-12-25
 ---
 
 # Context window and compaction on an LLM gateway
@@ -48,8 +48,7 @@ By default, a Code session compacts at an auto-compact window that Anthropic tun
 
 To let Code sessions use the full 1M tokens, add a `modelSettings` entry for each model version to [Claude Code managed settings](../../../claude-code/settings.md#settings-files-and-who-they-affect) on each device. For the entry's format, see [Compaction near 400K on a 1M model](../../../claude-code/model-config.md#compaction-near-400k-on-a-1m-model).
 
-* **The device already has Claude Code managed settings**: add the entries to those settings, and leave [`parentSettingsBehavior`](code.md#interaction-with-claude-codes-own-managed-settings) as it is, set or unset.
-* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 On Claude Desktop versions earlier than 18.19841.1, a Code session on these models compacts near the [context window that the session assumes](#the-context-window-that-a-session-assumes).
 
@@ -63,5 +62,4 @@ If the model behind the ID accepts 1M-token requests, follow [Use the 1M context
 
 On each device, set [`CLAUDE_CODE_MAX_CONTEXT_TOKENS`](../../../claude-code/model-config.md#which-ids-claude_code_max_context_tokens-applies-to) to the window in tokens, such as `500000`, in the `env` block of [Claude Code managed settings](../../../claude-code/settings.md#settings-files-and-who-they-affect). The variable changes the window only where a session would assume 200K tokens for an ID that the session doesn't recognize. The variable does that for every ID of that kind on the device, so use the smallest window among the models behind those IDs.
 
-* **The device already has Claude Code managed settings**: add the variable to those settings, and leave [`parentSettingsBehavior`](code.md#interaction-with-claude-codes-own-managed-settings) as it is, set or unset.
-* **The device has no Claude Code managed settings yet**: also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that the policy from Claude Desktop still applies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).

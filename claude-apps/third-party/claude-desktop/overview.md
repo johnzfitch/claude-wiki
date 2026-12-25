@@ -2,7 +2,7 @@
 title: "Overview"
 source_url: https://claude.com/docs/third-party/claude-desktop/overview
 description: "Run Claude Desktop against your own cloud inference provider"
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # Overview
@@ -120,6 +120,6 @@ Anthropic's BAA doesn't cover Claude Desktop on Claude Platform on AWS or Claude
 ## Next steps
 
 - [Installation and setup](installation.md): Roll out Claude Desktop on 3P to your organization, or configure a single machine for evaluation.
-- [Configuration reference](configuration.md): Every managed-configuration key, what it does, and recommended security profiles.
+- [Configuration reference](configuration.md): Every managed-configuration key and what it does.
 - [Extensions](extensions.md): Deploy MCP servers, plugins, skills, and hooks across your fleet.
 - [Telemetry](telemetry.md): What the app sends to Anthropic, how to turn it off, and where to find the firewall rules.

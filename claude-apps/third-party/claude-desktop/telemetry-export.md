@@ -2,7 +2,7 @@
 title: "Export telemetry to your collector"
 source_url: https://claude.com/docs/third-party/claude-desktop/telemetry-export
 description: "Send session activity from Claude Desktop on 3P to your own OpenTelemetry collector, and choose which content, identity, and traces the export carries"
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Export telemetry to your collector
@@ -128,7 +128,7 @@ To capture user prompts and redact model response text, set `OTEL_LOG_ASSISTANT_
 Check these points before you deploy the setting:
 
 * **Where to set it**: in the highest-priority Claude Code managed settings on the device, not in a per-user Windows registry policy. See **More detail** under [`otlpContentCapture`](configuration.md#otlpcontentcapture).
-* **No Claude Code managed settings on the device yet**: also set `parentSettingsBehavior` to `"merge"` in the settings you create, or Claude Code can drop the restrictions that Claude Desktop passes to it
+* **Your Claude Desktop policy**: new managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md)
 * **Background agents in Code sessions**: when an agent that Claude runs in the background finishes, Claude Code passes the agent's final response back to the conversation as a prompt. With the variable set to `0`, the `user_prompt` event for that prompt holds `<REDACTED>` in place of the text. The prompt's trace span does the same when [traces](#traces-beta) are on. Before Claude Desktop 5.11492.5, your collector can receive the text in the event and on the span. Sessions in the Claude tab don't run agents in the background.
 * **Agents in Auto mode**: in [**Auto mode**](configuration.md#automodeenabled), an agent passes its final response back as a tool input, whether it runs in the foreground or the background. With `toolDetails` listed, the [`tool_result`](../../cowork/monitoring.md#tool-result-event) event for that call holds the response, whole or in part, even with the variable set to `0`. New Code sessions start in **Auto mode** by default.
 * **Other text that Claude writes**: the variable doesn't redact other text from Claude. For example, with `toolDetails` listed, a `tool_result` event holds the input that Claude wrote for the tool, whole or in part. Some of Claude's text also arrives as a prompt in a `user_prompt` event, such as a message that Claude sends from one Code session to another.

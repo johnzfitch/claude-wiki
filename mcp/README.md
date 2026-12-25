@@ -6,6 +6,7 @@ Current specification version: **2026-07-28**. Folders named `draft` hold the ne
 
 ## community
 
+- [AI Contribution Policy](community/ai-policy.md): How AI assistance must be disclosed in contributions to the MCP project, and which uses of AI are not allowed.
 - [Antitrust Policy](community/antitrust.md): MCP Project Antitrust Policy for participants and contributors
 - [Group Charter Template](community/charter-template.md): The charter template for MCP working groups and interest groups, and how to submit a charter.
 - [Communication](community/communication.md): The MCP project's communication channels, when a channel may be private, and where decisions are recorded.

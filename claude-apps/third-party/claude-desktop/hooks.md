@@ -2,7 +2,7 @@
 title: "Deploy and restrict hooks"
 source_url: https://claude.com/docs/third-party/claude-desktop/hooks
 description: "Run a hook for every user of Claude Desktop on 3P, turn off the hooks that users add, and make hooks work on Windows devices without Git."
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Deploy and restrict hooks
@@ -15,9 +15,9 @@ Deliver the hook in Claude Code managed settings or in a plugin. Either way, it 
 
 **Claude Code managed settings**
 
-1. Write the hooks under the [`hooks`](../../../claude-code/settings-reference.md#hooks) key of the Claude Code [managed settings](code.md#interaction-with-claude-codes-own-managed-settings) on each device.
+1. Write the hooks under the [`hooks`](../../../claude-code/settings-reference.md#hooks) key of the Claude Code [managed settings](code.md#interaction-with-claude-codes-own-managed-settings).
 2. Put the hooks' scripts on the device, where users can't change them.
-3. If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the [managed policy](code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies.
+3. Follow [Add a key to Claude Code managed settings](code-managed-settings.md) to deploy the hooks to each device, because new managed settings can replace Claude Desktop's policy, including the sandbox.
 4. If Code sessions get server-managed settings or a Claude apps gateway's `code` settings, add the hooks to those settings too, because the sessions follow those settings by default.
 
 A user's `disableAllHooks` setting doesn't stop these hooks.
@@ -89,14 +89,14 @@ This example turns off users' hooks and keeps one plugin's hooks:
 
 Replace `acme-internal` with the `name` in your marketplace's `marketplace.json`, and `prompt-guard` with the plugin's name in that file. Keep the plugin's files in the marketplace repository, under a [relative `source` path](plugin-marketplaces.md#create-the-marketplace-repository). For other marketplace source types, and for the git credentials that a private repository needs, see [Require a marketplace and its plugins](../../../claude-code/plugins/org.md#require-a-marketplace-and-its-plugins).
 
-* **Keep `parentSettingsBehavior` if these are the device's first Claude Code managed settings.** Without it, Claude Code ignores the sandbox and the other [managed policy](code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies, except in a Code session that gets [`code` settings from a Claude apps gateway](../../../claude-code/claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab).
+* **Keep `parentSettingsBehavior` if these are the device's first Claude Code managed settings.** Without it, the settings can replace Claude Desktop's policy, including the sandbox.
 * **Keep `extraKnownMarketplaces` even if the marketplace is already in `allowedPluginMarketplaces`.** Claude Code [ignores the copy that Claude Desktop delivers](../../../claude-code/plugins/loading.md#name-conflicts) of a plugin named in `enabledPlugins`, so without the entry the plugin doesn't load. Claude Code's own clone follows a branch or tag, not the commit that you pinned for Claude Desktop.
 * **Keep `CLAUDE_CODE_SYNC_PLUGIN_INSTALL`.** Without it, a session can start without the plugin's hooks. With it, each new task and Chat conversation clones the marketplace before its first reply, so keep the repository small.
 * **If [`userPluginMarketplacesEnabled`](extensions.md#controlling-user-extensions) is `false`**, or the managed settings already have a `strictKnownMarketplaces` list, also add the same `source` object to [`strictKnownMarketplaces`](../../../claude-code/settings-reference.md#strictknownmarketplaces) in this file, or Claude Code refuses the marketplace. That list [replaces the one that Claude Desktop supplies](../../../claude-code/managed-settings.md#let-an-embedding-host-add-policy).
 
 **2. Deploy the settings**
 
-Deploy the file to [Claude Code's policy locations](../../../claude-code/managed-settings.md#where-each-mechanism-stores-the-policy), not to [Claude Desktop's](configuration-format.md#where-claude-desktop-reads-configuration-on-a-device). If the device or host already has Claude Code managed settings, add the keys to them and leave their `parentSettingsBehavior` as it is.
+Follow [Add a key to Claude Code managed settings](code-managed-settings.md) on each device or host.
 
 If Code sessions get server-managed settings or a Claude apps gateway's `code` settings, add the keys to those settings too, and leave their `parentSettingsBehavior` as it is. By default, those sessions ignore the device's file, so the file doesn't stop users' hooks in them. Those settings also apply to Claude Code outside Claude Desktop, such as in the terminal.
 

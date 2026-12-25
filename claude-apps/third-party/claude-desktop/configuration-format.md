@@ -2,7 +2,7 @@
 title: "Configuration implementation"
 source_url: https://claude.com/docs/third-party/claude-desktop/configuration-format
 description: "Compare where Claude Desktop on 3P reads configuration in each kind of deployment, and write values for a profile, the registry, or the Linux file"
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Configuration implementation
@@ -82,7 +82,11 @@ On Windows, write registry values as `REG_SZ`, directly under the policy key rat
 
 ### The Linux configuration file
 
-The managed source on Linux is a single JSON file, `/etc/claude-desktop/managed-settings.json`. To use a configuration built in the [in-app configuration window](in-app-configuration.md#apply-locally-or-export-for-a-fleet), click **Export**, choose **JSON config**, and save that file at this path without editing it. One exception is the setup of `sshHostProgramsPreinstalled`, whose keys go at their nested places in the export, as [its instructions](ssh-hosts.md#turn-on-sshhostprogramspreinstalled) describe. Earlier versions of Claude Desktop reject the exported file, so update the device first. To write the file yourself, put keys at the top level exactly as named in the [reference](configuration.md), with no wrapper object and no nesting:
+The managed source on Linux is a single JSON file, `/etc/claude-desktop/managed-settings.json`.
+
+To use a configuration built in the [in-app configuration window](in-app-configuration.md#apply-locally-or-export-for-a-fleet), click **Export**, choose **JSON config**, and save that file at this path without editing it. One exception is the setup of `sshHostProgramsPreinstalled`, whose keys go at their nested places in the export, as [its instructions](ssh-hosts.md#turn-on-sshhostprogramspreinstalled) describe. Earlier versions of Claude Desktop reject the exported file, so update the device first.
+
+To write the file yourself, put keys at the top level exactly as named in the [reference](configuration.md), with no wrapper object and no nesting:
 
 ```json
 {

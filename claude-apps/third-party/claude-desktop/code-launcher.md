@@ -2,7 +2,7 @@
 title: "Start Code sessions through a corporate launcher"
 source_url: https://claude.com/docs/third-party/claude-desktop/code-launcher
 description: "Have Claude Desktop on 3P start Code sessions through your organization's launcher, on devices and SSH hosts, and fix sessions that don't start"
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # Start Code sessions through a corporate launcher
@@ -24,7 +24,7 @@ In Claude Code's managed settings, name the launcher with `processWrapper`, or w
 * **On a macOS or Linux device**: in that device's Claude Code managed settings, not in server-managed settings or the user's own settings
 * **On a macOS or Linux host over SSH**, from any device, Windows included: in the host's Claude Code `managed-settings.json` file or `managed-settings.d` folder, not in a configuration profile
 
-If these are the first Claude Code managed settings on the device or host, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the [managed policy](code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies.
+New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 **3. Have the launcher supply what Claude Code needs**
 

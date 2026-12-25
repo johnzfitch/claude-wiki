@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop on 3P with an LLM gateway"
 source_url: https://claude.com/docs/third-party/claude-desktop/gateway
 description: "Configure Claude Desktop on 3P to use Claude models on a self-hosted gateway that implements the Anthropic Messages API"
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Deploy Claude Desktop on 3P with an LLM gateway
@@ -59,7 +59,7 @@ Also [test Auto mode checks](gateway-auto-mode.md#test-auto-mode-checks-on-one-d
 
 If your gateway requires a TLS client certificate (mutual TLS, or mTLS), each device needs a certificate in two places. The app uses the operating system's certificate store for its own requests, such as **Test connection**. Sessions run on Claude Code, which reads the certificate and its private key from files.
 
-For Code sessions over SSH or in Windows Subsystem for Linux (WSL), also [give Claude Code a certificate](../../../claude-code/network-config.md#mtls-authentication) on the SSH host or in the WSL distribution. Before you create Claude Code managed settings on either one, see how to [keep Claude Desktop's restrictions with `parentSettingsBehavior`](code.md#merge-the-two-policies).
+For Code sessions over SSH or in Windows Subsystem for Linux (WSL), also [give Claude Code a certificate](../../../claude-code/network-config.md#mtls-authentication) on the SSH host or in the WSL distribution. If you use managed settings, follow [Add a key to Claude Code managed settings](code-managed-settings.md), because new managed settings can replace Claude Desktop's policy, including the sandbox.
 
 On each device:
 
@@ -81,10 +81,9 @@ On each device:
    }
    ```
 
-   * **The device has no Claude Code managed settings yet**: include `parentSettingsBehavior`, or Claude Code ignores the sandbox and the other [managed policy](code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies. On Windows, a new file also [blocks WSL sessions until you allow them](ssh-access.md#add-a-key-to-claude-code-managed-settings).
-   * **The device already has Claude Code managed settings**: add the two variables to those settings, and leave `parentSettingsBehavior` as it is.
-   * **Developers sign in to the Enterprise Admin Console from Claude Code**: also [name your organization in the managed settings](admin-console-claude-code-reference.md#keep-managed-settings-beside-the-console), or Claude Code in the terminal and in VS Code ignores your console settings.
-   * **The private key is encrypted**: also set `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE`. The settings hold the passphrase in plain text that the device's users can read.
+   In a device's first managed settings, include `parentSettingsBehavior`, or they can replace Claude Desktop's policy, including the sandbox. In existing settings, leave that key as it is. Follow [Add a key to Claude Code managed settings](code-managed-settings.md).
+
+   If the private key is encrypted, also set `CLAUDE_CODE_CLIENT_KEY_PASSPHRASE`. The settings hold the passphrase in plain text that the device's users can read.
 
 4. Configure the app for [an API key or a helper](#connect-claude-desktop-to-your-gateway) or for [single sign-on](gateway-sso.md#set-up-single-sign-on), then click **Apply Changes** and **Save & Restart**. The app presents the certificate only after you apply the gateway's address. If the app is already configured, quit and reopen it.
 

@@ -2,7 +2,7 @@
 title: "Add managed MCP servers"
 source_url: https://claude.com/docs/third-party/claude-desktop/managed-mcp-servers
 description: "Deploy remote or local MCP servers to Claude Desktop on 3P, and authenticate with OAuth, a headers helper, or a TLS client certificate."
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # Add managed MCP servers
@@ -152,7 +152,7 @@ A value of `1` or more also lets users save approvals in scheduled tasks [for ot
 
 In Claude Desktop 19.28495.1 or later, in a Code session, a tool of a remote server that Claude Desktop connects can run as a background job: Claude ends its turn, and starts a new turn by itself when the job ends.
 
-To turn these jobs off, set `CLAUDE_CODE_DISABLE_MCP_TASKS` to `1` under `env` in Claude Code [managed settings](code.md#interaction-with-claude-codes-own-managed-settings). If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them, or Claude Code ignores the policy that Claude Desktop supplies.
+To turn these jobs off, set `CLAUDE_CODE_DISABLE_MCP_TASKS` to `1` under `env` in Claude Code [managed settings](code.md#interaction-with-claude-codes-own-managed-settings). New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 
 ## MCP Apps
 

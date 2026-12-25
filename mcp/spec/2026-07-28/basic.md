@@ -2,7 +2,7 @@
 title: "Overview"
 source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic
 description: "All implementations MUST support the base protocol, versioning, and the message patterns."
-updated: 2026-11-18
+updated: 2026-12-25
 ---
 
 # Overview
@@ -300,7 +300,8 @@ MCP supports JSON Schema with the following rules:
 ### `$ref` Resolution
 
 JSON Schema 2020-12 permits `$ref` to point at an absolute URI. Implementations **MUST NOT**
-automatically dereference `$ref` values that resolve to a network URI.
+automatically dereference `$ref` values that resolve to a network URI, including a relative `$ref`
+such as `address.json` under an `https:` `$id`.
 
 Implementations **MAY** offer an opt-in mode that fetches non-local `$ref`s but it
 **MUST** be disabled by default and **SHOULD** enforce an allowlist of hosts or at

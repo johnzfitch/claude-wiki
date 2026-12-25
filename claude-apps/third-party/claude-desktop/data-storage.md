@@ -2,7 +2,7 @@
 title: "User identity and local data"
 source_url: https://claude.com/docs/third-party/claude-desktop/data-storage
 description: "How Claude Desktop on 3P identifies users and where it stores conversations, settings, and credentials on disk"
-updated: 2026-12-23
+updated: 2026-12-25
 ---
 
 # User identity and local data
@@ -378,7 +378,7 @@ To keep some users' sessions, see [Keep sessions for some users](#keep-sessions-
 
 To [give Claude Code's own transcripts an age limit](../../../claude-code/claude-directory.md#cleaned-up-automatically), set `cleanupPeriodDays` in [Claude Code managed settings](../../../claude-code/managed-settings.md) or [`desktopSessionCleanupPeriodDays`](../../../claude-code/settings-reference.md#desktopsessioncleanupperioddays) in Claude Code's user or managed settings, on each SSH host and in each WSL distribution.
 
-If a host or a distribution has no Claude Code managed settings yet, also set `parentSettingsBehavior` to `"merge"` in the managed settings that you create. Otherwise, the new managed settings replace the [policy that Claude Desktop supplies](ssh-policy.md#managed-configuration-on-the-remote-host). Where managed settings exist already, leave `parentSettingsBehavior` as it is, set or unset.
+If you use managed settings, follow [Add a key to Claude Code managed settings](code-managed-settings.md), because new managed settings can replace Claude Desktop's policy, including the sandbox.
 
 ### Keep sessions for some users
 
@@ -411,7 +411,7 @@ Other deletions continue, such as these:
 For users whose sessions you must keep, also make these changes to Claude Code's settings, and deploy them together:
 
 * Set `cleanupPeriodDays` to `36500` in the Claude Code managed settings on their devices, in server-managed settings or a Claude apps gateway's `code` settings too if their Code sessions get them, and on each SSH host or WSL distribution where they run Code sessions.
-* Where a device, host, or distribution has no Claude Code managed settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that Claude Code still applies the [managed policy](code-keys.md#applied-as-managed-policy) that Claude Desktop supplies.
+* Where a device, host, or distribution has no Claude Code managed settings yet, also set `parentSettingsBehavior` to `"merge"` in the settings that you create, so that Claude Code still applies the [managed policy](code-keys.md#applied-as-managed-policy) that Claude Desktop supplies. Follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 * If developers on those devices sign in to the Enterprise Admin Console from Claude Code, also set `forceLoginOrgUUID` to your organization's ID in those settings, as described under [Keep managed settings beside the console](admin-console-claude-code-reference.md#keep-managed-settings-beside-the-console), because otherwise Claude Code ignores your console settings on those devices.
 
 Claude Code then keeps the conversations, checkpoints, and large tool outputs of those users' sessions.

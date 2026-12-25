@@ -2,7 +2,7 @@
 title: "Schema Reference"
 source_url: https://modelcontextprotocol.io/specification/draft/schema
 description: "A response to a request that indicates an error occurred."
-updated: 2026-12-17
+updated: 2026-12-25
 ---
 
 # Schema Reference
@@ -122,6 +122,16 @@ interface Annotations {
 
 Optional annotations for the client. The client can use annotations to inform how objects are used or displayed
 
+**Example: Annotations for user audience**
+
+```json
+{
+  "audience": ["user"],
+  "priority": 0.8,
+  "lastModified": "2025-01-12T15:00:58Z"
+}
+```
+
 **`audience?: Role[]`**
 
 Describes who the intended audience of this object or data is.
@@ -170,6 +180,27 @@ interface Icon {
 ```
 
 An optionally-sized icon that can be displayed in a user interface.
+
+**Example: Sized PNG icon**
+
+```json
+{
+  "src": "https://example.com/weather-icon.png",
+  "mimeType": "image/png",
+  "sizes": ["48x48"]
+}
+```
+
+**Example: Scalable SVG icon for dark theme**
+
+```json
+{
+  "src": "https://example.com/weather-icon-dark.svg",
+  "mimeType": "image/svg+xml",
+  "sizes": ["any"],
+  "theme": "dark"
+}
+```
 
 **`src: string`**
 
@@ -628,7 +659,6 @@ In MCP, this error is returned in various contexts when request parameters fail 
 - **Prompts**: Unknown prompt name or missing required arguments
 - **Pagination**: Invalid or expired cursor values
 - **Logging** (deprecated): Invalid log level
-- **Elicitation**: Server requests an elicitation mode not declared in client capabilities
 - **Sampling** (deprecated): Missing tool result or tool results mixed with other content
 
 **`See`**
@@ -704,6 +734,15 @@ A JSON-RPC error indicating that the request is not a valid request object. This
 **`See`**
 
 [JSON-RPC 2.0 Error Object](https://www.jsonrpc.org/specification#error_object)
+
+**Example: Missing method**
+
+```json
+{
+  "code": -32600,
+  "message": "Invalid Request: missing required field: method"
+}
+```
 
 **`message: string`**
 
@@ -1669,6 +1708,17 @@ The result returned by the client for an [elicitation/create](#elicitrequest) re
 }
 ```
 
+**Example: Input a fractional number**
+
+```json
+{
+  "action": "accept",
+  "content": {
+    "temperature": 21.5
+  }
+}
+```
+
 **Example: Accept URL mode (no content)**
 
 ```json
@@ -2537,7 +2587,7 @@ interface ResourceListChangedNotification {
 }
 ```
 
-An optional notification from the server to the client, informing it that the list of resources it can read from has changed. This is only delivered on a [subscriptions/listen](#subscriptionslistenrequest) stream when the client requested it via the `resourcesListChanged` filter field.
+An optional notification from the server to the client, informing it that the list of resources or resource templates it can read from has changed. This is only delivered on a [subscriptions/listen](#subscriptionslistenrequest) stream when the client requested it via the `resourcesListChanged` filter field.
 
 **Example: Resources list changed**
 
@@ -3115,6 +3165,18 @@ Describes a message returned as part of a prompt.
 
 This is similar to [SamplingMessage](#samplingmessage), but also supports the embedding of resources from the MCP server.
 
+**Example: User message with text content**
+
+```json
+{
+  "role": "user",
+  "content": {
+    "type": "text",
+    "text": "Please review this Python code:\ndef hello():\n    print('world')"
+  }
+}
+```
+
 **`role: Role`**
 
 **`content: ContentBlock`**
@@ -3405,6 +3467,17 @@ interface PromptArgument {
 ```
 
 Describes an argument that a prompt can accept.
+
+**Example: Required argument with title**
+
+```json
+{
+  "name": "code",
+  "title": "Code",
+  "description": "The code to review",
+  "required": true
+}
+```
 
 **`name: string`**
 
@@ -4547,11 +4620,11 @@ Optional metadata to pass through to the LLM provider. The format of this metada
 
 **`tools?: Tool[]`**
 
-Tools that the model may use during generation. The client MUST return an error if this field is provided but [ClientCapabilities.sampling.tools](#clientcapabilities) is not declared.
+Tools that the model may use during generation. Servers MUST NOT provide this field unless the client declares [ClientCapabilities.sampling.tools](#clientcapabilities).
 
 **`toolChoice?: ToolChoice`**
 
-Controls how the model uses tools. The client MUST return an error if this field is provided but [ClientCapabilities.sampling.tools](#clientcapabilities) is not declared. Default is `{ mode: "auto" }`.
+Controls how the model uses tools. Servers MUST NOT provide this field unless the client declares [ClientCapabilities.sampling.tools](#clientcapabilities). Default is `{ mode: "auto" }`.
 
 **`_meta?: MetaObject`**
 
@@ -5268,6 +5341,25 @@ interface Implementation {
 
 Describes the MCP implementation.
 
+**Example: Server implementation with icon**
+
+```json
+{
+  "name": "weather-server",
+  "title": "Weather Server",
+  "version": "1.0.0",
+  "description": "Provides weather forecasts and alerts",
+  "websiteUrl": "https://example.com/weather",
+  "icons": [
+    {
+      "src": "https://example.com/weather-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["48x48"]
+    }
+  ]
+}
+```
+
 **`icons?: Icon[]`**
 
 Optional set of sized icons that the client can display in a user interface.
@@ -5400,7 +5492,7 @@ Type Declaration
 
 - `Optional` listChanged?: boolean
 
-  Whether this server supports notifications for changes to the resource list.
+  Whether this server supports notifications for changes to the resource list or the resource template list.
 
 **Example: Resources — minimum baseline support**
 
@@ -5964,7 +6056,7 @@ A list of content objects that represent the unstructured result of the tool cal
 
 An optional JSON value that represents the structured result of the tool call.
 
-This can be any JSON value (object, array, string, number, boolean, or null) that conforms to the tool's outputSchema if one is defined.
+This can be any JSON value (object, array, string, number, boolean, or null). If the tool defines an outputSchema, the value conforms to it unless `isError` is `true`.
 
 **`isError?: boolean`**
 

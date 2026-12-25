@@ -2,7 +2,7 @@
 title: "Claude Code mods"
 source_url: https://claude.com/docs/third-party/claude-desktop/code-mods
 description: "Stop user-installed Claude Code mods from loading in Claude Desktop on 3P, and see what a mod can do without a user's approval"
-updated: 2026-12-22
+updated: 2026-12-25
 ---
 
 # Claude Code mods
@@ -33,9 +33,8 @@ To stop users' own mods from loading in local Code sessions, tasks, and Chat con
 
 Check these points as you deploy the file:
 
-* **Deploy it to [Claude Code's policy locations](../../../claude-code/managed-settings.md#where-each-mechanism-stores-the-policy)**, not to [Claude Desktop's configuration locations](configuration-format.md#where-claude-desktop-reads-configuration-on-a-device). If you set these keys in [server-managed settings](../../../claude-code/server-managed-settings.md) or in a Claude apps gateway's [`code` settings](../../../claude-code/claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab) instead, they don't reach tasks or Chat conversations, and users' mods still load there.
-* **If the device already has Claude Code managed settings**, such as an [`autoMode` block](auto-mode.md#set-auto-mode-rules-in-claude-code-managed-settings), add the `pluginConfigs` key to them and leave their `parentSettingsBehavior` as it is
-* **In new settings, keep `parentSettingsBehavior`.** Without it, Claude Code ignores the sandbox and the other [managed policy](code-keys.md#applied-as-managed-policy) values that Claude Desktop supplies, except [in a Code session that gets `code` settings from a Claude apps gateway](code.md#interaction-with-claude-codes-own-managed-settings). In tasks, without it, Claude doesn't ask for approval before a tool call that matches an argument-scoped [`builtinToolPolicy`](configuration.md#builtintoolpolicy) rule such as `Read(//**/.env)` set to `"ask"`.
+* **Follow [Add a key to Claude Code managed settings](code-managed-settings.md) on each device.** If you set these keys in [server-managed settings](../../../claude-code/server-managed-settings.md) or in a Claude apps gateway's [`code` settings](../../../claude-code/claude-apps-gateway-config.md#apply-code-settings-in-the-code-tab) instead, they don't reach tasks or Chat conversations, and users' mods still load there.
+* **In new settings, keep `parentSettingsBehavior`.** Without it, the settings can replace Claude Desktop's policy, including the sandbox. In tasks, without it, Claude doesn't ask for approval before a tool call that matches an argument-scoped [`builtinToolPolicy`](configuration.md#builtintoolpolicy) rule such as `Read(//**/.env)` set to `"ask"`.
 * **Leave out `disableSideloadFlags`**, which a longer sample in the Claude Code docs includes. With it, Code sessions start without the skills, organization plugins, and uploaded plugins that Claude Desktop delivers.
 * **Optionally, remove the `/plugin-authoring` command**, which has Claude write a mod. Add `"enabledPlugins": { "cc-plugin-plugin-authoring@builtin": false }` to the file.
 

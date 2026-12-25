@@ -2,7 +2,7 @@
 title: "Resources"
 source_url: https://modelcontextprotocol.io/specification/draft/server/resources
 description: "The Model Context Protocol (MCP) provides a standardized way for servers to expose resources to clients."
-updated: 2026-11-24
+updated: 2026-12-25
 ---
 
 # Resources
@@ -56,7 +56,7 @@ Servers that support resources **MUST** declare the `resources` capability:
 The capability supports two optional features:
 
 * `listChanged`: whether the server will emit notifications when the list of available
-  resources changes.
+  resources or resource templates changes.
 * `subscribe`: whether the server supports resource-specific update notifications
   for resources requested through `subscriptions/listen` using the
   `resourceSubscriptions` filter.
@@ -233,8 +233,8 @@ This operation supports [pagination](utilities/pagination.md) and [caching](util
 
 ### List Changed Notification
 
-When the list of available resources changes, servers that declared the `listChanged`
-capability **SHOULD** send a notification to clients that have opened a
+When the list of available resources or resource templates changes, servers that declared
+the `listChanged` capability **SHOULD** send a notification to clients that have opened a
 [`subscriptions/listen`][subscriptions] stream with `resourcesListChanged: true`:
 
 ```json

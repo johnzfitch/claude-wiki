@@ -2,7 +2,7 @@
 title: "Transports Charter"
 source_url: https://modelcontextprotocol.io/community/working-groups/transports
 description: "Charter for the MCP Transports Working Group."
-updated: 2026-11-22
+updated: 2026-12-25
 ---
 
 # Transports Charter
@@ -84,8 +84,8 @@ provides supporting context but cannot expand the boundaries in this charter.
 
 ## Leadership
 
-The current WG Lead is
-[Kurtis Van Gent](https://github.com/kurtisvg).
+The current WG Leads are [Kurtis Van Gent](https://github.com/kurtisvg) and
+[Shaun Smith](https://github.com/evalstate).
 
 ## Authority & Decision Rights
 
@@ -150,4 +150,5 @@ and the [`roadmaps/` directory](https://github.com/modelcontextprotocol/transpor
 
 | Date | Change |
 | --- | --- |
+| 2026-11-06 | The [WG roster](https://github.com/modelcontextprotocol/transports-wg/pull/71) lists Shaun Smith and Kurtis Van Gent as WG Leads. |
 | 2026-08-23 | Initial charter |

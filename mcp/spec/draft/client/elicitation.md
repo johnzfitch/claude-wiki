@@ -2,7 +2,7 @@
 title: "Elicitation"
 source_url: https://modelcontextprotocol.io/specification/draft/client/elicitation
 description: "The Model Context Protocol (MCP) provides a standardized way for servers to request additional information from users through the client during interactions."
-updated: 2026-12-14
+updated: 2026-12-25
 ---
 
 # Elicitation
@@ -239,6 +239,8 @@ Clients can use this schema to:
 All of these types support optional default values to provide sensible starting points. Clients that support defaults SHOULD pre-populate form fields with these values.
 
 Note that complex nested structures, arrays other than multi-select enums, and other advanced JSON Schema features are intentionally not supported to simplify client user experience.
+
+To ask only for approval, use `"properties": {}`. The accepted response then has `"content": {}`.
 
 #### Example: Simple Text Request
 

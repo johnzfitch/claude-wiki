@@ -2,7 +2,7 @@
 title: "Streamable HTTP"
 source_url: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http
 description: "See Message Flow for sequence diagrams of these interactions."
-updated: 2026-11-18
+updated: 2026-12-25
 ---
 
 # Streamable HTTP
@@ -641,6 +641,10 @@ Validation failure conditions include:
 > header indicates a version that requires header–body validation. If the
 > version is older or the header is absent, the intermediary **SHOULD** reject
 > the request rather than trusting unvalidated header values.
+
+> [!NOTE]
+> An [MRTR][mrtr] retry has the same `Mcp-Method` and `Mcp-Name` as the original
+> request. Only `inputResponses` or `requestState` in the body identifies it as a retry.
 
 ## Backward Compatibility
 

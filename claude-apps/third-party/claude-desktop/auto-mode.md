@@ -2,7 +2,7 @@
 title: "Configure Auto mode"
 source_url: https://claude.com/docs/third-party/claude-desktop/auto-mode
 description: "Turn Auto mode on or off in Claude Desktop on 3P, add allow and block rules, choose the classifier model, and run vetted tools without review"
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # Configure Auto mode
@@ -99,7 +99,7 @@ For example, on a device with no other Claude Code managed settings, use this fi
 
 **3. Deploy the settings**
 
-Deploy to [Claude Code's policy locations](../../../claude-code/managed-settings.md#where-each-mechanism-stores-the-policy), not to [Claude Desktop's configuration locations](configuration-format.md#where-claude-desktop-reads-configuration-on-a-device).
+Follow [Add a key to Claude Code managed settings](code-managed-settings.md) on each device.
 
 * **In a macOS configuration profile for Claude Code**: use the same keys as in `managed-settings.json`, with nested settings as dictionaries and lists as arrays
 * **In a Windows registry policy**: put the file's JSON in the `Settings` value under `HKLM\SOFTWARE\Policies\ClaudeCode`

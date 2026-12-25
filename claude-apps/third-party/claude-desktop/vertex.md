@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop on 3P with Google Cloud's Agent Platform"
 source_url: https://claude.com/docs/third-party/claude-desktop/vertex
 description: "Set up Google Cloud, choose an authentication path for your organization, and configure Claude Desktop on 3P to use Claude models on Google Cloud's Agent Platform"
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 # Deploy Claude Desktop on 3P with Google Cloud's Agent Platform
@@ -430,9 +430,11 @@ To check each key's value and whether the provider settings are valid, see [Veri
 
 ### Credentials files that Claude refuses
 
-Claude Desktop 18.57950.2 and later check a credentials file before using it. Claude refuses a file whose `token_url` or `service_account_impersonation_url` is outside Google's own services, or whose `universe_domain` isn't `googleapis.com`. Requests then fail, and the error's details include `This Google credential was refused`. Claude accepts the files that Google's own tools write, and the address in `credential_source.url` can be your identity provider's. On macOS and Linux, Claude doesn't check a file that only root can change, in folders that only root can write.
+Claude Desktop 18.57950.2 and later check a credentials file before using it. Claude refuses a file whose `token_url` or `service_account_impersonation_url` is outside Google's own services, or whose `universe_domain` isn't `googleapis.com`. Requests then fail, and the error's details include `This Google credential was refused`.
+
+Claude accepts the files that Google's own tools write, and the address in `credential_source.url` can be your identity provider's. On macOS and Linux, Claude doesn't check a file that only root can change, in folders that only root can write.
 
 If your file's `token_url` or `service_account_impersonation_url` names your organization's own host, do one of the following:
 
-* **List the host**: add the host to `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`, in the `env` of the [Claude Code managed settings](code.md#interaction-with-claude-codes-own-managed-settings) on the device. Separate several hosts with commas, and write a port other than 443 as `host:port`. For another `universe_domain`, add `sts.` followed by the domain. If these are the device's first Claude Code managed settings, also set `parentSettingsBehavior` to `"merge"` in them.
+* **List the host**: add the host to `CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`, in the `env` of the [Claude Code managed settings](code.md#interaction-with-claude-codes-own-managed-settings) on the device. Separate several hosts with commas, and write a port other than 443 as `host:port`. For another `universe_domain`, add `sts.` followed by the domain. New managed settings can replace Claude Desktop's policy, including the sandbox, so follow [Add a key to Claude Code managed settings](code-managed-settings.md).
 * **Use a credential helper**: set [`inferenceCredentialHelper`](configuration.md#inferencecredentialhelper) in place of the file. Where [`inferenceCredentialKind`](configuration.md#inferencecredentialkind) is set, change it to `helper-script`.
