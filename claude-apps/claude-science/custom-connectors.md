@@ -1,0 +1,24 @@
+---
+title: "Custom connectors in the Claude Science desktop app"
+source_url: https://claude.com/docs/claude-science/custom-connectors
+description: "In the Claude Science desktop app, how custom connectors you've added sign in, run, and ask for approval, and how your organization controls them."
+updated: 2026-12-16
+---
+
+# Custom connectors in the Claude Science desktop app
+
+> [!WARNING]
+> Claude Science has moved from the standalone Claude Science desktop app into Claude. Access to the standalone app ended on December 16, 2026, except on Enterprise, where it ends on January 8, 2027. **Your saved work isn't deleted when access ends.** Add it to Claude at [claude.ai/move-claude-science](https://claude.ai/move-claude-science), or see the [migration FAQ](migration-faq.md#get-your-work-after-app-access-ends).
+
+In the Claude Science desktop app, custom connectors are Model Context Protocol (MCP) servers you've added, each either a remote server or a local command.
+
+Remote servers that need login take you through the provider's sign-in page.
+
+On Team and Enterprise plans, you can add and use custom connectors only if your organization allows them. When it doesn't, the **Remote** and **Local command** options under **Add connector** are grayed with a note that custom connectors are disabled by your admin. Custom connectors you added earlier stay listed and grayed, Claude can't use them, and they work again if your organization turns custom connectors back on. See [Custom connectors](admin-controls.md#custom-connectors) in the admin controls.
+
+Every tool from a custom connector starts as **Not set**, and Claude asks before using it. With [auto mode](auto-mode.md) on, Claude Science's own check can allow a call to a remote connector without asking you, except for tools you set to **Ask each time**. On the connector's page, set individual tools to **Always allow**, **Ask each time**, or **Block** under **Tools**, or turn on Skip approvals for the whole connector.
+
+> [!WARNING]
+> Skip approvals disables the per-call card for every tool on that connector. Only use connectors from developers you trust.
+
+Local-command connectors run inside the sandbox with the same network limits as Claude's code and a per-connector writable directory. Environment variables for local connectors are saved unencrypted in a configuration file readable by your account only; don't put high-value secrets there. On Windows, a local-command connector starts with `npx`, `node`, `python`, or the full path of a program. Connectors launched through `npm` or a `.cmd`, `.bat`, or `.ps1` file aren't supported there.

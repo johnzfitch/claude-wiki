@@ -1,0 +1,70 @@
+---
+title: "Linked cloud accounts"
+source_url: https://platform.claude.com/docs/en/manage-claude/linked-cloud-accounts
+description: "Link an AWS account, Google Cloud project, or Azure subscription to your Anthropic organization, so that the programs you're approved for can apply where you use Claude."
+updated: 2026-12-19
+---
+
+# Linked cloud accounts
+
+Your security team might be approved for the [Cyber Verification Program](../../help/safeguards/cyber-verification-program.md), one of the programs that give approved organizations more access. If the team calls Claude from an AWS account, Anthropic can’t tell that the account is yours. A linked cloud account is an AWS account, Google Cloud project, or Azure subscription that you’ve proved you administer, so that your organization’s programs can apply there.
+
+## When to use linked cloud accounts
+
+Use linked cloud accounts when you:
+
+* Use Claude through AWS, Google Cloud, or Microsoft Azure, and want an Anthropic program to apply there
+* Start to use Claude in another account, project, or subscription that needs the same programs
+* Send [user profile](user-profiles.md) IDs from Claude Models on Google Cloud (Google managed) or Amazon Bedrock
+
+Link another way in two cases:
+
+* If your own customers use Claude through your product on Claude in Microsoft Foundry, don’t link the Azure subscription yourself. Your Anthropic account team links your Foundry organization instead. For what to send them, see [If you use Microsoft Foundry](user-profiles/platforms.md#if-you-use-microsoft-foundry) in Use user profiles on a cloud platform.
+* To get Enterprise Frontier Safeguards (EFS) or zero data retention (ZDR) on Amazon Bedrock, start the link from AWS. For EFS, follow [Enterprise Frontier Safeguards on Amazon Bedrock](enterprise-frontier-safeguards/setup-amazon-bedrock.md). For ZDR for your end customers, follow [Set up ZDR for your end customers](user-profiles/offer-zero-data-retention.md#set-up-zdr-for-your-end-customers). For ZDR for your company’s own use, ask your account team how to start.
+
+## How linked cloud accounts work
+
+You enter the account’s ID in the Verification Portal, where organizations request Anthropic’s programs. An admin of the account runs a short setup in your cloud, and the portal checks the result. Only someone who administers the account can run the setup, so the link shows Anthropic that the account is yours.
+
+A link isn’t an approval. Your organization still needs approval for each program, and some programs have access levels that you turn on for each account. Programs that you’re already approved for can apply once an account is linked, so link only the accounts that should have them.
+
+- [Link a cloud account](linked-cloud-accounts/setup.md): End with an account that shows as Linked in the Verification Portal
+
+## Turn on program access for a linked account
+
+The Cyber Verification Program has access levels that you turn on for each linked AWS account or Google Cloud project. Once your organization is approved, turn them on under **Access on linked accounts** on the program’s page in the portal. The portal can ask for billing details first, and a change can take some time to reach the account.
+
+For what each platform needs, see [What to do after you’re approved](../../help/safeguards/cyber-verification-program.md#what-to-do-after-youre-approved) in the Claude Help Center. With EFS, read [Use the Cyber Verification Program with Enterprise Frontier Safeguards](enterprise-frontier-safeguards/cyber-verification-program.md) first, because some platforms need different steps.
+
+## Refresh a linked account
+
+You might set up Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS after you link the account. A refresh verifies the account again and links its new Claude Platform organization to yours.
+
+You can’t undo that link yourself, so first [check for reasons to wait](linked-cloud-accounts/setup.md#1-check-for-reasons-to-wait), as you would before you link an account.
+
+To refresh, open the account on the portal’s **Linked accounts** page and click **Refresh**. Only an AWS account or Google Cloud project that you linked with the steps in [Link a cloud account](linked-cloud-accounts/setup.md) has the button.
+
+## Considerations
+
+Before you link a cloud account, plan for the following:
+
+* **Data retention:** Contact your Anthropic account team first if the account already has ZDR or a data retention exemption, or if you offer end customers ZDR. Setup starts with a step to [check for reasons to wait](linked-cloud-accounts/setup.md#1-check-for-reasons-to-wait).
+* **Unlinking:** Only Anthropic can unlink an account or move it to another organization, as [Remove access or unlink the account](linked-cloud-accounts/setup.md#remove-access-or-unlink-the-account) explains.
+* **Program availability:** A link can’t make a program work on a platform that doesn’t offer it. The Claude Help Center lists the [platforms that offer the Cyber Verification Program](../../help/safeguards/cyber-verification-program.md#availability).
+* **Access to your cloud:** When you [grant verification access](linked-cloud-accounts/setup.md#4-grant-verification-access), Anthropic gets read access that differs by cloud. You can remove it later.
+* **Limits:** An account can be linked to one organization at a time. You can link 10 accounts on each cloud by default, and organizations that are linked together in the portal share that limit. After that, the portal says [“Account limit reached”](linked-cloud-accounts/troubleshooting.md#the-portal-says-account-limit-reached).
+
+## Availability
+
+A link covers these platforms in the account:
+
+| What you link | Platforms that the link covers |
+| --- | --- |
+| AWS account | Amazon Bedrock and Claude Platform on AWS |
+| Google Cloud project | Claude Models on Google Cloud (Anthropic managed) and Claude Models on Google Cloud (Google managed) |
+| Azure subscription | Claude in Microsoft Foundry |
+
+## More on linked cloud accounts
+
+- [Link a cloud account](linked-cloud-accounts/setup.md): Identify the account, grant verification access, and verify
+- [Linked cloud accounts troubleshooting](linked-cloud-accounts/troubleshooting.md): Match what you see in the portal to its fix

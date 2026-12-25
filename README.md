@@ -1,124 +1,116 @@
 # Claude Wiki
 
-An unofficial Markdown mirror of Anthropic's Claude documentation: the Claude API platform docs, Claude Code docs, the Help Center, the Model Context Protocol site, Anthropic's news, research, and customer-story pages, and Anthropic's public GitHub cookbooks and plugin docs. Every page is a plain `.md` file with YAML frontmatter, sorted into numbered topic folders, so the whole corpus can be grepped, diffed, indexed for RAG, or fed straight to a model.
+An unofficial Markdown mirror of Anthropic's Claude documentation, checked against upstream every day. One plain `.md` file per upstream page, so it can be read offline, grepped, diffed, or handed to a model.
+
+**[What changed →](./CHANGELOG.md)**
 
 Not affiliated with or endorsed by Anthropic.
 
----
+## Folders
 
-## Layout
+| Building with Claude | |
+|---|---|
+| [`claude-code/`](./claude-code/) | Claude Code: setup, settings, hooks, plugins, workflows, cloud and enterprise |
+| [`agent-sdk/`](./agent-sdk/) | Claude Agent SDK, Python and TypeScript |
+| [`api-guides/`](./api-guides/) | Claude Platform guides: models, prompting, tools, managed agents, administration |
+| [`api-reference/`](./api-reference/) | Every API endpoint, plus errors, rate limits and versioning |
+| [`mcp/`](./mcp/) | Model Context Protocol: docs, every specification version, SEPs, registry, reference servers |
+| [`agent-skills/`](./agent-skills/) | The open Agent Skills format |
+| [`cookbook/`](./cookbook/) | Example notebooks, and Claude Code plugins, mods and commands, from GitHub |
 
-| Folder | What's in it |
-|--------|--------------|
-| [`01-Getting-Started`](./01-Getting-Started/) | Intros, quickstarts, first-run setup |
-| [`02-Claude-Code-CLI`](./02-Claude-Code-CLI/) | Claude Code docs: setup, settings, commands, workflows, cloud providers |
-| [`03-IDE-Integrations`](./03-IDE-Integrations/) | Claude Code in VS Code, JetBrains, and Chrome |
-| [`04-API-Reference`](./04-API-Reference/) | Claude Platform docs: `Endpoints/` (per-SDK API reference), `Admin/`, `Agents-Tools/`, `Guides/`, `About/`, `Test-Evaluate/`, `Other/` |
-| [`05-Agent-SDK`](./05-Agent-SDK/) | Agent SDK guides and Python / TypeScript references |
-| [`06-MCP-Tools`](./06-MCP-Tools/) | Model Context Protocol: `Spec/` (current and draft), `Spec-Archive/` (older versions), `SEPs/`, `Registry/`, `Extensions/`, `Tutorials/`, `Community/`, `General/` |
-| [`07-Hooks`](./07-Hooks/) | Claude Code hooks and hook-related plugin docs |
-| [`08-Plugins-Skills`](./08-Plugins-Skills/) | Plugins, Agent Skills, marketplaces, plugin and skill source docs |
-| [`09-Agents-Patterns`](./09-Agents-Patterns/) | Subagents, agent design patterns, agent cookbooks |
-| [`10-Prompting-Guides`](./10-Prompting-Guides/) | Prompt engineering |
-| [`11-RAG-Search`](./11-RAG-Search/) | Retrieval, embeddings, search cookbooks |
-| [`12-Eval-Testing`](./12-Eval-Testing/) | Evals, testing, moderation |
-| [`13-Enterprise-Admin`](./13-Enterprise-Admin/) | Team / Enterprise administration, identity, security, network and gateway setup |
-| [`14-Connectors`](./14-Connectors/) | Connectors directory and integrations |
-| [`15-Claude-AI-Features`](./15-Claude-AI-Features/) | claude.ai product features: Projects, Artifacts, memory, Cowork, etc. |
-| [`16-Mobile-Desktop`](./16-Mobile-Desktop/) | Desktop and mobile apps |
-| [`17-Billing-Plans`](./17-Billing-Plans/) | Plans, pricing, usage limits, invoices |
-| [`18-Industry-UseCases`](./18-Industry-UseCases/) | Customer case studies and industry solution pages |
-| [`19-Reference`](./19-Reference/) | Anthropic news, research, engineering posts, and converted PDFs (system cards, reports) |
-| [`20-Models`](./20-Models/) | Model overviews, choosing a model, deprecations, release notes |
-| [`21-Account-Support`](./21-Account-Support/) | Account, login, and troubleshooting articles |
-| [`22-Safety-Policy`](./22-Safety-Policy/) | Usage policy, safety, privacy, trust |
+| Using Claude | |
+|---|---|
+| [`release-notes/`](./release-notes/) | What Anthropic shipped, one page per change, by year |
+| [`claude-apps/`](./claude-apps/) | Claude on the web, desktop, Slack and Office: connectors, plugins, skills, Cowork, Claude Tag |
+| [`help/`](./help/) | Help Center: apps, plans, billing, accounts, connectors, and the Privacy Center |
+| [`academy/`](./academy/) | Claude Academy: step-by-step tutorials and use cases |
+| [`product/`](./product/) | Products, pricing, solutions, partners |
+| [`blog/`](./blog/) | Articles from claude.com, by year |
+| [`customers/`](./customers/) | Case studies |
 
-Each top-level folder also has:
+| Anthropic | |
+|---|---|
+| [`news/`](./news/) | Announcements, by year |
+| [`research/`](./research/) | Research posts, by year |
+| [`engineering/`](./engineering/) | Engineering posts |
+| [`papers/`](./papers/) | Text of published PDFs: system cards, papers, policy documents |
+| [`company/`](./company/) | Policies, model overviews, programs |
 
-- `INDEX.md`: its pages, grouped by subfolder, with titles and a one-line excerpt.
-- `llms.txt`: every page in the category concatenated into a single file, with each page's title, upstream URL and path, ready to drop into a model's context. `04-API-Reference` is too large for one file, so its `llms.txt` lists one file per subfolder, and `Endpoints/` is split by SDK language (`Endpoints/llms-python.txt`, `Endpoints/llms-typescript.txt`, ...).
+Each of these folders opens with a list of its pages and what each one is about.
 
-### Top-level files
+Some topics have two homes: how Claude works in Slack, Chrome or Office is documented in `claude-apps/`, and questions about using it are answered in `help/`.
 
-| File | Purpose |
-|------|---------|
-| [`INDEX.md`](./INDEX.md) | Entry point linking every category index and `llms.txt` |
-| [`TAGS.md`](./TAGS.md) | Every page grouped by topic tag |
-| [`WHATS-NEW.md`](./WHATS-NEW.md) | Pages added, changed, or removed upstream in the last 7 days |
-| [`CHANGELOG.md`](./CHANGELOG.md) | The same for the last 90 days |
-| [`wiki/tags.json`](./wiki/tags.json) | `{ tag: [path, ...] }`, the machine-readable form of `TAGS.md` |
-| [`wiki/crossrefs.json`](./wiki/crossrefs.json) | `{ path: { outlinks, backlinks, external_links } }`, the internal link graph |
-| [`wiki/manifest.json`](./wiki/manifest.json) | `{ source_url: { path, title, category, hash, fetched_at } }` for every page, including alias URLs |
-| [`wiki/changelog.json`](./wiki/changelog.json) | The dated change records behind `CHANGELOG.md` |
+## Finding a page
 
-These files are regenerated on every sync, so they are the place to look for current page counts.
+**From its address.** In the documentation of Claude Code and the API, the path mostly follows the address:
 
----
+| Upstream | Here |
+|---|---|
+| `code.claude.com/docs/en/hooks` | `claude-code/hooks.md` |
+| `code.claude.com/docs/en/agent-sdk/python` | `agent-sdk/python.md` |
+| `platform.claude.com/docs/en/build-with-claude/prompt-caching` | `api-guides/build-with-claude/prompt-caching.md` |
+| `platform.claude.com/docs/en/api/messages/create` | `api-reference/messages/create.md` |
 
-## Page format
+Underscores become hyphens, and a few names are shortened. Other pages are filed by topic or year. So if there is no such file, look the address up:
+
+```sh
+grep -F '"https://www.anthropic.com/news/claude-opus-4-6"' index.jsonl | jq -r .path
+```
+
+This also finds many addresses that upstream has since redirected. Some sites moved as a whole; look their pages up under the new address:
+
+| Old address | Look up |
+|---|---|
+| `claude.com/blog/X` | `claude.com/resources/articles/X` |
+| `www.anthropic.com/engineering/X` | `www.anthropic.com/research/X` |
+| `docs.anthropic.com/en/docs/claude-code/X` | `code.claude.com/docs/en/X` |
+| `docs.anthropic.com/en/docs/X` | `platform.claude.com/docs/en/X` |
+| `docs.anthropic.com/en/api/X` | `platform.claude.com/docs/en/api/X` |
+| `support.anthropic.com/…` | `support.claude.com/…` |
+
+`docs.claude.com` moved like `docs.anthropic.com`. For a Help Center article its number is enough: `grep -F '/articles/8114491-' index.jsonl`. If nothing is printed, search for the last part of the address. A page keeps its path once it is here, except in `papers/unsorted/`, where PDFs wait to be filed.
+
+**From its words.**
+
+```sh
+git clone --depth 1 https://github.com/johnzfitch/claude-wiki.git && cd claude-wiki
+
+grep -ril "prompt caching" api-guides            # full text, one folder
+grep -i "rate limit" index.jsonl | jq -r .path   # titles and descriptions
+```
+
+[`index.jsonl`](./index.jsonl) has one line per page with its `path`, `url`, `title` and `description`, and where known `published`, `updated` and `aliases` (other addresses of the same page). [`llms.txt`](./llms.txt) is a short map for agents.
+
+## What a page looks like
 
 ```markdown
 ---
-title: "Best practices for Claude Code - Claude Code Docs"
-source_url: "https://code.claude.com/docs/en/best-practices"
-category: "02-Claude-Code-CLI"
-fetched_at: "2026-09-26T06:38:03Z"
-tags: ["claude-code"]
+title: "Hooks reference"
+source_url: https://code.claude.com/docs/en/hooks
+description: "Reference for Claude Code hook events, configuration schema, …"
+updated: 2026-12-19
 ---
-...
+
+# Hooks reference
+…
 ```
 
-- **`source_url`**: the upstream page. Every page has one.
-- **`fetched_at`**: when the copy was captured. Pages matched to their upstream source after capture (mostly cookbook notebooks and plugin files from GitHub) have no `fetched_at`.
-- **`last_modified`**: the upstream `Last-Modified` header, when the site sends one. It appears on pages fetched from 2026-09-30 on.
-- **One file per upstream page.** When a page was captured more than once, the newest capture is kept. When the same text is served at several URLs (for example `/iam` and `/authentication`), one file is kept and `wiki/manifest.json` lists the other URLs with `alias_of`.
-- **Filenames come from the upstream URL path**, so they stay stable when a page's title changes.
-- Links between mirrored pages are relative `.md` links; site-relative links to pages that aren't mirrored point at the upstream URL.
+`updated` is the day the text last changed, not the day it was checked. A page without `updated` has not changed since 25 December 2026, when this mirror was rebuilt, and upstream gives no earlier date for it. Posts, release notes and papers whose date is known also carry `published`. Where upstream has no description, the page's first sentence stands in, and for a group of API endpoints the names of what is in it. Links between mirrored pages are relative; all others point at the original.
 
----
+## Changelog
 
-## Using it
+[`CHANGELOG.md`](./CHANGELOG.md) has one row per day with the highlights. Each day links to its own page, for example `changelog/2026-12/24.md`, which lists everything added, edited (with the headings touched and lines added and removed) or removed. Entries are only ever added.
 
-```sh
-git clone --depth 1 https://github.com/johnzfitch/claude-wiki.git
-cd claude-wiki
-
-# full-text search
-grep -rl "prompt caching" --include=*.md .
-
-# everything tagged "hooks"
-jq -r '.hooks[]' wiki/tags.json
-
-# which pages link to a given page
-jq -r '."05-Agent-SDK/agent-sdk-overview.md".backlinks[]' wiki/crossrefs.json
-
-# where a page came from and when
-grep -E '^(source_url|fetched_at):' 02-Claude-Code-CLI/best-practices.md
-
-# the local file for an upstream URL
-jq -r '.pages["https://code.claude.com/docs/en/hooks"].path' wiki/manifest.json
-```
-
-For quick LLM context on a single topic, use that folder's `llms.txt`. For RAG, chunk on the Markdown headings and keep `title`, `source_url`, and `fetched_at` as metadata so answers can cite the upstream page.
-
----
+The commit history works the same way: a day's commit contains that day's edits, so in a full clone (without `--depth 1`) `git log -p claude-code/hooks.md` is the page's real history. Besides those, a commit may re-point links to pages that were added or moved, or follow an improvement of the converter; neither changes `updated` nor counts as an update in the changelog. Before 25 December 2026 this repository used numbered folders; [this table](./changelog/old-paths.tsv) maps those paths to the new ones. Where the second column is empty, this mirror does not have the page; the third column is its address upstream.
 
 ## Sources
 
-Pages are pulled from:
+[platform.claude.com](https://platform.claude.com/docs), [code.claude.com](https://code.claude.com/docs), [support.claude.com](https://support.claude.com), [privacy.claude.com](https://privacy.claude.com), [academy.claude.com](https://academy.claude.com), [claude.com](https://claude.com) (with its [docs](https://claude.com/docs)), [anthropic.com](https://www.anthropic.com), [modelcontextprotocol.io](https://modelcontextprotocol.io), [agentskills.io](https://agentskills.io), and the documentation in these GitHub repositories: [`anthropics/claude-cookbooks`](https://github.com/anthropics/claude-cookbooks), [`anthropics/claude-code`](https://github.com/anthropics/claude-code), [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) and [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers), plus the READMEs of the MCP Python and TypeScript SDKs. English pages only.
 
-- [platform.claude.com](https://platform.claude.com/docs): Claude API / Platform docs
-- [code.claude.com](https://code.claude.com/docs): Claude Code and Agent SDK docs
-- [support.claude.com](https://support.claude.com): Help Center
-- [modelcontextprotocol.io](https://modelcontextprotocol.io): MCP specification and guides
-- [anthropic.com](https://www.anthropic.com) and [claude.com](https://www.claude.com): news, research, customer stories, solution pages, PDFs
-- GitHub: [anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks), [anthropics/claude-code](https://github.com/anthropics/claude-code) plugin docs, and a few other `anthropics` / `modelcontextprotocol` repositories
-- [agentskills.io](https://agentskills.io): Agent Skills format docs
+Not included: images and videos (`*[Image: …]*` holds the description of one); on claude.com the plugin marketplace, events, webinars and the web guides under `/resources/guides/` (some are in `papers/guides/` as PDFs); job pages; the courses of Claude Academy; and the developer blog on [claude.dev](https://claude.dev), whose terms do not allow republishing. The API reference is the language-neutral version; upstream also has a copy per SDK language.
 
-A scheduled job checks upstream daily and publishes here, as `Sync docs from upstream` commits, only when something changed. The upstream site is always authoritative; check `fetched_at` to see how current a page is.
-
----
+Two things differ from upstream on purpose. Strings shaped like real credentials are cut after their prefix, as in `AKIA[REDACTED]`. And a few sentences that read as instructions for switching off an agent's safety controls are put in other words; `[reworded in this mirror]` follows each of them. The original is always at the page's `source_url`.
 
 ## License
 
-All documentation content is authored by and belongs to Anthropic and remains under Anthropic's terms. See [`LICENSE`](./LICENSE) and <https://www.anthropic.com/terms>. This mirror exists for offline reading and searchability.
+The content belongs to Anthropic and remains under [Anthropic's terms](https://www.anthropic.com/terms); see [`LICENSE`](./LICENSE).

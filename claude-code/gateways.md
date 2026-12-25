@@ -1,0 +1,69 @@
+---
+title: "Run Claude Code through a gateway"
+source_url: https://code.claude.com/docs/en/gateways
+description: "Route Claude Code through a self-hosted gateway for centralized credentials, usage tracking, and cost controls. Covers the architecture, Anthropic's Claude apps gateway, and using other gateway products."
+updated: 2026-12-23
+---
+
+# Run Claude Code through a gateway
+
+A gateway is a proxy your organization runs between Claude Code and a model provider. Developers authenticate to the gateway rather than holding provider credentials, so authentication, usage tracking, budgets, and audit logging happen in one place you control.
+
+Claude Code includes a self-hosted gateway, [Claude apps gateway](claude-apps-gateway.md), in the `claude` binary. If your organization already runs an [LLM gateway](llm-gateway.md), Claude Code works with that too.
+
+## How a gateway works
+
+Claude Code sends each model request to the gateway. The gateway authenticates the developer, applies the access and budget rules you configure, and forwards the request to your provider with the organization's credential.
+
+The provider can be Anthropic's API or a [cloud provider](third-party-integrations.md) such as Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry. With Claude apps gateway, or another gateway that exposes a single Anthropic-format endpoint, changing provider doesn't require touching developer machines.
+
+*[Image: Diagram showing Claude Code routing through a gateway. In a developer machines zone, the Claude Code CLI and VS Code extension send requests to the gateway address with a per-developer credential. In a zone labeled your infrastructure, the gateway handles authentication, usage tracking, budgets, and routing, and forwards requests with your organization's credential. In a model providers zone, a solid arrow leads to the provider you configure, shown as the Anthropic API, and dashed arrows lead to other provider options, illustrated with Amazon Bedrock, Google Cloud, and Microsoft Foundry as examples.]*
+
+Two kinds of credential are involved:
+
+* **Developer credential**: each developer has their own, issued by the gateway or through a [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts). It authenticates them to the gateway and identifies them in usage tracking
+* **Provider credential**: the gateway has it and uses it to call your provider account
+
+## Choose a gateway
+
+Claude Code works with Anthropic's own gateway or with a gateway your organization already runs.
+
+### Claude apps gateway
+
+Claude apps gateway is Anthropic's self-hosted gateway, included in the `claude` binary. It routes to Amazon Bedrock, Claude Platform on AWS, Google Cloud, Microsoft Foundry, or the Anthropic API as the upstream. Developers sign in with your corporate identity provider through `/login`, the gateway enforces model access and [managed settings](managed-settings.md) by IdP group, and it emits [OpenTelemetry Protocol (OTLP)](monitoring-usage.md) usage metrics to your own observability stack.
+
+See [Availability and limitations](claude-apps-gateway.md#availability-and-limitations) for what gateway sessions lose.
+
+> [!NOTE]
+> Gateway sign-in is a browser SSO step that a developer approves. Point CI pipelines directly at your upstream, such as Amazon Bedrock. See [CI pipelines and remote machines](claude-apps-gateway.md#ci-pipelines-and-remote-machines).
+
+See [Claude apps gateway](claude-apps-gateway.md) to deploy it.
+
+### Other gateways
+
+If your organization already runs an LLM gateway or API gateway, you can use it instead. Anthropic doesn't endorse, maintain, or audit other gateway products, and doesn't support routing Claude Code to non-Claude models through any gateway. See [Other LLM gateways](llm-gateway.md) for the admin rollout checklist, what a gateway must implement, and how to point Claude Code at it.
+
+## Subscriptions and gateways
+
+When developers connect through a gateway with a gateway credential, usage is billed to your organization's provider account at API rates, and their claude.ai subscriptions aren't used or charged.
+
+If you set only `ANTHROPIC_BASE_URL`, with no gateway credential or [company sign-in](llm-gateway-rollout.md#set-up-sign-in-with-company-accounts), a saved claude.ai login stays the active credential. Requests still route through the gateway, but the subscription's usage limits and billing apply. [Other LLM gateways](llm-gateway.md#subscriptions-and-gateways) covers that configuration and what the gateway has to forward for it to work.
+
+## Configure separately from the gateway
+
+A gateway routes model API requests. A few things you might expect it to handle are configured elsewhere:
+
+* **Which model answers**: pick the model with the `/model` command or [model environment variables](model-config.md#setting-your-model). The gateway decides where requests go, not which model the developer selects. Claude apps gateway can bound the choice with a per-group `availableModels` allowlist, but the developer still picks within it.
+* **Other network traffic**: Claude Code itself sends version checks and downloads directly to Anthropic, separate from the gateway path. Your network still needs egress to the [required domains](network-config.md), or set [`CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`](env-vars.md) to turn off the optional streams.
+* **Client telemetry**: Claude Code disables its Anthropic-bound client analytics when a session signs in to a Claude apps gateway. To keep pre-sign-in startup analytics off as well, deliver [`DISABLE_TELEMETRY`](managed-settings.md#turn-telemetry-off-for-your-organization) in the [client-side managed settings](claude-apps-gateway-config.md#client-side-managed-settings) on each device.
+* **Client telemetry on other gateways**: whether Claude Code sends the optional client telemetry stream depends on your provider, and the [telemetry defaults table](data-usage.md#default-behaviors-by-api-provider) covers each case.
+* **Telemetry destinations**: where Claude Code sends a gateway session's telemetry depends on how the session signed in, and [What's enforced on developers](claude-apps-gateway.md#whats-enforced-on-developers) says where each kind of session's exports go.
+* **Corporate HTTP proxies**: Claude Code sends its requests, including those to the gateway, through the proxy in `HTTPS_PROXY`. If your network requires a proxy, [configure it](network-config.md). If the proxy applies to a Claude apps gateway you host, [sign-in](claude-apps-gateway.md#prerequisites) needs the proxy's hostname to resolve to private addresses, or the gateway host in `NO_PROXY`.
+
+## Next steps
+
+The next page depends on who runs the gateway.
+
+* [Claude apps gateway](claude-apps-gateway.md) to deploy Anthropic's self-hosted gateway with SSO sign-in and OTLP telemetry
+* [Other LLM gateways](llm-gateway.md) for what a gateway your organization already runs must implement, and how to point Claude Code at it
+* [Set up Claude Code for your organization](admin-setup.md) for the wider rollout decisions a gateway is one part of

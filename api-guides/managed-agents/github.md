@@ -1,0 +1,1144 @@
+---
+title: "Accessing GitHub"
+source_url: https://platform.claude.com/docs/en/managed-agents/github
+description: "Connect your agent to GitHub repositories for cloning, reading, and creating pull requests."
+---
+
+# Accessing GitHub
+
+You can mount a GitHub repository to your session sandbox and connect to the GitHub MCP for making pull requests.
+
+GitHub repositories are cached, so future sessions that use the same repository start faster.
+
+## GitHub MCP and session resources
+
+First, create an agent that declares the GitHub MCP server. The agent definition holds the server URL but no authentication token:
+
+**cURL**
+
+```bash
+curl -fsS https://api.anthropic.com/v1/agents \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "name": "Code Reviewer",
+    "model": "claude-opus-5-6",
+    "system": "You are a code review assistant with access to GitHub.",
+    "mcp_servers": [
+      {
+        "type": "url",
+        "name": "github",
+        "url": "https://api.githubcopilot.com/mcp/"
+      }
+    ],
+    "tools": [
+      {
+        "type": "agent_toolset_20260401",
+        "configs": [
+          {"name": "web_search", "enabled": false},
+          {"name": "web_fetch", "enabled": false}
+        ]
+      },
+      {
+        "type": "mcp_toolset",
+        "mcp_server_name": "github"
+      }
+    ]
+  }'
+```
+
+**CLI**
+
+```bash
+ant apply code-reviewer.md
+```
+
+**`code-reviewer.md`**
+
+```markdown
+---
+name: Code Reviewer
+model: claude-opus-5-6
+mcp_servers:
+  - type: url
+    name: github
+    url: https://api.githubcopilot.com/mcp/
+tools:
+  - type: agent_toolset_20260401
+    configs:
+      - name: web_search
+        enabled: false
+      - name: web_fetch
+        enabled: false
+  - type: mcp_toolset
+    mcp_server_name: github
+---
+
+You are a code review assistant with access to GitHub.
+```
+
+**Python**
+
+```python
+agent = client.beta.agents.create(
+    name="Code Reviewer",
+    model="claude-opus-5-6",
+    system="You are a code review assistant with access to GitHub.",
+    mcp_servers=[
+        {
+            "type": "url",
+            "name": "github",
+            "url": "https://api.githubcopilot.com/mcp/",
+        },
+    ],
+    tools=[
+        {
+            "type": "agent_toolset_20260401",
+            "configs": [
+                {"name": "web_search", "enabled": False},
+                {"name": "web_fetch", "enabled": False},
+            ],
+        },
+        {
+            "type": "mcp_toolset",
+            "mcp_server_name": "github",
+        },
+    ],
+)
+```
+
+**TypeScript**
+
+```typescript
+const agent = await client.beta.agents.create({
+  name: "Code Reviewer",
+  model: "claude-opus-5-6",
+  system: "You are a code review assistant with access to GitHub.",
+  mcp_servers: [
+    {
+      type: "url",
+      name: "github",
+      url: "https://api.githubcopilot.com/mcp/"
+    }
+  ],
+  tools: [
+    {
+      type: "agent_toolset_20260401",
+      configs: [
+        { name: "web_search", enabled: false },
+        { name: "web_fetch", enabled: false }
+      ]
+    },
+    {
+      type: "mcp_toolset",
+      mcp_server_name: "github"
+    }
+  ]
+});
+```
+
+**C#**
+
+```csharp
+var agent = await client.Beta.Agents.Create(new()
+{
+    Name = "Code Reviewer",
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
+    System = "You are a code review assistant with access to GitHub.",
+    McpServers =
+    [
+        new() { Name = "github", Url = "https://api.githubcopilot.com/mcp/" },
+    ],
+    Tools =
+    [
+        new BetaManagedAgentsAgentToolset20260401Params
+        {
+            Configs =
+            [
+                new BetaManagedAgentsWebSearchToolConfigParams { Enabled = false },
+                new BetaManagedAgentsWebFetchToolConfigParams { Enabled = false },
+            ],
+        },
+        new BetaManagedAgentsMcpToolsetParams { McpServerName = "github" },
+    ],
+});
+```
+
+**Go**
+
+```go
+agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
+	Name: "Code Reviewer",
+	Model: anthropic.BetaManagedAgentsModelConfigParams{
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
+	},
+	System: anthropic.String("You are a code review assistant with access to GitHub."),
+	MCPServers: []anthropic.BetaManagedAgentsURLMCPServerParams{
+		{
+			Name: "github",
+			URL:  "https://api.githubcopilot.com/mcp/",
+		},
+	},
+	Tools: []anthropic.BetaAgentNewParamsToolUnion{
+		{
+			OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{
+				Configs: []anthropic.BetaManagedAgentsAgentToolConfigParamsUnion{
+					{OfWebSearch: &anthropic.BetaManagedAgentsWebSearchToolConfigParams{
+						Enabled: anthropic.Bool(false),
+					}},
+					{OfWebFetch: &anthropic.BetaManagedAgentsWebFetchToolConfigParams{
+						Enabled: anthropic.Bool(false),
+					}},
+				},
+			},
+		},
+		{
+			OfMCPToolset: &anthropic.BetaManagedAgentsMCPToolsetParams{
+				MCPServerName: "github",
+			},
+		},
+	},
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+var agent = client.beta().agents().create(AgentCreateParams.builder()
+    .name("Code Reviewer")
+    .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
+    .system("You are a code review assistant with access to GitHub.")
+    .addMcpServer(BetaManagedAgentsUrlMcpServerParams.builder()
+        .name("github")
+        .url("https://api.githubcopilot.com/mcp/")
+        .build())
+    .addTool(BetaManagedAgentsAgentToolset20260401Params.builder()
+        .addConfig(BetaManagedAgentsWebSearchToolConfigParams.builder()
+            .enabled(false)
+            .build())
+        .addConfig(BetaManagedAgentsWebFetchToolConfigParams.builder()
+            .enabled(false)
+            .build())
+        .build())
+    .addTool(BetaManagedAgentsMcpToolsetParams.builder()
+        .mcpServerName("github")
+        .build())
+    .build());
+```
+
+**PHP**
+
+```php
+use Anthropic\Beta\Agents\BetaManagedAgentsAgentToolset20260401Params;
+use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+use Anthropic\Beta\Agents\BetaManagedAgentsWebFetchToolConfigParams;
+use Anthropic\Beta\Agents\BetaManagedAgentsWebSearchToolConfigParams;
+
+$agent = $client->beta->agents->create(
+    name: 'Code Reviewer',
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
+    system: 'You are a code review assistant with access to GitHub.',
+    mcpServers: [
+        [
+            'type' => 'url',
+            'name' => 'github',
+            'url' => 'https://api.githubcopilot.com/mcp/',
+        ],
+    ],
+    tools: [
+        BetaManagedAgentsAgentToolset20260401Params::with(
+            configs: [
+                BetaManagedAgentsWebSearchToolConfigParams::with(enabled: false),
+                BetaManagedAgentsWebFetchToolConfigParams::with(enabled: false),
+            ],
+        ),
+        [
+            'type' => 'mcp_toolset',
+            'mcpServerName' => 'github',
+        ],
+    ],
+);
+```
+
+**Ruby**
+
+```ruby
+agent = client.beta.agents.create(
+  name: "Code Reviewer",
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
+  system_: "You are a code review assistant with access to GitHub.",
+  mcp_servers: [
+    {
+      type: "url",
+      name: "github",
+      url: "https://api.githubcopilot.com/mcp/"
+    }
+  ],
+  tools: [
+    {
+      type: "agent_toolset_20260401",
+      configs: [
+        {name: "web_search", enabled: false},
+        {name: "web_fetch", enabled: false}
+      ]
+    },
+    {
+      type: "mcp_toolset",
+      mcp_server_name: "github"
+    }
+  ]
+)
+```
+
+**Rust**
+
+```rust
+let server = BetaManagedAgentsUrlMcpServerParams::builder()
+    .name("github")
+    .url("https://api.githubcopilot.com/mcp/")
+    .build();
+let toolset = BetaManagedAgentsAgentToolset20260401Params::new()
+    .add_config(BetaManagedAgentsWebSearchToolConfigParams::new().enabled(false))
+    .add_config(BetaManagedAgentsWebFetchToolConfigParams::new().enabled(false));
+
+let params = AgentCreateParams::builder()
+    .name("Code Reviewer")
+    .model(BetaManagedAgentsModel::ClaudeOpus5_6)
+    .system("You are a code review assistant with access to GitHub.")
+    .add_mcp_server(server)
+    .add_tool(toolset)
+    .add_tool(BetaManagedAgentsMcpToolsetParams::new("github"))
+    .build();
+let agent = client.beta().agents().create(params).await?;
+```
+
+**Terraform**
+
+```hcl
+resource "anthropic_beta_agent" "code_reviewer" {
+  name  = "Code Reviewer"
+  model = { id = "claude-opus-5-6" }
+  mcp_servers = [
+    { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+  ]
+  tools = [
+    {
+      agent_toolset_20260401 = {
+        configs = [
+          { web_search = { enabled = false } },
+          { web_fetch = { enabled = false } },
+        ]
+      }
+    },
+    {
+      mcp_toolset = {
+        mcp_server_name = "github"
+      }
+    },
+  ]
+  system = "You are a code review assistant with access to GitHub."
+}
+```
+
+Then create a session that mounts the GitHub repository. With a `limited` [environment](environments.md#networking), session creation fails with a 400 error when the agent declares an MCP server whose host is not in `allowed_hosts` (java, php: `allowedHosts`; csharp, go: `AllowedHosts`). Setting `allow_mcp_servers` (java: `allowMcpServers`; php: `allowMCPServers`; csharp: `AllowMcpServers`; go: `AllowMCPServers`) to `true` in the environment’s networking turns this check off.
+
+**cURL**
+
+```bash
+curl -fsS https://api.anthropic.com/v1/sessions \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d @- <<JSON
+{
+  "agent": "$agent_id",
+  "environment_id": "$environment_id",
+  "resources": [
+    {
+      "type": "github_repository",
+      "url": "https://github.com/org/repo",
+      "mount_path": "/workspace/repo",
+      "authorization_token": "ghp_your_github_token"
+    }
+  ]
+}
+JSON
+```
+
+**CLI**
+
+```bash
+ant beta:sessions create \
+  --agent "$AGENT_ID" \
+  --environment-id "$ENVIRONMENT_ID" <<'EOF'
+resources:
+  - type: github_repository
+    url: https://github.com/org/repo
+    mount_path: /workspace/repo
+    authorization_token: ghp_your_github_token
+EOF
+```
+
+**Python**
+
+```python
+session = client.beta.sessions.create(
+    agent=agent.id,
+    environment_id=environment.id,
+    resources=[
+        {
+            "type": "github_repository",
+            "url": "https://github.com/org/repo",
+            "mount_path": "/workspace/repo",
+            "authorization_token": "ghp_your_github_token",
+        },
+    ],
+)
+```
+
+**TypeScript**
+
+```typescript
+const session = await client.beta.sessions.create({
+  agent: agent.id,
+  environment_id: environment.id,
+  resources: [
+    {
+      type: "github_repository",
+      url: "https://github.com/org/repo",
+      mount_path: "/workspace/repo",
+      authorization_token: "ghp_your_github_token"
+    }
+  ]
+});
+```
+
+**C#**
+
+```csharp
+var session = await client.Beta.Sessions.Create(new()
+{
+    Agent = agent.ID,
+    EnvironmentID = environment.ID,
+    Resources =
+    [
+        new BetaManagedAgentsGitHubRepositoryResourceParams
+        {
+            Url = "https://github.com/org/repo",
+            MountPath = "/workspace/repo",
+            AuthorizationToken = "ghp_your_github_token",
+        },
+    ],
+});
+```
+
+**Go**
+
+```go
+session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
+	Agent:         anthropic.BetaSessionNewParamsAgentUnion{OfString: anthropic.String(agent.ID)},
+	EnvironmentID: environment.ID,
+	Resources: []anthropic.BetaSessionNewParamsResourceUnion{
+		{
+			OfGitHubRepository: &anthropic.BetaManagedAgentsGitHubRepositoryResourceParams{
+				URL:                "https://github.com/org/repo",
+				MountPath:          anthropic.String("/workspace/repo"),
+				AuthorizationToken: "ghp_your_github_token",
+			},
+		},
+	},
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+var session = client.beta().sessions().create(SessionCreateParams.builder()
+    .agent(agent.id())
+    .environmentId(environment.id())
+    .addResource(BetaManagedAgentsGitHubRepositoryResourceParams.builder()
+        .url("https://github.com/org/repo")
+        .mountPath("/workspace/repo")
+        .authorizationToken("ghp_your_github_token")
+        .build())
+    .build());
+```
+
+**PHP**
+
+```php
+$session = $client->beta->sessions->create(
+    agent: $agent->id,
+    environmentID: $environment->id,
+    resources: [
+        [
+            'type' => 'github_repository',
+            'url' => 'https://github.com/org/repo',
+            'mountPath' => '/workspace/repo',
+            'authorizationToken' => 'ghp_your_github_token',
+        ],
+    ],
+);
+```
+
+**Ruby**
+
+```ruby
+session = client.beta.sessions.create(
+  agent: agent.id,
+  environment_id: environment.id,
+  resources: [
+    {
+      type: "github_repository",
+      url: "https://github.com/org/repo",
+      mount_path: "/workspace/repo",
+      authorization_token: "ghp_your_github_token"
+    }
+  ]
+)
+```
+
+**Rust**
+
+```rust
+let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+    .mount_path("/workspace/repo")
+    .authorization_token("ghp_your_github_token");
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .add_resource(repo)
+    .build();
+let session = client.beta().sessions().create(params).await?;
+```
+
+A `github_repository` resource accepts the following fields:
+
+| Field | Description |
+| --- | --- |
+| `type` (csharp, go: `Type`) | Required. Must be `"github_repository"`. |
+| `url` (csharp: `Url`; go: `URL`) | Required. The repository’s HTTPS URL in the form `https://github.com/<owner>/<repo>`, without a `.git` suffix. Other forms, including SSH URLs, are rejected with an `invalid_request_error`. |
+| `authorization_token` (java, php: `authorizationToken`; csharp, go: `AuthorizationToken`) | Optional. The GitHub token used to clone the repository and to push to it. Without a token, a private repository fails to clone after the session is created. A public repository clones without a token, and the agent can commit in its clone, but `git push` fails. It is not echoed in API responses. See [Token permissions](#token-permissions). |
+| `mount_path` (java, php: `mountPath`; csharp, go: `MountPath`) | Optional. The directory under `/workspace` to clone the repository into. Defaults to `/workspace/<repo-name>`. |
+| `checkout` (csharp, go: `Checkout`) | Optional. A branch (`{"type": "branch", "name": "main"}`) or commit (`{"type": "commit", "sha": "..."}`) to check out. Defaults to the repository’s default branch. |
+
+Mounting a repository also loads any skills stored in its root `.claude/skills` directory. Skills are discovered once for each session, from the repository state checked out at session start. See [Load skills from a GitHub repository](skills.md#load-skills-from-a-github-repository).
+
+## Token permissions
+
+When providing a GitHub token, use the minimum required permissions:
+
+| Action | Required scopes |
+| --- | --- |
+| Clone private repos | `repo` |
+| Create PRs | `repo` |
+| Read issues | `repo` (private) or `public_repo` |
+| Create issues | `repo` (private) or `public_repo` |
+
+> [!WARNING]
+> Use fine-grained personal access tokens with minimum required permissions. Avoid using tokens with broad access to your GitHub account.
+
+## Multiple repositories
+
+Mount multiple repositories by adding entries to the `resources` (csharp, go: `Resources`) array:
+
+**cURL**
+
+```bash
+curl -fsS https://api.anthropic.com/v1/sessions \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d @- <<JSON
+{
+  "agent": "$agent_id",
+  "environment_id": "$environment_id",
+  "resources": [
+    {
+      "type": "github_repository",
+      "url": "https://github.com/org/frontend",
+      "mount_path": "/workspace/frontend",
+      "authorization_token": "ghp_your_github_token"
+    },
+    {
+      "type": "github_repository",
+      "url": "https://github.com/org/backend",
+      "mount_path": "/workspace/backend",
+      "authorization_token": "ghp_your_github_token"
+    }
+  ]
+}
+JSON
+```
+
+**CLI**
+
+```bash
+ant beta:sessions create \
+  --agent "$AGENT_ID" \
+  --environment-id "$ENVIRONMENT_ID" <<'EOF'
+resources:
+  - type: github_repository
+    url: https://github.com/org/frontend
+    mount_path: /workspace/frontend
+    authorization_token: ghp_your_github_token
+  - type: github_repository
+    url: https://github.com/org/backend
+    mount_path: /workspace/backend
+    authorization_token: ghp_your_github_token
+EOF
+```
+
+**Python**
+
+```python
+resources = [
+    {
+        "type": "github_repository",
+        "url": "https://github.com/org/frontend",
+        "mount_path": "/workspace/frontend",
+        "authorization_token": "ghp_your_github_token",
+    },
+    {
+        "type": "github_repository",
+        "url": "https://github.com/org/backend",
+        "mount_path": "/workspace/backend",
+        "authorization_token": "ghp_your_github_token",
+    },
+]
+```
+
+**TypeScript**
+
+```typescript
+const resources = [
+  {
+    type: "github_repository",
+    url: "https://github.com/org/frontend",
+    mount_path: "/workspace/frontend",
+    authorization_token: "ghp_your_github_token"
+  },
+  {
+    type: "github_repository",
+    url: "https://github.com/org/backend",
+    mount_path: "/workspace/backend",
+    authorization_token: "ghp_your_github_token"
+  }
+];
+```
+
+**C#**
+
+```csharp
+BetaManagedAgentsGitHubRepositoryResourceParams[] resources =
+[
+    new()
+    {
+        Url = "https://github.com/org/frontend",
+        MountPath = "/workspace/frontend",
+        AuthorizationToken = "ghp_your_github_token",
+    },
+    new()
+    {
+        Url = "https://github.com/org/backend",
+        MountPath = "/workspace/backend",
+        AuthorizationToken = "ghp_your_github_token",
+    },
+];
+```
+
+**Go**
+
+```go
+resources := []anthropic.BetaSessionNewParamsResourceUnion{
+	{
+		OfGitHubRepository: &anthropic.BetaManagedAgentsGitHubRepositoryResourceParams{
+			URL:                "https://github.com/org/frontend",
+			MountPath:          anthropic.String("/workspace/frontend"),
+			AuthorizationToken: "ghp_your_github_token",
+		},
+	},
+	{
+		OfGitHubRepository: &anthropic.BetaManagedAgentsGitHubRepositoryResourceParams{
+			URL:                "https://github.com/org/backend",
+			MountPath:          anthropic.String("/workspace/backend"),
+			AuthorizationToken: "ghp_your_github_token",
+		},
+	},
+}
+```
+
+**Java**
+
+```java
+var resources = List.of(
+    BetaManagedAgentsGitHubRepositoryResourceParams.builder()
+        .url("https://github.com/org/frontend")
+        .mountPath("/workspace/frontend")
+        .authorizationToken("ghp_your_github_token")
+        .build(),
+    BetaManagedAgentsGitHubRepositoryResourceParams.builder()
+        .url("https://github.com/org/backend")
+        .mountPath("/workspace/backend")
+        .authorizationToken("ghp_your_github_token")
+        .build());
+```
+
+**PHP**
+
+```php
+$resources = [
+    [
+        'type' => 'github_repository',
+        'url' => 'https://github.com/org/frontend',
+        'mountPath' => '/workspace/frontend',
+        'authorizationToken' => 'ghp_your_github_token',
+    ],
+    [
+        'type' => 'github_repository',
+        'url' => 'https://github.com/org/backend',
+        'mountPath' => '/workspace/backend',
+        'authorizationToken' => 'ghp_your_github_token',
+    ],
+];
+```
+
+**Ruby**
+
+```ruby
+resources = [
+  {
+    type: "github_repository",
+    url: "https://github.com/org/frontend",
+    mount_path: "/workspace/frontend",
+    authorization_token: "ghp_your_github_token"
+  },
+  {
+    type: "github_repository",
+    url: "https://github.com/org/backend",
+    mount_path: "/workspace/backend",
+    authorization_token: "ghp_your_github_token"
+  }
+]
+```
+
+**Rust**
+
+```rust
+let resources = [
+    BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/frontend")
+        .mount_path("/workspace/frontend")
+        .authorization_token("ghp_your_github_token"),
+    BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/backend")
+        .mount_path("/workspace/backend")
+        .authorization_token("ghp_your_github_token"),
+];
+```
+
+## Managing repositories on a running session
+
+After you create a session, you can list its repository resources and rotate their authorization tokens. Each resource has an `id` (csharp, go: `ID`) returned at session creation time (or through `GET /v1/sessions/{session_id}/resources` (python, typescript, ruby: `client.beta.sessions.resources.list()`; go, csharp: `client.Beta.Sessions.Resources.List()`; java, rust: `client.beta().sessions().resources().list()`; php: `$client->beta->sessions->resources->list()`; cli: `ant beta:sessions:resources list`)) that you use for updates. Repositories are attached for the lifetime of the session; to change which repositories are mounted, create a new session.
+
+**cURL**
+
+```bash
+# List resources on the session
+curl -fsS "https://api.anthropic.com/v1/sessions/$session_id/resources" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json"
+
+# Rotate the authorization token
+curl -fsS \
+  "https://api.anthropic.com/v1/sessions/$session_id/resources/$repo_resource_id" \
+  # ...
+  -d @- <<'JSON'
+{
+  "authorization_token": "ghp_your_new_github_token"
+}
+JSON
+```
+
+**CLI**
+
+```bash
+# List resources on the session
+ant beta:sessions:resources list --session-id "$SESSION_ID"
+
+# Rotate the authorization token on a specific resource
+ant beta:sessions:resources update \
+  --session-id "$SESSION_ID" \
+  --resource-id "$RESOURCE_ID" \
+  --authorization-token "ghp_your_new_github_token"
+```
+
+**Python**
+
+```python
+# List resources on the session
+listed = client.beta.sessions.resources.list(session.id)
+repo_resource_id = listed.data[0].id
+print(repo_resource_id)  # "sesrsc_01ABC..."
+
+# Rotate the authorization token
+client.beta.sessions.resources.update(
+    repo_resource_id,
+    session_id=session.id,
+    authorization_token="ghp_your_new_github_token",
+)
+```
+
+**TypeScript**
+
+```typescript
+// List resources on the session
+const listed = await client.beta.sessions.resources.list(session.id);
+const repoResource = listed.data.find((entry) => entry.type === "github_repository");
+if (!repoResource) {
+  throw new Error("No GitHub repository resource on the session");
+}
+const repoResourceId = repoResource.id;
+console.log(repoResourceId); // "sesrsc_01ABC..."
+
+// Rotate the authorization token
+await client.beta.sessions.resources.update(repoResourceId, {
+  session_id: session.id,
+  authorization_token: "ghp_your_new_github_token"
+});
+```
+
+**C#**
+
+```csharp
+// List resources on the session
+var listed = await client.Beta.Sessions.Resources.List(session.ID);
+var repoResourceId = (await listed.Paginate().FirstAsync()).ID;
+Console.WriteLine(repoResourceId); // "sesrsc_01ABC..."
+
+// Rotate the authorization token
+await client.Beta.Sessions.Resources.Update(repoResourceId, new()
+{
+    SessionID = session.ID,
+    AuthorizationToken = "ghp_your_new_github_token",
+});
+```
+
+**Go**
+
+```go
+// List resources on the session
+listed, err := client.Beta.Sessions.Resources.List(ctx, session.ID, anthropic.BetaSessionResourceListParams{})
+if err != nil {
+	panic(err)
+}
+repoResourceID := listed.Data[0].ID
+fmt.Println(repoResourceID) // "sesrsc_01ABC..."
+
+// Rotate the authorization token
+_, err = client.Beta.Sessions.Resources.Update(ctx, repoResourceID, anthropic.BetaSessionResourceUpdateParams{
+	SessionID:          session.ID,
+	AuthorizationToken: "ghp_your_new_github_token",
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+// List resources on the session
+var listed = client.beta().sessions().resources().list(session.id());
+var repoResourceId = listed.data().getFirst().asGitHubRepository().id();
+IO.println(repoResourceId);  // "sesrsc_01ABC..."
+
+// Rotate the authorization token
+client.beta().sessions().resources().update(repoResourceId, ResourceUpdateParams.builder()
+    .sessionId(session.id())
+    .authorizationToken("ghp_your_new_github_token")
+    .build());
+```
+
+**PHP**
+
+```php
+// List resources on the session
+$listed = $client->beta->sessions->resources->list($session->id);
+$repoResourceId = $listed->data[0]->id;
+echo $repoResourceId, PHP_EOL; // "sesrsc_01ABC..."
+
+// Rotate the authorization token
+$client->beta->sessions->resources->update(
+    $repoResourceId,
+    sessionID: $session->id,
+    authorizationToken: 'ghp_your_new_github_token',
+);
+```
+
+**Ruby**
+
+```ruby
+# List resources on the session
+listed = client.beta.sessions.resources.list(session.id)
+repo_resource_id = listed.data.first.id
+puts repo_resource_id # "sesrsc_01ABC..."
+
+# Rotate the authorization token
+client.beta.sessions.resources.update(
+  repo_resource_id,
+  session_id: session.id,
+  authorization_token: "ghp_your_new_github_token"
+)
+```
+
+**Rust**
+
+```rust
+let resources = client.beta().sessions().resources();
+
+// List resources on the session
+let listed = resources.list(&session.id).await?;
+let repo_resource_id = listed.data[0].id().context("the resource has no ID")?;
+println!("{repo_resource_id}"); // "sesrsc_01ABC..."
+
+// Rotate the authorization token
+let params = ResourceUpdateParams::builder()
+    .session_id(&session.id)
+    .resource_id(repo_resource_id)
+    .authorization_token("ghp_your_new_github_token")
+    .build();
+resources.update(params).await?;
+```
+
+## Creating pull requests
+
+With the GitHub MCP server, the agent can create branches, commit changes, and push them:
+
+**cURL**
+
+```bash
+curl -fsS "https://api.anthropic.com/v1/sessions/$session_id/events" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "events": [
+      {
+        "type": "user.message",
+        "content": [
+          {
+            "type": "text",
+            "text": "Fix the type error in src/utils.ts, commit it to a new branch, and push it."
+          }
+        ]
+      }
+    ]
+  }'
+```
+
+**CLI**
+
+```bash
+ant beta:sessions:events send --session-id "$SESSION_ID" <<'EOF'
+events:
+  - type: user.message
+    content:
+      - type: text
+        text: Fix the type error in src/utils.ts, commit it to a new branch, and push it.
+EOF
+```
+
+**Python**
+
+```python
+client.beta.sessions.events.send(
+    session.id,
+    events=[
+        {
+            "type": "user.message",
+            "content": [
+                {
+                    "type": "text",
+                    "text": "Fix the type error in src/utils.ts, commit it to a new branch, and push it.",
+                },
+            ],
+        },
+    ],
+)
+```
+
+**TypeScript**
+
+```typescript
+await client.beta.sessions.events.send(session.id, {
+  events: [
+    {
+      type: "user.message",
+      content: [
+        {
+          type: "text",
+          text: "Fix the type error in src/utils.ts, commit it to a new branch, and push it."
+        }
+      ]
+    }
+  ]
+});
+```
+
+**C#**
+
+```csharp
+await client.Beta.Sessions.Events.Send(session.ID, new()
+{
+    Events =
+    [
+        new BetaManagedAgentsUserMessageEventParams
+        {
+            Content =
+            [
+                new BetaManagedAgentsTextBlock
+                {
+                    Text = "Fix the type error in src/utils.ts, commit it to a new branch, and push it.",
+                },
+            ],
+        },
+    ],
+});
+```
+
+**Go**
+
+```go
+_, err = client.Beta.Sessions.Events.Send(ctx, session.ID, anthropic.BetaSessionEventSendParams{
+	Events: []anthropic.BetaManagedAgentsEventParamsUnion{
+		{
+			OfUserMessage: &anthropic.BetaManagedAgentsUserMessageEventParams{
+				Content: []anthropic.BetaManagedAgentsUserMessageEventParamsContentUnion{
+					{
+						OfText: &anthropic.BetaManagedAgentsTextBlockParam{
+							Text: "Fix the type error in src/utils.ts, commit it to a new branch, and push it.",
+						},
+					},
+				},
+			},
+		},
+	},
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+client.beta().sessions().events().send(session.id(), EventSendParams.builder()
+    .addEvent(BetaManagedAgentsUserMessageEventParams.builder()
+        .addContent(BetaManagedAgentsTextBlock.builder()
+            .text("Fix the type error in src/utils.ts, commit it to a new branch, and push it.")
+            .build())
+        .build())
+    .build());
+```
+
+**PHP**
+
+```php
+$client->beta->sessions->events->send(
+    $session->id,
+    events: [
+        [
+            'type' => 'user.message',
+            'content' => [
+                [
+                    'type' => 'text',
+                    'text' => 'Fix the type error in src/utils.ts, commit it to a new branch, and push it.',
+                ],
+            ],
+        ],
+    ],
+);
+```
+
+**Ruby**
+
+```ruby
+client.beta.sessions.events.send_(
+  session.id,
+  events: [
+    {
+      type: "user.message",
+      content: [
+        {
+          type: "text",
+          text: "Fix the type error in src/utils.ts, commit it to a new branch, and push it."
+        }
+      ]
+    }
+  ]
+)
+```
+
+**Rust**
+
+```rust
+let task = "Fix the type error in src/utils.ts, commit it to a new branch, and push it.";
+let params = EventSendParams::builder()
+    .session_id(&session.id)
+    .add_event(BetaManagedAgentsEventParams::user_message(task))
+    .build();
+client.beta().sessions().events().send(params).await?;
+```
+
+## Next steps
+
+- [Session event stream](events-and-streaming.md): Stream events and steer the agent while it opens the pull request
+- [MCP connector](mcp-connector.md): Connect more MCP servers to give the agent additional tools
+- [Adding files](files.md): Mount files in the sandbox alongside your repositories
+
+## Availability
+
+GitHub access is in beta on every model.
+
+### API support
+
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/google-cloud/anthropic-managed.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
+
+### Required beta headers
+
+[Beta headers overview](../../api-reference/beta-headers.md)
+
+Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
+
+* `managed-agents-2026-04-01`
+
+### Data handling
+
+[Data handling overview](../manage-claude/api-and-data-retention.md#feature-eligibility)
+
+| Item | Zero data retention | HIPAA |
+| --- | --- | --- |
+| Status | Not eligible | Not eligible |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](self-hosted-data-and-access.md#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+
+Applicable endpoints:
+
+* `/v1/agents`
+* `/v1/sessions`
+* `/v1/environments`

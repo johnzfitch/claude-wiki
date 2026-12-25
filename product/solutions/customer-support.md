@@ -1,0 +1,81 @@
+---
+title: "Customer support"
+source_url: https://claude.com/solutions/customer-support
+description: "Build AI support agents with a more human touch and transform your customer experience."
+---
+
+# Customer support
+
+**Build AI support agents with a more human touch**
+
+With enhanced reasoning and a human-like tone, Claude uses your internal knowledge to take relevant action across systems and tools.
+
+Assembled, University of San Francisco, Coinbase, ASAPP, Decagon, Lyft, Gradient Labs, Doordash, SK Telecom, Intuit Turbotax, Kodif
+
+## Transform support experiences with Claude
+
+Claude listens carefully, follows instructions precisely, and thinks through complex problems.
+
+- Help customers faster with intelligent conversation routing
+- Deliver personalized responses in any language, across any channel
+- Cut resolution times and support costs while increasing customer satisfaction
+
+## Get to production faster with the Claude Developer Platform
+
+One platform to build, test, and iterate on your AI deployment.
+
+> **Prompt:** Classify all customer support tickets into the most relevant category.  
+> Here is the list of categories to choose from:{{CATEGORY_LIST}}  
+> Here is the content of the support ticket:{{TICKET_CONTENT}}
+>
+> **What would you like to improve?:** Please include a rationale for the classification.
+
+### Built for developers
+
+- Build faster with pre-built cookbooks and guides
+- Improve and evaluate your prompts with the Workbench
+- Optimize for intelligence and cost with prompt caching
+
+## See what customer experience teams are saying
+
+> “We tested accuracy of the response and the ability of the AI models to have the tone and persona that represented our brand. In both of those cases, we found that Claude models were best for Lyft’s needs.”
+>
+> — Elyse Hovanesian, Product Lead for AI in Support, Lyft ([story](../../customers/lyft.md))
+
+> “Anthropic provides exceptional support, giving us direct access to expert researchers who help us get the most out of Claude. Our close partnership has been instrumental in pushing output quality for our customers.”
+>
+> — Nhung Ho, Vice President of AI, Intuit Turbotax
+
+> “With Claude, we’re not just automating customer service—we’re elevating it to truly human quality. This lets support teams think more strategically about customer experience and what makes interactions genuinely valuable.”
+>
+> — Fergal Reid, VP of AI, Intercom ([story](../../customers/intercom.md))
+
+> “Claude performed so well that we’re reevaluating our entire model infrastructure. The reasoning capabilities are significantly better, and the conversational tone feels much more natural even out of the box.”
+>
+> — John Wang, Co-founder, Assembled
+
+> “We think Claude will help Coinbase build solutions for different customer segments and bring a billion customers to the crypto economy.”
+>
+> — Varsha Mahadevan, Senior Engineering Manager, Coinbase
+
+> “Businesses will use generative AI, Q included, to tackle ambiguous and highly-fluid self-service use cases. This enables human agents to focus on complex issues that require expertise, enhancing customer satisfaction and employee development.”
+>
+> — Jack Hutton, Principal Product Manager for Amazon Q in Connect, Amazon Q Developer
+
+> “Claude Sonnet delivers the best accuracy, which is crucial for our highly sensitive use cases like refunds and cancellations.”
+>
+> — Chyngyz Dzhumanazarov, Co-founder and CEO, Kodif
+
+> “Claude fundamentally changes what’s possible in automated customer care. The ability to have nuanced, context-aware conversations through secure enterprise channels opens up entirely new possibilities for how companies and customers interact.”
+>
+> — Michael Griffiths, Senior Director of Data Science, ASAPP
+
+> “Claude is uniquely skilled at understanding and following intricate, multi-step processes with high accuracy. It can navigate the nuanced business logic of each company’s support processes, while catching potential errors before they happen.”
+>
+> — Ashwin Sreenivas, CTO and co-founder, Decagon
+
+## Customer support resources
+
+- [Learn how to get started with our API](../../api-guides/home.md) (Developer doc)
+- [Start building with our customer support quickstart](https://github.com/anthropics/anthropic-quickstarts/tree/main/customer-support-agent) (Quickstart)
+- [See how other companies are powering customer support agents with Claude](https://claude.com/customers) (Customer stories)

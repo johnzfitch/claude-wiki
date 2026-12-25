@@ -1,0 +1,95 @@
+---
+title: "Delete a Memory Store (Beta)"
+source_url: https://platform.claude.com/docs/en/api/beta/memory_stores/delete
+description: "DELETE /v1/memory_stores/{memory_store_id}"
+updated: 2026-12-14
+---
+
+# Delete a Memory Store (Beta)
+
+See the [Amazon Bedrock version](../bedrock/memory-stores/delete.md) of this page.
+
+**DELETE** `/v1/memory_stores/{memory_store_id}`
+
+Delete a Memory Store
+
+## Path parameters
+
+- `memory_store_id: string`
+
+  The ID of the memory store to delete (`memstore_...`).
+
+  Deleting a store also deletes all its memories and memory versions. It can't be undone.
+
+## Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](../../versioning.md).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `agent-memory-2026-07-22` or `managed-agents-2026-04-01` in this header.
+
+  All values: [Anthropic Beta](../../beta.md#anthropic-beta)
+
+- `"anthropic-workspace-id": optional string`
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+## Returns
+
+- `BetaManagedAgentsDeletedMemoryStore object`
+
+  Confirmation that a `memory_store` was deleted.
+
+  - `type: "memory_store_deleted"`
+  - `id: string`
+
+    ID of the deleted memory store (a `memstore_...` identifier). The store and all its memories and versions are no longer retrievable.
+
+## Example
+
+```bash
+curl https://api.anthropic.com/v1/memory_stores/$MEMORY_STORE_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: agent-memory-2026-07-22' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```
+
+### Response (200)
+
+```json
+{
+  "id": "id",
+  "type": "memory_store_deleted"
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/memory_stores/$MEMORY_STORE_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: agent-memory-2026-07-22' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID"
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/memory_stores/$MEMORY_STORE_ID \
+    -X DELETE \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: agent-memory-2026-07-22' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)"
+```

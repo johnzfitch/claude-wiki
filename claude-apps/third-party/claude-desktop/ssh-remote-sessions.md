@@ -1,0 +1,135 @@
+---
+title: "SSH remote sessions in Claude Desktop on 3P"
+source_url: https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions
+description: "Turn on SSH remote sessions, choose the hosts that users can reach, and check that your credential works there"
+updated: 2026-12-17
+---
+
+# SSH remote sessions in Claude Desktop on 3P
+
+An SSH remote session is a [Code](code.md) session whose Claude Code engine runs on another machine that the user reaches over SSH, while the session's interface stays in Claude Desktop on the user's device. Users can work on code that lives on a development server, a build box, or a cloud workstation without copying it to their device.
+
+*[Image: Diagram of an SSH remote session. Claude Desktop on the user's device shows the session and connects to the host over SSH. On the host, the Claude Code engine edits files, runs commands, and sends model requests to your inference endpoint.]*
+
+> [!NOTE]
+> SSH remote sessions in Claude Desktop on 3P require Claude Desktop 1.40609.0 or later.
+
+## Enable SSH remote sessions
+
+In Claude Desktop on third-party (3P), SSH remote sessions are off until you allow hosts, because enabling them sends your inference credential to the hosts users connect to, unless the credential is one that stays on the device.
+
+**1. Check your inference credential**
+
+Confirm that your credential kind [works on a remote host](#inference-credentials-on-the-remote-host), and review who on the host can get the credential.
+
+**2. Prepare hosts and devices**
+
+Check each host against the [host requirements](ssh-hosts.md#host-requirements), which include its own network route to your inference endpoint. Devices need the [OpenSSH client](ssh-clients.md), and Windows devices have [further requirements](ssh-windows.md).
+
+**3. Allow the hosts**
+
+Set [`sshHostAllowlist`](configuration.md#sshhostallowlist) in your managed configuration, and list only hosts that you trust (see [Allowlist values](#allowlist-values)). The key appears in the **Code surface** section of the [in-app configuration window](in-app-configuration.md) while Code is enabled.
+
+For example, this key in [Claude Desktop's Linux configuration file](configuration-format.md#the-linux-configuration-file), alongside your other settings, turns the feature on for one domain:
+
+**`/etc/claude-desktop/managed-settings.json`**
+
+```json
+{
+  "sshHostAllowlist": ["*.dev.example.com"]
+}
+```
+
+In a `.mobileconfig` or registry policy, write the array as a JSON string as described under [Value types](configuration-format.md#value-types-in-a-profile-or-registry-policy). In a [bootstrap](bootstrap.md) response, the key sits inside the `codeSurface` object.
+
+**4. Start a session**
+
+Quit and reopen Claude Desktop on a device that has the new configuration. In Code, open the environment picker and pick an SSH host, or add one by entering its address, port, and an identity file. If the session doesn't start, see [Troubleshoot SSH remote sessions](ssh-troubleshooting.md).
+
+### Allowlist values
+
+The value of `sshHostAllowlist` decides which hosts users can connect to.
+
+| Value | Behavior |
+| --- | --- |
+| Unset | Off, unless a Claude Code managed-settings `sshHostAllowlist` on the device allows hosts (see [Interaction with Claude Code managed settings](ssh-access.md#interaction-with-claude-code-managed-settings-on-the-device)) |
+| `[]` | Off. Delivered by an administrator, `[]` also overrides a Claude Code managed-settings allowlist on the device |
+| `["*"]` | Users can connect to any host |
+| `["build01.corp.example.com", "*.dev.example.com"]` | Users can connect only to hosts that match an entry |
+
+While SSH remote sessions are off, the environment picker offers no SSH host, and any attempt to connect to a saved host is refused.
+
+Each entry is an exact hostname, an IP address, or a `*.` wildcard.
+
+* `*.dev.example.com` matches `dev.example.com` and any subdomain of it at any depth.
+* Matching is case-insensitive and ignores a `user@` prefix.
+* Entries do not restrict the port.
+* A value that is not an array of strings counts as `[]`.
+
+Claude Desktop matches entries against the `HostName` that the device's `~/.ssh/config` gives for the entered host, or against the entered host itself when the configuration has no entry for it or can't be evaluated. In the allowlist, enter the hostnames that aliases resolve to.
+
+A session's [jump hosts](ssh-access.md#jump-hosts-and-the-allowlist) must match an entry too. The allowlist limits which hosts Claude Desktop connects to. It doesn't limit what the device can reach over SSH from a terminal. To limit that, or wherever you need a hard boundary, use network controls.
+
+Before you remove or replace an entry, see [Change the allowlist](ssh-access.md#change-the-allowlist).
+
+## Inference credentials on the remote host
+
+> [!WARNING]
+> In `sshHostAllowlist`, list only hosts that you trust. Where Claude Desktop passes a credential, a remote session runs Claude Code on the SSH host with your organization's inference credential, for as long as that process runs, including while Claude Desktop is closed.
+>
+> The same user account on the host, or a root user, can get the credential, so prefer one that expires (single sign-on, or a credential helper that issues short-lived tokens) over a long-lived key. With [Amazon Bedrock and a named profile](ssh-bedrock.md#amazon-bedrock-with-a-named-profile), the engine uses AWS credentials that are kept on the host, also while Claude Desktop is closed, and the same accounts can get those.
+
+Which credential kinds work on a remote host depends on the provider:
+
+| Provider | Works on a remote host | Refused at session start |
+| --- | --- | --- |
+| [LLM gateway](gateway.md) | Static API key, single sign-on, credential helper |  |
+| [Claude API](claude-api.md) | Static API key, Sign in with Claude Console, credential helper |  |
+| [Microsoft Foundry](foundry.md) | API key, in-app Entra ID sign-in, credential helper |  |
+| [Amazon Bedrock](bedrock.md) | Bearer token, identity provider sign-in, credential helper, [named profile](ssh-bedrock.md#amazon-bedrock-with-a-named-profile) on a Linux or macOS host | In-app AWS sign-in (IAM Identity Center); named profile on a Windows host, or with `inferenceBedrockAwsDir` not below the user's home directory, or with no `inferenceBedrockProfile` where the folder is `~/.aws` |
+| [Amazon Bedrock Mantle](mantle.md) | Bearer token, credential helper |  |
+| [Claude Platform on AWS](claude-platform-on-aws.md) | API key, credential helper | AWS sign-in (IAM Identity Center), AWS profile |
+| [Google Cloud's Agent Platform](vertex.md) | In-app Workforce Identity sign-in, credential helper | In-app Google sign-in, service-account key or credentials file, application default credentials on the device |
+| [Claude Models on Google Cloud (Anthropic managed)](google-cloud-anthropic-managed.md) | Credential helper | In-app Google sign-in, credentials file, gcloud sign-in on the device |
+
+When the configured credential is a refused kind, the session fails at session start unless a [launcher](code-launcher.md) starts Claude Code. See [SSH sessions can't use your model provider settings](ssh-troubleshooting.md#ssh-sessions-cant-use-your-model-provider-settings).
+
+The host needs its own network route to the inference endpoint and must trust the endpoint's certificate. Claude Desktop passes the endpoint address to the remote engine but not the device's proxy settings, CA certificates, or the `AWS_*` and `GOOGLE_*` variables in the user's shell. A gateway at `localhost` on the device is refused for remote sessions.
+
+### Credentials that are already on the host
+
+Unless the host's [launcher](code-launcher.md) starts Claude Code or the deployment uses [Amazon Bedrock with a named profile](ssh-bedrock.md#amazon-bedrock-with-a-named-profile), Claude Desktop passes the session's credential to the remote engine. For model requests, the engine then doesn't use these on the host: an AWS profile, SSO cache, or instance or container role; an Azure CLI sign-in or managed identity; or Google application default credentials.
+
+Commands, hooks, and local MCP servers that run on the host run as the SSH user, and may be able to use those credentials. Claude Desktop copies no AWS, Azure, or Google credential files to the host.
+
+Where the host's [launcher](code-launcher.md) starts Claude Code, Claude Desktop passes no inference credential and refuses no credential kind. Claude Code uses the credential that the launcher or the SSH account's own environment sets, or, on Google Cloud's Agent Platform, the account's application default credentials.
+
+## How a remote session works
+
+1. **Connect.** Claude Desktop connects to the host that the user picks, through the device's OpenSSH client or [its built-in SSH client](ssh-clients.md#choose-the-ssh-client). It applies the host's entry from the device's [`~/.ssh/config`](ssh-clients.md#ssh-configuration-on-the-device), and prompts in the app if the host asks for a password or a one-time code.
+2. **Deploy.** Claude Desktop places a remote server and the Claude Code engine under `~/.claude/remote/` in the SSH user's home directory on the host ([Files on the host](ssh-hosts.md#files-on-the-host) lists the paths).
+3. **Run.** The remote server starts the engine on the host with the policy from your managed configuration and the inference credential that Claude Desktop passes, if it passes one. Every file read, edit, shell command, and git operation runs on the host, in the working directory the user chose there.
+4. **Stream.** Permission prompts appear in Claude Desktop, and the engine waits on the host until the user answers.
+
+The engine can [keep running while Claude Desktop is disconnected](ssh-disconnects.md).
+
+### Account that a remote session runs under
+
+On a Linux or macOS host, the remote server and the engine run as the SSH user. Installing and starting them needs no `sudo`. The shell commands and [MCP servers](ssh-plugins.md#where-mcp-servers-run-in-a-remote-session) that the engine starts there also start as the SSH user. Review the SSH user's rights on the host, `sudo` rules included.
+
+## Next steps
+
+* **Hosts**: check the [host requirements](ssh-hosts.md#host-requirements), or [preinstall the remote server and Claude Code on SSH hosts](ssh-hosts.md#preinstall-the-remote-server-and-claude-code-on-ssh-hosts) and [keep them up to date](ssh-hosts.md#install-new-versions-before-devices-update)
+* **Devices**: [choose the SSH client](ssh-clients.md#choose-the-ssh-client) (`sshTransport`, `sshClientPath`), review the [SSH configuration](ssh-clients.md#ssh-configuration-on-the-device), and [prepare Windows devices](ssh-windows.md#prepare-windows-devices-for-the-openssh-client)
+* **Connections and downloads**: [pre-configure connections](ssh-access.md#pre-configure-ssh-connections-for-users) (`sshConfigs`), [turn off local Code sessions](ssh-access.md#turn-off-local-code-sessions) (`disableDesktopLocalSessions`), [allow jump hosts](ssh-access.md#jump-hosts-and-the-allowlist), [see which allowlist applies](ssh-access.md#interaction-with-claude-code-managed-settings-on-the-device), or [limit file downloads](ssh-access.md#file-downloads-from-the-remote-host) (`remoteFileDownloads`)
+* **Policy and sandbox**: see [which settings apply on the host](ssh-policy.md#managed-configuration-on-the-remote-host), check the [sandbox status on the remote host](ssh-policy.md#sandbox-status-on-the-remote-host), or [refuse sessions on a host without a working sandbox](ssh-policy.md#refuse-sessions-on-a-host-without-a-working-sandbox)
+* **MCP servers, skills, and hooks**: see [where MCP servers run](ssh-plugins.md#where-mcp-servers-run-in-a-remote-session), and control [plugin hooks on the host](ssh-plugins.md#plugin-hooks-on-the-remote-host)
+* **Disconnects and time limits**: [keep a long turn running](ssh-disconnects.md#keep-a-long-turn-running-while-claude-desktop-is-disconnected), [alert the user](ssh-disconnects.md#alert-the-user-with-hooks-on-the-host), or [limit how long engines run with no connection](ssh-disconnects.md#limit-how-long-engines-run-with-no-connection)
+* **Amazon Bedrock**: use [Amazon Bedrock with a named profile](ssh-bedrock.md#amazon-bedrock-with-a-named-profile), or [resume a session that is saved on the host](ssh-bedrock.md#resume-a-session-that-is-saved-on-the-host)
+* **Errors**: find the message in [Troubleshoot SSH remote sessions](ssh-troubleshooting.md)
+
+## Related
+
+* [Code in Claude Desktop on 3P](code.md)
+* [`sshHostAllowlist` in the configuration reference](configuration.md#sshhostallowlist)
+* [Desktop and filesystem access](local-access.md)

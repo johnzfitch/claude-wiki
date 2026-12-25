@@ -1,0 +1,1101 @@
+---
+title: "Define your agent"
+source_url: https://platform.claude.com/docs/en/managed-agents/agent-setup
+description: "Create a reusable, versioned agent configuration."
+updated: 2026-12-14
+---
+
+# Define your agent
+
+An agent is a reusable, versioned configuration that defines persona and capabilities. It bundles the model, system prompt, tools, MCP servers, and skills that shape how Claude behaves during a session.
+
+Create the agent once as a reusable resource and reference it by ID each time you [start a session](sessions.md). Agents are versioned and easier to manage across many sessions.
+
+On Amazon Bedrock, some of what this page describes works differently: see [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md).
+
+## Agent configuration fields
+
+| Field | Description |
+| --- | --- |
+| `name` (csharp, go: `Name`) | Required. A human-readable name for the agent. |
+| `model` (csharp, go: `Model`) | Required. The Claude model that powers the agent (see [Models overview](../models/overview.md)). Accepts a model ID string (for example, `"claude-opus-5-6"`) or an object (for example, `{"id": "claude-opus-5-6", "speed": "standard", "effort": "high", "inference_geo": "global"}`). |
+| `system` (csharp, go: `System`; ruby: `system_`) | A [system prompt](../build-with-claude/prompt-engineering/claude-prompting-best-practices.md#give-claude-a-role) that defines the agent’s behavior and persona. The system prompt is distinct from [user messages](reference.md#event-types), which should describe the work to be done. |
+| `tools` (csharp, go: `Tools`) | The tools available to the agent. Combines [pre-built agent tools](tools.md), [MCP tools](mcp-connector.md), and [custom tools](tools.md#custom-tools). |
+| `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`) | [MCP servers](mcp-connector.md) that provide standardized third-party capabilities. |
+| `skills` (csharp, go: `Skills`) | [Skills](skills.md) that supply domain-specific context with progressive disclosure. |
+| `multiagent` (csharp, go: `Multiagent`) | Lets the agent hand work to other agents, as subagents or in [dynamic workflows](multiagent-orchestration.md#dynamic-workflows), and optionally consult an [advisor](multiagent-orchestration.md#give-the-session-an-advisor) model. With the `multiagent_20261001` type, dynamic workflows are on unless you disable them. See [Multiagent orchestration](multiagent-orchestration.md). |
+| `description` (csharp, go: `Description`) | A description of what the agent does. |
+| `metadata` (csharp, go: `Metadata`) | Arbitrary key-value pairs for your own tracking. |
+
+You can also override `model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), and `skills` (csharp, go: `Skills`) for a single session without changing the agent. A `model` (csharp, go: `Model`) override replaces the agent’s `model` (csharp, go: `Model`) object in full, so the agent’s own `effort` (csharp, go: `Effort`) isn’t carried over. To run the session at a specific effort level, set `effort` (csharp, go: `Effort`) inside the override’s `model` (csharp, go: `Model`) object. See [Override agent configuration for a session](sessions.md#override-agent-configuration-for-a-session).
+
+## Create an agent
+
+The following example defines a coding agent that uses the newest Claude Opus model with access to the pre-built agent toolset. The toolset lets the agent write code, read files, search the web, and more. See [Tools](tools.md) for the full list of supported tools.
+
+The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [Get started with Claude Managed Agents](quickstart.md#before-you-begin) covers installation and client setup.
+
+**cURL**
+
+```bash
+curl -fsSL https://api.anthropic.com/v1/agents \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "name": "Coding Assistant",
+    "model": "claude-opus-5-6",
+    "system": "You are a helpful coding agent.",
+    "tools": [{"type": "agent_toolset_20260401"}]
+  }'
+```
+
+**CLI**
+
+```bash
+ant apply coding-assistant.md
+```
+
+**`coding-assistant.md`**
+
+```markdown
+---
+name: Coding Assistant
+model: claude-opus-5-6
+tools:
+  - type: agent_toolset_20260401
+---
+
+You are a helpful coding agent.
+```
+
+[`ant apply`](../cli-sdks-libraries/cli/apply.md) creates the agent from `coding-assistant.md`, prints its ID, and records it in `claude-lock.json`. Commit `claude-lock.json` so the next `ant apply` updates this agent instead of creating a second one.
+
+**Python**
+
+```python
+agent = client.beta.agents.create(
+    name="Coding Assistant",
+    model="claude-opus-5-6",
+    system="You are a helpful coding agent.",
+    tools=[
+        {"type": "agent_toolset_20260401"},
+    ],
+)
+```
+
+**TypeScript**
+
+```typescript
+const agent = await client.beta.agents.create({
+  name: "Coding Assistant",
+  model: "claude-opus-5-6",
+  system: "You are a helpful coding agent.",
+  tools: [{ type: "agent_toolset_20260401" }]
+});
+```
+
+**C#**
+
+```csharp
+var agent = await client.Beta.Agents.Create(new()
+{
+    Name = "Coding Assistant",
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
+    System = "You are a helpful coding agent.",
+    Tools = [new BetaManagedAgentsAgentToolset20260401Params()],
+});
+```
+
+**Go**
+
+```go
+agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
+	Name: "Coding Assistant",
+	Model: anthropic.BetaManagedAgentsModelConfigParams{
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
+	},
+	System: anthropic.String("You are a helpful coding agent."),
+	Tools: []anthropic.BetaAgentNewParamsToolUnion{{
+		OfAgentToolset20260401: &anthropic.BetaManagedAgentsAgentToolset20260401Params{},
+	}},
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+var agent = client.beta().agents().create(
+    AgentCreateParams.builder()
+        .name("Coding Assistant")
+        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
+        .system("You are a helpful coding agent.")
+        .addTool(BetaManagedAgentsAgentToolset20260401Params.builder().build())
+        .build()
+);
+```
+
+**PHP**
+
+```php
+$agent = $client->beta->agents->create(
+    name: 'Coding Assistant',
+    model: 'claude-opus-5-6',
+    system: 'You are a helpful coding agent.',
+    tools: [
+        BetaManagedAgentsAgentToolset20260401Params::with(),
+    ],
+);
+```
+
+**Ruby**
+
+```ruby
+agent = client.beta.agents.create(
+  name: "Coding Assistant",
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
+  system_: "You are a helpful coding agent.",
+  tools: [{type: "agent_toolset_20260401"}]
+)
+```
+
+**Rust**
+
+```rust
+let params = AgentCreateParams::builder()
+    .name("Coding Assistant")
+    .model(BetaManagedAgentsModel::ClaudeOpus5_6)
+    .system("You are a helpful coding agent.")
+    .add_tool(BetaManagedAgentsAgentToolParams::agent_toolset_20260401())
+    .build();
+let agent = client.beta().agents().create(params).await?;
+```
+
+**Terraform**
+
+```hcl
+resource "anthropic_beta_agent" "coding_assistant" {
+  name   = "Coding Assistant"
+  model  = { id = "claude-opus-5-6" }
+  system = "You are a helpful coding agent."
+  tools = [
+    { agent_toolset_20260401 = {} },
+  ]
+}
+```
+
+The response echoes your configuration and fills in defaults for the `model` fields you omit, such as `effort`. It also adds the agent’s `id`, `type`, `version`, and timestamps. The `version` starts at 1 and increments each time an update changes the agent.
+
+```json
+{
+  "id": "agent_01HqR2k7vXbZ9mNpL3wYcT8f",
+  "type": "agent",
+  "name": "Coding Assistant",
+  "model": {
+    "id": "claude-opus-5-6",
+    "effort": { "type": "medium" },
+    "speed": "standard"
+  },
+  "system": "You are a helpful coding agent.",
+  "description": null,
+  "tools": [
+    {
+      "type": "agent_toolset_20260401",
+      "default_config": {
+        "permission_policy": { "type": "always_allow" }
+      }
+    }
+  ],
+  "skills": [],
+  "mcp_servers": [],
+  "multiagent": null,
+  "metadata": {},
+  "version": 1,
+  "created_at": "2026-04-03T18:24:10.412Z",
+  "updated_at": "2026-04-03T18:24:10.412Z",
+  "archived_at": null
+}
+```
+
+The `default_config` on the toolset shows its default [permission policy](permission-policies.md), `always_allow`, which applies unless you configure one.
+
+### Set effort and speed
+
+To set the [effort level](../build-with-claude/effort.md#effort-levels), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-6", "effort": "high"}`. The `effort` (csharp, go: `Effort`) field accepts a level string (`low`, `medium`, `high`, `xhigh`, or `max`) or an object such as `{"type": "high"}`.
+
+To use [fast mode](../build-with-claude/fast-mode.md), choose a [model that supports it](../build-with-claude/fast-mode.md#availability) on Claude Managed Agents. Then, set `speed` (csharp, go: `Speed`) in the model object, as in `{"id": "claude-opus-5-5", "speed": "fast"}`.
+
+### Pin the inference geo
+
+Like `speed` (csharp, go: `Speed`) and `effort` (csharp, go: `Effort`), `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) is set through the object form of `model` (csharp, go: `Model`): pass `model` (csharp, go: `Model`) as an object and set `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) alongside `id` (csharp, go: `ID`). The field accepts `"us"` or `"global"`. When it’s unset, each model request follows the workspace’s default inference geo at the time it’s served. See [Data residency](../manage-claude/data-residency.md) for the workspace-level geo controls and pricing.
+
+The following example pins an agent to US inference. The response carries the `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) value in the agent’s `model` (csharp, go: `Model`) object:
+
+**cURL**
+
+```bash
+curl -fsSL https://api.anthropic.com/v1/agents \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "name": "Geo-pinned assistant",
+    "model": {"id": "claude-opus-5-6", "inference_geo": "us"},
+    "system": "You are a helpful assistant."
+  }'
+```
+
+**CLI**
+
+```bash
+ant apply geo-pinned-assistant.md
+```
+
+**`geo-pinned-assistant.md`**
+
+```markdown
+---
+name: Geo-pinned assistant
+model:
+  id: claude-opus-5-6
+  inference_geo: us
+---
+
+You are a helpful assistant.
+```
+
+**Python**
+
+```python
+agent = client.beta.agents.create(
+    name="Geo-pinned assistant",
+    model={
+        "id": "claude-opus-5-6",
+        "inference_geo": "us",
+    },
+    system="You are a helpful assistant.",
+)
+
+print(f"Inference geo: {agent.model.inference_geo}")
+```
+
+**TypeScript**
+
+```typescript
+const agent = await client.beta.agents.create({
+  name: "Geo-pinned assistant",
+  model: { id: "claude-opus-5-6", inference_geo: "us" },
+  system: "You are a helpful assistant."
+});
+
+console.log(`Inference geo: ${agent.model.inference_geo}`);
+```
+
+**C#**
+
+```csharp
+var agent = await client.Beta.Agents.Create(new()
+{
+    Name = "Geo-pinned assistant",
+    Model = new BetaManagedAgentsModelConfigParams
+    {
+        ID = BetaManagedAgentsModel.ClaudeOpus5_6,
+        InferenceGeo = "us",
+    },
+    System = "You are a helpful assistant.",
+});
+
+Console.WriteLine($"Inference geo: {agent.Model.InferenceGeo}");
+```
+
+**Go**
+
+```go
+agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
+	Name: "Geo-pinned assistant",
+	Model: anthropic.BetaManagedAgentsModelConfigParams{
+		ID:           anthropic.BetaManagedAgentsModelClaudeOpus5_6,
+		InferenceGeo: anthropic.String("us"),
+	},
+	System: anthropic.String("You are a helpful assistant."),
+})
+if err != nil {
+	panic(err)
+}
+
+fmt.Printf("Inference geo: %s\n", agent.Model.InferenceGeo)
+```
+
+**Java**
+
+```java
+var agent = client.beta().agents().create(
+    AgentCreateParams.builder()
+        .name("Geo-pinned assistant")
+        .model(
+            BetaManagedAgentsModelConfigParams.builder()
+                .id(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
+                .inferenceGeo("us")
+                .build()
+        )
+        .system("You are a helpful assistant.")
+        .build()
+);
+
+IO.println("Inference geo: " + agent.model().inferenceGeo().orElseThrow());
+```
+
+**PHP**
+
+```php
+$agent = $client->beta->agents->create(
+    name: 'Geo-pinned assistant',
+    model: BetaManagedAgentsModelConfigParams::with(
+        id: 'claude-opus-5-6',
+        inferenceGeo: 'us',
+    ),
+    system: 'You are a helpful assistant.',
+);
+
+echo "Inference geo: {$agent->model->inferenceGeo}\n";
+```
+
+**Ruby**
+
+```ruby
+agent = client.beta.agents.create(
+  name: "Geo-pinned assistant",
+  model: {id: "claude-opus-5-6", inference_geo: "us"},
+  system_: "You are a helpful assistant."
+)
+
+puts "Inference geo: #{agent.model.inference_geo}"
+```
+
+**Rust**
+
+```rust
+let model = BetaManagedAgentsModelConfigParams::new(BetaManagedAgentsModel::ClaudeOpus5_6)
+    .inference_geo("us");
+let params = AgentCreateParams::builder()
+    .name("Geo-pinned assistant")
+    .model(model)
+    .system("You are a helpful assistant.")
+    .build();
+let agent = client.beta().agents().create(params).await?;
+
+if let Some(geo) = &agent.model.inference_geo {
+    println!("Inference geo: {geo}");
+}
+```
+
+**Terraform**
+
+```hcl
+resource "anthropic_beta_agent" "geo_pinned_assistant" {
+  name = "Geo-pinned assistant"
+  model = {
+    id            = "claude-opus-5-6"
+    inference_geo = "us"
+  }
+  system = "You are a helpful assistant."
+}
+
+output "inference_geo" {
+  value = anthropic_beta_agent.geo_pinned_assistant.model.inference_geo
+}
+```
+
+To change or clear the pin later, update the agent’s `model` (csharp, go: `Model`) object. Supplying `model` (csharp, go: `Model`) without `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) clears the pin, as described under [Update semantics](#update-semantics).
+
+Setting `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) on a model that doesn’t support it returns a 400 error. See [Model availability](../manage-claude/data-residency.md#model-availability) for the models that do.
+
+In a `multiagent` (csharp, go: `Multiagent`) configuration, `subagents` (csharp, go: `Subagents`) and `workflows` (csharp, go: `Workflows`) each have a `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list. The agent and every agent in those lists must all pin the same geo, or all have no pin. See [Multiagent orchestration](multiagent-orchestration.md).
+
+The API checks an `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) pin against the workspace’s [`allowed_inference_geos`](../manage-claude/data-residency.md#workspace-level-restrictions) list. The check runs when you set the pin, when you create a session from the agent, and on every turn of that session. If the list changes and no longer allows the pin, you can’t create new sessions from the agent. Running sessions also refuse further turns. This applies even to a pin that was allowed when you set it, because workspaces rely on these checks for compliance and data residency.
+
+## Update an agent
+
+Updating an agent generates a new version when the configuration changes. The `version` (csharp, go: `Version`) field is optional. Supply the version that you last read, and the update applies only if the agent is still at that version. Otherwise, the request returns a 409 error. Omit `version` (csharp, go: `Version`) to apply the update whatever the agent’s current version. In that case, if two updates set the same field or `metadata` (csharp, go: `Metadata`) key, the last write wins. The API rejects updates to archived agents.
+
+To move an agent off a retiring model, see [When a model is retired](migration.md#when-a-model-is-retired).
+
+**cURL**
+
+```bash
+curl -fsSL "https://api.anthropic.com/v1/agents/$AGENT_ID" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "version": '"$AGENT_VERSION"',
+    "system": "You are a helpful coding agent. Always write tests."
+  }'
+```
+
+**CLI**
+
+```bash
+ant apply coding-assistant.md
+```
+
+**`coding-assistant.md`**
+
+```markdown
+---
+name: Coding Assistant
+model: claude-opus-5-6
+tools:
+  - type: agent_toolset_20260401
+---
+
+You are a helpful coding agent. Always write tests.
+```
+
+Edit the agent’s file and run `ant apply` again. The command supplies `version` for you.
+
+**Python**
+
+```python
+updated_agent = client.beta.agents.update(
+    agent.id,
+    version=agent.version,
+    system="You are a helpful coding agent. Always write tests.",
+)
+
+print(f"New version: {updated_agent.version}")
+```
+
+**TypeScript**
+
+```typescript
+const updatedAgent = await client.beta.agents.update(agent.id, {
+  version: agent.version,
+  system: "You are a helpful coding agent. Always write tests."
+});
+
+console.log(`New version: ${updatedAgent.version}`);
+```
+
+**C#**
+
+```csharp
+var updatedAgent = await client.Beta.Agents.Update(agent.ID, new()
+{
+    Version = agent.Version,
+    System = "You are a helpful coding agent. Always write tests.",
+});
+
+Console.WriteLine($"New version: {updatedAgent.Version}");
+```
+
+**Go**
+
+```go
+updatedAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
+	Version: anthropic.Int(agent.Version),
+	System:  anthropic.String("You are a helpful coding agent. Always write tests."),
+})
+if err != nil {
+	panic(err)
+}
+
+fmt.Printf("New version: %d\n", updatedAgent.Version)
+```
+
+**Java**
+
+```java
+var updatedAgent = client.beta().agents().update(
+    agent.id(),
+    AgentUpdateParams.builder()
+        .version(agent.version())
+        .system("You are a helpful coding agent. Always write tests.")
+        .build()
+);
+
+IO.println("New version: " + updatedAgent.version());
+```
+
+**PHP**
+
+```php
+$updatedAgent = $client->beta->agents->update(
+    $agent->id,
+    version: $agent->version,
+    system: 'You are a helpful coding agent. Always write tests.',
+);
+
+echo "New version: {$updatedAgent->version}\n";
+```
+
+**Ruby**
+
+```ruby
+updated_agent = client.beta.agents.update(
+  agent.id,
+  version: agent.version,
+  system_: "You are a helpful coding agent. Always write tests."
+)
+
+puts "New version: #{updated_agent.version}"
+```
+
+**Rust**
+
+```rust
+let params = AgentUpdateParams::new(&agent.id)
+    .version(agent.version)
+    .system("You are a helpful coding agent. Always write tests.");
+let updated_agent = client.beta().agents().update(params).await?;
+
+println!("New version: {}", updated_agent.version);
+```
+
+**Terraform**
+
+```hcl
+resource "anthropic_beta_agent" "coding_assistant" {
+  name   = "Coding Assistant"
+  model  = { id = "claude-opus-5-6" }
+  system = "You are a helpful coding agent. Always write tests."
+  tools = [
+    { agent_toolset_20260401 = {} },
+  ]
+}
+```
+
+The preceding example supplies `version` (csharp, go: `Version`), so the update only applies if the agent is still at that version. To apply an update unconditionally, omit `version` (csharp, go: `Version`) from the request:
+
+**cURL**
+
+```bash
+curl -fsSL "https://api.anthropic.com/v1/agents/$AGENT_ID" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "description": "Writes and reviews code."
+  }'
+```
+
+**CLI**
+
+```bash
+ant beta:agents update \
+  --agent-id "$AGENT_ID" \
+  --description "Writes and reviews code."
+```
+
+**Python**
+
+```python
+unconditional_agent = client.beta.agents.update(
+    agent.id,
+    description="Writes and reviews code.",
+)
+
+print(f"New version: {unconditional_agent.version}")
+```
+
+**TypeScript**
+
+```typescript
+const unconditionalAgent = await client.beta.agents.update(agent.id, {
+  description: "Writes and reviews code."
+});
+
+console.log(`New version: ${unconditionalAgent.version}`);
+```
+
+**C#**
+
+```csharp
+var unconditionalAgent = await client.Beta.Agents.Update(agent.ID, new()
+{
+    Description = "Writes and reviews code.",
+});
+
+Console.WriteLine($"New version: {unconditionalAgent.Version}");
+```
+
+**Go**
+
+```go
+unconditionalAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
+	Description: anthropic.String("Writes and reviews code."),
+})
+if err != nil {
+	panic(err)
+}
+
+fmt.Printf("New version: %d\n", unconditionalAgent.Version)
+```
+
+**Java**
+
+```java
+var unconditionalAgent = client.beta().agents().update(
+    agent.id(),
+    AgentUpdateParams.builder()
+        .description("Writes and reviews code.")
+        .build()
+);
+
+IO.println("New version: " + unconditionalAgent.version());
+```
+
+**PHP**
+
+```php
+$unconditionalAgent = $client->beta->agents->update(
+    $agent->id,
+    description: 'Writes and reviews code.',
+);
+
+echo "New version: {$unconditionalAgent->version}\n";
+```
+
+**Ruby**
+
+```ruby
+unconditional_agent = client.beta.agents.update(
+  agent.id,
+  description: "Writes and reviews code."
+)
+
+puts "New version: #{unconditional_agent.version}"
+```
+
+**Rust**
+
+```rust
+let params = AgentUpdateParams::new(&agent.id).description("Writes and reviews code.");
+let unconditional_agent = client.beta().agents().update(params).await?;
+
+println!("New version: {}", unconditional_agent.version);
+```
+
+### Update semantics
+
+* **`version` (csharp, go: `Version`)** is optional and must be at least 1 when supplied. When supplied, it must match the agent’s current version. If it doesn’t, the request returns a 409, even when the fields you send already match the stored values. Reread the agent and retry. When omitted, the update applies unconditionally. If two concurrent updates set the same field or `metadata` (csharp, go: `Metadata`) key, the later value is kept, with no error to either caller. When too many writes reach the agent at once, a request can fail with a 429 error. Supplying `version` (csharp, go: `Version`) is the recommended default for interactive callers. Omitting it fits declarative apply loops where the loop owns the agent, such as a CI job that syncs checked-in agent definitions.
+
+* **Omitted fields are preserved.** You only need to include the fields you want to change.
+
+* **`model` (csharp, go: `Model`), `system` (csharp, go: `System`; ruby: `system_`), `name` (csharp, go: `Name`), and `description` (csharp, go: `Description`)** are replaced with the new value. To clear `system` (csharp, go: `System`; ruby: `system_`) or `description` (csharp, go: `Description`), pass `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.Null[string]()`; php: `requestOptions: ['extraBodyParams' => ['system' => null, 'description' => null]]`; rust: `Nullable::Null`). Every agent needs a `model` (csharp, go: `Model`) and a `name` (csharp, go: `Name`), so those two can’t be cleared. When you supply `model` (csharp, go: `Model`), it replaces the stored object as a whole, so `model` (csharp, go: `Model`) fields that you omit aren’t kept. For example, supplying `model` (csharp, go: `Model`) without `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) clears the agent’s inference geo pin. The one exception to this rule is `effort` (csharp, go: `Effort`). If the model `id` (csharp, go: `ID`) is unchanged, omitting `effort` (csharp, go: `Effort`) leaves the stored effort level unchanged. If you change the model `id` (csharp, go: `ID`), an omitted `effort` (csharp, go: `Effort`) resets to the new model’s default.
+
+* **Array fields** (`tools` (csharp, go: `Tools`), `mcp_servers` (java, php: `mcpServers`; csharp: `McpServers`; go: `MCPServers`), `skills` (csharp, go: `Skills`)) take the new array, which fully replaces the stored one. To clear an array field entirely, pass an empty array or null. For example, to clear `tools` (csharp, go: `Tools`), pass `null` (python: `None`; ruby: `nil`; java: `Optional.empty()`; go: `param.NullSlice[[]anthropic.BetaAgentUpdateParamsToolUnion]()`; php: `requestOptions: ['extraBodyParams' => ['tools' => null]]`; rust: `Nullable::Null`). When you update an agent or session, include each custom tool’s `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`), or the policy goes back to `always_allow`. If you send back tools that you read, check that the request still includes that field.
+
+* **`multiagent` (csharp, go: `Multiagent`)** updates merge or replace, depending on the type:
+
+  * When the stored block and the update both use the `multiagent_20261001` type, the update is merged into the stored block. A setting that you omit keeps its stored value, both at the top of the block and inside `subagents` (csharp, go: `Subagents`) or `workflows` (csharp, go: `Workflows`). A `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list that you send replaces the stored list. A setting that you send with a new `type`, such as `{"type": "disabled"}`, replaces the stored setting. Fields that it omits take their defaults.
+  * If the stored block or the update uses the [`coordinator` type](multiagent-orchestration.md#move-from-the-coordinator-type), the update replaces the stored block as a whole. Settings that it omits take their defaults.
+
+  To clear the whole block, pass `"multiagent": null` (python: `multiagent=None`; typescript: `multiagent: null`; ruby: `multiagent: nil`; go: `Multiagent: param.NullStruct[anthropic.BetaManagedAgentsMultiagentParamsUnion]()`; java: `.multiagent(Optional.empty())`; csharp: `Multiagent = null`; php: `requestOptions: ['extraBodyParams' => ['multiagent' => null]]`; rust: `.multiagent(Nullable::Null)`). To reset one setting to its default, set it to `null` inside the block. For example, setting `workflows` (csharp, go: `Workflows`) to `null` turns dynamic workflows on, because that is its default. See [Turn on dynamic workflows](multiagent-orchestration.md#turn-on-dynamic-workflows).
+
+* **Metadata** is merged at the key level. Keys you provide are added or updated. Keys you omit are preserved. To delete a specific key, set its value to `null`.
+
+* **No-op detection.** If the update produces no change relative to the current version, no new version is created and the existing version is returned.
+
+* **Other agents’ `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) lists are not updated.** Updating this agent doesn’t change any agent that lists it in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `subagents` (csharp, go: `Subagents`) or `workflows` (csharp, go: `Workflows`). A listing agent keeps referencing the same version of this agent. That version is set when the listing agent is created, and again whenever an update to the listing agent includes that list. A reference that omits `version` (csharp, go: `Version`) is set to the latest version at that moment, and it doesn’t follow later versions. To delegate to the new version, [update the agent that lists it](multiagent-orchestration.md#list-the-subagents) so that the list references the new version.
+
+The following update clears the description, deletes the `team` key from `metadata` (csharp, go: `Metadata`), and sets `workflows` (csharp, go: `Workflows`) to `null`, which turns dynamic workflows on:
+
+**cURL**
+
+```bash
+curl -fsSL "https://api.anthropic.com/v1/agents/$AGENT_ID" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "description": null,
+    "metadata": {"team": null},
+    "multiagent": {"type": "multiagent_20261001", "workflows": null}
+  }'
+```
+
+**CLI**
+
+```bash
+ant apply code-reviewer.md
+```
+
+**`code-reviewer.md`**
+
+```markdown
+---
+name: Code Reviewer
+model: claude-opus-5-6
+tools:
+  - type: agent_toolset_20260401
+metadata:
+  owner: docs
+multiagent:
+  type: multiagent_20261001
+  workflows: null
+---
+
+You are a helpful coding agent.
+```
+
+The stored agent has a `description` and a `team` key in `metadata`, but the file doesn’t, so `ant apply` sends `null` for them. `multiagent` is different: for a setting missing from inside it, `ant apply` sends nothing, so the API keeps the stored value. To reset `workflows`, the file sets it to `null`.
+
+**Python**
+
+```python
+cleared_agent = client.beta.agents.update(
+    agent.id,
+    description=None,
+    metadata={"team": None},
+    multiagent={"type": "multiagent_20261001", "workflows": None},
+)
+
+print(f"Description: {cleared_agent.description}")
+```
+
+**TypeScript**
+
+```typescript
+const clearedAgent = await client.beta.agents.update(agent.id, {
+  description: null,
+  metadata: { team: null },
+  multiagent: { type: "multiagent_20261001", workflows: null }
+});
+
+console.log(`Description: ${clearedAgent.description}`);
+```
+
+**C#**
+
+```csharp
+var clearedAgent = await client.Beta.Agents.Update(agent.ID, new()
+{
+    Description = null,
+    Metadata = new Dictionary<string, string?> { ["team"] = null },
+    Multiagent = new BetaManagedAgentsMultiagent20261001Params { Workflows = null },
+});
+
+Console.WriteLine($"Description: {clearedAgent.Description}");
+```
+
+**Go**
+
+```go
+// Metadata is a map[string]string, so send the null for team as a request option.
+clearedAgent, err := client.Beta.Agents.Update(ctx, agent.ID, anthropic.BetaAgentUpdateParams{
+	Description: param.Null[string](),
+	Multiagent: anthropic.BetaManagedAgentsMultiagentParamsUnion{
+		OfMultiagent20261001: &anthropic.BetaManagedAgentsMultiagent20261001Params{
+			Workflows: param.NullStruct[anthropic.BetaManagedAgentsMultiagentWorkflowsParamsUnion](),
+		},
+	},
+}, option.WithJSONSet("metadata.team", nil))
+if err != nil {
+	panic(err)
+}
+
+fmt.Printf("Description: %q\n", clearedAgent.Description)
+```
+
+**Java**
+
+```java
+var clearedAgent = client.beta().agents().update(
+    agent.id(),
+    AgentUpdateParams.builder()
+        .description(Optional.empty())
+        .metadata(
+            AgentUpdateParams.Metadata.builder()
+                .putAdditionalProperty("team", JsonValue.from(null))
+                .build()
+        )
+        .multiagent(
+            BetaManagedAgentsMultiagent20261001Params.builder()
+                .workflows(Optional.empty())
+                .build()
+        )
+        .build()
+);
+
+IO.println("Description: " + clearedAgent.description().orElse(null));
+```
+
+**PHP**
+
+```php
+// update() drops null arguments, so pass the nulls in extraBodyParams.
+$clearedAgent = $client->beta->agents->update(
+    $agent->id,
+    requestOptions: [
+        'extraBodyParams' => [
+            'description' => null,
+            'metadata' => ['team' => null],
+            'multiagent' => ['type' => 'multiagent_20261001', 'workflows' => null],
+        ],
+    ],
+);
+
+echo 'Description: ' . json_encode($clearedAgent->description) . "\n";
+```
+
+**Ruby**
+
+```ruby
+cleared_agent = client.beta.agents.update(
+  agent.id,
+  description: nil,
+  metadata: {team: nil},
+  multiagent: {type: :multiagent_20261001, workflows: nil}
+)
+
+puts "Description: #{cleared_agent.description.inspect}"
+```
+
+**Rust**
+
+```rust
+let params = AgentUpdateParams::new(&agent.id)
+    .description(Nullable::Null)
+    .metadata([("team", None)])
+    .multiagent(BetaManagedAgentsMultiagent20261001Params::new().workflows(Nullable::Null));
+let cleared_agent = client.beta().agents().update(params).await?;
+
+println!("Description: {:?}", cleared_agent.description);
+```
+
+## Agent lifecycle
+
+| Operation | Behavior |
+| --- | --- |
+| **Update** | Generates a new agent version when the configuration changes. |
+| **List versions** | Returns the full version history so you can track changes over time. |
+| **Archive** | Makes the agent read-only. New sessions cannot reference it, but existing sessions continue to run. |
+
+### List versions
+
+Fetch the full version history to track how an agent has changed over time. Results are paginated, and the SDK can fetch every page for you.
+
+**cURL**
+
+```bash
+curl -fsSL "https://api.anthropic.com/v1/agents/$AGENT_ID/versions" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01"
+```
+
+**CLI**
+
+```bash
+ant beta:agents:versions list --agent-id "$AGENT_ID"
+```
+
+**Python**
+
+```python
+for version in client.beta.agents.versions.list(agent.id):
+    print(f"Version {version.version}: {version.updated_at.isoformat()}")
+```
+
+**TypeScript**
+
+```typescript
+for await (const version of client.beta.agents.versions.list(agent.id)) {
+  console.log(`Version ${version.version}: ${version.updated_at}`);
+}
+```
+
+**C#**
+
+```csharp
+var versions = await client.Beta.Agents.Versions.List(agent.ID);
+await foreach (var version in versions.Paginate())
+{
+    Console.WriteLine($"Version {version.Version}: {version.UpdatedAt:O}");
+}
+```
+
+**Go**
+
+```go
+iter := client.Beta.Agents.Versions.ListAutoPaging(ctx, agent.ID, anthropic.BetaAgentVersionListParams{})
+for iter.Next() {
+	version := iter.Current()
+	fmt.Printf("Version %d: %s\n", version.Version, version.UpdatedAt.Format(time.RFC3339))
+}
+if err := iter.Err(); err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+for (var version : client.beta().agents().versions().list(agent.id()).autoPager()) {
+    IO.println("Version " + version.version() + ": " + version.updatedAt());
+}
+```
+
+**PHP**
+
+```php
+foreach ($client->beta->agents->versions->list($agent->id)->pagingEachItem() as $version) {
+    echo "Version {$version->version}: {$version->updatedAt->format(\DateTimeInterface::ATOM)}\n";
+}
+```
+
+**Ruby**
+
+```ruby
+client.beta.agents.versions.list(agent.id).auto_paging_each do |agent_version|
+  puts "Version #{agent_version.version}: #{agent_version.updated_at.iso8601}"
+end
+```
+
+**Rust**
+
+```rust
+let mut versions = client
+    .beta()
+    .agents()
+    .versions()
+    .list(&agent.id)
+    .auto_pager();
+while let Some(version) = versions.try_next().await? {
+    println!("Version {}: {}", version.version, version.updated_at);
+}
+```
+
+### Archive an agent
+
+Archiving makes the agent read-only and cannot be undone. Existing sessions continue to run, but new sessions cannot reference the agent. The response sets `archived_at` (java, php: `archivedAt`; csharp, go: `ArchivedAt`) to the archive timestamp.
+
+**cURL**
+
+```bash
+curl -fsSL -X POST "https://api.anthropic.com/v1/agents/$AGENT_ID/archive" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01"
+```
+
+**CLI**
+
+```bash
+ant beta:agents archive --agent-id "$AGENT_ID"
+```
+
+**Python**
+
+```python
+archived = client.beta.agents.archive(agent.id)
+
+print(f"Archived at: {archived.archived_at.isoformat()}")
+```
+
+**TypeScript**
+
+```typescript
+const archived = await client.beta.agents.archive(agent.id);
+console.log(`Archived at: ${archived.archived_at}`);
+```
+
+**C#**
+
+```csharp
+var archived = await client.Beta.Agents.Archive(agent.ID);
+Console.WriteLine($"Archived at: {archived.ArchivedAt:O}");
+```
+
+**Go**
+
+```go
+archived, err := client.Beta.Agents.Archive(ctx, agent.ID, anthropic.BetaAgentArchiveParams{})
+if err != nil {
+	panic(err)
+}
+fmt.Printf("Archived at: %s\n", archived.ArchivedAt.Format(time.RFC3339))
+```
+
+**Java**
+
+```java
+var archived = client.beta().agents().archive(agent.id());
+IO.println("Archived at: " + archived.archivedAt().orElseThrow());
+```
+
+**PHP**
+
+```php
+$archived = $client->beta->agents->archive($agent->id);
+
+echo "Archived at: {$archived->archivedAt->format(\DateTimeInterface::ATOM)}\n";
+```
+
+**Ruby**
+
+```ruby
+archived = client.beta.agents.archive(agent.id)
+puts "Archived at: #{archived.archived_at.iso8601}"
+```
+
+**Rust**
+
+```rust
+let archived = client.beta().agents().archive(&agent.id).await?;
+
+if let Some(archived_at) = archived.archived_at {
+    println!("Archived at: {archived_at}");
+}
+```
+
+## Next steps
+
+- [Tools](tools.md): Configure tools available to your agent.
+- [Skills](skills.md): Attach reusable, filesystem-based expertise to your agent for domain-specific workflows.
+- [Start a session](sessions.md): Create a session to start running tasks with your agent.
+- [Reference](reference.md): Event types, self-hosted worker CLI flags, supported MCP server types, rate limits, and branding guidelines for Claude Managed Agents.
+
+## Availability
+
+Agent configurations are in beta on every model.
+
+### API support
+
+#### Claude API, [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/google-cloud/anthropic-managed.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
+
+### Required beta headers
+
+[Beta headers overview](../../api-reference/beta-headers.md)
+
+Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
+
+* `managed-agents-2026-04-01`
+
+### Data handling
+
+[Data handling overview](../manage-claude/api-and-data-retention.md#feature-eligibility)
+
+| Item | Zero data retention | HIPAA |
+| --- | --- | --- |
+| Status | Not eligible | Not eligible |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](self-hosted-data-and-access.md#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+
+Applicable endpoints:
+
+* `/v1/agents`
+* `/v1/sessions`
+* `/v1/environments`

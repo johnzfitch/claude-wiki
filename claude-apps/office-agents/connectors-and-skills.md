@@ -1,0 +1,60 @@
+---
+title: "Connectors and Skills"
+source_url: https://claude.com/docs/office-agents/connectors-and-skills
+description: "Extend Claude for Excel, PowerPoint, Word, and Outlook with external context and reusable task recipes."
+updated: 2026-12-01
+---
+
+# Connectors and Skills
+
+Connectors and Skills work the same way across Claude for Excel,
+PowerPoint, Word, and Outlook. Both are enabled in your Claude settings.
+
+> [!NOTE]
+> This page describes Connectors and Skills when you sign in with your
+> Claude account directly. When connecting through a third-party platform
+> such as Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or an
+> LLM gateway, connectors are the MCP servers your admin configures.
+> Skills from your Claude settings aren't available there, but built-in
+> skills, skills your admin provides, and skills you upload are. See the
+> feature comparison in
+> [Use Claude for M365 with third-party platforms](third-party-platforms.md)
+> for the current status by connection mode.
+
+## Connectors
+
+Connect external tools to give Claude context beyond what's in the file
+or email you have open. In any Claude for M365 add-in, click the **+** button below
+the chat input and select **Connectors** to see available options.
+
+Common connectors used with Claude for M365 include S&P Global, LSEG, and
+Daloopa for financial data, plus any custom connectors your
+organization has enabled.
+
+> [!WARNING]
+> Custom connectors can introduce security risks. Before enabling one,
+> review [Get started with custom connectors using remote MCP](../../help/connectors/get-started-custom-connectors-remote-mcp.md)
+> for guidance on what to consider.
+
+## Skills
+
+Skills you've enabled in your Claude settings are available in all
+Claude for M365 add-ins. Claude applies relevant Skills automatically
+based on what you're doing.
+
+You can also invoke a Skill directly: type `/` in the sidebar to see
+Skills available for the app you're in, then select one, such as
+`/deck-check` in PowerPoint. Skills that aren't relevant to the current
+app are excluded from this list.
+
+See [Use Skills in Claude](../../help/features/use-skills-in-claude.md)
+for details on enabling and managing Skills.
+
+## Related
+
+See the per-app guides for setup and feature details.
+
+* [Use Claude for Excel](excel.md)
+* [Use Claude for PowerPoint](powerpoint.md)
+* [Use Claude for Word](word.md)
+* [Use Claude for Outlook](outlook.md)

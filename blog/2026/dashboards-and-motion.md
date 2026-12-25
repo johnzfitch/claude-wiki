@@ -1,0 +1,58 @@
+---
+title: "Build live dashboards and animate explainers with Claude"
+source_url: https://claude.com/resources/articles/dashboards-and-motion
+description: "Starting today, Claude Dashboards and Claude Motion are in beta. Docs, Slides, and Design are out of beta and on every Claude plan, including Free."
+published: 2026-10-08
+---
+
+# Build live dashboards and animate explainers with Claude
+
+Claude Dashboards and Claude Motion are now in beta. Docs, Slides, and Design are out of beta and on every Claude plan, including Free.
+
+Starting today, Claude can turn your data into a dashboard that stays current, and your ideas into an animated explainer for your next presentation. Claude Dashboards connects to a data platform like BigQuery, Databricks or Snowflake, or a CRM tool like Salesforce, and is in beta on paid plans. Claude Motion is generally available on Team and Enterprise. Claude Docs, Slides, and Design are out of beta and available on every plan, including Free.
+
+[Video](https://youtu.be/en0GuyhieQk)
+
+[Asking questions about company data](anthropic-self-service-data-analytics.md) usually means filing a ticket or writing SQL. And ideas that would land better in motion usually end up as another static slide. So people wait, or skip it. Claude could already help with parts of this. Now you can ask for the dashboard or the animation itself, and see how Claude made it. Each chart shows the query behind it, and each animation is built as code you can edit. Claude makes the first version, and you decide what gets shared.
+
+## Claude Dashboards: ask quick questions of your company’s data
+
+Connect your company’s data platform, such as Amazon Redshift, BigQuery, ClickHouse, Databricks, or Snowflake, and ask a question in plain language. Claude pulls answers from your data, builds the dashboard, and keeps it current as the data changes. It works with your other connectors too. For example, you can ask for a dashboard of your Salesforce opportunities. Dashboards work well for quick, exploratory questions, like how this week’s signups compare with last month’s. Click any number to see the query behind it, or ask Claude to explain it. Each chart shows when its data was last refreshed.
+
+*[Image: Claude builds a bike share dashboard from a year of ride data, with trip totals and charts of rides per day and by hour.]*
+
+Dashboards work alongside your BI and analytics tools. When a question needs deeper analysis, send the dashboard from Claude straight to Amplitude, Grafana, Hex, Mixpanel, Omni, Perplexity, PostHog, or Sigma and pick up the analysis from there, with Databricks Genie, Looker, monday.com, and Tableau coming soon.
+
+## Claude Motion: explain your ideas with animation
+
+Ask Claude to turn a quarterly report into a 30-second explainer for an all-hands, add motion to a chart in a board deck, or make a product walkthrough for customer onboarding. Claude builds an animation from your prompt, and it plays like a short video. You can adjust it in the editor or ask Claude to change it, then download it as an MP4 file.
+
+*[Image: Typing “/motion” in the Claude message box brings up the Motion option.]*
+
+Claude Motion is built for explaining your own work. Claude writes code that animates your text, charts, shapes, and images, so you can change any word, number, or timing. It doesn’t use a video generation model, so there’s no generated footage and no AI-generated people. When you want to take it further, open it in Adobe, Descript, HeyGen, Higgsfield, invideo, Luma AI, or Runway, with Canva and Captions coming soon.
+
+## Docs, Slides, and Design are ready for everyday work
+
+[Since we introduced Docs, Slides, and Design in every Claude conversation](cowork-is-now-claude.md), people have made more than 45 million [docs, decks, and designs](designer-of-claude-design-uses-it.md) in Claude. Most of what we’ve shipped since came from your feedback, and it makes them easier to use every day. So we’re taking the beta label off.
+
+- **Ready for enterprise.** Artifacts now support CMEK, and admins choose which artifact templates their organization uses.
+- **Edit with your team.** Your team and Claude can work on the same doc, deck, design, or dashboard.
+- **Share beyond your team.** Share slides, designs, dashboards, and animations with people outside your organization, or with anyone who has the link, if your admin allows it.
+- **Exports that keep your formatting.** PowerPoint and PDF downloads look like what you made in the editor, and decks [go straight to Google Slides](claude-in-google-docs-sheets-slides.md) as editable files.
+- **Edit on your phone.** Change a doc, deck, or design in the Claude mobile app.
+
+## Claude Design has moved into Claude
+
+Claude Design started at its own URL, claude.ai/design. Since September 16, Design also works inside every Claude conversation, where it can use your context, files, and connectors. Running two versions slows down fixes for both, so we’re folding the standalone site into Claude. It stays at [claude.ai/design](http://claude.ai/design) until December 14, so you have time to move over.
+
+- **Migrate your design systems today.** On the Artifacts page in Claude, click "Migrate team design systems." One migration brings over every design system in your organization, and the originals stay unchanged in the standalone version until it closes.
+- **Your projects need nothing from you yet.** They keep working in the standalone version until it closes.
+- **Save your chats and comments.** Chats with Claude and comments on your projects stay in the standalone version and won't be available after it closes. Public links to standalone projects stop working then too.
+
+Read the [migration guide](../../help/features/move-from-standalone-claude-design.md) for more information.
+
+## Getting started
+
+Open Claude and ask for what you need, like “Build a dashboard of this quarter’s revenue by region,” “Animate how our pricing plans compare for the sales kickoff,” or “Turn these notes into a deck for Monday.” Start with the dashboard you’d wait for, or the report that needs more than a slide.
+
+**For Enterprise admins:** Dashboards and Motion are off by default, and you can turn them on in Organization settings > Artifacts. Docs, Slides, and Design turn on by default October 15, or you can turn them on today.

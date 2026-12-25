@@ -1,0 +1,179 @@
+---
+title: "Build in Console"
+source_url: https://platform.claude.com/docs/en/managed-agents/onboarding
+description: "Create, test, and iterate on agents visually in the Claude Console, then run them from your code with the API."
+---
+
+# Build in Console
+
+The [Claude Console](https://platform.claude.com/workspaces/default/agents/create/) provides a visual interface for creating and configuring agents. It lets you iterate on configuration interactively before writing code.
+
+## How to build an agent
+
+The [visual interface](https://platform.claude.com/workspaces/default/agents/create/) in the Claude Console walks you through each field of an agent definition:
+
+* **Model and system prompt:** Pick a model and write the system prompt in a full-width editor.
+* **MCP servers:** Add remote MCP servers by URL and authenticate your agent to take action on your behalf.
+* **Tools:** Extend your agent’s capabilities using a pre-built agent toolset and MCP tools.
+* **Skills:** Attach Anthropic or custom skills from your organization’s library.
+
+As you configure, Console shows the equivalent API request so you can copy it into your code once you’re satisfied.
+
+## Testing an agent
+
+Console includes an inline session runner. After configuring your agent, you can start a test session directly, send messages, and watch the event stream without leaving the page. This is the fastest way to check that your system prompt and tool selection produce the behavior you expect.
+
+## From Console to your code base
+
+Once your agent works as expected:
+
+1. Copy the agent ID and [environment ID](environments.md) from Console.
+2. Reference them in your code when [creating sessions](sessions.md):
+
+**cURL**
+
+```bash
+curl -fsSL https://api.anthropic.com/v1/sessions \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "agent": "agent_01J8XkN5uT3vHpLqRfWdY2",
+    "environment_id": "env_01K2mPsT7hNwR4jXuLvCqD8",
+    "title": "My first session"
+  }'
+```
+
+**CLI**
+
+```bash
+ant beta:sessions create \
+  --agent agent_01J8XkN5uT3vHpLqRfWdY2 \
+  --environment-id env_01K2mPsT7hNwR4jXuLvCqD8 \
+  --title "My first session"
+```
+
+**Python**
+
+```python
+session = client.beta.sessions.create(
+    agent="agent_01J8XkN5uT3vHpLqRfWdY2",
+    environment_id="env_01K2mPsT7hNwR4jXuLvCqD8",
+    title="My first session",
+)
+```
+
+**TypeScript**
+
+```typescript
+const session = await client.beta.sessions.create({
+  agent: "agent_01J8XkN5uT3vHpLqRfWdY2",
+  environment_id: "env_01K2mPsT7hNwR4jXuLvCqD8",
+  title: "My first session"
+});
+```
+
+**C#**
+
+```csharp
+var session = await client.Beta.Sessions.Create(new()
+{
+    Agent = "agent_01J8XkN5uT3vHpLqRfWdY2",
+    EnvironmentID = "env_01K2mPsT7hNwR4jXuLvCqD8",
+    Title = "My first session",
+});
+```
+
+**Go**
+
+```go
+session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
+	Agent: anthropic.BetaSessionNewParamsAgentUnion{
+		OfString: anthropic.String("agent_01J8XkN5uT3vHpLqRfWdY2"),
+	},
+	EnvironmentID: "env_01K2mPsT7hNwR4jXuLvCqD8",
+	Title:         anthropic.String("My first session"),
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+var session = client.beta().sessions().create(
+    SessionCreateParams.builder()
+        .agent("agent_01J8XkN5uT3vHpLqRfWdY2")
+        .environmentId("env_01K2mPsT7hNwR4jXuLvCqD8")
+        .title("My first session")
+        .build()
+);
+```
+
+**PHP**
+
+```php
+$session = $client->beta->sessions->create(
+    agent: 'agent_01J8XkN5uT3vHpLqRfWdY2',
+    environmentID: 'env_01K2mPsT7hNwR4jXuLvCqD8',
+    title: 'My first session',
+);
+```
+
+**Ruby**
+
+```ruby
+session = client.beta.sessions.create(
+  agent: "agent_01J8XkN5uT3vHpLqRfWdY2",
+  environment_id: "env_01K2mPsT7hNwR4jXuLvCqD8",
+  title: "My first session"
+)
+```
+
+**Rust**
+
+```rust
+let params = SessionCreateParams::builder()
+    .agent("agent_01J8XkN5uT3vHpLqRfWdY2")
+    .environment_id("env_01K2mPsT7hNwR4jXuLvCqD8")
+    .title("My first session")
+    .build();
+let session = client.beta().sessions().create(params).await?;
+```
+
+## Availability
+
+Console agent builder is in beta on every model.
+
+### API support
+
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md)
+
+| API | Status | Models |
+| --- | --- | --- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
+
+### Required beta headers
+
+[Beta headers overview](../../api-reference/beta-headers.md)
+
+Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
+
+* `managed-agents-2026-04-01`
+
+### Data handling
+
+[Data handling overview](../manage-claude/api-and-data-retention.md#feature-eligibility)
+
+| Item | Zero data retention | HIPAA |
+| --- | --- | --- |
+| Status | Not eligible | Not eligible |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](self-hosted-data-and-access.md#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+
+Applicable endpoints:
+
+* `/v1/agents`
+* `/v1/sessions`
+* `/v1/environments`

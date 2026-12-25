@@ -1,0 +1,440 @@
+---
+title: "Create a Credential (Beta)"
+source_url: https://platform.claude.com/docs/en/api/beta/vaults/credentials/create
+description: "POST /v1/vaults/{vault_id}/credentials"
+updated: 2026-12-14
+---
+
+# Create a Credential (Beta)
+
+**POST** `/v1/vaults/{vault_id}/credentials`
+
+Create a Credential
+
+## Path parameters
+
+- `vault_id: string`
+
+  Identifier of the vault to create the credential in.
+
+## Headers
+
+- `"anthropic-version": optional string`
+
+  The version of the Claude API you want to use.
+
+  Read more about versioning and our version history [here](../../../versioning.md).
+
+- `"anthropic-beta": optional array of AnthropicBeta`
+
+  This endpoint is in beta: requests must send `managed-agents-2026-04-01` in this header.
+
+  All values: [Anthropic Beta](../../../beta.md#anthropic-beta)
+
+- `"anthropic-workspace-id": optional string`
+
+  Optional header to select the Workspace for this request. The value is a Workspace ID (for example, `wrkspc_011CZkZaBF1tNoB5wlCeusgy`).
+
+  Only needed for credentials that can act on more than one Workspace. A credential that belongs to a specific Workspace may omit it; if sent, it must match that Workspace.
+
+## Body parameters
+
+- `auth: BetaManagedAgentsMCPOAuthCreateParams or BetaManagedAgentsStaticBearerCreateParams or BetaManagedAgentsEnvironmentVariableCreateParams`
+
+  Authentication configuration for the credential.
+
+  - `BetaManagedAgentsMCPOAuthCreateParams object`
+
+    Parameters for creating an MCP OAuth credential.
+
+    - `type: "mcp_oauth"`
+    - `access_token: string`
+
+      The OAuth access token to send to the MCP server.
+
+      minLength: 1, maxLength: 8192, pattern: `^[^\x00-\x1f\x7f]*$`
+
+    - `mcp_server_url: string`
+
+      URL of the MCP server this credential authenticates against.
+
+      minLength: 1, maxLength: 2047
+
+    - `expires_at: optional string or null`
+
+      When `access_token` expires, in RFC 3339.
+
+      Must be in the future.
+
+      format: date-time
+
+    - `refresh: optional BetaManagedAgentsMCPOAuthRefreshParams or null`
+
+      Refresh token configuration, if the credential supports token refresh.
+
+      - `client_id: string`
+
+        The OAuth client ID to use when refreshing the access token. It can't be changed after the credential is created.
+
+        minLength: 1, maxLength: 1024
+
+      - `refresh_token: string`
+
+        The OAuth refresh token that the API uses to get a new access token when the current one expires.
+
+        minLength: 1, maxLength: 8192
+
+      - `token_endpoint: string`
+
+        Token endpoint URL used to refresh the access token.
+
+        minLength: 1, maxLength: 2047
+
+      - `token_endpoint_auth: BetaManagedAgentsTokenEndpointAuthNoneParam or BetaManagedAgentsTokenEndpointAuthBasicParam or BetaManagedAgentsTokenEndpointAuthPostParam`
+        - `BetaManagedAgentsTokenEndpointAuthNoneParam object`
+
+          Token endpoint requires no client authentication.
+
+          - `type: "none"`
+        - `BetaManagedAgentsTokenEndpointAuthBasicParam object`
+
+          Token endpoint uses HTTP Basic authentication with client credentials.
+
+          - `type: "client_secret_basic"`
+          - `client_secret: string`
+
+            The OAuth client secret, sent to `token_endpoint` with HTTP Basic authentication.
+
+            minLength: 1, maxLength: 512
+
+        - `BetaManagedAgentsTokenEndpointAuthPostParam object`
+
+          Token endpoint uses POST body authentication with client credentials.
+
+          - `type: "client_secret_post"`
+          - `client_secret: string`
+
+            The OAuth client secret, sent to `token_endpoint` in the POST body.
+
+            minLength: 1, maxLength: 512
+
+      - `resource: optional string or null`
+
+        OAuth resource indicator.
+
+        minLength: 1, maxLength: 2047
+
+      - `scope: optional string or null`
+
+        OAuth scope for the refresh request.
+
+        minLength: 1, maxLength: 8192
+
+  - `BetaManagedAgentsStaticBearerCreateParams object`
+
+    Parameters for creating a static bearer token credential.
+
+    - `type: "static_bearer"`
+    - `token: string`
+
+      The static bearer token to send to the MCP server, such as an API key or personal access token.
+
+      minLength: 1, maxLength: 8192, pattern: `^[^\x00-\x1f\x7f]*$`
+
+    - `mcp_server_url: string`
+
+      URL of the MCP server this credential authenticates against.
+
+      minLength: 1, maxLength: 2047
+
+  - `BetaManagedAgentsEnvironmentVariableCreateParams object`
+
+    Parameters for creating an environment variable credential.
+
+    - `type: "environment_variable"`
+    - `networking: BetaManagedAgentsCredentialNetworkingParams`
+
+      Outbound hosts the secret value is substituted on.
+
+      - `BetaManagedAgentsUnrestrictedCredentialNetworkingParams object`
+
+        Substitute the secret on any host the session's Environment network policy permits egress to. The Environment's network policy is the only boundary on where the secret can reach.
+
+        - `type: "unrestricted"`
+      - `BetaManagedAgentsLimitedCredentialNetworkingParams object`
+
+        Substitute the secret only on requests to the listed hosts.
+
+        - `type: "limited"`
+        - `allowed_hosts: array of string`
+
+          The destination hosts of the outbound requests that the credential's secret is substituted into.
+
+          Each entry is a bare hostname (`api.example.com`), an IPv4 address (`192.0.2.1`), or a `*.` wildcard (`*.example.com`). URLs, ports, paths, and IPv6 addresses aren't accepted. The list can have up to 16 entries.
+
+    - `secret_name: string`
+
+      Name of the environment variable. Immutable after create.
+
+      minLength: 1, maxLength: 255, pattern: `^[A-Z_][A-Z0-9_]*$`
+
+    - `secret_value: string`
+
+      The secret to substitute into the agent's outbound requests. It's write-only and never returned in responses.
+
+      minLength: 1, maxLength: 4096, pattern: `^[^\x00-\x1f\x7f]*$`
+
+    - `injection_location: optional BetaManagedAgentsInjectionLocationParams`
+
+      Where in the outbound request the secret value may be substituted.
+
+      - `body: optional boolean`
+
+        Substitute when the placeholder appears in the request body.
+
+      - `header: optional boolean`
+
+        Substitute when the placeholder appears in a request header value.
+
+- `display_name: optional string or null`
+
+  Human-readable name for the credential. Up to 255 characters.
+
+  maxLength: 255
+
+- `metadata: optional map[string]`
+
+  Arbitrary key-value metadata to attach to the credential. Maximum 16 pairs, keys up to 64 chars, values up to 512 chars.
+
+## Returns
+
+- `BetaManagedAgentsCredential object`
+
+  A credential stored in a vault. Sensitive fields are never returned in responses.
+
+  - `type: "vault_credential"`
+  - `id: string`
+
+    The unique ID of the credential (`vcrd_...`).
+
+  - `archived_at: string or null`
+
+    When the credential was archived. Null if not archived.
+
+    format: date-time
+
+  - `auth: BetaManagedAgentsMCPOAuthAuthResponse or BetaManagedAgentsStaticBearerAuthResponse or BetaManagedAgentsEnvironmentVariableAuthResponse`
+
+    Authentication configuration for this credential.
+
+    - `BetaManagedAgentsMCPOAuthAuthResponse object`
+
+      OAuth credential details for an MCP server.
+
+      - `type: "mcp_oauth"`
+      - `mcp_server_url: string`
+
+        URL of the MCP server this credential authenticates against.
+
+      - `expires_at: optional string or null`
+
+        When the credential's access token expires, in RFC 3339. Absent if the expiry isn't known.
+
+        format: date-time
+
+      - `refresh: optional BetaManagedAgentsMCPOAuthRefreshResponse or null`
+
+        Refresh token configuration, if the credential supports token refresh.
+
+        - `client_id: string`
+
+          The OAuth client ID used when refreshing the access token.
+
+        - `token_endpoint: string`
+
+          Token endpoint URL used to refresh the access token.
+
+        - `token_endpoint_auth: BetaManagedAgentsTokenEndpointAuthNoneResponse or BetaManagedAgentsTokenEndpointAuthBasicResponse or BetaManagedAgentsTokenEndpointAuthPostResponse`
+          - `BetaManagedAgentsTokenEndpointAuthNoneResponse object`
+
+            Token endpoint requires no client authentication.
+
+            - `type: "none"`
+          - `BetaManagedAgentsTokenEndpointAuthBasicResponse object`
+
+            Token endpoint uses HTTP Basic authentication with client credentials.
+
+            - `type: "client_secret_basic"`
+          - `BetaManagedAgentsTokenEndpointAuthPostResponse object`
+
+            Token endpoint uses POST body authentication with client credentials.
+
+            - `type: "client_secret_post"`
+        - `resource: optional string or null`
+
+          OAuth resource indicator.
+
+        - `scope: optional string or null`
+
+          OAuth scope for the refresh request.
+
+    - `BetaManagedAgentsStaticBearerAuthResponse object`
+
+      Static bearer token credential details for an MCP server.
+
+      - `type: "static_bearer"`
+      - `mcp_server_url: string`
+
+        URL of the MCP server this credential authenticates against.
+
+    - `BetaManagedAgentsEnvironmentVariableAuthResponse object`
+
+      Environment variable credential details. The secret value is never returned.
+
+      - `type: "environment_variable"`
+      - `injection_location: BetaManagedAgentsInjectionLocationResponse`
+
+        Where in the outbound request the secret value is substituted.
+
+        - `body: boolean`
+
+          Whether the placeholder is substituted in the request body.
+
+        - `header: boolean`
+
+          Whether the placeholder is substituted in request header values.
+
+      - `networking: BetaManagedAgentsUnrestrictedCredentialNetworkingResponse or BetaManagedAgentsLimitedCredentialNetworkingResponse`
+
+        Outbound hosts the secret value is substituted on.
+
+        - `BetaManagedAgentsUnrestrictedCredentialNetworkingResponse object`
+
+          The secret is substituted on any host the session's Environment network policy permits egress to.
+
+          - `type: "unrestricted"`
+        - `BetaManagedAgentsLimitedCredentialNetworkingResponse object`
+
+          The secret is substituted only on requests to the listed hosts.
+
+          - `type: "limited"`
+          - `allowed_hosts: array of string`
+
+            The destination hosts of the outbound requests that the credential's secret is substituted into.
+
+            An entry matches the request host exactly. An entry such as `*.example.com` matches any subdomain of `example.com` but not `example.com` itself.
+
+      - `secret_name: string`
+
+        Name of the environment variable.
+
+  - `created_at: string`
+
+    A timestamp in RFC 3339 format
+
+    format: date-time
+
+  - `metadata: map[string]`
+
+    Arbitrary key-value metadata attached to the credential.
+
+  - `updated_at: string`
+
+    A timestamp in RFC 3339 format
+
+    format: date-time
+
+  - `vault_id: string`
+
+    Identifier of the vault this credential belongs to.
+
+  - `display_name: optional string or null`
+
+    Human-readable name for the credential.
+
+## Example
+
+```bash
+curl https://api.anthropic.com/v1/vaults/$VAULT_ID/credentials \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d '{
+          "auth": {
+            "token": "bearer_exampletoken",
+            "mcp_server_url": "https://example-server.modelcontextprotocol.io/sse",
+            "type": "static_bearer"
+          },
+          "display_name": "Example credential",
+          "metadata": {
+            "environment": "production"
+          }
+        }'
+```
+
+### Response (200)
+
+```json
+{
+  "id": "vcrd_011CZkZEMt8gZan2iYPQfSkw",
+  "archived_at": null,
+  "auth": {
+    "mcp_server_url": "https://example-server.modelcontextprotocol.io/sse",
+    "type": "static_bearer"
+  },
+  "created_at": "2026-03-15T10:00:00Z",
+  "metadata": {
+    "environment": "production"
+  },
+  "type": "vault_credential",
+  "updated_at": "2026-03-15T10:00:00Z",
+  "vault_id": "vlt_011CZkZDLs7fYzm1hXNPeRjv",
+  "display_name": "Example credential"
+}
+```
+
+## Example (Claude Platform on AWS)
+
+```bash
+curl https://aws-external-anthropic.$AWS_REGION.api.aws/v1/vaults/$VAULT_ID/credentials \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    --aws-sigv4 "aws:amz:$AWS_REGION:aws-external-anthropic" \
+    --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
+    -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
+    -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
+    -d '{
+          "auth": {
+            "token": "bearer_exampletoken",
+            "mcp_server_url": "https://example-server.modelcontextprotocol.io/sse",
+            "type": "static_bearer"
+          },
+          "display_name": "Example credential",
+          "metadata": {
+            "environment": "production"
+          }
+        }'
+```
+
+## Example (Google Cloud, Anthropic managed)
+
+```bash
+curl https://claude.googleapis.com/v1/projects/$ANTHROPIC_GOOGLE_CLOUD_PROJECT/locations/global/workspaces/$ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID/invoke/v1/vaults/$VAULT_ID/credentials \
+    -H 'Content-Type: application/json' \
+    -H 'anthropic-version: 2026-10-21' \
+    -H 'anthropic-beta: managed-agents-2026-04-01' \
+    -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+    -d '{
+          "auth": {
+            "token": "bearer_exampletoken",
+            "mcp_server_url": "https://example-server.modelcontextprotocol.io/sse",
+            "type": "static_bearer"
+          },
+          "display_name": "Example credential",
+          "metadata": {
+            "environment": "production"
+          }
+        }'
+```

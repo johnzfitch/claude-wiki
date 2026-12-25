@@ -1,0 +1,723 @@
+---
+title: "External Storage (Beta)"
+source_url: https://platform.claude.com/docs/en/api/beta/organization/external_storage
+description: "Activate External Storage, Create External Storage, Delete External Storage, List External Storage, Get External Storage, Update External Storage"
+updated: 2026-12-10
+---
+
+# External Storage (Beta)
+
+## Create External Storage
+
+**POST** `/v1/organizations/external_storage`
+
+Register a bucket in the organization's own cloud account. It is saved
+as `pending_configuration` and verified when activated.
+
+[Parameters, response and examples](external-storage/create.md)
+
+## List External Storage
+
+**GET** `/v1/organizations/external_storage`
+
+List the organization's External Storage, newest first.
+
+[Parameters, response and examples](external-storage/list.md)
+
+## Get External Storage
+
+**GET** `/v1/organizations/external_storage/{external_storage_id}`
+
+Get one External Storage in the organization.
+
+[Parameters, response and examples](external-storage/retrieve.md)
+
+## Update External Storage
+
+**POST** `/v1/organizations/external_storage/{external_storage_id}`
+
+Rename External Storage or clear its name, in any status.
+
+[Parameters, response and examples](external-storage/update.md)
+
+## Delete External Storage
+
+**DELETE** `/v1/organizations/external_storage/{external_storage_id}`
+
+Delete External Storage. Storage that is pending configuration, available, or active
+but never attached is deleted at once, unless an Enterprise Frontier Safeguards workspace
+policy lists it. Other storage gets a 400 that says what to do next. On `draining`
+storage that 400 can mean this delete started a removal that can't be undone. To check,
+get the storage: if `status.removal_started` is true, delete it again later to finish.
+
+[Parameters, response and examples](external-storage/delete.md)
+
+## Activate External Storage
+
+**POST** `/v1/organizations/external_storage/{external_storage_id}/activate`
+
+Verify pending External Storage and make it available. Storage that is
+already available, active or draining comes back unchanged, without any
+check.
+
+[Parameters, response and examples](external-storage/activate.md)
+
+## Domain types
+
+### Beta Active External Storage Status
+
+- `BetaActiveExternalStorageStatus object`
+
+  At least one Workspace has the storage attached.
+
+  - `type: "active"`
+
+    default: active
+
+  - `healthy: boolean`
+
+    Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+
+  - `last_checked_at: string`
+
+    When the bucket's latest recorded check ran, in RFC 3339.
+
+    format: date-time
+
+### Beta Available External Storage Status
+
+- `BetaAvailableExternalStorageStatus object`
+
+  The storage is verified, no Workspace has it attached, and Anthropic doesn't use
+  the bucket.
+
+  - `type: "available"`
+
+    default: available
+
+  - `healthy: boolean`
+
+    Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+
+  - `last_checked_at: string`
+
+    When the bucket's latest recorded check ran, in RFC 3339.
+
+    format: date-time
+
+### Beta AWS External Storage Config
+
+- `BetaAWSExternalStorageConfig object`
+
+  An Amazon S3 bucket.
+
+  - `type: "aws"`
+
+    default: aws
+
+  - `account_id: string`
+
+    12-digit ID of the AWS account that owns the bucket.
+
+  - `bucket_name: string`
+
+    The bucket's name, without `s3://`.
+
+  - `region: string`
+
+    The bucket's AWS region.
+
+### Beta AWS External Storage Config Param
+
+- `BetaAWSExternalStorageConfigParam object`
+
+  An Amazon S3 bucket.
+
+  - `type: "aws"`
+  - `account_id: string`
+
+    12-digit ID of the AWS account that owns the bucket.
+
+  - `bucket_name: string`
+
+    The bucket's name, without `s3://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit.
+
+  - `region: string`
+
+    The bucket's AWS region. Activating the storage fails if Anthropic can't use buckets in that region.
+
+### Beta Deleted External Storage
+
+- `BetaDeletedExternalStorage object`
+  - `type: "external_storage_deleted"`
+
+    default: external_storage_deleted
+
+  - `external_storage_id: string`
+
+    The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+  - `id: string`
+
+    **Deprecated**: Use `external_storage_id` instead; `id` always has the same value.
+
+    The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+### Beta Draining External Storage Status
+
+- `BetaDrainingExternalStorageStatus object`
+
+  No Workspace has the storage attached. A Workspace can attach it again, unless
+  `removal_started` is true.
+
+  - `type: "draining"`
+
+    default: draining
+
+  - `healthy: boolean`
+
+    Whether the bucket passed its latest recorded check. It can stay `true` after the bucket stops working, so don't use it for monitoring.
+
+  - `last_checked_at: string`
+
+    When the bucket's latest recorded check ran, in RFC 3339.
+
+    format: date-time
+
+  - `removal_started: boolean`
+
+    True once a delete has started removing this storage, which can't be undone. It then can't be attached, and another delete finishes the removal.
+
+    default: false
+
+### Beta External Storage
+
+- `BetaExternalStorage object`
+
+  A storage bucket in the organization's own cloud account. Anthropic writes
+  inference data to it from each Workspace it is attached to.
+
+  - `type: "external_storage"`
+
+    default: external_storage
+
+  - `id: string`
+
+    The External Storage ID, which starts with `estrg_`. Through Claude Platform on AWS, storage whose `provider_config.type` is `aws` has its bucket ARN as its ID instead: `arn:<partition>:s3:::<bucket_name>`, where `<partition>` is the partition of the bucket's region.
+
+  - `created_at: string`
+
+    format: date-time
+
+  - `display_name: string or null`
+
+    Human-friendly display name. Null if none was set.
+
+  - `provider_config: BetaAWSExternalStorageConfig or BetaGCPExternalStorageConfig`
+    - `BetaAWSExternalStorageConfig object`, described above
+    - `BetaGCPExternalStorageConfig object`
+
+      A Google Cloud Storage bucket.
+
+      - `type: "gcp"`
+
+        default: gcp
+
+      - `bucket_name: string`
+
+        The bucket's name, without `gs://`.
+
+      - `project_number: string`
+
+        Number of the Google Cloud project that holds the bucket.
+
+      - `region: string`
+
+        The bucket's Google Cloud region.
+
+  - `setup_template_version: string or null`
+
+    The version of Anthropic's setup template whose IAM role names this storage was found to use at activation. Null if no version was recorded, as for storage not yet activated or not on S3.
+
+  - `status: BetaPendingConfigurationExternalStorageStatus or BetaAvailableExternalStorageStatus or BetaActiveExternalStorageStatus or BetaDrainingExternalStorageStatus`
+    - `BetaPendingConfigurationExternalStorageStatus object`
+
+      The storage isn't verified yet.
+
+      - `type: "pending_configuration"`
+
+        default: pending_configuration
+
+    - `BetaAvailableExternalStorageStatus object`, described above
+    - `BetaActiveExternalStorageStatus object`, described above
+    - `BetaDrainingExternalStorageStatus object`, described above
+  - `updated_at: string`
+
+    format: date-time
+
+  - `user_profile_id: string or null`
+
+    The user profile the storage is bound to, or null.
+
+### Beta External Storage Failed Check
+
+- `BetaExternalStorageFailedCheck object`
+
+  One check that an External Storage's verification failed.
+
+  - `check: "already_registered" or "assume_role" or "bucket_empty" or 33 more`
+
+    Name of the check that failed, such as `versioning`, for code to branch on. New names may be added; `other` is a check this API does not name. The value is a name with no data of its own.
+
+    - `"already_registered"`
+    - `"assume_role"`
+    - `"bucket_empty"`
+    - `"bucket_not_confirmed"`
+    - `"bucket_policy"`
+    - `"bucket_settings"`
+    - `"default_encryption"`
+    - `"deletion_policy"`
+    - `"encryption"`
+    - `"grant_mismatch"`
+    - `"key_usable"`
+    - `"kms_key_refused"`
+    - `"lifecycle_no_archive"`
+    - `"lifecycle_rules"`
+    - `"lifecycle_template"`
+    - `"location_mismatch"`
+    - `"object_lock"`
+    - `"other"`
+    - `"ownership_enforced"`
+    - `"probe_failed"`
+    - `"probe_object"`
+    - `"probe_storage_class"`
+    - `"public_access_block"`
+    - `"region"`
+    - `"replication"`
+    - `"request_metrics"`
+    - `"request_payment"`
+    - `"transcripts_support"`
+    - `"trust_ingest_role"`
+    - `"trust_maintenance_role"`
+    - `"trust_media_erasure_role"`
+    - `"trust_read_role"`
+    - `"trust_transcripts_role"`
+    - `"trust_transcripts_verify_role"`
+    - `"trust_verify_role"`
+    - `"versioning"`
+  - `message: string`
+
+    What failed and how to fix it, in plain words.
+
+  - `role: "ingest" or "maintenance" or "media_erasure" or 4 more or null`
+
+    The part of your access grant that the check is about, such as `ingest`: on AWS, one of the IAM roles your setup created; on Google Cloud, the grant to one of Anthropic's service accounts. `null` when the check is not about one. New names may be added. The value is a name with no data of its own.
+
+    - `"ingest"`
+    - `"maintenance"`
+    - `"media_erasure"`
+    - `"read"`
+    - `"transcripts"`
+    - `"transcripts_verify"`
+    - `"verify"`
+
+### Beta External Storage In Use Error Details
+
+- `BetaExternalStorageInUseErrorDetails object`
+  - `error_code: "external_storage_in_use"`
+
+### Beta External Storage In Workspace Policy Error Details
+
+- `BetaExternalStorageInWorkspacePolicyErrorDetails object`
+  - `error_code: "external_storage_in_workspace_policy"`
+
+### Beta External Storage Not Available Error Details
+
+- `BetaExternalStorageNotAvailableErrorDetails object`
+  - `error_code: "external_storage_not_available"`
+
+### Beta GCP External Storage Config
+
+- `BetaGCPExternalStorageConfig object`, described above
+
+### Beta GCP External Storage Config Param
+
+- `BetaGCPExternalStorageConfigParam object`
+
+  A Google Cloud Storage bucket.
+
+  - `type: "gcp"`
+  - `bucket_name: string`
+
+    The bucket's name, without `gs://`: 3 to 63 lower-case letters, digits and hyphens, starting and ending with a letter or digit. It can't start with `goog` or contain `google`.
+
+  - `project_number: string`
+
+    Project number, not project ID, of the Google Cloud project that holds the bucket.
+
+  - `region: string`
+
+    The bucket's Google Cloud region, such as `us-east5`: one of the single regions that the setup guide lists. Dual-regions and multi-regions aren't supported.
+
+### Beta Grant Required Error Details
+
+- `BetaGrantRequiredErrorDetails object`
+  - `error_code: "grant_required"`
+
+### Beta Invalid Storage ARN Error Details
+
+- `BetaInvalidStorageARNErrorDetails object`
+  - `error_code: "invalid_storage_arn"`
+
+### Beta Pending Configuration External Storage Status
+
+- `BetaPendingConfigurationExternalStorageStatus object`
+
+  The storage isn't verified yet.
+
+  - `type: "pending_configuration"`
+
+    default: pending_configuration
+
+### Beta Provider Not Allowed Error Details
+
+- `BetaProviderNotAllowedErrorDetails object`
+  - `error_code: "provider_not_allowed"`
+
+### Beta Storage Already Registered Error Details
+
+- `BetaStorageAlreadyRegisteredErrorDetails object`
+  - `error_code: "storage_already_registered"`
+
+### Beta Storage Attach Limit Reached Error Details
+
+- `BetaStorageAttachLimitReachedErrorDetails object`
+  - `error_code: "storage_attach_limit_reached"`
+
+### Beta Storage Capacity Reached Error Details
+
+- `BetaStorageCapacityReachedErrorDetails object`
+  - `error_code: "storage_capacity_reached"`
+  - `field: string`
+
+    The request field at fault.
+
+### Beta Storage Changed Concurrently Error Details
+
+- `BetaStorageChangedConcurrentlyErrorDetails object`
+  - `error_code: "storage_changed_concurrently"`
+  - `field: string`
+
+    The storage setting that changed.
+
+### Beta Storage Not Attachable Error Details
+
+- `BetaStorageNotAttachableErrorDetails object`
+  - `error_code: "storage_not_attachable"`
+  - `field: string`
+
+    The request field at fault.
+
+### Beta Storage Profile Still Required Error Details
+
+- `BetaStorageProfileStillRequiredErrorDetails object`
+  - `error_code: "storage_profile_still_required"`
+
+### Beta Storage Verification Failed Error Details
+
+- `BetaStorageVerificationFailedErrorDetails object`
+  - `error_code: "storage_verification_failed"`
+  - `failed_checks: array of BetaExternalStorageFailedCheck`
+
+    One entry for each check that failed.
+
+    - `check: "already_registered" or "assume_role" or "bucket_empty" or 33 more`
+
+      Name of the check that failed, such as `versioning`, for code to branch on. New names may be added; `other` is a check this API does not name. The value is a name with no data of its own.
+
+      - `"already_registered"`
+      - `"assume_role"`
+      - `"bucket_empty"`
+      - `"bucket_not_confirmed"`
+      - `"bucket_policy"`
+      - `"bucket_settings"`
+      - `"default_encryption"`
+      - `"deletion_policy"`
+      - `"encryption"`
+      - `"grant_mismatch"`
+      - `"key_usable"`
+      - `"kms_key_refused"`
+      - `"lifecycle_no_archive"`
+      - `"lifecycle_rules"`
+      - `"lifecycle_template"`
+      - `"location_mismatch"`
+      - `"object_lock"`
+      - `"other"`
+      - `"ownership_enforced"`
+      - `"probe_failed"`
+      - `"probe_object"`
+      - `"probe_storage_class"`
+      - `"public_access_block"`
+      - `"region"`
+      - `"replication"`
+      - `"request_metrics"`
+      - `"request_payment"`
+      - `"transcripts_support"`
+      - `"trust_ingest_role"`
+      - `"trust_maintenance_role"`
+      - `"trust_media_erasure_role"`
+      - `"trust_read_role"`
+      - `"trust_transcripts_role"`
+      - `"trust_transcripts_verify_role"`
+      - `"trust_verify_role"`
+      - `"versioning"`
+    - `message: string`
+
+      What failed and how to fix it, in plain words.
+
+    - `role: "ingest" or "maintenance" or "media_erasure" or 4 more or null`
+
+      The part of your access grant that the check is about, such as `ingest`: on AWS, one of the IAM roles your setup created; on Google Cloud, the grant to one of Anthropic's service accounts. `null` when the check is not about one. New names may be added. The value is a name with no data of its own.
+
+      - `"ingest"`
+      - `"maintenance"`
+      - `"media_erasure"`
+      - `"read"`
+      - `"transcripts"`
+      - `"transcripts_verify"`
+      - `"verify"`
+  - `field: optional string or null`
+
+    The request field at fault. Sent when the refused request is a Workspace's create or update.
+
+### Beta Unsupported Region Error Details
+
+- `BetaUnsupportedRegionErrorDetails object`
+  - `error_code: "unsupported_region"`
+
+## Errors
+
+### external_storage_in_use
+
+HTTP status 400
+
+- `error_code: "external_storage_in_use"`
+
+  The External Storage is `active` or `draining`, so this delete didn't erase it. The message says what to do next. On `draining` storage this delete may have started a removal that can't be undone: get the storage and read `status.removal_started`.
+
+  - `details: BetaExternalStorageInUseErrorDetails`
+    - `error_code: "external_storage_in_use"`
+
+### external_storage_in_workspace_policy
+
+HTTP status 400
+
+- `error_code: "external_storage_in_workspace_policy"`
+
+  The External Storage can't be deleted while an Enterprise Frontier Safeguards workspace policy lists it as allowed storage.
+
+  - `details: BetaExternalStorageInWorkspacePolicyErrorDetails`
+    - `error_code: "external_storage_in_workspace_policy"`
+
+### external_storage_not_available
+
+HTTP status 400
+
+- `error_code: "external_storage_not_available"`
+
+  External Storage isn't available for this Workspace, so only `internal` storage is accepted. The error's `message` says why.
+
+  - `details: BetaExternalStorageNotAvailableErrorDetails`
+    - `error_code: "external_storage_not_available"`
+
+### grant_required
+
+HTTP status 400
+
+- `error_code: "grant_required"`
+
+  Anthropic has not approved External Storage for the organization, for the Workspace or, for storage bound to a user profile, for that user profile. Contact your Anthropic account team.
+
+  - `details: BetaGrantRequiredErrorDetails`
+    - `error_code: "grant_required"`
+
+### invalid_storage_arn
+
+HTTP status 400
+
+- `error_code: "invalid_storage_arn"`
+
+  On Claude Platform on AWS, the External Storage ID in the request is neither a bucket ARN nor an `estrg_` ID, or is the `estrg_` ID of AWS storage. Name AWS storage by its bucket ARN, `arn:<partition>:s3:::<bucket_name>`, which responses return as its `id`.
+
+  - `details: BetaInvalidStorageARNErrorDetails`
+    - `error_code: "invalid_storage_arn"`
+
+### provider_not_allowed
+
+HTTP status 400
+
+- `error_code: "provider_not_allowed"`
+
+  The request can't use External Storage on this cloud provider. The error's message says why.
+
+  - `details: BetaProviderNotAllowedErrorDetails`
+    - `error_code: "provider_not_allowed"`
+
+### storage_attach_limit_reached
+
+HTTP status 400
+
+- `error_code: "storage_attach_limit_reached"`
+
+  The Workspace has reached its limit of 100 different External Storage resources attached over its lifetime. Detached storage counts toward the limit until it is deleted.
+
+  - `details: BetaStorageAttachLimitReachedErrorDetails`
+    - `error_code: "storage_attach_limit_reached"`
+
+### storage_capacity_reached
+
+HTTP status 400
+
+- `error_code: "storage_capacity_reached"`
+
+  Anthropic has no room for this External Storage at the moment. Contact your Anthropic account team.
+
+  - `details: BetaStorageCapacityReachedErrorDetails`
+    - `error_code: "storage_capacity_reached"`
+    - `field: string`
+
+      The request field at fault.
+
+### storage_not_attachable
+
+HTTP status 400
+
+- `error_code: "storage_not_attachable"`
+
+  This External Storage can't be attached to the setting named in `field`. The error's `message` says why.
+
+  - `details: BetaStorageNotAttachableErrorDetails`
+    - `error_code: "storage_not_attachable"`
+    - `field: string`
+
+      The request field at fault.
+
+### storage_profile_still_required
+
+HTTP status 400
+
+- `error_code: "storage_profile_still_required"`
+
+  This storage is bound to a different user profile from storage the Workspace has attached, or from active or draining storage it once had for safeguards data. Detaching storage the Workspace uses only for transcripts clears this. Detaching safeguards storage doesn't, so use a new Workspace instead.
+
+  - `details: BetaStorageProfileStillRequiredErrorDetails`
+    - `error_code: "storage_profile_still_required"`
+
+### storage_verification_failed
+
+HTTP status 400
+
+- `error_code: "storage_verification_failed"`
+
+  The External Storage failed verification, so the request changed nothing. `failed_checks` lists what to fix.
+
+  - `details: BetaStorageVerificationFailedErrorDetails`
+    - `error_code: "storage_verification_failed"`
+    - `failed_checks: array of BetaExternalStorageFailedCheck`
+
+      One entry for each check that failed.
+
+      - `check: "already_registered" or "assume_role" or "bucket_empty" or 33 more`
+
+        Name of the check that failed, such as `versioning`, for code to branch on. New names may be added; `other` is a check this API does not name. The value is a name with no data of its own.
+
+        - `"already_registered"`
+        - `"assume_role"`
+        - `"bucket_empty"`
+        - `"bucket_not_confirmed"`
+        - `"bucket_policy"`
+        - `"bucket_settings"`
+        - `"default_encryption"`
+        - `"deletion_policy"`
+        - `"encryption"`
+        - `"grant_mismatch"`
+        - `"key_usable"`
+        - `"kms_key_refused"`
+        - `"lifecycle_no_archive"`
+        - `"lifecycle_rules"`
+        - `"lifecycle_template"`
+        - `"location_mismatch"`
+        - `"object_lock"`
+        - `"other"`
+        - `"ownership_enforced"`
+        - `"probe_failed"`
+        - `"probe_object"`
+        - `"probe_storage_class"`
+        - `"public_access_block"`
+        - `"region"`
+        - `"replication"`
+        - `"request_metrics"`
+        - `"request_payment"`
+        - `"transcripts_support"`
+        - `"trust_ingest_role"`
+        - `"trust_maintenance_role"`
+        - `"trust_media_erasure_role"`
+        - `"trust_read_role"`
+        - `"trust_transcripts_role"`
+        - `"trust_transcripts_verify_role"`
+        - `"trust_verify_role"`
+        - `"versioning"`
+      - `message: string`
+
+        What failed and how to fix it, in plain words.
+
+      - `role: "ingest" or "maintenance" or "media_erasure" or 4 more or null`
+
+        The part of your access grant that the check is about, such as `ingest`: on AWS, one of the IAM roles your setup created; on Google Cloud, the grant to one of Anthropic's service accounts. `null` when the check is not about one. New names may be added. The value is a name with no data of its own.
+
+        - `"ingest"`
+        - `"maintenance"`
+        - `"media_erasure"`
+        - `"read"`
+        - `"transcripts"`
+        - `"transcripts_verify"`
+        - `"verify"`
+    - `field: optional string or null`
+
+      The request field at fault. Sent when the refused request is a Workspace's create or update.
+
+### unsupported_region
+
+HTTP status 400
+
+- `error_code: "unsupported_region"`
+
+  `provider_config.region` is not a region where External Storage is available.
+
+  - `details: BetaUnsupportedRegionErrorDetails`
+    - `error_code: "unsupported_region"`
+
+### storage_already_registered
+
+HTTP status 409
+
+- `error_code: "storage_already_registered"`
+
+  The organization already has External Storage for this bucket that it has not deleted. List the organization's External Storage to find it.
+
+  - `details: BetaStorageAlreadyRegisteredErrorDetails`
+    - `error_code: "storage_already_registered"`
+
+### storage_changed_concurrently
+
+HTTP status 409
+
+- `error_code: "storage_changed_concurrently"`
+
+  Another request changed this storage setting while this one was running, so this request left it as it is. Read the Workspace and send the request again if you still want the change.
+
+  - `details: BetaStorageChangedConcurrentlyErrorDetails`
+    - `error_code: "storage_changed_concurrently"`
+    - `field: string`
+
+      The storage setting that changed.

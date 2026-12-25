@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Navigation files: keep them out of GitHub's language bar and collapsed in diffs.
+index.jsonl linguist-generated
+llms.txt linguist-generated
+*/README.md linguist-generated
+*.tsv linguist-generated

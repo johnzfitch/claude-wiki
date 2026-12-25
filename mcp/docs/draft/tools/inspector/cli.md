@@ -1,0 +1,326 @@
+---
+title: "CLI client"
+source_url: https://modelcontextprotocol.io/docs/draft/tools/inspector/cli
+description: "Scripting the MCP Inspector: methods, output formats, exit codes, and CI recipes"
+updated: 2026-12-16
+---
+
+# CLI client
+
+Each CLI run connects to a server, invokes the single request you name with `--method`, prints the result, and exits. That makes it a good fit for CI pipelines, shell one-liners, and coding agents that need to verify a server change immediately.
+
+```bash
+npx @modelcontextprotocol/inspector --cli node build/index.js --method tools/list
+```
+
+> [!TIP]
+> Running several commands against the same server, or a flow that spans one
+> session (tasks, subscriptions, elicitation)? The [mcpdo connection
+> client](mcpdo.md) connects once and keeps the
+> connection open between commands.
+
+The examples below use the installed `mcp-inspector` binary. Without a global install, prefix each command with `npx @modelcontextprotocol/inspector` instead, as above.
+
+## Choosing a server
+
+The CLI accepts a positional command (stdio), a `--server-url` (HTTP/SSE), or a named server out of a catalog or config file:
+
+```bash
+# stdio: everything positional is the command to spawn
+mcp-inspector --cli node build/index.js --method tools/list
+
+# HTTP
+mcp-inspector --cli https://api.example.com/mcp --transport http --method tools/list
+
+# From a file
+mcp-inspector --cli --config ./mcp.json --server myserver --method tools/list
+```
+
+When the server comes from a file, its per-server settings (headers, timeouts, OAuth, [protocol era](protocol-eras.md), and roots) apply to the connection, resolved exactly as the TUI and web client resolve them. A `--header` flag overrides the file's headers for that run while leaving its timeouts and OAuth in place.
+
+`MCP_CATALOG_PATH` names the default catalog only when the run has no ad-hoc target and no `--config` file, so a shell that exports it can still run one-off ad-hoc or `--config` invocations.
+
+Later examples abbreviate whichever of these forms you use, along with its `--transport` or `--config`/`--server` flags, as `<server>`.
+
+> [!NOTE]
+> **The config file is the only durable way to give a run its
+> [roots](../../../../spec/draft/client/roots.md):** there is no roots flag, and the
+> CLI has no `roots/set` method. Roots configured for a server are advertised at
+> connect, so a server that calls `roots/list` (as
+> `@modelcontextprotocol/server-filesystem` does, to learn its allowed
+> directories) gets them.
+
+See [Configuration and flags](configuration.md) for `--catalog` vs. `--config`, the `--` separator, and the shared server-selection flags.
+
+## Methods
+
+| `--method` | Required companions | Notes |
+| --- | --- | --- |
+| `initialize` | None | Connect-only probe: prints `serverInfo`, `protocolVersion`, `capabilities` and `instructions`. |
+| `tools/list` | None | `--strict` turns its schema portability check into a gate (see [CI gates](#ci-gates)). |
+| `tools/call` | `--tool-name`, plus optional `--tool-arg` / `--tool-args-json` | `--load` calls it repeatedly (see [Load testing](load-testing.md)). |
+| `resources/list` | None |  |
+| `resources/read` | `--uri` |  |
+| `resources/templates/list` | None |  |
+| `resources/directory/read` | `--uri`, plus optional `--cursor` | One page at a time; pass back the previous page's `nextCursor`. |
+| `prompts/list` | None |  |
+| `prompts/get` | `--prompt-name`, plus optional `--prompt-args` |  |
+| `logging/setLevel` | `--log-level` | Legacy era only; modern servers opt in per request instead. |
+| `skills/list` | None | `--verify` checks the skills returned (see [CI gates](#ci-gates)). |
+| `skills/get` | `--uri` | Same `--verify` option. |
+| `events/list` | None | Every event type, across all pages (see [Events](#events)). |
+| `events/poll` | `--event-name`, plus optional `--event-arg` / `--cursor` | One poll of one event type. |
+| `servers/list` | None | Read the catalog **without connecting** to anything. |
+| `servers/show` | `--server` | Same, for one entry. |
+| `servers/add` | `--server`, plus a positional target or `--server-url` | Write the catalog without connecting (see [Editing the catalog](#editing-the-catalog)). |
+| `servers/edit` | `--server`, plus what to change | Same. |
+| `servers/remove` | `--server` | Same. |
+
+Stream- or session-only methods (`logging/tail` and `events/stream`, for example) are rejected, since a process that exits can't hold a stream open.
+
+Each method-specific flag (`--tool-name`, `--uri`, `--cursor`, `--event-name`, `--log-level`, and so on) applies only to the methods that take it. Giving one to any other method is a usage error (exit `1`) that names the methods it belongs to, rather than a flag that is silently ignored: `--cursor abc --method tools/list` fails instead of returning the first page every time.
+
+With an ad-hoc stdio target, a flag the CLI doesn't define is forwarded to the server command. If it looks like a misspelled Inspector option, the CLI says so on stderr (`warning: --tool-agr was passed to the server; did you mean --tool-arg?`) and still runs.
+
+### Passing arguments
+
+`--tool-arg` takes `key=value`, and the tool's input schema decides how each value is typed:
+
+* A property declared `"type": "string"` gets the text as typed: `zip=10001` sends `"10001"` and `version=1.10` sends `"1.10"`.
+* A `number`, `integer`, `boolean`, `object` or `array` property is JSON-parsed, so `count=1` sends `1` and `options={"format":"json"}` sends an object. A value that doesn't parse to that type is a usage error (exit `1`) naming the key.
+* A key the schema doesn't declare, or one with a union type, is JSON-parsed when it parses and sent as the text when it doesn't.
+* `key=` is the empty string: it is sent as `""` to a string or undeclared property, and is a usage error for a typed non-string one.
+
+Where a value is JSON-parsed, an integer past ±2^53 is refused rather than silently rounded; declare the property a string, or quote the value (`id='"12345678901234567890"'`), to send it as a string.
+
+```bash
+mcp-inspector --cli <server> --method tools/call --tool-name mytool \
+  --tool-arg key=value --tool-arg count=1 --tool-arg 'options={"format":"json"}'
+```
+
+`--tool-args-json` takes the whole argument object at once and skips the `key=value` parsing, so `{"zip":"10001"}` sends the string `"10001"` rather than a number. The schema conversion still applies to string values, so this only keeps a string a string when the schema types that property as a string (or doesn't declare it). The two flags are mutually exclusive:
+
+```bash
+mcp-inspector --cli <server> --method tools/call --tool-name mytool \
+  --tool-args-json '{"zip":"10001"}'
+```
+
+`--prompt-args` takes `key=value` too, but prompt arguments are always strings, so each value is sent verbatim: `price=1.50` sends `"1.50"` and `q=` sends `""`.
+
+## Output
+
+`--format text` (the default) pretty-prints for humans. `--format json` emits a single JSON object on stdout with no banners, so the whole output pipes cleanly:
+
+```bash
+mcp-inspector --cli <server> --method tools/list --format json | jq '.result.tools[].name'
+```
+
+`-q` / `--quiet` reduces a run to its result: the payload on stdout, or the error envelope on stderr on failure. It drops status lines, advisory warnings and a stdio server's own stderr, but keeps anything you explicitly asked for (the `--strict` report, the `--oauth-debug` trace) and any OAuth prompt a human must answer. If a quiet run fails for a reason that isn't obvious, re-run it without `--quiet`.
+
+`--output <path>` writes the result to a file instead of stdout. `--output-format json` (the default) writes the whole result, pretty-printed. `--output-format raw` writes the text of its text blocks, or the decoded bytes of a single image, audio or blob block, so an image tool saves as a viewable file; only `tools/call` and `resources/read` have a raw form.
+
+```bash
+mcp-inspector --cli <server> --method tools/call --tool-name render_chart \
+  --output chart.png --output-format raw
+```
+
+Everything the CLI prints from a server (tool and server names, descriptions, results, resources, error messages) is terminal-safe. Control characters in human-readable text are replaced with visible stand-ins (ESC shows as `␛`), and JSON output escapes them as `\uXXXX`, so a server can't rewrite your terminal, set your clipboard, or spoof the window title, and the parsed JSON is unchanged.
+
+`--completion bash|zsh|fish` prints a shell completion script for `mcp-inspector` and exits without connecting. For example, `source <(mcp-inspector --cli --completion bash)`. Regenerate it after upgrading to pick up new flags.
+
+## Probing MCP Apps
+
+`--app-info` reports whether a tool ships an [MCP App](../../../../extensions/apps/overview.md) UI (its `ui://` resource, CSP, and permissions) **without calling the tool**, so a pipeline can decide whether it needs a browser before invoking anything:
+
+```bash
+# One tool -> one JSON line
+mcp-inspector --cli <server> --method tools/call --tool-name my_tool --app-info
+# {"hasApp":true,"toolName":"my_tool","resourceUri":"ui://...","csp":{...},"permissions":{...}}
+
+# Every tool -> NDJSON, one line each, over a single connection
+mcp-inspector --cli <server> --method tools/list --app-info | jq -c 'select(.hasApp)'
+```
+
+Exit codes distinguish the outcomes: a tool with an app exits `0`, one with no app exits `2`, and a missing tool exits `5`, so a typo isn't mistaken for "no app". A probe failure (unreadable UI resource, malformed `resourceUri`) is reported in a `resourceError` field rather than aborting, so one bad tool never kills a whole listing.
+
+The CLI can't render an App, so by default it doesn't advertise the MCP Apps extension at `initialize`. A server that exposes its App tools only to clients claiming App support will then look app-less (exit `2`). Add `--advertise-apps` to claim the extension for that run.
+
+> [!NOTE]
+> `tools/list --app-info` always emits NDJSON (one line per tool) regardless of
+> `--format`; `--format json` reshapes only the single-tool output of
+> `tools/call --app-info`.
+
+## Events
+
+The [Events extension](../../../../extensions/events/overview.md) (`io.modelcontextprotocol/events`) exists only on the 2026-07-28 protocol and later, so it needs `--protocol-era modern` (or a catalog entry with `protocolEra: "modern"`). Against a server that doesn't advertise it, or on a legacy connection, both methods fail with exit `1` and code `events_unsupported` without sending anything.
+
+```bash
+# Every event type, across all pages
+mcp-inspector --cli https://example.com/mcp --protocol-era modern --method events/list
+
+# One poll: prints the events, the cursor to pass back next time,
+# hasMore (poll again now) and nextPollMs (when to poll next)
+mcp-inspector --cli https://example.com/mcp --protocol-era modern \
+  --method events/poll --event-name deploy.completed \
+  --event-arg region=us-west1 --cursor "$CURSOR"
+```
+
+`events/list` reports, under `excluded`, any type it left out because its `x-mcp-header` annotations are invalid. `events/poll` is a single request, not a poll loop: a script drives the loop by passing each result's `cursor` back as `--cursor`. Without `--cursor` the poll starts from now, so it returns nothing that happened before it. `--event-arg` values are JSON-parsed when they parse and sent as text when they don't. An unknown name, an excluded type, or a type that doesn't offer poll delivery is a usage error (exit `1`).
+
+Push delivery (`events/stream`) is a long-lived subscription, so it isn't a one-shot method; use [`mcpdo events/stream`](mcpdo.md#events) instead.
+
+## Load testing a tool
+
+`--load` calls one tool, or a weighted mix of tools, resources and prompts, repeatedly and concurrently, and prints a latency and error-rate summary in place of a result. [Load testing](load-testing.md) covers every flag, the summary's fields, thresholds for CI and the other run modes.
+
+```bash
+# 20 calls in flight for 30 seconds; fail the job if p99 is above 250 ms
+mcp-inspector --cli <server> --method tools/call --tool-name search \
+  --tool-arg query=mcp --load --load-concurrency 20 --load-duration 30 --load-max-p99 250
+```
+
+A completed run exits `0` whatever its error rate, unless a threshold or baseline is set, which exits `10` on a breach. Ctrl+C prints the summary of what completed and exits `130`.
+
+## Exit codes and error envelopes
+
+Every non-zero exit maps to a stable failure class, so a caller can branch on *why* without scraping prose:
+
+| Code | Meaning |
+| --- | --- |
+| `0` | Success. |
+| `1` | The command line was refused (`usage`: a malformed or wrongly typed `--tool-arg`, invalid JSON, a missing, unknown or conflicting flag, an unsupported URL scheme), or something unexpected broke (`error`). A refusal with a more specific code keeps it, such as `store_unavailable` for an unreadable secret store or `events_unsupported`. |
+| `2` | No MCP App found on the tool (`--app-info` probe). |
+| `3` | Authentication failed or is required: a 401/403 or SDK authorization error (`auth_required`), an OAuth error from the authorization server (`oauth_error`, such as a declined consent or `invalid_grant`), no OAuth callback before the deadline (`oauth_timeout`), a declined step-up (`step_up_declined`), or a re-authorization that still lacks the required scopes (`insufficient_scope`). |
+| `4` | Server unreachable (DNS, connection refused, timeout, `fetch failed`). |
+| `5` | The server said no: `tools/call` returned `isError: true` (`tool_is_error`), the tool wasn't found (`tool_not_found`), or the server answered with a JSON-RPC error (`server_error`, such as an unknown prompt or a method the server lacks). |
+| `6` | `--strict` found an error-severity tool-schema portability problem. |
+| `7` | `--verify` found a skill that violates SEP-2640 (conformance, digest, or size mismatch). |
+| `8` | `--verify` couldn't check every skill within its read bounds. |
+| `9` | `--verify --require-digests` found a skill that advertises no digests. |
+| `10` | A `--load` run breached a [threshold](load-testing.md#thresholds) or its [baseline](load-testing.md#comparing-against-a-baseline) budget. The summary is printed first, and the envelope `code` names the check, such as `load_p99_exceeded` or `load_regression`. |
+| `11` | The server answered HTTP 429 (envelope `code` `rate_limited`). The envelope also carries `method`, plus `retryAfter` (the `Retry-After` header as sent) and `retryAfterMs` when the server sent one that parses. |
+| `12` | The OAuth destination guard refused a URL (`fetch_refused`): a link-local or cloud-metadata address, a non-http(s) scheme, or a redirect it won't follow. Unlike `4`, a retry repeats it. |
+| `13` | `skills/list --verify` had nothing to verify (`skills_empty`): the server returned an empty catalog. Non-zero because "verified" over no skills would be a false pass. |
+| `14` | A stdio server never came up (`server_exited`): its command couldn't be spawned, or it exited before answering. Its own stderr, printed above the envelope, is the diagnosis. |
+| `130` | A `--load` run was interrupted by Ctrl+C or SIGTERM (envelope `code` `interrupted`). The summary of what completed is printed first. |
+
+On any non-zero exit the CLI also writes a **single JSON line to stderr**:
+
+```json
+{
+  "error": {
+    "code": "auth_required",
+    "message": "Unauthorized",
+    "status": 401,
+    "url": "https://api.example/mcp"
+  }
+}
+```
+
+The envelope carries `code` and `message` always, plus `cause` (the underlying error, such as a DNS failure), `status` (the HTTP status) and `url` when known. Query-string secrets in a URL are redacted. `code` is a stable name for the failure: `usage`, `auth_required`, `oauth_error`, `unreachable`, `fetch_refused`, `server_exited`, `tool_not_found`, `tool_is_error`, `server_error`, `no_app`, `schema_unportable`, `store_unavailable`, `rate_limited`, or the catch-all `error`, among others.
+
+Some envelopes lift structured fields out of `message` so a script can branch on them: a `server_error` carries the server's `jsonRpcCode` (and `jsonRpcData` when sent), and an `oauth_error` carries the authorization server's `oauthError` and `oauthErrorDescription`.
+
+Because it's one line, a caller can parse it with `2>&1 | tail -1 | jq .error`.
+
+A `tools/call` that returns `isError: true` still prints its payload, but exits `5`, so an `&&` chain doesn't proceed on a failed call.
+
+## Authorization in scripts
+
+By default the CLI runs the same loopback OAuth flow as the TUI: it opens a browser and waits on a localhost callback that a CI job can't complete. Two flags make non-interactive runs predictable:
+
+* `--stored-auth-only`: never start interactive OAuth or step-up, and never auto-open a browser. Use tokens from the shared store if present, otherwise fail immediately with `auth_required`. This is the flag CI wants.
+* `--use-stored-auth`: reuse a token that the web Inspector already obtained on this machine, refreshing it first when a refresh token is stored. It looks the token up by URL, so it requires `--server-url`.
+
+Without either, and with no TTY on stdin or stderr, the CLI fails fast with `auth_required` rather than hanging for fifteen minutes on a callback nobody will complete.
+
+Three more flags help when a sign-in misbehaves or a server needs more than a bearer token:
+
+* `--oauth-debug`: print each OAuth step to stderr as it runs (protected-resource and authorization-server metadata, client registration, the authorization URL, and the token request and response), one `[oauth]` line per request and response, so the step that broke is the last one printed. Tokens, codes, PKCE verifiers and client secrets are redacted. A run whose stored token is still valid makes no OAuth requests; add `--relogin` to trace a fresh sign-in.
+* `--relogin`: delete this server's stored OAuth state before connecting. It also revokes the grant at the authorization server when one advertises a revocation endpoint; add `--no-revoke` to skip that.
+* `--dpop`: sender-constrain the server's tokens with [DPoP](https://datatracker.ietf.org/doc/html/rfc9449) for this run, the only way to turn it on for an ad-hoc `--server-url` (a catalog entry's `oauth.dpop` applies on its own). It is refused with `--use-stored-auth`, which injects a plain bearer token; use `--stored-auth-only --dpop` to present a stored token with proofs instead.
+
+See [Authorization](authorization.md) for the full flow, the web-to-CLI handoff, and `--print-handoff`.
+
+## Recipes
+
+### Verify a server in CI
+
+```bash
+set -euo pipefail
+
+# Fail the build if the server can't be reached or doesn't expose the tool
+mcp-inspector --cli --config ./ci-servers.json --server my-server \
+  --stored-auth-only --method tools/list --format json \
+  | jq -e '.result.tools | map(.name) | index("get_weather")' > /dev/null
+```
+
+### CI gates
+
+These flags turn a check into a non-zero exit, each with its own code so a job can tell the failures apart:
+
+* `--strict` (with `tools/list`): reports tool-schema portability problems in full on stderr (path, issue, suggested fix) and exits `6` if any is error-severity. Without it, `tools/list` prints only a one-line count. Under `--format json` the findings are folded into the output as `schemaFindings`.
+* `--verify` (with `skills/list` or `skills/get`): runs the SEP-2640 conformance, digest and frontmatter checks, writes one JSON report per skill on stdout, and exits `7` on a violation, `8` when the read bounds stopped it before every skill was checked, or `13` when `skills/list` returned no skills to check. `--skill-catalog-max-skills` and `--skill-catalog-max-bytes` set those bounds.
+* `--require-digests` (with `--verify`): exits `9` for a skill that advertises no digests, instead of reporting it as unverifiable and exiting `0`.
+* `--load-max-error-rate`, `--load-max-p50`, `--load-max-p95`, `--load-max-p99` and `--load-min-throughput` (with `--load`): print the load run's summary, then exit `10` when the run breaches the limit. `--load-baseline` with `--load-max-regression` does the same for a run worse than a saved one. See [Thresholds](load-testing.md#thresholds) and [Comparing against a baseline](load-testing.md#comparing-against-a-baseline).
+
+```bash
+mcp-inspector --cli <server> --method tools/list --strict > /dev/null
+mcp-inspector --cli <server> --method skills/list --verify --require-digests
+mcp-inspector --cli <server> --method tools/call --tool-name get_weather --load --load-requests 200 --load-max-p99 500
+```
+
+### Branch on the failure class
+
+```bash
+if out=$(mcp-inspector --cli "$URL" --transport http --method tools/list 2>err.json); then
+  echo "$out"
+else
+  case $? in
+    3) echo "needs auth: run the web inspector once to sign in" ;;
+    4) echo "server unreachable" ;;
+    *) jq .error < err.json ;;
+  esac
+fi
+```
+
+### Smoke-test every tool that has a UI
+
+```bash
+mcp-inspector --cli "$URL" --transport http --method tools/list --app-info \
+  | jq -r 'select(.hasApp) | .toolName'
+```
+
+### Inspect a catalog without connecting
+
+```bash
+mcp-inspector --cli --catalog ~/.mcp-inspector/mcp.json --method servers/list
+mcp-inspector --cli --catalog ~/.mcp-inspector/mcp.json --method servers/show --server my-server
+```
+
+> [!WARNING]
+> `servers/show` redacts secret-bearing fields (`env` values, sensitive headers,
+> OAuth client secrets), but it does **not** scrub credentials embedded in a
+> server `url` (userinfo or query tokens) or in stdio `args`. Treat raw URL and
+> `detail` fields as sensitive before pasting them into an issue.
+
+### Editing the catalog
+
+`servers/add`, `servers/edit`, and `servers/remove` write the catalog without connecting to anything. They go through the same code as the web client's server list, so `env` values and client secrets land in the [secret store](configuration.md#where-secrets-are-stored) exactly as they would from the UI, and a running web client picks up the change.
+
+```bash
+# Add: the positional target or --server-url describes the entry, not a server to connect to
+mcp-inspector --cli node build/index.js -e API_KEY=secret --method servers/add --server my-server
+
+# Edit: change the target, -e, --cwd, --header, or --protocol-era, turn on --dpop, or rename it
+mcp-inspector --cli --method servers/edit --server my-server --rename my-renamed-server
+
+# Remove the entry and its stored secrets
+mcp-inspector --cli --method servers/remove --server my-renamed-server
+```
+
+Only the writable catalog (`--catalog`, `MCP_CATALOG_PATH`, or the default) can be written; `--config` is refused. With an in-memory secret store, a write that supplies `-e` values (and a `--rename`) is refused, since the secrets would be lost when the run exits.
+
+## Proxies
+
+Connections to remote HTTP/SSE servers honor the conventional proxy variables: `HTTPS_PROXY` / `HTTP_PROXY` (and their lowercase forms) select the proxy and `NO_PROXY` exempts hosts. No Inspector-specific flag is needed, and the proxy agent is loaded lazily, so runs without a proxy pay nothing. The same applies to the web client's backend.

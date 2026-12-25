@@ -1,0 +1,731 @@
+---
+title: "Skills"
+source_url: https://platform.claude.com/docs/en/managed-agents/skills
+description: "Attach pre-built or custom skills to an agent in Claude Managed Agents to give it reusable, filesystem-based expertise for domain-specific workflows."
+---
+
+# Skills
+
+Skills are reusable, filesystem-based resources that give your agent domain-specific expertise: workflows, context, and best practices that turn a general-purpose agent into a specialist. Each skill you add incurs a modest cost on the session’s context window, adding instructions and metadata that help the model use the skill. Learn more in the [Agent Skills](../agents-and-tools/agent-skills/overview.md) overview.
+
+Skills reach your agent in two ways: attach them through the agent’s `skills` (csharp, go: `Skills`) array, or [load them from a GitHub repository](#load-skills-from-a-github-repository) mounted on the session. Attached skills come in two types. All skills work the same way: your agent uses them automatically when they are relevant to the task.
+
+* **Pre-built Anthropic skills:** Common document tasks such as PowerPoint, Excel, Word, and PDF handling (`pptx`, `xlsx`, `docx`, `pdf`).
+* **Custom skills:** Skills you author and upload to your workspace.
+
+To learn how to author custom skills, see [Agent Skills](../agents-and-tools/agent-skills/overview.md) and [Skill authoring best practices](../agents-and-tools/agent-skills/best-practices.md). To upload a custom skill to your workspace, see [Create a custom skill](#create-a-custom-skill).
+
+On Amazon Bedrock, agents get skills from folders, without the Skills API or a GitHub repository, as [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md#what-differs-from-the-other-guides) explains.
+
+## Create a custom skill
+
+A custom skill is a directory containing a `SKILL.md` file plus any supporting files, uploaded to your workspace as a zip archive or as individual files. Creating the skill returns the `skill_*` ID you reference when attaching it to an agent. Anthropic pre-built skills are already available in every workspace and don’t require this step. To use only pre-built skills, skip to [Attach skills to an agent](#attach-skills-to-an-agent).
+
+These examples omit the optional `display_name` (java, php: `displayName`; csharp, go: `DisplayName`) field, so the skill’s display name comes from the `name` field in `SKILL.md`. An explicit `display_name` (java, php: `displayName`; csharp, go: `DisplayName`) can be up to 255 characters and doesn’t need to be unique within your workspace.
+
+**cURL**
+
+```bash
+curl -X POST "https://api.anthropic.com/v1/skills" \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -F "files[]=@example_skill.zip"
+```
+
+**CLI**
+
+```bash
+ant apply skills/pr-summary
+```
+
+**`skills/pr-summary/SKILL.md`**
+
+```markdown
+---
+name: pr-summary
+description: Summarize a pull request's changes and risks in the team's review format.
+---
+
+# PR summary
+
+List what changed, why, and anything a reviewer should look at closely, in three short sections.
+```
+
+[`ant apply`](../cli-sdks-libraries/cli/apply.md) uploads the `skills/pr-summary` directory, prints the new skill’s ID, and records it in `claude-lock.json`. Commit `claude-lock.json` so the next `ant apply` uploads your edits as a new version instead of creating a second skill.
+
+**Python**
+
+```python
+import anthropic
+from anthropic.lib import files_from_dir
+
+client = anthropic.Anthropic()
+
+skill = client.skills.create(
+    files=files_from_dir("example_skill"),
+)
+
+print(f"Created skill: {skill.id}")
+print(f"Latest version: {skill.latest_version_id}")
+```
+
+**TypeScript**
+
+```typescript
+import Anthropic from "@anthropic-ai/sdk";
+import { toFile } from "@anthropic-ai/sdk";
+import fs from "node:fs";
+
+const client = new Anthropic();
+
+const skill = await client.skills.create({
+  files: [await toFile(fs.createReadStream("example_skill.zip"), "example_skill.zip")]
+});
+
+console.log(`Created skill: ${skill.id}`);
+console.log(`Latest version: ${skill.latest_version_id}`);
+```
+
+**C#**
+
+```csharp
+using System.IO;
+using Anthropic;
+using Anthropic.Models.Skills;
+
+AnthropicClient client = new();
+
+var parameters = new SkillCreateParams
+{
+    Files = [
+        new FileStream("example_skill.zip", FileMode.Open, FileAccess.Read)
+    ],
+};
+
+var skill = await client.Skills.Create(parameters);
+
+Console.WriteLine($"Created skill: {skill.ID}");
+Console.WriteLine($"Latest version: {skill.LatestVersionID}");
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"log"
+	"os"
+
+	"github.com/anthropics/anthropic-sdk-go/v2"
+)
+
+func main() {
+	client := anthropic.NewClient()
+
+	zipFile, err := os.Open("example_skill.zip")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer zipFile.Close()
+
+	skill, err := client.Skills.New(context.TODO(), anthropic.SkillNewParams{
+		Files: []io.Reader{zipFile},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	fmt.Printf("Created skill: %s\n", skill.ID)
+	fmt.Printf("Latest version: %s\n", skill.LatestVersionID)
+}
+```
+
+**Java**
+
+```java
+import com.anthropic.client.AnthropicClient;
+import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.core.MultipartField;
+import com.anthropic.models.skills.Skill;
+import com.anthropic.models.skills.SkillCreateParams;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+void main() throws IOException {
+    AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+    SkillCreateParams params = SkillCreateParams.builder()
+        .addFile(MultipartField.<InputStream>builder()
+            .value(Files.newInputStream(Path.of("example_skill.zip")))
+            .filename("example_skill.zip")
+            .contentType("application/zip")
+            .build())
+        .build();
+
+    Skill skill = client.skills().create(params);
+
+    IO.println("Created skill: " + skill.id());
+    IO.println("Latest version: " + skill.latestVersionId());
+}
+```
+
+**PHP**
+
+```php
+use Anthropic\Client;
+use Anthropic\Core\FileParam;
+
+$client = new Client();
+
+$skill = $client->skills->create(
+    files: [
+        FileParam::fromResource(fopen('example_skill.zip', 'r')),
+    ],
+);
+
+echo "Created skill: {$skill->id}\n";
+echo "Latest version: {$skill->latestVersionID}\n";
+```
+
+**Ruby**
+
+```ruby
+require "anthropic"
+
+client = Anthropic::Client.new
+
+skill = client.skills.create(
+  files: [
+    File.open("example_skill.zip", "rb")
+  ]
+)
+
+puts "Created skill: #{skill.id}"
+puts "Latest version: #{skill.latest_version_id}"
+```
+
+**Rust**
+
+```rust
+use anthropic::{Client, Upload};
+
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
+
+    let files = Upload::from_dir("example_skill").await?;
+    let skill = client.skills().create(files).await?;
+
+    println!("Created skill: {}", skill.id);
+    println!("Latest version: {}", skill.latest_version_id);
+    Ok(())
+}
+```
+
+**Terraform**
+
+```hcl
+# Publishes skills/pr-summary/ (SKILL.md at its root) as one skill.
+# Paths are relative to skills/, so the skill's top-level directory
+# is pr-summary/, matching the `name` in SKILL.md's frontmatter.
+resource "anthropic_skill" "pr_summary" {
+  # ...
+  dynamic "file" {
+    for_each = fileset("${path.module}/skills", "pr-summary/**")
+    content {
+      path   = file.value
+      source = "${path.module}/skills/${file.value}"
+    }
+  }
+}
+```
+
+To list, retrieve, delete, and version custom skills, see [Managing custom skills](../build-with-claude/skills-guide.md#managing-custom-skills). For the full request and response schemas, see the [Create Skill](../../api-reference/skills/create.md) API reference. Skill bundles upload directly to the Skills API rather than through the [Files API](../build-with-claude/files.md).
+
+## Attach skills to an agent
+
+Attach skills when creating an agent. Each [session](sessions.md) supports up to 500 skills, counted as the deduplicated set across every agent in the session (see [Multiagent orchestration](multiagent-orchestration.md)).
+
+> [!NOTE]
+> Mounting more skills increases the time it takes for the session’s sandbox to start. Attach only the skills each agent needs for its task.
+
+Each entry in the `skills` (csharp, go: `Skills`) array uses the following fields:
+
+| Field | Description |
+| --- | --- |
+| `type` (csharp, go: `Type`) | Either `anthropic` for pre-built skills or `custom` for workspace-authored skills. |
+| `skill_id` (java: `skillId`; php: `skillID`; csharp, go: `SkillID`) | The skill identifier. For Anthropic skills, use the short name (for example, `xlsx`). For custom skills, use the `skill_*` ID returned at creation (see [Create a custom skill](#create-a-custom-skill)). |
+| `version` (csharp, go: `Version`) | Pin to a specific version or use `latest`. Optional. Defaults to `latest` when omitted. Applies to both Anthropic and custom skills. |
+
+**cURL**
+
+```bash
+curl -sS https://api.anthropic.com/v1/agents \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  --json '{
+    "name": "Financial Analyst",
+    "model": "claude-opus-5-6",
+    "system": "You are a financial analysis agent.",
+    "skills": [
+      {"type": "anthropic", "skill_id": "xlsx"},
+      {"type": "custom", "skill_id": "skill_01AbCdEfGhIjKlMnOpQrStUv", "version": "latest"}
+    ]
+  }'
+```
+
+**CLI**
+
+```bash
+ant apply agent.md
+```
+
+**`agent.md`**
+
+```markdown
+---
+name: Financial Analyst
+model: claude-opus-5-6
+skills:
+  - type: anthropic
+    skill_id: xlsx
+  - type: custom
+    skill_id: skill_01AbCdEfGhIjKlMnOpQrStUv
+    version: latest
+---
+
+You are a financial analysis agent.
+```
+
+**Python**
+
+```python
+agent = client.beta.agents.create(
+    name="Financial Analyst",
+    model="claude-opus-5-6",
+    system="You are a financial analysis agent.",
+    skills=[
+        {
+            "type": "anthropic",
+            "skill_id": "xlsx",
+        },
+        {
+            "type": "custom",
+            "skill_id": "skill_01AbCdEfGhIjKlMnOpQrStUv",
+            "version": "latest",
+        },
+    ],
+)
+```
+
+**TypeScript**
+
+```typescript
+const agent = await client.beta.agents.create({
+  name: "Financial Analyst",
+  model: "claude-opus-5-6",
+  system: "You are a financial analysis agent.",
+  skills: [
+    {
+      type: "anthropic",
+      skill_id: "xlsx"
+    },
+    {
+      type: "custom",
+      skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv",
+      version: "latest"
+    }
+  ]
+});
+```
+
+**C#**
+
+```csharp
+using Anthropic.Models.Beta.Agents;
+
+var agent = await client.Beta.Agents.Create(new()
+{
+    Name = "Financial Analyst",
+    Model = BetaManagedAgentsModel.ClaudeOpus5_6,
+    System = "You are a financial analysis agent.",
+    Skills =
+    [
+        new BetaManagedAgentsAnthropicSkillParams { SkillID = "xlsx" },
+        new BetaManagedAgentsCustomSkillParams { SkillID = "skill_01AbCdEfGhIjKlMnOpQrStUv", Version = "latest" },
+    ],
+});
+```
+
+**Go**
+
+```go
+agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
+	Name: "Financial Analyst",
+	Model: anthropic.BetaManagedAgentsModelConfigParams{
+		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
+	},
+	System: anthropic.String("You are a financial analysis agent."),
+	Skills: []anthropic.BetaManagedAgentsSkillParamsUnion{
+		{OfAnthropic: &anthropic.BetaManagedAgentsAnthropicSkillParams{
+			SkillID: "xlsx",
+		}},
+		{OfCustom: &anthropic.BetaManagedAgentsCustomSkillParams{
+			SkillID: "skill_01AbCdEfGhIjKlMnOpQrStUv",
+			Version: anthropic.String("latest"),
+		}},
+	},
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+import com.anthropic.models.beta.agents.*;
+
+var agent = client.beta().agents().create(
+    AgentCreateParams.builder()
+        .name("Financial Analyst")
+        .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
+        .system("You are a financial analysis agent.")
+        .addSkill(
+            BetaManagedAgentsAnthropicSkillParams.builder()
+                .skillId("xlsx")
+                .build()
+        )
+        .addSkill(
+            BetaManagedAgentsCustomSkillParams.builder()
+                .skillId("skill_01AbCdEfGhIjKlMnOpQrStUv")
+                .version("latest")
+                .build()
+        )
+        .build()
+);
+```
+
+**PHP**
+
+```php
+use Anthropic\Beta\Agents\BetaManagedAgentsModel;
+
+$agent = $client->beta->agents->create(
+    name: 'Financial Analyst',
+    model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
+    system: 'You are a financial analysis agent.',
+    skills: [
+        ['type' => 'anthropic', 'skillID' => 'xlsx'],
+        ['type' => 'custom', 'skillID' => 'skill_01AbCdEfGhIjKlMnOpQrStUv', 'version' => 'latest'],
+    ],
+);
+```
+
+**Ruby**
+
+```ruby
+agent = client.beta.agents.create(
+  name: "Financial Analyst",
+  model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
+  system_: "You are a financial analysis agent.",
+  skills: [
+    {type: "anthropic", skill_id: "xlsx"},
+    {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
+  ]
+)
+```
+
+**Rust**
+
+```rust
+use anthropic::{
+    Client,
+    types::beta::agents::{
+        AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
+        BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+    },
+};
+
+#[tokio::main]
+async fn main() -> anthropic::Result<()> {
+    let client = Client::from_env()?;
+
+    let custom_skill =
+        BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+    let params = AgentCreateParams::builder()
+        .name("Financial Analyst")
+        .model(BetaManagedAgentsModel::ClaudeOpus5_6)
+        .system("You are a financial analysis agent.")
+        .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
+        .add_skill(custom_skill)
+        .build();
+    let agent = client.beta().agents().create(params).await?;
+    Ok(())
+}
+```
+
+**Terraform**
+
+```hcl
+resource "anthropic_beta_agent" "financial_analyst" {
+  name  = "Financial Analyst"
+  model = { id = "claude-opus-5-6" }
+  skills = [
+    {
+      anthropic = {
+        skill_id = "xlsx"
+      }
+    },
+    {
+      custom = {
+        skill_id = "skill_01AbCdEfGhIjKlMnOpQrStUv" # or anthropic_skill.pr_summary.id
+        version  = "latest"
+      }
+    },
+  ]
+  system = "You are a financial analysis agent."
+}
+```
+
+## Load skills from a GitHub repository
+
+Skills can also live in your code base. When a session mounts a repository through the [`github_repository` resource](github.md), a scan of the repository’s root `.claude/skills` directory runs at session start. Each skill found there becomes available to the agent. You don’t need to upload these skills or add them to the agent’s `skills` (csharp, go: `Skills`) array. The agent receives each discovered skill’s name, description, and path in the sandbox. When a task matches, the agent reads the skill’s `SKILL.md`, including any scripts and resources the skill ships. Discovery relies on the agent’s `read` tool from the [agent toolset](tools.md), which is enabled by default; an agent with `read` disabled doesn’t load repository skills.
+
+> [!WARNING]
+> Repository skills are agent instructions, so a mounted repository is part of your agent’s trust boundary. Anyone who can commit to the repository (a merged external pull request, a compromised dependency, a contributor) can add or change a skill. The platform loads that skill at session start without a review step, and session tools such as `bash` and `web_fetch` give its instructions real reach. Mount only repositories you trust, and review `.claude/skills` before mounting a repository that accepts outside contributions.
+
+> [!NOTE]
+> Repository skill discovery runs in cloud sandboxes. [Self-hosted sandboxes](self-hosted-sandboxes.md) don’t support GitHub repository resources.
+
+Discovery finds skills at exactly `.claude/skills/<skill-name>/SKILL.md`, one directory level deep at the repository root:
+
+* `your-repo/`
+
+  * `.claude/`
+
+    * `skills/`
+
+      * `code-review/`
+        * `SKILL.md`
+
+      * `release-process/`
+
+        * `SKILL.md`
+        * `scripts/`
+          * `run_checks.sh`
+
+  * `src/`
+
+Locations that don’t match this layout aren’t discovered at session start:
+
+* `.claude/skills/SKILL.md`: a `SKILL.md` with no skill directory around it
+* `.claude/skills/tools/code-review/SKILL.md`: nested more than one directory level deep
+* `skills/code-review/SKILL.md`: a `skills` directory outside `.claude`
+
+A `.claude/skills` directory elsewhere in the repository, such as inside a package subdirectory, isn’t announced at session start; those skills can still surface when the agent reads files under that subtree.
+
+Repository skills use the same `SKILL.md` format as the custom skills you upload. For the format and authoring guidance, see [Agent Skills](../agents-and-tools/agent-skills/overview.md) and [Skill authoring best practices](../agents-and-tools/agent-skills/best-practices.md).
+
+To load skills from a repository, create a session that mounts it. This is the same request shown in [Accessing GitHub](github.md); `mount_path` (java, php: `mountPath`; csharp, go: `MountPath`) is optional and defaults to `/workspace/<repo-name>`:
+
+**cURL**
+
+```bash
+curl -fsS https://api.anthropic.com/v1/sessions \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2026-10-21" \
+  -H "anthropic-beta: managed-agents-2026-04-01" \
+  -H "content-type: application/json" \
+  -d @- <<JSON
+{
+  "agent": "$agent_id",
+  "environment_id": "$environment_id",
+  "resources": [
+    {
+      "type": "github_repository",
+      "url": "https://github.com/org/repo",
+      "mount_path": "/workspace/repo",
+      "authorization_token": "ghp_your_github_token"
+    }
+  ]
+}
+JSON
+```
+
+**CLI**
+
+```bash
+ant beta:sessions create \
+  --agent "$AGENT_ID" \
+  --environment-id "$ENVIRONMENT_ID" <<'EOF'
+resources:
+  - type: github_repository
+    url: https://github.com/org/repo
+    mount_path: /workspace/repo
+    authorization_token: ghp_your_github_token
+EOF
+```
+
+**Python**
+
+```python
+session = client.beta.sessions.create(
+    agent=agent.id,
+    environment_id=environment.id,
+    resources=[
+        {
+            "type": "github_repository",
+            "url": "https://github.com/org/repo",
+            "mount_path": "/workspace/repo",
+            "authorization_token": "ghp_your_github_token",
+        },
+    ],
+)
+```
+
+**TypeScript**
+
+```typescript
+const session = await client.beta.sessions.create({
+  agent: agent.id,
+  environment_id: environment.id,
+  resources: [
+    {
+      type: "github_repository",
+      url: "https://github.com/org/repo",
+      mount_path: "/workspace/repo",
+      authorization_token: "ghp_your_github_token"
+    }
+  ]
+});
+```
+
+**C#**
+
+```csharp
+var session = await client.Beta.Sessions.Create(new()
+{
+    Agent = agent.ID,
+    EnvironmentID = environment.ID,
+    Resources =
+    [
+        new BetaManagedAgentsGitHubRepositoryResourceParams
+        {
+            Url = "https://github.com/org/repo",
+            MountPath = "/workspace/repo",
+            AuthorizationToken = "ghp_your_github_token",
+        },
+    ],
+});
+```
+
+**Go**
+
+```go
+session, err := client.Beta.Sessions.New(ctx, anthropic.BetaSessionNewParams{
+	Agent:         anthropic.BetaSessionNewParamsAgentUnion{OfString: anthropic.String(agent.ID)},
+	EnvironmentID: environment.ID,
+	Resources: []anthropic.BetaSessionNewParamsResourceUnion{
+		{
+			OfGitHubRepository: &anthropic.BetaManagedAgentsGitHubRepositoryResourceParams{
+				URL:                "https://github.com/org/repo",
+				MountPath:          anthropic.String("/workspace/repo"),
+				AuthorizationToken: "ghp_your_github_token",
+			},
+		},
+	},
+})
+if err != nil {
+	panic(err)
+}
+```
+
+**Java**
+
+```java
+var session = client.beta().sessions().create(SessionCreateParams.builder()
+    .agent(agent.id())
+    .environmentId(environment.id())
+    .addResource(BetaManagedAgentsGitHubRepositoryResourceParams.builder()
+        .url("https://github.com/org/repo")
+        .mountPath("/workspace/repo")
+        .authorizationToken("ghp_your_github_token")
+        .build())
+    .build());
+```
+
+**PHP**
+
+```php
+$session = $client->beta->sessions->create(
+    agent: $agent->id,
+    environmentID: $environment->id,
+    resources: [
+        [
+            'type' => 'github_repository',
+            'url' => 'https://github.com/org/repo',
+            'mountPath' => '/workspace/repo',
+            'authorizationToken' => 'ghp_your_github_token',
+        ],
+    ],
+);
+```
+
+**Ruby**
+
+```ruby
+session = client.beta.sessions.create(
+  agent: agent.id,
+  environment_id: environment.id,
+  resources: [
+    {
+      type: "github_repository",
+      url: "https://github.com/org/repo",
+      mount_path: "/workspace/repo",
+      authorization_token: "ghp_your_github_token"
+    }
+  ]
+)
+```
+
+**Rust**
+
+```rust
+let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+    .mount_path("/workspace/repo")
+    .authorization_token("ghp_your_github_token");
+let params = SessionCreateParams::builder()
+    .agent(&agent.id)
+    .environment_id(&environment.id)
+    .add_resource(repo)
+    .build();
+let session = client.beta().sessions().create(params).await?;
+```
+
+For private repositories, the resource’s `authorization_token` (java, php: `authorizationToken`; csharp, go: `AuthorizationToken`) must have access to the repository. This is the same personal access token flow used for any repository mount; see [Token permissions](github.md#token-permissions).
+
+Discovered skills follow the checked-out state of the repository: the `checkout` (csharp, go: `Checkout`) branch or commit when the resource sets one, otherwise the repository’s default branch. The scan runs once, when the session starts. Commits pushed mid-session are not picked up; to load updated skills, start a new session.
+
+Repository skills work alongside skills attached through the agent’s `skills` (csharp, go: `Skills`) array. If a repository skill shares a name with an attached skill, or with a skill from another mounted repository, both are available. The agent receives each one with its own path.
+
+## Next steps
+
+- [Cloud environment setup](environments.md): Customize cloud sandboxes for your sessions.
+- [Using Agent Skills with the API](../build-with-claude/skills-guide.md): Learn how to use Agent Skills to extend Claude’s capabilities through the API.
+- [Files API](../build-with-claude/files.md): Upload files once and reference them across API requests.
+- [Get started with Agent Skills in the API](../agents-and-tools/agent-skills/quickstart.md): Learn how to use Agent Skills to create documents with the Claude API in under 10 minutes.
+
+## Availability
+
+- **Status:** beta (beta header `managed-agents-2026-04-01`)
+- **Zero data retention:** not eligible. Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
+- **Platforms:** Claude API (beta), Amazon Bedrock (beta), Claude Platform on AWS (beta), Claude Models on Google Cloud (Anthropic managed) (beta)
+- **Models:** `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-mythos-preview`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-opus-4-5-20251101`
