@@ -2,7 +2,7 @@
 title: "Send files to connected apps and save files from them | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:26Z"
+fetched_at: "2026-12-25T06:24:51Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -159,7 +159,7 @@ Each setting applies to the whole organization. These settings don't cover files
 
 ## Compliance records
 
-On Enterprise plans with the Compliance API enabled, sent and saved files are usually recorded in its activity feed. Learn more about **[accessing the Compliance API](https://support.claude.com/en/articles/13015708-access-the-compliance-api)**.
+On Enterprise plans with the Compliance API enabled, sent and saved files are usually recorded in its activity feed. Learn more about **[accessing the Compliance API](../13-Enterprise-Admin/access-the-compliance-api.md)**.
 
 ### Organizations that can't use file transfers
 

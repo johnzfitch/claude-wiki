@@ -2,7 +2,7 @@
 title: "Moody's Credit MCP plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12651668-using-moody-s-for-financial-analysis"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-24T06:24:14Z"
+fetched_at: "2026-12-25T06:24:37Z"
 tags: ["billing", "mcp", "plugins"]
 ---
 

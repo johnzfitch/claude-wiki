@@ -207,7 +207,7 @@ Claude Sonnet 5.5 runs safety classifiers that can decline a request. A decline 
 - `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 - `general_harms`: the request falls under another usage-policy area. Benign work can also trigger this category.
 
-If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). If the `bio` classifier blocks your organization’s life sciences work on the Claude API, you can apply to the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md).
+If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). If the `bio` classifier blocks your organization’s life sciences work on the Claude API, you can apply to the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md).
 
 [Server-side fallback](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-server-side-fallback.md) (in beta) can retry a declined request on another model. With `fallbacks: "default"`, the API retries `cyber` and `frontier_llm` declines on Claude Sonnet 5. It doesn’t retry `bio`, `reasoning_extraction`, or `general_harms` declines. For what a declined request costs, see [Refusals and fallback pricing](../04-API-Reference/Guides/build-with-claude-refusals-and-fallback-pricing.md).
 

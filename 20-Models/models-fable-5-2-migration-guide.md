@@ -37,7 +37,7 @@ For an overview of the release, see [What’s new in Claude Fable 5.2](models-fa
 
 ## Availability and baseline settings
 
-Claude Fable 5.2 is available on the Claude API, [Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). [Claude Mythos 5.2](models-mythos-5-2-overview.md) has the same capabilities and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md).
+Claude Fable 5.2 is available on the Claude API, [Amazon Bedrock (`bedrock-runtime`)](../04-API-Reference/Guides/build-with-claude-claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../04-API-Reference/Guides/build-with-claude-claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](../04-API-Reference/Guides/build-with-claude-claude-models-on-google-cloud-google-managed.md), and [Microsoft Foundry](../04-API-Reference/Guides/build-with-claude-claude-in-microsoft-foundry.md). [Claude Mythos 5.2](models-mythos-5-2-overview.md) has the same capabilities and is available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 Requests to `claude-fable-5-2` and `claude-mythos-5-2` follow the same rules:
 
@@ -140,7 +140,7 @@ For the other behaviors to check when you carry prompts over, see [Behavior diff
 
 ## Migrating to Claude Mythos 5.2 from Claude Mythos 5.1
 
-[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
+[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
 
 On Claude Mythos 5.2, a request that fails the [prefix check](../04-API-Reference/Guides/build-with-claude-preserved-thinking-prefix-checks.md#prefix-check) gets a 400 error. On Amazon Bedrock, this error is a breaking change from Claude Mythos 5.1. If your code changes `system`, `tools`, or earlier messages between requests, see [Editing earlier turns invalidates thinking blocks](#fable-5-2-edited-history) for what to change and how to test, and run the test against `claude-mythos-5-2`.
 
@@ -292,7 +292,7 @@ model = "claude-fable-5-2"  # After
 
 ## Migrating to Claude Mythos 5.2 from Claude Mythos 5
 
-[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
+[Claude Mythos 5.2](models-mythos-5-2-overview.md) is the counterpart to Claude Fable 5.2 for organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). Confirm that your organization has access to Claude Mythos 5.2 before you switch model IDs.
 
 Four of the changes in [Migrating to Claude Fable 5.2 from Claude Fable 5](#migrating-from-claude-fable-5-to-claude-fable-5-2) apply as written:
 

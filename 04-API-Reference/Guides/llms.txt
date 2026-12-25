@@ -5425,7 +5425,7 @@ Invocation of model ID anthropic.claude-opus-5 with on-demand throughput isn’t
 
 AWS adds prefixes over a model’s life, so the table can differ from AWS’s [Anthropic model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards-anthropic.html). The cards list inference profile IDs and the regions where each one works. A card can also show regions where the base model ID works on its own.
 
-The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md).
+The Claude Mythos models in the table are available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 [Model deprecations](../../20-Models/about-claude-model-deprecations.md) defines the lifecycle terms (Deprecated, Retired). On partner-operated platforms, the partner sets lifecycle dates, which can differ from the Claude API schedule. For the current retirement date of any model on Amazon Bedrock, see [Amazon Bedrock’s model lifecycle page](https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html).
 
@@ -6252,9 +6252,9 @@ Lifecycle terms (Deprecated, Retired) are defined in [Model deprecations](../../
 | Model                                                                                                         | Agent Platform API model ID |
 |---------------------------------------------------------------------------------------------------------------|-----------------------------|
 | Claude Fable 5.1                                                                                              | claude-fable-5-1            |
-| Claude Mythos 5.1 ([limited availability(opens in new tab)](../../21-Account-Support/cyber-verification-program-claude-help-center.md)) | claude-mythos-5-1           |
+| Claude Mythos 5.1 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842)) | claude-mythos-5-1           |
 | Claude Fable 5                                                                                                | claude-fable-5              |
-| Claude Mythos 5 ([limited availability(opens in new tab)](../../21-Account-Support/cyber-verification-program-claude-help-center.md))   | claude-mythos-5             |
+| Claude Mythos 5 ([limited availability(opens in new tab)](https://support.claude.com/en/articles/14604842))   | claude-mythos-5             |
 | Claude Opus 5.5                                                                                               | claude-opus-5-5             |
 | Claude Opus 5                                                                                                 | claude-opus-5               |
 | Claude Opus 4.8                                                                                               | claude-opus-4-8             |
@@ -24768,7 +24768,7 @@ Finding vulnerabilities in source code is allowed, and high-risk dual-use cybers
 
 | Category | Program |
 |----|----|
-| `cyber` | [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) |
+| `cyber` | [Cyber Verification Program](https://support.claude.com/en/articles/14604842) |
 | `bio` | [Life Sciences Verification Program](../../19-Reference/life-sciences-verification-program.md) |
 
 ## Cryptography research

@@ -2,7 +2,7 @@
 title: "Get started with Claude Whiteboards | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:35Z"
+fetched_at: "2026-12-25T06:24:50Z"
 tags: ["claude-ai"]
 ---
 
@@ -65,7 +65,7 @@ Dictation uses your language settings in Claude.
 
 Everyone on a board works on it live and can rearrange what’s there. To see what a teammate is looking at, follow them around the board.
 
-To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+To bring people onto a board, open it and click "Share." People outside your organization can join if you invite them by email. On Team and Enterprise plans, **Email invitations outside your organization** needs to be on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
 
 ## Turn your board into something else
 
@@ -75,7 +75,7 @@ When the thinking is done, ask Claude to turn the board into a doc or deck. For 
 
 Claude Whiteboards counts toward your plan’s usage limits, like the rest of your work with Claude.
 
-Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
+Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work-claude-help-center.md)**.
 
 ## Current limitations
 

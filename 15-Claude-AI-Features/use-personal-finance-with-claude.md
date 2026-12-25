@@ -2,7 +2,7 @@
 title: "Use Personal Finance in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:04Z"
+fetched_at: "2026-12-25T06:24:48Z"
 tags: ["claude-ai"]
 ---
 
@@ -175,7 +175,7 @@ To stop using Personal Finance, unlink every bank:
 
 You can also disconnect Claude at **[my.plaid.com](https://my.plaid.com)**, Plaid’s own site for your connections. Learn more in **[Plaid’s steps](https://support-my.plaid.com/hc/en-us/articles/4420193428503-How-do-I-disconnect-my-financial-accounts-from-an-app)**.
 
-If you lose a device, log it out. Learn more about **[managing your active sessions](managing-your-active-sessions.md)**.
+If you lose a device, log it out. Learn more about **[managing your active sessions](https://support.claude.com/en/articles/13124001-managing-your-active-sessions)**.
 
 ## If your plan ends or you delete your account
 

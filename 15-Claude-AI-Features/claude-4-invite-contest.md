@@ -2,7 +2,7 @@
 title: "Claude 4 Invite Contest | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11408405-claude-4-invite-contest"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:23:43Z"
+fetched_at: "2026-12-25T06:24:29Z"
 tags: ["claude-ai"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Cowork and chat are one Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:01Z"
+fetched_at: "2026-12-25T06:24:45Z"
 tags: ["claude-ai"]
 ---
 
@@ -41,7 +41,7 @@ Claude can create documents, spreadsheets with working formulas, and presentatio
 
 ### Create designs, decks, and docs
 
-Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](custom-visuals-in-chat-and-cowork-claude-help-center.md)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
+Claude can build charts, diagrams, and interactive visuals right in the conversation. Learn more in **[Custom visuals in chat and Cowork](https://support.claude.com/en/articles/13979539)**. On paid plans, you can also ask for a design, deck, or doc for work you'll put in front of others. Claude Design makes on-brand visuals and mockups, Claude Slides makes presentations, and Claude Docs makes living documents you write with Claude and your team. Edit the result yourself or tell Claude what to change, then share it by link or export it. Learn more in **[What are artifacts and how do I use them?](https://support.claude.com/en/articles/9487310)**
 
 *Try: "Make a one-page visual summary of this launch plan."*
 
@@ -55,7 +55,7 @@ Apps you've connected to Claude (like Google Drive, Gmail, Microsoft 365, or Sla
 
 - **Files and folders:** In Claude Desktop, give Claude access to a folder on your computer so it can read, organize, and create files there.
 
-- **Browsing:** Claude can open sites, read pages, click, and fill in forms. It can use the browser built into Claude Desktop, your own Chrome browser through Claude in Chrome, or the cloud browser, which runs on Anthropic's servers and is rolling out gradually in beta on Pro, Max, and Ultra plans. Learn more about **[using the built-in browser](https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork)**, **[using the cloud browser](use-the-cloud-browser-in-claude.md)**, and **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
+- **Browsing:** Claude can open sites, read pages, click, and fill in forms. It can use the browser built into Claude Desktop, your own Chrome browser through Claude in Chrome, or the cloud browser, which runs on Anthropic's servers and is rolling out gradually in beta on Pro, Max, and Ultra plans. Learn more about **[using the built-in browser](use-the-built-in-browser-in-claude-cowork.md)**, **[using the cloud browser](use-the-cloud-browser-in-claude.md)**, and **[using saved logins in Claude](https://support.claude.com/en/articles/19073289)**.
 
 - **Computer use:** On Pro, Max, and Ultra plans, Claude can use apps on your computer directly by clicking, typing, and navigating your screen. On Team and Enterprise plans, it's rolling out to organizations gradually in beta, and works once an owner turns it on. Learn more in **[Let Claude use your computer in Cowork](https://support.claude.com/en/articles/14128542)**.
 
@@ -77,7 +77,7 @@ A task you start at your desk shows up in Claude Mobile too, so you can see how 
 
 - **Skills:** Teach Claude how you like a task done, and it follows those steps whenever the task comes up. Learn more in **[Use skills in Claude](https://support.claude.com/en/articles/12512180)**.
 
-- **Plugins:** Add plugins that bundle skills and connectors for your role. Learn more in **[Use plugins in Claude](use-plugins-in-claude-claude-help-center.md)**.
+- **Plugins:** Add plugins that bundle skills and connectors for your role. Learn more in **[Use plugins in Claude](https://support.claude.com/en/articles/13837440)**.
 
 ### Choose how much Claude checks with you
 
@@ -121,7 +121,7 @@ In the new experience, everything Claude Cowork does is available from any conve
 
 ## How usage works
 
-Everything you do with Claude counts toward your plan's usage limits. Longer agentic tasks that search the web, run code, or create files generally use more than a quick question. While the new experience rolls out, usage may be measured slightly differently for accounts that have it and accounts that don’t. Check your current usage in **[Settings \> Usage](https://claude.ai/settings/usage)**, and learn more in **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices-claude-help-center.md)**.
+Everything you do with Claude counts toward your plan's usage limits. Longer agentic tasks that search the web, run code, or create files generally use more than a quick question. While the new experience rolls out, usage may be measured slightly differently for accounts that have it and accounts that don’t. Check your current usage in **[Settings \> Usage](https://claude.ai/settings/usage)**, and learn more in **[Usage limit best practices](https://support.claude.com/en/articles/9797557)**.
 
 ## Get started
 

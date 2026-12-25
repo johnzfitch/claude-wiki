@@ -379,7 +379,7 @@ This table shows where each kind of data goes:
 To see whether model requests, including prompts, reach Anthropic, check which [upstreams](claude-apps-gateway-config.md#upstreams) you configure.
 
 - Anthropic processes requests sent to the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry.
-- On Google Cloud’s Agent Platform, [some Claude models](../15-Claude-AI-Features/compare-cloud-providers.md) also require you to turn on sharing prompts and responses with Anthropic.
+- On Google Cloud’s Agent Platform, [some Claude models](https://support.claude.com/en/articles/18466110-compare-cloud-providers) also require you to turn on sharing prompts and responses with Anthropic.
 - On both Agent Platform and Amazon Bedrock, Covered Models, such as Claude Fable and Mythos models, require [at least 30 days of data retention](../15-Claude-AI-Features/covered-models.md) by default.
 
 ### [](#threat-model-summary)Threat model summary

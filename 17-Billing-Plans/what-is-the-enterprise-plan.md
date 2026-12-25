@@ -2,7 +2,7 @@
 title: "What is the Enterprise plan? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-24T06:24:45Z"
+fetched_at: "2026-12-25T06:25:00Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -139,7 +139,7 @@ Some existing usage-based Enterprise organizations currently have two seat types
 
 Your current seat types and pricing will remain in place until your next contract renewal. At renewal, your plan will automatically transition to the single Enterprise seat model described above—all users will move to the all-inclusive **Enterprise seat** **priced** **per user per month**, which includes Claude Code access.
 
-For details on how seat management works on your current plan, see **[Purchase and manage seats on Enterprise plans](https://support.claude.com/en/articles/13393991-purchasing-and-managing-seats-on-enterprise-plans#h_2673e097fb)**.
+For details on how seat management works on your current plan, see **[Purchase and manage seats on Enterprise plans](purchasing-and-managing-seats-on-enterprise-plans.md#h_2673e097fb)**.
 
 ------------------------------------------------------------------------
 

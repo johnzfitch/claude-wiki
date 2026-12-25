@@ -2,7 +2,7 @@
 title: "Covered Models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15425695-covered-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:23:59Z"
+fetched_at: "2026-12-25T06:24:43Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -59,7 +59,7 @@ The following policies apply to every Covered Model listed above, on every platf
 
 - **Enablement.** Contact your Anthropic account team to inquire about limited-availability models, grants, or our security and privacy controls.
 
-- **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](https://support.claude.com/en/articles/15455031)** for which configurations can access Covered Models as Eligible Services.
+- **BAA customers.** If your organization uses Anthropic’s HIPAA-ready services under a Business Associate Agreement (BAA), see **[Covered Models under Anthropic’s BAA](covered-models-under-a-business-associate-agreement-baa-claude-help-center.md)** for which configurations can access Covered Models as Eligible Services.
 
 ## Zero data retention and Enterprise Frontier Safeguards
 
@@ -71,7 +71,7 @@ Companies building products on Claude can now offer their eligible customers zer
 
 To make the transition smooth, eligible customers will receive the option to use Legacy ZDR with Fable 5.2, Fable 5.1, and Fable 5 for their own internal business applications. For Fable models, this arrangement is available for a limited time and is intended to be a transition to EFS. Anthropic or your cloud provider will contact eligible organizations directly. Companies can also apply using the **[form in the Verification Portal](https://portal.anthropic.com/programs/efs-application)**. Individuals can register their interest using **[this form](https://claude.com/form/enterprise-frontier-safeguards)**.
 
-Legacy ZDR remains available on Claude Opus 5.6 for eligible enterprises. If your organization is eligible and has Legacy ZDR today, you can use it for your own internal use and for products whose users can't prompt Claude, once your eligibility is confirmed and you've accepted any required terms. Other organizations can use Claude Opus 5.6 with 30-day retention, and keep any ZDR they have on Claude Opus 5.5 and earlier. Different rules apply in the **[Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md)**.
+Legacy ZDR remains available on Claude Opus 5.6 for eligible enterprises. If your organization is eligible and has Legacy ZDR today, you can use it for your own internal use and for products whose users can't prompt Claude, once your eligibility is confirmed and you've accepted any required terms. Other organizations can use Claude Opus 5.6 with 30-day retention, and keep any ZDR they have on Claude Opus 5.5 and earlier. Different rules apply in the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
 
 **Important:** Enterprise Frontier Safeguards (EFS) isn't a HIPAA-eligible service and isn't covered under your Business Associate Agreement (BAA). Don't send protected health information (PHI) to an organization that uses EFS. If your BAA coverage relies on a Legacy Zero Data Retention (ZDR) arrangement, continue to use a Legacy ZDR organization for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on.
 

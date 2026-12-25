@@ -35,7 +35,7 @@ Follow these rules to avoid blocking EFS or the link:
 
 - **HIPAA readiness:** Keep [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) off for your internal organization. Once it’s on, you can’t turn it off, and the organization can’t get EFS.
 - **Portal, terms, and ZDR:** Until your internal organization is linked, don’t use it to open the [Verification Portal](https://portal.anthropic.com) or accept terms, and don’t request zero data retention (ZDR) for it. Each can block the link.
-- **Cyber Verification Program:** Linking can also rule out some [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) access levels. If you plan to apply for one, ask your Anthropic account team first.
+- **Cyber Verification Program:** Linking can also rule out some [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access levels. If you plan to apply for one, ask your Anthropic account team first.
 
 ## 1. Create or link your internal organization
 

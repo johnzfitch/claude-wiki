@@ -2,7 +2,7 @@
 title: "This appendix contains additional details, analyses, and results for “Measuring…"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:28:58Z"
+fetched_at: "2026-12-25T06:25:18Z"
 tags: ["news-research"]
 ---
 

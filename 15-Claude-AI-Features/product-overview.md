@@ -2,8 +2,8 @@
 title: "Claude | The AI assistant for work"
 source_url: "https://www.anthropic.com/claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:25:08Z"
-last_modified: "Thu, 24 Dec 2026 06:22:13 GMT"
+fetched_at: "2026-12-25T06:25:19Z"
+last_modified: "Fri, 25 Dec 2026 06:23:51 GMT"
 tags: ["claude-ai"]
 ---
 
@@ -248,7 +248,7 @@ Learn more
 - [Quick answers or long tasks](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork) — Ask something quick, or hand off a long, complex task that keeps working after you close your laptop.
 - [Parallel tasks](product-cowork.md) — Run several tasks with Claude at the same time.
 - Frontier intelligence — Access to Claude’s latest models for reasoning, coding, and writing.
-- [Scheduled tasks](schedule-recurring-tasks-in-claude-cowork.md) — Set up work Claude runs again on a schedule you choose.
+- [Scheduled tasks](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork) — Set up work Claude runs again on a schedule you choose.
 - [Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) — Talk to Claude instead of typing.
 - [Finished, editable work](create-and-edit-files-with-claude.md) — Get editable, polished files, ready for your review.
 - [Artifacts](what-are-artifacts-and-how-do-i-use-them.md) — Shareable, on-brand designs, slides, and documents. Edit yourself or tell Claude what to change.
@@ -270,7 +270,7 @@ Learn more
 
 ### Stay in control
 
-- [Permissions control](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely) — Turn on permissions settings so Claude shows its plan and waits for your approval. Redirect or stop anytime.
+- [Permissions control](use-claude-cowork-safely.md) — Turn on permissions settings so Claude shows its plan and waits for your approval. Redirect or stop anytime.
 - [Access controls](../22-Safety-Policy/manage-claude-s-tool-access.md) — Claude is designed to work in the folders and tools you allow, and by default asks before permanently deleting files.
 - [Administrative tools for Team and Enterprise](https://academy.claude.com/tutorials/claude-enterprise-administrator-guide) — Admins set access by team, manage spend limits, and control tool permissions by department. Activity streams to your SIEM through OpenTelemetry.
 - [Cloud providers](https://claude.com/platform/api) — Use a Claude account, or your own cloud provider: Access Claude through Amazon Bedrock, Gemini Enterprise Agent Platform, or Microsoft Foundry.
@@ -285,7 +285,7 @@ Learn more
 ### Don’t start over
 
 - [Memory](https://claude.com/import-memory) — Remember context from past conversations.
-- [Projects](https://support.claude.com/en/articles/9517075-what-are-projects) — Keep context, instructions, and files organized by project.
+- [Projects](what-are-projects.md) — Keep context, instructions, and files organized by project.
 - [Instructions for Claude](https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features) — Set preferences that apply across every conversation.
 
 ## I'm in Marketing and I need to make the Campaign readout.

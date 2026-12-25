@@ -2,7 +2,7 @@
 title: "Model Card and Evaluations for Claude Models"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/5c49cc247484cecf107c699baf29250302e5da70.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:58Z"
+fetched_at: "2026-12-25T06:25:28Z"
 tags: ["evaluation", "news-research"]
 ---
 

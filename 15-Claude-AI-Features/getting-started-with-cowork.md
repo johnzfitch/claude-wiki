@@ -2,7 +2,7 @@
 title: "Get started with Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13345190-getting-started-with-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:13Z"
+fetched_at: "2026-12-25T06:24:37Z"
 tags: ["claude-ai", "plugins", "security"]
 ---
 
@@ -19,7 +19,7 @@ Claude Cowork is available on paid plans (Pro, Max, Ultra, Team, and Enterprise)
 
 - **Web and Claude Mobile:** Pro, Max, Ultra, and Team plans (in beta on Team), and Enterprise plans when an owner enables it.
 
-- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)** for more information.
+- **Claude in Chrome side panel:** All paid plans. On Enterprise plans, an owner needs to enable Claude in Chrome and Cowork in the cloud. See **[Get started with Claude in Chrome](get-started-with-claude-in-chrome.md)** for more information.
 
 The new Claude experience, which combines chat and Cowork, is available on Pro, Max, and Ultra plans. On Team and Enterprise plans, it's available where **Chat and Cowork unified** is turned on. If your message box no longer shows "Chat" and "Cowork" options, you have the new experience, and some steps in this article may look different. Learn more in **[Claude Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823)**.
 
@@ -39,19 +39,19 @@ With Cowork, you can describe an outcome, step away, and come back to finished w
 
 - Cowork respects your current network egress permissions.
 
-  - **Important:** Network egress permissions don't apply to the web fetch or **[web search](https://support.claude.com/en/articles/10684626-enabling-and-using-web-search)** tools, artifacts, or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared.
+  - **Important:** Network egress permissions don't apply to the web fetch or **[web search](enabling-and-using-web-search.md)** tools, artifacts, or MCPs, including Claude in Chrome. Web fetch runs server-side and is limited to search results and URLs you've shared.
 
   - Team or Enterprise plan owners can turn off web search for Cowork and Chat in **[Organization settings \> Capabilities](https://claude.ai/admin-settings/capabilities)**. They can also turn off Claude in Chrome in **[Organization settings](https://claude.ai/admin-settings/browser-extension)**.
 
 - You control your Cowork tasks and can delete a task at any time using the "Delete" option (click "⋮" next to the task, or select tasks from your Tasks list and click the trash icon). Your Cowork task will be removed from your task history immediately, and deleted from our backend storage systems within 30 days, in accordance with our **[data retention periods](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)**.
 
-- For more information, review **[Use Cowork safely](using-cowork-safely.md)**.
+- For more information, review **[Use Cowork safely](https://support.claude.com/en/articles/13364135-using-cowork-safely)**.
 
 For important limitations and considerations for Team and Enterprise organizations using Cowork, see **[Cowork for Team and Enterprise plans](https://support.claude.com/en/articles/13455879-cowork-for-team-and-enterprise-plans)**.
 
 ### Key capabilities
 
-- **Work from anywhere:** Sessions in the cloud follow your Claude account. Start a task on one surface, steer it from another, and pick up the finished output wherever you are. See **[Use Claude Cowork on web, desktop, and mobile](https://support.claude.com/en/articles/15520349)**.
+- **Work from anywhere:** Sessions in the cloud follow your Claude account. Start a task on one surface, steer it from another, and pick up the finished output wherever you are. See **[Use Claude Cowork on web, desktop, and mobile](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile-claude-help-center.md)**.
 
 - **Work that continues without you:** In sessions in the cloud, Claude keeps working when you close your laptop or step away.
 
@@ -73,7 +73,7 @@ For important limitations and considerations for Team and Enterprise organizatio
 
 - **Projects:** Group related tasks into workspaces with their own files, context, instructions, and memory. See **[Organize your tasks with projects in Cowork](https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-cowork)**.
 
-- **Browser actions:** For tasks that touch websites, Claude can open sites, read pages, click, type, and fill forms. On desktop, Claude uses a browser built into the Claude Desktop app by default, with nothing to install. If you already use Claude in Chrome, Claude works in your own browser instead, and you can change your preferred browser anytime in **[Settings \> Cowork](https://claude.ai/settings/cowork)**. You can also run a Cowork session directly in the Chrome side panel. Learn more in **[Use the built-in browser in Claude Cowork](use-the-built-in-browser-in-claude-cowork-claude-help-center.md)** and **[Get started with Claude in Chrome](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)**.
+- **Browser actions:** For tasks that touch websites, Claude can open sites, read pages, click, type, and fill forms. On desktop, Claude uses a browser built into the Claude Desktop app by default, with nothing to install. If you already use Claude in Chrome, Claude works in your own browser instead, and you can change your preferred browser anytime in **[Settings \> Cowork](https://claude.ai/settings/cowork)**. You can also run a Cowork session directly in the Chrome side panel. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** and **[Get started with Claude in Chrome](get-started-with-claude-in-chrome.md)**.
 
 ------------------------------------------------------------------------
 
@@ -157,7 +157,7 @@ In Auto mode, an automated check reviews actions before they run, except as note
 
 **Manually approve (Manual)**, formerly "Ask before acting." Claude pauses and asks for approval for actions. You review each request and choose Allow or Deny.
 
-**Automatically approve (Auto).** Claude keeps working without stopping to ask about every step. Instead, Claude reviews each action for safety (such as checking for data exfiltration or **[prompt injection](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**) and automatically blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" are the exception: see the table above. When an action is blocked, Claude looks for a safer way to finish the task or pauses and asks you directly. If Claude keeps running into blocks, it switches back to asking your permission for each step. When Claude uses a browser or your computer, the automated check that reviews its actions can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check.
+**Automatically approve (Auto).** Claude keeps working without stopping to ask about every step. Instead, Claude reviews each action for safety (such as checking for data exfiltration or **[prompt injection](use-claude-cowork-safely.md)**) and automatically blocks anything it determines to be unsafe. Connector tools you've set to "Always allow" are the exception: see the table above. When an action is blocked, Claude looks for a safer way to finish the task or pauses and asks you directly. If Claude keeps running into blocks, it switches back to asking your permission for each step. When Claude uses a browser or your computer, the automated check that reviews its actions can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check.
 
 Before making auto mode the default in Claude Code, we tested it internally and with third-party red-teaming. We used those findings to strengthen how auto mode works across all our products. It gives you the speed of letting Claude work without interruptions, with a layer of protection that "Skip all approvals" doesn't have: actions are reviewed before they happen, except connector tools you've set to "Always allow." *Of course, no defense is perfect and no mode replaces your judgment. For work with real consequences—money, messages sent as you, important files—stay close and review what Claude does or consider switching back to "Manually approve."*
 
@@ -222,7 +222,7 @@ You can set up tasks that Claude runs automatically or on demand. To schedule a 
 
 Scheduled tasks run in the cloud, so they don't need your computer to be awake or the desktop app open.
 
-For more in-depth details, see **[Schedule recurring tasks in Cowork](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork)**.
+For more in-depth details, see **[Schedule recurring tasks in Cowork](schedule-recurring-tasks-in-cowork.md)**.
 
 ------------------------------------------------------------------------
 
@@ -240,7 +240,7 @@ If you're hitting usage limits often, try:
 
 - Checking your usage in **[Settings \> Usage](https://claude.ai/settings/usage)**.
 
-For more information, see **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+For more information, see **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ------------------------------------------------------------------------
 
@@ -308,7 +308,7 @@ For more detailed examples, see our **[use cases](https://claude.com/resources/u
 
 Some Cowork capabilities are not yet available:
 
-- **No session sharing:** Sessions can't be shared with others, but you can share individual artifacts you create during a session. Learn more about **[using artifacts in Claude Cowork](https://support.claude.com/en/articles/14729249)**.
+- **No session sharing:** Sessions can't be shared with others, but you can share individual artifacts you create during a session. Learn more about **[using artifacts in Claude Cowork](use-live-artifacts-in-claude-cowork-claude-help-center.md)**.
 
 - **Some features are desktop-only:** Live artifacts created before August 19, 2026 and plugins that include local MCP servers work through the desktop app only.
 
@@ -324,11 +324,11 @@ This message is expected and indicates that Cowork is updating to the most recen
 
 ### Claude stopped working on my task
 
-For local sessions (on Pro, Max, and Ultra plans, **[tasks you started on your computer before October 6](../16-Mobile-Desktop/use-claude-cowork-on-web-desktop-and-mobile.md#h_f951c27c48)**), ensure the Claude Desktop app was open throughout the entire task. If the app was closed or your computer went to sleep, the session may have ended. Sessions in the cloud keep running in the background; open the session from any surface to check its progress.
+For local sessions (on Pro, Max, and Ultra plans, **[tasks you started on your computer before October 6](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_f951c27c48)**), ensure the Claude Desktop app was open throughout the entire task. If the app was closed or your computer went to sleep, the session may have ended. Sessions in the cloud keep running in the background; open the session from any surface to check its progress.
 
 ### I'm hitting usage limits quickly
 
-Multi-step tasks use more of your usage than quick questions. Group related work into one task, start a new conversation for unrelated work, and check your usage in **[Settings \> Usage](https://claude.ai/settings/usage)**. Learn more in **[Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)**.
+Multi-step tasks use more of your usage than quick questions. Group related work into one task, start a new conversation for unrelated work, and check your usage in **[Settings \> Usage](https://claude.ai/settings/usage)**. Learn more in **[Usage limit best practices](../17-Billing-Plans/usage-limit-best-practices.md)**.
 
 ### Files aren't appearing where expected
 

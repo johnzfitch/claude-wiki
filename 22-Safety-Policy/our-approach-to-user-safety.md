@@ -2,7 +2,7 @@
 title: "Our Approach to User Safety | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8106465-our-approach-to-user-safety"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:38Z"
+fetched_at: "2026-12-25T06:24:54Z"
 tags: ["safety"]
 ---
 
@@ -17,7 +17,7 @@ User safety is core to Anthropic’s mission of creating reliable, interpretable
 
 - Enhanced safety filters, which allow us to increase the sensitivity of our detection models. We may temporarily apply enhanced safety filters to users who repeatedly violate our policies, and remove these controls after a period of no or few violations.
 
-These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#087d7b6d7a7b696e6d7c714869667c607a6778616b266b6765) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
+These features are not failsafe, and we may make mistakes through false positives or false negatives. Your feedback on these measures and how we explain them to users will play a key role in helping us improve these safety systems, and we encourage you to reach out to us at [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#82f7f1e7f0f1e3e4e7f6fbc2e3ecf6eaf0edf2ebe1ace1edef) with any feedback you may have. To learn more, [read about our core views on AI safety](https://www.anthropic.com/index/core-views-on-ai-safety).
 
 ## Checks on images
 

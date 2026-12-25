@@ -2,14 +2,14 @@
 title: "Export your organization's data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13346720-how-can-i-export-my-organization-s-data"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-24T06:24:14Z"
+fetched_at: "2026-12-25T06:24:58Z"
 tags: ["enterprise"]
 ---
 
 # Export your organization's data
 
 
-Organization data exports are only available to Team and Enterprise plan Primary Owners and, on Enterprise plans, to users with a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)** that has the Privacy permission set to "Can manage." Data exports include conversation data and the user data for your organization. Exports list artifacts as links. If your organization uses Claude Meetings (beta), exports can also include meeting summaries, transcripts, and attendee lists, and each user's Claude Meetings settings. Learn more in the **[Claude Meetings in your export](#h_c81f1f77d0)** section below.
+Organization data exports are only available to Team and Enterprise plan Primary Owners and, on Enterprise plans, to users with a **[custom role](https://support.claude.com/en/articles/13930452)** that has the Privacy permission set to "Can manage." Data exports include conversation data and the user data for your organization. Exports list artifacts as links. If your organization uses Claude Meetings (beta), exports can also include meeting summaries, transcripts, and attendee lists, and each user's Claude Meetings settings. Learn more in the **[Claude Meetings in your export](#h_c81f1f77d0)** section below.
 
 Primary Owners and Owners can also let users export their own data. Learn more in the **[Let users export their own data](#h_68f7c2a1e0)** section below.
 

@@ -166,7 +166,7 @@ One habit carries beyond these six Skills: whenever a deliverable has to fit an 
 
 - [What are Skills?(opens in new tab)](../02-Claude-Code-CLI/what-are-skills.md)
 - [Using Skills in Claude(opens in new tab)](../02-Claude-Code-CLI/using-skills-in-claude.md)
-- [How to create custom Skills(opens in new tab)](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)
+- [How to create custom Skills(opens in new tab)](how-to-create-custom-skills.md)
 
 - [Prerequisites](#prerequisites)
 - [Comps analysis with public/private peers](#comps-analysis-with-publicprivate-peers)

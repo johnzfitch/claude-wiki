@@ -1,8 +1,9 @@
 ---
 title: "Google Cloud | Claude by Anthropic"
-source_url: "https://www.claude.com/partners/google-cloud-vertex-ai"
+source_url: "https://www.claude.com/partners/google-cloud"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-24T06:25:50Z"
+fetched_at: "2026-12-25T06:25:58Z"
+last_modified: "Fri, 25 Dec 2026 06:23:55 GMT"
 tags: ["api"]
 ---
 

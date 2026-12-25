@@ -15570,7 +15570,7 @@ October 30, 2026
 
 Usage tiers are assigned automatically. There's no deposit or purchase that moves you up, and you don't need to take any action.
 
-Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+Claude Console organizations linked to a Team plan for monthly API credits move to at least the Build tier, so the full \$500 monthly credit fits under the organization’s spend limit. Claiming monthly API credits doesn’t otherwise change your usage tier. Learn more about **[monthly API credits for Max, Ultra, and Team plans](../../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](usage-cache.md)**.
 
@@ -15785,7 +15785,7 @@ October 30, 2026
 
 To use the Claude API and the playground, add usage credits to your organization's balance. You’ll need to fill out some additional information about your organization and use case. Then, you’ll enter your payment details and fund your account.
 
-Claude Max, Ultra, and Team plans include monthly credits for the Claude API. If you’re a Max or Ultra subscriber, or a Team plan owner, you can link this Console organization to your plan to claim them. No payment method is needed to claim or use the credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)**.
+Claude Max, Ultra, and Team plans include monthly credits for the Claude API. If you’re a Max or Ultra subscriber, or a Team plan owner, you can link this Console organization to your plan to claim them. No payment method is needed to claim or use the credits. Learn more about **[monthly API credits for Max, Ultra, and Team plans](../../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)**.
 
 Once you’ve purchased usage credits for your account, you’re ready to use the API in your commercial application. You can **[find more information on prepaid billing and credits here](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-api-usage)**.
 
@@ -18689,7 +18689,7 @@ In some organizations, such as those approved for Enterprise Frontier Safeguards
     ### Turn on 30-day data retention
 
     
-    If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
+    If your [Business Associate Agreement (BAA)](../../15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa-claude-help-center.md) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
 
     Select **Standard data retention** (30-day retention) and click **Save**. A confirmation dialog box then asks you to review and accept the terms that apply to data retention for the workspace. Data retention turns on for the workspace only after you accept them.
 
@@ -27920,7 +27920,7 @@ This list is not exhaustive. Review it with your team before you set up CMEK.
 | Analytics: skills and connectors | Changed. Admin analytics for skills and connectors don’t include usage in chat, including chat in the unified Claude experience. They also hide the names of custom connectors and replace the names of custom skills and custom plugins with a placeholder. These changes apply in the claude.ai analytics dashboard and through the [Claude Enterprise Analytics API](manage-claude-analytics-api.md). |
 | Response ratings: thumbs up and thumbs down | Off. Members can’t rate Claude’s responses. |
 | [Skill and plugin security scanning](../Agents-Tools/agents-and-tools-agent-skills-enterprise.md#skill-content-scanning) | Off. You can’t turn the setting on, and skills and plugins are installed without a scan. |
-| [OpenTelemetry export](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
+| [OpenTelemetry export](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) from Cowork sessions in the cloud | Off. In the unified Claude experience, this includes cloud runs of scheduled tasks and the part of a chat that runs in the cloud. |
 | Computer access | Off. You can’t turn the setting on. It lets Claude use a member’s computer in cloud runs of scheduled tasks and in chats on the web or in the mobile apps. The setting doesn’t govern chats in Claude Desktop on that computer. Claude in Chrome lets Claude use a member’s browser. You reach its setting from the [Claude in Chrome](https://claude.ai/admin-settings/browser-extension) item under **Organization settings** in claude.ai. |
 | Claude in Slack | Off. Claude declines requests, even if an admin turns the product on. |
 | Analytics: smart reports and contribution metrics | Off, regardless of your organization’s settings: [Claude smart reports](https://claude.ai/analytics/insights) and [Claude Code contribution metrics](https://claude.ai/analytics/claude-code) from GitHub. Contribution metrics are in beta. |
@@ -29442,7 +29442,7 @@ Anthropic provides two analytics APIs: the Claude Enterprise Analytics API and t
 
 ### OpenTelemetry logging
 
-[Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) stream per-event telemetry, including token, cost, and host metadata, to a collector you run as activity occurs, whereas the Compliance API returns retained per-session transcripts from Anthropic on request and works with your existing Compliance Access Key. OpenTelemetry logging can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OpenTelemetry logging, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
+[Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) stream per-event telemetry, including token, cost, and host metadata, to a collector you run as activity occurs, whereas the Compliance API returns retained per-session transcripts from Anthropic on request and works with your existing Compliance Access Key. OpenTelemetry logging can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OpenTelemetry logging, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
 
 ### Inference hooks
 
@@ -31193,7 +31193,7 @@ See [Sessions on users’ machines](manage-claude-compliance-sessions.md#retriev
 
 ### How does session coverage compare with OpenTelemetry logging (OTEL) for Cowork and Claude Code?
 
-[Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) overlap with the session endpoints but answer different needs: OTEL streams per-event telemetry to infrastructure you run as activity occurs, whereas the Compliance API lets you retrieve retained per-session transcripts from Anthropic after the fact. OTEL can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OTEL, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
+[Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md) overlap with the session endpoints but answer different needs: OTEL streams per-event telemetry to infrastructure you run as activity occurs, whereas the Compliance API lets you retrieve retained per-session transcripts from Anthropic after the fact. OTEL can also capture prompts and responses, but Anthropic recommends the Compliance API for retrieving the content of Cowork and Claude Code sessions. For a table comparing local sessions, remote sessions, and OTEL, see the introduction to [Retrieve session transcripts](manage-claude-compliance-sessions.md).
 
 OTEL events and Compliance API records share organization and user identifiers, so you can join them.
 
@@ -33229,7 +33229,7 @@ Capture of local sessions is tied to the Compliance API being enabled for your o
 - Local sessions from products other than Cowork and Claude Code in organizations with [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) enabled. In those organizations, the local session endpoints return Cowork and Claude Code sessions only, and captured session content is stored for 30 days.
 - Local sessions for which [zero data retention (ZDR)](manage-claude-api-and-data-retention.md#zero-data-retention-zdr-scope) is in effect. These sessions are excluded from list results, and the retrieve and messages endpoints return 404 for them.
 
-Anthropic recommends the Compliance API for retrieving session content. The following table compares [local sessions](#retrieve-local-sessions) and [remote sessions](#retrieve-remote-sessions) with the OpenTelemetry-based alternatives available for Cowork and Claude Code, [Cowork’s OpenTelemetry logging](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md).
+Anthropic recommends the Compliance API for retrieving session content. The following table compares [local sessions](#retrieve-local-sessions) and [remote sessions](#retrieve-remote-sessions) with the OpenTelemetry-based alternatives available for Cowork and Claude Code, [Cowork’s OpenTelemetry logging](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry) and [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md).
 
 |  | Local sessions (on users’ machines) | Remote sessions (in the cloud) | OpenTelemetry logging |
 |----|----|----|----|
@@ -34975,7 +34975,7 @@ Find where you can use the Cyber Verification Program with Enterprise Frontier S
 
 Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
-The [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) helps your security team use Claude for work that standard cyber safeguards block. [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS) keeps stored prompts and responses in your organization’s own cloud account. You can use the program and EFS together on [some platforms](#platforms).
+The [Cyber Verification Program](https://support.claude.com/en/articles/14604842) helps your security team use Claude for work that standard cyber safeguards block. [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS) keeps stored prompts and responses in your organization’s own cloud account. You can use the program and EFS together on [some platforms](#platforms).
 
 ## Where the program works with EFS
 
@@ -34986,7 +34986,7 @@ The program works with EFS on these platforms:
 - Claude Models on Google Cloud (Anthropic managed)
 - Claude Models on Google Cloud (Google managed), after you [opt your project in to EFS](#agent-platform)
 
-EFS doesn’t enroll you in the program, so apply for it separately. The program has its own [data retention rules](../../21-Account-Support/cyber-verification-program-claude-help-center.md#h_1f03346398).
+EFS doesn’t enroll you in the program, so apply for it separately. The program has its own [data retention rules](https://support.claude.com/en/articles/14604842#h_1f03346398).
 
 ## If you use Legacy ZDR
 
@@ -41648,7 +41648,7 @@ Follow these rules to avoid blocking EFS or the link:
 
 - **HIPAA readiness:** Keep [HIPAA readiness](manage-claude-api-and-data-retention.md#hipaa-readiness) off for your internal organization. Once it’s on, you can’t turn it off, and the organization can’t get EFS.
 - **Portal, terms, and ZDR:** Until your internal organization is linked, don’t use it to open the [Verification Portal](https://portal.anthropic.com) or accept terms, and don’t request zero data retention (ZDR) for it. Each can block the link.
-- **Cyber Verification Program:** Linking can also rule out some [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) access levels. If you plan to apply for one, ask your Anthropic account team first.
+- **Cyber Verification Program:** Linking can also rule out some [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access levels. If you plan to apply for one, ask your Anthropic account team first.
 
 ## 1. Create or link your internal organization
 
@@ -44592,7 +44592,7 @@ Some cases need another step:
 - If the portal’s **Enterprise Frontier Safeguards** card shows **Apply**, go to [Apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 - If the card shows **View**, your company already applied, so see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision) on that page.
 - If a linked organization doesn’t process PHI but has no access to EFS, click **Change** at the end of the portal’s **Enterprise Frontier Safeguards** page and answer the PHI question. If you don’t see **Change** or the question, ask your account team. If you have a BAA and Legacy ZDR, read [If your company has or needs a BAA](#baa) first.
-- Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) access or any form of [zero data retention](manage-claude-api-and-data-retention.md).
+- Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](manage-claude-api-and-data-retention.md).
 - If you can’t sign in to the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 2. Add cloud resources
@@ -45693,7 +45693,7 @@ An upload that this page doesn’t list might not be checked. Zero data retentio
 
 A file check covers some uploads on claude.ai, and it’s not a hard boundary. It doesn’t cover every Claude product or every way that content reaches Claude. These aren’t checked, or aren’t always checked:
 
-- **Products and screens other than chats and projects.** Claude Code, Cowork, cloud sessions (including a chat that continues as one), [the new version of projects](../../15-Claude-AI-Features/what-are-projects-claude-help-center.md), the Files API, Claude Tag, and Claude in Chrome.
+- **Products and screens other than chats and projects.** Claude Code, Cowork, cloud sessions (including a chat that continues as one), [the new version of projects](https://support.claude.com/en/articles/9517075), the Files API, Claude Tag, and Claude in Chrome.
 - **Large files.** A covered file over your size limit gets no file frame, and Anthropic doesn’t refuse it in shadow mode, outside the rollout percentage, or under [**Allow with no check**](manage-claude-inference-hooks-configuration.md#choose-what-to-check).
 - **Content that a member doesn’t upload on claude.ai.** Files that Claude fetches or sends through a connector, or moves from a linked computer. Text that syncs from a connected source, such as Google Drive. Files from Slack, Microsoft Teams, Discord, or email, and meeting content.
 - **Files that the app sends as text.** The app can read a plain text or code file itself and send its text with the message, as it usually does in the unified Claude experience. Pasted text and voice text go the same way. This text gets no file check, and it can be stored before your server answers. Only a prompt check can see it, and of a long text it might see only part, or nothing, so keep **Check prompts and tool calls** on. If the app also uploads a copy, a deny of the copy might not stop the text.
@@ -46451,7 +46451,7 @@ Path: 04-API-Reference/Other/manage-claude-linked-cloud-accounts.md
 
 Link an AWS account, Google Cloud project, or Azure subscription to your Anthropic organization, so that the programs you’re approved for can apply where you use Claude.
 
-Your security team might be approved for the [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md), one of the programs that give approved organizations more access. If the team calls Claude from an AWS account, Anthropic can’t tell that the account is yours. A linked cloud account is an AWS account, Google Cloud project, or Azure subscription that you’ve proved you administer, so that your organization’s programs can apply there.
+Your security team might be approved for the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), one of the programs that give approved organizations more access. If the team calls Claude from an AWS account, Anthropic can’t tell that the account is yours. A linked cloud account is an AWS account, Google Cloud project, or Azure subscription that you’ve proved you administer, so that your organization’s programs can apply there.
 
 ## When to use linked cloud accounts
 
@@ -46480,7 +46480,7 @@ End with an account that shows as Linked in the Verification Portal
 
 The Cyber Verification Program has access levels that you turn on for each linked AWS account or Google Cloud project. Once your organization is approved, turn them on under **Access on linked accounts** on the program’s page in the portal. The portal can ask for billing details first, and a change can take some time to reach the account.
 
-For what each platform needs, see [What to do after you’re approved](https://support.claude.com/en/articles/14604842-cyber-verification-program#h_f043681e51) in the Claude Help Center. With EFS, read [Use the Cyber Verification Program with Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md) first, because some platforms need different steps.
+For what each platform needs, see [What to do after you’re approved](../../21-Account-Support/cyber-verification-program.md#h_f043681e51) in the Claude Help Center. With EFS, read [Use the Cyber Verification Program with Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md) first, because some platforms need different steps.
 
 ## Refresh a linked account
 
@@ -46496,7 +46496,7 @@ Before you link a cloud account, plan for the following:
 
 - **Data retention:** Contact your Anthropic account team first if the account already has ZDR or a data retention exemption, or if you offer end customers ZDR. Setup starts with a step to [check for reasons to wait](manage-claude-linked-cloud-accounts-setup.md#check-first).
 - **Unlinking:** Only Anthropic can unlink an account or move it to another organization, as [Remove access or unlink the account](manage-claude-linked-cloud-accounts-setup.md#remove-access) explains.
-- **Program availability:** A link can’t make a program work on a platform that doesn’t offer it. The Claude Help Center lists the [platforms that offer the Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program#h_fd157f3bb1).
+- **Program availability:** A link can’t make a program work on a platform that doesn’t offer it. The Claude Help Center lists the [platforms that offer the Cyber Verification Program](../../21-Account-Support/cyber-verification-program.md#h_fd157f3bb1).
 - **Access to your cloud:** When you [grant verification access](manage-claude-linked-cloud-accounts-setup.md#grant-verification-access), Anthropic gets read access that differs by cloud. You can remove it later.
 - **Limits:** An account can be linked to one organization at a time. You can link 10 accounts on each cloud by default, and organizations that are linked together in the portal share that limit. After that, the portal says [“Account limit reached”](manage-claude-linked-cloud-accounts-troubleshooting.md#account-limit-reached).
 
@@ -46566,7 +46566,7 @@ On Foundry, [Legacy ZDR](manage-claude-api-and-data-retention.md#zero-data-reten
 - **Where it’s enabled:** On Foundry, Legacy ZDR is off unless Anthropic has enabled it for your Azure subscription. ZDR on a Claude Console organization or on another Azure subscription doesn’t carry over.
 - **What it covers:** Legacy ZDR covers the features that the [feature eligibility table](manage-claude-api-and-data-retention.md#feature-eligibility) marks as eligible. To check which of them Microsoft Foundry offers, see [Feature support on Claude in Microsoft Foundry](../Guides/build-with-claude-claude-in-microsoft-foundry.md#feature-support). For exclusions, see [What Legacy ZDR does not cover](manage-claude-api-and-data-retention.md#what-zdr-does-not-cover).
 - **[Self-hosted Claude Managed Agents](managed-agents-self-hosted.md):** If Legacy ZDR is enabled for the subscription that holds your Foundry resource, it covers your server’s model calls in the same way as other Foundry calls.
-- **[Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements):** These models require 30-day data retention unless you qualify to use them with zero data retention. Even if your subscription has Legacy ZDR, ask your Anthropic account team whether you qualify. To use these models on Foundry with 30-day retention, follow the [Data retention practices for Covered Models](../../20-Models/data-retention-practices-for-covered-models.md) support article, not the [Claude Console steps](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace).
+- **[Covered Models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements):** These models require 30-day data retention unless you qualify to use them with zero data retention. Even if your subscription has Legacy ZDR, ask your Anthropic account team whether you qualify. To use these models on Foundry with 30-day retention, follow the [Data retention practices for Covered Models](https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models) support article, not the [Claude Console steps](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace).
 
 ## HIPAA readiness
 
@@ -53080,7 +53080,7 @@ Look up spans and their attributes.
 
 [TABLE]
 
-For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](../../15-Claude-AI-Features/monitor-claude-cowork-activity-with-opentelemetry.md).
+For Claude Code, the Agent SDK, or Cowork, see [Claude Code monitoring](../../13-Enterprise-Admin/monitoring-usage.md), [Agent SDK observability](../../05-Agent-SDK/agent-sdk-observability.md), or [Cowork activity monitoring](https://support.claude.com/en/articles/14477985-monitor-claude-cowork-activity-with-opentelemetry).
 
 ## Send traces to a partner platform
 
@@ -61816,7 +61816,7 @@ To set up the workspaces on the Claude API, Claude Platform on AWS, and Claude M
     ### Turn on 30-day retention
 
     
-    If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
+    If your [Business Associate Agreement (BAA)](../../15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa-claude-help-center.md) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
 
     Have an organization admin [turn on 30-day retention](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) for the workspace for end customers who aren’t eligible.
 
@@ -62234,7 +62234,7 @@ Whether you need user profiles depends on who the requests are for:
 
 On [certain models](manage-claude-api-and-data-retention.md#model-specific-data-retention-requirements), you need terms before you offer end customers ZDR in [promptable offerings](manage-claude-user-profiles-promptable-offerings.md). Ask your account team whether this applies to the models you offer and by what date to set up user profiles. You don’t need the [ZDR terms](manage-claude-user-profiles-offer-zero-data-retention.md) to offer any model with standard data retention.
 
-An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
+An end customer’s approval for an Anthropic program, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), belongs to them, not to your platform. For how it might apply through your platform, see [Send an end customer a link to the Verification Portal](manage-claude-user-profiles-verification-portal.md).
 
 If Anthropic hasn’t told you that your platform needs user profiles, or you aren’t sure about part of your product, ask your account team. If you don’t have one, ask [Anthropic support](../../15-Claude-AI-Features/how-to-get-support.md).
 
@@ -63211,7 +63211,7 @@ Path: 04-API-Reference/Other/manage-claude-user-profiles-verification-portal.md
 
 Send an end customer a Verification Portal link so a program they’re approved for, such as the Cyber Verification Program, can apply through your platform.
 
-Anthropic runs programs that give approved organizations more access. For example, the [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) lets vetted security teams work with reduced cyber safeguards. An end customer can use a program through your platform if their own organization is approved. You create an enrollment link for their user profile and give it to them. They then link the user profile to their own Anthropic organization in the Verification Portal, where organizations apply to programs. On some cloud platforms, you also have to [link your cloud accounts](#link-an-aws-account-or-google-cloud-project).
+Anthropic runs programs that give approved organizations more access. For example, the [Cyber Verification Program](https://support.claude.com/en/articles/14604842) lets vetted security teams work with reduced cyber safeguards. An end customer can use a program through your platform if their own organization is approved. You create an enrollment link for their user profile and give it to them. They then link the user profile to their own Anthropic organization in the Verification Portal, where organizations apply to programs. On some cloud platforms, you also have to [link your cloud accounts](#link-an-aws-account-or-google-cloud-project).
 
 [User profiles](manage-claude-user-profiles.md) let Anthropic tell each end customer’s traffic apart from your own and from your other end customers’ traffic. A restriction or a ban can then apply to one user profile. You send a user profile’s ID on every request you make for its end customer. The user profile must exist before you can create a link for it. To create one, see [Create user profiles and attribute requests](manage-claude-user-profiles-attribute-requests.md).
 
@@ -96297,7 +96297,7 @@ A feature-rich way to put Claude in every employee's hands, billed through AWS.
 
 ## Google Cloud | Claude by Anthropic
 
-Source: https://www.claude.com/partners/google-cloud-vertex-ai
+Source: https://www.claude.com/partners/google-cloud
 Path: 04-API-Reference/Other/partners-google-cloud.md
 
 # Claude on Google Cloud
@@ -96619,7 +96619,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2349
+Show all 2362
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -96743,7 +96743,7 @@ Add ElevenLabs in Claude (opens in new tab)
 
 ## Plugins with skills
 
-Show all 866
+Show all 876
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -96855,143 +96855,143 @@ Add Slack in Claude (opens in new tab)
 
 ## New plugins
 
-Show all 335
+Show all 333
 
-### [MRPeasy](https://www.claude.com/marketplace/plugins/mrpeasy)
-
-Anthropic verified
-
-New
-
-Read-only access to your MRPeasy manufacturing ERP account through MRPeasy's MCP server: customer orders, inventory and low stock, purchase orders, manufacturing orders, BOMs and routings, shipments, invoices and reports. Sign in with your MRPeasy account; you see only what your MRPeasy user rights allow.
-
-
-Add MRPeasy in Claude (opens in new tab)
-
-### [Modify Your Claude Code Desktop by MakeBox](https://www.claude.com/marketplace/plugins/modify-your-claude-code-desktop-by-makebox)
+### [myiDecide Builder](https://www.claude.com/marketplace/plugins/myidecide-builder)
 
 Anthropic verified
 
 New
 
-Customize how Claude Code looks in the Claude desktop app: 39 themes with moving backgrounds, or your own design with your colors, logo, sound, buttons and links. This plugin is a mod: it loads its own code inside Claude Code.
+Build and edit interactive myiDecide presentations directly in the myiDecide Builder — script, bespoke slide design, stock video, narration, menu wiring.
 
 
-Add Modify Your Claude Code Desktop by MakeBox in Claude (opens in new tab)
+Add myiDecide Builder in Claude (opens in new tab)
 
-### [SVG Logo & Icon Maker](https://www.claude.com/marketplace/plugins/svg-logo-icon-maker)
-
-Anthropic verified
-
-New
-
-Get a logo, icon, badge or label as a PNG, PDF or EPS file. Claude draws it as SVG, or takes an SVG you already have, exports it at the size you need and gives you the SVG code to change later.
-
-
-Add SVG Logo & Icon Maker in Claude (opens in new tab)
-
-### [LaTeX to PDF](https://www.claude.com/marketplace/plugins/latex-to-pdf)
+### [Session Notes](https://www.claude.com/marketplace/plugins/session-notes)
 
 Anthropic verified
 
 New
 
-Get a resume, CV, cover letter, paper or set of slides as a PDF. Claude writes the LaTeX, or takes your .tex file or zipped project from a link, compiles it, checks the first page and the warnings, and gives you the PDF.
+A private notepad for each Claude Code session (/notes), saved as a plain file on your computer and never sent to Claude
 
 
-Add LaTeX to PDF in Claude (opens in new tab)
+Add Session Notes in Claude (opens in new tab)
 
-### [PCB Checker for KiCad](https://www.claude.com/marketplace/plugins/pcb-checker-for-kicad)
-
-Anthropic verified
-
-New
-
-Check a KiCad PCB or schematic before you order the circuit board. Claude runs KiCad's own rule checks, tells you what to fix and where, and exports Gerber and drill files, a schematic PDF, a picture of the board or a parts list.
-
-
-Add PCB Checker for KiCad in Claude (opens in new tab)
-
-### [MSApps Mac Agent Hygiene](https://www.claude.com/marketplace/plugins/msapps-mac-agent-hygiene)
+### [Diversion](https://www.claude.com/marketplace/plugins/diversion)
 
 Anthropic verified
 
 New
 
-Keeps a Mac that runs Claude Code agents from filling its disk: a daily LaunchAgent plus an MCP server that clears regenerable caches (Xcode DerivedData, leftover plugin clones, browser-profile caches) and reaps stale git worktrees that are clean and already pushed. Plan first, apply on confirm.
+Link Claude Code conversations to commits in Diversion and synced Git repos to ask why a change was made. Session recording is off by default. Run /plugin configure diversion@diversion, turn on "Record sessions" and restart Claude Code. Requires dv.
 
 
-Add MSApps Mac Agent Hygiene in Claude (opens in new tab)
+Add Diversion in Claude (opens in new tab)
 
-### [Research Report Writer](https://www.claude.com/marketplace/plugins/research-report-writer)
-
-Anthropic verified
-
-New
-
-Ask a question and get a short report with the source beside each figure. Claude takes your links or finds sources, reads the text of the most important PDFs and web pages, shows where they disagree and lists what it could not read.
-
-
-Add Research Report Writer in Claude (opens in new tab)
-
-### [Bluesky Posts Skills by Automations.app](https://www.claude.com/marketplace/plugins/bluesky-posts-skills-by-automations-app)
+### [Clarity Insights Skills - Automations.app](https://www.claude.com/marketplace/plugins/clarity-insights-skills-automations-app)
 
 Anthropic verified
 
 New
 
-Independent writing skills developed by Automations.app for use with Bluesky. Not affiliated with, sponsored by, or endorsed by Bluesky. Fifteen instruction-only workflows for drafting, accessibility, threads, editorial planning, public evidence and review; no live integration or posting.
+17 advanced Microsoft Clarity (MSFT) Insights Agent Skills for behavioral metric contracts, heatmap confidence, click and scroll diagnosis, conversion maps, content and user intent, performance and script errors, funnel evidence, cohort mix, export limits, and consent-aware CRO decisions.
 
 
-Add Bluesky Posts Skills by Automations.app in Claude (opens in new tab)
+Add Clarity Insights Skills - Automations.app in Claude (opens in new tab)
 
-### [Discord Messages Skills by Automations.app](https://www.claude.com/marketplace/plugins/discord-messages-skills-by-automations-app)
-
-Anthropic verified
-
-New
-
-Independent writing skills developed by Automations.app for use with Discord. Not affiliated with, sponsored by, or endorsed by Discord. Draft channel messages, announcements, replies, forum posts, event reminders and community notices. 15 instruction-only skills; no account connection or sending.
-
-
-Add Discord Messages Skills by Automations.app in Claude (opens in new tab)
-
-### [Tumblr Posts Skills - Automations.app](https://www.claude.com/marketplace/plugins/tumblr-posts-skills-automations-app)
+### [Store Manager for Horoshop by MakeBox](https://www.claude.com/marketplace/plugins/store-manager-for-horoshop-by-makebox)
 
 Anthropic verified
 
 New
 
-14 practical Agent Skills for writing, formatting, tagging, planning and reviewing Tumblr posts, media, reblogs, community discussions and queue-ready editorial calendars.
+Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog audit, and product descriptions with SEO in Ukrainian and Russian. You approve every change.
 
 
-Add Tumblr Posts Skills - Automations.app in Claude (opens in new tab)
+Add Store Manager for Horoshop by MakeBox in Claude (opens in new tab)
 
-### [Meta Ads by OG: Facebook & Instagram Ads](https://www.claude.com/marketplace/plugins/meta-ads-by-og-facebook-instagram-ads)
-
-Anthropic verified
-
-New
-
-Connect your Meta ad account and run Facebook Ads and Instagram ads from Claude: create campaigns, ad sets and ads, manage budgets, audiences and creatives, get live performance reports by age, country and placement, see where ads cost more or were rejected, and check your Meta Pixel. New campaigns start paused, and account changes show a preview first.
-
-
-Add Meta Ads by OG: Facebook & Instagram Ads in Claude (opens in new tab)
-
-### [OG for Google Ads: Manage, Audit & Report](https://www.claude.com/marketplace/plugins/og-for-google-ads-manage-audit-report)
+### [AI Visibility - Automations.app](https://www.claude.com/marketplace/plugins/ai-visibility-automations-app)
 
 Anthropic verified
 
 New
 
-Manage your live Google Ads account in plain words. Audit the account, see which search terms waste budget, add negative keywords, create campaigns and ads, change budgets and bids, research keywords and check conversion tracking. New campaigns start paused, and account changes show a preview first.
+14 evidence-based skills for sampled AI answer visibility, prompt panels, brand mentions, citations, recommendations, competitive gaps, factual accuracy, variation and reporting across AI assistants. Instruction-only; no built-in network client, telemetry, or live integration.
 
 
-Add OG for Google Ads: Manage, Audit & Report in Claude (opens in new tab)
+Add AI Visibility - Automations.app in Claude (opens in new tab)
+
+### [Omitly](https://www.claude.com/marketplace/plugins/omitly)
+
+Anthropic verified
+
+New
+
+Free on-device PDF tools for Claude: find sensitive content in a PDF, check whether a redacted PDF still exposes sensitive text, and merge, split, extract and edit pages. Your PDFs never leave your machine.
+
+
+Add Omitly in Claude (opens in new tab)
+
+### [Redocly](https://www.claude.com/marketplace/plugins/redocly)
+
+Anthropic verified
+
+New
+
+Write, lint and document APIs with Redocly. Skills for Redocly CLI, lint rules and Redocly docs projects, plus live search across the Redocly documentation through the Redocly MCP server.
+
+
+Add Redocly in Claude (opens in new tab)
+
+### [Backdrop](https://www.claude.com/marketplace/plugins/backdrop)
+
+Anthropic verified
+
+New
+
+An open gallery of animated backgrounds for Claude Desktop. Pick one, paste its command, and it moves behind your chat in the Code tab. Or make your own for free and share it.
+
+
+Add Backdrop in Claude (opens in new tab)
+
+### [Analytics Agent](https://www.claude.com/marketplace/plugins/analytics-agent)
+
+Anthropic verified
+
+New
+
+Ask a question about your data in plain English. Get the number, how it's calculated, and what it's based on. It looks for the rule your team already uses: in your dashboards, models and SQL files, and in past queries if you agree. Works with Snowflake, Databricks and other warehouses and databases your AI tool can query, and with CSV and SQLite files. It only sends SELECT statements.
+
+
+Add Analytics Agent in Claude (opens in new tab)
+
+### [Kane CLI Agent Tests](https://www.claude.com/marketplace/plugins/kane-cli-agent-tests)
+
+Anthropic verified
+
+New
+
+Testing skills for your coding agent. It reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them.
+
+
+Add Kane CLI Agent Tests in Claude (opens in new tab)
+
+### [Shopify Customer Support by Chatway](https://www.claude.com/marketplace/plugins/shopify-customer-support-by-chatway)
+
+Anthropic verified
+
+New
+
+Manage Shopify customer support, live chat and sales inquiries with AI. Identify sales opportunities and questions about Shop Pay, discounts and product variants. Draft personalized replies to order, shipping, tracking and refund requests. Prioritize tickets and uncover recurring complaints across website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email. Works with Chatway conversations without direct access to live orders. Learn more at https://chatway.app
+
+
+Add Shopify Customer Support by Chatway in Claude (opens in new tab)
 
 ## All plugins
 
-2349 plugins
+2362 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 

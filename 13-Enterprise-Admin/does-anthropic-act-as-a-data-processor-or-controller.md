@@ -2,7 +2,7 @@
 title: "Does Anthropic Act as a Data Processor or Controller? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-24T06:24:12Z"
+fetched_at: "2026-12-25T06:25:01Z"
 tags: ["enterprise"]
 ---
 

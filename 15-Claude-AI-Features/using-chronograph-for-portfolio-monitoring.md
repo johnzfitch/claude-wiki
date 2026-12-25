@@ -2,7 +2,8 @@
 title: "Chronograph plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12662597-using-chronograph-for-portfolio-monitoring"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:11Z"
+fetched_at: "2026-12-25T06:24:34Z"
+last_modified: "Fri, 25 Dec 2026 06:17:48 GMT"
 tags: ["claude-ai", "plugins"]
 ---
 

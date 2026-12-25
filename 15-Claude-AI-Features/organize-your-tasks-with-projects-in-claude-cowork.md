@@ -2,7 +2,7 @@
 title: "Organize your tasks with projects in Claude Cowork | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14116274-organize-your-tasks-with-projects-in-claude-cowork"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:17Z"
+fetched_at: "2026-12-25T06:24:40Z"
 tags: ["claude-ai"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["claude-ai"]
 
 Projects in Claude Cowork let you group related tasks into dedicated workspaces with their own files, context, instructions, and memory. Projects work the same way in Cowork and in Claude. New projects you create in Cowork are saved to your Claude account, so you can pick them up from your other devices. Claude Desktop also moves projects you created from a folder on your computer into your Claude account, and their folders and files stay on your computer. Learn more about **[local projects moved to your Claude account](#h_6a11f1ee1d)**.
 
-**Note:** This article describes classic projects. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
+**Note:** This article describes classic projects. Learn more about **[the new version of projects](what-are-projects.md#h_e9fb2a161e)**.
 
 ## Availability
 
@@ -119,6 +119,6 @@ After the move, the original local project no longer appears in your projects li
 
 ## Current limitations
 
-- Classic projects aren't available in Claude Code. The **[new version of projects (beta)](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** works in Claude Code where it's turned on.
+- Classic projects aren't available in Claude Code. The **[new version of projects (beta)](what-are-projects.md#h_e9fb2a161e)** works in Claude Code where it's turned on.
 
 - On Team and Enterprise plans without **Chat and Cowork unified**, projects you create from an existing folder on your computer stay on that computer and aren’t saved to your Claude account.

@@ -2,7 +2,7 @@
 title: "Use Google Workspace connectors | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10166901-using-the-google-drive-integration"
 category: "13-Enterprise-Admin"
-fetched_at: "2026-12-24T06:24:09Z"
+fetched_at: "2026-12-25T06:24:25Z"
 tags: ["connectors", "enterprise"]
 ---
 
@@ -15,7 +15,7 @@ Google Workspace connectors (Gmail, Google Calendar, and Google Drive) are avail
 
 Claude can edit Google Docs, Sheets, and Slides live in a pane beside the chat, on Claude on the web and Claude Desktop. You and Claude can edit the same file at the same time. See **[Current limitations](#h_cbd94d5da5)** for what isn't supported.
 
-For Team and Enterprise plans, many new organizations start with these connectors enabled. If they aren't enabled, an Owner or Primary Owner must enable them at the organization level before individual users can authenticate. For setup instructions, read **[Use connectors to extend Claude's capabilities](../14-Connectors/use-connectors-to-extend-claude-s-capabilities.md#h_b6f69dbd72)**.
+For Team and Enterprise plans, many new organizations start with these connectors enabled. If they aren't enabled, an Owner or Primary Owner must enable them at the organization level before individual users can authenticate. For setup instructions, read **[Use connectors to extend Claude's capabilities](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#h_b6f69dbd72)**.
 
 ## What you can do
 
@@ -123,7 +123,7 @@ Google Docs added to projects sync from Google Drive. In large projects, changes
 
 3.  The file opens in a pane next to the conversation, and you can keep working in it while Claude edits.
 
-    1.  The pane works on Claude on the web in Chrome, and on Claude Desktop when the **[built-in browser](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)** is turned on. If the pane isn't available, select “Open in Google” on the file card to open the file in your regular browser.
+    1.  The pane works on Claude on the web in Chrome, and on Claude Desktop when the **[built-in browser](https://support.claude.com/en/articles/16607400)** is turned on. If the pane isn't available, select “Open in Google” on the file card to open the file in your regular browser.
 
 4.  Use the pane header to copy the file's Google link or open it directly in Google.
 

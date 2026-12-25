@@ -2,7 +2,7 @@
 title: "Set up your design system in Claude Design | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design"
 category: "21-Account-Support"
-fetched_at: "2026-12-24T06:24:24Z"
+fetched_at: "2026-12-25T06:24:42Z"
 tags: ["account"]
 ---
 
@@ -59,7 +59,7 @@ If your organization has a retention period that covers artifacts, a design syst
 
 Manage your design systems in **Settings \> Capabilities** by selecting "Manage" next to **Design systems**. If **Design systems** isn't there, go to **Settings \> Design systems**.
 
-Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 While the **Design systems** setting is off, no one can pick a design system for new decks, designs, or chats, and no default applies. Nothing is deleted, and existing design systems still open from their links. If your organization uses the HIPAA-ready configuration, existing design systems don't open until the setting is turned back on. Custom roles control who can create and move design systems. Custom roles don't hide design systems that are shared with everyone in your organization.
 
@@ -85,7 +85,7 @@ To test your design system, start a design with it and check that the result mat
 
 - "Make a one-pager about \[a topic your team commonly presents on\]."
 
-On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+On Team and Enterprise plans, ask an Owner to share it with everyone in your organization and set it as the default. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.
 
 ## Update your design system
 

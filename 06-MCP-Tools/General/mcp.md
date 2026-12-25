@@ -673,7 +673,7 @@ MCP tasks work in the cloud with [claude.ai connectors](#use-mcp-servers-from-cl
 Not every existing chat has tasks. If a tool that works only as a task fails in a chat or Cowork session, try a new one. If it also fails in the new chat or session, run the tool from a terminal session. Only some accounts get MCP tasks in these other places:
 
 - New chats in the unified Claude experience on the Free plan
-- [Recurring work that you schedule](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-cowork) from a chat or from Cowork
+- [Recurring work that you schedule](../../15-Claude-AI-Features/schedule-recurring-tasks-in-cowork.md) from a chat or from Cowork
 
 You can’t turn MCP tasks on for your account in a setting. If a tool that works only as a task fails in one of those places, run it from a terminal session on a paid plan. In cloud sessions, servers from `.mcp.json` or a plugin get no tasks, so a tool that works only as a task returns the server’s error. Add a remote server as a connector instead. Expect calls without tasks in cases such as these, and run a tool that needs tasks from a terminal session:
 
@@ -1957,7 +1957,7 @@ To turn on MCP skills for Team or Enterprise members who sign in with `/login`:
 - **Connectors**: an [Owner](../../13-Enterprise-Admin/server-managed-settings.md#access-control) turns on the **Skills over MCP** setting in [**Organization settings \> Connectors**](https://claude.ai/admin-settings/connectors). Your organization’s [**Plugins and skills** setting](https://claude.ai/admin-settings/skills?tab=policy) must also be on.
 - **Other servers, including plugin servers**: set [`disableDirectMcpSkills`](../../02-Claude-Code-CLI/settings-reference.md#disabledirectmcpskills) to `false` in [managed settings](../../13-Enterprise-Admin/managed-settings.md), in the highest-ranked [admin source](../../13-Enterprise-Admin/managed-settings.md#how-claude-code-combines-managed-sources) you use. For cloud sessions, set it in server-managed settings, after you check [how they affect your device settings](../../13-Enterprise-Admin/server-managed-settings.md#settings-precedence)
 
-If your Enterprise organization uses [custom roles](../../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
+If your Enterprise organization uses [custom roles](https://support.claude.com/en/articles/13930452), also turn on the **Skills over MCP** permission in [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles) for each role whose members need skills from connectors.
 
 Turn skills on only if you trust your members’ servers: skill instructions or code can make Claude take unintended actions, including through [prompt injection](../../13-Enterprise-Admin/security.md#protect-against-prompt-injection).
 

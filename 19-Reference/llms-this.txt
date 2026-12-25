@@ -6,7 +6,7 @@
 
 ## This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new…
 
-Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model*Card*Claude*3*Addendum.pdf
+Source: https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/ModelCard-ClaudeOpus4.pdf
 Path: 19-Reference/this-addendum-to-our-claude-3-model-card-describes-claude-3-5-sonnet-a-new.md
 
 This addendum to our Claude 3 Model Card describes Claude 3.5 Sonnet, a new model which outperforms
@@ -54784,7 +54784,7 @@ problem statement as base64 data URIs.
 
 ## This system card describes Claude Sonnet 5, the latest model in Anthropic’s…
 
-Source: https://www-cdn.anthropic.com/480e0bb54327b9622282e9c39a83a4f490ed377e.pdf
+Source: https://www-cdn.anthropic.com/480e0bb54327b9622282e9c39a83a4f490ed377e/Claude%2BSonnet%2B5%2BSystem%2BCard.pdf
 Path: 19-Reference/this-system-card-describes-claude-sonnet-5-the-latest-model-in-anthropics.md
 
 This system card describes Claude Sonnet 5, the latest model in Anthropic’s Sonnet family.
@@ -59223,7 +59223,7 @@ blocked. Our blocklist contains the following patterns:
 
 ## This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…
 
-Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf
+Source: https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf
 Path: 19-Reference/this-system-card-introduces-claude-3-7-sonnet-a-hybrid-reasoning-model-we.md
 
 This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We focus pri-

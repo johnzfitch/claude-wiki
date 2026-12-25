@@ -2,7 +2,7 @@
 title: "Get started with Claude Duet | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:04Z"
+fetched_at: "2026-12-25T06:24:47Z"
 tags: ["claude-ai", "claude-code", "search"]
 ---
 
@@ -105,7 +105,7 @@ Claude Duet also works with a few partner services:
 
 - **Stripe:** Check your Stripe account for unpaid invoices and draft reminder emails for you to approve. This uses the **[Stripe connector](https://claude.com/marketplace/connectors/stripe)**, which is separate from Link.
 
-- **Link:** Pay for purchases you approve with Link, Stripe's digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](how-to-use-link-by-stripe-with-claude-duet-claude-help-center.md)**.
+- **Link:** Pay for purchases you approve with Link, Stripe's digital wallet. Learn more about **[how to use Link by Stripe with Claude Duet](https://support.claude.com/en/articles/17666484)**.
 
 - **Shop Pay:** Pay for purchases you approve with Shop Pay, Shopify's wallet. Learn more about **[how to use Shop Pay with Claude Duet](https://support.claude.com/en/articles/17666489)**.
 
@@ -193,7 +193,7 @@ Claude Duet can also make mistakes, such as misreading a thread or misjudging wh
 
 - To use less, turn off the morning brief or check-ins, ask Claude Duet to stop a routine you no longer need, or pause all proactive background work in settings. You can turn it back on at any time.
 
-- Learn more about **[usage limits](../22-Safety-Policy/how-do-usage-and-length-limits-work.md#h_673be3815f)**.
+- Learn more about **[usage limits](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work#h_673be3815f)**.
 
 ------------------------------------------------------------------------
 

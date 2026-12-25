@@ -2,7 +2,7 @@
 title: "Claude Haiku 4.5 was removed from the model selector | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector"
 category: "20-Models"
-fetched_at: "2026-12-24T06:24:30Z"
+fetched_at: "2026-12-25T06:24:47Z"
 tags: ["models"]
 ---
 
@@ -41,4 +41,4 @@ You can change the model at any point in a chat. The change applies starting wit
 
 2.  Choose a model, or click “More models” to see additional options.
 
-Learn more about **[changing the model, effort, and thinking settings](../15-Claude-AI-Features/change-the-model-effort-and-thinking-settings-claude-help-center.md)**.
+Learn more about **[changing the model, effort, and thinking settings](https://support.claude.com/en/articles/8664678)**.

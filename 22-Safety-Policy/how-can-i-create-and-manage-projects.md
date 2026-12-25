@@ -2,7 +2,7 @@
 title: "How can I create and manage projects? | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:43Z"
+fetched_at: "2026-12-25T06:24:59Z"
 tags: ["safety"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["safety"]
 
 Projects are available to all users, including those with free Claude accounts. Free users can create a maximum of five projects.
 
-This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)**.
+This article describes classic projects. On Team and Enterprise plans where an owner turned on the new version of projects (beta), you can create either kind. Learn more about **[the new version of projects](../15-Claude-AI-Features/what-are-projects.md#h_e9fb2a161e)**.
 
 ## How to create a project
 

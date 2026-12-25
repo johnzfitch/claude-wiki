@@ -16,7 +16,7 @@ Set up and use the BioRender integration with Claude to search scientific figure
 
 The BioRender integration searches BioRender’s scientific template library, finds your own BioRender files, and drafts new figures from a description. This article explains how to set up and use the BioRender integration with Claude to accelerate scientific content creation.
 
-The BioRender integration relies upon Claude's ability to [use remote connectors(opens in new tab)](use-connectors-to-extend-claude-s-capabilities.md).
+The BioRender integration relies upon Claude's ability to [use remote connectors(opens in new tab)](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities).
 
 ## What this integration provides[](#what-this-integration-provides)
 

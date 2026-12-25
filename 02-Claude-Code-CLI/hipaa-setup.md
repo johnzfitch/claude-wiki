@@ -309,7 +309,7 @@ If cloud sessions need a domain, such as a package registry, have an Owner follo
 
 #### [](#add-permissions-to-custom-roles)Add permissions to custom roles
 
-If your organization uses [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), add the permissions at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles), so that members with those roles can use the features. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Scheduled tasks have their own permission.
+If your organization uses [custom roles](https://support.claude.com/en/articles/13930452), add the permissions at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles), so that members with those roles can use the features. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Scheduled tasks have their own permission.
 
 #### [](#decide-on-scheduled-tasks)Decide on scheduled tasks
 

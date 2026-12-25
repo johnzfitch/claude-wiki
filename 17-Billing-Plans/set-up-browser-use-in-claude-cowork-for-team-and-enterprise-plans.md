@@ -2,7 +2,7 @@
 title: "Set up browser use in Claude Cowork for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16635803-set-up-browser-use-in-claude-cowork-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-24T06:24:31Z"
+fetched_at: "2026-12-25T06:25:06Z"
 tags: ["billing", "enterprise"]
 ---
 
@@ -27,7 +27,7 @@ The new Claude experience, which combines chat and Cowork, is available on Pro, 
 
 - **Claude in Chrome.** Claude works in the user's own Chrome browser through the Claude in Chrome extension, on the page they're already on, with the accounts they're already signed in to. Your users' browsers need the extension deployed or installed. Cowork sessions on web and mobile can also use Claude in Chrome when it's the user's preferred browser.
 
-Both run the same safety layers: per-site permission prompts before Claude acts on a new site, a blocklist for high-risk sites, and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. Both are also designed to hide some sensitive information users enter, such as passwords and credit card information, but detection won't catch everything. Learn more in **[Use the built-in browser in Claude Cowork](../15-Claude-AI-Features/use-the-built-in-browser-in-claude-cowork-claude-help-center.md)** and **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
+Both run the same safety layers: per-site permission prompts before Claude acts on a new site, a blocklist for high-risk sites, and safety checks on every action. Those automated checks can see the latest screenshot, and Anthropic can keep a copy of that screenshot in its record of the check. Both are also designed to hide some sensitive information users enter, such as passwords and credit card information, but detection won't catch everything. Learn more in **[Use the built-in browser in Claude Cowork](https://support.claude.com/en/articles/16607400)** and **[Use Claude in Chrome safely](https://support.claude.com/en/articles/12902428)**.
 
 You can enable one, both, or neither.
 
@@ -107,7 +107,7 @@ To turn CAPTCHA attempts on or off:
 
 When it's off, users can still complete the check themselves or dismiss the request.
 
-On Enterprise plans, members on custom roles also need the **CAPTCHAs and other human checks** capability. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+On Enterprise plans, members on custom roles also need the **CAPTCHAs and other human checks** capability. Learn more in **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
 
 Organizations that have enabled HIPAA can't turn this on. If your organization uses a site allowlist, it can block Claude from trying a check.
 

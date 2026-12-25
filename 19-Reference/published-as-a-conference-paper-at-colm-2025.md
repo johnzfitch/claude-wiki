@@ -2,7 +2,7 @@
 title: "Published as a conference paper at COLM 2025"
 source_url: "https://www-cdn.anthropic.com/c16bed19d9e2653f2086345a88f3844d184e2e82.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:29Z"
+fetched_at: "2026-12-25T06:25:13Z"
 tags: ["news-research"]
 ---
 

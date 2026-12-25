@@ -65472,7 +65472,7 @@ expanding our compute advantage through decisive policy action today.
 
 ## As AI models become more capable, Anthropic believes that they will create…
 
-Source: https://www-cdn.anthropic.com/1adf000c8f675958c2ee23805d91aaade1cd4613/responsible-scaling-policy-1.0.pdf
+Source: https://www-cdn.anthropic.com/1adf000c8f675958c2ee23805d91aaade1cd4613/responsible-scal-ing-policy.pdf
 Path: 19-Reference/as-ai-models-become-more-capable-anthropic-believes-that-they-will-create.md
 
 As AI models become more capable, Anthropic believes that they will create major economic and social
@@ -143724,7 +143724,7 @@ We also monitor harmful Claude traffic, going beyond single prompts and individu
 
 ### Looking forward
 
-Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](https://support.anthropic.com/en/articles/7996906-reporting-blocking-and-removing-content-from-claude) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
+Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](../22-Safety-Policy/reporting-blocking-and-removing-content-from-claude.md) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-our-safety-defenses-with-a-new-bug-bounty-program.md) for testing our defenses.
 
 To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](https://www.anthropic.com/jobs?team=4002065008).
 
@@ -144035,7 +144035,7 @@ Les huit partenariats annoncés aujourd’hui ne sont qu’un commencement pour 
 
 ## Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1…
 
-Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/Many_Shot_Jailbreaking2024_04_02_0936.pdf
+Source: https://www-cdn.anthropic.com/af5633c94ed2beb282f6a53c595eb437e8e7b630/ManyShotJailbreaking202404020936.pdf
 Path: 19-Reference/cem-anil-1-2-3-esin-durmus-1-mrinank-sharma-1-joe-benton-1-sandipan-kundu-1.md
 
 Cem Anil 1 2 3 Esin Durmus 1 Mrinank Sharma 1 Joe Benton 1 Sandipan Kundu 1 Joshua Batson 1
@@ -157450,7 +157450,7 @@ Our blocklist contains the following patterns:
 
 ## ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
 
-Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude-Opus-4.8-System-Card.pdf
+Source: https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf
 Path: 19-Reference/correction-to-opus-4-8s-reported-performance-on-long-form-virology-task-2-in.md
 
 ●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in
@@ -188866,7 +188866,7 @@ ClaudeBot is our training crawler, and we treat rules that name it directly as m
 
 - **If your robots.txt file doesn’t mention ClaudeBot**, we follow the general setting described above.
 
-You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#63000f02160706010c1723020d170b110c130a004d000c0e)** from an email that includes the domain you’re asking about.
+You can learn more about our data handling practices in our **[Privacy and legal](https://support.claude.com/en/collections/4078534-privacy-and-legal)** collection. If you have questions, or believe our crawlers aren’t working as described, reach out to **[\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#2f4c434e5a4b4a4d405b6f4e415b475d405f464c014c4042)** from an email that includes the domain you’re asking about.
 
 You can be notified of substantial changes to this article by clicking here and completing the form:
 
@@ -205817,7 +205817,7 @@ Anthropic’s posture with respect to Fable’s safeguards, as laid out in our l
 - These tests showed that Fable’s safeguards are substantially more effective than those of any previously deployed model.
 - No testers have yet been able to find a *universal jailbreak*—a jailbreak method that can very broadly bypass the model’s safeguards, unblocking a wide range of cyber capabilities.
 - We suspect that perfect jailbreak resistance is not currently possible for any model provider. Every safeguard used in the industry is vulnerable to *non-universal jailbreaks* (which can elicit *some* cyber information in specific circumstances), and it is likely that universal jailbreaks will eventually be found in the future. We stated this clearly when we [released](claude-fable-5-mythos-5.md) Fable 5.
-- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](https://support.claude.com/en/articles/15425996-data-retention-practices-for-mythos-class-models), but that allows us to research and mitigate jailbreaks.
+- Given that perfect jailbreak resistance does not appear to be possible today, Anthropic adopted a *defense in depth* strategy with Fable 5. We aimed to make jailbreaks either narrow (in the case of non-universal jailbreaks) or very expensive to produce (in the case of universal jailbreaks), and to combine this with thorough monitoring to quickly detect and shut down any successful attacks. This is also why Anthropic has required 30-day retention of customer data with Fable—a policy change that carries [real costs for us with customers](../20-Models/data-retention-practices-for-mythos-class-models.md), but that allows us to research and mitigate jailbreaks.
 - We stand by this defense in depth strategy. It reduces the risks posed by Fable, making them comparable to the risks of existing models already deployed across the industry.
 - We have not even received a disclosure of a concerning non-universal potential jailbreak that led to a harmful result. The potential jailbreaks that have been disclosed to us are either entirely benign responses or are minor findings that provide no Mythos-specific uplift.
 
@@ -263395,7 +263395,7 @@ Model family                     Best for                             Context wi
 
 ## MODEL FAMILY
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9.pdf
+Source: https://www-cdn.anthropic.com/b0d46f8c8e2f4cca2833c17cb68435035c0bb5a9/apr-pricing-tokens_2023-05-10-213025_tnty.pdf
 Path: 19-Reference/model-family-5d531fd7.md
 
 MODEL FAMILY     DESCRIPTION                   CONTEXT WINDOW       PRICING                  CAPACITY AVAILABLE
@@ -263422,7 +263422,7 @@ Claude-v1        Optimized for superior        9,000 tokens         Prompt      
 
 ## Model family
 
-Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6.pdf
+Source: https://www-cdn.anthropic.com/1b1ea2c43d8dd058f6a331a8097e05ea40d626c6/model_pricing_nov2023.pdf
 Path: 19-Reference/model-family.md
 
 Model family     Best for                     Context window   Standard Pricing
@@ -364109,7 +364109,7 @@ future-for-ai​
 
 ## ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.
 
-Source: https://www-cdn.anthropic.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf
+Source: https://www-cdn.anthropic.com/0816a4f29610cb87da10f40c6f78b499a7bf722f.pdf
 Path: 19-Reference/updated-all-instances-of-osworld-to-specify-osworld-verified.md
 
 ●​ Updated all instances of “OSWorld” to specify “OSWorld-Verified”.

@@ -595,7 +595,7 @@ The fallback model must have a context window at least as large as the sessionâ€
 
 #### [](#security-research-and-biology-workloads)Security research and biology workloads
 
-Workloads in offensive security or biology, including penetration testing, Capture the Flag (CTF) exercises, and biology-adjacent codebases, trigger fallback frequently, often on the first request. If flagged requests block legitimate work, see the [Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program) and the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md), or ask your Anthropic account team.
+Workloads in offensive security or biology, including penetration testing, Capture the Flag (CTF) exercises, and biology-adjacent codebases, trigger fallback frequently, often on the first request. If flagged requests block legitimate work, see the [Cyber Verification Program](../21-Account-Support/cyber-verification-program.md) and the [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md), or ask your Anthropic account team.
 
 ## [](#effort-and-thinking)Effort and thinking
 

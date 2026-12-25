@@ -2,7 +2,7 @@
 title: "Set up computer use for Team and Enterprise plans | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-24T06:24:36Z"
+fetched_at: "2026-12-25T06:24:52Z"
 tags: ["billing", "claude-code", "enterprise"]
 ---
 
@@ -49,7 +49,7 @@ Computer use in Claude Duet for Mac also isn't available to organizations that h
 
 ## Before you turn on computer use
 
-Review **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)** and keep the following in mind:
+Review **[Use Claude Cowork safely](../15-Claude-AI-Features/use-claude-cowork-safely.md)** and keep the following in mind:
 
 - Computer use has no sandbox between Claude and a user's applications. Content on the screen, such as web pages or emails, could cause Claude to take unintended actions.
 
@@ -85,7 +85,7 @@ To keep computer use off on chosen computers, see **Manage computer use with dev
 
 ## Limit computer use to certain users (Enterprise plans)
 
-Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**.
+Computer use is a capability in custom roles, like other features. Team plans have no custom roles, so the setting covers every user. Learn more in **[Manage custom roles on Enterprise plans](manage-custom-roles-on-enterprise-plans.md)**.
 
 ### Users with a built-in role
 

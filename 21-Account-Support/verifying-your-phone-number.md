@@ -2,11 +2,13 @@
 title: "Verify your phone number | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8287232-verifying-your-phone-number"
 category: "21-Account-Support"
-fetched_at: "2026-12-24T06:24:40Z"
+fetched_at: "2026-12-25T06:25:14Z"
 tags: ["account"]
 ---
 
 # Verify your phone number
+
+November 24, 2026
 
 
 When you first create a Claude account, you’ll be asked to enter your phone number from a **[supported location](../15-Claude-AI-Features/where-can-i-access-claude.md)** to receive a verification code via text message. Once you receive the text message with the code, type it into the box and click "Verify code." This will complete the verification and account creation process and allow you to start chatting with Claude.

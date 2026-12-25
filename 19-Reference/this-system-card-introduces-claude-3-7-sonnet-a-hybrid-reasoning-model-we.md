@@ -1,8 +1,8 @@
 ---
 title: "This system card introduces Claude 3.7 Sonnet, a hybrid reasoning model. We…"
-source_url: "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e/claude-3-7-sonnet-system-card.pdf"
+source_url: "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:53Z"
+fetched_at: "2026-12-25T06:25:24Z"
 tags: ["news-research"]
 ---
 

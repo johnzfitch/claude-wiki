@@ -2,7 +2,8 @@
 title: "Plugins | Claude Marketplace | Claude by Anthropic"
 source_url: "https://www.claude.com/partners/mcp"
 category: "04-API-Reference/Other"
-fetched_at: "2026-12-24T06:25:12Z"
+fetched_at: "2026-12-25T06:25:45Z"
+last_modified: "Fri, 25 Dec 2026 06:23:03 GMT"
 tags: ["api", "plugins", "skills"]
 ---
 
@@ -177,7 +178,7 @@ SortRecommendedMost popularTrendingNewestA–Z
 
 ## Popular plugins
 
-Show all 2349
+Show all 2362
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 
@@ -301,7 +302,7 @@ Add ElevenLabs in Claude (opens in new tab)
 
 ## Plugins with skills
 
-Show all 866
+Show all 876
 
 ### [Superpowers](https://www.claude.com/marketplace/plugins/superpowers)
 
@@ -413,143 +414,143 @@ Add Slack in Claude (opens in new tab)
 
 ## New plugins
 
-Show all 335
+Show all 333
 
-### [MRPeasy](https://www.claude.com/marketplace/plugins/mrpeasy)
-
-Anthropic verified
-
-New
-
-Read-only access to your MRPeasy manufacturing ERP account through MRPeasy's MCP server: customer orders, inventory and low stock, purchase orders, manufacturing orders, BOMs and routings, shipments, invoices and reports. Sign in with your MRPeasy account; you see only what your MRPeasy user rights allow.
-
-
-Add MRPeasy in Claude (opens in new tab)
-
-### [Modify Your Claude Code Desktop by MakeBox](https://www.claude.com/marketplace/plugins/modify-your-claude-code-desktop-by-makebox)
+### [myiDecide Builder](https://www.claude.com/marketplace/plugins/myidecide-builder)
 
 Anthropic verified
 
 New
 
-Customize how Claude Code looks in the Claude desktop app: 39 themes with moving backgrounds, or your own design with your colors, logo, sound, buttons and links. This plugin is a mod: it loads its own code inside Claude Code.
+Build and edit interactive myiDecide presentations directly in the myiDecide Builder — script, bespoke slide design, stock video, narration, menu wiring.
 
 
-Add Modify Your Claude Code Desktop by MakeBox in Claude (opens in new tab)
+Add myiDecide Builder in Claude (opens in new tab)
 
-### [SVG Logo & Icon Maker](https://www.claude.com/marketplace/plugins/svg-logo-icon-maker)
-
-Anthropic verified
-
-New
-
-Get a logo, icon, badge or label as a PNG, PDF or EPS file. Claude draws it as SVG, or takes an SVG you already have, exports it at the size you need and gives you the SVG code to change later.
-
-
-Add SVG Logo & Icon Maker in Claude (opens in new tab)
-
-### [LaTeX to PDF](https://www.claude.com/marketplace/plugins/latex-to-pdf)
+### [Session Notes](https://www.claude.com/marketplace/plugins/session-notes)
 
 Anthropic verified
 
 New
 
-Get a resume, CV, cover letter, paper or set of slides as a PDF. Claude writes the LaTeX, or takes your .tex file or zipped project from a link, compiles it, checks the first page and the warnings, and gives you the PDF.
+A private notepad for each Claude Code session (/notes), saved as a plain file on your computer and never sent to Claude
 
 
-Add LaTeX to PDF in Claude (opens in new tab)
+Add Session Notes in Claude (opens in new tab)
 
-### [PCB Checker for KiCad](https://www.claude.com/marketplace/plugins/pcb-checker-for-kicad)
-
-Anthropic verified
-
-New
-
-Check a KiCad PCB or schematic before you order the circuit board. Claude runs KiCad's own rule checks, tells you what to fix and where, and exports Gerber and drill files, a schematic PDF, a picture of the board or a parts list.
-
-
-Add PCB Checker for KiCad in Claude (opens in new tab)
-
-### [MSApps Mac Agent Hygiene](https://www.claude.com/marketplace/plugins/msapps-mac-agent-hygiene)
+### [Diversion](https://www.claude.com/marketplace/plugins/diversion)
 
 Anthropic verified
 
 New
 
-Keeps a Mac that runs Claude Code agents from filling its disk: a daily LaunchAgent plus an MCP server that clears regenerable caches (Xcode DerivedData, leftover plugin clones, browser-profile caches) and reaps stale git worktrees that are clean and already pushed. Plan first, apply on confirm.
+Link Claude Code conversations to commits in Diversion and synced Git repos to ask why a change was made. Session recording is off by default. Run /plugin configure diversion@diversion, turn on "Record sessions" and restart Claude Code. Requires dv.
 
 
-Add MSApps Mac Agent Hygiene in Claude (opens in new tab)
+Add Diversion in Claude (opens in new tab)
 
-### [Research Report Writer](https://www.claude.com/marketplace/plugins/research-report-writer)
-
-Anthropic verified
-
-New
-
-Ask a question and get a short report with the source beside each figure. Claude takes your links or finds sources, reads the text of the most important PDFs and web pages, shows where they disagree and lists what it could not read.
-
-
-Add Research Report Writer in Claude (opens in new tab)
-
-### [Bluesky Posts Skills by Automations.app](https://www.claude.com/marketplace/plugins/bluesky-posts-skills-by-automations-app)
+### [Clarity Insights Skills - Automations.app](https://www.claude.com/marketplace/plugins/clarity-insights-skills-automations-app)
 
 Anthropic verified
 
 New
 
-Independent writing skills developed by Automations.app for use with Bluesky. Not affiliated with, sponsored by, or endorsed by Bluesky. Fifteen instruction-only workflows for drafting, accessibility, threads, editorial planning, public evidence and review; no live integration or posting.
+17 advanced Microsoft Clarity (MSFT) Insights Agent Skills for behavioral metric contracts, heatmap confidence, click and scroll diagnosis, conversion maps, content and user intent, performance and script errors, funnel evidence, cohort mix, export limits, and consent-aware CRO decisions.
 
 
-Add Bluesky Posts Skills by Automations.app in Claude (opens in new tab)
+Add Clarity Insights Skills - Automations.app in Claude (opens in new tab)
 
-### [Discord Messages Skills by Automations.app](https://www.claude.com/marketplace/plugins/discord-messages-skills-by-automations-app)
-
-Anthropic verified
-
-New
-
-Independent writing skills developed by Automations.app for use with Discord. Not affiliated with, sponsored by, or endorsed by Discord. Draft channel messages, announcements, replies, forum posts, event reminders and community notices. 15 instruction-only skills; no account connection or sending.
-
-
-Add Discord Messages Skills by Automations.app in Claude (opens in new tab)
-
-### [Tumblr Posts Skills - Automations.app](https://www.claude.com/marketplace/plugins/tumblr-posts-skills-automations-app)
+### [Store Manager for Horoshop by MakeBox](https://www.claude.com/marketplace/plugins/store-manager-for-horoshop-by-makebox)
 
 Anthropic verified
 
 New
 
-14 practical Agent Skills for writing, formatting, tagging, planning and reviewing Tumblr posts, media, reblogs, community discussions and queue-ready editorial calendars.
+Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog audit, and product descriptions with SEO in Ukrainian and Russian. You approve every change.
 
 
-Add Tumblr Posts Skills - Automations.app in Claude (opens in new tab)
+Add Store Manager for Horoshop by MakeBox in Claude (opens in new tab)
 
-### [Meta Ads by OG: Facebook & Instagram Ads](https://www.claude.com/marketplace/plugins/meta-ads-by-og-facebook-instagram-ads)
-
-Anthropic verified
-
-New
-
-Connect your Meta ad account and run Facebook Ads and Instagram ads from Claude: create campaigns, ad sets and ads, manage budgets, audiences and creatives, get live performance reports by age, country and placement, see where ads cost more or were rejected, and check your Meta Pixel. New campaigns start paused, and account changes show a preview first.
-
-
-Add Meta Ads by OG: Facebook & Instagram Ads in Claude (opens in new tab)
-
-### [OG for Google Ads: Manage, Audit & Report](https://www.claude.com/marketplace/plugins/og-for-google-ads-manage-audit-report)
+### [AI Visibility - Automations.app](https://www.claude.com/marketplace/plugins/ai-visibility-automations-app)
 
 Anthropic verified
 
 New
 
-Manage your live Google Ads account in plain words. Audit the account, see which search terms waste budget, add negative keywords, create campaigns and ads, change budgets and bids, research keywords and check conversion tracking. New campaigns start paused, and account changes show a preview first.
+14 evidence-based skills for sampled AI answer visibility, prompt panels, brand mentions, citations, recommendations, competitive gaps, factual accuracy, variation and reporting across AI assistants. Instruction-only; no built-in network client, telemetry, or live integration.
 
 
-Add OG for Google Ads: Manage, Audit & Report in Claude (opens in new tab)
+Add AI Visibility - Automations.app in Claude (opens in new tab)
+
+### [Omitly](https://www.claude.com/marketplace/plugins/omitly)
+
+Anthropic verified
+
+New
+
+Free on-device PDF tools for Claude: find sensitive content in a PDF, check whether a redacted PDF still exposes sensitive text, and merge, split, extract and edit pages. Your PDFs never leave your machine.
+
+
+Add Omitly in Claude (opens in new tab)
+
+### [Redocly](https://www.claude.com/marketplace/plugins/redocly)
+
+Anthropic verified
+
+New
+
+Write, lint and document APIs with Redocly. Skills for Redocly CLI, lint rules and Redocly docs projects, plus live search across the Redocly documentation through the Redocly MCP server.
+
+
+Add Redocly in Claude (opens in new tab)
+
+### [Backdrop](https://www.claude.com/marketplace/plugins/backdrop)
+
+Anthropic verified
+
+New
+
+An open gallery of animated backgrounds for Claude Desktop. Pick one, paste its command, and it moves behind your chat in the Code tab. Or make your own for free and share it.
+
+
+Add Backdrop in Claude (opens in new tab)
+
+### [Analytics Agent](https://www.claude.com/marketplace/plugins/analytics-agent)
+
+Anthropic verified
+
+New
+
+Ask a question about your data in plain English. Get the number, how it's calculated, and what it's based on. It looks for the rule your team already uses: in your dashboards, models and SQL files, and in past queries if you agree. Works with Snowflake, Databricks and other warehouses and databases your AI tool can query, and with CSV and SQLite files. It only sends SELECT statements.
+
+
+Add Analytics Agent in Claude (opens in new tab)
+
+### [Kane CLI Agent Tests](https://www.claude.com/marketplace/plugins/kane-cli-agent-tests)
+
+Anthropic verified
+
+New
+
+Testing skills for your coding agent. It reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them.
+
+
+Add Kane CLI Agent Tests in Claude (opens in new tab)
+
+### [Shopify Customer Support by Chatway](https://www.claude.com/marketplace/plugins/shopify-customer-support-by-chatway)
+
+Anthropic verified
+
+New
+
+Manage Shopify customer support, live chat and sales inquiries with AI. Identify sales opportunities and questions about Shop Pay, discounts and product variants. Draft personalized replies to order, shipping, tracking and refund requests. Prioritize tickets and uncover recurring complaints across website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email. Works with Chatway conversations without direct access to live orders. Learn more at https://chatway.app
+
+
+Add Shopify Customer Support by Chatway in Claude (opens in new tab)
 
 ## All plugins
 
-2349 plugins
+2362 plugins
 
 ### [Google Drive](https://www.claude.com/marketplace/plugins/google-drive)
 

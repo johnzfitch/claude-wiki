@@ -66,7 +66,7 @@ The following models suit this approach:
 
 - **Claude Opus 5.6** (`claude-opus-5-6`) is built for long-running agentic coding and knowledge work.
 - **Claude Fable 5.2** (`claude-fable-5-2`) is Anthropic’s most capable model open to all customers. It’s built for demanding reasoning and long-horizon agentic work.
-- **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md).
+- **Claude Mythos 5.2** (`claude-mythos-5-2`) has the same capabilities as Claude Fable 5.2. It’s available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 
 All three models have [adaptive thinking](../04-API-Reference/Guides/build-with-claude-thinking.md) always on. For their context windows, output limits, and prices, see the [All models](about-claude-models-overview.md#all-models) table.
 

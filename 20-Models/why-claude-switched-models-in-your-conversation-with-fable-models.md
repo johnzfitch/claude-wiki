@@ -2,7 +2,7 @@
 title: "Why Claude switched models in your conversation with Fable models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/15363606-why-claude-switched-models-in-your-conversation-with-fable-models"
 category: "20-Models"
-fetched_at: "2026-12-24T06:24:25Z"
+fetched_at: "2026-12-25T06:24:43Z"
 tags: ["billing", "models"]
 ---
 
@@ -51,7 +51,7 @@ After the switch, the model picker stays on the fallback model for the rest of t
 
 Opus has its own safety systems. To learn about fallbacks in Claude Opus models, see **[Why Claude switched models in your conversation with Opus models](https://support.claude.com/en/articles/16049681)**.
 
-If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md)**.
+If your request is also blocked on the less capable model, you can edit your message and retry. For cybersecurity specifically, if your use case has a legitimate defensive purpose and is being affected by these safeguards, you can apply for the Cyber Verification Program (CVP) for Opus. Learn more about the **[Cyber Verification Program](https://support.claude.com/en/articles/14604842)**.
 
 ## Manage automatic model switching
 

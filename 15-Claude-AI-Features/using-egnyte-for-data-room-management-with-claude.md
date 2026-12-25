@@ -2,7 +2,8 @@
 title: "Egnyte plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12651659-using-egnyte-for-data-room-management-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:10Z"
+fetched_at: "2026-12-25T06:24:34Z"
+last_modified: "Fri, 25 Dec 2026 06:21:00 GMT"
 tags: ["claude-ai", "plugins"]
 ---
 

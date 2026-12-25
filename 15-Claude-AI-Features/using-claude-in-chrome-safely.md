@@ -2,7 +2,7 @@
 title: "Use Claude in Chrome safely | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:12Z"
+fetched_at: "2026-12-25T06:24:35Z"
 tags: ["claude-ai", "enterprise"]
 ---
 
@@ -15,7 +15,7 @@ Claude in Chrome is available for all paid plans (Pro, Max, Team, Ultra, and Ent
 
 Claude in Chrome allows Claude to interact directly with websites on your behalf, which is guarded by our safety classifiers but still carries inherent risks. Understanding these risks helps you use the extension safely.
 
-**Note:** If you're using Claude in Chrome through Claude Cowork, Cowork's own risks and safeguards also apply. See **[Use Claude Cowork safely](https://support.claude.com/en/articles/13364135-use-claude-cowork-safely)**.
+**Note:** If you're using Claude in Chrome through Claude Cowork, Cowork's own risks and safeguards also apply. See **[Use Claude Cowork safely](use-claude-cowork-safely.md)**.
 
 ## Understanding the risks
 
@@ -95,7 +95,7 @@ For your safety, Claude cannot access sensitive, high-risk sites such as:
 
 Don't rely on Claude to ask before it opens other sensitive sites. To review every action, switch to "Manually approve."
 
-It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#98edebfdeaebf9fefdece1d8f9f6ecf0eaf7e8f1fbb6fbf7f5).
+It’s unlikely that we’ve captured all sites in these categories, so please report any omissions to [\[email protected\]](https://support.claude.com/cdn-cgi/l/email-protection#5e2b2d3b2c2d3f383b2a271e3f302a362c312e373d703d3133).
 
 ------------------------------------------------------------------------
 
@@ -125,7 +125,7 @@ When you open the Claude side panel, Claude takes screenshots of your active bro
 
 - Gathering or scraping facial images
 
-**Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](get-started-with-1password-for-claude-claude-help-center.md)**.
+**Note:** With 1Password for Claude, Claude can complete tasks that require signing in without handling the credential itself. 1Password fills the login directly, and your passwords and one-time codes never enter Claude's context. See **[Get started with 1Password for Claude](https://support.claude.com/en/articles/15936181)**.
 
 ### When a site has a CAPTCHA
 

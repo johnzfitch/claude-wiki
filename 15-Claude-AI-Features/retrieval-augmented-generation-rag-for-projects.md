@@ -2,7 +2,7 @@
 title: "Retrieval augmented generation (RAG) for projects | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:06Z"
+fetched_at: "2026-12-25T06:24:33Z"
 tags: ["claude-ai", "rag"]
 ---
 

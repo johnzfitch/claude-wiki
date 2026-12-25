@@ -2,7 +2,7 @@
 title: "Model router in unified Claude (beta) | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18415222-model-router-in-unified-claude-beta"
 category: "20-Models"
-fetched_at: "2026-12-24T06:24:35Z"
+fetched_at: "2026-12-25T06:25:10Z"
 tags: ["billing", "models"]
 ---
 
@@ -49,7 +49,7 @@ The model router always uses the latest models. When a new Opus, Sonnet, or Haik
 
 4.  Save your changes.
 
-To start with fewer members, turn it on for a **[custom role](https://support.claude.com/en/articles/13930452-manage-custom-roles-on-enterprise-plans)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
+To start with fewer members, turn it on for a **[custom role](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans.md)**. If you don't have a custom role yet, create one and add members to it first. To test the model router as an admin before rolling it out to members, choose "Default for specific roles" and select Owners, Admins, or both.
 
 Auto now appears in the model picker for those members and becomes their default. Members can still choose any other model they have access to.
 

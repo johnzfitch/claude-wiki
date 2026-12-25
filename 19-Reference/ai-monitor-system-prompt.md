@@ -2,7 +2,7 @@
 title: "AI Monitor System Prompt"
 source_url: "https://www-cdn.anthropic.com/f4a31075d4763a01db68760733bb7b059e528781.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:56Z"
+fetched_at: "2026-12-25T06:25:17Z"
 tags: ["agents", "news-research", "prompting"]
 ---
 

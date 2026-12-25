@@ -2,7 +2,7 @@
 title: "Create and edit files with Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:10Z"
+fetched_at: "2026-12-25T06:24:35Z"
 tags: ["claude-ai", "enterprise", "security"]
 ---
 
@@ -104,7 +104,7 @@ This approach gives you defense in depth—even if there were vulnerabilities in
 
 **Note:** If MCP (Model Context Protocol) integrations are enabled, network communication remains possible through those connections regardless of the network egress setting. This includes file transfers with connectors. Organizations should evaluate MCP configurations separately.
 
-If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](https://support.claude.com/en/articles/16994751)** separately.
+If artifacts are enabled, Claude can read the artifacts a user can open and save to many of them, including shared and public ones, regardless of the network egress setting. Claude could be tricked into saving data to an artifact that other people can open. Organizations should evaluate their **[artifact sharing settings](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)** separately.
 
 ------------------------------------------------------------------------
 

@@ -2,7 +2,7 @@
 title: "Research Plan: NLL Resummation of the Sudakov"
 source_url: "https://www-cdn.anthropic.com/2595299ccf7f8b9a9c74823c24faaa5d9b216804.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:18Z"
+fetched_at: "2026-12-25T06:25:04Z"
 tags: ["news-research", "search"]
 ---
 

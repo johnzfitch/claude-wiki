@@ -2,7 +2,7 @@
 title: "Why Claude switched models in your conversation with Sonnet models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-models"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:33Z"
+fetched_at: "2026-12-25T06:25:07Z"
 tags: ["billing", "claude-ai"]
 ---
 

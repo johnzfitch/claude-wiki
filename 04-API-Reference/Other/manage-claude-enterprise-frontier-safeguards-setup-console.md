@@ -177,7 +177,7 @@ Some cases need another step:
 - If the portal’s **Enterprise Frontier Safeguards** card shows **Apply**, go to [Apply for Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-apply.md).
 - If the card shows **View**, your company already applied, so see [Wait for the decision](manage-claude-enterprise-frontier-safeguards-apply.md#wait-for-the-decision) on that page.
 - If a linked organization doesn’t process PHI but has no access to EFS, click **Change** at the end of the portal’s **Enterprise Frontier Safeguards** page and answer the PHI question. If you don’t see **Change** or the question, ask your account team. If you have a BAA and Legacy ZDR, read [If your company has or needs a BAA](#baa) first.
-- Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) access or any form of [zero data retention](manage-claude-api-and-data-retention.md).
+- Support handles some switches from **Internal use** to **Customer use**. Examples include organizations whose company accepted the terms and organizations with [Cyber Verification Program](https://support.claude.com/en/articles/14604842) access or any form of [zero data retention](manage-claude-api-and-data-retention.md).
 - If you can’t sign in to the portal or none of these cases explains why you have no access, ask your Anthropic account team or [contact support](../../15-Claude-AI-Features/how-to-get-support.md).
 
 ## 2. Add cloud resources

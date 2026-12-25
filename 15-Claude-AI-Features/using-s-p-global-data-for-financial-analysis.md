@@ -2,7 +2,7 @@
 title: "S&P - Deterministic Retrieval plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12220135-using-s-p-global-data-for-financial-analysis"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:16Z"
+fetched_at: "2026-12-25T06:24:32Z"
 tags: ["claude-ai", "plugins"]
 ---
 

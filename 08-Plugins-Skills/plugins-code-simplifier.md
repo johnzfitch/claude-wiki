@@ -2,7 +2,8 @@
 title: "Code Simplifier | Claude by Anthropic"
 source_url: "https://www.claude.com/plugins/code-simplifier"
 category: "08-Plugins-Skills"
-fetched_at: "2026-12-24T06:23:44Z"
+fetched_at: "2026-12-25T06:24:19Z"
+last_modified: "Fri, 25 Dec 2026 06:21:16 GMT"
 tags: ["plugins"]
 ---
 

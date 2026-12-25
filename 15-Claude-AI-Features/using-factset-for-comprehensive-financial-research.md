@@ -2,7 +2,8 @@
 title: "FactSet AI-Ready Data plugin | Claude by Anthropic"
 source_url: "https://support.claude.com/en/articles/12220212-using-factset-for-comprehensive-financial-research"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:08Z"
+fetched_at: "2026-12-25T06:24:31Z"
+last_modified: "Fri, 25 Dec 2026 06:18:43 GMT"
 tags: ["claude-ai", "plugins"]
 ---
 

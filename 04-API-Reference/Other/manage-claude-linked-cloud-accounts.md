@@ -10,7 +10,7 @@ tags: ["api"]
 
 Link an AWS account, Google Cloud project, or Azure subscription to your Anthropic organization, so that the programs you’re approved for can apply where you use Claude.
 
-Your security team might be approved for the [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md), one of the programs that give approved organizations more access. If the team calls Claude from an AWS account, Anthropic can’t tell that the account is yours. A linked cloud account is an AWS account, Google Cloud project, or Azure subscription that you’ve proved you administer, so that your organization’s programs can apply there.
+Your security team might be approved for the [Cyber Verification Program](https://support.claude.com/en/articles/14604842), one of the programs that give approved organizations more access. If the team calls Claude from an AWS account, Anthropic can’t tell that the account is yours. A linked cloud account is an AWS account, Google Cloud project, or Azure subscription that you’ve proved you administer, so that your organization’s programs can apply there.
 
 ## When to use linked cloud accounts
 
@@ -39,7 +39,7 @@ End with an account that shows as Linked in the Verification Portal
 
 The Cyber Verification Program has access levels that you turn on for each linked AWS account or Google Cloud project. Once your organization is approved, turn them on under **Access on linked accounts** on the program’s page in the portal. The portal can ask for billing details first, and a change can take some time to reach the account.
 
-For what each platform needs, see [What to do after you’re approved](https://support.claude.com/en/articles/14604842-cyber-verification-program#h_f043681e51) in the Claude Help Center. With EFS, read [Use the Cyber Verification Program with Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md) first, because some platforms need different steps.
+For what each platform needs, see [What to do after you’re approved](../../21-Account-Support/cyber-verification-program.md#h_f043681e51) in the Claude Help Center. With EFS, read [Use the Cyber Verification Program with Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-cyber-verification-program.md) first, because some platforms need different steps.
 
 ## Refresh a linked account
 
@@ -55,7 +55,7 @@ Before you link a cloud account, plan for the following:
 
 - **Data retention:** Contact your Anthropic account team first if the account already has ZDR or a data retention exemption, or if you offer end customers ZDR. Setup starts with a step to [check for reasons to wait](manage-claude-linked-cloud-accounts-setup.md#check-first).
 - **Unlinking:** Only Anthropic can unlink an account or move it to another organization, as [Remove access or unlink the account](manage-claude-linked-cloud-accounts-setup.md#remove-access) explains.
-- **Program availability:** A link can’t make a program work on a platform that doesn’t offer it. The Claude Help Center lists the [platforms that offer the Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program#h_fd157f3bb1).
+- **Program availability:** A link can’t make a program work on a platform that doesn’t offer it. The Claude Help Center lists the [platforms that offer the Cyber Verification Program](../../21-Account-Support/cyber-verification-program.md#h_fd157f3bb1).
 - **Access to your cloud:** When you [grant verification access](manage-claude-linked-cloud-accounts-setup.md#grant-verification-access), Anthropic gets read access that differs by cloud. You can remove it later.
 - **Limits:** An account can be linked to one organization at a time. You can link 10 accounts on each cloud by default, and organizations that are linked together in the portal share that limit. After that, the portal says [“Account limit reached”](manage-claude-linked-cloud-accounts-troubleshooting.md#account-limit-reached).
 

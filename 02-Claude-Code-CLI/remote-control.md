@@ -2,8 +2,8 @@
 title: "Continue local sessions from any device with Remote Control - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/remote-control"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-24T06:23:55Z"
-last_modified: "Thu, 24 Dec 2026 06:09:06 GMT"
+fetched_at: "2026-12-25T06:24:24Z"
+last_modified: "Thu, 24 Dec 2026 20:30:34 GMT"
 tags: ["claude-code", "mobile", "security"]
 ---
 
@@ -83,7 +83,7 @@ Remote Control is a Claude Code feature. For conversations in other Claude produ
 Before using Remote Control, confirm that your environment meets these conditions:
 
 - **Subscription**: available on Pro, Max, Ultra, Team, and Enterprise plans. API keys are not supported. On Team and Enterprise, an Owner must first enable the Remote Control toggle in [Claude Code admin settings](https://claude.ai/admin-settings/claude-code).
-- **Custom roles**: if your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), your roles must give you both the cloud sessions permission and the **Claude Code remote control** permission. If either is missing, `/remote-control` shows [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy). Ask an Owner to check your roles and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+- **Custom roles**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles must give you both the cloud sessions permission and the **Claude Code remote control** permission. If either is missing, `/remote-control` shows [`Remote Control is disabled by your organization's policy`](#remote-control-is-disabled-by-your-organizations-policy). Ask an Owner to check your roles and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **Authentication**: run `claude` and use `/login` to sign in through claude.ai if you haven’t already. Without an eligible login, `claude remote-control` exits with an error, while `claude --remote-control` starts an interactive session with Remote Control off.
 - **API endpoint**: not available in any of these configurations:
   - You use Amazon Bedrock, Google Cloud’s Agent Platform, or Microsoft Foundry.
@@ -290,7 +290,7 @@ Trusted Devices is available on Pro, Max, Ultra, Team, and Enterprise plans and 
 Trusted Devices requires a verified device before you can view or steer Remote Control sessions from claude.ai, the Claude mobile apps, or Claude Desktop. The requirement applies to each member of your organization, or you alone on a Pro, Max, or Ultra plan. When the setting is on, interacting with a Remote Control session requires both of the following:
 
 - **An enrolled device**: each browser, phone, or desktop app a member uses for Remote Control enrolls its own credential.
-- **A recent sign-in**: the member’s sign-in must be no more than 18 hours old, unless claude.ai accepts a [device-bound sign-in](#device-bound-sign-ins). Instead of signing in again each day, members confirm presence with Face ID, Touch ID, Windows Hello, or a passkey. This biometric step-up refreshes the session immediately.
+- **A recent sign-in**: the member’s sign-in must be no more than 18 hours old, unless claude.ai accepts a [device-bound sign-in](#device-bound-sign-ins). To refresh their sign-in, members can sign in again or confirm presence with Face ID, Touch ID, Windows Hello, or a passkey. To confirm in a browser or the desktop app, they need a [passkey on their account](https://claude.ai/settings/account#passkey) that works on that device.
 
 Biometric checks run on the device through the operating system or browser, the same mechanism as passkey sign-in. Anthropic never receives or stores fingerprints, face data, or any other biometric information. Only the device’s public key and basic metadata such as display name, platform, and enrollment time are stored. The setting applies to Remote Control in Claude Code and to Computer access in [Cowork](https://claude.com/docs/cowork/overview). This page covers the Claude Code side. Regular Claude chat, Claude Code in the terminal, and API usage are unaffected.
 
@@ -307,10 +307,11 @@ After you tell members, go to [**Organization settings \> Capabilities \> Remote
 
 If claude.ai accepts a browser’s [device-bound sign-in](#device-bound-sign-ins), the member might not be prompted in that browser.
 
-- **First use on each device**: the member is asked to enroll. If their sign-in is not recent, they sign in first through your normal flow, including SSO if configured, then confirm enrollment.
-- **Day to day**: members with an enrolled device and a recent sign-in see no prompts. When the sign-in ages past 18 hours, the next Remote Control interaction shows a single Face ID, Touch ID, Windows Hello, or passkey prompt.
-- **Unenrolled devices**: Remote Control sessions cannot be viewed or steered until the device is enrolled. Regular Claude chat on that device is unaffected.
+- **First use on each device**: the member might be prompted to sign in again through your normal flow, including SSO if configured. That sign-in enrolls the device.
+- **Day to day**: members with an enrolled device and a recent sign-in see no verification prompts. When the sign-in ages past 18 hours, the next Remote Control interaction shows a single Face ID, Touch ID, Windows Hello, or passkey prompt. In a browser or the desktop app, members without a passkey that works there sign in again instead. On a phone, members without biometrics also sign in again.
 - **No platform authenticator**: in Claude Desktop, members without Face ID, Touch ID, or Windows Hello sign in again when prompted. In a browser, they can sign in again or use a hardware security key they already [added as a passkey](https://claude.ai/settings/account#passkey).
+- **Enrollment without asking**: Claude Desktop and the mobile apps can enroll the device when the member signs in. A browser can enroll when the member opens a Remote Control session within minutes of signing in.
+- **Enrollment email**: when a device enrolls, the member gets an email with the subject `Security alert: new trusted device added to your Claude account`. If the sign-in wasn’t theirs, they should [revoke the device](#revoke-a-lost-or-stolen-device). Some browsers with a [device-bound sign-in](#device-bound-sign-ins) don’t trigger the email.
 - **In the terminal**: the machine running Claude Code receives its own credential automatically when the developer signs in to the CLI.
 
 ### [](#device-bound-sign-ins)Device-bound sign-ins
@@ -498,7 +499,7 @@ A policy blocks Remote Control. Check these causes in order:
 - **The message doesn’t say to contact your organization admin**: with the [HIPAA configuration](hipaa-setup.md) applied, Remote Control is off by default, and an Owner can turn it on once the unified HIPAA configuration is applied. Before v2.1.267, this case showed “Remote Control isn’t available for your organization due to its compliance policy” instead.
   - **To check**: run `/status` and look for `HIPAA` on the `Organization configuration` line
   - **To turn it on**: ask an Owner to follow [Cloud sessions and Remote Control under the HIPAA configuration](hipaa-setup.md#cloud-sessions-and-remote-control-under-the-hipaa-configuration), then restart Claude Code
-- **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
+- **Remote Control works for others in your organization but not for you**: if your Enterprise organization manages your access with [custom roles](https://support.claude.com/en/articles/13930452), your roles can be the cause. Remote Control needs both the cloud sessions permission and the **Claude Code remote control** permission. Ask an Owner to check whether your roles include both and add what’s missing at [**Organization settings \> Roles**](https://claude.ai/admin-settings/roles).
 - **An Owner sees a [Zero Data Retention](zero-data-retention.md) banner in [admin settings](https://claude.ai/admin-settings/claude-code)**: Remote Control isn’t available for your organization, and an Owner can’t turn it on.
 - **Otherwise, an Owner hasn’t enabled it for your organization**: Remote Control is off by default on Team and Enterprise plans. An Owner can enable it at [claude.ai/admin-settings/claude-code](https://claude.ai/admin-settings/claude-code) by turning on the **Remote Control** toggle. This toggle is a server-side organization setting.
 

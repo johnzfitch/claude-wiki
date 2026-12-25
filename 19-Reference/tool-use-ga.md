@@ -2,7 +2,7 @@
 title: "Claude can now use tools | Claude by Anthropic"
 source_url: "https://www.anthropic.com/news/tool-use-ga"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:39Z"
+fetched_at: "2026-12-25T06:25:24Z"
 tags: ["news-research"]
 ---
 

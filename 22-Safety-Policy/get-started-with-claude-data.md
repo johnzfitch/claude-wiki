@@ -2,7 +2,7 @@
 title: "Get started with Claude Data | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/17454700-get-started-with-claude-data"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:23Z"
+fetched_at: "2026-12-25T06:24:48Z"
 tags: ["safety"]
 ---
 
@@ -121,7 +121,7 @@ Some tools mark their own metrics as verified. If a connector returns that mark 
 
 ## Share and send your work
 
-Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Everything you make in Claude Data starts private to you. To share it, open it and click "Share." They can also be shared outside your organization. Learn more about **[sharing artifacts](../15-Claude-AI-Features/share-artifacts-claude-help-center.md)**.
 
 ## Share live results with your organization
 
@@ -145,10 +145,10 @@ To turn on live sharing, open **Sources**, open a connector's menu, select "Your
 
 ## Usage
 
-Claude Data counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753)**.
+Claude Data counts toward your plan’s usage limits, like the rest of your work with Claude. Learn more about **[how usage and length limits work](how-do-usage-and-length-limits-work-claude-help-center.md)**.
 
 ## Turn on Claude Data for your organization
 
 This section is for Owners and Primary Owners on Team and Enterprise plans.
 
-Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing are in **Organization settings \> Artifacts \> Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751)**.
+Owners manage Claude Data in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**, under **Templates**. Certified queries and live sharing are in **Organization settings \> Artifacts \> Data**. On Enterprise plans, owners can limit Claude Data to specific groups with custom roles. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans-claude-help-center.md)**.

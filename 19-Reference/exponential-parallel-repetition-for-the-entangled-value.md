@@ -2,7 +2,7 @@
 title: "Exponential parallel repetition for the entangled value"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/bf2a107323136383e9efc8e6ac6659068e8bc561.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:25:07Z"
+fetched_at: "2026-12-25T06:25:35Z"
 tags: ["news-research"]
 ---
 

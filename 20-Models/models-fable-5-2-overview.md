@@ -61,7 +61,7 @@ Claude Fable 5.2 is built for demanding reasoning and long-horizon agentic work.
 
 ## Claude Fable 5.2 and Claude Mythos 5.2
 
-[Claude Mythos 5.2](models-mythos-5-2-overview.md) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md). It shares Claude Fable 5.2’s specifications and pricing. To request access, apply to the program that covers your use case, or contact your account team.
+[Claude Mythos 5.2](models-mythos-5-2-overview.md) offers the same capabilities only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). It shares Claude Fable 5.2’s specifications and pricing. To request access, apply to the program that covers your use case, or contact your account team.
 
 ## How it compares
 

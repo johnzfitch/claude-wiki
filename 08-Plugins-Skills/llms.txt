@@ -27674,7 +27674,7 @@ Loading reference
 
 ## Plugins overview - Claude Code Docs
 
-Source: https://code.claude.com/docs/en/plugins/overview
+Source: https://code.claude.com/docs/en/plugins
 Path: 08-Plugins-Skills/plugins.md
 
 ## On this page

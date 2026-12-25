@@ -2,7 +2,7 @@
 title: "Crisis Helpline Support in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13171706-crisis-helpline-support-in-claude"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:17Z"
+fetched_at: "2026-12-25T06:24:58Z"
 tags: ["safety"]
 ---
 

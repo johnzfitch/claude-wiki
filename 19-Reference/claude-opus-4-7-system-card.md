@@ -1,8 +1,8 @@
 ---
 title: "​This system card describes Claude Opus 4.7, a large language model from…"
-source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
+source_url: "https://www-cdn.anthropic.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:57Z"
+fetched_at: "2026-12-25T06:25:18Z"
 tags: ["news-research"]
 ---
 

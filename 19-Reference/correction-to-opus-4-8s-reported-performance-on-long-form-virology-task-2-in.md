@@ -1,8 +1,8 @@
 ---
 title: "●​ Correction to Opus 4.8’s reported performance on Long-form virology task 2 in"
-source_url: "https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude-Opus-4.8-System-Card.pdf"
+source_url: "https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:48Z"
+fetched_at: "2026-12-25T06:25:20Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Anthropic Cyber Defender Program Requirements | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18991323-anthropic-cyber-defender-program-requirements"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:27Z"
+fetched_at: "2026-12-25T06:24:53Z"
 tags: ["claude-ai"]
 ---
 
@@ -11,7 +11,7 @@ tags: ["claude-ai"]
 
 **Version:** 1.0 \| **Effective date:** November 16, 2026
 
-These requirements apply to organizations approved to offer managed services or constrained products through the Cyber Verification Program (CVP). For what you can apply for today, see **[External use: what to prepare](https://support.claude.com/en/articles/14604842-cyber-verification-program#h_fccb1d0db6)** in **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**.
+These requirements apply to organizations approved to offer managed services or constrained products through the Cyber Verification Program (CVP). For what you can apply for today, see **[External use: what to prepare](../21-Account-Support/cyber-verification-program.md#h_fccb1d0db6)** in **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**.
 
 These Cyber Defender Program Requirements (the "**Program Requirements**") are provided by Anthropic under Section 9 of the Anthropic Cyber Defender Partner Addendum (the "**Addendum**") and are incorporated by reference. These Program Requirements supplement the Addendum. In the event of a conflict, the Addendum controls, except that these Program Requirements may impose additional or more specific requirements that do not reduce Customer's obligations under the Addendum. Capitalized terms not defined here have the meanings given in the Addendum or the Agreement. These Program Requirements are Anthropic's Confidential Information.
 

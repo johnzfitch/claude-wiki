@@ -2,7 +2,7 @@
 title: "Provision and manage skills for your organization | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13119606-provisioning-and-managing-skills-for-your-organization"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:21Z"
+fetched_at: "2026-12-25T06:24:57Z"
 tags: ["claude-ai", "plugins", "skills"]
 ---
 
@@ -69,7 +69,7 @@ When **User-created skills** is off:
 
 - Skills you've provisioned and Anthropic's built-in skills stay available, and users can still enable and use them.
 
-**Note:** If your organization uses custom roles, a user also needs the **Create skills** capability on their role. The organization setting is the main switch: when it's off, users can't create or upload their own skills, regardless of role, but Owners can still provision skills for the organization. When it's on, Enterprise plan users on custom roles still need the role capability. Learn more about **[managing custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
+**Note:** If your organization uses custom roles, a user also needs the **Create skills** capability on their role. The organization setting is the main switch: when it's off, users can't create or upload their own skills, regardless of role, but Owners can still provision skills for the organization. When it's on, Enterprise plan users on custom roles still need the role capability. Learn more about **[managing custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 ------------------------------------------------------------------------
 
@@ -85,7 +85,7 @@ Users can submit a skill or plugin they've built to your organization's library 
 
     - **Requires review:** Users can submit skills and plugins, and an owner must approve each one before it's published.When submitting, the user proposes how the item is offered. You can accept or change that when you approve.
 
-    - **Open:** Skills and plugins that users submit are published to the organization library without review, and are available to everyone in your organization to install. Users can't choose a different offering. On Enterprise plans with **[Skill and plugin security scanning](https://support.claude.com/en/articles/15927065)** on, a new item isn't listed for others until it passes the scan, which usually takes a few minutes.
+    - **Open:** Skills and plugins that users submit are published to the organization library without review, and are available to everyone in your organization to install. Users can't choose a different offering. On Enterprise plans with **[Skill and plugin security scanning](get-started-with-skill-and-plugin-scanning-claude-help-center.md)** on, a new item isn't listed for others until it passes the scan, which usually takes a few minutes.
 
     - **Off:** Users don't see the "Publish to org" button. Owners can still add skills and plugins to the organization directly.
 
@@ -101,7 +101,7 @@ Turning **Publishing** off doesn’t delete anything. Published items stay in th
 
 ### Review a submission
 
-Owners, and anyone whose role has Libraries set to “Can manage,” can review requests. Your own submissions don’t go through review: when you click “Publish to org,” the item is published to the organization library right away. On Enterprise plans with **[Skill and plugin security scanning](https://support.claude.com/en/articles/15927065)** on, it’s published once it passes the scan.
+Owners, and anyone whose role has Libraries set to “Can manage,” can review requests. Your own submissions don’t go through review: when you click “Publish to org,” the item is published to the organization library right away. On Enterprise plans with **[Skill and plugin security scanning](get-started-with-skill-and-plugin-scanning-claude-help-center.md)** on, it’s published once it passes the scan.
 
 **To review a submission:**
 
@@ -129,7 +129,7 @@ Keep these points in mind when reviewing:
 
 - **Possible duplicate hints are a note, not a block.** Only reviewers see them. They don't stop you from approving a submission, and the person who submitted it doesn't see them. No setup is needed. Duplicate checks don't run for organizations with HIPAA, zero data retention, FERPA, or customer-managed keys.
 
-- **For Enterprise plans, submitted versions are scanned.** For Enterprise plans with **Skill and plugin security scanning** enabled, each version is checked for malicious content automatically. A submission that fails the scan can't be approved until the author fixes it and submits again. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
+- **For Enterprise plans, submitted versions are scanned.** For Enterprise plans with **Skill and plugin security scanning** enabled, each version is checked for malicious content automatically. A submission that fails the scan can't be approved until the author fixes it and submits again. Learn more about **[skill and plugin scanning](get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
 
 ### Manage published skills and plugins
 
@@ -183,7 +183,7 @@ On Enterprise plans, a skill that's shared directly with someone can arrive alre
 
 Before you can share with a group, an admin needs to turn on **Share resources with this group** in the group's visibility settings. See **[Manage groups and group spend limits on Enterprise plans](https://support.claude.com/en/articles/13799932-manage-groups-and-group-spend-limits-on-enterprise-plans)**.
 
-If you use custom roles, also make sure the **Share skills with groups** capability is enabled for their role. See **[Manage custom roles on Enterprise plans](../17-Billing-Plans/manage-custom-roles-on-enterprise-plans-claude-help-center.md)**.
+If you use custom roles, also make sure the **Share skills with groups** capability is enabled for their role. See **[Manage custom roles on Enterprise plans](https://support.claude.com/en/articles/13930452)**.
 
 Once these settings are on, users can begin sharing skills with groups.
 
@@ -245,7 +245,7 @@ Here's what your users see:
 
 - A skill or plugin with malicious content is blocked and can't be used.
 
-A blocked skill can't be overridden by the person who uploaded it, unless they're an Owner, Primary Owner, or have a role with Libraries permission that's set to "Can manage." Scanning isn't available for organizations using customer-managed encryption keys (CMEK), zero data retention (ZDR), or HIPAA configurations. Learn more about **[skill and plugin scanning](https://support.claude.com/en/articles/15927065)**.
+A blocked skill can't be overridden by the person who uploaded it, unless they're an Owner, Primary Owner, or have a role with Libraries permission that's set to "Can manage." Scanning isn't available for organizations using customer-managed encryption keys (CMEK), zero data retention (ZDR), or HIPAA configurations. Learn more about **[skill and plugin scanning](get-started-with-skill-and-plugin-scanning-claude-help-center.md)**.
 
 ------------------------------------------------------------------------
 

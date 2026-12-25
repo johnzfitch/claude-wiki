@@ -2,7 +2,7 @@
 title: "Faithfulness of Model-Generated Reasoning"
 source_url: "https://www-cdn.anthropic.com/8154fb1d828cdc390dc1fa442d84034948679c47/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:26Z"
+fetched_at: "2026-12-25T06:25:23Z"
 tags: ["news-research"]
 ---
 

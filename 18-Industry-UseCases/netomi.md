@@ -2,7 +2,7 @@
 title: "Netomi Claude Platform Q & A | Claude by Anthropic | Claude by Anthropic"
 source_url: "https://www.claude.com/customers/netomi"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-24T06:25:00Z"
+fetched_at: "2026-12-25T06:25:44Z"
 tags: ["case-studies", "git"]
 ---
 

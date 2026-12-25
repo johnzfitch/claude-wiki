@@ -2,7 +2,7 @@
 title: "Install Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10065433-installing-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-24T06:23:39Z"
+fetched_at: "2026-12-25T06:24:25Z"
 tags: ["desktop"]
 ---
 

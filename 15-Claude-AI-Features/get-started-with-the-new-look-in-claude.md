@@ -2,7 +2,7 @@
 title: "Get started with the new look in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18694317-get-started-with-the-new-look-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:37Z"
+fetched_at: "2026-12-25T06:24:51Z"
 tags: ["claude-ai"]
 ---
 
@@ -35,7 +35,7 @@ The sidebar includes:
 
 - **Your library:** Find your chats and artifacts. To find a chat in a project, open the project. If you see tabs there, right-click one and select "Pin to sidebar."
 
-- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](use-explore-to-find-and-make-your-own-artifacts-claude-help-center.md)**.
+- **Explore:** Find plugins, connectors, and skills, plus scheduled tasks and other features on your plan. You can also find artifacts people made with Claude and make your own versions. Learn more in **[Use Explore to find and make your own artifacts](https://support.claude.com/en/articles/18944521)**.
 
 ## Where features moved
 

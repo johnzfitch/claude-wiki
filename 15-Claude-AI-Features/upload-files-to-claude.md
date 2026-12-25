@@ -2,7 +2,7 @@
 title: "Upload files to Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8241126-upload-files-to-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:29Z"
+fetched_at: "2026-12-25T06:24:53Z"
 tags: ["claude-ai"]
 ---
 
@@ -89,7 +89,7 @@ Files can be uploaded to individual chats or uploaded to a project's **Files** s
 
 ### Project files
 
-These limits apply to classic projects. **[The new version of projects](https://support.claude.com/en/articles/9517075-what-are-projects#h_e9fb2a161e)** has different limits.
+These limits apply to classic projects. **[The new version of projects](what-are-projects.md#h_e9fb2a161e)** has different limits.
 
 - **File size:** 30MB per file
 

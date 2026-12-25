@@ -2,7 +2,7 @@
 title: "Install an artifact as an app | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:26Z"
+fetched_at: "2026-12-25T06:25:10Z"
 tags: ["claude-ai"]
 ---
 
@@ -13,7 +13,7 @@ You can install an artifact that Claude makes for you as an app on your Mac, Win
 
 Installing artifacts as apps is rolling out in beta on Free, Pro, Max, Ultra, Team, and Enterprise plans. You need Claude for Mac or Claude for Windows, version 6.28899.0 or later. On Linux, you need version 18.19841.1 or later.
 
-On Team plans, it's on by default, but the highest permission tier, full access to the computer, is off by default until an admin enables it. On Enterprise plans, the entire feature is off until an owner turns it on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](../17-Billing-Plans/artifacts-admin-guide-for-team-and-enterprise-plans.md)**.
+On Team plans, it's on by default, but the highest permission tier, full access to the computer, is off by default until an admin enables it. On Enterprise plans, the entire feature is off until an owner turns it on in **[Organization settings \> Artifacts](https://claude.ai/admin-settings/artifacts)**. Learn more in the **[Artifacts admin guide for Team and Enterprise plans](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans)**.
 
 ## How it works
 
@@ -111,7 +111,7 @@ Uninstalling removes the permissions you allowed, it doesn't delete the artifact
 
 ## Usage limits
 
-Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
+Building an app, and any requests an app makes to Claude, count toward your plan's usage limits. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
 
 ## Current limitations
 

@@ -2,7 +2,7 @@
 title: "Use Intuit QuickBooks in Claude | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18795823-use-intuit-quickbooks-in-claude"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:35Z"
+fetched_at: "2026-12-25T06:25:11Z"
 tags: ["claude-ai"]
 ---
 
@@ -33,7 +33,7 @@ The older QuickBooks connector stops working in January 2027. If you already use
 
 5.  Click "Try in chat."
 
-Learn more about **[using plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)**.
+Learn more about **[using plugins in Claude](use-plugins-in-claude.md)**.
 
 ## Connect your QuickBooks account
 

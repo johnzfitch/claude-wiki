@@ -2,7 +2,7 @@
 title: "De novo design of protein binders against scorpion toxins with Claude"
 source_url: "https://www-cdn.anthropic.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:48Z"
+fetched_at: "2026-12-25T06:25:02Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,8 @@
 title: "Build commerce agents with Claude | Claude by Anthropic"
 source_url: "https://www.claude.com/solutions/commerce"
 category: "18-Industry-UseCases"
-fetched_at: "2026-12-24T06:25:14Z"
+fetched_at: "2026-12-25T06:25:56Z"
+last_modified: "Fri, 25 Dec 2026 06:20:45 GMT"
 tags: ["agents", "case-studies"]
 ---
 

@@ -36,7 +36,7 @@ Copy pageCopy page
 
 Claude Code enforces organization policy through managed settings that take precedence over local developer configuration. You deliver those settings from the Claude admin console, your mobile device management (MDM) system, or a file on disk. The settings control which tools, commands, servers, and network destinations Claude can reach. This page walks through the deployment decisions in order. Each row links to the section below and to the reference page for that area.
 
-SSO, SCIM provisioning, and seat assignment are configured at the Claude account level. See the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide) and [seat assignment](../17-Billing-Plans/use-claude-code-with-your-team-or-enterprise-plan.md) for those steps.
+SSO, SCIM provisioning, and seat assignment are configured at the Claude account level. See the [Claude Enterprise Administrator Guide](https://claude.com/resources/tutorials/claude-enterprise-administrator-guide) and [seat assignment](https://support.claude.com/en/articles/11845131-use-claude-code-with-your-team-or-enterprise-plan) for those steps.
 
 | Decision | What you’re choosing | Reference |
 |:---|:---|:---|
@@ -219,7 +219,7 @@ For login issues, point developers to [authentication troubleshooting](../02-Cla
 - Run `claude update` if the enterprise auth option is missing
 - Restart the terminal after updating
 
-If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](https://support.claude.com/en/articles/13133195-set-up-jit-or-scim-provisioning) requires and that a seat is available.
+If a developer sees “You haven’t been added to your organization yet,” confirm that you added them the way your [provisioning mode](set-up-jit-or-scim-provisioning.md) requires and that a seat is available.
 
 ## [](#next-steps)Next steps
 

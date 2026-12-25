@@ -2,8 +2,8 @@
 title: "Claude Code changelog - Claude Code Docs"
 source_url: "https://code.claude.com/docs/en/changelog"
 category: "02-Claude-Code-CLI"
-fetched_at: "2026-12-23T06:25:30Z"
-last_modified: "Wed, 23 Dec 2026 06:09:31 GMT"
+fetched_at: "2026-12-25T06:24:22Z"
+last_modified: "Thu, 24 Dec 2026 20:31:06 GMT"
 tags: ["claude-code"]
 ---
 
@@ -11,6 +11,7 @@ tags: ["claude-code"]
 
 Back to top
 
+- [2.1.358](#2-1-358)
 - [2.1.357](#2-1-357)
 - [2.1.356](#2-1-356)
 - [2.1.355](#2-1-355)
@@ -492,6 +493,14 @@ Release notes for Claude Code, including new features, improvements, and bug fix
 Copy pageCopy page
 
 This page is generated from the [CHANGELOG.md on GitHub](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md). Longer releases are grouped by type of change, with long lists of improvements and bug fixes collapsed. Run `claude --version` to check your installed version.
+
+[](#2-1-358)
+
+2.1.358
+
+December 24, 2026
+
+- Windows: Improved auto mode to check an `rm` in Git Bash whose target isn’t written out, such as `cd out && rm -rf *`, instead of asking or refusing
 
 [](#2-1-357)
 

@@ -6987,7 +6987,7 @@ CONTACT: POLICY@ANTHROPIC.COM                                                   
 
 ## Anthropic has uncovered a new approach to AI safety that shapes the outputs of…
 
-Source: https://www-cdn.anthropic.com/7512771452629584566b6303311496c262da1006/Anthropic_ConstitutionalAI_v2.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/7512771452629584566b6303311496c262da1006.pdf
 Path: 19-Reference/anthropic-has-uncovered-a-new-approach-to-ai-safety-that-shapes-the-outputs-of.md
 
 Anthropic has uncovered a new approach to AI safety that shapes the outputs of AI systems according to a set
@@ -10767,7 +10767,7 @@ legal@anthropic.com.
 
 ## Anthropic welcomes this opportunity to provide feedback to the National
 
-Source: https://www-cdn.anthropic.com/257e6352c677beeffcbce24233211887173a41dc/2023.06.06-Anthropic_NTIA_Comment_v2.pdf
+Source: https://www-cdn.anthropic.com/files/4zrzovbb/website/257e6352c677beeffcbce24233211887173a41dc.pdf
 Path: 19-Reference/anthropic-welcomes-this-opportunity-to-provide-feedback-to-the-national.md
 
 Anthropic welcomes this opportunity to provide feedback to the National

@@ -2,7 +2,7 @@
 title: "Share and unshare chats | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/10593882-sharing-and-unsharing-chats"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:10Z"
+fetched_at: "2026-12-25T06:24:49Z"
 tags: ["claude-ai"]
 ---
 
@@ -29,7 +29,7 @@ For some newer chats, "Share" first makes a copy of the chat in your chat list, 
 
 - **To stop sharing:** Unshare each copy from the copy itself or from **[Settings \> Privacy](https://claude.ai/settings/data-privacy-controls)**. Deleting the original chat turns off its copies' links. It also deletes the copies, unless you changed them (for example, by pinning, archiving, or rating them).
 
-**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](share-a-chat-with-specific-people.md#h_c3551baed0)** and **[Project visibility and sharing](https://support.claude.com/en/articles/9519189-project-visibility-and-sharing)**.
+**Note:** Users on Team and Enterprise plans can't share chats publicly. By default, they can share only with other members of the same organization. An admin can also allow them to invite specific people outside it. Learn more in **[Share a chat with specific people](share-a-chat-with-specific-people.md#h_c3551baed0)** and **[Project visibility and sharing](project-visibility-and-sharing.md)**.
 
 ### Share chats with files or MCP integrations
 

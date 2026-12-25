@@ -2,7 +2,7 @@
 title: "Use two-step verification by text message | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18927075-use-two-step-verification-by-text-message"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:37Z"
+fetched_at: "2026-12-25T06:24:51Z"
 tags: ["enterprise", "safety"]
 ---
 

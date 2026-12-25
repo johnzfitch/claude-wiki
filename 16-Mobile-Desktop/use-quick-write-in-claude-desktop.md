@@ -2,7 +2,7 @@
 title: "Use quick write in Claude Desktop | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
 category: "16-Mobile-Desktop"
-fetched_at: "2026-12-24T06:24:37Z"
+fetched_at: "2026-12-25T06:24:51Z"
 tags: ["desktop"]
 ---
 

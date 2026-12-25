@@ -1,8 +1,8 @@
 ---
 title: "This system card introduces Claude Opus 4 and Claude Sonnet 4, two new hybrid…"
-source_url: "https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf"
+source_url: "https://www-cdn.anthropic.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47/Claude_4_System_Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:50Z"
+fetched_at: "2026-12-25T06:25:07Z"
 tags: ["news-research"]
 ---
 

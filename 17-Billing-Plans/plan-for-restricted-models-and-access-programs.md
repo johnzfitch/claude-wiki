@@ -2,7 +2,7 @@
 title: "Plan for restricted models and access programs | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18466097-plan-for-restricted-models-and-access-programs"
 category: "17-Billing-Plans"
-fetched_at: "2026-12-24T06:24:26Z"
+fetched_at: "2026-12-25T06:24:51Z"
 tags: ["billing"]
 ---
 
@@ -15,13 +15,13 @@ Some access is granted to your organization through a verification program and t
 
 This guide is for admins of organizations on Claude Enterprise plans.
 
-This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](../13-Enterprise-Admin/move-from-claude-enterprise-to-claude-desktop-on-a-cloud-provider-claude-help-center.md)**, which defines the terms wave, overlap period, and cutoff date.
+This article is part of **[Move from Claude Enterprise to Claude Desktop on a cloud provider](https://support.claude.com/en/articles/18426225)**, which defines the terms wave, overlap period, and cutoff date.
 
 Custom roles and model access settings are set in your Claude Enterprise organization. In Claude Desktop on 3P, **[your own configuration decides which models the picker offers](https://claude.com/docs/third-party/claude-desktop/models)**, so plan to set these up again.
 
 ## Cyber Verification Program (CVP)
 
-For eligibility, access tiers, data retention, and how to apply, see **[Cyber Verification Program](https://support.claude.com/en/articles/14604842-cyber-verification-program)**. For the move, plan for these points:
+For eligibility, access tiers, data retention, and how to apply, see **[Cyber Verification Program](../21-Account-Support/cyber-verification-program.md)**. For the move, plan for these points:
 
 - **Link each cloud account:** In the Verification Portal, link your AWS account, Google Cloud project, or Azure subscription. The article gives the steps for each platform. You need an Anthropic account to use the portal, even if you only use a cloud provider.
 

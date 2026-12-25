@@ -2,7 +2,7 @@
 title: "Install and use Claude Duet for Mac | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/18942477-install-and-use-claude-duet-for-mac"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:37Z"
+fetched_at: "2026-12-25T06:24:51Z"
 tags: ["claude-ai"]
 ---
 

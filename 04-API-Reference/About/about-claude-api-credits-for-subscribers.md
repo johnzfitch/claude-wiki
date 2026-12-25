@@ -161,6 +161,6 @@ Your monthly cost depends mainly on the model you choose and how often your appl
 - [Rate limits and spend limits](../Endpoints/rate-limits.md)
 - [Workspaces](../Other/manage-claude-workspaces.md)
 - [Pricing](../../17-Billing-Plans/about-claude-pricing.md)
-- [Help Center: API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008)
+- [Help Center: API credits for Max, Ultra, and Team plans](../../17-Billing-Plans/monthly-api-credits-for-max-ultra-and-team-plans-claude-help-center.md)
 
 [PreviousPricing](../../17-Billing-Plans/about-claude-pricing.md)[NextModel cards](../Other/resources-overview.md)

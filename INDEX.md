@@ -1,6 +1,6 @@
 # Claude Wiki Index
 
-5094 pages in 22 categories. See [TAGS.md](TAGS.md) for pages by topic and [WHATS-NEW.md](WHATS-NEW.md) for recent upstream changes.
+5096 pages in 22 categories. See [TAGS.md](TAGS.md) for pages by topic and [WHATS-NEW.md](WHATS-NEW.md) for recent upstream changes.
 
 | Category | Pages | Full text |
 |----------|------:|-----------|
@@ -16,12 +16,12 @@
 | [Prompting Guides](10-Prompting-Guides/INDEX.md) | 27 | [llms.txt](10-Prompting-Guides/llms.txt) |
 | [RAG & Search](11-RAG-Search/INDEX.md) | 15 | [llms.txt](11-RAG-Search/llms.txt) |
 | [Evaluation & Testing](12-Eval-Testing/INDEX.md) | 6 | [llms.txt](12-Eval-Testing/llms.txt) |
-| [Enterprise Admin](13-Enterprise-Admin/INDEX.md) | 92 | [llms.txt](13-Enterprise-Admin/llms.txt) |
+| [Enterprise Admin](13-Enterprise-Admin/INDEX.md) | 93 | [llms.txt](13-Enterprise-Admin/llms.txt) |
 | [Connectors](14-Connectors/INDEX.md) | 32 | [llms.txt](14-Connectors/llms.txt) |
 | [Claude.ai Features](15-Claude-AI-Features/INDEX.md) | 219 | [llms.txt](15-Claude-AI-Features/llms.txt) |
 | [Mobile & Desktop](16-Mobile-Desktop/INDEX.md) | 38 | [llms.txt](16-Mobile-Desktop/llms.txt) |
 | [Billing & Plans](17-Billing-Plans/INDEX.md) | 70 | [llms.txt](17-Billing-Plans/llms.txt) |
-| [Industry Use Cases](18-Industry-UseCases/INDEX.md) | 340 | [llms.txt](18-Industry-UseCases/llms.txt) |
+| [Industry Use Cases](18-Industry-UseCases/INDEX.md) | 341 | [llms.txt](18-Industry-UseCases/llms.txt) |
 | [News, Research & Reference](19-Reference/INDEX.md) | 851 | [llms.txt](19-Reference/llms.txt) |
 | [Models](20-Models/INDEX.md) | 102 | [llms.txt](20-Models/llms.txt) |
 | [Account & Support](21-Account-Support/INDEX.md) | 45 | [llms.txt](21-Account-Support/llms.txt) |

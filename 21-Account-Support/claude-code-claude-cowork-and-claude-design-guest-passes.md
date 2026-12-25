@@ -2,7 +2,7 @@
 title: "Claude Code, Claude Cowork, and Claude Design guest passes | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13456702-claude-code-claude-cowork-and-claude-design-guest-passes"
 category: "21-Account-Support"
-fetched_at: "2026-12-23T06:26:54Z"
+fetched_at: "2026-12-25T06:24:38Z"
 tags: ["account", "claude-code"]
 ---
 

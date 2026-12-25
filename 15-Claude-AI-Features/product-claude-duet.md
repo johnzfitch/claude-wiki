@@ -2,8 +2,8 @@
 title: "Claude Duet | Proactive AI agent for work"
 source_url: "https://www.claude.com/product/claude-duet"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:25:35Z"
-last_modified: "Thu, 24 Dec 2026 06:20:50 GMT"
+fetched_at: "2026-12-25T06:25:45Z"
+last_modified: "Fri, 25 Dec 2026 06:23:48 GMT"
 tags: ["agents", "claude-ai"]
 ---
 

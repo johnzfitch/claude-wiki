@@ -2,7 +2,7 @@
 title: "Discernment isis the"
 source_url: "https://www-cdn.anthropic.com/d8ba4eda6eed65f193be549d49385006de8b7119.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:55Z"
+fetched_at: "2026-12-25T06:25:26Z"
 tags: ["news-research"]
 ---
 

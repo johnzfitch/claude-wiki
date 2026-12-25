@@ -2,7 +2,7 @@
 title: "Claude’s response to my prompt is too brief. | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/8114518-claude-s-response-to-my-prompt-is-too-brief"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:29Z"
+fetched_at: "2026-12-25T06:25:13Z"
 tags: ["claude-ai", "prompting"]
 ---
 

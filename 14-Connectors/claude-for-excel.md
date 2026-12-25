@@ -2,7 +2,8 @@
 title: "Claude for Microsoft 365 | Claude by Anthropic"
 source_url: "https://www.claude.com/claude-for-excel"
 category: "14-Connectors"
-fetched_at: "2026-12-24T06:23:46Z"
+fetched_at: "2026-12-25T06:24:17Z"
+last_modified: "Fri, 25 Dec 2026 06:20:43 GMT"
 tags: ["connectors"]
 ---
 

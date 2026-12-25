@@ -2,7 +2,7 @@
 title: "Anthropic partnered with the Collective Intelligence"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:42Z"
+fetched_at: "2026-12-25T06:25:10Z"
 tags: ["news-research"]
 ---
 

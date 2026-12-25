@@ -2,7 +2,7 @@
 title: "Our analyses use data from O*NET, a database of around 900 occupations"
 source_url: "https://www-cdn.anthropic.com/files/4zrzovbb/website/d27288375b0ac486cb9da0a30a94423b36ff0443.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-22T06:28:59Z"
+fetched_at: "2026-12-25T06:25:20Z"
 tags: ["news-research"]
 ---
 

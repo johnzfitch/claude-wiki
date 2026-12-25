@@ -2,7 +2,7 @@
 title: "Claude in Chrome permissions guide | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/12902446-claude-in-chrome-permissions-guide"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:20Z"
+fetched_at: "2026-12-25T06:24:35Z"
 tags: ["claude-ai", "enterprise"]
 ---
 

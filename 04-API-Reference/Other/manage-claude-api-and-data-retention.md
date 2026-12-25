@@ -241,7 +241,7 @@ In some organizations, such as those approved for Enterprise Frontier Safeguards
     ### Turn on 30-day data retention
 
     
-    If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
+    If your [Business Associate Agreement (BAA)](../../15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa-claude-help-center.md) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
 
     Select **Standard data retention** (30-day retention) and click **Save**. A confirmation dialog box then asks you to review and accept the terms that apply to data retention for the workspace. Data retention turns on for the workspace only after you accept them.
 

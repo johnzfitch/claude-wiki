@@ -2,7 +2,7 @@
 title: "Buy usage bundles | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/14246112-buy-usage-bundles"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:26Z"
+fetched_at: "2026-12-25T06:25:02Z"
 tags: ["safety"]
 ---
 
@@ -35,9 +35,9 @@ Price and plans are subject to change at Anthropic's discretion.
 
 You'll need usage credits enabled before you can purchase bundles. If you haven't set up usage credits yet, see the relevant guide for your plan:
 
-- **[Manage usage credits for paid Claude plans](../17-Billing-Plans/manage-extra-usage-for-paid-claude-plans.md)** (Pro, Max, and Ultra)
+- **[Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-extra-usage-for-paid-claude-plans)** (Pro, Max, and Ultra)
 
-- **[Manage usage credits for Team and seat-based Enterprise plans](../17-Billing-Plans/manage-extra-usage-for-team-and-seat-based-enterprise-plans.md)** (Team)
+- **[Manage usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970-manage-extra-usage-for-team-and-seat-based-enterprise-plans)** (Team)
 
 Once usage credits are enabled:
 
@@ -53,7 +53,7 @@ Your bundle balance appears in your usage dashboard and draws down as you use Cl
 
 ## Expiration and refunds
 
-Bundle purchases are non-refundable. When a bundle expires depends on your plan and where you live. For more information, see **[usage credit expiration and refunds](https://support.claude.com/en/articles/12429409)** for Pro, Max, and Ultra plans, or **[managing usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970)**.
+Bundle purchases are non-refundable. When a bundle expires depends on your plan and where you live. For more information, see **[usage credit expiration and refunds](../17-Billing-Plans/manage-usage-credits-for-paid-claude-plans-claude-help-center.md)** for Pro, Max, and Ultra plans, or **[managing usage credits for Team and seat-based Enterprise plans](https://support.claude.com/en/articles/12005970)**.
 
 ------------------------------------------------------------------------
 

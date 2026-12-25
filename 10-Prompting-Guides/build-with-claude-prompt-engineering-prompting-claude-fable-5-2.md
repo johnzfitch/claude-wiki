@@ -222,7 +222,7 @@ Claude Fable 5.2 runs safety classifiers that can decline a request. A declined 
 - `general_harms`: the request falls under another usage-policy area.
 - `null`: the refusal doesn’t map to a named category.
 
-Benign cybersecurity and life sciences work can also trigger the `cyber` and `bio` classifiers. If that blocks your organization’s legitimate work, see Anthropic’s [Cyber Verification Program](../21-Account-Support/cyber-verification-program-claude-help-center.md) and [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md). [Claude Mythos 5.2](../20-Models/models-mythos-5-2-overview.md) offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
+Benign cybersecurity and life sciences work can also trigger the `cyber` and `bio` classifiers. If that blocks your organization’s legitimate work, see Anthropic’s [Cyber Verification Program](https://support.claude.com/en/articles/14604842) and [Life Sciences Verification Program](../19-Reference/life-sciences-verification-program.md). [Claude Mythos 5.2](../20-Models/models-mythos-5-2-overview.md) offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
 
 On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
 

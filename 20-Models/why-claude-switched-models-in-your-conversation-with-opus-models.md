@@ -2,7 +2,7 @@
 title: "Why Claude switched models in your conversation with Opus models | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/16049681-why-claude-switched-models-in-your-conversation-with-opus-models"
 category: "20-Models"
-fetched_at: "2026-12-24T06:24:01Z"
+fetched_at: "2026-12-25T06:24:45Z"
 tags: ["billing", "models"]
 ---
 

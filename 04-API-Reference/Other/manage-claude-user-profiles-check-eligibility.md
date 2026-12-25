@@ -263,7 +263,7 @@ To set up the workspaces on the Claude API, Claude Platform on AWS, and Claude M
     ### Turn on 30-day retention
 
     
-    If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
+    If your [Business Associate Agreement (BAA)](../../15-Claude-AI-Features/covered-models-under-a-business-associate-agreement-baa-claude-help-center.md) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
 
     Have an organization admin [turn on 30-day retention](manage-claude-api-and-data-retention.md#enable-30-day-retention-for-a-workspace) for the workspace for end customers who aren’t eligible.
 

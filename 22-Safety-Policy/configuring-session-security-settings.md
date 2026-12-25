@@ -2,7 +2,7 @@
 title: "Configure session security settings | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/13163631-configuring-session-security-settings"
 category: "22-Safety-Policy"
-fetched_at: "2026-12-24T06:24:22Z"
+fetched_at: "2026-12-25T06:24:36Z"
 tags: ["safety", "security"]
 ---
 

@@ -2,7 +2,7 @@
 title: "This system card describes Claude Opus 5.5, the latest Opus-class large…"
 source_url: "https://www-cdn.anthropic.com/fc1b44717c85dc068bc6ba5024219938094694bd/Claude+Opus+5.5+System+Card.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:34Z"
+fetched_at: "2026-12-25T06:25:28Z"
 tags: ["news-research"]
 ---
 

@@ -2,7 +2,7 @@
 title: "Here is a breakdown of results across datasets, embedding providers, choice of…"
 source_url: "https://www-cdn.anthropic.com/5722e7658c9302d8b97a3238de1bb8e6afdf04b9.pdf"
 category: "19-Reference"
-fetched_at: "2026-12-24T06:24:24Z"
+fetched_at: "2026-12-25T06:25:08Z"
 tags: ["news-research"]
 ---
 

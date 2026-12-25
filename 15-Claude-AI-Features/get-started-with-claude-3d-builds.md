@@ -2,7 +2,7 @@
 title: "Get started with Claude 3D Builds | Claude Help Center"
 source_url: "https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds"
 category: "15-Claude-AI-Features"
-fetched_at: "2026-12-24T06:24:37Z"
+fetched_at: "2026-12-25T06:24:54Z"
 tags: ["claude-ai"]
 ---
 
@@ -91,13 +91,13 @@ STEP files can be up to 400 MB, though large files are slow. 3D Builds can't ope
 
 ## Share a design
 
-Click "Share" to share a design the way you share any artifact. Learn more about **[sharing artifacts](https://support.claude.com/en/articles/9547008)**.
+Click "Share" to share a design the way you share any artifact. Learn more about **[sharing artifacts](share-artifacts-claude-help-center.md)**.
 
 People with view-only access or a public link can't export your design directly, but if they have 3D Builds, they may be able to duplicate it, then change or export their copy.
 
 ## Usage
 
-3D Builds counts toward your plan's usage limits, and a design uses more than a typical chat. Learn more about **[how usage and length limits work](../22-Safety-Policy/how-do-usage-and-length-limits-work.md)**.
+3D Builds counts toward your plan's usage limits, and a design uses more than a typical chat. Learn more about **[how usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)**.
 
 ## Current limitations
 

@@ -16,7 +16,7 @@ Find where you can use the Cyber Verification Program with Enterprise Frontier S
 
 Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 
-The [Cyber Verification Program](../../21-Account-Support/cyber-verification-program-claude-help-center.md) helps your security team use Claude for work that standard cyber safeguards block. [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS) keeps stored prompts and responses in your organization’s own cloud account. You can use the program and EFS together on [some platforms](#platforms).
+The [Cyber Verification Program](https://support.claude.com/en/articles/14604842) helps your security team use Claude for work that standard cyber safeguards block. [Enterprise Frontier Safeguards](manage-claude-enterprise-frontier-safeguards-overview.md) (EFS) keeps stored prompts and responses in your organization’s own cloud account. You can use the program and EFS together on [some platforms](#platforms).
 
 ## Where the program works with EFS
 
@@ -27,7 +27,7 @@ The program works with EFS on these platforms:
 - Claude Models on Google Cloud (Anthropic managed)
 - Claude Models on Google Cloud (Google managed), after you [opt your project in to EFS](#agent-platform)
 
-EFS doesn’t enroll you in the program, so apply for it separately. The program has its own [data retention rules](../../21-Account-Support/cyber-verification-program-claude-help-center.md#h_1f03346398).
+EFS doesn’t enroll you in the program, so apply for it separately. The program has its own [data retention rules](https://support.claude.com/en/articles/14604842#h_1f03346398).
 
 ## If you use Legacy ZDR
 
