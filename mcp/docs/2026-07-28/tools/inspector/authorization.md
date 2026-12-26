@@ -2,7 +2,7 @@
 title: "Authorization"
 source_url: https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/authorization
 description: "How the MCP Inspector performs OAuth, re-authorizes mid-session, and shares tokens between its clients"
-updated: 2026-12-16
+updated: 2026-12-26
 ---
 
 # Authorization
@@ -113,7 +113,7 @@ Answer **y** to continue. Piped input works (`echo y | ...`), as long as it's ne
 
 ## DPoP (sender-constrained tokens)
 
-The Inspector can request [DPoP](https://datatracker.ietf.org/doc/html/rfc9449)-bound tokens, as adopted for MCP by [SEP-1932](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/1932). It is off by default and set per server:
+The Inspector can request [DPoP](https://datatracker.ietf.org/doc/html/rfc9449)-bound tokens, as defined for MCP by the experimental [DPoP extension](https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/dpop.mdx). It is off by default and set per server:
 
 | Client | How to turn it on |
 | --- | --- |

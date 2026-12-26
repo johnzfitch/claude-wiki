@@ -2,7 +2,7 @@
 title: "Configure permissions"
 source_url: https://code.claude.com/docs/en/permissions
 description: "Control what Claude Code can access and do with fine-grained permission rules, modes, and managed policies."
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 # Configure permissions
@@ -405,6 +405,14 @@ A `Read` deny rule also blocks the [Edit and Write tools](errors.md#file-is-cove
 >
 > To add operating system limits on sandboxed shell commands, [enable the sandbox](sandboxing.md) and [turn off the unsandboxed retry](sandbox-setup.md#turn-off-unsandboxed-retries).
 
+#### Limit file access through MCP servers
+
+Read and Edit rules don't cover files that an [MCP server](mcp.md) opens itself. To limit which files Claude can reach through a server, use these controls:
+
+* **Deny MCP file tools**: add a deny rule for each one. For a tool named `read_file`, deny `mcp__*__read_file` to block it on every server. A rule that [names the server](#mcp) stops matching if someone renames the server.
+* **Deny resource reads**: a server can also offer files as [resources](mcp.md#use-mcp-resources). Deny `ReadMcpResourceTool`, which Claude uses to read them and the supporting files of MCP skills.
+* **Check the path in each call**: use a [PreToolUse command hook](hooks.md#match-mcp-tools) to block calls whose path resolves to one you've denied. Set `"onFailure": "block"` so that a [failed hook](hooks.md#block-the-action-when-a-hook-fails) blocks the call too. A call that reaches the file without naming it, such as a search of a whole folder, still runs.
+
 #### `Write(path)`, `Glob(path)`, and `Grep(path)` rules don't match
 
 Claude Code checks file permissions against `Edit(path)` and `Read(path)` rules. It accepts a rule with a path other than `*` for one of the tools below but doesn't match a read, search, or edit against it. A `Grep(docs/**)` deny rule doesn't stop Grep from searching `docs`. Write the `Edit` or `Read` rule in its place:
@@ -746,7 +754,7 @@ In background sessions on macOS, the session host requests access to protected f
 
 To make Claude's file tools refuse paths outside the working directories in every permission mode, including `bypassPermissions`, set one or both of these keys to `true`:
 
-* **[`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissionsblockreadsoutsideworkingdirectories)**: the file tools refuse reads there, apart from files Claude Code itself needs.
+* **[`permissions.blockReadsOutsideWorkingDirectories`](settings-reference.md#permissionsblockreadsoutsideworkingdirectories)**: the file tools refuse reads there, apart from files Claude Code itself needs. The key doesn't limit which files [an MCP server opens](#limit-file-access-through-mcp-servers).
 * **[`permissions.blockWritesOutsideWorkingDirectories`](settings-reference.md#permissionsblockwritesoutsideworkingdirectories)**: the `Write`, `Edit`, and `NotebookEdit` tools refuse writes there, apart from some of Claude Code's own files such as plan files. The key doesn't limit shell commands, MCP tools, or the programs hooks run, so use [sandboxing](sandboxing.md) to limit where shell commands write. Requires Claude Code v2.1.314 or later.
 
 To keep one outside directory reachable while either key is `true`, [add it as a working directory](settings-reference.md#let-one-directory-through-the-read-or-write-block).

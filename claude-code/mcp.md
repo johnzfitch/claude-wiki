@@ -2,7 +2,7 @@
 title: "Connect Claude Code to tools via MCP"
 source_url: https://code.claude.com/docs/en/mcp
 description: "Learn how to connect Claude Code to your tools with the Model Context Protocol."
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 # Connect Claude Code to tools via MCP
@@ -2001,7 +2001,7 @@ These example rules use `docs` as the [server name](#find-and-call-mcp-skills-by
 
 Add the `allow` rule to user or managed settings. It works for servers you added at user or local scope and for managed servers, but not for connectors, `.mcp.json` servers, or plugin servers. `Skill(mcp__docs__*)` rules require Claude Code v2.1.331 or later.
 
-With `deny` rules, normal [resource reads](#use-mcp-resources) from the server are still allowed. To stop Claude from reading any server's resources, including allowed skills' supporting files, deny `ReadMcpResourceTool`.
+With `deny` rules, normal [resource reads](#use-mcp-resources) from the server are still allowed. To block those on every server, along with the supporting files of skills you allow, deny `ReadMcpResourceTool`.
 
 ### Security scanning for MCP skills
 

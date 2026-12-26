@@ -6,6 +6,7 @@ Rows before 25 December 2026 come from the previous version of this mirror. It d
 
 | Date | New | Updated | Removed | Highlights |
 |------|----:|--------:|--------:|------------|
+| [2026-12-26](changelog/2026-12/26.md) |  | 28 |  | [Group Charter Template](mcp/community/charter-template.md), [Build an MCP App](mcp/extensions/apps/build.md), [Filesystem MCP Server](mcp/servers/filesystem.md) |
 | [2026-12-25 23:26 UTC](changelog/2026-12/25.md#2026-12-25-2326-utc) | 3 | 50 |  | [Add a key to Claude Code managed settings](claude-apps/third-party/claude-desktop/code-managed-settings.md) and 1 more in `claude-apps/third-party/claude-desktop`, [AI Contribution Policy](mcp/community/ai-policy.md), [Build an MCP client](mcp/docs/2026-07-28/develop/build-client.md) |
 | [2026-12-25](changelog/2026-12/25.md) |  |  |  | New layout: every page was read again from upstream, folders and file names changed, and each page now changes only when upstream does. [Old paths and where they are now](changelog/old-paths.tsv). New sections: the Privacy Center in `help/privacy-center/`, and the tutorials and use cases of Claude Academy in `academy/`. |
 | [2026-12-24](changelog/2026-12/24.md) | 1 | 33 | 4 | [Tools for building a golden library for all of mathematics](research/2026/tools-for-a-golden-library.md), [Manage a Claude Tag Bundle's repositories](api-guides/manage-claude/claude-tag-bundle-repositories.md), [Manage a Claude Tag Bundle's plugins](api-guides/manage-claude/claude-tag-bundle-plugins.md) |

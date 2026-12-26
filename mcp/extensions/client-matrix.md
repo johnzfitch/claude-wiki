@@ -2,7 +2,7 @@
 title: "Extension Support Matrix"
 source_url: https://modelcontextprotocol.io/extensions/client-matrix
 description: "Which MCP clients implement which official extensions"
-updated: 2026-12-21
+updated: 2026-12-26
 ---
 
 # Extension Support Matrix
@@ -20,6 +20,7 @@ This matrix shows which MCP clients support each [official extension](overview.m
 | [OAuth Client Credentials](auth/oauth-client-credentials.md) | `io.modelcontextprotocol/oauth-client-credentials` | Machine-to-machine auth without interactive user login |
 | [Enterprise-Managed Authorization](auth/enterprise-managed-authorization.md) | `io.modelcontextprotocol/enterprise-managed-authorization` | Centralized access control via enterprise IdP |
 | [Skills over MCP](skills/overview.md) | `io.modelcontextprotocol/skills` | Discover skills and read their instructions and supporting files |
+| [Tasks](tasks/overview.md) | `io.modelcontextprotocol/tasks` | Asynchronous task execution for long-running operations |
 | [Events](events/overview.md) | `io.modelcontextprotocol/events` | Subscribe to upstream events and receive them by poll, push or webhook |
 
 ## Support matrix

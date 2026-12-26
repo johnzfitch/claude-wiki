@@ -2,7 +2,7 @@
 title: "Deploy managed settings"
 source_url: https://code.claude.com/docs/en/managed-settings
 description: "Deploy managed settings to every developer's machine: delivery mechanisms per OS, how Claude Code combines managed sources, and how to verify enforcement."
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 
 # Deploy managed settings
@@ -35,6 +35,8 @@ This file adds two [`Read` deny rules](permissions.md#read-and-edit) and turns o
   "allowManagedPermissionRulesOnly": true
 }
 ```
+
+With `Read` rules alone, programs such as [scripts](permissions.md#what-read-and-edit-rules-cover) and [MCP servers](permissions.md#limit-file-access-through-mcp-servers) can still open the denied files. To limit which MCP servers your developers can run, [set a managed MCP allowlist](managed-mcp.md#restrict-the-allowlist-to-managed-settings-only).
 
 For a fuller example that shows the shape of more managed keys, including the login method, models, MCP servers, and marketplaces, see [An organization's managed settings](settings-example.md#an-organizations-managed-settings).
 

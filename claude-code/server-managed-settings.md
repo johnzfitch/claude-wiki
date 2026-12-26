@@ -2,7 +2,7 @@
 title: "Configure server-managed settings"
 source_url: https://code.claude.com/docs/en/server-managed-settings
 description: "Centrally configure Claude Code for your organization through server-delivered settings, without requiring device management infrastructure."
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 # Configure server-managed settings
@@ -62,7 +62,10 @@ This example enforces a permission deny list, turns off `bypassPermissions` mode
 }
 ```
 
-The first deny rule matches `curl` [as Claude writes it](permissions.md#what-a-bash-rule-doesnt-match) and misses `sh -c 'curl …'`. For network enforcement that doesn't depend on the command text, add a [sandbox block with `allowManagedDomainsOnly`](sandbox-admin-config.md).
+These deny rules have limits:
+
+* **`Bash(curl *)`**: matches `curl` [as Claude writes it](permissions.md#what-a-bash-rule-doesnt-match) and misses `sh -c 'curl …'`. For network enforcement that doesn't depend on the command text, add a [sandbox block with `allowManagedDomainsOnly`](sandbox-admin-config.md).
+* **`Read` rules**: with these rules alone, programs such as [scripts](permissions.md#what-read-and-edit-rules-cover) and [MCP servers](permissions.md#limit-file-access-through-mcp-servers) can still open the denied files. To limit which MCP servers your developers can run, [set a managed MCP allowlist](managed-mcp.md#restrict-the-allowlist-to-managed-settings-only).
 
 Hooks use the same format as in `settings.json`.
 

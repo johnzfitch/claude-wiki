@@ -2,7 +2,7 @@
 title: "Recipes"
 source_url: https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/recipes
 description: "Practical guides for transports, importing configs, reviewing MCP Apps, Docker, network hosting, and persistent connections with mcpdo"
-updated: 2026-12-16
+updated: 2026-12-26
 ---
 
 # Recipes
@@ -82,9 +82,9 @@ One JSON line on stdout; exit `0` if the tool has an app, `2` if not, so an `&&`
   "toolName": "get_pros",
   "resourceUri": "ui://pros/view.html",
   "csp": { "connectDomains": ["https://api.example.com"] },
-  "permissions": { "clipboard": false },
+  "permissions": { "clipboardWrite": {} },
   "prefersBorder": true,
-  "resourceMimeType": "text/html"
+  "resourceMimeType": "text/html;profile=mcp-app"
 }
 ```
 

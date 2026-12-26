@@ -8,7 +8,7 @@ Current specification version: **2026-07-28**. Folders named `draft` hold the ne
 
 - [AI Contribution Policy](community/ai-policy.md): How AI assistance must be disclosed in contributions to the MCP project, and which uses of AI are not allowed.
 - [Antitrust Policy](community/antitrust.md): MCP Project Antitrust Policy for participants and contributors
-- [Group Charter Template](community/charter-template.md): The charter template for MCP working groups and interest groups, and how to submit a charter.
+- [Group Charter Template](community/charter-template.md): How to submit a charter for an MCP working group or interest group, with a link to the template.
 - [Communication](community/communication.md): The MCP project's communication channels, when a channel may be private, and where decisions are recorded.
 - [Contributing to MCP](community/contributing.md): How to contribute to the Model Context Protocol specification, docs and SDKs.
 - [Contributor Ladder](community/contributor-ladder.md): The contributor roles in the MCP project, what each requires and grants, and how people move between them.

@@ -2,7 +2,7 @@
 title: "OAuth Client Credentials"
 source_url: https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials
 description: "Machine-to-machine authentication for MCP using the OAuth 2.0 client credentials flow"
-updated: 2026-11-16
+updated: 2026-12-26
 ---
 
 # OAuth Client Credentials
@@ -129,7 +129,7 @@ To accept client credentials tokens, your server must:
 
 **1. Validate the token**
 
-On each request, verify the JWT signature and claims against your authorization server's public keys (usually via a JWKS endpoint).
+On each request, validate the access token and its audience as described in [Token Handling](../../spec/2026-07-28/basic/authorization.md#token-handling).
 
 **2. Check scopes**
 

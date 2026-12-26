@@ -2,7 +2,7 @@
 title: "Build an MCP server"
 source_url: https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server
 description: "Get started building your own server to use in Claude for Desktop and other clients."
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 
 # Build an MCP server
@@ -3173,16 +3173,12 @@ Save the file, and restart **Claude for Desktop**.
 
 ### Test with commands
 
-Let's make sure Claude for Desktop is picking up the two tools we've exposed in our `weather` server. You can do this by looking for the "Add files, connectors, and more /"  icon:
-
-After clicking on the plus icon, hover over the "Connectors" menu. You should see your weather server listed:
-
-If your server isn't being picked up by Claude for Desktop, proceed to the [Troubleshooting](#troubleshooting) section for debugging tips.
-
-If the server has shown up in the "Connectors" menu, you can now test your server by running the following commands in Claude for Desktop:
+Ask Claude for Desktop these questions. It should call the tools in your `weather` server:
 
 * What's the weather in Sacramento?
 * What are the active weather alerts in Texas?
+
+If it doesn't, see [Troubleshooting](#troubleshooting).
 
 > [!NOTE]
 > Since this is the US National Weather service, the queries will only work for US locations.

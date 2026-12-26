@@ -2,7 +2,7 @@
 title: "Desktop application"
 source_url: https://code.claude.com/docs/en/desktop
 description: "Reference for the Code tab in Claude Desktop: parallel sessions, diff review, app previews, computer use, connectors, and enterprise configuration."
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 # Desktop application
@@ -559,6 +559,12 @@ To include gitignored files like `.env` in new worktrees, create a [`.worktreein
 
 > [!NOTE]
 > Session isolation requires [Git](https://git-scm.com/downloads). Most Macs include Git by default. Run `git --version` in Terminal to check; if it prints a version number, Git is installed. If you run into Git errors, ask Claude in [Cowork](../product/cowork.md) to help troubleshoot your setup.
+
+#### Where MCP servers start in a worktree session
+
+If you turn on **Worktree**, stdio [MCP servers](mcp.md) from `.mcp.json`, `~/.claude.json`, and plugins start in the main checkout. Some of these sessions start them in the worktree instead, such as an SSH session opened on a subfolder of the repository. Each server's `CLAUDE_PROJECT_DIR` variable points at the folder it starts in.
+
+To run the servers in a worktree, start the session from your terminal with [`claude --worktree`](worktrees.md#start-claude-in-a-worktree).
 
 ### Add or remove folders in a session
 
@@ -1535,6 +1541,8 @@ In local sessions, Desktop and CLI read the same configuration files, so your se
 #### MCP servers from the Claude Desktop chat app
 
 The Desktop app loads MCP servers from `claude_desktop_config.json` into local Code tab sessions, alongside servers from `~/.claude.json` and `.mcp.json`. The servers from `claude_desktop_config.json` also load in a [WSL session](desktop-wsl.md), unless the session [lacks connectors](desktop-wsl.md#if-the-terminal-or-connectors-are-unavailable). In a WSL session, those servers run on Windows. In an SSH session, most of them start on the remote machine: see [Plugins, connectors, and MCP servers from Desktop](desktop-ssh.md#plugins-connectors-and-mcp-servers-from-desktop).
+
+Desktop can run several copies of a server from `claude_desktop_config.json` at once, for example one for chat and another for Cowork and the Code tab. If your server uses a fixed port, a lock file, a data file, or background sync, make sure that several copies can run side by side.
 
 > [!NOTE]
 > The standalone CLI doesn't load MCP servers from `claude_desktop_config.json`. On macOS and WSL, run `claude mcp add-from-claude-desktop` to copy those servers into `~/.claude.json`. See [Import MCP servers from Claude Desktop](mcp.md#import-mcp-servers-from-claude-desktop) for the import flow and scope options.

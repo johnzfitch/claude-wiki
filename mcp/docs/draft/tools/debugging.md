@@ -2,7 +2,7 @@
 title: "Debugging"
 source_url: https://modelcontextprotocol.io/docs/draft/tools/debugging
 description: "A comprehensive guide to debugging Model Context Protocol (MCP) integrations"
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 # Debugging
@@ -214,11 +214,8 @@ macOS, Windows, and Linux.
 
 ### Checking server status
 
-Click the "Add files, connectors, and more" plus icon in the chat input, then
-hover over the **Connectors** menu to see connected servers and available
-tools.
-
-*[Image: Available MCP tools]*
+Click the plus icon in the chat input, then find your server under
+**Connectors** or **Plugins**.
 
 ### Viewing logs
 
