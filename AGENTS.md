@@ -30,6 +30,6 @@ This is a read-only mirror of Anthropic's Claude documentation. Each `.md` file 
 
 - `source_url` is what to cite. `updated` is the day the text last changed upstream; a page without it has not changed since 25 December 2026, and its age is unknown.
 - `CHANGELOG.md` has one row per day; `changelog/YYYY-MM/DD.md` has the details. "What changed in the docs recently?" is answered there, not by diffing. Rows before 25 December 2026 do not cover every folder.
-- `[reworded in this mirror]` follows a sentence that is not upstream's wording. `[REDACTED]` right after the start of a key, as in `AKIA[REDACTED]`, is a credential-shaped string that this mirror masked. The original of both is at `source_url`. Elsewhere `[REDACTED]` is nearly always upstream's own text: Claude Code prints and exports that literal value.
+- `[REDACTED]` is nearly always upstream's own text: Claude Code prints and exports that literal value. The exception is something shaped like a key that GitHub refused to publish; the original is at `source_url`.
 - Some pages are very long (the Agent SDK references, Claude Code's changelog, system cards). Search within them instead of reading them whole.
 - Do not edit pages here: the next sync overwrites them.

@@ -560,7 +560,7 @@ Claude Code v2.1.261 and later also block these by default:
 
 * Local file operations in your working directory
 * Installing dependencies declared in your lock files or manifests
-* Using stored credentials with the API they belong to [reworded in this mirror]
+* Reading `.env` and sending credentials to their matching API
 * Read-only HTTP requests
 * Pushing to any branch of the repository you're working in, including the default branch. A non-default branch whose name marks it as a deploy or publication target, such as `production` or `gh-pages`, isn't covered: the classifier judges a push there on its own terms.
 

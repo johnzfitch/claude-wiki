@@ -6467,7 +6467,7 @@ for await (const message of query({
 > [!WARNING]
 > Commands running with `dangerouslyDisableSandbox: true` have full system access. Ensure your `canUseTool` handler validates these requests carefully.
 >
-> If `permissionMode` is set to `bypassPermissions` and `allowUnsandboxedCommands` is enabled, commands can run outside the sandbox with fewer checks [reworded in this mirror], apart from the [actions no mode auto-approves](../claude-code/permission-modes.md#actions-no-mode-auto-approves). This combination weakens sandbox isolation. [reworded in this mirror]
+> If `permissionMode` is set to `bypassPermissions` and `allowUnsandboxedCommands` is enabled, the model can autonomously execute commands outside the sandbox without approval prompts, apart from the [actions no mode auto-approves](../claude-code/permission-modes.md#actions-no-mode-auto-approves). This combination effectively allows the model to escape sandbox isolation silently.
 
 ## See also
 

@@ -73,7 +73,7 @@ Requests to other hostnames fail before reaching AWS. Agent Proxy can't sign a r
 
 | Field | Value |
 | :--- | :--- |
-| Access key ID | The IAM user or role access key, for example `AKIA[REDACTED]` |
+| Access key ID | The IAM user or role access key, for example `AKIAIOSFODNN7EXAMPLE` |
 | Secret access key | The matching secret access key |
 | Session token | Optional. Only needed for temporary credentials from AWS STS. |
 | Allowed websites | The AWS service endpoint host, for example `s3.us-east-1.amazonaws.com` or `lambda.us-east-1.amazonaws.com` |
