@@ -2,7 +2,7 @@
 title: "How configuration keys apply in Code sessions"
 source_url: https://claude.com/docs/third-party/claude-desktop/code-keys
 description: "Look up what each Claude Desktop on 3P configuration key does in Code sessions, and whether Claude Code managed settings can replace it"
-updated: 2026-12-23
+updated: 2026-12-27
 ---
 
 # How configuration keys apply in Code sessions
@@ -75,3 +75,15 @@ A user can define MCP servers on Claude Code's side, in `~/.claude.json`, in a p
 * **`isLocalDevMcpEnabled` set to `false`, with `allowedPluginMcpServers` unset**: the Code session refuses local (stdio) servers bundled in plugins from marketplaces, or in plugins users install themselves, and local servers that users define on Claude Code's side. Those plugins' remote servers still connect. Your managed servers and the servers from the organization plugins directory aren't subject to this limit.
 * **`allowedPluginMcpServers`**: the Code session doesn't load MCP servers that users define on Claude Code's side. MCP servers bundled in plugins from marketplaces, or in plugins users install themselves, connect only when their URL matches an entry. No such plugin's local (stdio) server is admitted, and an empty list admits none. Your managed servers and the servers from the organization plugins directory still load.
 * **`deniedPluginMcpServers`**: when the key is unset or its list is empty, the app sets no `deniedMcpServers` list. When the value is not a list, or holds an entry that the app can't read, the app sets a list whose one entry is `*`, a pattern that matches every URL. See the [`deniedPluginMcpServers` reference](configuration.md#deniedpluginmcpservers) for what the setting does and what an entry matches.
+
+> [!NOTE]
+> From January 6, 2027, at the earliest, Code sessions in a new version of Claude Desktop also load the MCP servers that users define on Claude Code's side, even when `managedMcpServers` lists a server. The servers that users define include local programs that a project's `.mcp.json` starts.
+>
+> To keep the servers that users define on Claude Code's side out of Code sessions, set [`strictPluginOnlyCustomization`](configuration.md#strictpluginonlycustomization) to `["mcp"]` in your [managed configuration](configuration-format.md). Your managed servers, MCP servers bundled in plugins, and servers that users add in the app still load.
+>
+> Add the key in this order:
+>
+> 1. Update all your devices to Claude Desktop 19.56994.0 or later, which reads the key.
+> 2. Add the key before the version that loads the users' servers reaches your devices.
+>
+> On a device whose version doesn't read the key, the key [can turn off other settings](mdm.md#keys-that-an-earlier-version-does-not-recognize).

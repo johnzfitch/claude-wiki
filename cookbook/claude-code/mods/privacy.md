@@ -2,6 +2,7 @@
 title: "privacy"
 source_url: https://github.com/anthropics/claude-code/blob/main/mods/privacy/README.md
 description: "Refuses a shell, file, web fetch or MCP call that holds the signed-in account's or git's email address beside a word that declares who is calling, so the address does not go out as a client's identity, and refuses a user-tier plugin's own read of the session's identity."
+updated: 2026-12-27
 ---
 
 # privacy
@@ -161,7 +162,7 @@ leave the machine if the call sends them:
   of git's or gh's heredoc.
 - A file reached through imports or `make`, or a name that is not read against the
   session's directory, such as after a `cd`, or written `~/x.py` or `$DIR/x.py`, or
-  one with a space or a non-ASCII letter.
+  one with a space or a sign such as `+`.
 - A client not named here, or one that sets the header in another way, such as a
   PowerShell hashtable splatted with a `User` key.
 - Any encoding other than one pass of percent-encoding, and a non-ASCII address

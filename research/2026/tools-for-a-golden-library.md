@@ -3,6 +3,7 @@ title: "Tools for building a golden library for all of mathematics"
 source_url: https://www.anthropic.com/research/tools-for-a-golden-library
 description: "Our engineers have been working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, the quantum topologist David Jordan discusses building this library and how he hopes it might help mathematicians."
 published: 2026-12-23
+updated: 2026-12-27
 ---
 
 # Tools for building a golden library for all of mathematics
@@ -371,7 +372,7 @@ Although I’ve written the blog in the first person in order to express my own 
 
 This project was a collaboration between mathematicians and Anthropic researchers, led by Shayne Longpre and me. I led the mathematical direction of the project, selecting the landmark theorems, setting the standards each definition, statement, and proof had to meet, and expert-auditing the library throughout. Agnes Beaudry and Nima Afkhami-Jeddi provided expert guidance on the tooling, and co-designed the grading and verification infrastructure that carried the effort forward. Shayne Longpre and Tianyi Peng led the engineering at Anthropic, designing and running the large-scale agent systems that wrote the library, optimizing the systems for the mechanical checks and audits provided by the mathematicians, auditing the Lean generation procedure, and conducting error analysis on the outputs, from the grading infrastructure to internal and external library audits.
 
-I’d like to thank the Institute for Pure and Applied Mathematics and my fellow participants of the program on Quantum Topology, Character Varieties and Low-Dimensional Geometry for providing a world-class stimulating environment while I carried out this work. I apologize to everyone for always being on my laptop, and for ghosting in December.  
+I’d like to thank David Ayala for giving early feedback on the cobordism hypothesis report. And the Institute for Pure and Applied Mathematics and my fellow participants of the program on Quantum Topology, Character Varieties and Low-Dimensional Geometry for providing a world-class stimulating environment while I carried out this work. I apologize to everyone for always being on my laptop, and for ghosting in December.  
 I’d also like to thank Xander Balwit, Joshua Batson, Tom Chivers, Jacob Austin, Alya Abbott, and Siddharth Mishra-Sharma for editorial feedback on the piece.  
 **Disclosure:** David Jordan worked as a paid consultant to Anthropic from July to December 2026. He is now a research scientist at [Resolution](https://resolution.org/), an alignment research non-profit, and he maintains a staff position at the [University of Edinburgh](https://www.maths.ed.ac.uk/). Agnes Beaudry and Nima Afkhami-Jeddi were also working at Anthropic as contractors during this project.
 
