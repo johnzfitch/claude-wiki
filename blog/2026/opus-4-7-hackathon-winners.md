@@ -149,4 +149,4 @@ After the hackathon’s results were announced, companies working on exactly thi
 
 [*ARIA on GitHub*](https://github.com/zestones/Aria)
 
-*[Learn](http://claude.com/community) about our Claude Community programs, including meetups, hackathons, and more.*
+*[Learn](../../product/community.md) about our Claude Community programs, including meetups, hackathons, and more.*

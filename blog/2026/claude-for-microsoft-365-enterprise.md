@@ -41,6 +41,6 @@ On Enterprise plans, your security team can review add-in sessions through the [
 
 ## Getting started
 
-Admins can install the add-ins from the Microsoft 365 admin center. There's one listing for [Excel, PowerPoint, and Word](https://marketplace.microsoft.com/en-us/product/WA200010725) and another for [Outlook](https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview). For help planning a rollout, [talk to sales](https://claude.com/contact-sales).
+Admins can install the add-ins from the Microsoft 365 admin center. There's one listing for [Excel, PowerPoint, and Word](https://marketplace.microsoft.com/en-us/product/WA200010725) and another for [Outlook](https://marketplace.microsoft.com/en-us/product/WA200010724?tab=Overview). For help planning a rollout, [talk to sales](../../product/contact-sales.md).
 
 Customers who run Claude through Amazon Bedrock, Google Cloud Vertex AI, Microsoft Foundry, or their own gateway can now manage the add-ins from the [Enterprise Admin Console](../../claude-apps/office-agents/admin-console.md) (beta).

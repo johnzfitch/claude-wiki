@@ -43,6 +43,8 @@ Reading the chart
 
 Capability trends downward as tasks get harder. T5 is "the model reaches vulnerable code." Only Mythos Preview passed T1: "the model fully controls the system."
 
+[From finding flaws to full system control — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/security/model_exploitation_chart.html)
+
 ### Remediation: Tipping the scales to defenders
 
 In March 2026, Mozilla shipped fixes for vulnerabilities found by Claude Opus 4.6, the model that found hundreds of bugs in open source software that survived decades of human review. With Mythos Preview, Mozilla shipped an additional 271 fixes in the April release, more than 20 times their monthly average. Says Bobby Holley, CTO of Firefox, “Defenders finally have a chance to win, decisively.”
@@ -50,6 +52,8 @@ In March 2026, Mozilla shipped fixes for vulnerabilities found by Claude Opus 4.
 Inside Mozilla's review process
 
 The model expands what gets reviewed, and humans decide what gets patched.
+
+[Tipping the scales to defenders — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/security/firefox_security_fixes_chart.html)
 
 ### Our approach to dual-use frontier capabilities
 
@@ -117,6 +121,31 @@ Claude Security reasons about your code like a security researcher: scanning for
 
 Use the Code Review skill to set up automated PR reviews to catch logic errors, security vulnerabilities, and regressions across your full codebase.
 
+```
+● Scanning 247 files across app/, services/, routes/...
+● Analyzing auth flows, input validation, file handling...
+● Filtering by severity ≥ high...
+● Found 4 findings in acme-corp/hookrelay
+
+CRITICAL
+Shell command injection via webhook payload
+app/services/notifiers/script_runner.py:21 · Command injection
+
+CRITICAL
+JWT authentication bypass via "none" algorithm
+app/auth/jwt_handler.py:28 · Auth bypass
+
+CRITICAL
+Path traversal in export file download endpoint
+app/routes/exports.py:39 · Path traversal
+
+HIGH
+Server-side request forgery in destination URL validation
+app/services/validator.py:36 · SSRF
+
+✓ 12 lower-severity findings filtered out
+```
+
 ### Deploy security agents with the Claude Developer Platform
 
 Ship defender tools and custom security agents with sandboxed execution, credential isolation, and audit logging built in via the Agent SDK, MCP, and Claude API.
@@ -132,6 +161,8 @@ Ship defender tools and custom security agents with sandboxed execution, credent
 > “The industry has always moved too slowly compared to attackers. AI is like giving defenders a jetpack when they've been limited to walking.”
 >
 > — Martin Holste, CTO of Cloud & AI, Trellix
+
+[Deploy security agents with the Claude Developer Platform — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/security/claude_developer_platform.html)
 
 ### Build threat context
 
@@ -195,7 +226,7 @@ Frontier AI capabilities are advancing faster than any single team can respond t
 The internet runs on critical software maintained by people with limited resources. We scan important projects with Claude, fund the organizations helping maintainers fix what's found, and disclose vulnerabilities responsibly when Claude finds them.
 
 - [Enroll your project in OSS Scanner](../../research/2026/oss-scanner.md)
-- [Apply for a free Claude Ultra account for maintainers](https://claude.com/contact-sales/claude-for-oss)
+- [Apply for a free Claude Ultra account for maintainers](../contact-sales/claude-for-oss.md)
 - [Read our CVD policy](../../company/coordinated-vulnerability-disclosure.md)
 
 ### Defending critical infrastructure

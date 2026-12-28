@@ -55,4 +55,4 @@ For sellers like [Snowflake](https://claude.com/platform/marketplace/snowflake) 
 
 Building with Claude often means pulling in the data platforms and infrastructure your teams already depend on. [Claude Marketplace](https://claude.com/marketplace) lets customers put part of their Anthropic commitment toward partners like Vercel, Snowflake, and more, so teams spend less time on procurement and more time on what they're building.
 
-Using your Anthropic commitment this way is in limited preview. If you have one, talk to your account team or [submit a request](https://claude.com/marketplace-contact-sales) to see if you're eligible. [Learn more about Claude Marketplace](claude-marketplace.md).
+Using your Anthropic commitment this way is in limited preview. If you have one, talk to your account team or [submit a request](../../product/marketplace-contact-sales.md) to see if you're eligible. [Learn more about Claude Marketplace](claude-marketplace.md).

@@ -36,6 +36,8 @@ Code Review uses multiple agents to find bugs that can break production. It post
 - Findings ranked Important, Nit, or Pre-existing
 - Tune what gets flagged with REVIEW.md
 
+[Code Review posts a finding on a pull request](https://assets.claude.ai/brand/artifacts/product/claude-ship/code-review.html)
+
 ### Red PRs back to green
 
 PR Steward works on review feedback, failing checks, and merge conflicts in the cloud, so review doesn’t wait for a developer to come back. PR Steward is designed to leave approving and merging to your team. Use branch protection to require the approvals you want before anything merges.
@@ -44,6 +46,8 @@ PR Steward works on review feedback, failing checks, and merge conflicts in the 
 - Keeps pull requests up to date as the main branch changes
 - Starts on its own, or only when a developer asks
 
+[PR Steward pushes fixes until the pull request’s checks pass](https://assets.claude.ai/brand/artifacts/product/claude-ship/pr-steward.html)
+
 ### Your rules decide who signs off
 
 Write your policy as a file in your repo. Claude can approve routine changes where your policy allows, and riskier ones can wait for the people you name.
@@ -51,6 +55,8 @@ Write your policy as a file in your repo. Claude can approve routine changes whe
 - Go beyond file paths with classifiers you define
 - Set how many people each change needs
 - Require a person on sensitive code, and choose whether the author counts
+
+[Approvals sends a billing change to finance, finance approves, and the pull request merges](https://assets.claude.ai/brand/artifacts/product/claude-ship/approvals.html)
 
 ## How to get started with Claude Ship
 
@@ -71,6 +77,8 @@ Start in Manual mode, where a developer comments `@claude steward` to start it. 
 ### Add your approval policy and expand across your organization
 
 Start in observe mode, where Claude Approvals posts its decision but approves nothing. When it matches your reviewers, enforce it, require the check in GitHub, and add more repos.
+
+[Running /ship in Claude Code opens a pull request, resolves a finding and a failing check, and leaves it ready for a reviewer](https://assets.claude.ai/brand/artifacts/product/claude-ship/terminal.html)
 
 ## Not an admin? Start your own pull requests in Claude Code with /ship
 

@@ -24,7 +24,7 @@ To use EFS for your own team’s work, [get EFS for your internal organization](
 
 ### Who can offer EFS
 
-Your company needs Anthropic’s approval to offer EFS. To ask about approval, contact your Anthropic account team or, if you don’t have one, the [Anthropic sales team](https://claude.com/contact-sales). If your company isn’t approved to use EFS itself, [apply for EFS](apply.md) first.
+Your company needs Anthropic’s approval to offer EFS. To ask about approval, contact your Anthropic account team or, if you don’t have one, the [Anthropic sales team](../../../product/contact-sales.md). If your company isn’t approved to use EFS itself, [apply for EFS](apply.md) first.
 
 On Amazon Bedrock, follow [Offer Enterprise Frontier Safeguards on Amazon Bedrock](platforms-amazon-bedrock.md) to apply and set up EFS.
 

@@ -27,7 +27,7 @@ These organizations represent the providers that operators rely on to secure the
 
 This work is underway. Several partners are currently working with Claude to fix vulnerabilities and help customers do the same. Critical infrastructure is hard to defend in many ways that AI cannot fix, but we believe that frontier models can help find and repair weaknesses before those weaknesses are used to cut off power or make water unsafe. Our first step is to work with a small cohort of providers to learn which strategies are most effective and practical.
 
-If your company builds security products or services for critical infrastructure, you can [register your interest here](http://claude.com/form/critical-infrastructure-defense-program-interest).
+If your company builds security products or services for critical infrastructure, you can [register your interest here](../../product/form/critical-infrastructure-defense-program.md).
 
 > “As AI continues to advance, it presents an important opportunity to strengthen cybersecurity across critical infrastructure, provided it is applied responsibly, validated rigorously, and deployed with safety and reliability at the forefront. We are pleased to contribute our operational technology and industrial cybersecurity expertise to help develop practical approaches for applying AI in ways that strengthen the resilience of the infrastructure society depends on every day.”
 >
@@ -93,7 +93,7 @@ OSS Scanner is a first step. From here, our open-source work aims to:
 
 We’ll do this based on guidance from open-source maintainers and foundations, and share what works so other projects can replicate it. We funded the organizations behind widely used open-source code, including the Python Software Foundation, Alpha-Omega and OpenSSF through the Linux Foundation, and the Apache Software Foundation, as well as supporting Akrites and Gold Eagle, which collect and coordinate vulnerability reports from many sources to avoid overwhelming maintainers. The Defender Advantage Fund (0xDAF), which we [launched in August](../../blog/2026/mythos-5-for-more-defenders.md), supports pilot programs in these areas and keeps OSS Scanner free.
 
-Maintainers can also apply to [Claude for Open Source](https://claude.com/contact-sales/claude-for-oss) for free Claude Max subscriptions, and to the [Cyber Verification Program](https://portal.anthropic.com/login) for expanded access to Claude’s cyber capabilities for defensive work.
+Maintainers can also apply to [Claude for Open Source](../../product/contact-sales/claude-for-oss.md) for free Claude Max subscriptions, and to the [Cyber Verification Program](https://portal.anthropic.com/login) for expanded access to Claude’s cyber capabilities for defensive work.
 
 ## Why we're doing this
 
@@ -111,6 +111,6 @@ We will also expand our work to help secure open source and the broader supply c
 
 If you’d like to work with us:
 
-- Companies that build security products or services for critical infrastructure, including security vendors, system integrators, and equipment manufacturers, can register their interest in the [Critical Infrastructure Defense Program](http://claude.com/form/critical-infrastructure-defense-program-interest) as we expand it.
+- Companies that build security products or services for critical infrastructure, including security vendors, system integrators, and equipment manufacturers, can register their interest in the [Critical Infrastructure Defense Program](../../product/form/critical-infrastructure-defense-program.md) as we expand it.
 - Core maintainers of critical open-source projects can [enroll in OSS Scanner](../../research/2026/oss-scanner.md).
 - Security teams of any size, including operators of critical infrastructure and open-source maintainers, can [apply to our expanded Cyber Verification Program](https://portal.anthropic.com/login) for access to our models.

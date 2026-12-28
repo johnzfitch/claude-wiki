@@ -24,7 +24,7 @@ The Claude Marketplace is where teams find what they need to expand how they use
 Companies that build tools, products, or services for Claude customers can be listed in the Claude Marketplace. Pick the path that fits what you offer:
 
 - **Building for teams that use Claude?** Create a [connector](../../claude-apps/connectors/building/submission.md) or [plugin](../../claude-apps/plugins/submit.md) using the Model Context Protocol (MCP) and Agent Skills, the open standards pioneered by Anthropic.
-- **Selling a Claude-powered agent or product?** [Apply](https://claude.com/marketplace-partners) to list it on the marketplace. Teams can then use a portion of their committed Anthropic spend to buy it.
+- **Selling a Claude-powered agent or product?** [Apply](../../product/marketplace-partners.md) to list it on the marketplace. Teams can then use a portion of their committed Anthropic spend to buy it.
 - **Offering consulting or systems integration?** Join the [Claude Partner Network](https://claude.com/form/cpn-partner-application) to appear in the marketplace, where Claude customers can find and connect with you.
 
 > “We want work to feel effortless for our mutual customers: ask Claude a question and trust that it truly understands your world. Atlassian’s Teamwork Graph brings the full context of Confluence, Jira, and other apps into Claude through our connector, so every response is grounded in what’s really going on across your teams and tools.”

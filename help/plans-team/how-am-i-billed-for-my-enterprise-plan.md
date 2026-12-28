@@ -7,7 +7,7 @@ updated: 2026-12-23
 
 # How am I billed for my Enterprise plan?
 
-Enterprise plan billing has two parts: a fixed seat fee and separate usage charges. The seat fee covers platform access. Usage is billed on top of that, based on what your team actually consumes. Enterprise plans are billed in USD, whether you're on a self-serve or sales-assisted plan. If your Team plan is billed in another currency, **[contact our Sales team](https://claude.com/contact-sales)** to upgrade.
+Enterprise plan billing has two parts: a fixed seat fee and separate usage charges. The seat fee covers platform access. Usage is billed on top of that, based on what your team actually consumes. Enterprise plans are billed in USD, whether you're on a self-serve or sales-assisted plan. If your Team plan is billed in another currency, **[contact our Sales team](../../product/contact-sales.md)** to upgrade.
 
 How billing works depends on whether your organization is on a self-serve or sales-assisted Enterprise plan, and whether you're using the current single Enterprise seat or a legacy seat type. The sections below are organized by plan type—make sure you're reading the section that matches your setup. If you're unsure which plan type you're on, check with the person who set up your Enterprise account or contact your Anthropic account manager. Price and plans are subject to change at Anthropic's discretion.
 
@@ -171,7 +171,7 @@ Seat fees are billed annually. Usage billing works the same way as described in 
 
 At your next contract renewal, your plan will automatically transition to the single Enterprise seat model. When that happens, all users—regardless of their current seat type—will move to the **Enterprise seat**. This seat includes Claude Code, Cowork, Chat and more.
 
-If you have questions about your upcoming renewal, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
+If you have questions about your upcoming renewal, reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)**.
 
 ---
 
@@ -187,6 +187,6 @@ On seat-based plans, usage credits are available to allow team members to contin
 
 ### Transitioning to usage-based Enterprise
 
-At your next contract renewal, your plan will transition to the usage-based single Enterprise seat model described in this article. If you'd like to migrate before your renewal, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
+At your next contract renewal, your plan will transition to the usage-based single Enterprise seat model described in this article. If you'd like to migrate before your renewal, reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)**.
 
 > **Important:** Before you move to the single Enterprise seat, review your organization, group, and individual spend limits in **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**. After the move, they count all usage, not just usage credits, so a low limit can quickly block your users. To learn more, see **[Claude Enterprise seat type migration guide](../general/enterprise-seat-type-migration.md)**.

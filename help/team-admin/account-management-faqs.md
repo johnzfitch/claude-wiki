@@ -27,7 +27,7 @@ Yes, you can create multiple teams by purchasing multiple Team plans. To create 
 
 **For Enterprise plans:**
 
-If you're interested in purchasing multiple Enterprise plans, you can **[reach out to our Sales team](https://claude.com/contact-sales)**.
+If you're interested in purchasing multiple Enterprise plans, you can **[reach out to our Sales team](../../product/contact-sales.md)**.
 
 ## How do I view a list of all members on a team?
 

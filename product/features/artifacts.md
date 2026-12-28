@@ -62,6 +62,8 @@ Download into common file types, including PowerPoint, Google Slides, Excel, CSV
 
 Send visuals, slides, sheets, boards, dashboards, and animations to the tools you already use, and keep going there.
 
+[Fifteen artifacts from Explore on claude.ai, including Sheet City, Team Standup, Hackathon HQ, Office Designer, and a new hire guide](https://assets.claude.ai/brand/artifacts/product/artifacts/explore/explore-collage-real-v3.html)
+
 ## Find one you like, and make it your own
 
 Start with artifacts from the Anthropic team, like a standup board or a card your whole team can sign. Tell Claude what to change, and it’s yours. On Team and Enterprise, build on artifacts your coworkers share.
@@ -72,29 +74,75 @@ Bring a spreadsheet, report, or data platform, or connect a live CRM like Salesf
 
 ### Budget models: Build next year’s budget model
 
-> **Prompt:** Build next year’s budget model from our FY26 actuals in Google Drive: revenue, headcount, and opex on their own tabs, rolling up to a summary. Keep the growth assumptions in one place.
-
 Ask Claude for the model and get a working sheet with formulas across tabs. Change an assumption in a cell and the totals follow; Claude’s edits are outlined as they land.
+
+> **Prompt:** Build next year’s budget model from our FY26 actuals in Google Drive: revenue, headcount, and opex on their own tabs, rolling up to a summary. Keep the growth assumptions in one place.
+>
+> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+>
+> **Made with:** Claude Sheets
+
+[Build next year’s budget model — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/bf0da32651a7.html)
 
 ### Revenue stories: Show leadership a revenue story, not a dashboard
 
 Claude writes a data story on your certified revenue definition, with numbers that refresh when someone opens it.
 
+> **Prompt:** Write leadership a Q3 revenue story on our certified revenue definition in BigQuery.
+>
+> **Connectors:** BigQuery
+>
+> **Made with:** Claude Data
+
+[Show leadership a revenue story, not a dashboard — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/bd3590fbe312.html)
+
 ### QBR readouts: Build your QBR deck from your Salesforce data
 
 Connect Salesforce and ask for your readout. You get a deck that leads with the number against target, then top wins, top risks, and next quarter’s plan. Ready to edit.
+
+> **Prompt:** Pull Q3 pipeline, closed-won, and churn for my accounts from Salesforce and make a 10-slide QBR deck for my regional leadership. Lead with the number against the target, then top wins, top risks, and next quarter's plan. Keep it to one chart per slide.
+>
+> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+>
+> **Made with:** Claude Slides
+
+[Build your QBR deck from your Salesforce data — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/slides/qbr-deck.html)
 
 ### Compare this week’s signups with last month’s
 
 Ask in plain language and get a dashboard that stays current, with the query behind every chart so you can check it before you share.
 
+> **Prompt:** Build a dashboard from our Snowflake trial signups that compares this week's signups with last month's, day by day and by channel. Show the query behind each chart and keep it refreshing.
+>
+> **Connectors:** [Snowflake](https://claude.com/marketplace/plugins/snowflake)
+>
+> **Made with:** Claude Data
+
+[Compare this week’s signups with last month’s — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/dashboards/signups-dashboard.html)
+
 ### Break down this quarter’s revenue by region
 
 Ask for revenue by region and get a dashboard you can check before you share it, built on the metric your data team certified, so everyone gets the same number.
 
+> **Prompt:** Break down this quarter's revenue by region from our BigQuery finance tables, against the same point last quarter. Add a weekly trend for each region so I can check it before I share it.
+>
+> **Connectors:** BigQuery
+>
+> **Made with:** Claude Data
+
+[Break down this quarter’s revenue by region — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/dashboards/revenue-dashboard.html)
+
 ### Quarterly explainers: Turn a quarterly report into a 30-second explainer
 
 Give Claude the report and get an animated explainer of the numbers that matter, with every word and number still yours to edit.
+
+> **Prompt:** Turn the Q3 quarterly review in our Google Drive into a 30-second explainer for Friday's all-hands. Lead with ARR, customers and retention, then the three things that changed, and end on a recap.
+>
+> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+>
+> **Made with:** Claude Motion
+
+[Turn a quarterly report into a 30-second explainer — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/motion/quarterly-explainer.html)
 
 ## Pitch and launch an idea
 
@@ -102,29 +150,71 @@ Start with a rough idea. Get back a deck, mockup, or one-pager that makes the ca
 
 ### Launch workshops: Workshop your launch
 
-> **Prompt:** Here are my notes from the launch brainstorm. Lay them out on a board, group them into themes, and sketch a launch plan we can react to.
-
 Talk the idea through and Claude lays it out on a shared board, groups it into themes, and sketches the plan. Drag a box around a section to go deeper.
+
+> **Prompt:** Here are my notes from the launch brainstorm. Lay them out on a board, group them into themes, and sketch a launch plan we can react to.
+>
+> **Made with:** Claude Whiteboards
+
+[Workshop your launch — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/de80ad38bac4.html)
 
 ### Campaign assets: Plan and stage your next campaign
 
 Start from your numbers in Intuit QuickBooks. Get a promotion plan, branded assets from Canva, and a send staged in HubSpot. You decide what goes out and when.
 
+> **Prompt:** Find my weakest revenue month from last year and plan a promo to address it. Draft the strategy, generate the campaign assets in Canva, segment my list in HubSpot, and stage the send. Show me everything before anything goes out.
+>
+> **Connectors:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Canva](https://claude.com/marketplace/plugins/canva-connector)
+>
+> **Made with:** Claude Design
+
+[Plan and stage your next campaign — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/f45166ce19fc.html)
+
 ### One-pagers: Turn a proposal into a one-pager
 
 Start from your proposal and pull the prospect’s details from Salesforce. You get a one-pager they’ll want to open, on brand, and ready to send as a PDF.
+
+> **Prompt:** Turn this proposal into a one-pager a prospect will want to open. Pull their details from Salesforce and export it as a PDF.
+>
+> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+>
+> **Made with:** Claude Design
+
+[Turn a proposal into a one-pager — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/one-pager.html)
 
 ### Mockups: Mock up an idea as a clickable flow
 
 Start with a rough idea and share a flow your team can click through and react to, before anyone writes a spec. Once you agree, open the ticket in Linear.
 
+> **Prompt:** Turn this rough idea into a clickable flow. Share it so the team can react, then open a ticket in Linear once we agree on it.
+>
+> **Connectors:** [Linear](https://claude.com/marketplace/plugins/linear-connector), GitHub
+>
+> **Made with:** Claude Design
+
+[Mock up an idea as a clickable flow — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/mockups.html)
+
 ### Pitch decks: Turn fuzzy notes into a pitch deck
 
 Get a deck that makes the case, from the problem to the ask. It can flag claims you haven’t backed up, so you can fix it before it goes in front of others.
 
+> **Prompt:** Here are the notes from the call for the new sharing feature. Build a launch review deck for the exec review: problem, what we're shipping, what's out of scope, success metrics, timeline, and open risks. Pull the metrics and dates straight from the spec and don't invent anything that isn't in it.
+>
+> **Connectors:** [Notion](https://claude.com/marketplace/plugins/notion-connector)
+>
+> **Made with:** Claude Slides
+
+[Turn fuzzy notes into a pitch deck — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/slides/design-review-deck.html)
+
 ### Product walkthroughs: Walk a customer through your product
 
 Describe the steps in your own words and get a short animated walkthrough for customer onboarding. Download it as an MP4 when you’re happy with it.
+
+> **Prompt:** Make a short walkthrough of Client Portal for new customers: open a job, turn on the portal and copy the link, then show what the client sees, from the tech on the way to paying the quote.
+>
+> **Made with:** Claude Motion
+
+[Walk a customer through your product — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/motion/product-walkthrough.html)
 
 ## Keep the team aligned
 
@@ -132,25 +222,61 @@ Collaborate from one doc, sheet, board, or dashboard that stays current so every
 
 ### Quarter planning: Plan the quarter together, live
 
-> **Prompt:** Set up a board for Q1 planning with the team, and turn our clusters into a plan when we’re done.
-
 Everyone on the same board with Claude: follow a teammate’s cursor, drop notes, and ask Claude to turn the clusters into a plan.
+
+> **Prompt:** Set up a board for Q1 planning with the team, and turn our clusters into a plan when we’re done.
+>
+> **Made with:** Claude Whiteboards
+
+[Plan the quarter together, live — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/c088b529fbff.html)
 
 ### Onboarding guides that stay current
 
 Build from the benefits deck and process docs already in your Google Drive. When your benefits deck changes, ask Claude to update the guide. Everyone keeps the same link.
 
+> **Prompt:** Turn our benefits outline into a Field Ops onboarding guide for the hires starting before the portal launch. Show the owner and status for each step, and change the guide when the program does.
+>
+> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+>
+> **Made with:** Claude Docs
+
+[Onboarding guides that stay current — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/docs/hr-onboarding.html)
+
 ### Living specs: Write a spec once, and it follows your roadmap
 
 Ask for the spec in Slack with Claude Tag (beta), built from your roadmap in Notion. It comes back as a doc the whole channel can open and comment on, and Claude can update it when the roadmap changes.
+
+> **Prompt:** The team’s asking for the Client Portal PRD in Slack. Draft the spec from our roadmap in Notion, keep the open decisions visible so people can weigh in, and update the auth line on the page once we land it.
+>
+> **Connectors:** [Slack](https://claude.com/marketplace/plugins/slack-connector), [Notion](https://claude.com/marketplace/plugins/notion-connector)
+>
+> **Made with:** Claude Docs
+
+[Write a spec once, and it follows your roadmap — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/docs/product-spec.html)
 
 ### Pipeline dashboards: See your open opportunities as deals move
 
 Ask for a dashboard of your open Salesforce opportunities and share it with your team. It updates as deals move, and colleagues without the Salesforce connector still see current numbers.
 
+> **Prompt:** Make a dashboard of our open Mountain West opportunities in Salesforce that close this quarter: pipeline by stage, the largest deals and who owns them. Keep it current as deals move.
+>
+> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+>
+> **Made with:** Claude Data
+
+[See your open opportunities as deals move — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/dashboards/pipeline-dashboard.html)
+
 ### Campaign briefs: Make a living campaign brief
 
 Bring together the campaign brief and timeline you track in Asana, and your funnel numbers from Amplitude. Your team can comment on it, and ask Claude to refresh the charts as new data comes in.
+
+> **Prompt:** Turn the campaign brief and timeline we track in Asana into one page the team can comment on, and pull the latest funnel numbers from Amplitude. Refresh the charts as new data comes in.
+>
+> **Connectors:** [Asana](https://claude.com/marketplace/plugins/asana-connector), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector)
+>
+> **Made with:** Claude Docs
+
+[Make a living campaign brief — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/docs/marketing-campaign.html)
 
 ## FAQ
 

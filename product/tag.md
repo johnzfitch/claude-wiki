@@ -57,13 +57,19 @@ Tag Claude into any thread in Slack, no matter how long or messy. It reacts to c
 
 @Claude in any thread or channel and it picks up the context everyone already shares. Ask it to run the numbers, file a ticket, or organize a chaotic chat into action items. It reads the room and does the work.
 
+[Tag it in — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/pv-tag-in.html)
+
 ### Set a schedule or let it run long tasks
 
 Give @Claude standing instructions and it works without a mention now or in the future. Ask it to watch a channel, run a weekly digest, flag anything urgent, or page the right person.
 
+[Set a schedule or let it run long tasks — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/pv-digest.html)
+
 ### It jumps in, and can tag you back
 
 @Claude doesn't wait to be asked. It surfaces the thread that went quiet, posts when the deploy is live, and flags the decision that needs your call.
+
+[It jumps in, and can tag you back — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/pv-triage.html)
 
 ## How teams use @Claude
 
@@ -73,21 +79,31 @@ Claude in Slack can share work in the format your team needs, right in the threa
 
 @Claude can manage work in the channels your team never had bandwidth for: monitoring backlogs, triaging alerts, and surfacing what needs a human to review, so work that keeps getting pushed out can finally be completed.
 
+[Watch what matters — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/tag-alert-triage.html)
+
 ### Catch up fast
 
 Get everything you need from a long thread in seconds. @Claude can surface decisions, open questions, and stakeholders, and you see exactly what's waiting on you.
+
+[Catch up fast — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/tag-catch-up.html)
 
 ### Pull numbers: Pull the numbers
 
 Ask @Claude to query your data and it posts results like metrics, benchmarks, and charts in the channel, so the whole team sees the answer and can keep asking questions right there.
 
+[Pull the numbers — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/tag-numbers.html)
+
 ### Draft PRs: Build from the thread
 
 Turn a bug report into a draft PR from the context in the thread without ever leaving Slack. Get more done without switching tabs.
 
+[Build from the thread — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/tag-auth-bugfix.html)
+
 ### Call prep: Prep before calls
 
 Walk into every meeting with a full briefing. CRM notes, recent threads, and call history pulled together before you think to ask.
+
+[Prep before calls — interactive demo](https://assets.claude.ai/brand/artifacts/product/tag/tag-call-prep.html)
 
 ## Core capabilities
 

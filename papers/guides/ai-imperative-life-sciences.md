@@ -344,7 +344,7 @@ The question isn't whether AI will reshape life sciences. It's whether your orga
 
 Join organizations already putting Claude to work.
 
-- [Contact Anthropic's Sales team](https://claude.com/contact-sales) to discuss your use cases and implementation strategy
+- [Contact Anthropic's Sales team](../../product/contact-sales.md) to discuss your use cases and implementation strategy
 - Learn about [Claude for Life Sciences](../../product/solutions/life-sciences.md), trusted by organizations like Eli Lilly, AbbVie, and Sanofi to accelerate scientific discovery
 - Access Claude through the [Claude for Microsoft 365](https://marketplace.microsoft.com/en-us/product/office/wa200010725?tab=overview), [Claude Cowork](../../help/cowork/get-started-with-claude-cowork.md), and [Claude Code](../../claude-code/quickstart.md)
 - Review our enterprise documentation and safety guidelines at https://docs.anthropic.com/ and the [Trust Center](https://trust.anthropic.com/)

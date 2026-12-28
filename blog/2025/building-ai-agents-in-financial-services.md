@@ -13,7 +13,7 @@ In financial services, AI agents are moving beyond pilot programs to deliver con
 
 In banking, wealth management, and insurance, autonomous AI agents are transforming how customers understand spending patterns and find savings opportunities. Among other use cases, these tools spot potential overdraft fees, suggest better savings strategies, and guide financial decisions.
 
-For instance, McKinsey research shows that financial institutions adopting AI agent workflows in fraud detection could generate [two hundred to two thousand percent productivity gains](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/how-agentic-ai-can-change-the-way-banks-fight-financial-crime), while Norges Bank Investment Management (NBIM) employees [save hundreds of cumulative hours per week](../../customers/nbim.md) on analytical and operational tasks using Claude.
+For instance, McKinsey research shows that financial institutions adopting AI agent workflows in fraud detection could generate [two hundred to two thousand percent productivity gains](https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/how-agentic-ai-can-change-the-way-banks-fight-financial-crime), while Norges Bank Investment Management (NBIM) employees [save hundreds of cumulative hours per week](https://claude.com/customers/nbim) on analytical and operational tasks using Claude.
 
 For most organizations, the real challenge isn't adopting AI agents. It's building systems that navigate complex regulations, manage real-time risk, and protect customer assets while improving business outcomes.
 

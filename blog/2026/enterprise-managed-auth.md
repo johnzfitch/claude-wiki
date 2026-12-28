@@ -87,6 +87,6 @@ Enterprise-managed authorization works across three groups: the identity provide
 
 ## Getting started
 
-Enterprise-managed auth is available today in beta for customers on the Claude Team and [Enterprise](../../product/solutions/enterprise.md) plans. [Learn more](../../help/connectors/auto-connect-organization-apps-claude.md) on our Help Center and [apply for access](https://claude.com/form/ema-waitlist) to get started.
+Enterprise-managed auth is available today in beta for customers on the Claude Team and [Enterprise](../../product/solutions/enterprise.md) plans. [Learn more](../../help/connectors/auto-connect-organization-apps-claude.md) on our Help Center and [apply for access](../../product/form/ema-waitlist.md) to get started.
 
 Any identity or MCP provider can add support for enterprise-managed auth by implementing the [open extension](https://blog.modelcontextprotocol.io/posts/enterprise-managed-auth) to the MCP authorization spec. Submit interest to join the beta [here.](https://docs.google.com/forms/d/e/1FAIpQLSf1goHGNDVFK7rncYuh6wnRpWSy7eGOcgL1i8uw3oyKFO9UUA/viewform?usp=sharing&ouid=101055591948883487705)

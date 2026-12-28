@@ -21,33 +21,49 @@ Claude helps retail, travel, telecom, and entertainment companies build and depl
 
 **Retail and marketplace, consumer agent:** A shopper asks for a home office setup for under $800. Your agent searches the catalog, weighs the trade-offs, and builds the cart. It remembers details like a small apartment with no storage for next time.
 
+[Budget to basket in one conversation: Retail and marketplace](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/retail/index.html)
+
 ### Wish list to booking
 
 **Travel, consumer agent:** Travelers answer a few prompts about their destination while your agent finds hotels and flights. It can check a booking status on request and hold a room once the traveler is ready to commit.
+
+[Wish list to booking: Travel](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/travel/index.html)
 
 ### Questions to the right plan
 
 **Telecom, consumer agent:** Customers ask if they’re due for an upgrade, what the early termination fee is, or whether bundling home internet would save money. Your agent compares plans and phones against actual usage, checks what the account qualifies for, and quotes the terms as written.
 
+[Questions to the right plan: Telecom](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/telecom/index.html)
+
 ### Work with Claude to decide what tickets to buy
 
 **Entertainment, consumer agent:** Fans can ask who’s playing this summer, what a Lower Bowl seat includes, or what to do when a show says it’s sold out. Your agent compares tiers with every price all in, shows where the seats are, and holds them while the fan decides.
+
+[Work with Claude to decide what tickets to buy: Entertainment](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/tickets/index.html)
 
 ### Get a morning briefing that flags what needs you
 
 **Retail and marketplace, merchant agent:** Merchant agents watch sales, stock, and pricing across the storefront, flag the listings running low and the ones due for a markdown, and draft a restock plan or a promotion on request. Changes are ready for approval before they reach the storefront.
 
+[Get a morning briefing that flags what needs you: Retail and marketplace](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/retail-merchant/index.html)
+
 ### Find gaps in occupancy
 
 **Travel, merchant agent:** Supplier agents track bookings and occupancy by property, flag what’s pacing behind like Lisbon stays in October, and draft a rate change or a campaign on request. You sign off on changes and updates before they’re applied.
+
+[Find gaps in occupancy: Travel](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/travel-supplier/index.html)
 
 ### Flag rising churn or falling margins in a snapshot
 
 **Telecom, merchant agent:** Operations agents track plans, promotions, and the subscriber base, flag rising churn or falling margin, and draft a retention promotion or a plan change on request. You approve the suggestions.
 
+[Flag rising churn or falling margins in a snapshot: Telecom](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/telecom-ops/index.html)
+
 ### Catch slow sales before the event date arrives
 
 **Entertainment, merchant agent:** Box office agents track sales against your baseline for every event on sale, flag what’s pacing behind, and draft a discount or a hold policy on request. You approve the changes.
+
+[Catch slow sales before the event date arrives: Entertainment](https://assets.claude.ai/brand/artifacts/solutions/commerce/demos-v2/tickets-boxoffice/index.html)
 
 ## Trusted by
 

@@ -39,7 +39,7 @@ WAG is proposed as an [IETF draft](https://datatracker.ietf.org/doc/html/draft-c
 
 ## Getting started
 
-WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for [hosted](../../api-guides/managed-agents/overview.md) and [self-hosted](../../api-guides/managed-agents/self-hosted.md) deployments. To get started, [explore the docs](../../claude-apps/claude-tag/admins/federated-access/authorization-server.md) for Claude Tag or [request access](https://claude.com/form/workload-authorization-grants) for Claude Managed Agents.
+WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for [hosted](../../api-guides/managed-agents/overview.md) and [self-hosted](../../api-guides/managed-agents/self-hosted.md) deployments. To get started, [explore the docs](../../claude-apps/claude-tag/admins/federated-access/authorization-server.md) for Claude Tag or [request access](../../product/form/workload-authorization-grants.md) for Claude Managed Agents.
 
 If you're building an MCP server, you can learn how to [accept WAGs](../../api-guides/managed-agents/accept-workload-auth-grants.md) from Claude Managed Agents, or add support for any agent platform using the [protocol extension](https://github.com/modelcontextprotocol/ext-auth/blob/main/specification/experimental/workload-identity-federation.mdx).
 

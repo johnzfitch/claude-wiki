@@ -200,7 +200,7 @@ You can also escalate to a more expensive model when a less expensive one fails 
 
 The modernized codebase is one output. The others are the workflow that produced it, a written certificate for what counts as correct, a promotion policy your change-management process has already accepted, and an evidence trail for every change that landed. Codify the playbook as a reusable asset, so the pattern is already in place for the next upgrade or rewrite.
 
-Our forward deployed engineers work through these steps with customers on their most critical systems. If you're preparing a modernization, [talk to our team](https://claude.com/contact-sales).
+Our forward deployed engineers work through these steps with customers on their most critical systems. If you're preparing a modernization, [talk to our team](../../product/contact-sales.md).
 
 ## Additional resources
 

@@ -1,6 +1,6 @@
 # Company
 
-Other anthropic.com pages: model overviews, policies, programs.
+Other anthropic.com pages: model overviews, policies, programs, the podcast.
 
 - [About Anthropic Interviewer](about-anthropic-interviewer.md): Anthropic Interviewer is a Claude-powered research tool that conducts conversational interviews at scale. Learn how 81,000 voices are shaping AI development.
 - [Company](about.md): AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
@@ -17,6 +17,7 @@ Other anthropic.com pages: model overviews, policies, programs.
 - [Leadership at Anthropic](leadership.md): Meet the leadership team at Anthropic. Learn about the experienced leaders guiding our mission to build reliable, interpretable, and steerable AI systems.
 - [Legal Center](legal.md): Find the terms and policies that govern your relationship with Anthropic.
 - [Physical AI: Model Hardware Standard case studies](physical-ai.md): See how labs and companies are using the Model Hardware Standard (MHS), a shared specification for AI agents to safely operate physical devices.
+- [Inside Anthropic](podcast.md): How can AI make our lives better? How could it go wrong? And how can we make sure we build it safely? We started Anthropic to answer questions like these. On Inside Anthropic, you’ll meet the people…
 - [Policy on the AI Exponential](policy-on-the-ai-exponential.md): We are sharing two policy proposals to prepare for AI progress: Our Advanced AI Framework and our Economic Policy Framework.
 - [AI policy](policy.md): Anthropic works with governments to build AI policy on the best available evidence. Read our proposals on model safety, national security, and economic futures.
 - [Project Glasswing](project-glasswing.md): A coalition supported by Claude Mythos Preview to find and fix vulnerabilities in the software the world depends on.
@@ -112,6 +113,12 @@ Other anthropic.com pages: model overviews, policies, programs.
 - [QuEra Computing: Using MHS in quantum laser stabilization](physical-ai/quera-computing.md) (2026-08-27): QuEra Computing used the Model Hardware Standard (MHS) to give an AI agent control over parts of the laser system in its quantum computers.
 - [Tetsuwan Scientific: Using MHS to run qPCRs to profile local pollution](physical-ai/tetsuwan-scientific.md) (2026-08-27): Tetsuwan Scientific used the Model Hardware Standard (MHS) to run qPCRs that help profile pollution in California’s San Pedro Creek.
 - [University of Washington Baker and Pinglay labs: Bringing AI agents to the bench](physical-ai/university-of-washington.md) (2026-08-27): A University of Washington PhD student used the Model Hardware Standard (MHS) to monitor instruments remotely and run an agent-supervised qPCR.
+
+## podcast
+
+- [The latest from our biology team](podcast/the-latest-from-our-biology-team.md) (2026-12-17): Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement.
+- [Welcome to Anthropic](podcast/welcome-to-anthropic.md) (2026-12-11): One of the first things every new employee hears is that “Anthropic is not a normal company” in an onboarding talk from our co-founder, Jack Clark. Join us for orientation and listen for yourself.
+- [What could AI help us discover?](podcast/what-could-ai-help-us-discover.md) (2026-12-11): Could AI compress a century of scientific progress into a decade? Meet the scientists trying to make that happen, and hear the story behind one of their first findings.
 
 ## policy
 

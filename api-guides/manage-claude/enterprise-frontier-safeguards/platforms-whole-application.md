@@ -22,7 +22,7 @@ The Claude Console might ask about your end users when you [create the workspace
 * **It asked:** Answering **No** with EFS selected creates or selects the user profile, which is [marked as non-promptable](../user-profiles/promptable-offerings.md). Copy its ID from the Console’s **User profiles** page, and [wait for Anthropic’s approval](platforms-onboard.md#3-wait-for-anthropics-approval).
 * **It didn’t ask, or you turned on EFS with the Admin API:** [Create an `application` user profile](../user-profiles/attribute-requests.md#send-the-create-request) and request EFS approval for it.
 
-To request approval or follow up on it, ask your Anthropic account team. If you don’t have one, contact the [Anthropic sales team](https://claude.com/contact-sales).
+To request approval or follow up on it, ask your Anthropic account team. If you don’t have one, contact the [Anthropic sales team](../../../product/contact-sales.md).
 
 ## 2. Send the user profile ID on every request
 

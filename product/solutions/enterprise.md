@@ -37,11 +37,15 @@ Your engineers and Claude Code work through legacy migrations and technical debt
 
 - Stripe: **1000s** of engineers using Claude Code ([story](../../customers/stripe.md))
 
+[Engineering: Claude at work](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v5/engineering.html)
+
 ### Business teams: Skip the blank page
 
 In [finance](financial-services.md), [legal](legal.md), and [sales](sales.md), the work often starts with a document. Claude brings a solid first draft to contracts, forecasts, and proposals, so your teams have something to build on.
 
 - Advantage Solutions: **70,000+** labor hours a year on track to be redirected ([story](../../customers/advantage-solutions.md))
+
+[Business teams: Claude at work](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v5/business-teams.html)
 
 ### Cybersecurity: Find and fix vulnerabilities in your code
 
@@ -49,11 +53,15 @@ Claude Security (beta) scans your codebase, validates what it finds, and recomme
 
 - Cogent: **97%** faster threat resolution ([story](../../customers/cogent.md))
 
+[Cybersecurity: Claude at work](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v5/cybersecurity.html)
+
 ### Life sciences: Pursue the hard questions
 
 Combing through literature and drafting protocols is slow, careful work. Claude for Life Sciences gives your scientists a head start on both.
 
 - Bristol Myers Squibb: **~5 min** to answer a real-world evidence question, down from up to 2 months ([story](../../customers/bristol-myers-squibb.md))
+
+[Life sciences: Claude at work](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v5/life-sciences.html)
 
 ### Financial services: Analysis you can stand behind
 
@@ -61,11 +69,15 @@ Claude for Financial Services works alongside your analysts on due diligence, mo
 
 - AIG: **90%+** cut in underwriting review time where the tool is live ([story](../../customers/aig-case-study.md))
 
+[Financial services: Claude at work](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v5/financial-services.html)
+
 ### Technology companies: Build Claude into your own products
 
 Claude Platform gives your engineers model access, the Agent SDK, and the building blocks for agents your customers use.
 
 - Zendesk: **1 million** custom agent executions in the first 7 weeks of early access ([story](../../customers/zendesk.md))
+
+[Technology companies: Claude at work](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v5/technology-companies.html)
 
 **Don’t see your challenge?**
 
@@ -127,11 +139,15 @@ Our fastest, most efficient model for high-volume tasks and real-time experience
 
 As an AI safety lab, protection is built in, so you can go further with controls that fit the way you work.
 
+[Data and privacy controls](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v3/data-and-privacy.html)
+
 ### Your data stays yours
 
 By default, we don’t train on your data. HIPAA-ready configuration is available, so you can use our models for your organization’s most consequential work.
 
 [Read our data policy](../../help/privacy-center/data-used-for-training-commercial.md)
+
+[Access by team](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v3/access-by-team.html)
 
 ### Permissions that fit every team
 
@@ -139,11 +155,15 @@ Claude works with your identity provider, so you decide which products and conne
 
 [See how roles work](../../help/team-admin/set-up-role-based-permissions-enterprise.md)
 
+[Monthly spend](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v3/monthly-spend.html)
+
 ### Spending you can predict
 
 Set a maximum for your organization, then control token use by group or individual. Analytics and audit logs offer a clear picture of usage and costs.
 
 [Read the cost guide](../../blog/2026/guide-cost-visibility-control-claude.md)
+
+[Frontier safeguards](https://assets.claude.ai/brand/artifacts/solutions/enterprise/v3/frontier-safeguards.html)
 
 ### Safeguards on your terms
 

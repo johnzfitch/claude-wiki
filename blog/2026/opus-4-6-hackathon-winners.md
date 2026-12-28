@@ -85,4 +85,4 @@ Conductr runs on about 4,800 lines of JavaScript and WebAssembly: a lean build f
 
 Stay tuned for updates on our winners from the Built with Opus 4.7 hackathon.
 
-***[Learn](http://claude.com/community) about our Claude Community programs, including meetups, hackathons, and more.***
+***[Learn](../../product/community.md) about our Claude Community programs, including meetups, hackathons, and more.***

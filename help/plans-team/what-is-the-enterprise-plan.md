@@ -14,7 +14,7 @@ The **[Enterprise plan](../../product/solutions/enterprise.md)** is designed for
 Enterprise plans are available two ways:
 
 - **[Self-serve](https://claude.ai/create/enterprise?utm_source=support&utm_medium=article&utm_content=enterprise-plan_self-serve_intro)** — purchase directly online without sales involvement.
-- **[Sales-assisted](https://claude.com/contact-sales?utm_source=support&utm_medium=article&utm_content=enterprise-plan_contact-sales_intro)** — work with our Sales team for advanced options and dedicated support.
+- **[Sales-assisted](../../product/contact-sales.md)** — work with our Sales team for advanced options and dedicated support.
 
 > **Important:** If your organization currently uses **Chat** and **Chat + Claude Code** seats, or **Standard** and **Premium** seats, refer to the sections at the end of this article for information specific to your plan.
 
@@ -70,7 +70,7 @@ Both self-serve and sales-assisted Enterprise plans include the same features an
 
 |  | Self-serve | Sales-assisted |
 | --- | --- | --- |
-| **How to purchase** | **[Online](https://claude.ai/create/enterprise?utm_source=support&utm_medium=article&utm_content=enterprise-plan_self-serve_intro)** | Through our **[Sales team](https://claude.com/contact-sales?utm_source=support&utm_medium=article&utm_content=enterprise-plan_contact-sales_intro)** |
+| **How to purchase** | **[Online](https://claude.ai/create/enterprise?utm_source=support&utm_medium=article&utm_content=enterprise-plan_self-serve_intro)** | Through our **[Sales team](../../product/contact-sales.md)** |
 | **Minimum number of seats** | 20 | 50 |
 | **Payment methods** | Credit card, ACH\* | Credit card†, ACH, invoicing |
 | **Accepted currency** | USD only | USD only |
@@ -81,9 +81,9 @@ Both self-serve and sales-assisted Enterprise plans include the same features an
 
 †For sales-assisted invoices of $50,000 or more, only bank transfer (ACH or wire) is available.
 
-**When to contact Sales:** If your organization needs invoicing or dedicated customer success management, reach out to our **[Sales team](https://claude.com/contact-sales)** to set up a sales-assisted Enterprise plan.
+**When to contact Sales:** If your organization needs invoicing or dedicated customer success management, reach out to our **[Sales team](../../product/contact-sales.md)** to set up a sales-assisted Enterprise plan.
 
-**Billing currency:** Enterprise is billed in USD on both self-serve and sales-assisted plans. If your Team plan is billed in another currency, **[contact our Sales team](https://claude.com/contact-sales)** to upgrade.
+**Billing currency:** Enterprise is billed in USD on both self-serve and sales-assisted plans. If your Team plan is billed in another currency, **[contact our Sales team](../../product/contact-sales.md)** to upgrade.
 
 ---
 
@@ -107,7 +107,7 @@ Here's what to know about ACH payments:
 
 ### Sales-assisted Enterprise plans
 
-**[Contact our Sales team](https://claude.com/contact-sales)** to discuss your organization's needs.
+**[Contact our Sales team](../../product/contact-sales.md)** to discuss your organization's needs.
 
 ### AWS Marketplace
 
@@ -137,4 +137,4 @@ Some Enterprise organizations are on older seat-based plans that use **Standard*
 
 Seat-based Enterprise plans haven't changed; your seat types, usage limits, and usage credit options will remain as they are until you migrate to the current usage-based billing model. For details on how usage credits work on your plan, see **[Manage usage credits for Team and seat-based Enterprise plans](../team-admin/manage-usage-credits-team-seat-based.md)**.
 
-If you're interested in migrating to the current usage-based model, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
+If you're interested in migrating to the current usage-based model, reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)**.

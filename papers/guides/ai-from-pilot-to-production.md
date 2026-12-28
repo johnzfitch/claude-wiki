@@ -388,7 +388,7 @@ As adoption spreads through the organization, how people and teams work changes.
 
 In that shift, judgment-based skills matter: the ability to identify incorrect outputs, decide which cases require escalation, and detect system drift before it becomes a production issue. These capabilities require deliberate investment in training and role design. Organizations will see the most value when they invest in role clarity early: what each team owns now, what they owned before, and how performance gets measured in the new model.
 
-[How NBIM built AI literacy across the entire investment organization](../../customers/nbim.md)
+[How NBIM built AI literacy across the entire investment organization](https://claude.com/customers/nbim)
 
 Norges Bank Investment Management (NBIM), an Anthropic customer, manages one of the world’s largest sovereign funds. The bank’s challenge wasn’t finding a model that could handle institutional investment analysis but rather ensuring all employees, from portfolio managers to compliance specialists, could use AI effectively. They developed role-specific training paths, launched an AI Ambassador Network of 50 specialists, and measured adoption continuously. Within two months of deployment, more than 600 employees were active users. Internal surveys now show employees saving more than 20% of their time weekly on AI-assisted tasks.
 

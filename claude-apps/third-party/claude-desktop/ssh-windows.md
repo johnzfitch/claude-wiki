@@ -105,7 +105,7 @@ With the OpenSSH client, a Windows device signs in at least twice each time it c
 
 When the session's host asks for the account password, the sign-in dialog has a **Remember password for `<host>`** checkbox.
 
-To turn off saved passwords, set [`disableSshSavedPasswords`](../../../claude-code/desktop.md#managed-settings) to `true` before devices start to use the OpenSSH client. Follow [Add a key to Claude Code managed settings](ssh-access.md#add-a-key-to-claude-code-managed-settings) to put the setting on the device. Neither the Enterprise Admin Console nor a bootstrap server can deliver the setting.
+To turn off saved passwords, set [`disableSshSavedPasswords`](../../../claude-code/desktop.md#managed-settings) to `true` before devices start to use the OpenSSH client. Follow [Add a key to Claude Code managed settings](ssh-access.md#turn-off-local-code-sessions) to put the setting on the device. Neither the Enterprise Admin Console nor a bootstrap server can deliver the setting.
 
 With the setting on, the dialog has no checkbox, and the app doesn't use saved passwords when it connects to a host. The setting doesn't delete those passwords.
 

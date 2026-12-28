@@ -11,4 +11,4 @@ Your Claude API organization's rate limit depends on your usage tier. There are 
 
 If you're seeing 429 errors, you can request higher limits in the Console once you're using at least 50% of your current limits.
 
-Refer to the **[Rate limits page in our Claude Platform Docs](../../api-reference/rate-limits.md)** for more information. For custom limits, **[contact our Sales team](https://claude.com/contact-sales)**.
+Refer to the **[Rate limits page in our Claude Platform Docs](../../api-reference/rate-limits.md)** for more information. For custom limits, **[contact our Sales team](../../product/contact-sales.md)**.

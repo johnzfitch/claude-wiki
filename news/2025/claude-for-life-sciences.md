@@ -143,7 +143,7 @@ Jonah Cool and Eric Kauderer-Abrams, who lead partnerships and R&D for Life Scie
 
 ## Getting started
 
-To learn more about Claude for Life Sciences or set up a demo with our team, see [here](https://claude.com/contact-sales/life-sciences).
+To learn more about Claude for Life Sciences or set up a demo with our team, see [here](../../product/contact-sales/life-sciences.md).
 
 [Claude for Life Sciences](../../product/solutions/life-sciences.md) is available through Claude.com and on the AWS Marketplace, with Google Cloud Marketplace availability coming soon.
 

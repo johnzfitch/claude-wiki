@@ -113,17 +113,33 @@ Create a client-centered practice with support on administrative tasks, follow-u
 
 ### Meeting preparation: Walk in knowing the whole household
 
-> **Prompt:** /pre-meeting the Ostrelbys, Q3 check-in, tomorrow at 10am. Pull their record and open tasks from Wealthbox, performance from Addepar and the plan snapshot from MoneyGuide.
-
 Claude pulls the client record, open items, portfolio, and plan snapshot from your connected systems into one prep doc you can read in 10 minutes.
+
+> **Prompt:** /pre-meeting the Ostrelbys, Q3 check-in, tomorrow at 10am. Pull their record and open tasks from Wealthbox, performance from Addepar and the plan snapshot from MoneyGuide.
+>
+> **Prompt:** [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector), [Addepar MCP](https://claude.com/marketplace/plugins/addepar), Envestnet
+
+[Walk in knowing the whole household — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/meeting-prep.html)
 
 ### Meeting follow-up: Log the follow-up before your next meeting
 
 Claude turns the meeting into a CRM note, the follow-ups you committed to, and the opportunities it heard. You approve once, and Claude writes what you approved to your CRM.
 
+> **Prompt:** /post-meeting for the Ostrelbys' check-in this morning. Use the Zocks summary, draft the note for Wealthbox, and list the follow-ups I committed to plus anything they mentioned that's worth tracking.
+>
+> **Prompt:** [Zocks](https://claude.com/marketplace/plugins/zocks), [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector)
+
+[Log the follow-up before your next meeting — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/meeting-followup.html)
+
 ### Compliance and AI policy: A second read on client-facing language
 
 Claude pre-checks client-facing drafts against the SEC Marketing Rule, flags what may need a closer look, and suggests rewording and disclosures. You get a working file for your CCO and a clean redraft.
+
+> **Prompt:** /compliance on the new Client Stories page for our website before it goes to our CCO. We're an SEC-registered RIA, and the page includes a client review and performance figures.
+>
+> **Prompt:** [Box](https://claude.com/marketplace/plugins/box-connector), [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector), [Addepar MCP](https://claude.com/marketplace/plugins/addepar)
+
+[A second read on client-facing language — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/compliance-email.html)
 
 ## More products for financial advisors
 
@@ -174,7 +190,7 @@ Setting up Claude for Financial Advisors is easy to do, and you don’t need IT 
 
 #### What if my custodian or CRM isn’t on the list yet?
 
-If your custodian or CRM isn’t on our list yet, [let us know](https://claude.com/contact-sales/financial-services). The directory of plugins keeps growing, and we’d love to hear which platforms matter most to your practice.
+If your custodian or CRM isn’t on our list yet, [let us know](../contact-sales/financial-services.md). The directory of plugins keeps growing, and we’d love to hear which platforms matter most to your practice.
 
 #### Which plan do I need?
 

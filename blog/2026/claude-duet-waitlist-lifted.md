@@ -25,7 +25,7 @@ Claude Duet has its own computer and browser in the cloud, so it can keep workin
 
 Claude Duet is now available on iOS, Android, Mac, and the web to all Pro, Max, Ultra, and Team subscribers, except in the EEA, the UK, and Switzerland, where we are working to add support.
 
-Get started with Claude Duet by [downloading the app](../../product/claude-duet.md). Enterprise plans can request private beta access by either reaching out to their account team or filling out our [contact sales form](https://claude.com/contact-sales).
+Get started with Claude Duet by [downloading the app](../../product/claude-duet.md). Enterprise plans can request private beta access by either reaching out to their account team or filling out our [contact sales form](../../product/contact-sales.md).
 
 ## What we learned and improved from the research preview
 

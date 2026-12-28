@@ -47,7 +47,7 @@ Before you continue, check these cases:
 | Case | What to do |
 | --- | --- |
 | **Configure** is still missing. | Check the [cases that need another step](setup-console.md#accept-the-terms). |
-| The organization has or once had EFS only for your own use. | Have your Anthropic account team confirm that you can offer EFS to your customers.<br>Without an account team, contact the [Anthropic sales team](https://claude.com/contact-sales). |
+| The organization has or once had EFS only for your own use. | Have your Anthropic account team confirm that you can offer EFS to your customers.<br>Without an account team, contact the [Anthropic sales team](../../../product/contact-sales.md). |
 | You want to use a key, and **Encryption keys** is still missing after a day. | Ask your account team or [contact support](../../../help/account/get-support.md). |
 
 ## 3. Connect your bucket

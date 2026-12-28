@@ -61,7 +61,7 @@ For details on how seat additions are billed, see **[How am I billed for my Ente
 
 ## Remove seats
 
-**Self-serve Enterprise plans:** Seats cannot be removed during your annual term. You can add seats at any time, but reductions to your seat count only take effect at renewal. If you need to make an exception, contact **[our Sales team](https://claude.com/contact-sales)** to discuss converting to a sales-assisted plan.
+**Self-serve Enterprise plans:** Seats cannot be removed during your annual term. You can add seats at any time, but reductions to your seat count only take effect at renewal. If you need to make an exception, contact **[our Sales team](../../product/contact-sales.md)** to discuss converting to a sales-assisted plan.
 
 **Sales-assisted Enterprise plans:** Contact your account manager to discuss changes to your seat allocation.
 
@@ -98,7 +98,7 @@ Admins and above can manually adjust a member's status (e.g., remove their seat 
 
 **Self-serve Enterprise plans:** An Owner or Primary Owner can cancel your plan from **[Organization settings > Billing](https://claude.ai/admin-settings/billing)**. Cancellation takes effect at the end of your current annual billing cycle—your organization will continue to have access until then.
 
-**Sales-assisted Enterprise plans:** Reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)** to discuss cancellation.
+**Sales-assisted Enterprise plans:** Reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)** to discuss cancellation.
 
 ---
 
@@ -153,7 +153,7 @@ You can also use Advanced Group Mappings with JIT or SCIM to provision users dir
 
 At your next renewal, you will switch to the single Enterprise seat model upon signing a new contract. This seat includes Claude Code, Cowork, Chat and more.
 
-Reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)** with questions about your upcoming renewal.
+Reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)** with questions about your upcoming renewal.
 
 ---
 
@@ -200,10 +200,10 @@ If all your Premium seats are assigned and you need to move one user to Premium 
 
 Seat-based Enterprise plans charge a flat monthly fee per seat that includes usage limits. Owners can enable usage credits to allow team members to continue working after reaching their seat's usage limits. For details, see **[Manage usage credits for Team and seat-based Enterprise plans](manage-usage-credits-team-seat-based.md)**.
 
-For specific information about seat-based Enterprise pricing, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
+For specific information about seat-based Enterprise pricing, reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)**.
 
 ### Transition to the single Enterprise seat
 
-At your next contract renewal, your plan will transition to the usage-based single Enterprise seat model described in the main sections of this article. If you'd like to migrate before your renewal, reach out to your Anthropic Contact or **[our Sales team](https://claude.com/contact-sales)**.
+At your next contract renewal, your plan will transition to the usage-based single Enterprise seat model described in the main sections of this article. If you'd like to migrate before your renewal, reach out to your Anthropic Contact or **[our Sales team](../../product/contact-sales.md)**.
 
 > **Important:** Before you move to the single Enterprise seat, review your organization, group, and individual spend limits in **[Organization settings > Usage](https://claude.ai/admin-settings/usage)**. After the move, they count all usage, not just usage credits, so a low limit can quickly block your users. To learn more, see **[Claude Enterprise seat type migration guide](../general/enterprise-seat-type-migration.md)**.

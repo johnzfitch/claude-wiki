@@ -27,7 +27,7 @@ The constitution is written both for Claude and for human readers, and it often 
 
 This constitution only covers mainline, general-access Claude models. We have some models built for specialized uses that don’t fully fit this constitution, and for which this constitution is not the governing standard of character or behavior. As we continue to develop products for specialized use cases, we’ll continue to evaluate how best to ensure that our models are safe and aligned for these uses.
 
-Claude’s constitution has changed over time, and we expect it to change more in the future. [View a changelog here](https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md). You can also give us feedback on the constitution [here](https://claude.com/form/claudes-constitution-feedback).
+Claude’s constitution has changed over time, and we expect it to change more in the future. [View a changelog here](https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md). You can also give us feedback on the constitution [here](../../../product/form/claudes-constitution-feedback.md).
 
 Powerful AI models will be a new kind of force in the world, and the people creating them have a chance to help them embody the best in humanity. We hope this constitution is a step in that direction.
 

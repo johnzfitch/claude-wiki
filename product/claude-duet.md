@@ -122,7 +122,7 @@ In the Claude app, you open a chat and ask. In Claude Duet, Claude messages you 
 
 ### Which plans include Claude Duet?
 
-Claude Duet is included with Pro, Max, Ultra, and Team plans. It uses your plan’s limits, including for proactive work. Enterprises can request the private beta through our [sales team](https://claude.com/contact-sales).
+Claude Duet is included with Pro, Max, Ultra, and Team plans. It uses your plan’s limits, including for proactive work. Enterprises can request the private beta through our [sales team](contact-sales.md).
 
 ### Where is Claude Duet available?
 
@@ -138,7 +138,7 @@ Claude Duet is designed to check with you before actions like sending a sensitiv
 
 ### Can I use Claude Duet on an Enterprise plan?
 
-Enterprises can request to join the private beta. Contact our [sales team](https://claude.com/contact-sales) and tell us about your organization, and we’ll follow up with next steps.
+Enterprises can request to join the private beta. Contact our [sales team](contact-sales.md) and tell us about your organization, and we’ll follow up with next steps.
 
 ## Work has a new rhythm
 

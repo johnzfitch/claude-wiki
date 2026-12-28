@@ -59,7 +59,7 @@ After the above pretraining process, the model underwent substantial post-traini
 
 Claude Sonnet 4.5 is a hybrid reasoning model, meaning that users can toggle between a default mode with fast responses, or “extended thinking mode," where the model can think for longer. The latter can be used for more complex or difficult problems.
 
-In extended thinking mode, the model outputs a “thought process” (also known as a “chain-of-thought”) that shows its reasoning. As with Claude Sonnet 4 and Claude Opus 4, thought processes from Claude Sonnet 4.5 are summarized by an additional, smaller model if they extend beyond a certain point (that is, after this point the “raw” thought process is no longer shown to the user). However, this happens in only a very small minority of cases: the vast majority of thought processes are shown in full. Developers who require full thought processes with no summarization can opt in to a Developer Mode by [contacting our Sales team](https://claude.com/contact-sales).
+In extended thinking mode, the model outputs a “thought process” (also known as a “chain-of-thought”) that shows its reasoning. As with Claude Sonnet 4 and Claude Opus 4, thought processes from Claude Sonnet 4.5 are summarized by an additional, smaller model if they extend beyond a certain point (that is, after this point the “raw” thought process is no longer shown to the user). However, this happens in only a very small minority of cases: the vast majority of thought processes are shown in full. Developers who require full thought processes with no summarization can opt in to a Developer Mode by [contacting our Sales team](../../product/contact-sales.md).
 
 #### 1.1.3 Crowd workers
 

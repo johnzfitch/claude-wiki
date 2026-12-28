@@ -39,7 +39,7 @@ With EFS, your customer or your company brings the storage for inputs and output
 
 To offer EFS ZDR, both your company and your customers need to be eligible. See the [documentation](../../api-guides/manage-claude/user-profiles/check-eligibility.md) for details on eligibility.
 
-If you or your customers aren't eligible yet, you can [register interest](https://claude.com/form/enterprise-frontier-safeguards) or talk to your account team. In the meantime, those customers can use Claude's most capable models in your product under the default [data retention policy](../../help/team-security/data-retention-practices-covered-models.md).
+If you or your customers aren't eligible yet, you can [register interest](../../product/form/enterprise-frontier-safeguards.md) or talk to your account team. In the meantime, those customers can use Claude's most capable models in your product under the default [data retention policy](../../help/team-security/data-retention-practices-covered-models.md).
 
 ## How it works
 

@@ -51,25 +51,88 @@ Claude and Claude Code are live, built on the same application our commercial cu
 
 ### International governments: Turn department data into national programs
 
-> **Prompt:** Using the attached district health reports and school enrollment data, identify the ten districts where cervical cancer screening rates and secondary school attendance for girls are both below the national median. Draft a brief for the Minister with the overlap, likely causes, and three joint interventions the two ministries could run together.
-
 Join datasets across departments, see where health and education outcomes overlap, and draft briefs with interventions the departments can run together.
+
+> **Prompt:** Using the attached district health reports and school enrollment data, identify the ten districts where cervical cancer screening rates and secondary school attendance for girls are both below the national median. Draft a brief for the Minister with the overlap, likely causes, and three joint interventions the two ministries could run together.
+>
+> **Attachments:** District_Health_Facilities_Q2_2026 (XLSX, 4.2 MB), School_Enrollment_2026 (CSV, 23.6 MB)
+
+[Turn department data into national programs — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/government/govt-internationalgovt.html)
 
 ### Federal civilian agencies: Modernize legacy technology
 
 Update the COBOL backlog years ahead of plan. Claude Code reads legacy systems, documents unrecorded logic, writes tests, and moves modules to modern languages. Your engineers set the architecture and sign off on every merge. Best for agencies running decades-old benefit, tax, and case systems.
 
+> **Prompt:** Analyze the attached COBOL claims-adjudication module. Document business rules, generate a test suite that captures current behavior, then migrate to Java with the same outputs. Flag any rule that looks like dead code or a policy exception. Compare against our existing rules doc.
+>
+> **Attachments:** CLMADJ-legacy (ZIP, 2.4 MB), Business_Rules (MD, 13,203 lines)
+
+```
+› Indexing CLMADJ-legacy… 18 programs · 47,200 lines · 9 copybooks · VSAM + DB2 
+› Tracing the adjudication path · intake → eligibility → pricing → payment 
+› Documented 214 business rules · 63 appear nowhere in Business_Rules.docx 
+› Dead code · 9 rules unreachable since the 2006 eligibility rewrite 
+› Policy exception · 4 hardcoded provider-ID overrides with no policy citation 
+› Generated 340 characterization tests · 12 months of de-identified claims in the repo 
+✓ Migrated adjudication logic to Java 21 · DB2 access behind an adapter 
+✓ All 340 tests match recorded legacy payments to the cent 
+✓ Wrote BUSINESS_RULES.md + FLAGGED_RULES.md · every rule cited to its COBOL paragraph 
+✓ Saved to CLMADJ-java.zip · awaiting engineer review 
+✓ Done in 3h 12m. 13 flagged rules need policy-team sign-off before cutover.
+```
+
 ### National security: Fix vulnerabilities in mission systems
 
 Find exploitable flaws before an attacker does. Claude scans mission codebases, ranks findings by how risky they are, and proposes fixes. Your security team approves every patch. Built for government cybersecurity teams.
+
+> **Prompt:** Scan the attached repository for security vulnerabilities. Rank by severity and reachability, map each to CWE, propose a patch for anything critical, produce a remediation plan sized for a two-week sprint, and map each finding to our ATO controls.
+>
+> **Attachments:** mission-planning-svc (ZIP, 3.4 MB), ATO_Controls (XLSX, 720 KB)
+
+```
+› Indexing mission-planning-svc… 412 files · Go + Python · 38 dependencies 
+› Tracing untrusted input from 14 API entry points to data stores and file parsers 
+› Ranked 14 findings by severity × reachability · 2 critical · 3 high · 6 medium · 3 low 
+› Critical CWE-89 SQL injection in waypoint search · reachable from public search endpoint 
+› Critical CWE-502 unsafe deserialization in mission file import · reachable via unauthenticated upload 
+› Cross-referencing ATO_Controls.xlsx… findings affect 5 controls (SI-10, SI-2, AC-6, CM-7, SA-11) 
+✓ Patches drafted for both criticals: parameterized queries · safe loader (added 6 tests · full suite passes) 
+✓ Saved to critical-fixes.patch · awaiting security team approval 
+✓ Wrote REMEDIATION_PLAN.md · week 1: criticals + 3 highs · week 2: 6 mediums + control evidence · 3 lows to backlog 
+✓ Done in 6m 12s.
+```
 
 ### State and local: Serve residents faster
 
 Clear the backlog and answer residents the same day. A plain-language assistant handles questions on food assistance, health coverage, and housing support around the clock, and hands eligibility decisions and incomplete cases to a caseworker.
 
+> **Prompt:** Let's prep materials for my meetings. This needs Comms team review for public release as an update on the backlog and what we're doing about it. Their comms guidance doc is in my Google Drive. Keep placeholders for date, contact info, and corrective actions. For now, focus on the findings and why we're prioritizing this.
+>
+> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+
+[Serve residents faster — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/government/govt-state-local.html)
+
 ### GovTech: Build the next generation of government software
 
 Ship agentic features into the products your organizations already use. Build on Claude to check applications against local code, draft decisions, and log every step for audit with a person reviewing before anything goes to the applicant.
+
+> **Prompt:** Build an agent for our permitting product that takes a submitted application, checks it against the municipality’s zoning code and fee schedule, drafts the deficiency letter or approval, and writes a structured audit record for every decision. Expose it as an API our front end can call, with a human review step before anything is sent to the applicant.
+>
+> **Attachments:** Zoning_Code_Ch14 (PDF, 6.8 MB), Fee_Schedule_2026 (XLSX, 148 Kb)
+
+```
+› Reading Zoning_Code_Ch14.pdf… 112 pages · 14 districts 
+› Reading Fee_Schedule_2026.xlsx · 38 fee lines 
+› Mapping Permit_Schema.json · 41 fields → zoning checks 
+› Built zoning_check · 27 rules, each cited to Ch. 14 
+› Built fee_calc · deterministic, straight from the schedule 
+› Drafts deficiency letter or approval · cites code + cure 
+✓ Audit record per decision · inputs, rules, citations, fees 
+✓ API · POST /applications/{id}/review · POST /decisions/{id}/approve 
+✓ Human gate · drafts hold at pending_review until approved 
+✓ Ran 48 past applications · matched staff decisions on 45 · 3 flagged 
+✓ Done in 11m 52s. Wrote permit_agent/ · awaiting engineering review.
+```
 
 ## Flexible deployment for any environment
 
@@ -126,7 +189,7 @@ See [Claude for Government administrator guide.](../../claude-apps/government/ov
 
 #### How can my organization access and start using Claude for Government?
 
-Government organizations can start using Claude for Government by submitting a request via the [Contact Sales](https://claude.com/contact-sales) form (choose “Government & Public Sector” as your industry). Claude for Government is available to US federal, state, and local government agencies and qualifying public sector organizations.
+Government organizations can start using Claude for Government by submitting a request via the [Contact Sales](../contact-sales.md) form (choose “Government & Public Sector” as your industry). Claude for Government is available to US federal, state, and local government agencies and qualifying public sector organizations.
 
 To learn more or get started, see the [Claude for Government administrator guide](../../claude-apps/government/overview.md) or contact our Sales team.
 
@@ -249,7 +312,7 @@ California state entities and local governments, including cities and counties, 
 
 To place an order:
 
-1. Work with Anthropic’s public sector team to right-size your order and answer any product questions. Submit a [Contact Sales](https://claude.com/contact-sales) form to begin this process.
+1. Work with Anthropic’s public sector team to right-size your order and answer any product questions. Submit a [Contact Sales](../contact-sales.md) form to begin this process.
 2. Complete Std. Form 20A (Statewide Telecommunications/IT Order Request), listing only the SKUs you need from Exhibit B of the [contract](https://caleprocure.ca.gov/PSRelay/ZZ_PO.ZZ_CTR_SUP_CMP.GBL?Page=ZZ_CTR_SUP_PG&Action=U&SETID=STATE&CNTRCT_ID=STP-GENAI-26-ANTHROPICPBC) (pages 25–26). The electronic form is at [cadtprod.service-now.com/ostp](https://cadtprod.service-now.com/ostp).
 3. Submit Form 20A to CDT. State entities submit through the [OSTP Intake portal](https://cadtprod.service-now.com/stp). Local agencies email the completed form to [CDTStatewides@state.ca.gov](mailto:CDTStatewides@state.ca.gov).
 

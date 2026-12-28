@@ -37,14 +37,14 @@ You can migrate from a Team plan to a self-serve Enterprise plan by following th
 
 ## Migrate from Team to sales-assisted Enterprise
 
-You can migrate from a Team plan to a sales-assisted Enterprise plan through the Anthropic **[sales team](https://claude.com/contact-sales?utm_source=support&utm_medium=article&utm_content=enterprise-plan_contact-sales_intro)**. If your organization is migrating to a sales-assisted Enterprise plan, review the following before your go-live date:
+You can migrate from a Team plan to a sales-assisted Enterprise plan through the Anthropic **[sales team](../../product/contact-sales.md)**. If your organization is migrating to a sales-assisted Enterprise plan, review the following before your go-live date:
 
 - **Plan your activation timing:** Work with your account executive to agree on a go-live time before your contract is countersigned. Once your agreement is countersigned, your organization is provisioned on your contracted start date. Activation may not complete until later that day, so plan your internal rollout for the next business morning to avoid disruption mid-workday.
 - **Expect a brief disruption at cutover:** Your users won’t be able to access Claude while provisioning is in progress. After the migration is complete, all users, including admins and standard users, should log out and log back in to refresh their session and clear any cached legacy settings.
 
 ## Upgrade through AWS Marketplace
 
-The public Claude Enterprise listing on AWS Marketplace doesn't upgrade an existing Team organization. To upgrade through AWS, **[contact sales](https://claude.com/contact-sales)** and ask for a private offer. Not every organization qualifies.
+The public Claude Enterprise listing on AWS Marketplace doesn't upgrade an existing Team organization. To upgrade through AWS, **[contact sales](../../product/contact-sales.md)** and ask for a private offer. Not every organization qualifies.
 
 With a private offer, your organization keeps its conversations, projects, members, and permissions. You'll need to turn some settings back on, such as skills.
 

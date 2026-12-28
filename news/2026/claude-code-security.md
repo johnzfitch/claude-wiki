@@ -46,6 +46,6 @@ Attackers will use AI to find exploitable weaknesses faster than ever. But defen
 
 We’re opening a limited research preview of Claude Code Security to Enterprise and Team customers today. Participants will get early access and collaborate directly with our team to hone the tool’s capabilities. We also encourage open-source maintainers to apply for free, expedited access.
 
-[Apply for access here](https://claude.com/contact-sales/security).
+[Apply for access here](../../product/contact-sales/security.md).
 
 To learn more, visit [claude.com/solutions/claude-code-security](../../product/claude-security.md).

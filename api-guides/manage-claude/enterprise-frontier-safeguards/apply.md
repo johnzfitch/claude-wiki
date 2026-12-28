@@ -11,7 +11,7 @@ Only companies that Anthropic approves can turn on [Enterprise Frontier Safeguar
 
 **Amazon Bedrock:** On Amazon Bedrock, you get access through AWS. To start, see [Enterprise Frontier Safeguards on Amazon Bedrock](setup-amazon-bedrock.md).
 
-**Claude Models on Google Cloud (Google managed):** On Claude Models on Google Cloud (Google managed), you get access through your Anthropic account team. If you don’t have an account team, contact the [Anthropic sales team](https://claude.com/contact-sales). Before you contact them, read [Enterprise Frontier Safeguards on Claude Models on Google Cloud (Google managed)](setup-google-cloud-agent-platform.md).
+**Claude Models on Google Cloud (Google managed):** On Claude Models on Google Cloud (Google managed), you get access through your Anthropic account team. If you don’t have an account team, contact the [Anthropic sales team](../../../product/contact-sales.md). Before you contact them, read [Enterprise Frontier Safeguards on Claude Models on Google Cloud (Google managed)](setup-google-cloud-agent-platform.md).
 
 *Applies to: Claude Platform, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed)*
 

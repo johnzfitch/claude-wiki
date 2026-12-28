@@ -13,6 +13,6 @@ Claude Console organizations linked to a Team plan for monthly API credits move 
 
 If you need higher limits, you can request them in the Claude Console once you're using at least 50% of your current limits. You can view your tier and current limits in the **[Claude Console](https://platform.claude.com/settings/limits)**.
 
-For custom limits or committed capacity, **[contact our sales team](https://claude.com/contact-sales)**.
+For custom limits or committed capacity, **[contact our sales team](../../product/contact-sales.md)**.
 
 Refer to **[our Claude Platform Docs](../../api-reference/rate-limits.md)** to read more about rate limits and usage tiers.

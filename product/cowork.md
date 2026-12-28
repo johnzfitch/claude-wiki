@@ -59,21 +59,105 @@ Available in the Cowork desktop app on Pro, Max, Ultra, and Team plans. Enterpri
 
 ### Schedule reports: Schedule recurring reports, ready for review
 
-> **Prompt:** Every Monday morning, build last week's marketing readout. Pull web views and signups from Amplitude, and the newsletter, social, and webinar numbers from Marketing/Channel-tracker in Drive. Compare everything to the week before. Slide one: company name and the week. Slide two: awareness metrics with anything that moved more than 10% flagged. Slide three: consideration metrics, same flags. Note any trend worth watching and anything you couldn't pull. Save to Marketing/Weekly in Drive.
-
 Schedule a report once and get it daily, weekly, or monthly. Claude pulls the numbers, compares them to the period before, and builds the deck, so Monday starts with the readout instead of the assembly.
+
+> **Prompt:** Every Monday morning, build last week's marketing readout. Pull web views and signups from Amplitude, and the newsletter, social, and webinar numbers from Marketing/Channel-tracker in Drive. Compare everything to the week before. Slide one: company name and the week. Slide two: awareness metrics with anything that moved more than 10% flagged. Slide three: consideration metrics, same flags. Note any trend worth watching and anything you couldn't pull. Save to Marketing/Weekly in Drive.
+>
+> **Plugins:** [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+
+[Schedule recurring reports, ready for review — interactive demo](https://assets.claude.ai/brand/artifacts/product/cowork/program-impact-report-deck.html)
 
 ### Build spreadsheets: Reconcile data in spreadsheets
 
 Hand off recurring close work. Point Claude at the folder of regional exports and budget files, and come back to a working spreadsheet with variances flagged and a note on what didn't reconcile.
 
+> **Prompt:** Our October close is in the Close/October folder. Pull actuals from the four regional exports, roll them into one summary tab, and compare against the budget file. Flag any line where the variance is over 5% or over $50k. Give me a tab per region plus the summary, and a short note on what didn't reconcile.
+>
+> **Plugins:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+
+[Reconcile data in spreadsheets — interactive demo](https://assets.claude.ai/brand/artifacts/product/cowork/workforce-toolkit-viewer.html)
+
 ### Review in bulk: Get a first-pass review of every contract at once
 
 Hand off first-pass contract review. Point Claude at the folder of inbound agreements and your playbook, and come back to a memo per contract with each departure it identifies cited to the clause, and the gaps your playbook doesn't cover marked for you for your review.
 
+> **Prompt:** These vendor agreements in Contracts/Inbound are up for review. Check each one against our playbook in Legal/Playbook.docx and write me a memo per contract: where it departs from our positions, how far, and which departures are worth pushing back on. Cite the clause number for every issue. Flag anything the playbook doesn't cover.
+>
+> **Plugins:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+
+> **Kelmswick Supply Co. — MSA review**
+>
+> *Memo 3 of 12 for Contracts/Inbound · draft v2 (June 30, 2026) · vs Legal/Playbook.docx rev. March 2026 · prepared by Claude, July 9, 2026*
+>
+> **What matters most**
+>
+> Push back hard on two departures (liability cap, one-way indemnity), negotiate two (payment terms, renewal notice), accept one (governing law). Two clauses the playbook doesn't cover — those need you.
+>
+> - **§11.2 · Limitation of liability** — High · Push back
+> - **§14.1 · Indemnification** — High · Push back
+> - **§7.3 · Payment terms** — Medium · Negotiate
+> - **§9.1 · Auto-renewal notice** — Medium · Negotiate
+> - **§16.4 · Governing law** — Low · Accept
+> - **§12.5 · AI-assisted deliverables** — Not covered · Needs you
+> - **§18.2 · Data localization** — Not covered · Needs you
+>
+> **Push back — high severity**
+>
+> **§11.2 · Limitation of liability**
+>
+> - **Playbook:** Cap at 12 months' fees, with carve-outs for confidentiality, IP, and indemnity obligations (playbook §4.1)
+> - **This contract:** Cap at 3 months' fees, no carve-outs
+> - **Gap:** On projected spend (~$45k/month), the cap drops from ~$540k to ~$135k — and a confidentiality breach would sit inside it
+> - **Suggested ask:** Restore the 12-month cap and the three standard carve-outs; the playbook marks both as non-negotiable
+>
+> **§14.1 · Indemnification**
+>
+> - **Playbook:** Mutual indemnity for third-party claims (playbook §5.2)
+> - **This contract:** One-way — we indemnify Kelmswick; no reciprocal obligation
+> - **Gap:** Full asymmetry on third-party IP and negligence claims
+> - **Suggested ask:** Make §14 mutual, mirroring the obligations in §14.2 back to Kelmswick
+>
+> **Negotiate — medium severity**
+>
+> **§7.3 · Invoicing and payment**
+>
+> - **Playbook:** Net 45; late-fee clauses discouraged (playbook §2.3)
+> - **This contract:** Net 20, with 1.5% per month on late balances
+> - **Gap:** 25 days of float on roughly $45k a month, plus late-fee exposure
+> - **Recommendation:** Open at net 45; the playbook allows settling at net 30 with the late fee struck
+>
+> **§9.1 · Term and auto-renewal**
+>
+> - **Playbook:** Non-renewal notice of 60 days or less (playbook §2.6)
+> - **This contract:** 12-month auto-renew with 120-day non-renewal notice
+> - **Gap:** Doubles the notice window; a missed date locks in a full year
+> - **Recommendation:** Counter at 60; 90 is a livable compromise if they hold
+>
+> **Accept — low severity**
+>
+> **§16.4 · Governing law.** The contract selects New York; the playbook prefers Delaware but lists New York as an acceptable alternative (playbook §7.4). No action needed.
+>
+> **Where the playbook is silent**
+>
+> **§12.5 · Ownership of AI-assisted deliverables.** The contract assigns Kelmswick all rights in deliverables "produced in whole or part by automated means." The playbook (rev. March 2026) takes no position on AI work-product.
+>
+> **§18.2 · Data localization.** Adds UK and Swiss residency requirements; playbook guidance covers EU residency only (playbook §6.1). Whether we can operationally commit is a question for you, not the playbook.
+>
+> **Suggested next step**
+>
+> The two high-severity blocks end with language written to be lifted straight into your negotiation email. The other eleven memos in this folder follow the same structure, so the same email skeleton works across the batch.
+>
+> *Reviewed: kelmswick-supply-MSA-v2.docx (14,210 words) against Legal/Playbook.docx rev. March 2026. Clause numbers follow the contract's own numbering.*
+
 ### Analyze notes: Analyze every objection you’ve heard this quarter, in one place
 
 Hand off the read-back. Point Claude at a quarter of call notes and come back to a memo on where every open deal stands, what the customer said was blocking it, and which objections keep coming up, each one quoted from the note it came from.
+
+> **Prompt:** My call notes for this quarter are in Deals/Q3. Read through them and write me a memo: where each open deal stands, what the customer said was blocking it, and who has to sign off. Then a section on objections that came up across more than one deal. Quote the note each point comes from. Call out any account I haven't touched in three weeks.
+>
+> **Plugins:** [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector)
+
+[Analyze every objection you’ve heard this quarter, in one place — interactive demo](https://assets.claude.ai/brand/artifacts/product/cowork/q3-deal-memo-slack.html)
 
 ## Customize Claude with plugins
 

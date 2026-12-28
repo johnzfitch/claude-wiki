@@ -161,7 +161,7 @@ OSS Scanner aims to give open-source maintainers a larger defensive advantage gi
 
 Our [Cyber Verification Program](../../news/2026/cyber-verification-program.md) makes advanced cyber capabilities and reduced blocking classifiers available to defenders. The Defense Access tier should work for most maintainers as it lets you validate bugs such as those from OSS Scanner, including with proof-of-concept exploits.
 
-We also offer maintainers [Claude for OSS](https://claude.com/contact-sales/claude-for-oss), which provides free Claude Ultra subscriptions to help you remediate vulnerabilities and improve your project.
+We also offer maintainers [Claude for OSS](../../product/contact-sales/claude-for-oss.md), which provides free Claude Ultra subscriptions to help you remediate vulnerabilities and improve your project.
 
 *This project is a collaboration between Anthropic’s Frontier Red Team and Safeguards Research team.*
 

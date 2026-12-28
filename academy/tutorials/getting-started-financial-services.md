@@ -24,7 +24,7 @@ Through Model Context Protocol (MCP) connectors, Claude connects directly to lea
 
 To access these connectors, you'll need:
 
-1. **Claude for Financial Services** - [Contact our Sales team](https://claude.com/contact-sales) or visit the [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-nnvi6wff6ef6m) for pricing and implementation details.
+1. **Claude for Financial Services** - [Contact our Sales team](../../product/contact-sales.md) or visit the [AWS Marketplace](https://aws.amazon.com/marketplace/pp/prodview-nnvi6wff6ef6m) for pricing and implementation details.
 2. **Valid licenses** to connect to your preferred data providers.
 
 Your dedicated implementation team will help you connect to the data sources most relevant to your workflows and provide training on how to maximize the value of these integrations.
@@ -46,6 +46,6 @@ Claude for Financial Services includes specialized training and support designed
 - **Best practices guidance** for financial analysis workflows.
 - **Ongoing support** for integration management and optimization.
 
-For questions about Claude for Financial Services, [contact our Sales team](https://claude.com/contact-sales).
+For questions about Claude for Financial Services, [contact our Sales team](../../product/contact-sales.md).
 
 **Note:** Claude for Financial Services is built for research and analysis - not investment advice.

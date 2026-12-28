@@ -192,7 +192,7 @@ To learn more about Claude for Healthcare, see [here](../../product/solutions/he
 
 Our new connectors and Agent Skills are generally available to all Claude subscribers, including Claude Pro, Max, Teams, and Enterprise.
 
-You can also [contact our sales team](https://www.claude.com/contact-sales) to discuss bringing Claude to your organization.
+You can also [contact our sales team](../../product/contact-sales.md) to discuss bringing Claude to your organization.
 
 ## Footnotes
 

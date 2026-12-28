@@ -656,7 +656,7 @@ HIPAA readiness is available on Claude Platform on AWS. To enable it in the Clau
 * **An organization without ZDR:** If your organization has a Zero Data Retention (ZDR) arrangement, set up a separate organization in another AWS account. The separate organization also needs an active private offer.
 * **The Admin role:** [Sign in to the Claude Console](#signing-in) with this role.
 
-If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](https://claude.com/contact-sales).
+If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](../../product/contact-sales.md).
 
 HIPAA readiness applies to your whole organization, and it doesn’t carry over from another Anthropic organization. Before you enable it, check the [feature eligibility table](../manage-claude/api-and-data-retention.md#feature-eligibility) and [What HIPAA readiness does not cover](../manage-claude/api-and-data-retention.md#what-hipaa-readiness-does-not-cover). For requirements, covered features, and what to confirm with your Anthropic account representative, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
 

@@ -57,7 +57,7 @@ To offer ZDR, you need the following. You can get the terms before you finish se
 >
 > If you accepted ZDR terms earlier, ask your account team whether you need to accept new ones. Then, look under **Platform Zero Data Retention terms** in the [Verification Portal](https://portal.anthropic.com/programs/platform-terms) for terms that cover your end customers’ traffic. For an organization on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, [open the portal from the Claude Console](check-eligibility.md#accept-the-terms).
 >
-> If the portal doesn’t show the terms, ask your account team whether you can offer ZDR, which terms apply, and how to accept them. If you don’t have an account team, ask the [Anthropic sales team](https://claude.com/contact-sales).
+> If the portal doesn’t show the terms, ask your account team whether you can offer ZDR, which terms apply, and how to accept them. If you don’t have an account team, ask the [Anthropic sales team](../../../product/contact-sales.md).
 >
 > On any cloud platform, contact your Anthropic account team before you accept, because they might need to set up access. Don’t assume that ZDR is on there until they confirm it. On Amazon Bedrock, Claude Models on Google Cloud (Google managed), and Microsoft Foundry, ZDR can cover the whole account, project, or subscription.
 >

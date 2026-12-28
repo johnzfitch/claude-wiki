@@ -46,4 +46,4 @@ Claude Enterprise uses a simple seat-plus-usage model. Usage is billed at API ra
 
 ## Getting started
 
-Visit our [website](http://claude.ai/create/enterprise) to get started. If your organization needs tailored terms, tiered incentives on usage commitments, HIPAA-readiness, or dedicated support, [contact our sales team](https://claude.com/contact-sales).
+Visit our [website](http://claude.ai/create/enterprise) to get started. If your organization needs tailored terms, tiered incentives on usage commitments, HIPAA-readiness, or dedicated support, [contact our sales team](../../product/contact-sales.md).

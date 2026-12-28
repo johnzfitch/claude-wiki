@@ -123,15 +123,25 @@ See how teams across banking, insurance, and asset management are putting Claude
 
 ### Investment banking: Pitch materials for investment bankers
 
-> **Prompt:** Build a valuation summary slide for the Meridian acquisition using the attached CIM and peer financials. Include peer median and Meridian multiples for EV/Revenue and EV/EBITDA, an implied valuation range across comps, DCF at 10-12% WACC, and precedent transactions. Show current share price vs. implied midpoint with upside, and flag where Meridian sits in the 52-week range. Format for our standard pitch book template in PowerPoint.
-
 Build pitch books, comps tables, and CIMs directly in PowerPoint and Excel. Claude assembles the analysis and formatting while you control the narrative and valuation calls. Best for investment banking.
 
 [Read guide](../../academy/use-cases/update-financial-model-after-earnings.md)
 
+> **Prompt:** Build a valuation summary slide for the Meridian acquisition using the attached CIM and peer financials. Include peer median and Meridian multiples for EV/Revenue and EV/EBITDA, an implied valuation range across comps, DCF at 10-12% WACC, and precedent transactions. Show current share price vs. implied midpoint with upside, and flag where Meridian sits in the 52-week range. Format for our standard pitch book template in PowerPoint.
+>
+> **Attachments:** Meridian_CIM_2026 (pdf, 842 kb), Peer_Financials_Q1 (xlsx, 156 lines)
+
+[Pitch materials for investment bankers — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-pitch-materials.html)
+
 ### Commercial banking: Credit underwriting for commercial bankers
 
 Draft credit memos and underwriting models directly in Excel. Claude pulls spreads, runs ratios, and structures the writeup while you own the credit decision. Best for commercial banking.
+
+> **Prompt:** Spread the last four years of financials for Atlas Manufacturing from this borrower package and map them against our covenant terms. Include income statement, balance sheet, key credit ratios, and cash flow with year-over-year changes. Highlight any covenant breaches or near-misses in FY 2026E. Output as an Excel workbook formatted for Internal Credit Committee review.
+>
+> **Attachments:** Financials_2023-2026 (pdf, 1.2 mb), Covenant_Terms (xlsx, 48 lines)
+
+[Credit underwriting for commercial bankers — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-credit-underwriting.html)
 
 ### Asset management: Portfolio reporting for asset managers
 
@@ -139,9 +149,21 @@ Asset management teams can generate IC memos, performance decks, and portfolio r
 
 [Read guide](../../academy/use-cases/draft-investment-memos.md)
 
+> **Prompt:** Generate the Q1 2026 performance summary for Pinnacle Growth Equity Fund using our holdings data and benchmark returns. Use Brinson-Fachler sector attribution. Include portfolio return vs. benchmark with active return and information ratio, sector contribution to active return in bps, and risk metrics: Sharpe, beta, max drawdown, and active share. Format as a PowerPoint slide for institutional investors.
+>
+> **Attachments:** Holdings_Q1_2026 (csv, 340 lines), Benchmark_Returns (xlsx, 82 lines)
+
+[Portfolio reporting for asset managers — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-portfolio-reporting.html)
+
 ### Actuarial review for insurance teams
 
 Review actuarial workbooks and regulatory filings directly in Excel. Claude validates formulas, flags anomalies, and drafts filing narratives while you retain sign-off on reserves.
+
+> **Prompt:** Review reserve adequacy for Sentinel Casualty's general liability book using the attached actuarial workbook and regulatory filing. Show total selected ultimate, carried reserves vs. indicated with redundancy, and average ultimate trend for accident years 2019-2025. Build a link ratio heatmap showing deviation from the 5-year weighted average across all development periods. Flag any accident years with accelerated development, tail divergence, or elevated initial reporting. Format as a PowerPoint slide for the Board Actuarial Committee.
+>
+> **Attachments:** Reserve_Analysis_2026 (xlsx, 215 lines), Regulatory_Filing (docx, 38 pages)
+
+[Actuarial review for insurance teams — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-actuarial-review.html)
 
 ## More products for financial services
 

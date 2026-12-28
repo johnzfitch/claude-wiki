@@ -31,4 +31,4 @@ Millennium is using its internal AI lab to continue pushing the frontier, pressu
 
 "Claude can reason through risk positions, explain daily changes, and carry what it learned into the next question,” said Peter Nolan, Head of Asset and Wealth Management, at Anthropic. “Millennium’s risk managers will use frontier intelligence to deliver automated recommendations with the goal of saving valuable time.”
 
-Learn more about [Claude for financial services](../../product/solutions/financial-services.md), or [contact our team](https://claude.com/contact-sales) to talk about what Claude can do inside your firm.
+Learn more about [Claude for financial services](../../product/solutions/financial-services.md), or [contact our team](../../product/contact-sales.md) to talk about what Claude can do inside your firm.

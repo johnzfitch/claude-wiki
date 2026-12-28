@@ -21,17 +21,33 @@ Describe a visual and Claude builds a first version, on brand. Refine, share, or
 
 ### Asset creation: Run your next campaign to grow your business
 
-> **Prompt:** Find my weakest revenue month from last year and plan a promo to address it. Draft the strategy, generate the campaign assets in Canva, segment my list in HubSpot, and stage the send. Show me everything before anything goes out.
-
 Dig into your numbers in Intuit QuickBooks, plan a promotion to get sales up, generate branded assets in Canva, and get your next campaign staged in HubSpot. You decide what goes out and when.
+
+> **Prompt:** Find my weakest revenue month from last year and plan a promo to address it. Draft the strategy, generate the campaign assets in Canva, segment my list in HubSpot, and stage the send. Show me everything before anything goes out.
+>
+> **Connectors:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Canva](https://claude.com/marketplace/plugins/canva-connector)
+
+[Run your next campaign to grow your business — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/campaign-assets.html)
 
 ### One-pagers: Turn a proposal into a one-pager
 
 Make something a prospect actually wants to open, without waiting on a design queue, while staying on brand.
 
+> **Prompt:** Turn this proposal into a one-pager a prospect will want to open. Pull their details from Salesforce and export it as a PDF.
+>
+> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+
+[Turn a proposal into a one-pager — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/one-pager.html)
+
 ### Mockups: Mock up the flow before it’s a ticket
 
 Turn a rough idea into a clickable flow your team can react to, before anyone writes a spec.
+
+> **Prompt:** Turn this rough idea into a clickable flow. Share it so the team can react, then open a ticket in Linear once we agree on it.
+>
+> **Connectors:** [Linear](https://claude.com/marketplace/plugins/linear-connector), GitHub
+
+[Mock up the flow before it’s a ticket — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/mockups.html)
 
 ## How it works
 

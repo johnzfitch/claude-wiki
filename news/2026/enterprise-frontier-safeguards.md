@@ -132,4 +132,4 @@ Anthropic doesn’t charge for Enterprise Frontier Safeguards. If customers elec
 
 ## Getting started
 
-Enterprise Frontier Safeguards will roll out to customers in phases, with the goal of making it broadly available later this fall. To request access to Enterprise Frontier Safeguards, please complete this [form](https://claude.com/form/enterprise-frontier-safeguards).
+Enterprise Frontier Safeguards will roll out to customers in phases, with the goal of making it broadly available later this fall. To request access to Enterprise Frontier Safeguards, please complete this [form](../../product/form/enterprise-frontier-safeguards.md).

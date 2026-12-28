@@ -810,7 +810,7 @@ HIPAA readiness is available on Claude Models on Google Cloud (Anthropic managed
 * **An organization without ZDR:** If your organization has a zero data retention (ZDR) arrangement, set up a separate organization in another Google Cloud project. The separate organization also needs active negotiated pricing with Anthropic.
 * **The `roles/claude.admin` role:** [Open the Claude Console](#using-the-claude-console) with this role.
 
-If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](https://claude.com/contact-sales).
+If your organization doesn’t meet these requirements or the **HIPAA compliance** card still doesn’t appear, contact your Anthropic account representative or the [Anthropic sales team](../../../product/contact-sales.md).
 
 HIPAA readiness applies to your whole organization, and it doesn’t carry over from another Anthropic organization. Before you enable it, check the [feature eligibility table](../../manage-claude/api-and-data-retention.md#feature-eligibility) and [What HIPAA readiness does not cover](../../manage-claude/api-and-data-retention.md#what-hipaa-readiness-does-not-cover). For requirements, covered features, and what to confirm with your Anthropic account representative, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
 
@@ -880,7 +880,7 @@ To request higher limits, use the form in the Claude Console:
 
 Anthropic Support reviews your request and replies to the contact email address. Your organization can send one request every 24 hours.
 
-Your organization can’t use the form if it has HIPAA readiness enabled, a zero data retention (ZDR) arrangement, or [customer-managed encryption keys (CMEK) turned on](../../manage-claude/cmek.md#who-can-use-cmek). The page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [contact sales](https://claude.com/contact-sales) instead.
+Your organization can’t use the form if it has HIPAA readiness enabled, a zero data retention (ZDR) arrangement, or [customer-managed encryption keys (CMEK) turned on](../../manage-claude/cmek.md#who-can-use-cmek). The page shows **Contact sales**, or the form shows an error when you send the request. Contact your Anthropic account representative or [contact sales](../../../product/contact-sales.md) instead.
 
 Any other organization can also contact its account representative or sales.
 

@@ -113,4 +113,4 @@ Below, Alexander Bricken, Applied AI Lead for Financial Services, and Nicholas L
 
 ## Getting started
 
-To learn more about using Claude for Financial Services, [see here](../../product/solutions/financial-services.md) or [contact](https://claude.com/contact-sales/financial-services) our sales team. And to see the new features in action and hear directly from financial services leaders, you can also [register here](http://website.anthropic.com/webinars/%20claude-for-financial-services) for our launch webinar.
+To learn more about using Claude for Financial Services, [see here](../../product/solutions/financial-services.md) or [contact](../../product/contact-sales/financial-services.md) our sales team. And to see the new features in action and hear directly from financial services leaders, you can also [register here](http://website.anthropic.com/webinars/%20claude-for-financial-services) for our launch webinar.

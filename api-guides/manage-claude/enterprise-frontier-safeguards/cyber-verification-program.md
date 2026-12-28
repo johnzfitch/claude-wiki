@@ -33,7 +33,7 @@ Without an exemption that covers the program, a workspace on Legacy ZDR gets no 
 
 Instead, send requests that need the program from a workspace that has it turned on and uses EFS or [Anthropic-managed storage](faq.md#glossary).
 
-If you don’t have an exemption that covers the program, contact your Anthropic account team to discuss your options. If you don’t have an account team, contact the [Anthropic sales team](https://claude.com/contact-sales).
+If you don’t have an exemption that covers the program, contact your Anthropic account team to discuss your options. If you don’t have an account team, contact the [Anthropic sales team](../../../product/contact-sales.md).
 
 ## If you use Amazon Bedrock
 

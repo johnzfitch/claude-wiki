@@ -59,29 +59,123 @@ Connect Intuit QuickBooks, HubSpot, Shopify, Stripe, Gusto, Canva and 25 more. N
 
 ### Monday brief: Get a handle on Monday
 
-> **Prompt:** Every Monday at 6:30 AM, post my business brief to my Slack: cash position, weekend sales by café and online, what's committed this week, anything on the watch-list, and the one thing that needs me today. Keep it to what fits on my phone.
-
 Get a brief highlighting your cash, weekend sales, the week ahead, and the one thing that needs your attention today in Slack at 6:30 every Monday, without you asking.
+
+> **Prompt:** Every Monday at 6:30 AM, post my business brief to my Slack: cash position, weekend sales by café and online, what's committed this week, anything on the watch-list, and the one thing that needs me today. Keep it to what fits on my phone.
+>
+> **Plugins:** [Xero](https://claude.com/marketplace/plugins/xero), [Shopify](https://claude.com/marketplace/plugins/shopify), [Gusto](https://claude.com/marketplace/plugins/gusto)
+
+[Get a handle on Monday — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/small-business/smb-monday-brief.html)
 
 ### Close books: Close the books
 
 Claude can check your books against Stripe and Shopify, flag anything odd, and explain the month in plain English, so you can share with your accountant.
 
+> **Prompt:** Close July. Reconcile QuickBooks against my Shopify Payments and Stripe settlements, flag anything uncategorized or duplicated, write the P&L in plain English, and refresh my cash forecast off the closed numbers. I want the packet ready for my accountant by Tuesday.
+>
+> **Plugins:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Stripe](https://claude.com/marketplace/plugins/stripe-connector), [Shopify](https://claude.com/marketplace/plugins/shopify)
+
+> **July 2026 close packet**
+>
+> *Greenleaf Grounds · July 1–31, 2026 · Prepared Aug 3, 2026*
+>
+> **Reconciliation**
+>
+> **Shopify Payments:** 31 payouts, $77,436.15 — matches QuickBooks to the cent.
+>
+> **Stripe:** 9 settlements, $31,778.35 — matches QuickBooks to the cent.
+>
+> **Uncategorized transactions:** 7 → 0, all coded.
+>
+> **Duplicates:** 1 found, held (see below).
+>
+> **Flags for review**
+>
+> **Duplicate vendor bill — held, not paid.** Cascade Packaging bill #4471 ($1,842.00) was entered twice. The second copy is on hold in QuickBooks; nothing left the bank. Confirm and delete it.
+>
+> **Café labor over target.** Labor ran 34.1% of café sales against a 30% target, about $1,700 over, mostly street-fair overtime and two new hires in training.
+>
+> **P&L summary**
+>
+> July brought in **$$112,400**, up 6% from June, led by online orders and wholesale. After $47,900 of coffee and goods, $41,200 of payroll, and $14,800 of everything else, the business kept **$$8,500 — a 7.6% net margin**.That is $1,100 better than June, mostly because green-coffee costs fell under the new supplier contract.
+>
+> **Cash forecast**
+>
+> **Covers Aug 15 payroll with $22K headroom.** $$41.8K cash at close, plus $36.4K in settlements due by Aug 14, less $31.8K in rent, bills, and loan payment and $24.4K in payroll.
+>
+> **Books closed Day 3.**
+
 ### Proposals: Win the work
 
 Send Claude a voice memo and photos from your site visit, get back a proposal in your format, priced from your last three deals and ready for signature once you approve.
+
+> **Prompt:** Here's my voice memo from the Harbor Dental site visit plus photos of their break rooms. Build the wholesale proposal on my template with our standard pricing from past wholesale deals, twelve locations, weekly delivery. Route it for signature when I've approved it.
+>
+> **Plugins:** [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Docusign](https://claude.com/marketplace/plugins/docusign), [Canva](https://claude.com/marketplace/plugins/canva-connector)
+
+> **Wholesale Supply Proposal**
+>
+> **Meridian Roasting Co.**
+>
+> *Prepared for Harbor Dental Group · September 1, 2026*
+>
+> **Scope**
+>
+> Following our August 27 site visit, this proposal covers weekly wholesale coffee and break-room supply for all twelve Harbor Dental locations. Each break room is set up for drip service, and the quantities below are sized to roughly 40 cups per location per day.
+>
+> **Monthly pricing**
+>
+> - **House Blend, whole bean** — 96 five-lb bags at $38.00 — $3,648.00
+> - **Decaf, whole bean** — 24 five-lb bags at $41.00 — $984.00
+> - **Assorted tea** — 12 cases at $29.00 — $348.00
+> - **Creamers, dairy and oat —** 12 locations at $34.00 — $408.00
+> - **Cups, lids and sleeves** — 24 cases at $18.50 — $444.00
+> - **Brewer service and filters** — 12 locations at $25.00 — $300.00
+> - **Weekly delivery, twelve locations** — included
+> - **Total monthly:** $$6,132.00
+>
+> *Pricing matched to your last three wholesale agreements in QuickBooks.*
 
 ### Leads: Never lose a lead
 
 Claude can work all hours, so a 9pm inquiry will get a reply with two real meeting times that land in your CRM before you wake up. You choose how often Claude asks for approval.
 
+> **Prompt:** A wholesale inquiry just came in from Harbor Dental Group asking about coffee service for their offices. Qualify it against my wholesale criteria in HubSpot, draft a reply with two real meeting times from my calendar this week, and log the contact and next step in HubSpot. Don't send anything without me.
+>
+> **Plugins:** [Gmail](https://claude.com/marketplace/plugins/gmail), [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Apollo.io](https://claude.com/marketplace/plugins/apollo-connector)
+
+[Never lose a lead — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/small-business/smb-leads.html)
+
 ### Run your marketing
 
 Keep your signups high. Claude can build a two-week posting calendar with product shots from your store complete with written captions, all for your approval.
 
+> **Prompt:** Coffee-club signups have dipped three weeks running. Build me a two-week posting calendar that pushes the subscription, pull the product images and prices from my Shopify store for the graphics, write the captions, and stage everything for my approval. Nothing posts until I say so.
+>
+> **Plugins:** [Canva](https://claude.com/marketplace/plugins/canva-connector), [Shopify](https://claude.com/marketplace/plugins/shopify)
+
+[Run your marketing — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/small-business/smb-marketing.html)
+
 ### Build agents: Build what we didn’t ship
 
 Run on a system Claude doesn't connect to yet? Tell Claude what the system is and what you need, and it builds the connection so your other workflows can use that data. Read-only to start; any changes wait for your approval.
+
+> **Prompt:** My roastery runs production on BeanTrack and Claude can't see it. Build me a connection so my Monday brief and month-end close can read roast batches and green-coffee inventory. Read-only for now, and I approve any write later.
+>
+> **Plugins:** [Zapier](https://claude.com/marketplace/plugins/zapier-connector)
+
+```
+> My roastery runs production on BeanTrack and Claude can't see it. Build me a connection so my Monday brief and month-end close can read roast batches and green-coffee inventory. Read-only for now, and I approve any write later.
+
+› Checking for an existing connector for BeanTrack… none found
+› Checking for a public API… none. Routing through Zapier
+› Creating Zapier bridge: BeanTrack → Claude (triggers: batch completed, inventory updated)
+✓ Scoped credentials stored (read-only)
+✓ Approval gate: any write action requires owner confirmation
+✓ Registered with router as "beantrack" · available to business-pulse, /close-month, inventory-planner
+› Test pull: 14 batches this week · Harbor Blend green stock: 220 lb (11 days at current velocity)
+✓ Done in 84s.
+```
 
 ## You stay in charge
 

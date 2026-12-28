@@ -321,7 +321,7 @@ The teams in this guide didn't transform how they work in a single step. They ea
 
 ### Get started
 
-- [Contact sales](https://claude.com/contact-sales) for a pilot scoping session
+- [Contact sales](../../product/contact-sales.md) for a pilot scoping session
 - Explore [Claude for Enterprise](../../help/plans-team/what-is-the-enterprise-plan.md)
 
 ### http://claude.com/product/cowork

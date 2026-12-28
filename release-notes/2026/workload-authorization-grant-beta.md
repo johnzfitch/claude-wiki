@@ -13,7 +13,7 @@ You can now give each agent its own short-lived credential through [Workload Aut
 
 Connect your OAuth authorization server in Claude Tag under [**Admin settings > Claude Tag > Federated agent access**](https://claude.ai/admin-settings/claude-tag/federated-cloud-access) to start.
 
-WAG is in public beta for Claude Tag and in private beta for Claude Managed Agents, where you can [request access](https://claude.com/form/workload-authorization-grants).
+WAG is in public beta for Claude Tag and in private beta for Claude Managed Agents, where you can [request access](../../product/form/workload-authorization-grants.md).
 
 - **Launch stage:** Beta
 - **Product:** Claude, Claude Tag, Claude Managed Agents, Claude Platform

@@ -463,7 +463,7 @@ Claude Duet is included with Pro, Max, Ultra and Team plans. It shares your plan
 
 #### How much does the Claude Enterprise plan cost?
 
-The [Claude Enterprise plan](solutions/enterprise.md) is built for large businesses operating at scale. Pricing is $20 per seat per month + tax, plus usage billed at API rates, so cost scales with the models and tasks your team runs. Enterprise is billed annually and includes everything in Team plus advanced security and admin controls, including SCIM, audit logs, custom data retention, and role-based access. You can get started self-serve or [contact sales](https://claude.com/contact-sales) for a tailored quote.
+The [Claude Enterprise plan](solutions/enterprise.md) is built for large businesses operating at scale. Pricing is $20 per seat per month + tax, plus usage billed at API rates, so cost scales with the models and tasks your team runs. Enterprise is billed annually and includes everything in Team plus advanced security and admin controls, including SCIM, audit logs, custom data retention, and role-based access. You can get started self-serve or [contact sales](contact-sales.md) for a tailored quote.
 
 ### Billing and payments
 
@@ -515,4 +515,4 @@ Canceling doesn't delete your data. Your chats, projects, and files stay with yo
 
 #### Does Claude offer volume discounts?
 
-Yes, Claude Enterprise and Claude API pricing can be customized for your organization with volume and committed-spend discounts through our sales team. We don't publish discount rates, so figures you see elsewhere may not reflect our pricing. [Contact sales](https://claude.com/contact-sales) to learn more.
+Yes, Claude Enterprise and Claude API pricing can be customized for your organization with volume and committed-spend discounts through our sales team. We don't publish discount rates, so figures you see elsewhere may not reflect our pricing. [Contact sales](contact-sales.md) to learn more.

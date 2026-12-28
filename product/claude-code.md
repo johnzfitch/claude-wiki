@@ -24,6 +24,112 @@ Other ways to use Claude Code:
 - [JetBrains](https://plugins.jetbrains.com/plugin/27310-claude-code-beta-)
 - [Slack](https://slack.com/oauth/v2/authorize?client_id=1601185624273.8899143856786&scope=app_mentions:read,assistant:write,channels:history,channels:read,chat:write,files:read,files:write,groups:history,groups:read,im:history,im:read,im:write,mpim:history,reactions:write,users:read,users:read.email,commands,search:read.public&user_scope=bookmarks:read,channels:history,channels:read,chat:write,emoji:read,files:read,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,mpim:history,mpim:read,mpim:write,mpim:write.topic,pins:read,reactions:read,reactions:write,remote_files:read,team:read,users:read,users:read.email,search:read.public,search:read.private,search:read.im,search:read.mpim,search:read.files,search:read.users,canvases:read,canvases:write)
 
+> New  
+> Projects New  
+> Artifacts  
+> Customize  
+> More  
+> Pinned  
+> Add a dark mode toggle to settings  
+> Scheduled  
+> Weekly dependency audit  
+> Recents  
+> Fix the double-charge bug in checkout  
+> Write tests for the payments module  
+> Explain what this repo does  
+> Layout's broken on mobile  
+> Debug flaky CI tests  
+> Susan Sample  
+> acme-storefront/Fix the double-charge bug in checkout
+>
+> We're seeing duplicate charges when customers double-click the pay button. Can you find and fix it?
+>
+> I can reproduce it: the checkout form fires two `POST /charges` requests when the button is clicked twice before the first response lands. Tracing where the idempotency key should be.
+>
+> just now  
+> Read 3 files, searched the checkout flow
+>
+> Ran agent · Reproduce the double-submit against a test charge
+>
+> Root cause: `createCharge()` generates a new idempotency key per call instead of per checkout session, so the gateway treats the second click as a fresh charge. Fixing that and disabling the button while a charge is in flight.
+>
+> just now  
+> Edited **charges.ts** +9 -3  
+> Auto  
+> Opus  
+> Extra high
+
+> New  
+> Projects New  
+> Artifacts  
+> Customize  
+> More  
+> Pinned  
+> Add a dark mode toggle to settings  
+> Scheduled  
+> Weekly dependency audit  
+> Recents  
+> Fix the double-charge bug in checkout  
+> Write tests for the payments module  
+> Explain what this repo does  
+> Layout's broken on mobile  
+> Debug flaky CI tests  
+> Susan Sample  
+> acme-dashboard/Add a dark mode toggle to settings
+>
+> Add a dark mode toggle to the settings page. Should remember the choice and follow the system default until they pick one.
+>
+> There's already a `ThemeProvider` wrapping the app but it's hard-wired to light. I'll lift the mode into context, persist it to `localStorage`, and add a Light / Dark segmented control under **Settings → Appearance**.
+>
+> just now  
+> Read 4 files, searched the codebase  
+> Edited **ThemeProvider.tsx** +18 -2  
+> src/theme/ThemeProvider.tsx
+>
+> ```
+>  10 export function ThemeProvider({children}: {children: ReactNode}) {
+>  11 + const prefersDark = useMediaQuery('(prefers-color-scheme: dark)')
+>  12  const stored = localStorage.getItem('theme')
+>  13 + const [mode, setMode] = useState(stored ?? (prefersDark ? 'dark' : 'light'))
+>  14
+>  15 + useEffect(() => {
+>  16 + localStorage.setItem('theme', mode)
+>  17 + }, [mode])
+>  18
+>  19  return (
+>  20  <ThemeContext.Provider value={{mode, setMode}}>
+>  21  {children}
+> ```
+>
+> Edited **settings.tsx** +21 -0  
+> Edited **tokens.css** +24 -0  
+> Ran 2 commands
+>
+> Done — the **Appearance** section now has the toggle. Preview's on the right; flip it and the whole app should follow. Reduce-motion and density rows are stubbed so the page doesn't look bare.
+>
+> just now  
+> #112 acme-dashboard claude/settings-dark-mode-Xk4fq CI  
+> Auto  
+> Opus  
+> Extra high  
+> localhost:5173/settings  
+> Appearance  
+> Theme
+>
+> Choose how the dashboard looks.
+>
+> Light  
+> Dark  
+> Density
+>
+> Compact rows for power users.
+>
+> Default  
+> Compact  
+> Reduce motion
+>
+> Disable animations and transitions.
+
 Salesforce, Pagerduty, PayPal, Accenture, Asana, Rakuten, Block, Databricks, Ramp, Epic, Plaid, Palo Alto Networks, Spotify, StubHub, PWC, Uber, Travelers, Brex, Intercom, Twilio, Stripe, Wiz, Shopify, NASA, Zendesk, Figma
 
 ## Get started with Claude Code
@@ -61,6 +167,73 @@ curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 Or read the [documentation](../claude-code/overview.md)
+
+**Onboarding**
+
+```
+I'm new to this codebase. Can you explain it to me?
+
+⏺︎ I'll analyze the Excalidraw codebase structure and provide a high-level overview.
+
+⏺︎ Analyze(what: "Excalidraw codebase structure and provide a high-level overview of what it is, its main components, and how they're organized. Focus on understanding the project's purpose, architecture, and key features.")
+
+Excalidraw is an open-source virtual whiteboard application with a hand-drawn style. It's designed for creating diagrams, wireframes, and collaborative drawings.
+
+## Purpose
+- Web-based drawing tool with infinite canvas
+- Hand-drawn aesthetic with support for shapes, arrows, text
+- End-to-end encrypted collaboration
+- Works offline as a PWA (Progressive Web App)
+
+## Architecture
+The project is organized as a monorepo with these main components:
+
+1. Core Package (packages/excalidraw)
+- React component library for embedding Excalidraw in any application
+- Handles drawing, rendering, and core functionality
+- Uses roughjs for the hand-drawn style
+- Includes export capabilities (PNG, SVG)
+
+2. Web Application (excalidraw-app/)
+- Full-featured web app at excalidraw.com
+- Built on top of the core package
+- Adds collaboration features, local storage, sharing
+
+3. Support Packages
+- common - Shared utilities and constants
+- element - Element manipulation and type definitions
+- math - Mathematical functions for drawing
+- utils - General utility functions
+
+4. Examples
+- Integration examples (Next.js, browser script)
+- Shows how to embed Excalidraw in different environments
+
+5. Documentation (dev-docs/)
+- API documentation
+- Integration guides
+- Component documentation
+
+## Key Features
+- Real-time collaboration with end-to-end encryption
+- Export to various formats (PNG, SVG, JSON)
+- Customizable drawing tools (rectangle, circle, arrows, freehand)
+- Dark mode support
+- Localization
+- Library of shapes and components
+- Arrow bindings and labels
+- Image support
+
+## Technology Stack
+- React for UI
+- TypeScript for type safety
+- Firebase for collaboration backend
+- Jotai for state management
+- Vite for development and building
+- IndexedDB/LocalStorage for offline storage
+
+The architecture allows for both using Excalidraw as a component in other applications and as a standalone web application with additional features.
+```
 
 ### Code onboarding
 

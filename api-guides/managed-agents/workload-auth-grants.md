@@ -8,7 +8,7 @@ updated: 2026-12-18
 # Workload authorization grants
 
 > [!NOTE]
-> Workload authorization grants are in beta and available by request. [Request access](https://claude.com/form/workload-authorization-grants) for your organization.
+> Workload authorization grants are in beta and available by request. [Request access](../../product/form/workload-authorization-grants.md) for your organization.
 
 Workload authorization grants (WAG) are part of agent identity in Claude Managed Agents. They let an agent access an MCP server under its own identity, not as you. There’s no token or secret for you to create, store, or rotate. WAG is based on the [Workload Authorization Grant draft specification](https://datatracker.ietf.org/doc/draft-carleton-workload-authz-grant/).
 
@@ -26,7 +26,7 @@ You set up the credential once, and Anthropic gets an access token whenever an a
 
 You need the following:
 
-* **Access for your organization:** [Request access](https://claude.com/form/workload-authorization-grants) if you haven’t already.
+* **Access for your organization:** [Request access](../../product/form/workload-authorization-grants.md) if you haven’t already.
 * **An MCP server that supports WAG:** Check the server’s documentation to confirm support. If you run the server yourself, see [Accept workload authorization grants](accept-workload-auth-grants.md).
 * **An agent that uses the server:** See [Declare MCP servers on the agent](mcp-connector.md#declare-mcp-servers-on-the-agent).
 * **Permission to create vaults and credentials in the workspace where your agents run:** The `developer` organization role has this permission in the Default Workspace, and the [Workspace Developer role](../manage-claude/workspaces.md#workspace-roles-and-permissions) has it in other workspaces. Authenticate with [CLI sign-in](../cli-sdks-libraries/cli/authentication.md), [Workload Identity Federation](../manage-claude/workload-identity-federation.md), or a [Developer API key](../manage-claude/api-keys.md). Admin API keys aren’t supported.

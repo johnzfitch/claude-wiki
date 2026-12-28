@@ -125,11 +125,13 @@ Opus 4.8 brings broader, more reliable reasoning to chemistry, structural biolog
 
 ### Bioinformatics analysis
 
-> **Prompt:** Use the scRNA-qc skill to perform QC and filtering on my raw_feature_matrix.h5 file. Apply standard filtering thresholds: min 200 genes per cell, max 6,000 genes per cell, max 15% mitochondrial content. Generate an HTML QC report with UMAP visualization, filtered h5ad file, and metrics CSV showing cells retained vs filtered.
-
 Process genomic data with validated bioinformatics pipelines through Claude Science. Claude connects to 10x Genomics and Benchling, then delivers annotated, reproducible reports you can share with cross-functional teams without needing to provide complex code.
 
 [Learn more](../../academy/tutorials/scvi-tools-bioinformatics-skill-bundle.md)
+
+> **Prompt:** Use the scRNA-qc skill to perform QC and filtering on my raw_feature_matrix.h5 file. Apply standard filtering thresholds: min 200 genes per cell, max 6,000 genes per cell, max 15% mitochondrial content. Generate an HTML QC report with UMAP visualization, filtered h5ad file, and metrics CSV showing cells retained vs filtered.
+>
+> **Plugins:** [10x Genomics Cloud](https://claude.com/marketplace/plugins/10x-genomics-cloud), [Benchling](https://claude.com/marketplace/plugins/benchling)
 
 ### Research synthesis
 
@@ -137,19 +139,171 @@ Survey hundreds of papers in hours instead of weeks. Claude synthesizes findings
 
 [Learn more](../../academy/tutorials/using-the-pubmed-connector-in-claude.md)
 
+> **Prompt:** Search PubMed and bioRxiv for papers published 2023-2025 comparing gene expression in adult vs pediatric liver parenchymal cells. Focus on immune-related pathways. Generate a pathway enrichment bar chart showing gene count comparison between the two populations for the top 14 enriched pathways. Flag any contradictory findings across studies.
+>
+> **Plugins:** [PubMed](https://claude.com/marketplace/plugins/pubmed-connector), [bioRxiv](https://claude.com/marketplace/plugins/biorxiv-connector)
+
 ### Clinical trial protocols
 
 Draft clinical protocols with built-in regulatory cross-referencing. Claude researches FDA guidances, analyzes comparable trials on ClinicalTrials.gov, and generates structured protocol drafts ready for review with biostatisticians and regulatory affairs.
 
 [Learn more](../../academy/tutorials/clinical-trial-protocol-draft-generation.md)
 
+> **Prompt:** Draft a Phase 2 clinical protocol for our Parkinson's drug using the FDA/NIH protocol template. Attached are the biologic summary and Phase 1 results. Include: study synopsis, primary/secondary objectives and endpoints, study design (randomized, double-blind, placebo-controlled), sample size calculation with power analysis, and regulatory references (21 CFR 312, relevant FDA guidances). Use ClinicalTrials.gov to benchmark against 10-15 comparable Phase 2 PD trials.
+>
+> **Plugins:** [Clinical Trials](https://claude.com/marketplace/plugins/clinical-trials-connector)
+
+> **Phase 2 Clinical Trial Protocol**
+>
+> ABX-7291 for Treatment of Parkinson's Disease | DRAFT v0.1
+>
+> **Study Synopsis**
+>
+> **Protocol Title:** A Phase 2, Randomized, Double-Blind, Placebo-Controlled Study to Evaluate the Efficacy and Safety of ABX-7291 in Patients with Early-Stage Parkinson's Disease
+>
+> **Sponsor:** [Sponsor Name]
+>
+> **Phase:** Phase 2
+>
+> **Indication:** Early-stage Parkinson's Disease (Hoehn & Yahr Stage 1-2)
+>
+> **Study Duration:** 24 weeks treatment + 4 weeks follow-up
+>
+> **Objectives and Endpoints**
+>
+> **Primary Objective**
+>
+> Evaluate the efficacy of ABX-7291 compared to placebo in reducing motor symptoms in patients with early-stage Parkinson's disease.
+>
+> **Primary Endpoint**
+>
+> Change from baseline in MDS-UPDRS Part III (Motor Examination) score at Week 24.
+>
+> **Secondary Endpoints**
+>
+> - Change from baseline in MDS-UPDRS Total Score at Week 24
+> - Proportion of patients achieving ≥30% improvement in MDS-UPDRS Part III
+> - Change in PDQ-39 (Quality of Life) score at Week 24
+> - Safety and tolerability (AEs, laboratory parameters, vital signs)
+>
+> **Study Design**
+>
+> This is a Phase 2, randomized, double-blind, placebo-controlled, parallel-group study. Eligible patients will be randomized 1:1:1 to receive ABX-7291 low dose, ABX-7291 high dose, or placebo for 24 weeks.
+>
+> **Sample Size and Rationale**
+>
+> **Total Enrollment:** 120 patients (40 per arm)
+>
+> **Statistical Power:** 80% power at α=0.05 (two-sided)
+>
+> **Expected Effect Size:** 5-point difference in MDS-UPDRS Part III (SD=8)
+>
+> **Dropout Assumption:** 15% (based on comparable Phase 2 PD trials)
+>
+> **Rationale:** Sample size derived from analysis of 12 comparable Phase 2 trials on ClinicalTrials.gov with similar indications and endpoints.
+>
+> **Regulatory References**
+>
+> - 21 CFR 312 (Investigational New Drug Application)
+> - FDA Guidance: Parkinson's Disease: Developing Drugs for Treatment (2023)
+> - ICH E6(R2): Good Clinical Practice
+> - ICH E9: Statistical Principles for Clinical Trials
+>
+> Generated using Clinical Protocol Generation skill
+>
+> Sources: ClinicalTrials.gov (12 comparable studies), FDA guidance documents
+>
+> Ready for review with biostatisticians and regulatory affairs
+
 ### Regulatory affairs
 
 Compile structured submissions from clinical and preclinical data with automatic cross-referencing against FDA guidance. Claude flags gaps in your regulatory package before anything ships.
 
+> **Prompt:** Generate a clinical safety summary for IND Module 2.7.4 from our Phase 1 trial data. Include: study overview, AE summary statistics, safety signals flagged for Phase 2 monitoring (use >3x ULN for lab values, >15% incidence for AEs), and regulatory references (21 CFR 312.32, ICH E2A, FDA guidance). Provide monitoring recommendations for each flagged signal.
+>
+> **Attachments:** ABX4721_AE_Report (XLSX, 142 KB), ABX4721_Lab_Data (XLSX, 287 KB)
+
+> **Clinical Safety Summary**
+>
+> Module 2.7.4 | IND-2024-0892
+>
+> **Study Overview**
+>
+> **Drug:** ABX-4721 (anti-inflammatory biologic)
+>
+> **Phase:** Phase 1
+>
+> **Subjects:** 48 healthy volunteers
+>
+> **Duration:** 12-week duration
+>
+> **Adverse Event Summary**
+>
+> **Total subjects with AEs:** 23 (47.9%)
+>
+> **Serious adverse events:** 2 (4.2%)
+>
+> **Discontinuations due to AEs:** 1 (2.1%)
+>
+> **Deaths:** 0
+>
+> **Safety Signals for Phase 2 Monitoring**
+>
+> **⚠ Hepatic**
+>
+> **Elevated ALT (>3x ULN):** 3 subjects (6.3%)
+>
+> All resolved without intervention within 14 days
+>
+> **→ Recommend:** LFT monitoring at weeks 2, 4, 8
+>
+> **⚠ Injection site reactions**
+>
+> **Mild erythema:** 8 subjects (16.7%)
+>
+> No treatment required
+>
+> **→ Recommend:** Document severity grading in Phase 2
+>
+> **Regulatory References**
+>
+> - 21 CFR 312.32 (IND Safety Reporting)
+> - ICH E2A: Clinical Safety Data Management
+> - FDA Guidance: Premarketing Risk Assessment
+>
+> Generated from uploaded AE reports and lab data
+>
+> All source documents linked for audit trail
+
 ### Legacy code modernization
 
 Build life sciences software faster with Claude Code. Claude helps engineers navigate legacy scientific codebases, write robust code for GxP-regulated environments, and catch compliance issues in PR reviews before they ship.
+
+> **Prompt:** Modernize this FORTRAN 77 pharmacokinetic modeling module to Python 3. Preserve the numerical behavior of the compartmental ODE solver, replace the legacy IMSL calls with SciPy equivalents, add type hints and docstrings, and write pytest cases that validate output against the original within 1e-6 tolerance. Flag any sections where the original logic is ambiguous before making changes.
+>
+> **Attachments:** pk_compartment (F, 142 KB)
+
+```
+I'll modernize the pharmacokinetic module. Let me start by understanding the existing FORTRAN code.
+Reading the source file...
+
+* pk_compartment.f (847 lines, FORTRAN 77)
+* Three-compartment model with IMSL numerical routines
+* Last modified 1998
+
+Mapping the dependencies...
+* 14 IMSL calls (DIVPRK, LSARG, DGEAR)
+* Common blocks for parameter sharing
+* Hardcoded clearance constants in the rate equations
+
+Translating the ODE solver to scipy.integrate.solve_ivp and replacing the IMSL routines with NumPy and SciPy equivalents...
+Adding type hints, docstrings, and a PKParameters dataclass to replace the common blocks...
+Generating pytest cases against the legacy outputs. Validating numerical parity within 1e-6 tolerance...
+Modernization complete.
+* 23 / 23 tests passing
+* Numerical drift below 1e-7
+* Reduced from 847 to 312 lines
+```
 
 ## More products for life sciences
 

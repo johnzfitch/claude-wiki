@@ -8,7 +8,7 @@ updated: 2026-12-18
 # Accept workload authorization grants
 
 > [!NOTE]
-> Workload authorization grants are in beta and available by request. [Request access](https://claude.com/form/workload-authorization-grants) to test your server.
+> Workload authorization grants are in beta and available by request. [Request access](../../product/form/workload-authorization-grants.md) to test your server.
 
 Configure your OAuth authorization server so that agents in [Claude Managed Agents](overview.md) can obtain an access token for your MCP server with their own identity. Anthropic sends your token endpoint a [workload authorization grant](workload-auth-grants.md), a short-lived JSON Web Token (JWT) that identifies an agent and its organization. You verify the grant and return an access token.
 

@@ -72,4 +72,4 @@ Whether you're just beginning to explore AI or already deploying agents at scale
 - **[Customer case studies](https://claude.com/customers):** More stories of how organizations across financial services, healthcare, cybersecurity, and other industries are driving transformation with Claude.
 - **[Anthropic Academy](https://www.anthropic.com/learn):** Access our AI Fluency and Building Agents courses to develop the skills your team needs to work effectively with AI.
 
-[Contact](https://claude.com/contact-sales) our Sales team to learn more.
+[Contact](../../product/contact-sales.md) our Sales team to learn more.

@@ -77,6 +77,6 @@ Jake Stevens and Mauricio Pereira met at the event. Jake is a Rochester Institut
 
 [*Custom Universe on GitHub*](https://github.com/jss8649/image-edit-realtime-hackathon)
 
-*[Learn](http://claude.com/community) about our Claude Community programs, including meetups, hackathons, and more.*
+*[Learn](../../product/community.md) about our Claude Community programs, including meetups, hackathons, and more.*
 
 *\*Sim Francisco is an independent hackathon project that uses forecasting election outcomes as an example. This does not represent an Anthropic endorsement of using AI-simulated election predictions as a use case.*

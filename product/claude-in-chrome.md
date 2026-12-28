@@ -28,6 +28,20 @@ Claude researches and takes action in Chrome. It can click, type, and navigate w
 
 Connect development workflows to Chrome for a partner that tests and iterates with you.
 
+```
+> Think harder...
+
+while(curious) {
+  question everything();
+  dig_deeper();
+  connect_dots(unexpected);
+
+  if (stuck) {
+    keep_thinking();
+  }
+}
+```
+
 ### Uses your everyday tools
 
 Bring Claude into your workflow to make apps work better, without leaving the browser.

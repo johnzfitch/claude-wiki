@@ -38,7 +38,7 @@ In the nonprofit sector, Good Neighbors Korea—a child rights specialist NGO—
 
 ## Building with the developer community
 
-According to our latest [Economic Index](https://www.anthropic.com/economic-index), Korea is among the top dozen countries in the world for Claude.ai use, much of it concentrated in technical and creative work. It is also home to one of our most active developer communities, with startups building for global markets from day one. To support them, [Claude for Startups](../../product/programs/startups.md) is live in Korea, and [Claude Meetups](https://claude.com/community?utm_source=luma) have drawn hundreds of Korean developers since September 2025.
+According to our latest [Economic Index](https://www.anthropic.com/economic-index), Korea is among the top dozen countries in the world for Claude.ai use, much of it concentrated in technical and creative work. It is also home to one of our most active developer communities, with startups building for global markets from day one. To support them, [Claude for Startups](../../product/programs/startups.md) is live in Korea, and [Claude Meetups](../../product/community.md) have drawn hundreds of Korean developers since September 2025.
 
 This week, we co-hosted [Claude Build Day](https://luma.com/ht1jlnwy) with BASS Ventures, bringing together more than 100 Korean founders and developers with engineering, product, and startup leaders from Anthropic for an afternoon of hands-on building. We will also co-host a [Push to Prod](https://luma.com/elhey8nv) hackathon with Replit, Korea Investment Partners, and Korea Investment Accelerator. Startup teams will build with Claude Code and get mentorship from Anthropic and Replit engineers.
 

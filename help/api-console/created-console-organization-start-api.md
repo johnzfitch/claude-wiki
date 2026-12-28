@@ -13,4 +13,4 @@ Claude Max, Ultra, and Team plans include monthly credits for the Claude API. If
 
 Once you’ve purchased usage credits for your account, you’re ready to use the API in your commercial application. You can **[find more information on prepaid billing and credits here](../api-billing/pay-for-my-claude-api-usage.md)**.
 
-If you need custom rate limits, monthly invoicing, or hands-on support, **[contact us](https://claude.com/contact-sales)** for further information.
+If you need custom rate limits, monthly invoicing, or hands-on support, **[contact us](../../product/contact-sales.md)** for further information.

@@ -25,7 +25,7 @@ We wanted every customer to get a knowledgeable answer at any hour and in any la
 
 ## A buying agent that closes the gap
 
-We deployed the agent where customers were already asking questions: on our [Contact Sales](https://claude.com/contact-sales) and [Pricing](../../product/pricing.md#team--enterprise) pages, inside the product, and in our emails. Any customer can find the buying agent within our [Claude.ai](http://claude.ai) product, it’s a simple chat experience to help customers understand what plan is best for them. A customer describes what their team needs, the agent asks a few follow-up questions, and it then answers the ones about pricing, security and data before recommending a plan and seat count. Each conversation ends one of three ways:
+We deployed the agent where customers were already asking questions: on our [Contact Sales](../../product/contact-sales.md) and [Pricing](../../product/pricing.md#team--enterprise) pages, inside the product, and in our emails. Any customer can find the buying agent within our [Claude.ai](http://claude.ai) product, it’s a simple chat experience to help customers understand what plan is best for them. A customer describes what their team needs, the agent asks a few follow-up questions, and it then answers the ones about pricing, security and data before recommending a plan and seat count. Each conversation ends one of three ways:
 
 - **Purchase.** The buyer goes straight to checkout.
 - **Hand-off.** For larger or more complex deals, the agent passes the buyer to a rep along with the full conversation details.
@@ -71,6 +71,6 @@ For example, one of our inside sales reps, Ojas, used to exchange about 10 email
 
 Not long ago, inbound was a queue our team couldn't keep up with. Now it's a conversation any buyer can start at any hour, and our reps spend their time more efficiently. The buying agent is our first step toward agents across the whole customer relationship.
 
-*Ready to build your own? Learn more about [Claude Managed Agents](claude-managed-agents.md)*, or [talk to our team](https://claude.com/contact-sales) about bringing agents to your sales motion.
+*Ready to build your own? Learn more about [Claude Managed Agents](claude-managed-agents.md)*, or [talk to our team](../../product/contact-sales.md) about bringing agents to your sales motion.
 
 *This article was written by Carl Johnson, with contributions from Izzy Lee, Bobby P., Lina Ochman, Yana Gevorgyan, Jerico Johns, and Taylre Duarte.*

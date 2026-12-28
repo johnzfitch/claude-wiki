@@ -62,7 +62,7 @@ On monthly invoicing, we aggregate your usage across API calls, Console usage, a
 
 You can view charges for the current billing period on the **Billing** page (platform.claude.com/spending/billing) in the Claude Console.
 
-If you need custom rate limits, monthly invoicing, or hands-on support, **[contact our Sales team](https://claude.com/contact-sales)**.
+If you need custom rate limits, monthly invoicing, or hands-on support, **[contact our Sales team](../../product/contact-sales.md)**.
 
 ## Update your Console payment method
 

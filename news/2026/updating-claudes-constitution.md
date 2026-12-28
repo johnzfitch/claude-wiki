@@ -49,7 +49,7 @@ This section is intended as context rather than instruction. It isn’t part of 
 
 Creating and training AIs raises many hard questions that aren’t Anthropic’s to settle—for example, questions about the moral status of AIs, and how they should be treated. [As our CEO, Dario Amodei, has said](https://x.com/DarioAmodei/status/2125656399392690605), humans should remain the ones making political and governance decisions through democratic institutions. Different people and societies may well reach different answers. But we have to make our own choices in the meantime, and we aim to do so responsibly.
 
-More than 100 people outside Anthropic, from a variety of professional, political, and religious backgrounds, have given feedback on the constitution or discussed it with us. We invite you to share your own feedback via [this form](https://claude.com/form/claudes-constitution-feedback).
+More than 100 people outside Anthropic, from a variety of professional, political, and religious backgrounds, have given feedback on the constitution or discussed it with us. We invite you to share your own feedback via [this form](../../product/form/claudes-constitution-feedback.md).
 
 You can [read the v2 constitution here](../../company/constitution.md). Below, we provide a more detailed list of other key changes (also posted on [the GitHub changelog](https://github.com/anthropics/claude-constitution/blob/main/CHANGELOG.md)).
 

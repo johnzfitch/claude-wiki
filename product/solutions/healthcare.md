@@ -17,21 +17,276 @@ From health startups to enterprise organizations, teams innovate faster with Cla
 
 ### Prior authorization
 
-> **Prompt:** Help me review this prior authorization for a Medicare patient needing a robotic-assisted lung biopsy. Validate credentials and codes, check coverage requirements, flag missing documentation, and draft a prior authorization recommendation.
-
 Prior authorization reviews take hours of cross-referencing while patients wait. Claude flags documentation gaps, catches who's been overlooked, and drafts requests ready for review.
+
+> **Prompt:** Help me review this prior authorization for a Medicare patient needing a robotic-assisted lung biopsy. Validate credentials and codes, check coverage requirements, flag missing documentation, and draft a prior authorization recommendation.
+>
+> **Attachments:** Fax - Medicare prior auth request (PDF, 4kb), Patient history physical (DOC, 5kb)
+
+> **Prior Authorization Review**
+>
+> **Request Summary**
+>
+> **Patient:** X23F2
+>
+> **Procedure:** Robotic-Assisted Peripheral Lung Biopsy (CPT 32405)
+>
+> **Provider:** Dr. Sarah Chen, Pulmonology Associates
+>
+> **Submitted:** December 18, 2025
+>
+> **Validation Checks**
+>
+> **Provider NPI**
+>
+> **Status:** ✓ Verified
+>
+> **CPT Code (32405)**
+>
+> **Status:** ✓ Verified billable
+>
+> **ICD-10 (R91.1)**
+>
+> **Status:** ✓ Verified
+>
+> **Coverage Policy**
+>
+> **Status:** ✓ LCD L38319 applies
+>
+> **Medical Necessity (LCD L38319)**
+>
+> **Pulmonary nodule on imaging**
+>
+> **Documentation:** 2.3cm spiculated nodule, RUL
+>
+> **Status:** ✓ Met
+>
+> **Tissue diagnosis warranted**
+>
+> **Documentation:** PET SUV 4.2, concerning for malignancy
+>
+> **Status:** ✓ Met
+>
+> **Surgical candidate**
+>
+> **Documentation:** FEV1 78% predicted
+>
+> **Status:** ✓ Met
+>
+> **Less invasive approach tried**
+>
+> **Documentation:** Prior bronchoscopy non-diagnostic
+>
+> **Status:** ✓ Met
+>
+> **Recommendation**
+>
+> ✓ **APPROVE**
+>
+> All LCD L38319 criteria met. Provider verified.
+>
+> **Audit Trail**
+>
+> **NPI lookup**
+>
+> - Source: NPI Registry MCP
+>
+> **ICD-10 validation**
+>
+> - Source: ICD-10 Database MCP
+>
+> **Coverage search**
+>
+> - Source: CMS Coverage Database MCP
+>
+> **Documentation review**
+>
+> - Source: Uploaded files
 
 ### Insurance claims appeals processing
 
 Denied claims cost time and money for everyone. Claude helps providers build stronger appeals, and payers process them faster.
 
+> **Prompt:** Analyze this insurance claim appeal and help me understand why the claim was originally rejected. Cross-reference the patient's medical records and coverage policy to identify whether any supporting justification has been provided. Draft a comprehensive review summary that addresses each denial reason with specific clinical evidence, cites relevant medical necessity criteria, and references any additional applicable information.
+>
+> **Attachments:** Appeal submission (PDF, 8kb), Member medical records (pdf, 14kb)
+
+> **Appeal Review Summary**
+>
+> Lumbar Spinal Fusion L4-L5
+>
+> **Appeal ID:** APL-2024-0284719 | **Member:** UHC-8847291 (62F)
+>
+> **Procedure:** Lumbar spinal fusion L4-L5 (CPT 22612, 22630)
+>
+> **Provider:** James Morrison, MD | **Review Due:** January 17, 2025
+>
+> **Original Denial**
+>
+> **Code: MN-401**
+>
+> **Reason:** Insufficient documentation of failed conservative treatment
+>
+> **Policy Reference:** Section 4.2.1
+>
+> **Code: MN-403**
+>
+> **Reason:** Required interventional treatments not documented
+>
+> **Policy Reference:** Section 4.2.3
+>
+> **Gap identified:** ESI #3 procedure note was missing from original submission.
+>
+> **Policy Criteria Review**
+>
+> **Failed conservative treatment ≥6 months**
+>
+> **Evidence:** 9 months documented
+>
+> **Status:** ✅ Met
+>
+> **Trial of ≥2 NSAIDs**
+>
+> **Evidence:** Naproxen, Meloxicam
+>
+> **Status:** ✅ Met
+>
+> **Physical therapy ≥12 sessions**
+>
+> **Evidence:** 18 sessions, documented plateau
+>
+> **Status:** ✅ Met
+>
+> **≥3 epidural steroid injections**
+>
+> **Evidence:** 3 ESIs with diminishing relief
+>
+> **Status:** ✅ Met
+>
+> **MRI within 90 days**
+>
+> **Evidence:** 10/28/24 (51 days prior)
+>
+> **Status:** ✅ Met
+>
+> **Functional impairment**
+>
+> **Evidence:** ODI score 44 (threshold: >40)
+>
+> **Status:** ✅ Met
+>
+> **Recommendation**
+>
+> ✅ **APPROVE APPEAL**
+>
+> 1. ESI #3 procedure note now included — addresses primary gap from original denial
+> 2. All policy criteria met with supporting clinical documentation
+> 3. Progressive functional decline despite completed conservative pathway
+>
+> **Alternative Recommendations**
+>
+> **Peer-to-peer review**
+>
+> **Recommendation:** Not required — documentation complete
+>
+> **Request additional records**
+>
+> **Recommendation:** Not required — all criteria addressed
+>
+> **Uphold denial**
+>
+> **Recommendation:** Not supported — gap resolved
+>
+> **Audit Trail**
+>
+> **Original claim denied (MN-401, MN-403)**
+>
+> - Date: 12/02/2024
+>
+> **Appeal received**
+>
+> - Date: 12/18/2024
+>
+> **Recommendation: Approve**
+>
+> - Date: 12/18/2024
+>
+> Generated by Claude | Requires reviewer sign-off before member notification
+
 ### Triaging: Care coordination and patient messaging triage
 
 Sort hundreds of patient messages a day in seconds. Claude identifies urgent issues, drafts responses for routine questions, and routes the rest to the experts.
 
+> **Prompt:** Here are today's patient portal messages. Sort them into clinical questions, refill requests, scheduling, and billing. Draft replies to the scheduling and billing messages for my review. For the clinical questions, surface the ones I may want to look at sooner and show me why, then summarize the rest.
+>
+> **Attachments:** Patient Portal Batch 1 (csv, 10kb), Patient Portal Batch 2 (csv, 9kb)
+
+[Care coordination and patient messaging triage — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/healthcare/triage.html)
+
 ### Ambient scribing for clinical documentation
 
 With Claude's Developer Platform, health startups can build breakthrough products for medical scribing, chart reviews, and clinical decision support. Less time documenting, more time with patients.
+
+> **Prompt:** Here's the recording from my visit with the patient. Generate clinical documentation including the visit summary, assessment, and plan. Flag anything that needs my review before signing.
+>
+> **Attachments:** Patient visit recording dec18 (MP3, 13min), Patient chart MRN 4892 (pdf, 14kb)
+
+> **Clinical Documentation**
+>
+> Generated from visit recording | Dec 18, 2025 | 12:34 PM
+>
+> **Patient**
+>
+> **[Name]** | **DOB:** XX/XX/XXXX | **MRN:** 4892
+>
+> **Visit Summary**
+>
+> **Chief complaint**
+>
+> Persistent cough and fatigue for 2 weeks
+>
+> **History of present illness**
+>
+> Patient reports dry cough beginning approximately 14 days ago, worsening over the past week. Associated fatigue and mild shortness of breath with exertion. Denies fever, chills, or night sweats. No recent travel or known sick contacts.
+>
+> **Physical Exam**
+>
+> **Vitals:** BP 128/82, HR 78, Temp 98.4°F, SpO2 97%
+>
+> **General:** Alert, no acute distress
+>
+> **Lungs:** Clear to auscultation bilaterally, no wheezes or crackles
+>
+> **Cardiac:** Regular rate and rhythm
+>
+> **Assessment**
+>
+> 1. Acute bronchitis (ICD-10: J20.9) ✓
+> 2. Fatigue (ICD-10: R53.83) ✓
+>
+> **Plan**
+>
+> ⚠️ **REVIEW:** Confirm benzonatate dosage - patient mentioned sensitivity to similar medications
+>
+> ☐ Benzonatate 100mg TID PRN cough x 7 days
+>
+> ☐ Rest and increased fluids
+>
+> ☐ Return if symptoms worsen or fever develops
+>
+> ☐ Follow-up in 2 weeks if not improving
+>
+> **Review Flags**
+>
+> ⚠️ **Medication:** Confirm benzonatate dosage given patient history
+>
+> ⚠️ **Billing:** Verify E/M level matches documentation
+>
+> Ready for signature: [Sign] [Edit] [Add addendum]
+>
+> Plugins used: ICD-10 | NPI Registry
+>
+> Generated in 47 seconds from 12-minute recording
 
 ## Powering leading healthcare organizations
 

@@ -78,7 +78,7 @@ To move that customer to EFS, follow these steps:
 5. [Mark the customer again](platforms-onboard.md#2-create-and-mark-the-user-profile).
 6. [Check their status](platforms-onboard.md#3-wait-for-anthropics-approval). Wait for Anthropic to approve the user profile before you move their requests to a workspace with EFS on.
 
-For any other cause, ask your account team. If you don’t have one, contact the [Anthropic sales team](https://claude.com/contact-sales).
+For any other cause, ask your account team. If you don’t have one, contact the [Anthropic sales team](../../../product/contact-sales.md).
 
 ## A bucket’s activation is refused after you deleted the customer’s user profile
 

@@ -43,25 +43,84 @@ Your team starts from ready-made sales skills, adds its own plays and qualificat
 
 ### Account research: Account briefs and plans
 
-> **Prompt:** Research Lakeshore Industrial Group across the web, filings, recent news, and our CRM. Give me a one-page brief in our account-plan format.
-
 Ask Claude to research an account across the web, filings, news, and your CRM. Get a one-page brief or a full account plan in your team's format, every fact linked to its source, ready before the first call.
+
+> **Prompt:** Research Lakeshore Industrial Group across the web, filings, recent news, and our CRM. Give me a one-page brief in our account-plan format.
+>
+> **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+
+> **Account Brief: Lakeshore Industrial Group**
+>
+> *Prepared September 1, 2026 · Account owner: Marcus Nguyen · NYSE: LIG · Renewal: March 2027*
+>
+> **Snapshot**
+>
+> Cleveland-based industrial equipment maker and distributor; ~11,400 employees across Fluid Systems, Automation, and Aftermarket Services (FY2025 Form 10-K). FY2025 revenue $3.2B, up 6% year over year; Automation is the fastest-growing segment at +14% (10-K, p. 38).
+>
+> **What changed in the last 90 days**
+>
+> - **Jul 14** — Acquiring Danvers Automation for $410M; close expected in Q4.
+> - **Aug 6** — Q2 revenue of $842M beat guidance; full-year outlook raised to 7–8%.
+> - **Aug 19 —** Elena Barna named CIO, tasked with consolidating 40+ plant systems (Manufacturing Dive).
+> - **Risk flag** — Precision-sensor supply constraints cited as a margin risk (Q2 Form 10-Q, Item 1A).
+>
+> **Where we stand**
+>
+> - 240 seats live in Aftermarket Services; $186K ARR; renews March 2027.
+> - Expansion opportunity: 600 Automation seats, ~$310K, Stage 3 (CRM · Opp #4482).
+> - June 18 QBR: champion Fatima Davis cited 30% faster claims turnaround; asked for a security review.
+>
+> **Opportunities and risks**
+>
+> - **Danvers integration:** consolidation is the wedge for the Automation expansion — propose at Q4 close.
+> - **New CIO:** Barna owns the consolidation budget; no relationship yet.
+> - **Spending review:** company-wide procurement pause runs through Q3 close. Reg. (EU) 2024/1689, Art. 10(3)
+>
+> **Next steps**
+>
+> - Deliver the security review package from the June QBR within two weeks.
+> - Re-scope Opp #4482 to add Danvers seats once the acquisition closes.
+> - Get introduced to Elena Barna via Fatima Davis before Lakeshore's October planning cycle.
 
 ### Meeting prep: Get a daily brief every morning
 
 A scheduled Claude task reads your calendar, finds each external meeting, and sends a brief to Slack: attendee bios, your last email threads, open opportunities in HubSpot, recent company news, and three talking points.
 
+> **Prompt:** Every weekday morning, find my external meetings and send me a brief for each: attendee bios, our last email threads, open opportunities in HubSpot, recent company news, and three talking points.
+>
+> **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+
+[Get a daily brief every morning — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-meeting-prep.html)
+
 ### Proposals and RFPs: Build customer-ready proposals from call notes
 
 Claude for PowerPoint builds the proposal in your template from the Gong transcript, the account brief, and your pricing. Claude for Word drafts the RFP response from your answer library with tracked changes for review.
+
+> **Prompt:** Build the proposal deck in our template from the Fireflies transcript, the account brief, and our pricing.
+>
+> **Connectors:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Fireflies](https://claude.com/marketplace/plugins/fireflies)
+
+[Build customer-ready proposals from call notes — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-proposals.html)
 
 ### Pipeline and forecast: Support pipeline review and weekly forecasts
 
 /sales:pipeline-review pulls the team's open opportunities, flags stalled deals, stage-age outliers, and missing next steps, and /sales:forecast produces best, likely, and worst case with one action per at-risk deal, in the format leadership expects.
 
+> **Prompt:** /sales:pipeline-review — review the team's open opportunities and flag stalled deals, stage-age outliers, and missing next steps. Then /sales:forecast best, likely, and worst case with one action per at-risk deal.
+>
+> **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+
+[Support pipeline review and weekly forecasts — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-pipeline.html)
+
 ### CRM updates: Get follow-up and notes after every call
 
 /sales:call-summary turns the Gong or Fireflies transcript into the follow-up email, next steps, and structured CRM fields: use case, competition, decision process, and risks. Reps review and send; the record stays current without an evening of data entry.
+
+> **Prompt:** /sales:call-summary — turn this call transcript into the follow-up email, next steps, and the CRM fields: use case, competition, decision process, and risks.
+>
+> **Connectors:** [Fireflies](https://claude.com/marketplace/plugins/fireflies), [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+
+[Get follow-up and notes after every call — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-crm-updates.html)
 
 > “With Salesforce in Claude, our sellers turn live data into meeting briefings in seconds instead of hours. As our sales team grows, every new rep starts with a full picture of the law firms we serve.”
 >

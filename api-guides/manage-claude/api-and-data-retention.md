@@ -37,7 +37,7 @@ Under a Legacy ZDR arrangement, Anthropic does not store customer prompts or res
 
 Whom to contact for ZDR depends on your platform:
 
-* **Claude API:** Contact the [Anthropic sales team](https://claude.com/contact-sales).
+* **Claude API:** Contact the [Anthropic sales team](../../product/contact-sales.md).
 * **Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS:** Contact your Anthropic account representative.
 * **Claude in Microsoft Foundry:** See [Legacy ZDR on Claude in Microsoft Foundry](microsoft-foundry-data-handling.md#legacy-zero-data-retention), which also says where ZDR is enabled.
 
@@ -143,11 +143,11 @@ If you’re an organization admin, what to do depends on the **HIPAA compliance*
 
 * If the **Enable** button is disabled, contact [Anthropic support](https://support.claude.com) or your account team.
 * If your company confirmed that the organization doesn’t process PHI, the Claude Console hides the card. Use a separate organization for workloads that process PHI.
-* If you can’t see the card for another reason, contact the [Anthropic sales team](https://claude.com/contact-sales). Anthropic executes the BAA and enables HIPAA readiness for your organization.
+* If you can’t see the card for another reason, contact the [Anthropic sales team](../../product/contact-sales.md). Anthropic executes the BAA and enables HIPAA readiness for your organization.
 
 #### Contact sales (custom BAA)
 
-If your organization requires a negotiated or custom BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). Anthropic executes the BAA and enables HIPAA readiness for your organization.
+If your organization requires a negotiated or custom BAA, contact the [Anthropic sales team](../../product/contact-sales.md). Anthropic executes the BAA and enables HIPAA readiness for your organization.
 
 #### Build with eligible features
 
@@ -382,7 +382,7 @@ No. HIPAA readiness is enforced at the organization level, so your non-HIPAA wor
 
 **How do I request HIPAA-ready API access?**
 
-Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](https://platform.claude.com/data-controls/privacy) page (`platform.claude.com/data-controls/privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](https://claude.com/contact-sales). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
+Eligible organizations can enable HIPAA readiness directly in the Claude Console: an organization admin reviews and executes Anthropic’s standard BAA on the [Data privacy](https://platform.claude.com/data-controls/privacy) page (`platform.claude.com/data-controls/privacy`). If you can’t open that page or find the option, ask an organization admin to enable HIPAA readiness for you. For the steps, see [Getting started with HIPAA readiness](#getting-started-with-hipaa-readiness). If your organization requires a negotiated BAA, contact the [Anthropic sales team](../../product/contact-sales.md). If an organization admin can’t enable HIPAA readiness in the Console, see [Get help enabling in the Console](#get-help-enabling-in-the-console).
 
 **Does this apply to Amazon Bedrock or Google Cloud?**
 
@@ -414,7 +414,7 @@ No, Claude for Excel is not currently ZDR-eligible.
 
 **How do I request ZDR?**
 
-On the Claude API, contact the [Anthropic sales team](https://claude.com/contact-sales). For other platforms, see [Legacy zero data retention (Legacy ZDR)](#legacy-zero-data-retention-legacy-zdr).
+On the Claude API, contact the [Anthropic sales team](../../product/contact-sales.md). For other platforms, see [Legacy zero data retention (Legacy ZDR)](#legacy-zero-data-retention-legacy-zdr).
 
 ## Related resources
 

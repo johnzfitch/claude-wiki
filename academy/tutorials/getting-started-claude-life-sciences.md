@@ -12,7 +12,7 @@ Claude for Life Sciences enhances Claude with specialized capabilities for life 
 
 ## How do I access life sciences tools and features?
 
-Individuals can access Claude for Life Sciences features and tools from a [Claude Pro](../../product/pricing.md), [Claude Max](../../product/pricing.md), or [Claude Ultra](../../product/pricing.md) account, and teams can access through a [Team or Enterprise plan](../../product/pricing.md). For questions about Claude for Life Sciences for enterprise contact our [Sales team](https://claude.com/contact-sales/life-sciences).
+Individuals can access Claude for Life Sciences features and tools from a [Claude Pro](../../product/pricing.md), [Claude Max](../../product/pricing.md), or [Claude Ultra](../../product/pricing.md) account, and teams can access through a [Team or Enterprise plan](../../product/pricing.md). For questions about Claude for Life Sciences for enterprise contact our [Sales team](../../product/contact-sales/life-sciences.md).
 
 ## Connectors for the life sciences development cycle
 

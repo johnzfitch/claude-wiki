@@ -246,6 +246,6 @@ The security review your team runs before the pilot. Chapter 2, Setting up for a
 
 [Scaling workflows with Claude at your organization](../../academy/tutorials/scaling-workflows-cowork-organization.md)
 
-Ready to roll out Claude to your revenue organization? [Contact sales](https://claude.com/contact-sales).
+Ready to roll out Claude to your revenue organization? [Contact sales](../../product/contact-sales.md).
 
 https://claude.ai/

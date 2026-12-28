@@ -435,7 +435,7 @@ We are also expanding the rollout of an API feature that helps guard against ill
 
 Some more complex forms of AI model misuse can be detected only when observing patterns across multiple requests. For this reason, powerful models like Claude Fable 5.2 and Claude Mythos 5.2 [rely on](../../help/privacy-legal/covered-models.md) safeguards that monitor a window of usage data (as opposed to individual responses). With [Enterprise Frontier Safeguards](enterprise-frontier-safeguards.md), automated safety monitoring is run on prompts and responses that are stored in a customer’s infrastructure, making it compatible with zero data retention (ZDR). Enterprise Frontier Safeguards is now in private beta with customers like Bridgewater, Salesforce, and Stripe.
 
-Enterprise customers can request access to Enterprise Frontier Safeguards by contacting their account team or by completing [this form](https://claude.com/form/enterprise-frontier-safeguards). Eligible customers can continue using Claude Fable 5.2 and Claude Mythos 5.2 with zero data retention before implementing safety monitoring with EFS. For other customers, we have 30-day retention for safety monitoring.
+Enterprise customers can request access to Enterprise Frontier Safeguards by contacting their account team or by completing [this form](../../product/form/enterprise-frontier-safeguards.md). Eligible customers can continue using Claude Fable 5.2 and Claude Mythos 5.2 with zero data retention before implementing safety monitoring with EFS. For other customers, we have 30-day retention for safety monitoring.
 
 ## Availability
 

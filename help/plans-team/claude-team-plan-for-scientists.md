@@ -62,7 +62,7 @@ This applies only to workspaces that were already on the discounted Team plan be
 
 ### My university already has a Claude Enterprise agreement. Should I use this?
 
-Check with your institution first. If your campus has a Claude agreement, contact your account administrator. This plan is for small research groups whose institutions don’t have an enterprise agreement in place. If you’re an institution interested in Claude Enterprise, please **[contact us](https://claude.com/contact-sales)** and a member of our team will get in touch.
+Check with your institution first. If your campus has a Claude agreement, contact your account administrator. This plan is for small research groups whose institutions don’t have an enterprise agreement in place. If you’re an institution interested in Claude Enterprise, please **[contact us](../../product/contact-sales.md)** and a member of our team will get in touch.
 
 ### What if my group stops using it?
 

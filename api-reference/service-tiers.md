@@ -11,7 +11,7 @@ updated: 2026-12-06
 > Service tiers are legacy.
 
 > [!WARNING]
-> Priority Tier capacity commitments are no longer available for purchase. Organizations with an existing commitment can continue to use Priority Tier through their contract end date, and this page remains available as a reference for them. If you need guaranteed capacity, [contact sales](https://claude.com/contact-sales).
+> Priority Tier capacity commitments are no longer available for purchase. Organizations with an existing commitment can continue to use Priority Tier through their contract end date, and this page remains available as a reference for them. If you need guaranteed capacity, [contact sales](../product/contact-sales.md).
 
 Anthropic offers three service tiers:
 

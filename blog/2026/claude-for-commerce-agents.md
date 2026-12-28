@@ -98,7 +98,7 @@ Companies that serve shoppers, travelers, subscribers, and merchants build and r
 
 ## Getting started
 
-The blueprint is available today. [Contact our sales team](https://claude.com/contact-sales) to learn more, schedule a demonstration, or discuss how to implement for your organization.
+The blueprint is available today. [Contact our sales team](../../product/contact-sales.md) to learn more, schedule a demonstration, or discuss how to implement for your organization.
 
 1. Fork the repository at [github.com/anthropics/commerce-agents](https://github.com/anthropics/commerce-agents).
 2. Read the engineering deep-dive at [claude.com/blog/the-anatomy-of-effective-commerce-agents.](the-anatomy-of-effective-commerce-agents.md)

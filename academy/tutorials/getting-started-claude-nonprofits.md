@@ -14,7 +14,7 @@ Claude for nonprofits is available on the Team and Enterprise plans at nonprofit
 
 Both plans include access to the same models as our standard Team and Enterprise plans, with a minimum of 2 seats for teams under 150.
 
-To get started, verify your nonprofit status through our partner Goodstack by completing [this short form](https://validate.poweredbypercent.com/anthropic). The verification process takes 2–3 minutes for Team plans. For Enterprise pricing, [contact our sales team](https://claude.com/contact-sales/nonprofits).
+To get started, verify your nonprofit status through our partner Goodstack by completing [this short form](https://validate.poweredbypercent.com/anthropic). The verification process takes 2–3 minutes for Team plans. For Enterprise pricing, [contact our sales team](../../product/contact-sales/nonprofits.md).
 
 ## Nonprofit operations and fundraising connectors
 

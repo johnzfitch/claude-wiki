@@ -372,7 +372,7 @@ Few industries face more stringent regulatory requirements than financial servic
 
 ### NBIM manages $1.7 trillion with 20% time savings
 
-[Norges Bank Investment Management (NBIM)](../../customers/nbim.md) manages Norway's Government Pension Fund Global, with the mandate to transform Norway's oil revenues into long-term financial wealth for future generations. With $1.7 trillion in assets, NBIM is one of the world's largest sovereign funds.
+[Norges Bank Investment Management (NBIM)](https://www.claude.com/customers/nbim) manages Norway's Government Pension Fund Global, with the mandate to transform Norway's oil revenues into long-term financial wealth for future generations. With $1.7 trillion in assets, NBIM is one of the world's largest sovereign funds.
 
 Managing $1.7 trillion across global stock markets, bonds, real estate, and renewable energy infrastructure requires processing massive amounts of information daily. NBIM's teams analyze research reports, market data, regulatory filings, and multilingual news to make investment decisions with enormous consequences.
 

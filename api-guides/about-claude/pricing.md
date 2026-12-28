@@ -494,7 +494,7 @@ When building agents with Claude:
 4. **Monitor usage patterns:** Track token consumption to identify optimization opportunities.
 
 > [!TIP]
-> For high-volume agent applications, contact the [enterprise sales team](https://claude.com/contact-sales) for custom pricing arrangements.
+> For high-volume agent applications, contact the [enterprise sales team](../../product/contact-sales.md) for custom pricing arrangements.
 
 ### Rate limits
 
@@ -506,7 +506,7 @@ Rate limits vary by usage tier and affect how many requests you can make:
 
 For detailed rate limit information, see [Rate limits](../../api-reference/rate-limits.md).
 
-For limits beyond the Scale tier or custom pricing arrangements, [contact the sales team](https://claude.com/contact-sales).
+For limits beyond the Scale tier or custom pricing arrangements, [contact the sales team](../../product/contact-sales.md).
 
 ### Volume discounts
 
@@ -546,7 +546,7 @@ The Claude API has no free tier or self-serve trial, and new accounts don’t in
 
 * Buy credits on the [Billing](https://platform.claude.com/spending/billing) page (`platform.claude.com/spending/billing`) in the Claude Console. The minimum purchase is $5 USD.
 * If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](api-credits-for-subscribers.md).
-* If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.
+* If you’re evaluating the Claude API for enterprise use, [contact sales](../../product/contact-sales.md) about a trial.
 
 ### How do discounts stack?
 

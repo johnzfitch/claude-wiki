@@ -165,7 +165,7 @@ Here’s what legal teams and ecosystem partners have told us about working with
 
 ## Getting started
 
-The [new connectors](https://claude.ai/directory/connectors) and [practice-area plugins](https://github.com/anthropics/claude-for-legal) are open source and available in Claude Cowork. Enterprise admins can enable them in your workspace settings. [Learn more here](../../product/solutions/legal.md) or [contact our sales team](https://claude.com/contact-sales).
+The [new connectors](https://claude.ai/directory/connectors) and [practice-area plugins](https://github.com/anthropics/claude-for-legal) are open source and available in Claude Cowork. Enterprise admins can enable them in your workspace settings. [Learn more here](../../product/solutions/legal.md) or [contact our sales team](../../product/contact-sales.md).
 
 Register for our [launch webinar](http://website.anthropic.com/webinars/how-legal-teams-put-claude-to-work) to see the new features in action – we'll share live product walkthroughs, and cover how law firms and in-house teams can get the most out of Claude and the connected ecosystem. Builders can also explore community-maintained skills via Legal Quants and Lawvable.
 

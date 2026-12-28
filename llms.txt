@@ -16,7 +16,7 @@ To find a page by its address or topic, search index.jsonl: one JSON object per 
 - [Claude apps](claude-apps/README.md): Docs for Claude on the web, desktop, Slack and Office: connectors, plugins, skills, Cowork, Claude Tag
 - [Help Center](help/README.md): Claude apps, plans, billing, accounts, connectors, privacy
 - [Claude Academy](academy/README.md): Step-by-step tutorials and use cases, with example prompts
-- [Product pages](product/README.md): Products, pricing, solutions, partners and programs on claude.com
+- [Product pages](product/README.md): Products, pricing, solutions, partners, programs, community and contact pages on claude.com, with their demos
 - [Release notes](release-notes/README.md): What Anthropic shipped, one page per change, by year (claude.com/changelog)
 - [Claude blog](blog/README.md): Articles from claude.com, by year
 - [Customer stories](customers/README.md): Case studies
@@ -24,7 +24,7 @@ To find a page by its address or topic, search index.jsonl: one JSON object per 
 - [Research](research/README.md): Research posts from anthropic.com, by year
 - [Engineering](engineering/README.md): Engineering posts from anthropic.com
 - [Papers](papers/README.md): Text of published PDFs: system cards, papers, policy documents, guides
-- [Company](company/README.md): Other anthropic.com pages: model overviews, policies, programs
+- [Company](company/README.md): Other anthropic.com pages: model overviews, policies, programs, the podcast
 
 ## Changes
 
