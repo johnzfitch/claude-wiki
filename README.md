@@ -48,14 +48,16 @@ Each binder on the shelf is one of these folders, as thick as its page count. Th
   <tr><td><a href="./help/"><code>help/</code></a></td><td>Help Center: apps, plans, billing, accounts, connectors, and the Privacy Center</td></tr>
   <tr><td><a href="./academy/"><code>academy/</code></a></td><td>Claude Academy: step-by-step tutorials and use cases</td></tr>
   <tr><td><a href="./product/"><code>product/</code></a></td><td>Products, pricing, solutions, partners, community and contact pages, and the demos they show</td></tr>
+  <tr><td><a href="./marketplace/"><code>marketplace/</code></a></td><td>Claude Marketplace: every plugin and connector by first letter, partner products, service partners</td></tr>
   <tr><td><a href="./blog/"><code>blog/</code></a></td><td>Articles from claude.com, by year</td></tr>
   <tr><td><a href="./customers/"><code>customers/</code></a></td><td>Case studies</td></tr>
   <tr><th colspan="2" align="left">Anthropic &nbsp;<sub>green binders</sub></th></tr>
   <tr><td><a href="./news/"><code>news/</code></a></td><td>Announcements, by year</td></tr>
+  <tr><td><a href="./events/"><code>events/</code></a></td><td>Code with Claude talks by city with links to the recordings, webinars, other events</td></tr>
   <tr><td><a href="./research/"><code>research/</code></a></td><td>Research posts, by year</td></tr>
   <tr><td><a href="./engineering/"><code>engineering/</code></a></td><td>Engineering posts</td></tr>
   <tr><td><a href="./papers/"><code>papers/</code></a></td><td>Text of published PDFs: system cards, papers, policy documents</td></tr>
-  <tr><td><a href="./company/"><code>company/</code></a></td><td>Policies, model overviews, programs, the podcast</td></tr>
+  <tr><td><a href="./company/"><code>company/</code></a></td><td>Policies, model overviews, programs, careers and open roles, the podcast</td></tr>
 </table>
 
 Open any folder and you get a list of its pages with a line on what each one is about.
@@ -160,6 +162,8 @@ Before 25 December 2026 this repo used folders like `04-API-Reference/`. [This t
 
 It all comes from Anthropic's own sites and GitHub repos, plus the MCP and Agent Skills ones. English only.
 
+Everything is checked daily, with one exception. There are about 2,400 plugin pages, so I read one again when its entry in the marketplace's list changes, and otherwise once a week.
+
 <details>
 <summary><b>Every source</b></summary>
 
@@ -174,9 +178,11 @@ It all comes from Anthropic's own sites and GitHub repos, plus the MCP and Agent
 <summary><b>What I leave out</b></summary>
 
 - Images and videos. Where a picture had a description, it's kept as `*[Image: …]*`.
-- The plugin marketplace, events, webinars and web guides (`/resources/guides/`) on claude.com. Some of the guides are in `papers/guides/` as PDFs.
-- Job pages.
-- The fields of sign-up and contact forms. You get the text around them.
+- The web guides (`/resources/guides/`) on claude.com. Some of them are in `papers/guides/` as PDFs.
+- What moves by itself in the marketplace: install counts, version numbers, the popular and trending lists, and the plugins suggested next to another. Links to a plugin's source lead to its latest files, not to a fixed commit.
+- Which filters each service partner is listed under. You get the filters.
+- Job ads. The list of open roles is in `company/careers/jobs.md`, and each one links to its ad.
+- Sign-up and contact forms. For most you get the text around them, but not for webinars and events.
 - Formulas in the example spreadsheets. You get the values.
 - The courses of Claude Academy.
 - The developer blog on [claude.dev](https://claude.dev). Its terms don't allow republishing.
