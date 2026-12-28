@@ -41,7 +41,7 @@ The finance capabilities of Claude Opus 4.6 are easy to access with Cowork, a [n
 
 In Cowork, you give Claude access to a desktop folder of your choosing. Claude is able to read, edit, and create new files directly in that folder. For finance teams, this means you can kick off several analyses at once, while steering Claude’s thought process as it creates each deliverable to meet your standard.
 
-Cowork can also be customized [with plugins](cowork-plugins.md)—bundles of skills (which specify how to complete a task) and connectors to data on other platforms. With [our corporate finance plugin](https://claude.com/plugins/finance), for example, Claude immediately knows how to complete common workflows like journal entries, variance analyses, and reconciliation. You can also [build your own plugins](../../help/cowork/get-started-with-claude-cowork.md) to match how you like to work.
+Cowork can also be customized [with plugins](cowork-plugins.md)—bundles of skills (which specify how to complete a task) and connectors to data on other platforms. With [our corporate finance plugin](../../marketplace/plugins/f/finance.md), for example, Claude immediately knows how to complete common workflows like journal entries, variance analyses, and reconciliation. You can also [build your own plugins](../../help/cowork/get-started-with-claude-cowork.md) to match how you like to work.
 
 Cowork is [available](../../help/cowork/get-started-with-claude-cowork.md) as a desktop-only research preview in beta on all paid Claude plans1.
 
@@ -67,6 +67,6 @@ Claude Opus 4.6 and our latest product updates make a whole range of new tasks p
 
 Claude Opus 4.6, Cowork, and Claude in Excel are available on all paid Claude plans. To learn more about Claude in Excel, explore our [guide](../../claude-apps/office-agents/excel.md) and [video tutorial](../../academy/tutorials/getting-started-with-claude-in-excel.md), and [get started here](../../product/claude-for-microsoft-365.md). Claude in PowerPoint is available in research preview for all Max, Ultra, Team, and Enterprise users, and you can [get started here](../../product/claude-for-microsoft-365.md).
 
-To see how organizations are using these new features in action, [register for our webinar](https://claude.com/resources/webinars/claude-in-excel-and-powerpoint).
+To see how organizations are using these new features in action, [register for our webinar](../../events/webinars/claude-in-excel-and-powerpoint.md).
 
 *Cowork is [available](../../help/cowork/get-started-with-claude-cowork.md) as a desktop-only research preview on all paid Claude plans, starting with Mac (Windows coming soon).*

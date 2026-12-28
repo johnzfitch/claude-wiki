@@ -8,7 +8,7 @@ description: "Search messages for information, research answers, and create orga
 
 ## 1. Describe the task
 
-Using [model context protocol](../../blog/2025/what-is-model-context-protocol.md) (MCP), Claude can connect to your everyday tools and apps. When you enable [connectors](https://claude.com/partners/mcp), Claude pulls context directly from Messages or Notes and saves organized information back to your apps, eliminating the need for copying, pasting, or switching between tools.
+Using [model context protocol](../../blog/2025/what-is-model-context-protocol.md) (MCP), Claude can connect to your everyday tools and apps. When you enable [connectors](../../marketplace/plugins.md), Claude pulls context directly from Messages or Notes and saves organized information back to your apps, eliminating the need for copying, pasting, or switching between tools.
 
 Point Claude to a message thread. It'll find the relevant conversation, research solutions, and then write to your notes for structured, organized information you can access anywhere.
 

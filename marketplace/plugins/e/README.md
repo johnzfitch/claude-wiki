@@ -1,0 +1,73 @@
+# Claude Marketplace: plugins/e
+
+- [E2e](e2e.md): Write, run and debug tests. Installs e2e@0.26.1 in Claude's plugin cache and starts its MCP server. Asks before saving a telemetry ID, installing other tools or writing config, skills, tests or…
+- [Earnings Reviewer](earnings-reviewer.md): Earnings call and filings to model update to note draft
+- [EasyGerber](easygerber.md): AI PCB design, layout, and routing
+- [EasyPost](easypost.md): Make smarter shipping decisions, instantly
+- [Anthropic Economic Index](economic-index.md): Explore public data on how the world uses Claude
+- [Eddie AI](eddie-ai.md): Turn hours of footage into a story you can share. Multicam? Synced. Separate audio? Handled. A-roll and B-roll? Logged. Everything else? Eddie's got your back.
+- [EDEN by Basecamp Research](eden-basecamp-research.md): Design antibiotics and prioritise vaccine targets against drug-resistant pathogens using EDEN, Basecamp Research's biological foundation model
+- [eDreams](edreams.md): Find flights and hotels
+- [Eedi](eedi.md): Access Eedi's high quality math questions
+- [Egnyte](egnyte.md): Securely search and analyze your Egnyte content
+- [Eksplane](eksplane.md): Eksplane for AWS: skills to try the whole platform without an AWS account and practise on it, set it up, add environments, onboard applications, deploy and review plans, with the read-only Eksplane…
+- [Elastic Cloud Serverless](elastic-cloud-serverless.md): Search, Observe, and Protect your Elasticsearch Data
+- [Elastic](elastic.md): Elastic plugin for Claude - skills, MCP servers, and a telemetry mod for building with the Elastic stack.
+- [ElevenLabs](elevenlabs.md): Manage your ElevenAgents voice agents in your chat
+- [Elfcare](elfcare.md): Explore your Elfcare test results
+- [Elicit](elicit.md): Search and analyze scientific papers
+- [Elixir LS](elixir-ls-lsp.md): ElixirLS for Claude Code — code intelligence and diagnostics for .ex, .exs, .heex files.
+- [Email Campaigns - Automations.app](email-campaigns-automations-app.md): 14 practical AI agent skills for email campaign setup and managing email campaigns in Poptin at https://www.poptin.com/. Connect with OAuth, draft newsletters and promotions, use saved templates or…
+- [Email Campaigns & Newsletters - Poptin](email-campaigns-newsletters-poptin.md): Draft and analyze email marketing campaigns, send test emails, and send, schedule, pause, resume, or delete campaigns in Poptin.
+- [Email Design & Copy - Automations.app](email-design-copy-automations-app.md): Create email designs and copy for Poptin at https://www.poptin.com/ or export standalone email drafts. Start with a website URL and optional brand kit to create subject lines, preheaders, calls to…
+- [Email List Growth - Automations.app](email-list-growth-automations-app.md): Grow your email list with 16 skills for email list building, lead generation, signup popups, triggers, audience targeting, content gates, embedded signup forms, lead magnets, ebooks, and landing…
+- [Email Marketing for GoHighLevel](email-marketing-for-gohighlevel.md): Write a newsletter or campaign email, see it as it looks in the inbox, save it as a draft in GoHighLevel and schedule it after your yes. Then see how many people opened, clicked, unsubscribed or were…
+- [Email Marketing Skills - Automations.app](email-marketing-skills-automations-app.md): 21 email marketing skills by Poptin (https://www.poptin.com/): plan campaigns, automations, segments, and signup flows. Draft newsletters and promotions, map welcome, abandoned cart, and win-back…
+- [Email Template Design – Automations.app](email-template-design-automations-app.md): Design reusable, responsive HTML email templates for Poptin at https://www.poptin.com/ or export them independently. Create newsletters, launch emails, ecommerce, and transactional messages. Includes…
+- [Embat](embat.md): Ask Embat about cash, debt, payments, and accounting
+- [Emem](emem.md): Satellites for AI: signed, shared memory of the physical world that agents cite and check.
+- [Employment Legal](employment-legal.md): Reviews hires and terminations for jurisdiction-specific risk flags, classifies workers against the controlling state test, tracks leave deadlines before they're missed, runs internal investigations…
+- [Endform](endform.md): Set up Playwright end-to-end testing on Endform and run your suite in parallel, up to 10x faster. Verify user-facing changes with endform verify, replay test runs step by step, and fix failing, flaky…
+- [Endgame](endgame.md): Use your Endgame customer and prospect context to prepare for meetings, write follow-ups, review pipeline and calls, map stakeholders, summarize customer evidence, and more.
+- [Energy Aspects](energy-aspects.md): Access Energy Aspects' energy market research and data
+- [Engineering Spikes](engineering-spikes.md): Plan timeboxed engineering spikes, trace evidence to decisions, and deliver separate stakeholder and technical documents for Confluence. By Lex from SigmaStudioz.
+- [Engineering](engineering.md): Streamline engineering workflows — standups, code review, architecture decisions, incident response, and technical documentation. Works with your existing tools or standalone.
+- [Enginy](enginy.md): Find B2B prospects by hiring signals, enrich contacts and preview personalized campaigns. See credit estimates before import and track replies after launch. Include an unsubscribe option in every…
+- [Eno.vn](eno-vn.md): Search eno.vn, a marketplace in Vietnam, answer your chats and offers, and run your eno.vn shop from Claude Code: find listings to buy or rent, post and edit listings, sync a catalogue, read views…
+- [Enrichley](enrichley.md): Find, enrich, and validate B2B leads inside Claude: People Search, Company Lookalike, Email Finder, and Email Validation.
+- [Enrichr MCP Server](enrichr-mcp-server.md): Gene set enrichment analysis using Enrichr API with multi-library support
+- [Entendre](entendre.md): Manage accounting and reporting with agents
+- [Enterpret](enterpret-wisdom.md): Get answers from unified feedback of your customers.
+- [Enterprise Search](enterprise-search.md): Search across all of your company's tools in one place. Find anything across email, chat, documents, and wikis without switching between apps.
+- [Eon](eon.md): Eon MCP server — exposes the Eon AI agent tools and skills for multi-cloud backup, recovery, inventory, and onboarding.
+- [Epiq Access](epiq-access.md): Secure, identity-aware access to the Epiq Access platform
+- [Epiq AI](epiq-ai.md): Accelerate fact research in legal and compliance matters in Epiq AI
+- [Epiq Discover](epiq-discover.md): Tools for the Epiq Discover eDiscovery platform.
+- [Equibles](equibles.md): Stock research on live market data: prices, options, financials, filings with line citations, earnings calls, 13F and insider ownership, screens and valuations, every figure dated and sourced.
+- [Equity Research](equity-research.md): Equity research tools: earnings analysis, initiating coverage reports, and research workflows
+- [Era Context](era-context.md): Manage your personal finances using Claude
+- [Eraser](eraser.md): Generate, manage, and update Eraser diagrams and files
+- [Etherscan](etherscan.md): Explore wallets, tokens, transactions, contracts, logs, blocks, and gas across 60+ EVM chains with Etherscan
+- [ETL Integrator](etl-integrator.md): Generate ETL scripts, REST and GraphQL connectors and webhook handlers with Fibtec's ETL Integrator, from Claude Code. Drives the etlgen command-line client.
+- [etoro](etoro-connector.md): etoro. Where Our Collective Intelligence Meets Your Claude
+- [EUDR compliance](eudr-compliance.md): Check farm plots for forest loss after the EU Deforestation Regulation cut-off, find missing Article 9 information per supplier, and prepare a signed Annex II Due Diligence Statement. Some tools do…
+- [EULER for Partner Managers](euler-for-partner-managers.md): Skills for partner-relationship managers (customer-admin scope) that orchestrate the EULER MCP: generate a Quarterly Business Review, pre-meeting partner briefings, a whole-portfolio pulse, and…
+- [EULER](euler.md): Manage your partner program and access your Partner Data Lake with Claude.
+- [Eulerian Marketing Platform](eulerian-marketing-platform.md): Ask Claude about your Eulerian data — analytics, multi-touch attribution, audience segments, and campaign activation — in plain English.
+- [Euromonitor Passport](euromonitor-passport.md): Global market intelligence from Euromonitor Passport
+- [Everlaw](everlaw.md): Search and explore your Everlaw database in Claude.
+- [Evernote](evernote.md): Connect Evernote to search, edit, and organize your notes, create new ones, and bring your knowledge into every conversation.
+- [Evidence Skills by Devkind](evidence-skills-by-devkind.md): Unofficial Agent Skills for Evidence.dev by Devkind: charts, inputs, maps, data sources, CLI and custom components for AI coding agents.
+- [Ex Parte](ex-parte.md): For Ex Parte Enterprise users: research U.S. patent litigation, explore legal profiles, and read existing reports and available source documents in Claude.
+- [Exa](exa-connector.md): Web Search + Code Docs Search
+- [Exa Deep Research](exa.md): Exa web search, content fetching, and multi-step research via MCP tools and skills.
+- [Excalidraw](excalidraw-app-demo.md): MCP for creating interactive hand-drawn diagrams in Excalidraw
+- [Exotool](exotool.md): Build secure, full-stack PWAs (Progressive Web Apps) by describing them. To start, connect the Exotool connector that comes with this plugin and sign in; if you have no Exotool account, you can sign…
+- [Expedia](expedia.md): Plan travel: search flights and hotels with real-time prices and maps
+- [Expensify](expensify.md): Search and analyze your Expensify data
+- [Explanatory Output Style](explanatory-output-style.md): Adds educational insights about implementation choices and codebase patterns (mimics the deprecated Explanatory output style)
+- [Expo](expo-connector.md): Developer, Validate, Deploy and Monitor mobile apps
+- [Expo](expo.md): Official Expo skills for building, deploying, upgrading, and debugging Expo apps
+- [Exporter.dev](exporter-dev.md): Export Apple Notes, Messages, Mail, Bear, Logseq, Claude Code sessions, documents, Apple Health, WhatsApp and more to Markdown files and Obsidian with Exporter for Mac and iPhone, and search and read…
+- [Extend](extend.md): Turn documents into structured data
+- [Lena](extuitive.md): Bulk-upload ad creative and build campaigns from your AI agent. Every ad lands paused, ready to review.

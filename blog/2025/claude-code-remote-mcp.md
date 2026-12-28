@@ -35,4 +35,4 @@ Claude Code also features native OAuth support for remote MCP servers, ensuring 
 
 ## Getting started
 
-Remote MCP server support is available now in Claude Code. View the [documentation](../../claude-code/mcp.md) to get started or explore our [MCP directory](http://anthropic.com/partners/mcp) with recommended servers.
+Remote MCP server support is available now in Claude Code. View the [documentation](../../claude-code/mcp.md) to get started or explore our [MCP directory](../../marketplace/plugins.md) with recommended servers.

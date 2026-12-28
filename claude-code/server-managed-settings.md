@@ -10,7 +10,7 @@ updated: 2026-12-26
 Server-managed settings let organization Owners centrally configure Claude Code from [**Organization settings > Claude Code > Managed settings**](https://claude.ai/admin-settings/claude-code) in the claude.ai console. Claude Code clients fetch these settings automatically when users authenticate with an eligible credential on a platform where server-managed delivery is supported. See [Platform availability](#platform-availability) for the credentials and platforms that qualify.
 
 > [!NOTE]
-> Server-managed settings are available for [Claude for Teams](../product/pricing.md#team--enterprise) and [Claude for Enterprise](https://anthropic.com/contact-sales) customers.
+> Server-managed settings are available for [Claude for Teams](../product/pricing.md#team--enterprise) and [Claude for Enterprise](../product/contact-sales.md) customers.
 >
 > If you set your provider or gateway at claude.ai under [**Organization settings > Desktop 3P**](https://claude.ai/admin-settings/desktop-deployment), follow the [Enterprise Admin Console guide](../claude-apps/third-party/claude-desktop/admin-console-claude-code.md) instead.
 

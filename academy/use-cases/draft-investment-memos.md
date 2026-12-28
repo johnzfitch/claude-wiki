@@ -28,7 +28,7 @@ Connect your data platforms so Claude produces memos with current data rather th
 
 ### Required context
 
-Use [connectors](../../blog/2025/integrations.md) to give Claude access to financial data providers. Browse through the connector library in your [settings](https://claude.ai/customize/connectors) to find tools from [trusted financial partners](https://claude.com/partners/mcp).
+Use [connectors](../../blog/2025/integrations.md) to give Claude access to financial data providers. Browse through the connector library in your [settings](https://claude.ai/customize/connectors) to find tools from [trusted financial partners](../../marketplace/plugins.md).
 
 Set up connections to [Daloopa](https://claude.ai/directory/daloopa) for SEC filings and fundamental data, and [S&P Global](https://claude.ai/directory/s-p-global) for market intelligence and competitor analysis.
 

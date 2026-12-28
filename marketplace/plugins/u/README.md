@@ -1,0 +1,32 @@
+# Claude Marketplace: plugins/u
+
+- [Uber Eats](uber-eats.md): Explore restaurants and dishes
+- [Uber](uber.md): Get Uber price & time estimates for any ride option
+- [Ubersuggest](ubersuggest-by-neil-patel.md): Keyword research, competitor analysis, backlinks, site audits and AI search visibility — powered by Ubersuggest.
+- [Udemy Business](udemy-business.md): Search and explore skill-building resources
+- [UGC Video Ads Skills - Automations.app](ugc-video-ads-skills-automations-app.md): 17 practical skills for authentic user-generated content (UGC) video ads, creator briefs, first-three-second hooks, scripts, product demonstrations, testimonials, vertical 9:16 production, captions…
+- [UI Theme Designer](ui-theme-designer.md): Plugin for coding agents working with UI theme designer. Bundles two skills: how-to and conceptual answers about UI theme designer on BTP, and questions about the SAP Design System and SAP Fiori…
+- [UI5 Modernization](ui5-modernization.md): Complete UI5 modernization toolkit with workflow and specialized fix patterns for modernizing SAPUI5/OpenUI5 applications
+- [UI5 TypeScript Conversion](ui5-typescript-conversion.md): SAPUI5 / OpenUI5 plugin for coding agents. Converts JavaScript-based UI5 projects to TypeScript.
+- [UI5](ui5.md): SAPUI5 / OpenUI5 plugin for coding agents. Creates and validates UI5 projects, accesses API documentation, runs UI5 linter, retrieves development guidelines and best practices for UI5 development.
+- [UKG Anywhere](ukg-bryte-connector.md): UKG Anywhere for Claude connects Claude to employee details, time off, pay statements, and company documents. Visit ukg.com/claude or contact your UKG Account…
+- [UKG Anywhere](ukg-bryte.md): UKG Anywhere for Claude — Bring your HR and workforce data into Claude via the UKG MCP server. Skills: UKG Directory (employee directory, employment details, work location, and org charts), Time Off…
+- [Ultipa](ultipa.md): Manage Ultipa Cloud instances and run GQL graph queries, algorithms, backups, and metrics from Claude.
+- [Ultralytics YOLO](ultralytics-yolo.md): Agent skills for Ultralytics YOLO and Platform: model selection, dataset annotation, training, tuning, inference, export, and deployment through the Platform web UI, the Python package, and the yolo…
+- [Unblocked](unblocked.md): Bring full context to every agent and AI tools
+- [Unbounce Landing Page Builder](unbounce-landing-page-builder.md): Author and manage Unbounce landing pages through Unbounce MCP.
+- [Unify](unify.md): Find, enrich, and sequence prospects from 40+ data sources.
+- [Unity](unity.md): Unity's official plugin for Claude Code, with curated skills for game development, monetization, and performance optimization.
+- [Unleash Feature Flags](unleash-feature-flags.md): Unleash feature management for Claude Code: skills for the full flag lifecycle — evaluate risk, create and wrap flags, plan rollouts, clean up stale flags, and migrate flags from GitLab — backed by…
+- [Unpaid Intern](unpaid-intern.md): A free second brain for work. Turns your meeting transcripts, docs, tickets, and email into a morning briefing, meeting prep, status updates, and follow-ups with owners and dates, all in plain files…
+- [Unreal Engine Skills](unreal-engine-skills-for-claude-code.md): Control Unreal Editor directly from Claude Code via MCP. Hundreds of tools exposed via Unreal's ToolsetRegistry across 30+ toolsets: actors, blueprints, materials, Niagara, Control Rigs, Sequencer…
+- [Unsplash](unsplash.md): Find and use free HD images
+- [Unstructured Foundation](unstructured-foundation.md): Connect sources and search processed documents with Unstructured Foundation. Provides MCP access to source setup, processing status, document search, and document retrieval.
+- [Unstructured Transform](unstructured-transform.md): Turn any document into AI-ready structured data
+- [Unthread](unthread.md): Manage and automate your support tickets
+- [Unwrap](unwrap.md): Search and analyze customer feedback
+- [Upbound](upbound.md): Skills for working with the Upbound Platform: control planes, spaces, realms, packages, and fleet-wide resource queries.
+- [UpHome Control](uphome-control.md): UpHome Control for Claude: ask about the buildings, apartments and controllers you manage in UpHome Admin. Read-only. For UpHome customers in the European Union.
+- [Upwork](upwork.md): Post jobs, hire talent, or find work
+- [USAFacts Government Data Connector](usafacts-connector.md): Give Claude a better source for government data
+- [UserTesting](usertesting.md): Real customer insight in your AI workflow.

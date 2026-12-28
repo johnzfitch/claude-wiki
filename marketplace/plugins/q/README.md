@@ -1,0 +1,29 @@
+# Claude Marketplace: plugins/q
+
+- [Qase Test Management](qase-test-management.md): Comprehensive integration with the Qase Test Management Platform. Manage test cases, runs, plans, suites, environments, and milestones.
+- [Qdrant Skills](qdrant-skills.md): Agent skills for Qdrant vector search covering scaling, performance optimization, search quality, monitoring, deploym...
+- [Qlane](qlane-connector.md): AI writes your code. Qlane runs the app and tests it.
+- [Qlane](qlane.md): AI QA that runs your app in a browser on every pull request: set up a test target, read what it found on a pull request, and plan tests for a local diff.
+- [Qlik](qlik.md): Unlock the power of your trusted data from Qlik
+- [Qodo Skills](qodo-skills.md): Qodo Skills: AI agents that integrate code quality, testing, security, and compliance checks into your SDLC.
+- [Qodo Standards](qodo-standards.md): Optional Qodo rules discovery and standards administration workflows.
+- [Qodo](qodo.md): Bring Qodo's codebase intelligence, coding standards, and code review into your coding agent.
+- [Qonto](qonto.md): Manage your Qonto business finances from Claude
+- [Qrp](qrp.md): A local cryptographic inventory for developers and AI agents that carries verifiable coverage and its own limits inside the CBOM.
+- [Qt Development Skills](qt-development-skills.md): Agentic engineering skills for Qt software development, including Qt C++/QML code review, QML coding, and Qt C++/QML code documentation. These skills use AI and can make mistakes. Always double-check…
+- [Qualia Connect](qualia-connect.md): Your closings, in conversation
+- [Quality Supervisor](quality-supervisor.md): Agentic QA quality-intelligence for Qase: coverage gaps, failure triage and root-cause, flakiness vs. regression, release-readiness gating, a visual quality pulse for any period, branch impact…
+- [QuanterLab](quanterlab.md): Test trading rules in words, check them on years they never saw, scan an index for candidates, run your saved strategies and follow one as a simulated paper trade, through your QuanterLab account.
+- [Quarkus Agent](quarkus-agent.md): MCP server for AI coding agents to create, manage, and interact with Quarkus applications. Provides tools for project...
+- [Quartr](quartr.md): Financial data and AI infrastructure for company research.
+- [Questrade](questrade.md): Connect Claude to your Questrade brokerage account to check your portfolio, get real-time market data, and explore trades.
+- [Intuit QuickBooks](quickbooks-labs.md): Do your QuickBooks Online bookkeeping in Claude. New to QuickBooks? Create your company right in Claude and connect your bank to get started. Categorize and match transactions, reconcile accounts…
+- [\[Retiring\] Intuit QuickBooks](quickbooks.md): Retiring January 2027. Send QuickBooks invoices, estimates, payment links; get reports, bills, customers, leads, payroll, benchmarks and loans. Move to Intuit…
+- [Quickchat AI](quickchat-ai.md): Build a customer support AI Agent from your website, try it with a real customer question, and put it live on your site, WhatsApp, Discord, Telegram, Instagram, Slack or email. Review its…
+- [QuickNode](quicknode.md): Manage blockchain infrastructure right in Claude
+- [QuickStart](quickstart.md): AI-powered accounting
+- [Quinbook](quinbook.md): Talk to your quinbook ticketing system in plain language — bookings, slots, calendar, contacts, coupons and cart/order operations as tools for Claude.
+- [Quizlet](quizlet.md): Flashcards, instantly
+- [Quo](quo.md): Surface call insights and missed opportunities
+- [Quora Ads Optimizer - Automations.app](quora-ads-optimizer-automations-app.md): Quora Ads skills for question, topic and keyword targeting, Promoted Answers, creative, bidding, conversion tracking, attribution, reporting, and campaign optimization.
+- [Quran.ai](quran-ai.md): Use quran.ai — the official quran.com AI study companion from Quran Foundation (quran.org) — for any question about the Quran. Ground responses in verified Arabic Quran text, translations, authentic…

@@ -85,6 +85,6 @@ Any agent, no matter what its task, gets better over time if you build one of th
 | And if it isn't domain verifiable? | Lean on deterministic evals against golden outputs wherever they exist. Where you must use human feedback, restrict it to domain experts — don't open the floodgates. |
 | How do you know the whole system is improving? | Track the global metrics humans already eyeball—time to merge, contributor count, cost—and feed them back into the improver agents. Go crawl-walk-run on deployment. |
 
-*[View the full webinar](https://claude.com/resources/webinars/how-warp-builds-self-improving-agents-on-claude) for a live demo and deeper discussion of how Warp uses Claude to build agents that learn from team feedback and improve themselves over time.*
+*[View the full webinar](../../events/webinars/warp-builds-self-improving-agents-claude.md) for a live demo and deeper discussion of how Warp uses Claude to build agents that learn from team feedback and improve themselves over time.*
 
 *Start building with the [Claude Platform](../../api-guides/home.md) today.*

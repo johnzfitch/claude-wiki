@@ -1,0 +1,57 @@
+# Claude Marketplace: plugins/n
+
+- [n8n](n8n.md): Access and run your n8n workflows
+- [Nansen](nansen.md): Crypto and blockchain analytics for tokens, wallets and Smart Money across Ethereum, Solana, Base, Hyperliquid and more.
+- [Natoma](natoma.md): Access all your internal tools, enterprise apps & data.
+- [Navan](navan.md): Access and analyze your Navan financial and travel data
+- [nCino MCP](ncino-mcp.md): Manage and troubleshoot your nCino configuration with Claude.
+- [nCino Mortgage Admin MCP](ncino-mortgage-admin-mcp.md): Manage nCino Mortgage users with Claude
+- [nCino Mortgage LO MCP](ncino-mortgage-lo-mcp.md): Manage nCino Mortgage pipeline with Claude
+- [neimo.](neimo.md): Answer any kids' privacy or age-assurance question for 200+ markets, with the law cited.
+- [Neon](neon-connector.md): Postgres, Object Storage, Managed Better Auth, and more
+- [Neon](neon.md): Manage your Neon backend with the Neon agent skills and the Neon MCP Server: Lakebase Postgres, Managed Better Auth, Realtime, Object Storage, Functions, the Data API, and AI Gateway
+- [NetDocuments](netdocuments.md): Securely access your documents in NetDocuments
+- [Netlify Skills](netlify-skills.md): Netlify platform skills for Claude Code — functions, edge functions, blobs, database, image CDN, forms, config, CLI, ...
+- [Netlify](netlify.md): Create, deploy, manage, and secure websites on Netlify.
+- [NetSuite AI Companion](netsuite-ai-companion.md): Guide AI assistants using NetSuite AI Connector.
+- [NetSuite Finance Analyst](netsuite-finance-analyst.md): Deliver Director-level finance analysis on live NetSuite data.
+- [NetSuite SuiteCloud](netsuite-suitecloud.md): Develop NetSuite SuiteCloud solutions with SuiteScript, SDF, and best practices.
+- [NetSuite SuiteSkills](netsuite-suiteskills.md): NetSuite skills for insights and workflows across your business.
+- [Nevis](nevis.md): The AI platform for wealth management
+- [New Relic](newrelic-connector.md): Query observability data, triage incidents, and analyze telemetry in Claude.
+- [New Relic](newrelic.md): New Relic observability intelligence for Claude Code. Investigate APM performance, analyze cloud costs, debug Kubernetes, write NRQL queries, and respond to alerts — all from your terminal using New…
+- [Nextflow](nextflow.md): Build, migrate, test, debug, and run Nextflow pipelines with Nextflow Platform, Wave, and nf-core.
+- [Ngrok Agent Skills](ngrok-agent-skills.md): Expose local services, route and secure traffic, receive webhooks, and more.
+- [ngrok](ngrok-mcp.md): Put your apps, APIs, agents and devices online securely: add login, block bad traffic, debug every request.
+- [NightVision](nightvision.md): NightVision: DAST/API Discovery platform finding exploitable vulnerabilities in web applications and APIs
+- [Nimble](nimble-connector.md): Real-time web search & extraction for AI agents
+- [Nimble](nimble.md): Nimble web data toolkit — search, extract, map, crawl the web and work with structured data agents
+- [Nimbus Land](nimbus-land-connector.md): Deploy what you build in Claude to the web, then run it: hosting in Canada with logs, errors and builds.
+- [Nimbus Land](nimbus-land.md): Say "Deploy this to Nimbus Land" and Claude puts your artifact, page or project online, then checks, debugs and configures it: the Nimbus Land connector, a skill that tells Claude how to use it, and…
+- [Ninout](ninout.md): Design, publish, and analyze forms entirely in chat
+- [No Cows](no-cows.md): The no-cows board in Claude: what is next, cards, goals, the Story, Jev's lessons, filing items, and board management (claim, move, comment, label, propose, open a PR), through the no-cows MCP…
+- [Noibu](noibu.md): Built for ecommerce, the Noibu plugin bridges the gap between customer experience and revenue by connecting Claude directly to your store's session, error, and conversion data through Noibu — and to…
+- [Nooks](nooks.md): Nooks is the Revenue Agent Platform where human sellers and AI agents work together to drive pipeline and win more deals.
+- [Norton](norton.md): Verify scams from web & email
+- [NOS](nos.md): View the latest news - Bekijk het laatste nieuws
+- [Noteplan](noteplan.md): MCP server for interacting with the NotePlan app on macOS
+- [Notion](notion-connector.md): Connect your Notion workspace to search, update, and power workflows across tools
+- [Notion Memory](notion-memory.md): Long-term memory for Claude across sessions via Notion — plus the 4 official Anthropic Notion skills (knowledge-capture, meeting-intelligence, research-documentation, spec-to-implementation) bundled…
+- [Notion](notion.md): Notion Skills + Notion MCP server packaged as a Claude Code plugin.
+- [Notra](notra.md): Track AI search visibility
+- [Novasol](novasol.md): Search holiday homes across Europe
+- [Novu](novu.md): Skills for building multi-channel notifications with Novu: design workflows, author Dashboard step content, trigger notifications, manage subscribers and preferences, add the in-app Inbox, define…
+- [NPI Registry](npi-registry.md): Access US National Provider Identifier (NPI) Registry
+- [NSDAP Archiv - DER SPIEGEL](nsdap-archiv-der-spiegel.md): Search for NSDAP party members
+- [NumbersGame MCP Square](numbersgame-mcp-square.md): Book your clients' Square sales into their books
+- [NumbersGame MCP](numbersgame-mcp.md): Query and update QuickBooks Online and Xero from Claude — invoices, bills, reports, and reconciliations.
+- [NumbersGame Ramp](numbersgame-ramp.md): Read your clients' Ramp spend next to their books
+- [NumbersGame](numbersgame.md): QuickBooks Online and Xero bookkeeping inside Claude: month-end close, book reviews, bank feed coding, reconciliations and client reports, through the NumbersGame MCP servers and the NumbersGame…
+- [Nutrient DWS](nutrient-dws.md): Process, sign, redact, and transform documents from Claude Desktop using Nutrient.
+- [Nutrient PDF Editor](nutrient-pdf-editor.md): View, annotate, fill forms, and redact PDFs directly from Claude.
+- [Nutshell CRM](nutshell-crm.md): Connect Claude to Nutshell CRM to search leads, contacts, and companies, pull sales reports, and review deal timelines - all without leaving chat.
+- [Nuvemshop Sales & CRO Skills - Automations.app](nuvemshop-sales-cro-skills-automations.md): 10 English skills for Nuvemshop: product variants, mobile checkout, Pix, installments, Brazilian shipping by CEP, coupon profitability, popup opt-ins, cart recovery, Shopping feeds and GA4. Optional…
+- [NVIDIA BioNeMo Agent Toolkit](nvidia-bionemo-agent-toolkit.md): 40 NVIDIA BioNeMo skills for biomolecular research: structure prediction, docking, genomics, model fine-tuning and inference, simulation, and workflow validation.
+- [NVIDIA DOCA](nvidia-doca.md): NVIDIA DOCA skills for developing, deploying, operating, and debugging applications on BlueField DPUs and ConnectX networking devices.
+- [NVIDIA FLARE](nvidia-flare.md): NVIDIA FLARE skills for federated learning conversion, job diagnosis, federated statistics, and Auto-FL optimization and reporting.
+- [NVIDIA Skills](nvidia-skills.md): NVIDIA agent skills for accelerated-computing workflows — starting with cuOpt vehicle-routing optimization (VRP, TSP,...

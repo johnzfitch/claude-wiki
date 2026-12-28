@@ -93,7 +93,7 @@ The Claude SMB Tour was both inspirational and eye-opening; business owners were
 
 We’re kicking off the program with two sessions in San Francisco and New York City focused on giving community and AI partner organizations the tools necessary to help others learn AI fluency best practices (inspired by our SMB-focused course) and hands-on learning.
 
-This fall, part two of the Claude SMB Tour visited a new slate of cities and collected even more feedback and learnings from small businesses and entrepreneurs to improve our product. To join a hands-on session near you, [find a Claude SMB workshop](https://www.anthropic.com/events/build-with-claude?type=smb.).
+This fall, part two of the Claude SMB Tour visited a new slate of cities and collected even more feedback and learnings from small businesses and entrepreneurs to improve our product. To join a hands-on session near you, [find a Claude SMB workshop](../../events/build-with-claude.md).
 
 We can’t wait to see you on the road!
 

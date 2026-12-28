@@ -7,7 +7,7 @@ published: 2025-10-16
 
 # Introducing Agent Skills
 
-***Update:** We've added [organization-wide management for skills](organization-skills-and-directory.md), a [directory](https://claude.com/connectors) featuring partner-built skills, and published [Agent Skills](../../agent-skills/home.md) as an open standard for cross-platform portability. (December 18, 2025)*
+***Update:** We've added [organization-wide management for skills](organization-skills-and-directory.md), a [directory](../../marketplace/plugins.md) featuring partner-built skills, and published [Agent Skills](../../agent-skills/home.md) as an open standard for cross-platform portability. (December 18, 2025)*
 
 Claude can now use *Skills* to improve how it performs specific tasks. Skills are folders that include instructions, scripts, and resources that Claude can load when needed.
 

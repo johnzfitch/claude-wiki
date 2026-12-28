@@ -42,6 +42,6 @@ According to our latest [Economic Index](https://www.anthropic.com/economic-inde
 
 This week, we co-hosted [Claude Build Day](https://luma.com/ht1jlnwy) with BASS Ventures, bringing together more than 100 Korean founders and developers with engineering, product, and startup leaders from Anthropic for an afternoon of hands-on building. We will also co-host a [Push to Prod](https://luma.com/elhey8nv) hackathon with Replit, Korea Investment Partners, and Korea Investment Accelerator. Startup teams will build with Claude Code and get mentorship from Anthropic and Replit engineers.
 
-Our Seoul office—led by [KiYoung Choi](kiyoung-choi-anthropic-korea.md), who brings three decades of experience leading technology businesses across Korea—is now open and hiring across a range of roles. To learn more about joining the team, visit our [careers page](https://www.anthropic.com/careers).
+Our Seoul office—led by [KiYoung Choi](kiyoung-choi-anthropic-korea.md), who brings three decades of experience leading technology businesses across Korea—is now open and hiring across a range of roles. To learn more about joining the team, visit our [careers page](../../company/careers.md).
 
 *Updated June 18 to add details on MOU with the Korean government.*

@@ -38,7 +38,7 @@ Claude Opus 4 and Claude Sonnet 4 were trained with a focus on being helpful, ho
 
 As noted above, Claude Opus 4 and Claude Sonnet 4 are hybrid reasoning models; they have an “extended thinking mode," where they can expend more time reasoning through problems, as well as a default, standard thinking mode for faster responses. Users can toggle between these two modes as is required for their particular task.
 
-For our previous model, Claude Sonnet 3.7, the raw thought process in extended thinking mode was always shown (outside of extreme cases of harmful content). For Claude Sonnet 4 and Claude Opus 4, we have opted to summarize lengthier thought processes using an additional, smaller model. In our experience, only around 5% of thought processes are long enough to trigger this summarization; the vast majority of thought processes are therefore shown in full. Developers who require full thought processes with no summarization can [opt in](https://www.anthropic.com/contact-sales) to a Developer Mode.
+For our previous model, Claude Sonnet 3.7, the raw thought process in extended thinking mode was always shown (outside of extreme cases of harmful content). For Claude Sonnet 4 and Claude Opus 4, we have opted to summarize lengthier thought processes using an additional, smaller model. In our experience, only around 5% of thought processes are long enough to trigger this summarization; the vast majority of thought processes are therefore shown in full. Developers who require full thought processes with no summarization can [opt in](../../../product/contact-sales.md) to a Developer Mode.
 
 #### 1.1.3 Crowd workers
 

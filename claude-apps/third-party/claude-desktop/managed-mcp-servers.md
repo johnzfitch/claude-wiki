@@ -63,7 +63,7 @@ A managed MCP server in the Connectors section of the in-app configuration windo
 
 ## Supported MCP servers
 
-You can deploy any MCP server that users' devices can reach over HTTPS, whether it's public or internal. That includes the connectors in the [Claude connector directory](https://claude.com/connectors) that aren't labeled "Made by Anthropic".
+You can deploy any MCP server that users' devices can reach over HTTPS, whether it's public or internal. That includes the connectors in the [Claude connector directory](../../../marketplace/plugins.md) that aren't labeled "Made by Anthropic".
 
 Connectors with that label are hosted on Anthropic infrastructure. Apart from [Microsoft 365](connectors-m365-remote.md), they're available only in standard Claude Desktop.
 

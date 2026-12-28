@@ -20,4 +20,4 @@ Our latest model has also improved on safety. It hallucinates less and is more r
 
 *Safety evaluation of Claude models. Lower is better.*
 
-Developers looking to work with Claude Instant 1.2 can now call our latest model over our API (pricing can be found [here](../../papers/legal/pricing/prices-2023-07.md)). If you’re a business and you’d like to work with us, you can indicate your interest [here](https://www.anthropic.com/contact-sales).
+Developers looking to work with Claude Instant 1.2 can now call our latest model over our API (pricing can be found [here](../../papers/legal/pricing/prices-2023-07.md)). If you’re a business and you’d like to work with us, you can indicate your interest [here](../../product/contact-sales.md).

@@ -30,7 +30,7 @@ Here are some ways you could use Claude with connected tools:
 
 ## Getting started
 
-You can explore our directory of recommended tools at [claude.ai/directory](http://claude.ai/directory). Click "Connect" to authenticate (or “Install” for desktop extensions), and Claude gains access to your work context. You can also browse featured tools at [anthropic.com/partners/mcp](https://www.anthropic.com/partners/mcp).
+You can explore our directory of recommended tools at [claude.ai/directory](http://claude.ai/directory). Click "Connect" to authenticate (or “Install” for desktop extensions), and Claude gains access to your work context. You can also browse featured tools at [anthropic.com/partners/mcp](../../marketplace/plugins.md).
 
 *[Image: Screenshot of a connectors dialog box in Claude app, showing various tools and services users can explore and connect to Claude.]*
 

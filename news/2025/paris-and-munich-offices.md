@@ -31,4 +31,4 @@ To jumpstart our new operations in France and Germany, we’re also partnering w
 - We’re supporting two hackathons hosted by [TUM.ai](https://www.tum.de/), a student initiative at the Technical University of Munich that helps train students in software development, artificial intelligence, and machine learning.
 - We’re teaming up with Unaite, a French organization that’s building developer communities and advancing AI education, in support of two hackathons to be held in 2026.
 
-In total, Anthropic now has offices in 12 cities, including in San Francisco, Seattle, New York, and Washington D.C. For information about career opportunities at Anthropic, including our new Paris and Munich offices, visit [anthropic.com/careers](https://www.anthropic.com/careers).
+In total, Anthropic now has offices in 12 cities, including in San Francisco, Seattle, New York, and Washington D.C. For information about career opportunities at Anthropic, including our new Paris and Munich offices, visit [anthropic.com/careers](../../company/careers.md).

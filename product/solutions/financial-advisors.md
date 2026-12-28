@@ -117,7 +117,7 @@ Claude pulls the client record, open items, portfolio, and plan snapshot from yo
 
 > **Prompt:** /pre-meeting the Ostrelbys, Q3 check-in, tomorrow at 10am. Pull their record and open tasks from Wealthbox, performance from Addepar and the plan snapshot from MoneyGuide.
 >
-> **Prompt:** [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector), [Addepar MCP](https://claude.com/marketplace/plugins/addepar), Envestnet
+> **Prompt:** [Wealthbox](../../marketplace/plugins/w/wealthbox-connector.md), [Addepar MCP](../../marketplace/plugins/a/addepar.md), Envestnet
 
 [Walk in knowing the whole household — interactive demo](../demos/financial-advisors/meeting-prep.md)
 
@@ -127,7 +127,7 @@ Claude turns the meeting into a CRM note, the follow-ups you committed to, and t
 
 > **Prompt:** /post-meeting for the Ostrelbys' check-in this morning. Use the Zocks summary, draft the note for Wealthbox, and list the follow-ups I committed to plus anything they mentioned that's worth tracking.
 >
-> **Prompt:** [Zocks](https://claude.com/marketplace/plugins/zocks), [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector)
+> **Prompt:** [Zocks](../../marketplace/plugins/z/zocks.md), [Wealthbox](../../marketplace/plugins/w/wealthbox-connector.md)
 
 [Log the follow-up before your next meeting — interactive demo](../demos/financial-advisors/meeting-followup.md)
 
@@ -137,7 +137,7 @@ Claude pre-checks client-facing drafts against the SEC Marketing Rule, flags wha
 
 > **Prompt:** /compliance on the new Client Stories page for our website before it goes to our CCO. We're an SEC-registered RIA, and the page includes a client review and performance figures.
 >
-> **Prompt:** [Box](https://claude.com/marketplace/plugins/box-connector), [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector), [Addepar MCP](https://claude.com/marketplace/plugins/addepar)
+> **Prompt:** [Box](../../marketplace/plugins/b/box-connector.md), [Wealthbox](../../marketplace/plugins/w/wealthbox-connector.md), [Addepar MCP](../../marketplace/plugins/a/addepar.md)
 
 [A second read on client-facing language — interactive demo](../demos/financial-advisors/compliance-email.md)
 
@@ -182,7 +182,7 @@ Claude for Financial Advisors is a [plugin](../../blog/2026/claude-for-financial
 
 #### Which systems does it connect to?
 
-Claude for Financial Advisors [connects](https://claude.com/marketplace/plugins) to your custodian, portfolio, planning, and CRM systems: Addepar, BlackRock, Charles Schwab, Envestnet, iCapital, Orion, SS&C Black Diamond, Vanguard, Wealthbox, Wealth.com, and Zocks. It also works with Microsoft 365, Salesforce, Docusign, and Box.
+Claude for Financial Advisors [connects](../../marketplace/plugins.md) to your custodian, portfolio, planning, and CRM systems: Addepar, BlackRock, Charles Schwab, Envestnet, iCapital, Orion, SS&C Black Diamond, Vanguard, Wealthbox, Wealth.com, and Zocks. It also works with Microsoft 365, Salesforce, Docusign, and Box.
 
 #### Do I need IT to set it up?
 

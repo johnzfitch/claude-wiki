@@ -135,7 +135,7 @@ For partners integrating Claude Managed Agents, use of Claude branding is option
 * “Claude Cowork” or “Claude Cowork Agent”
 * Claude Code-branded ASCII art or visual elements that mimic Claude Code
 
-Your product should maintain its own branding and not appear to be Claude Code, Claude Cowork, or any other Anthropic product. For questions about branding compliance, contact the Anthropic [sales team](https://www.anthropic.com/contact-sales).
+Your product should maintain its own branding and not appear to be Claude Code, Claude Cowork, or any other Anthropic product. For questions about branding compliance, contact the Anthropic [sales team](../../product/contact-sales.md).
 
 ## Availability
 

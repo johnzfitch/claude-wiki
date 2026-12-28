@@ -16,4 +16,4 @@ This acquisition follows the recent launch of Claude [Sonnet 4.6](claude-sonnet-
 
 Vercept is the latest team we’ve brought into Anthropic, following the acquisition of [Bun](../2025/acquires-bun.md). We look for teams whose technical ambitions match ours, whose work advances our capabilities, and whose approach to building AI is grounded in the same principles of safety and rigor that guide everything we do.
 
-We’re also looking for individuals. If you're interested in joining Anthropic’s engineering team, visit our [careers page](https://www.anthropic.com/jobs).
+We’re also looking for individuals. If you're interested in joining Anthropic’s engineering team, visit our [careers page](../../company/careers/jobs.md).

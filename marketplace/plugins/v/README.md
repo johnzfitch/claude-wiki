@@ -1,0 +1,64 @@
+# Claude Marketplace: plugins/v
+
+- [v0](v0.md): Build Full-Stack Web Apps with AI
+- [Vaadin Skills](vaadin-skills.md): Skills and tools for building high-quality Vaadin 25 applications with Java/Flow — theming, visual design, form layout, browserless UI testing, and reviewing code for workarounds where Vaadin already…
+- [Vaadin](vaadin.md): Build Vaadin applications with current Vaadin documentation and Java API lookups, Vaadin Directory add-on search, and skills for project setup, Aura theming, visual design, form layouts, browserless…
+- [Vaisala Xweather](vaisala-xweather.md): Access real-time, forecast, and historical weather.
+- [Validity Engage](validity-engage.md): Connects to Validity Engage to retrieve Inbox placement, Deliverability and Competitor Intelligence & Inspiration data
+- [Vals](vals.md): Build and deploy on Val Town. Bundles the Val Town MCP server and platform skills (HTTP vals, cron/intervals, SQLite,...
+- [Val Town](valtown.md): Build and deploy on Val Town. Bundles the Val Town MCP server and platform skills (HTTP vals, cron/intervals, SQLite, email, OAuth, React UI, third-party integrations, templates).
+- [Valuation Reviewer](valuation-reviewer.md): Ingests GP packages, runs valuation template, stages LP reporting
+- [Valuecase App](valuecase-v2.md): Create customer onboarding portals and digital sales rooms, update action plans, and track client onboarding progress
+- [Vanguard Advisor Tools](vanguard-advisor-tools.md): Access Vanguard models data and content from Claude
+- [Vani by Zoho](vani.md): Create diagrams, visualize workflows, and manage Spaces in Vani.
+- [Vanta](vanta-connector.md): Connect to Vanta's trust management platform
+- [Vanta](vanta.md): The Vanta plugin connects Claude to Vanta's security and compliance platform through the Vanta MCP server. List failing compliance tests, get test-specific remediation context, and fix failing tests…
+- [Vapi MCP](vapi-mcp.md): Build, test and manage Vapi voice AI agents from Claude.
+- [Vapi](vapi.md): Build, test, and manage Vapi voice AI agents from Claude: the Vapi connector plus skills for assistants, prompts, tools, calls, squads, phone numbers, webhooks, structured outputs, and simulations…
+- [Variations & Personalization for Etsy](variations-personalization-for-etsy.md): Set up Etsy variations and personalization: sizes, colours and styles with a price and stock for each combination, plus text, dropdown and photo upload fields for buyers. See the full grid before…
+- [Vasara](vasara.md): Search case law and legislation across Lithuania and the EU, with verifiable citations.
+- [Ideals](vdr-ideals.md): Search, manage, and update your Ideals project from Claude
+- [Velocity for Shopify](velocity-for-shopify.md): Manage sales reps, teams, customer ownership, and commissions in Velocity for your Shopify store. Velocity is a Shopify app for B2B brands that sell through sales reps, and it calculates commission…
+- [Vendr Software Pricing Tools](vendr-software-pricing-tools.md): Model Context Protocol tools for Vendr software pricing insights. Get price estimates, company information, and product catalog data.
+- [Vercel](vercel-connector.md): Analyze, debug, and manage projects and deployments
+- [Vercel](vercel.md): Build and deploy web apps and agents
+- [VeriActa](veriacta.md): Official EU and national law for AI assistants: cited provisions as in force on any date.
+- [Verisk Underwriting Intelligence](verisk-underwriting-intelligence.md): Ask questions. Get underwriting insights from Verisk.
+- [Verisk XactRestore](verisk-xactrestore.md): Natural-language estimating for XactRestore
+- [Verity by Codacy](verity-by-codacy.md): A pair programmer for coding agents. Verity works alongside the agent, catches logic errors, intent gaps and security flaws before the code reaches Git, and hands the fix back. On logic where the…
+- [Versine](versine.md): Send, request and split money with friends from within Claude - every payment is approved by you in the Versine app.
+- [Versori Skills](versori-skills.md): Skills for building data integrations using the Versori platform and versori-run SDK. Claude can bootstrap projects, ...
+- [Vertiso Memory](vertiso-memory.md): Portable, durable memory for every AI agent you use
+- [viaNexus vAST](vianexus-vast.md): Power AI workflows with viaNexus: a financial data marketplace delivering prices, news, fundamentals, and global macro economic data directly from trusted prov…
+- [Viator](viator.md): Book travel experiences around the world
+- [Vibe AI](vibe-ai.md): Transcripts, summaries, action items, and memos from your Vibe Bot and Vibe Dot meetings
+- [Vibe.co](vibe-co.md): Plan, launch and measure TV ads wherever you use Claude
+- [Vibe Prospecting](vibe-prospecting-connector.md): Power your chat with B2B data to create lead lists, research companies, personalize your outreach, and more.
+- [Viberate music data](viberate.md): Music industry data inside Claude — artists, tracks, festivals, charts.
+- [Video Creation Skills](video-creation-skills.md): Branded, narrated videos made by Claude: concept explainers, product demos recorded from your web app, macOS app or terminal, tutorials, launch clips and 9:16 reels, with word-synced captions. Builds…
+- [Video Editor AI](video-editor-ai.md): Clip editing studio: trim and edit a video from your MegaScenes library with cuts, transitions and effects, saved as a finished MP4. No generative media model in the initial renderer.
+- [Video Game Studio](video-game-studio.md): Tell Claude your game idea and play it minutes later: a finished browser game with levels, sound and a real ending.
+- [Video Generator](video-generator-megascenes-app.md): Motion card studio: turn ordered text cards into a finished MP4 with animated titles, accent shapes and transitions, saved in your MegaScenes library. Cards rendered locally without a generative…
+- [Video Merger](video-merger.md): Video Merger: joins 2 to 10 videos already in your MegaScenes library into one MP4, in the order you choose, each optionally trimmed, and saves the result back to your library with a download link…
+- [Video to Text](video-to-text.md): Transcribe a video to text and get a clean, readable transcript with times and speakers, in the chat or as a file. Subtitles too, if you ask for them. Attach the video or link to the file.
+- [VideoDB](videodb-connector.md): Watch, search and edit videos with Claude. Find moments by what’s said or shown, then turn them into shareable clips.
+- [VideoDB](videodb.md): Video editing, transcripts, summaries, clips, highlights, Shorts and Reels, subtitles and video search. Answers, summaries and translations come from VideoDB's hosted AI models. The VideoDB server…
+- [VideoRecompress Studio](videorecompress-studio.md): VideoRecompress Studio on your Windows PC from your AI agent: shrinking video files with H.265/AV1 and GPU encoding, one file or a whole folder. Runs locally on your files.
+- [vidIQ](vidiq-connector.md): Research and create for YouTube, Instagram & TikTok
+- [vidIQ](vidiq.md): Use live vidIQ creator intelligence to research YouTube and short-form video, analyze performance, and make stronger content decisions.
+- [Visier](visier.md): Find people, productivity and business impact insights
+- [VistaPrint](vistaprint.md): Create custom printed products
+- [Vital Care Finder](vital-care-finder.md): Find and compare US doctors by specialty, medical need, location, and insurance plan.
+- [Vm Disk Cleanup](vm-disk-cleanup.md): Prevent and recover from disk-full errors in Cowork session VMs and Claude Code environments. Clears caches, temp files, build artifacts, and node_modules in phased cleanup.
+- [Vocal Remover](vocal-remover.md): Vocal remover: split a song from your MegaScenes library into the instrumental and the vocals, two files for karaoke, covers, practice and remixes, or into six stems.
+- [Voice Cleaner](voice-cleaner.md): Voice Cleaner: removes background noise from the speech in an audio or video file from your MegaScenes library and saves the cleaned copy back to your library. In a video the picture stays exactly…
+- [Voiceflow](voiceflow.md): Connect to Voiceflow, then build and improve agents with shared product guidance.
+- [Voila API](voila-api.md): Voila API: shipment creation, tracking, history, manifesting, webhooks, Sorted/Peoplevox/Mintsoft/Veeqo/JD integration
+- [Voltn](voltn.md): Search, read, organize and share your Voltn files from Claude, with each user's own permissions and a full audit trail.
+- [Voluum](voluum.md): Manage and analyze your Voluum ad-tracking campaigns directly from Claude.
+- [Vouch](vouch.md): **Stage. Verify. Promote.**
+- [Voyado Customer Engagement](voyado-customer-engagement.md): Access, analyze and build with your Voyado Customer Engagement data
+- [VillageSQL Skills](vsql-extension-builder.md): Skills for VillageSQL (MySQL with extensions): build extensions end-to-end (including porting PostgreSQL extensions to MySQL) and install VillageSQL Server.
+- [Vuetify MCP](vuetify-mcp.md): Official Vuetify docs, APIs, and bins for AI agents
+- [Vybit Notifications](vybit-notifications.md): Send push notifications with personalized sounds via the Vybit platform
+- [Vylo](vylo.md): Your meeting memory

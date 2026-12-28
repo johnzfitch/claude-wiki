@@ -21,10 +21,10 @@ Tool names and descriptions tell Claude what a server can do, but don't cover ho
 
 Skills can cover best practices, step-by-step workflows, or even playbooks tailored to a user's account or organization. Using Skills over MCP:
 
-- [Shopify](https://claude.com/marketplace/connectors/shopify) helps Claude design and update a merchant's online store end to end.
-- [HubSpot](https://claude.com/marketplace/connectors/hubspot) onboards customers and gets them set up in Claude.
-- [Atlassian](https://claude.com/marketplace/connectors/atlassian) helps Claude draw on deep organizational context for insights and work analysis.
-- [Carta](https://claude.com/marketplace/connectors/carta) will help Claude draft and issue equity from an uploaded document (coming soon).
+- [Shopify](../../marketplace/plugins/s/shopify.md) helps Claude design and update a merchant's online store end to end.
+- [HubSpot](../../marketplace/plugins/h/hubspot.md) onboards customers and gets them set up in Claude.
+- [Atlassian](../../marketplace/plugins/a/atlassian-connector.md) helps Claude draw on deep organizational context for insights and work analysis.
+- [Carta](../../marketplace/plugins/c/carta.md) will help Claude draft and issue equity from an uploaded document (coming soon).
 
 Skills over MCP is generally available in Claude and Claude Code, on by default for Pro, Max, and Ultra plans. On Team and Enterprise plans, it is off by default, and your organization can turn it on.
 
@@ -34,15 +34,15 @@ Skills over MCP is generally available in Claude and Claude Code, on by default 
 
 Agents in production are taking on longer, more consequential jobs. Servers can now support that work by running it in the background, checking in with users, and receiving files from Claude.
 
-**Hand off long-running work with [Tasks](../../mcp/extensions/tasks/overview.md).** Tool calls used to have to finish before Claude could move on. With Tasks, servers can run operations that take time, or even full agent loops, while Claude keeps working and picks up the result when it's ready. Using Tasks, [ZoomInfo](https://claude.com/marketplace/connectors/zoominfo) runs deeper accounts and contact research that previously took several prompts.
+**Hand off long-running work with [Tasks](../../mcp/extensions/tasks/overview.md).** Tool calls used to have to finish before Claude could move on. With Tasks, servers can run operations that take time, or even full agent loops, while Claude keeps working and picks up the result when it's ready. Using Tasks, [ZoomInfo](../../marketplace/plugins/z/zoominfo-connector.md) runs deeper accounts and contact research that previously took several prompts.
 
 *[Image: Tasks: Claude hands off a long-running job to an MCP server, keeps working, and picks up the result when it's ready.]*
 
 **Ask for input mid-call with [Elicitation](../../mcp/spec/2026-07-28/client/elicitation.md).** Some actions need a user’s sign-off, like spending money or deleting data. With Elicitation, a server can pause to ask the user for input through a form or link, then continue where it left off. Using Elicitation:
 
-- [Supabase](https://claude.com/marketplace/connectors/supabase) confirms costs before creating a paid project and before running destructive SQL.
-- [Railway](https://claude.com/marketplace/connectors/railway) asks before making potentially destructive changes, like removing a service.
-- [GitHub](https://claude.com/marketplace/plugins/github) has users enter a repository's name before an agent deletes it.
+- [Supabase](../../marketplace/plugins/s/supabase-connector.md) confirms costs before creating a paid project and before running destructive SQL.
+- [Railway](../../marketplace/plugins/r/railway-connector.md) asks before making potentially destructive changes, like removing a service.
+- [GitHub](../../marketplace/plugins/g/github.md) has users enter a repository's name before an agent deletes it.
 
 Tasks and Elicitation are now generally available in Claude and Claude Code for Pro, Max, and Ultra plans, and rolling out to Team and Enterprise organizations.
 

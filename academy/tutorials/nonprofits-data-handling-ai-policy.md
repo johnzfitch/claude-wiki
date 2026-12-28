@@ -327,7 +327,7 @@ A week after the invitations go out, open Organization settings > Members: resen
 
 ## What's next
 
-Enterprise admins: continue with the Claude Enterprise Owner Guide for configuration in depth. Everyone: send staff the Claude for Nonprofits session for staff, [A Staff Guide to Making Claude Useful on Day One](https://claude.com/resources/webinars/claude-for-nonprofits-a-staff-guide-to-making-claude-useful-on-day-one), along with the note above. The on-demand session for admins, [An Admin's Guide to Data Handling and AI Use Policy](https://claude.com/resources/webinars/claude-for-nonprofits-admin-guide-to-data-handling-ai-policy), walks through this tutorial.
+Enterprise admins: continue with the Claude Enterprise Owner Guide for configuration in depth. Everyone: send staff the Claude for Nonprofits session for staff, [A Staff Guide to Making Claude Useful on Day One](../../events/webinars/nonprofits-staff-making-useful-day-one.md), along with the note above. The on-demand session for admins, [An Admin's Guide to Data Handling and AI Use Policy](../../events/webinars/nonprofits-admin-data-handling-ai-policy.md), walks through this tutorial.
 
 ## Learn more
 

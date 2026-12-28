@@ -63,9 +63,9 @@ You can check a plugin's footprint at each stage:
 A marketplace is a repository or directory with a `.claude-plugin/marketplace.json` file that lists plugins and where to fetch each one. It's a catalog, not a hosted store. You add a marketplace once, then install plugins from it by name, such as `commit-commands@claude-plugins-official`.
 
 > [!NOTE]
-> A plugin marketplace isn't [Claude Marketplace](https://claude.com/marketplace). Claude Marketplace is the website at claude.com/marketplace where you browse plugins, connectors, partner products, and service partners. It isn't a marketplace you add with `/plugin marketplace add`.
+> A plugin marketplace isn't [Claude Marketplace](../../marketplace/overview.md). Claude Marketplace is the website at claude.com/marketplace where you browse plugins, connectors, partner products, and service partners. It isn't a marketplace you add with `/plugin marketplace add`.
 
-Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session, unless a [managed policy](org.md#allow-the-official-marketplace-and-your-own) blocks it. For topic-specific and deprecated marketplaces, see [Anthropic's marketplaces](anthropic-marketplaces.md). To see what the official one lists, open the **Discover** tab of `/plugin` in a session or browse [Claude Marketplace](https://claude.com/marketplace/plugins).
+Claude Code adds Anthropic's official marketplace the first time you start an interactive terminal session, unless a [managed policy](org.md#allow-the-official-marketplace-and-your-own) blocks it. For topic-specific and deprecated marketplaces, see [Anthropic's marketplaces](anthropic-marketplaces.md). To see what the official one lists, open the **Discover** tab of `/plugin` in a session or browse [Claude Marketplace](../../marketplace/plugins.md).
 
 This diagram shows the path from a marketplace to your session. A marketplace lists a plugin, you install that plugin, and Claude Code loads its components.
 
@@ -112,7 +112,7 @@ A cloud session, including one in the browser at claude.ai/code, doesn't load th
 
 ## Next steps
 
-Start by [installing a plugin](install.md) from Anthropic's official marketplace, which Claude Code adds the first time you start an interactive terminal session. To see what's available, run `/plugin` in a terminal session or browse [Claude Marketplace](https://claude.com/marketplace/plugins) on the web.
+Start by [installing a plugin](install.md) from Anthropic's official marketplace, which Claude Code adds the first time you start an interactive terminal session. To see what's available, run `/plugin` in a terminal session or browse [Claude Marketplace](../../marketplace/plugins.md) on the web.
 
 To build your own, [Create a plugin](create.md) starts with an empty directory and ends with a working plugin.
 

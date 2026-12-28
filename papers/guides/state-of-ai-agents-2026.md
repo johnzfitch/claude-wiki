@@ -202,7 +202,7 @@ Organizations are preparing to tackle harder problems with AI—work that requir
 
 AI agents have moved from pilot programs to production systems faster than most enterprises anticipated. And they’re not operating as order-takers or task-managers. Leading organizations have moved agents from the periphery of operations to the center of how work gets done.
 
-Take web development startup, [Lovable](https://www.anthropic.com/webinars/production-ready-use-cases-lovable) for example. With agentic coding tools, the company now ships code 20x faster than writing it manually[. Thomson Reuters](../../customers/thomson-reuters.md) can deliver comprehensive legal analysis pulled from 150 years of legal expertise in minutes. And cybersecurity leader [eSentire](../../customers/esentire.md) compressed threat analysis from 5 hours to 7 minutes. And these examples just scratch the surface.
+Take web development startup, [Lovable](../../events/webinars/production-ready-use-cases-lovable.md) for example. With agentic coding tools, the company now ships code 20x faster than writing it manually[. Thomson Reuters](../../customers/thomson-reuters.md) can deliver comprehensive legal analysis pulled from 150 years of legal expertise in minutes. And cybersecurity leader [eSentire](../../customers/esentire.md) compressed threat analysis from 5 hours to 7 minutes. And these examples just scratch the surface.
 
 In 2025, companies have transitioned agents from efficiency plays (coding, process automation, etc.) to sources of competitive advantage (product development, research, etc.) and we anticipate adoption of long-running, multi-step agentic systems will only accelerate. The following stories show what that looks like in practice across healthcare, retail, financial services, cybersecurity, and beyond.
 
@@ -579,4 +579,4 @@ Setting your AI strategy for 2026? Check out other resources from our team:
 
 ## Start building with :claude:
 
-[Contact our Sales team](https://www.anthropic.com/contact-sales) to build agents that handle complex workflows on the Claude Developer Platform or integrate Claude directly into your development environment with Claude Code.
+[Contact our Sales team](../../product/contact-sales.md) to build agents that handle complex workflows on the Claude Developer Platform or integrate Claude directly into your development environment with Claude Code.

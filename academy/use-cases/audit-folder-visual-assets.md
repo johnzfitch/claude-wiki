@@ -84,7 +84,7 @@ The exports are one step removed from what customers see. With [Claude in Chrome
 
 ### File each high-confidence violation as a task
 
-With [Asana](https://claude.com/connectors/asana) or [Linear](https://claude.com/connectors/linear) connected, Claude turns each finding into a task with the filename, the rule, and the fix, so the audit ends in your tracker instead of a chat.
+With [Asana](../../marketplace/plugins/a/asana-connector.md) or [Linear](../../marketplace/plugins/l/linear-connector.md) connected, Claude turns each finding into a task with the filename, the rule, and the fix, so the audit ends in your tracker instead of a chat.
 
 > Create an Asana task in the Brand Compliance project for every high-confidence violation, assigned to the asset owner, with the filename, the guideline, and the corrected value in the description.
 

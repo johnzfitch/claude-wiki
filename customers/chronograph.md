@@ -52,7 +52,7 @@ Non-technical teams now build real-time dashboards through Claude Artifacts and 
 
 Building on its success using Claude Enterprise to scale operations, Chronograph has launched an MCP server that enables its clients to connect their private capital portfolio data managed on the company’s platforms directly to Claude.
 
-[Chronograph’s MCP is available as a Claude direct connector](https://support.claude.com/en/articles/12662597-using-chronograph-for-portfolio-monitoring) in the Claude Partners Directory. Through Claude, private equity professionals can instantly analyze fund performance, underlying company metrics, and exposure analytics across their complete private investment portfolio.
+[Chronograph’s MCP is available as a Claude direct connector](../marketplace/plugins/c/chronograph.md) in the Claude Partners Directory. Through Claude, private equity professionals can instantly analyze fund performance, underlying company metrics, and exposure analytics across their complete private investment portfolio.
 
 “The private capital industry generates massive amounts of portfolio data, but traditional tools often create friction in accessing insights,” said Nicholas Lin, Head of Product for Financial Services, Anthropic. “By connecting Chronograph’s comprehensive portfolio monitoring platform with Claude’s interface, we’re enabling institutional investors to unlock the full potential of their data—moving from data retrieval to strategic insight in seconds.”
 

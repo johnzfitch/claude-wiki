@@ -61,7 +61,7 @@ You've seen what Claude can give back. Now set up your first task. The walkthrou
 
 The + menu has a few more options for when a task needs them:
 
-- **[Connectors](../../help/connectors/connectors-extend-claude-capabilities.md):** let Claude read and act in the apps you already use, such as your email, calendar, drive, chat and CRM. Turn one on once and every conversation can search it, quote from it and, where you allow it, write back. [Browse the directory](https://claude.com/connectors).
+- **[Connectors](../../help/connectors/connectors-extend-claude-capabilities.md):** let Claude read and act in the apps you already use, such as your email, calendar, drive, chat and CRM. Turn one on once and every conversation can search it, quote from it and, where you allow it, write back. [Browse the directory](../../marketplace/plugins.md).
 - **[Web search](../../help/features/enable-and-use-web-search.md):** on by default for Free, Pro, Max, and Ultra plans. On Team and Enterprise plans it's off by default, and an admin can turn it on. When the answer should come only from your documents, turn it off or, if your + menu has no web search toggle, tell Claude in your prompt not to search.
 - **[Research](../../help/features/use-research-on-claude.md):** runs many searches and returns one cited brief. It takes minutes, so save it for the big questions. Available on paid plans.
 - **[Skills](../../help/features/what-are-skills.md):** saved instructions for work you do the same way every time, including a tone or format you want on demand. On most paid plans, you can also [record yourself](../../help/features/create-custom-skills.md) doing a task once in the Claude desktop app and keep it as a skill.

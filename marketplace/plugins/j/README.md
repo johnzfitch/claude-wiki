@@ -1,0 +1,26 @@
+# Claude Marketplace: plugins/j
+
+- [J.P. Morgan Asset Management (55ip)](j-p-morgan-asset-management-55ip.md): Develop and analyze personalized, tax-aware portfolio transition scenarios
+- [Jam](jam.md): Record screen and collect automatic context for issues
+- [Jasper](jasper.md): Keep every Claude session on-brand
+- [Jaz Accounting](jaz-accounting.md): Fastest way to manage money
+- [Java LSP (Eclipse JDT.LS)](jdtls-lsp.md): Java language server (Eclipse JDT.LS) for code intelligence
+- [Jedify](jedify.md): Governed, live business context for you and your agents - so they reason and act on your organization’s trusted data, definitions, and knowledge.
+- [Jedox](jedox.md): Adaptable AI-driven FP&A and performance management software
+- [Jentic](jentic.md): Search 10,000+ APIs and get the one you need
+- [Jetpost](jetpost.md): Pass notes between your agents. Let Claude talk to your ChatGPT, Grok, Muse, etc and send emails directly from chat. Collaborate in docs, hand off work, and sh…
+- [JFrog](jfrog.md): Official JFrog plugin. Connect Claude Code to JFrog to manage, secure, and govern your software supply chain. Give agents the context to build secure, compliant software.
+- [Jitter](jitter.md): Turn your ideas and context into on-brand motion videos, fully editable in Jitter.
+- [Jobber](jobber.md): Get answers and take action with context from your Jobber account
+- [Jotform App Builder](jotform-apps.md): Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and sha…
+- [Jotform Sign](jotform-sign.md): Create, share, and edit e-signature documents right inside Claude
+- [Jotform](jotform.md): Create forms, surveys, quizzes & analyze submissions
+- [Juicebox](juicebox.md): Launch sourcing agents and get candidate and usage insights from Juicebox in Claude.
+- [Jump](jump-mcp.md): Trusted AI for advisors & financial professionals
+- [Juniper Square](juniper-square.md): Juniper Square is the operating system for the private markets. Query and act on your data across investor contacts, fund offerings, positions, subscriptions, documents, and more.
+- [JupiterOne](jupiterone.md): Ask questions about your JupiterOne agentic security and it asset graph and manage alerts, rules, and dashboards — in natural language.
+- [Juro contracts](juro.md): Query & work with contracts effortlessly throughout the lifecycle to agree contracts faster.
+- [Jus AI by Jus Mundi (Light Mode)](jus-mundi.md): AI-powered global arbitration intelligence
+- [Just Listed](just-listed.md): Make a real estate listing video from your photos and clips, right in Claude: smooth camera moves, a voiceover from your own recording or script, music, a title and your agent card. Also writes the…
+- [Justworks Official MCP Server](justworks-official-mcp-server.md): Access your company, employee, payroll, and time data
+- [JuzPost - Social Media Scheduler](juzpost-social-media-scheduler.md): Free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Mastodon, Telegram, Tumblr and…

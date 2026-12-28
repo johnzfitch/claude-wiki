@@ -131,7 +131,7 @@ Process genomic data with validated bioinformatics pipelines through Claude Scie
 
 > **Prompt:** Use the scRNA-qc skill to perform QC and filtering on my raw_feature_matrix.h5 file. Apply standard filtering thresholds: min 200 genes per cell, max 6,000 genes per cell, max 15% mitochondrial content. Generate an HTML QC report with UMAP visualization, filtered h5ad file, and metrics CSV showing cells retained vs filtered.
 >
-> **Plugins:** [10x Genomics Cloud](https://claude.com/marketplace/plugins/10x-genomics-cloud), [Benchling](https://claude.com/marketplace/plugins/benchling)
+> **Plugins:** [10x Genomics Cloud](../../marketplace/plugins/0-9/10x-genomics-cloud.md), [Benchling](../../marketplace/plugins/b/benchling.md)
 
 ### Research synthesis
 
@@ -141,7 +141,7 @@ Survey hundreds of papers in hours instead of weeks. Claude synthesizes findings
 
 > **Prompt:** Search PubMed and bioRxiv for papers published 2023-2025 comparing gene expression in adult vs pediatric liver parenchymal cells. Focus on immune-related pathways. Generate a pathway enrichment bar chart showing gene count comparison between the two populations for the top 14 enriched pathways. Flag any contradictory findings across studies.
 >
-> **Plugins:** [PubMed](https://claude.com/marketplace/plugins/pubmed-connector), [bioRxiv](https://claude.com/marketplace/plugins/biorxiv-connector)
+> **Plugins:** [PubMed](../../marketplace/plugins/p/pubmed-connector.md), [bioRxiv](../../marketplace/plugins/b/biorxiv-connector.md)
 
 ### Clinical trial protocols
 
@@ -151,7 +151,7 @@ Draft clinical protocols with built-in regulatory cross-referencing. Claude rese
 
 > **Prompt:** Draft a Phase 2 clinical protocol for our Parkinson's drug using the FDA/NIH protocol template. Attached are the biologic summary and Phase 1 results. Include: study synopsis, primary/secondary objectives and endpoints, study design (randomized, double-blind, placebo-controlled), sample size calculation with power analysis, and regulatory references (21 CFR 312, relevant FDA guidances). Use ClinicalTrials.gov to benchmark against 10-15 comparable Phase 2 PD trials.
 >
-> **Plugins:** [Clinical Trials](https://claude.com/marketplace/plugins/clinical-trials-connector)
+> **Plugins:** [Clinical Trials](../../marketplace/plugins/c/clinical-trials-connector.md)
 
 > **Phase 2 Clinical Trial Protocol**
 >

@@ -57,7 +57,7 @@ More than 85,000 businesses have used QuickBooks in Claude through organic disco
 
 ## Getting started
 
-Intuit QuickBooks in Claude is available today in the U.S. on all Claude plans. Install it from the [Claude Marketplace](https://claude.com/marketplace), then connect your QuickBooks account or create a new one. Some features depend on your QuickBooks plan. Our [setup guide](../../help/features/use-intuit-quickbooks-in-claude.md) walks you through it.
+Intuit QuickBooks in Claude is available today in the U.S. on all Claude plans. Install it from the [Claude Marketplace](../../marketplace/overview.md), then connect your QuickBooks account or create a new one. Some features depend on your QuickBooks plan. Our [setup guide](../../help/features/use-intuit-quickbooks-in-claude.md) walks you through it.
 
 Try asking:
 

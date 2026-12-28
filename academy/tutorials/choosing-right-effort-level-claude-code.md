@@ -145,6 +145,6 @@ Managing effort comes down to one habit: start at the default, watch what comes 
 
 - [**Choosing a Claude model and effort level in Claude Code**](../../blog/2026/claude-model-effort-level-claude-code.md): the concepts behind model choice and effort, from the Claude Code team.
 - [**Model configuration**](../../claude-code/model-config.md): the full reference for `/effort`, settings, precedence, and organization limits.
-- [**Maximizing value from Claude Code**](https://www.anthropic.com/webinars/claude-code-maximizing-value): a recorded webinar on where a session's tokens go, how to pick the right model and effort level, and what CLAUDE.md and MCP servers add to every turn, from the Claude Code team.
+- [**Maximizing value from Claude Code**](../../events/webinars/claude-code-maximizing-value.md): a recorded webinar on where a session's tokens go, how to pick the right model and effort level, and what CLAUDE.md and MCP servers add to every turn, from the Claude Code team.
 - [**Optimizing for cost and intelligence**](../../api-guides/about-claude/models/optimizing-for-cost-and-intelligence.md): measured results for effort, prompt caching, and model choice, compared on cost per task, from the Claude Platform docs.
 - [**Cost Optimization on the Claude API**](../../cookbook/cost-optimization.md): cost levers applied one at a time to a working agent, for Platform builders, from the Claude Cookbook.

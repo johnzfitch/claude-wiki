@@ -11,7 +11,7 @@ published: 2026-10-23
 
 Chat and Cowork first [came together](cowork-is-now-claude.md) for Pro and Max plans in September. The same unified Claude experience is now generally available for Claude Enterprise plans.
 
-Chat and Cowork are now one Claude on web, desktop, and mobile, so your team can ask a quick question or hand over a full project in the same conversation. Agentic work runs in a cloud environment that Anthropic manages, and [Claude Enterprise admins](https://claude.com/resources/webinars/unified-claude-what-it-means-for-admins) control access by role and manage usage with a new Efficient mode.
+Chat and Cowork are now one Claude on web, desktop, and mobile, so your team can ask a quick question or hand over a full project in the same conversation. Agentic work runs in a cloud environment that Anthropic manages, and [Claude Enterprise admins](../../events/webinars/unified-claude-what-it-means-for-admins.md) control access by role and manage usage with a new Efficient mode.
 
 ## One Claude for every task
 

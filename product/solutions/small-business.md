@@ -63,7 +63,7 @@ Get a brief highlighting your cash, weekend sales, the week ahead, and the one t
 
 > **Prompt:** Every Monday at 6:30 AM, post my business brief to my Slack: cash position, weekend sales by café and online, what's committed this week, anything on the watch-list, and the one thing that needs me today. Keep it to what fits on my phone.
 >
-> **Plugins:** [Xero](https://claude.com/marketplace/plugins/xero), [Shopify](https://claude.com/marketplace/plugins/shopify), [Gusto](https://claude.com/marketplace/plugins/gusto)
+> **Plugins:** [Xero](../../marketplace/plugins/x/xero.md), [Shopify](../../marketplace/plugins/s/shopify.md), [Gusto](../../marketplace/plugins/g/gusto.md)
 
 [Get a handle on Monday — interactive demo](../demos/small-business/smb-monday-brief.md)
 
@@ -73,7 +73,7 @@ Claude can check your books against Stripe and Shopify, flag anything odd, and e
 
 > **Prompt:** Close July. Reconcile QuickBooks against my Shopify Payments and Stripe settlements, flag anything uncategorized or duplicated, write the P&L in plain English, and refresh my cash forecast off the closed numbers. I want the packet ready for my accountant by Tuesday.
 >
-> **Plugins:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Stripe](https://claude.com/marketplace/plugins/stripe-connector), [Shopify](https://claude.com/marketplace/plugins/shopify)
+> **Plugins:** [Intuit QuickBooks](../../marketplace/plugins/i/intuit-quickbooks-labs.md), [Stripe](../../marketplace/plugins/s/stripe-connector.md), [Shopify](../../marketplace/plugins/s/shopify.md)
 
 > **July 2026 close packet**
 >
@@ -111,7 +111,7 @@ Send Claude a voice memo and photos from your site visit, get back a proposal in
 
 > **Prompt:** Here's my voice memo from the Harbor Dental site visit plus photos of their break rooms. Build the wholesale proposal on my template with our standard pricing from past wholesale deals, twelve locations, weekly delivery. Route it for signature when I've approved it.
 >
-> **Plugins:** [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Docusign](https://claude.com/marketplace/plugins/docusign), [Canva](https://claude.com/marketplace/plugins/canva-connector)
+> **Plugins:** [Google Drive](../../marketplace/plugins/g/google-drive.md), [Docusign](../../marketplace/plugins/d/docusign.md), [Canva](../../marketplace/plugins/c/canva-connector.md)
 
 > **Wholesale Supply Proposal**
 >
@@ -142,7 +142,7 @@ Claude can work all hours, so a 9pm inquiry will get a reply with two real meeti
 
 > **Prompt:** A wholesale inquiry just came in from Harbor Dental Group asking about coffee service for their offices. Qualify it against my wholesale criteria in HubSpot, draft a reply with two real meeting times from my calendar this week, and log the contact and next step in HubSpot. Don't send anything without me.
 >
-> **Plugins:** [Gmail](https://claude.com/marketplace/plugins/gmail), [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Apollo.io](https://claude.com/marketplace/plugins/apollo-connector)
+> **Plugins:** [Gmail](../../marketplace/plugins/g/gmail.md), [Hubspot](../../marketplace/plugins/h/hubspot.md), [Apollo.io](../../marketplace/plugins/a/apollo-connector.md)
 
 [Never lose a lead — interactive demo](../demos/small-business/smb-leads.md)
 
@@ -152,7 +152,7 @@ Keep your signups high. Claude can build a two-week posting calendar with produc
 
 > **Prompt:** Coffee-club signups have dipped three weeks running. Build me a two-week posting calendar that pushes the subscription, pull the product images and prices from my Shopify store for the graphics, write the captions, and stage everything for my approval. Nothing posts until I say so.
 >
-> **Plugins:** [Canva](https://claude.com/marketplace/plugins/canva-connector), [Shopify](https://claude.com/marketplace/plugins/shopify)
+> **Plugins:** [Canva](../../marketplace/plugins/c/canva-connector.md), [Shopify](../../marketplace/plugins/s/shopify.md)
 
 [Run your marketing — interactive demo](../demos/small-business/smb-marketing.md)
 
@@ -162,7 +162,7 @@ Run on a system Claude doesn't connect to yet? Tell Claude what the system is an
 
 > **Prompt:** My roastery runs production on BeanTrack and Claude can't see it. Build me a connection so my Monday brief and month-end close can read roast batches and green-coffee inventory. Read-only for now, and I approve any write later.
 >
-> **Plugins:** [Zapier](https://claude.com/marketplace/plugins/zapier-connector)
+> **Plugins:** [Zapier](../../marketplace/plugins/z/zapier-connector.md)
 
 ```
 > My roastery runs production on BeanTrack and Claude can't see it. Build me a connection so my Monday brief and month-end close can read roast batches and green-coffee inventory. Read-only for now, and I approve any write later.

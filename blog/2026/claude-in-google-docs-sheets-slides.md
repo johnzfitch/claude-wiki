@@ -27,7 +27,7 @@ You decide how much Claude does on its own. In the default â€œAsk before editsâ€
 
 ## Your connectors, skills, and enterprise controls come with you
 
-When you are signed in with your Claude account, the sidebar has the same models, [connectors](https://claude.com/marketplace/connectors-plugins), and [skills](../../product/skills.md) you use in Claude. For example, if you ask for a quarterly business review (QBR) deck for your customer, Claude can pull the account history from Salesforce and recent call notes through your Google Drive connector. If you save the QBR format as a skill, your team can build the next deck following the same format and steps.
+When you are signed in with your Claude account, the sidebar has the same models, [connectors](../../marketplace/plugins.md), and [skills](../../product/skills.md) you use in Claude. For example, if you ask for a quarterly business review (QBR) deck for your customer, Claude can pull the account history from Salesforce and recent call notes through your Google Drive connector. If you save the QBR format as a skill, your team can build the next deck following the same format and steps.
 
 On Enterprise plans, controls such as the Compliance API, customer-managed encryption keys (CMEK), and OpenTelemetry audit export apply to the add-on too.
 

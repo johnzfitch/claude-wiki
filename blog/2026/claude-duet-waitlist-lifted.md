@@ -37,7 +37,7 @@ What we learned shaped the version of Claude Duet rolling out today in four ways
 
 Identifying where and when work needs to be done is only half of the job. We worked on making Claude Duet more proactive and thorough, so instead of sending you a list of steps, it will complete more of them itself and hand the work back to you for review.
 
-To help take work further, Claude Duet connects with the tools your business runs on, with over 15,000 connectors and plugins in the [Claude Marketplace](https://claude.com/marketplace/connectors-plugins). For sites where there's no connector, it can use its own remote browser. You can also opt into computer use on the Mac, or give it read-only access to files you pick.
+To help take work further, Claude Duet connects with the tools your business runs on, with over 15,000 connectors and plugins in the [Claude Marketplace](../../marketplace/plugins.md). For sites where there's no connector, it can use its own remote browser. You can also opt into computer use on the Mac, or give it read-only access to files you pick.
 
 ### Finding the right balance with check-ins and approvals
 
@@ -103,4 +103,4 @@ Claude Duet uses the memory, skills, plugins, and connected apps already in your
 
 In your plan, the work you do with Claude Duet uses the same limits as Claude and Claude Code. More complex tasks, like building a financial model, can use more than a typical conversation.
 
-Learn more about how to get started in our [help center.](../../help/features/get-started-with-claude-duet.md) To see Claude Duet in action, [register for our live webinar](https://claude.com/resources/webinars/meet-claude-duet) with the team that built it on Thursday, December 17 at 11 AM PT.
+Learn more about how to get started in our [help center.](../../help/features/get-started-with-claude-duet.md) To see Claude Duet in action, [register for our live webinar](../../events/webinars/meet-claude-duet.md) with the team that built it on Thursday, December 17 at 11 AM PT.

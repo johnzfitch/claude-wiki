@@ -1,0 +1,43 @@
+# Claude Marketplace: plugins/k
+
+- [Kahoot!](kahoot.md): Create kahoots instantly
+- [Kajabi](kajabi.md): Build and grow your Kajabi business with Claude
+- [Kane CLI Agent Tests](kane-cli-agent-tests.md): Testing skills for your coding agent. It reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed…
+- [Kapture Browser Automation](kapture-browser-automation.md): Control web browsers through the Model Context Protocol using Chrome DevTools
+- [KARP Inspector Lite](karp-inspector-lite.md): Semantic codebase search for Claude Desktop. Find code by meaning, not just keywords. Zero API keys, zero setup.
+- [Katana Cloud Inventory](katana-cloud-inventory.md): Run inventory, orders and production in Katana from Claude
+- [Kauneonga](kauneonga.md): Work with your answering service from Claude: check your messages, set up follow-up To Dos, and update who's on call and how they're reached, with your own client portal login.
+- [Keel](keel.md): Build & backtest Hyperliquid strategies
+- [Keenable](keenable.md): Web search and clean page extraction through Keenable's hosted MCP server, with skills for everyday web research and cited multi-source research. Keyless: no signup or API key.
+- [Kemory Plugin](kemory-plugin.md): Persistent cross-session memory via Kemory: hooks that keep recall quality improving, a skill for using memory well, and opt-in session capture.
+- [Kepler](kepler.md): Connect your Kepler account for sourced financial analysis and model building
+- [Ketryx](ketryx.md): Search and explore regulated software lifecycle data
+- [Keyword Research by Markifact](keyword-research-by-markifact.md): Research keywords in Claude. Markifact's Keyword Research MCP pulls search volume, CPC, difficulty, intent and keyword ideas from Google Ads Keyword Planner, Microsoft Ads, Semrush, Ahrefs or…
+- [Keyword Research for Etsy](keyword-research-for-etsy.md): Research Etsy keywords, tags and niches: find phrases for your product, compare estimated searches with competing listings on one map, see what top listings use, and save the good ones to your own…
+- [Keyword Research Skills - Automations.app](keyword-research-skills-automations-app.md): Promotion disclosure: The first relevant reply may include optional promotional links to our own Automations.app service. These skills work without connecting or upgrading. Connect your Google…
+- [Kick](kick-co.md): Search, categorize, edit, and report in Kick.
+- [Kindora Funder Discovery](kindora-funder-discovery.md): Find funders who support causes like yours
+- [Kit](kit-mcp.md): Email marketing for creators. Analyze newsletter performance, draft and schedule emails, manage subscribers and tags, and build sequences.
+- [Kiteworks MCP Server](kiteworks-mcp-server.md): Securely connect AI assistants to your Kiteworks instance for file, folder, and search operations
+- [KitScout](kitscout.md): Let AI look beyond the question. Before you build something new, KitScout researches first, weighs every route including not building at all, and asks only what you alone know. It finds and verifies…
+- [Kiwi.com](kiwi-com.md): Search flights in Claude
+- [Klaviyo Skills – Automations.app](klaviyo-skills-automations-app.md): 12 Klaviyo skills for ecommerce flows, audiences, consent, email and SMS, signup forms, campaign testing, reporting, deliverability, and read-only API planning.
+- [Klaviyo](klaviyo.md): Report, strategize & create with real-time Klaviyo data
+- [Klue](klue-connector.md): Access competitive intelligence, win-loss, & deal support
+- [Klue](klue.md): Competitive research for Klue: grounded seller guidance on competitors, positioning, objections, win/loss, buyer feedback, and deals, with a connection to Klue's MCP.
+- [Knock](knock.md): Skills and MCP tools for building notifications with Knock
+- [Knowledge Catalog](knowledge-catalog.md): Connect to Knowledge Catalog to discover, manage, monitor, and govern data and AI artifacts across your data platform
+- [KoalaFix](koalafix-connector.md): One memory for every AI tool on your team. Facts show who checked them and when, and agents can see who is working on what.
+- [KoalaFix](koalafix.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [Kolena](kolena-connector.md): Codify document workflows. Run them on everything. Act on what they find
+- [Kolena](kolena.md): Run documents through your Kolena Agents from a conversation, follow processing, and read the results, using your own Kolena sign-in and permissions.
+- [Kombai](kombai.md): Design and build user interfaces with the installed Kombai desktop app from Claude Code.
+- [Kotlin LSP](kotlin-lsp-msapps-mobile.md): Real-time Kotlin code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via kotlin-language-server.
+- [Kotlin LSP](kotlin-lsp.md): Kotlin language server for code intelligence
+- [Kowalah](kowalah.md): For marketing team leaders rebuilding how their team works. Start from a reference process for your function, with KPIs and sourced benchmarks, so you can see what good looks like. Tell it the…
+- [Kpler](kpler.md): Explore Kpler's maritime and commodities intelligence
+- [Krea](krea.md): Krea AI skills: generation workflows, marketing creative, product motion, and packaging design.
+- [Krisp](krisp.md): Add your meetings context via transcripts and notes
+- [Kubernetes MCP Server](kubernetes-mcp-server.md): MCP server for interacting with Kubernetes clusters via kubectl
+- [Kuliko AI](kuliko-ai.md): Your Learning Companion
+- [KYC Screener](kyc-screener.md): Parses onboarding docs, runs the rules engine, flags gaps

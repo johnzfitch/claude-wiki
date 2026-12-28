@@ -69,14 +69,14 @@ For teams and organizations, you can configure Claude Code access in one of thes
 
 ### Claude for Teams or Enterprise
 
-[Claude for Teams](../product/pricing.md#team--enterprise) and [Claude for Enterprise](https://anthropic.com/contact-sales) provide the best experience for organizations using Claude Code. Team members get access to both Claude Code and Claude on the web with centralized billing and team management.
+[Claude for Teams](../product/pricing.md#team--enterprise) and [Claude for Enterprise](../product/contact-sales.md) provide the best experience for organizations using Claude Code. Team members get access to both Claude Code and Claude on the web with centralized billing and team management.
 
 * **Claude for Teams**: self-service plan with collaboration features, admin tools, SSO, billing management, and [server-managed settings](server-managed-settings.md) for organization-wide Claude Code configuration. Best for smaller teams.
 * **Claude for Enterprise**: adds domain capture, role-based permissions, and the compliance API. Best for larger organizations with security and compliance requirements.
 
 **1. Subscribe**
 
-Subscribe to [Claude for Teams](../product/pricing.md#team--enterprise) or contact sales for [Claude for Enterprise](https://anthropic.com/contact-sales).
+Subscribe to [Claude for Teams](../product/pricing.md#team--enterprise) or contact sales for [Claude for Enterprise](../product/contact-sales.md).
 
 **2. Invite team members**
 

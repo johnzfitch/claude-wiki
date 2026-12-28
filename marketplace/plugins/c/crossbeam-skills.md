@@ -1,0 +1,33 @@
+---
+title: "Crossbeam Skills"
+source_url: https://claude.com/marketplace/plugins/crossbeam-skills
+description: "Ready-made Claude Skills for partnership and go-to-market teams. Brings partner overlap, co-sell context, and ecosystem signals from Crossbeam into revenue workflows — co-sell plays, ecosystem-qualified prospecting, account briefs, pipeline prioritization, and partner outreach."
+updated: 2026-12-28
+---
+
+# Crossbeam Skills
+
+Ready-made Claude Skills for partnership and go-to-market teams. Brings partner overlap, co-sell context, and ecosystem signals from Crossbeam into revenue workflows — co-sell plays, ecosystem-qualified prospecting, account briefs, pipeline prioritization, and partner outreach.
+
+[Add to Claude](https://claude.ai/plugins/id/18ff7688-4517-438f-848f-7d5f2224e194%40anthropic-plugin-directory)
+
+- **Developer tier:** Verified
+- **Categories:** Sales, APIs, Contacts and leads, Tickets and tasks
+- **Source:** [GitHub](https://github.com/getcrossbeam/crossbeam-claude-skills)
+- **Listed:** September 2026
+- **More info:** [Developer website](https://www.crossbeam.com/skills)
+
+## What’s included
+
+### Skills
+
+- **crossbeam-api-guide**: Routes any "how do I get Crossbeam data into X" question to the right access method — REST API, Webhooks/Signals, the MCP server, or the in-app AI Chat — and points to the exact docs, scopes, and endp…
+- **crossbeam-co-sell-copilot**: Help a rep win, unblock, or break into an account by bringing in the right partner — find who can help, work out the specific co-sell play, and draft the outreach that gets it moving. Works on a singl…
+- **crossbeam-ecosystem-prospecting**: Turn your partner ecosystem into a ranked, reasoned prospecting list — find the prospects worth working now, why each one, and the warm way in. Crosses your prospects against partners' customers and o…
+- **ecosystem-informed-account-brief**: Produce a structured account brief enriched with Crossbeam's ecosystem intelligence and signals — partner overlap, ecosystem relationships, and recent partner activity signals. Uses the sources the us…
+- **ecosystem-informed-outreach-writer**: Drafts rep-quality outbound emails and 1, 3, or 7-email sequences for any sales, partnerships, or GTM motion (cold, warm/intent, re-engagement, expansion, event follow-up, referral, partner angle, pos…
+- **ecosystem-powered-pipeline-prioritization**: Scans a configured list of accounts for Crossbeam ecosystem intelligence and signals — partner deal activity, overlap populations, and recent partner movements — then ranks accounts by signal strength…
+- **elg-advisor**: Give actionable ecosystem-led growth (ELG) and partner strategy recommendations to anyone — built on ELG frameworks developed at Crossbeam, no account required. Use this skill whenever someone asks ab…
+- **linkedin-partner-contact-search**: Find the right people on LinkedIn through an ecosystem-led-growth (ELG) lens — net-new prospects matching an ICP, or partner-side contacts (Partnerships, alliances, channel, ecosystem, RevOps) to recr…
+- **partner-alignment-outreach**: Turn recent closed-won deals into partner-alignment outreach. Pulls closed-won deals from the user's CRM or warehouse (Salesforce, HubSpot, Snowflake, or a pasted list), uses the Crossbeam MCP to find…
+- **partner-pitch-builder**: Extract and organize the value a company offers to prospective PARTNERS — the "why partner with us" case — into a structured inventory, categorized by type and mapped to partner types, partner-side pe…

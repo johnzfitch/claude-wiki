@@ -27,7 +27,7 @@ In your prompt, describe how you want the briefing structured and what counts as
 
 ## 2. Give Claude context
 
-Claude connects to your tools via [connectors](https://claude.com/connectors) and reads from browser tabs via [Claude in Chrome](../../product/claude-in-chrome.md). Add your messaging, tasks, and dashboard sources. Claude queries them in parallel.
+Claude connects to your tools via [connectors](../../marketplace/plugins.md) and reads from browser tabs via [Claude in Chrome](../../product/claude-in-chrome.md). Add your messaging, tasks, and dashboard sources. Claude queries them in parallel.
 
 **What to expect:** After your initial prompt, Claude may ask you questions, like which channels matter most, what timeframe to cover, or how to format the briefing. Your answers help it run more independently and deliver something closer to finished. It then lists its steps and marks each one done as it works. To review the approach first, ask Claude in your prompt to share its plan and wait for your OK.
 
@@ -36,7 +36,7 @@ Claude connects to your tools via [connectors](https://claude.com/connectors) an
 To get started:
 
 - Download [Claude Desktop](../../product/download.md) — or go to [Claude.ai](https://claude.ai) — and start a new task
-- Add [connectors](https://claude.com/connectors) for Slack, Notion, and any other tools you want in the briefing
+- Add [connectors](../../marketplace/plugins.md) for Slack, Notion, and any other tools you want in the briefing
 - [Install Claude in Chrome](../../product/claude-in-chrome.md) and add it as a connector for dashboard access
 
 ## 3. What Claude creates

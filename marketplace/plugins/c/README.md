@@ -1,0 +1,230 @@
+# Claude Marketplace: plugins/c
+
+- [Cafeteria](cafeteria.md): Ask what young consumers think: brand mentions, demographics and real responses from Cafeteria's Gen Next research, scoped to your organization's data.
+- [Caffeine](caffeine.md): Describe an app and Caffeine builds, deploys, and hosts it — no servers, no setup.
+- [CAISey](caisey.md): CAISey gives CAIS platform users access to alternative investment products data made available on the platform.
+- [Calendly](calendly.md): Share availability, book meetings, and summarize calls
+- [/call Me](call-me.md): Claude calls or texts your phone (iPhone or Android) when it needs you, and what you say or type comes back into the session. Needs the /call-me app. Runs a local MCP server, hooks and background…
+- [CallMeMCP Phone](callmemcp-phone.md): Your agent calls or texts your phone (iPhone or Android) and gets your spoken answer back as text. Hosted MCP at callmemcp.com, no code in this plugin. Needs the /call-me app from callmemcp.com.
+- [Campaign Monitor](campaign-monitor.md): Report, audit, and draft campaigns in plain language
+- [Campfire](campfire.md): Search, analyze, and export Campfire data
+- [Canary Data](canary-data.md): Perform world-class investment analysis
+- [Candid](candid.md): Research nonprofits and funders using Candid's data
+- [Canva](canva-connector.md): Search, create, autofill, and export Canva designs
+- [Canva Design Skills - Automations.app](canva-design-skills-automations-app.md): Twelve independent Canva design workflows for briefs, brand kits, social assets, ads, presentations, templates, accessibility and export.
+- [Canva](canva.md): Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.
+- [Capital Group](capital-group.md): Investment and portfolio insights, right in your workflow
+- [Carbon Arc](carbonarc.md): Data infrastructure for the AI economy
+- [Carbone Skill](carbone-skill.md): Official Carbone templating reference: tags, loops, conditions, formatters, aggregators, output formats
+- [Cardboard](cardboard.md): Edit videos in minutes: upload clips, cut, add titles, preview and export in chat
+- [CargoAi](cargoai.md): Instant air cargo rates, quotes & tracking
+- [CarGurus](cargurus.md): Find, buy, and research cars
+- [Carrefour](carrefour.md): Faites vos courses rapidement
+- [Carta Cap Table](carta-cap-table.md): Carta Cap Table plugin — skills and hooks for querying cap tables, grants, SAFEs, 409A valuations, financing rounds, and more
+- [Carta CRM](carta-crm.md): Manage the Carta CRM conversationally — search, add, update, and enrich investors, companies, contacts, deals, notes, and fundraisings via the Carta CRM MCP Server
+- [Carta Investors](carta-investors.md): Carta Investors plugin — write-capable skills for querying and updating investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP…
+- [Carta](carta.md): The connected ERP and legal platform for private capital
+- [CARTO](carto.md): The Agentic GIS Platform
+- [Order by Cash App](cash-app.md): Discover local food spots and order with a conversation
+- [Cashfree](cashfree.md): Your All in One AI Assistant
+- [Catalyst by Zoho](catalyst-by-zoho-connector.md): Build, deploy and host apps.
+- [Catalyst by Zoho](catalyst-by-zoho.md): Official Claude Code plugin for Catalyst by Zoho — full-stack serverless cloud platform. With Skills that covers all services, SDKs, CLI, architecture patterns, pricing, migration guides, and Zoho…
+- [CB Insights](cb-insights.md): Predictive intelligence on private companies
+- [CData Connect AI](cdata-connect-ai.md): Managed MCP platform for 350 sources
+- [CDS MCP](cds-mcp.md): Model Context Protocol (MCP) server for AI-assisted development of CAP applications.
+- [Celayix](celayix.md): Query Celayix workforce management data (employees, shifts, customers, sites, services, time off, qualifications) directly from the LLM.
+- [Celigo](celigo-connector.md): Build and manage automations across hundreds of apps
+- [Celigo](celigo.md): Build integrations on the Celigo platform with AI -- 30 skills covering flows, syncs, connections, exports/imports, mappings, scripts, settings forms, B2B/EDI, AI agents, APIs, topics, file storage…
+- [Cerebrium Skills](cerebrium-skills.md): Official Cerebrium agent skills and hosted docs MCP: deploy and operate real-time AI workloads on serverless GPU and CPU (REST, streaming, WebSocket and async endpoints), with verified…
+- [Certificate Maker](certificate-maker.md): Turn a list of names into certificates to print: one finished page for each person, all in the same design, with the reason, the date and lines to sign on. For a sports club, a class, a course or a…
+- [Ceviche](ceviche.md): Ask questions about your fund's bills, approvals and allocations in Ceviche. Read-only.
+- [Chameleon Control](chameleon-control.md): Chameleon Control for Claude: ask about the buildings, apartments and controllers you manage in Chameleon Admin. Read-only. For Chameleon customers in the European Union.
+- [Chamelio](chamelio.md): Search contracts, track and start legal workflows, and ask Chamelio's AI legal agent.
+- [ChargebackDesk](chargebackdesk.md): Respond to Stripe chargebacks and disputes before the deadline: see each dispute, gather evidence from your own records and review the response. It is sent from our website, by your tap or Autopilot.
+- [Chargebee](chargebee.md): Live billing intelligence for your revenue team
+- [Chariot](chariot.md): Manage your nonprofit's DAF donations and deposits
+- [ChartMogul](chartmogul.md): Analyze subscribers, recurring revenue, and churn
+- [Chaser](chaser.md): Task management and project tracking inside Slack
+- [Chatamatic](chatamatic.md): Set up comment-to-DM campaigns on Instagram, Facebook, Threads, LinkedIn and WhatsApp from your AI: when someone comments or messages a keyword, Chatamatic sends them your link, freebie or lead…
+- [Chatbase](chatbase.md): Official MCP server for your AI customer support chatbot and help desk: work tickets, fix wrong answers, update knowledge, review conversations, leads and call…
+- [Chattermill](chattermill.md): Connect your AI agent to Chattermill customer feedback. Includes the Chattermill MCP server (sign in with your Chattermill account) and the chattermill-best-practices skill, which covers discovery…
+- [Omnichannel Customer Support - Chatway](chatway-customer-support.md): Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI…
+- [chDB](chdb.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [Checkatrade](checkatrade.md): Find trusted local tradespeople and book fixed-price jobs — without leaving Claude.
+- [Checkly](checkly-mcp.md): Access and manage your monitors, tests, alerts, and status pages.
+- [Checkly](checkly.md): Checkly skills for creating, testing, and managing monitoring checks with AI coding agents.
+- [Checkout.com](checkout-com.md): Investigate, troubleshoot, and understand payment operations.
+- [ChEMBL](chembl-connector.md): Access the ChEMBL Database
+- [Chess Analysis](chess-analysis.md): Paste a finished chess game and see where it turned. Claude has Stockfish check every move, explains the blunders and the stronger moves, and gives you a page to print with boards and a chart. Up to…
+- [Chrome DevTools](chrome-devtools-mcp.md): Control and inspect a live Chrome browser from your coding agent. Record performance traces, analyze network requests...
+- [Chronograph GP](chronograph-gp.md): Portfolio monitoring, valuations, and analytics for private capital GP teams. Portfolio-company one-pagers, fund quarterly review packs, markup/markdown briefs, TVPI attribution, and…
+- [Chronograph LP](chronograph-lp.md): Portfolio monitoring and analytics for private capital LP teams. Cashflow forecasting, commitment pacing, look-through exposure scans, and GP-meeting prep against your Chronograph data.
+- [Chronograph](chronograph.md): Interact with your Chronograph data directly in Claude
+- [Circle Skills](circle-skills.md): Ship stablecoin apps faster. Best-practice skills for USDC payments, cross-chain transfers, wallets, and smart contracts — plus Circle's MCP server for real-time SDK and documentation guidance.
+- [Circleback](circleback-connector.md): Search and access context from meetings
+- [Circleback](circleback.md): Circleback conversational context integration. Search and access meetings, emails, calendar events, and more.
+- [CircleCI](circleci.md): Manage CI/CD pipelines, debug failed builds, and optimize test suites directly from Claude - no terminal required.
+- [Circuit Diagram Maker](circuit-diagram-maker.md): Describe a circuit and get its diagram, from a battery with an LED to an Arduino with sensors. Claude draws the parts, the values and the wires with the usual symbols, as a file to print. The drawing…
+- [Cirra AI Salesforce Admin](cirra-ai-salesforce-admin.md): Salesforce admin plugin for use with the Cirra AI MCP Server.
+- [CiteLLM](citellm-connector.md): The verification layer for answers from your PDFs
+- [CiteLLM](citellm.md): Answers from your PDFs, cited to the exact passage and highlighted in an interactive viewer.
+- [Civic IQ](civic-iq.md): Sales intelligence for selling to US state and local government: open RFPs, pre-RFP meeting signals, agency contacts and vendor spend.
+- [Civitatis](civitatis.md): Search, plan, and book tours and activities worldwide with Civitatis.
+- [CKAN MCP Server](ckan-mcp-server.md): Explore open data portals based on CKAN (dati.gov.it, data.gov, open.canada.ca, ...)
+- [CKEditor](ckeditor.md): Install, configure, and integrate CKEditor 5 (free and premium) in any JavaScript project.
+- [Claap](claap.md): Your sales context, inside Claude. Ask about any deal, call or objection and get a sourced answer in seconds.
+- [Clangd LSP](clangd-lsp.md): C/C++ language server (clangd) for code intelligence
+- [Clarify](clarify.md): Query your CRM. Create records. Ask anything.
+- [Clarity AI](clarity-ai.md): Simulate fund classifications under proposed SFDR 2.0
+- [Clarity Insights Skills - Automations.app](clarity-insights-skills-automations-app.md): 17 advanced Microsoft Clarity (MSFT) Insights Agent Skills for behavioral metric contracts, heatmap confidence, click and scroll diagnosis, conversion maps, content and user intent, performance and…
+- [Clarivate IPOne CompuMark Trademarks](clarivate-compumark.md): Trusted Trademark Intelligence from Clarivate CompuMark
+- [Claude Academy](claude-academy.md): Search, read, and work through Claude Academy courses and tutorials
+- [Claude Code Setup](claude-code-setup.md): Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents.
+- [Claude for Financial Advisors](claude-for-financial-advisors.md): Ready-to-run workflows for financial advisors in Claude Cowork, drawing live data from the tools their firm already uses through third-party connectors. The plugin holds no client data, and the…
+- [Claude for Manufacturing](claude-for-manufacturing.md): The manufacturing plugin. Skills for the work a plant actually runs on: joining the exports and systems into one dataset, quoting make-to-order jobs from drawings, writing nonconformances and 8Ds…
+- [Claude for Microsoft 365 Install](claude-for-msft-365-install.md): Provision direct cloud access (Vertex AI, Bedrock, Azure AI Foundry, or LLM gateway) for the Claude Office add-in. Generates the customized add-in manifest, walks through Azure admin consent, and…
+- [Claude Md Composer](claude-md-composer.md): Audit, compose, and refactor CLAUDE.md files using the 'recipe book, not filing cabinet' pattern — keep memory files scannable, token-lean, and organized across the 4-level hierarchy (enterprise →…
+- [CLAUDE.md Management](claude-md-management.md): Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current.
+- [Claude Motion to Mirage](claude-motion-to-mirage.md): Import a Claude Motion video into Mirage
+- [Claude Opus 4.5 Migration](claude-opus-4-5-migration.md): Migrate your code and prompts from Sonnet 4.x and Opus 4.1 to Opus 4.5.
+- [Claude Security plugin](claude-security.md): Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you spend your time on real bugs. Get patches…
+- [Clawifi](clawifi.md): Web access for Claude in five tools: search the web, read pages and PDFs, map and crawl sites, and extract named fields, through the hosted Clawifi API.
+- [Clay](clay.md): Find prospects. Research accounts. Personalize outreach
+- [Clear Street Studio](clear-street-studio.md): Query your Clear Street Studio portfolio in Claude: holdings, positions, orders, trades, and P&L and more.
+- [Clear Street](clearstreet.md): Research and Analyze Stocks and Options.
+- [Clerk](clerk.md): Add authentication, organizations, and billing
+- [Clerq MCP](clerq-mcp.md): AI-powered patent retrieval and analysis capabilities
+- [ClickFunnels](clickfunnels.md): Connect Claude to ClickFunnels to view, create, and update your funnels, contacts, courses, and store data.
+- [ClickHouse Best Practices](clickhouse-best-practices.md): 28 best practice rules for ClickHouse schema design, query optimization, and data ingestion — prioritized by impact
+- [ClickHouse](clickhouse-connector.md): Query and explore your ClickHouse Cloud data
+- [ClickHouse](clickhouse.md): ClickHouse Claude Code plugin: skills (ClickHouse best practices), rules and MCP.
+- [ClickUp](clickup-2f35af.md): Search, create, and retrieve tasks and documents, add comments, and track time through natural language commands.
+- [ClickUp](clickup.md): Project management & collaboration for teams & agents
+- [Clinical Trials](clinical-trials-connector.md): Access ClinicalTrials.gov data
+- [Clio](clio.md): Research the law, analyze dockets and develop case strategy with Clio Library and Clio Docket, with citations back to the sources.
+- [Close](close.md): Connect Claude to Close CRM to securely access and act on your sales data
+- [Cloud SQL MySQL](cloud-sql-mysql.md): Connect and interact with a Cloud SQL for MySQL database and data.
+- [Cloud SQL PostgreSQL](cloud-sql-postgresql.md): Create, connect, and interact with a Cloud SQL for PostgreSQL database and data.
+- [Cloud SQL SQL Server](cloud-sql-sqlserver.md): Connect to Cloud SQL for SQL Server
+- [CloudBees Unify MCP Server](cloudbees-unify-mcp-server.md): Connect AI agents to CloudBees Unify: feature flags, CI/CD, release orchestration, and security
+- [Cloudflare](cloudflare-connector.md): Build websites and applications, and manage your Cloudflare account
+- [Cloudflare](cloudflare.md): Build, test, and deploy applications on Cloudflare with platform guidance Skills and the Cloudflare MCP server.
+- [Cloudglue](cloudglue.md): Analyze, search, and extract structured data from video collections using Cloudglue's video understanding platform.
+- [Cloudinary Asset Management](cloudinary-asset-management.md): Cloudinary Asset Management MCP Server
+- [Cloudinary](cloudinary-connector.md): Manage, transform and deliver your images & videos
+- [Cloudinary](cloudinary.md): Use Cloudinary directly in Claude. Manage assets, apply transformations, optimize media, and more through natural conversation.
+- [Cloverleaf](cloverleaf.md): Bring Cloverleaf's personality insights into Claude to understand how you and your colleagues work together, and get coaching grounded in real assessment data,…
+- [Cloze MCP](cloze.md): Cloze Relationship Management
+- [Clutch.co](clutch.md): Find agencies, get quotes, and hire a trusted company for your next project
+- [CMO Studio](cmo-studio.md): Put apps online from Claude Code, Cursor or any AI agent: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place. The agent does the work over…
+- [CMS Coverage](cms-coverage.md): Access the CMS Coverage Database
+- [中央社新聞 CNA TAIWAN NEWS](cna-mcp.md): 把中央社可信新聞接進你的 AI｜Taiwan CNA news, sourced answers
+- [Cobrief](cobrief.md): Search European procurement data and manage your tender pipeline.
+- [CockroachDB](cockroachdb.md): CockroachDB plugin for Claude Code — explore schemas, write SQL, debug queries, manage clusters
+- [CoCounsel Legal](cocounsel-legal-connector.md): Thomson Reuters CoCounsel Legal, in Claude
+- [CoCounsel Legal](cocounsel-legal.md): CoCounsel Legal delivers comprehensive Westlaw Deep Research reports with inline, linked citations to Westlaw and Practical Law sources.
+- [Codacy](codacy.md): Codacy skills for Claude Code: query issues, enrich code reviews, and configure Codacy for your project.
+- [Code Modernization](code-modernization.md): Guided modernization for any legacy codebase: start with /modernize, get an assessment, an interactive map, the business rules mined from the code, and a plan you approve, then an upgrade, a rewrite…
+- [Code Review](code-review.md): Automated code review for pull requests using multiple specialized agents with confidence-based scoring
+- [Code Simplifier](code-simplifier.md): Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality
+- [CodeRabbit](coderabbit.md): CodeRabbit is the governance and control layer for agentic software development helping developers trust AI written code.
+- [Codesign](codesign.md): CoDesign gives AI agents like Claude Code, Codex and PI a real design engine for genuine, editable designs, not flat images. Bring in what you have: InDesign, Photoshop, PowerPoint and PDF files stay…
+- [Codetenet](codetenet.md): A comprehensive, language-agnostic software engineering skill that guides AI coding agents through architecture, implementation, debugging, refactoring, security, performance, testing, and code…
+- [CodeWords](codewords.md): Build AI agents and automations by chatting
+- [CodSpeed](codspeed.md): CodSpeed is the all-in-one performance testing toolkit. Dive into benchmarking results, flamegraphs, and performance ...
+- [Coefficient SuperAgent](coefficient.md): The data agent built for everyone. Ask about your company's data and get answers the way your data team would give them, with the lineage to prove it.
+- [Cognee Memory](cognee-memory.md): Cognee knowledge graph memory for Claude Code — session-aware storage, auto-routing recall, and persistent learning across sessions. Supports local mode and Cognee Cloud.
+- [Cognito Forms](cognito-forms.md): Create forms, analyze submissions, and download files
+- [Coinbase](coinbase-coinbase.md): Read-only Coinbase MCP access to market data, authorized balances and holdings, and order history.
+- [Coinbase](coinbase.md): View Coinbase balances, orders and market data
+- [CoinDesk](coindesk.md): Access Live & Historical Crypto Data, Indices
+- [CoinGecko](coingecko.md): Live crypto prices, charts, trends, and sector rankings, powered by CoinGecko.
+- [CoinMarketCap](coinmarketcap.md): Real-time crypto market and on-chain data analysis
+- [Coinversa Pulse](coinversa-pulse.md): Live crypto, stock, gold & oil trading data from Hyperliquid: see what the best traders and whales are doing on Bitcoin, ETH, the S&P 500 and more
+- [Colibird](colibird.md): Skills that help Claude Code read your Mail, Calendar, Teams, OneDrive, files and Office documents on your Mac or Windows PC through Colibird's LMCP connector, and draft replies for you to send…
+- [Collibra](collibra.md): Context and control for AI.
+- [Color Palette Generator](color-palette-generator.md): Get up to eight colors that fit together, from one color or an idea. Claude says what each one is for and shows them with their hex codes on a house, in a room, on a website, a brand sheet or a…
+- [Colorize Photos](colorize-photos.md): Black and white photos from your MegaScenes library brought back to color: family photos, old portraits, weddings and places, with the same composition and the same people.
+- [Commerce Layer Metrics](commerce-layer-metrics.md): Commerce Layer Metrics MCP server
+- [Commercial Legal](commercial-legal.md): Reviews vendor agreements, NDAs, and SaaS subscriptions against your sales-side or purchasing-side playbook, tracks renewals and cancel-by deadlines before they're missed, routes escalations to the…
+- [Commit Commands](commit-commands.md): Streamline your git workflow with simple commands for committing, pushing, and creating pull requests
+- [Common Room](common-room-connector.md): Your GTM Copilot
+- [Common Room](common-room.md): Turn Common Room into your GTM copilot. Research accounts and contacts, prep for calls with attendee profiles and talking points, and draft personalized outreach across email, LinkedIn, and phone.
+- [Community Funding NZ](community-funding-nz.md): Search 380+ New Zealand community grant funders, with deadlines, priorities and application questions, so your AI can find funders and draft applications.
+- [LMTY Skills](competitive-skills-by-lmty.md): AI skills for company and market research: research any company, track how your market and competitors are moving, prepare for competitive deals, and see what people say about you in public. Open…
+- [Competitor Shop Tracker for Etsy](competitor-shop-tracker-for-etsy.md): Track competitor shops on Etsy: save shops to follow, see their public sales, reviews and listing counts, look at their most viewed listings, and find tags your own listing does not use yet.
+- [Concentriq LS](concentriq-ls.md): Search, annotate, and get insights on your pathology images.
+- [Conductor](conductor.md): Analyze your brand presence and sentiment in AI
+- [Confidence](confidence.md): Access Confidence feature flags, experiments, and migration tools directly from Claude Code.
+- [Confident AI Client](confident-ai-client.md): Skills for managing Confident AI organizations, projects, members, roles, governance policies, and API keys programmatically with the Confident AI Admin SDK (confidentai).
+- [Configure Memory](configure.md): Portable memory you own, across your AI assistants
+- [Conquest MCP Server](conquest-mcp-server.md): Conquest’s verifiable AI financial advice engine in Claude — create plans, review client goals, and apply SAM strategies right where you work.
+- [Consensus](consensus-connector.md): Explore scientific research
+- [Consensus](consensus.md): Consensus MCP server for AI-powered search across peer-reviewed scientific research papers
+- [Constant Contact](constant-contact.md): Chat.Preview.Send.
+- [Contact Manager for GoHighLevel](contact-manager-for-gohighlevel.md): Keep your GoHighLevel contacts clean and easy to use from the chat: find people and segments, see one full contact card, spot duplicates and empty fields, add new contacts, and change tags or fields…
+- [Content Studio](content-studio.md): Content studio for managing thought leadership content with a visual editor, Claude Code skills, and utility scripts.
+- [Content Writer Skills - Automations.app](content-writer-skills-automations-app.md): 16 practical content writing Agent Skills for research briefs, article outlines, original blog drafts, tutorials, product and landing copy, case studies, evidence checks, substantive editing, SEO…
+- [Contenta Photo Converter](contenta-converter.md): Contenta Photo Converter on your Windows PC from your AI agent: batch image conversion, resizing, effects, metadata, PDF albums and slideshows for 100+ image formats. Runs locally on your files.
+- [Contentful MCP](contentful-mcp.md): Manage your content from Claude.
+- [Contentsquare](contentsquare.md): Experience analytics platform for digital businesses
+- [Context7](context7-connector.md): Up-to-date docs for LLMs and AI code editors
+- [Context7](context7.md): Upstash Context7 MCP server for up-to-date documentation lookup. Connects to Context7's hosted remote MCP server (https://mcp.context7.com/mcp) — no local Node.js or npx required — to pull…
+- [Contract-Factory — Sociétés & SIREN](contract-factory-siren.md): Infos officielles des entreprises françaises (RNE)
+- [Control Chrome](control-chrome.md): Control Google Chrome browser tabs, windows, and navigation
+- [Control your Mac](control-your-mac.md): Execute AppleScript to automate tasks on macOS.
+- [Control Plane](controlplane.md): Deploy, scale, and debug cloud apps from one platform
+- [Conversations & SMS for GoHighLevel](conversations-sms-for-gohighlevel.md): Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and…
+- [Convertfile](convertfile.md): Convert a picture, a sound or a text file with Claude and get a download link, and learn how any conversion goes in the Convertfile app on your Mac, iPhone or iPad. Files are converted on…
+- [Convex Backend](convex-backend.md): Convex backend skill for building reactive, type-safe, production-grade backends. Helps Claude design schemas, server...
+- [Convex](convex.md): Official Convex plugin for Claude Code with bundled Convex skills, the convex-expert subagent for code-writing, a run...
+- [Conviso MCP Server](conviso-mcp-server.md): Read and write Conviso Platform data (companies, projects, issues, assets, tickets, requirements, applications, scans, supply chain, AI-pentest, threat modelin…
+- [Copilot Money](copilot-money.md): Your money, organized.
+- [Cora](cora.md): Query all your customer data. Prep for every meeting. Run agents that do the work.
+- [Coralogix](coralogix.md): Explore and debug your Coralogix observability data
+- [Corporate Legal](corporate-legal.md): Runs M&A diligence at scale with cited tabular review, builds disclosure schedules and closing checklists, drafts board consents and minutes in house format, and tracks entity compliance deadlines…
+- [CorralData](corraldata.md): Connect Claude to CorralData so it can query your data, build dashboards, and manage boards and data apps without leaving the conversation.
+- [Cortellis CMC Intelligence](cortellis-cmc-intelligence.md): Trusted regulatory CMC insights, powered by Clarivate’s Cortellis CMC Intelligence.
+- [Cortellis Regulatory Intelligence](cortellis-regulatory.md): Trusted Regulatory Answers, by Insira
+- [Cortellis](cortellis.md): Cortellis Regulatory Intelligence MCP server by Clarivate for global drug regulatory data and intelligence
+- [Cortex AppSec (Palo Alto Networks)](cortex-appsec-palo-alto-networks.md): Shift security left in Claude Code with real-time SAST guardrails and supply chain package risk enrichment powered by Cortex AppSec.
+- [CoSens](cosens.md): CoSens Memory and RSI: recall and save durable context, upload documents, and reuse Recipes learned from completed work.
+- [Cotality](cotality-mcp-server.md): Access Cotality’s property and location intelligence
+- [Coteach](coteach.md): Create classroom-ready K-12 math diagrams in Claude
+- [Cottages](cottages.md): Discover UK holiday cottages
+- [Couchbase](couchbase.md): Official Couchbase plugin (MCP Server + Skills). Connect to a live Couchbase cluster, explore data, write and run SQL++ queries, optimize queries and GSI indexes, and design data models — grounded in…
+- [Countersignatory](countersignatory.md): Let an agent buy a verified human's approval, verification or judgment at a published spot price, paid by x402 (USDC on Base) or card, answered by hand or refu…
+- [Coupler.io](coupler-io-578a0a.md): Connect data from hundreds of data sources and apps to analyze it with Claude.
+- [Coupler.io](coupler-io.md): Access business data from hundreds of sources
+- [Coursera](coursera.md): Transform your prompts into active skill-building
+- [CourtListener](courtlistener.md): Legal research across millions of court records
+- [Courtroom5](courtroom5.md): Civil legal guidance for self-represented litigants
+- [Cowork Memory](cowork-memory.md): Persistent memory across Cowork sessions. Automatically recalls past decisions, file changes, insights, and errors so you never lose context between sessions. Inspired by claude-mem, rebuilt natively…
+- [Plugin Management](cowork-plugin-management.md): Create, customize, and manage plugins tailored to your organization's tools and workflows. Configure MCP servers, adjust plugin behavior, and adapt templates to match how your team works.
+- [Cowork Session Fixer](cowork-session-fixer.md): Fixes the 'RPC error: process with name already running' bug in Claude Cowork by detecting and clearing orphaned session processes. Works on Windows and macOS.
+- [Craft.io](craft-io.md): Manage your end-to-end product lifecycle - backlog, PRDs, customer feedback, roadmaps, and strategic OKRs - with Claude connected directly to your Craft.io dat…
+- [Craft](craft.md): Notes & second brain
+- [Create Listing for Etsy](create-listing-for-etsy.md): Create an Etsy listing from a photo and a few facts: title, 13 tags, description and category, saved as a draft for you to check. Add sizes, colours and personalization, copy your own listing, or…
+- [CREparser Deal Review](creparser-deal-review-connector.md): Cited reviews of rent rolls, T12s, OMs, loans and leases
+- [CREparser Deal Review](creparser-deal-review.md): Review rent rolls, T12s, offering memoranda, loans and leases for screening and due diligence, with every figure cited to its source page or cells. Includes lease abstraction, so CREparser Lease…
+- [CREparser Lease Abstraction](creparser-lease-abstraction-connector.md): Lease abstracts with every term linked to its highlighted clause
+- [CREparser Lease Abstraction](creparser-lease-abstraction.md): Abstract commercial real estate leases into key terms, rent schedules, critical dates and risk flags, with every term linked to its highlighted clause in the PDF.
+- [Crossbeam Skills](crossbeam-skills.md): Ready-made Claude Skills for partnership and go-to-market teams. Brings partner overlap, co-sell context, and ecosystem signals from Crossbeam into revenue workflows — co-sell plays…
+- [Crossbeam](crossbeam.md): Explore partner data and ecosystem insights in Claude
+- [Crossword Puzzle Maker](crossword-puzzle-maker.md): Ask Claude for a crossword about a topic, a list of words or a person, and get a sheet to print with the grid, the clues and the answers on the last page. It works for lessons, birthdays and…
+- [CrowdSec](crowdsec.md): Operational skill for installing, configuring, operating, and debugging CrowdSec (cscli, LAPI/CAPI, hub, bouncers, WA...
+- [CrowdStrike Falcon Foundry](crowdstrike-falcon-foundry.md): CrowdStrike Falcon Foundry development skills for building cybersecurity applications on the Falcon platform. Includes UI development, collections, functions, workflows, API integration, security…
+- [CrowdStrike Falcon Fusion](crowdstrike-falcon-fusion.md): CrowdStrike Falcon Fusion skills for authoring, deploying, and executing Fusion workflows. Includes live action discovery, YAML authoring with schema validation, workflow import and release…
+- [Crunchbase](crunchbase-mcp.md): Access reliable company data, market signals, and forward-looking predictions to research organizations, compare performance, uncover emerging trends, and make…
+- [Crustdata: B2B Contacts, Prospecting & Recruiting](crustdata.md): People search and contact enrichment for sales prospecting, lead generation, recruiting and candidate sourcing: B2B contact data, company data, funding and job…
+- [Crypto.com](crypto-com.md): Real time prices, orders, charts, and more for crypto
+- [C# LSP](csharp-lsp.md): C# language server for code intelligence
+- [Cube Software](cube-software.md): Bring trusted Cube financial context into Claude. Analyze performance, model scenarios, and move decisions into action, with your Cube permissions enforced on…
+- [Cube Solver](cube-solver.md): Get your mixed-up 3x3 puzzle cube solved. Send photos of the six sides or type the colors, and Claude makes a sheet that shows every turn as a numbered picture with an arrow, and how the front has to…
+- [Cucumber Studio MCP](cucumber-studio-mcp.md): MCP server for Cucumber Studio API integration - access test scenarios, action words, and execution data
+- [Cue — Beyond Slides](cue-beyond-slides.md): Turn notes into animated presentations, pitch decks and workshop slides. Open a private preview, revise it in Claude and present with cue. Also supports print-ready documents.
+- [Customer.io](customer-io-connector.md): Create automations, segments, and emails, analyze campaign performance, and manage customer data in your Customer.io workspace. New to Customer.io? Create your…
+- [Customer.io](customer-io.md): Connect Claude to Customer.io with the official MCP connector: build and analyze automations, segments and profiles in Journeys, draft Design Studio emails, add the SDKs to your apps, and set up…
+- [Customer Support](customer-support.md): Triage tickets, draft responses, escalate issues, and build your knowledge base. Research customer context and turn resolved issues into self-service content.
+- [CWC Makers](cwc-makers.md): Seamless onboarding for the Code-with-Claude Makers Cardputer: one /maker-setup command clones the build-with-claude repo, flashes UIFlow firmware, and installs the Claude Buddy app bundle onto a…
+- [Cypress](cypress.md): Create, update, and fix Cypress tests. Connect to Cypress Cloud to see test results and use data to manage your test suite.

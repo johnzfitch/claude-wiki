@@ -77,7 +77,7 @@ Working with Claude on data analysis and reporting comes into play in outbound w
 
 *A product-focused sweep of one AE's book returns every account already using the product with no matching opportunity. Shown with demo data and all information anonymized or modified for publication.*
 
-We also use Claude for event outreach. One of my AEs recently flagged that we have an upcoming [Claude Code for Data Engineering](https://claude.com/resources/webinars/claude-code-for-data-engineering) webinar and asked if I could find accounts in his book that would be interested in attending. I don’t have a skill for that, but for this type of request a prompt was enough. Claude checked usage data and CRM history across the book, scored each account against our ICP, and flagged the best fits with contacts worth inviting.
+We also use Claude for event outreach. One of my AEs recently flagged that we have an upcoming [Claude Code for Data Engineering](../../events/webinars/claude-code-for-data-engineering.md) webinar and asked if I could find accounts in his book that would be interested in attending. I don’t have a skill for that, but for this type of request a prompt was enough. Claude checked usage data and CRM history across the book, scored each account against our ICP, and flagged the best fits with contacts worth inviting.
 
 *[Image: a screenshot of a task]*
 
@@ -100,7 +100,7 @@ Below are some tips for business development teams on getting started with Claud
 
 My best advice? Just start experimenting. The more context and tools you give it, the more you can get done.
 
-*Watch John demo these skills during our [Claude for Business Development Representatives](https://claude.com/resources/webinars/claude-for-business-development-representatives) webinar.*
+*Watch John demo these skills during our [Claude for Business Development Representatives](../../events/webinars/business-development-representatives.md) webinar.*
 
 *Get started with [Claude](../../product/overview.md) today.*
 

@@ -13,7 +13,7 @@ Today, [Claude for Government](../../product/solutions/government.md) is general
 
 Agencies access capabilities comparable to Anthropic’s commercial customers, without compromising compliance requirements. New capabilities generally arrive on the commercial release cadence.
 
-[Claude](../../product/overview.md) works directly with files on the desktop, allowing agency staff to use [skills](skills-explained.md), plugins and projects for memo creation, RFP reviews, casework, and other tasks. With [Claude Code](../../product/claude-code.md), public sector teams can [build and modernize the software systems](https://claude.com/resources/webinars/claude-code-and-public-service-modernizing-how-state-and-local-governments-build-software) that underpin public services.
+[Claude](../../product/overview.md) works directly with files on the desktop, allowing agency staff to use [skills](skills-explained.md), plugins and projects for memo creation, RFP reviews, casework, and other tasks. With [Claude Code](../../product/claude-code.md), public sector teams can [build and modernize the software systems](../../events/webinars/code-public-service-modernizing-state.md) that underpin public services.
 
 Claude for Government governance controls are purpose-built for public sector agencies. Administrators can set configuration defaults as well as allocate and control spending across departments. Security teams and authorizing officials get audit logs and documentation that supports the agency ATO process. Procurement officers can contract with Anthropic directly and award on general-availability terms.
 

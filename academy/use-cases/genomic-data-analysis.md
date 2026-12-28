@@ -24,7 +24,7 @@ To help Claude analyze your genomic data effectively, you'll need to [provide yo
 
 Upload CSV or TSV files containing differential expression results, normalized counts, or other quantitative genomics data. Click the (+) button in the chat bar to browse through your files, or alternatively, drag and drop files into the chat box area.
 
-Use connectors to give Claude access to research databases. You can browse through a [variety of tools](https://claude.com/partners/mcp) from trusted partners, built for Model Context Protocol, or [add custom ones](../../help/connectors/get-started-custom-connectors-remote-mcp.md). Keep in mind, some connectors are only available using [Claude for Desktop](../../product/download.md).
+Use connectors to give Claude access to research databases. You can browse through a [variety of tools](../../marketplace/plugins.md) from trusted partners, built for Model Context Protocol, or [add custom ones](../../help/connectors/get-started-custom-connectors-remote-mcp.md). Keep in mind, some connectors are only available using [Claude for Desktop](../../product/download.md).
 
 Claude can then use your genomic data files to perform computational analysis and generate visualizations.
 

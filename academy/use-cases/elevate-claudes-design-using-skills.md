@@ -88,7 +88,7 @@ Use this skill to evaluate and enhance existing work. Claude can recreate the ou
 
 ### Combine with MCP connections
 
-See how your packaged expertise within Skills combines and works alongside your tools once enabled through [connectors](https://claude.com/connectors).
+See how your packaged expertise within Skills combines and works alongside your tools once enabled through [connectors](../../marketplace/plugins.md).
 
 > I have Google Drive connected via MCP. How would this design skill work when I ask you to pull an existing presentation from my Drive and improve it? Show me how the skill and the MCP connection work together.
 

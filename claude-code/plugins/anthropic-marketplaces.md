@@ -54,7 +54,7 @@ If any other plugin stopped working, see [Plugin installed but not working](trou
 
 By default, Claude Code adds the official marketplace, `claude-plugins-official`, for you. Most of what it lists comes from partners and other authors rather than from Anthropic: tool vendors publish plugins that connect Claude Code to their services, and Anthropic maintains a smaller set of its own, such as `commit-commands`, `code-review`, `feature-dev`, and the [language server plugins](code-intelligence.md). The catalog changes often, so this page doesn't list it.
 
-To see what's in it, use the **Discover** tab of `/plugin` in a Claude Code session, which you can search, or browse [Claude Marketplace](https://claude.com/marketplace/plugins) on the web.
+To see what's in it, use the **Discover** tab of `/plugin` in a Claude Code session, which you can search, or browse [Claude Marketplace](../../marketplace/plugins.md) on the web.
 
 ## Browse and install from Anthropic's marketplaces
 
@@ -62,7 +62,7 @@ You can search Anthropic's marketplaces for a plugin in Claude Code, on the web,
 
 * **In Claude Code, by browsing**: run `/plugin` in an interactive session. Its **Discover** tab lists the plugins from your marketplaces.
 * **In Claude Code, by name**: run `/plugin install <name>` in a session, which looks the name up in your marketplaces. If the plugin is in one of them, [its details open](install.md#install-a-plugin) in the `/plugin` panel. If it isn't, you see `Plugin "<name>" not found in any marketplace`.
-* **On the web**: search the full catalog on [Claude Marketplace](https://claude.com/marketplace/plugins), which shows install counts and marks some plugins **Anthropic verified**.
+* **On the web**: search the full catalog on [Claude Marketplace](../../marketplace/plugins.md), which shows install counts and marks some plugins **Anthropic verified**.
 * **On GitHub**: open `.claude-plugin/marketplace.json` in the marketplace's repository, such as [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official). That file is the catalog itself.
 
 Anthropic's directory is separate from these marketplaces. The directory is the catalog on claude.ai. A plugin you add from the directory on claude.ai reaches Claude Code through [account sync](loading.md#plugins-synced-from-claudeai). To list your own plugin there, see [Submit to Anthropic's directory](publish.md#submit-to-anthropics-directory).

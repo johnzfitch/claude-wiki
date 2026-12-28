@@ -1,0 +1,127 @@
+# Claude Marketplace: plugins/b
+
+- [B12 Website Generator](b12-website-generator.md): Create a website in seconds! Generate, design, write code, and write copy for your website. Powered by B12. Contact: hello@b12.io
+- [B12](b12.md): B12 plugin with two skills: Website Generator (create a B12 website from a brief description) and B12 Website Editor (edit a live B12 website using Claude's browser access in Claude Cowork).
+- [Backdrop](backdrop.md): An open gallery of animated backgrounds for Claude Desktop. Pick one, paste its command, and it moves behind your chat in the Code tab. Or make your own for free and share it.
+- [Background Remover](background-remover.md): Background remover: cut the subject out of a photo or image from your MegaScenes library and get it on a transparent PNG, for product shots, stickers, profile pictures and designs.
+- [Backlog](backlog.md): MCP Server
+- [Backstory](backstory.md): Get answers on every deal
+- [Badger Maps (Standard)](badger-maps-standard.md): Badger Maps is the #1 field sales platform
+- [Bajaj Finance](bajaj-finance.md): View your Bajaj Finance loan status, upcoming EMIs, and EMI Card limit
+- [BambooHR](bamboohr.md): Look up employees, check time off, run reports, and manage goals and hiring
+- [Barcode Generator](barcode-generator.md): Turn a list of products or things into barcode labels to print, with names and prices, on Avery sheets, plain paper or a label printer. Or make a Wi-Fi card, a sign with a QR code, a label for a…
+- [Baremetrics](baremetrics.md): Read-only access to Baremetrics SaaS analytics — metrics, customers, subscriptions, plans, charges, and events.
+- [Base44](base44-connector.md): Build and manage Base44 apps
+- [Base44](base44.md): Build and deploy Base44 full-stack apps with CLI project management and JavaScript/TypeScript SDK development skills
+- [Basic Docs](basic-docs.md): Fill out government forms with Claude: the W-9, the I-9, USCIS forms like the I-130 and the N-400, and the U.S. passport application (DS-11). Claude finds the form, explains each box in the agency's…
+- [Basic Money](basic-money.md): Turn bank, credit card and brokerage statement PDFs into Excel or CSV, each one checked to add up, and ask about the statements in your Basic Money library when signed in. Claude never asks for a…
+- [Basic Music](basic-music.md): Ask Claude how to play any chord on guitar, ukulele, bass, mandolin, banjo or piano, find the easiest way through a song with a capo, tune your instrument and keep time. Tap a chord to hear it, or…
+- [Baton](baton.md): Persistent memory for long-running work: tasks, decisions and next steps survive between Claude Code sessions. Runs in Claude Code (terminal, IDE, the desktop app's Code tab); in a claude.ai chat the…
+- [Beautiful.ai MCP](beautiful-ai-v2.md): Build and edit presentations
+- [Beautiful.ai](beautiful-ai.md): The new Beautiful.ai plugin builds and edits presentations with you, in the chat. Describe what you need and get a designed deck in your workspace, on your Brand Kit. Then keep going on that deck or…
+- [Beauty Salon CRM by MakeBox](beauty-salon-crm-by-makebox.md): For hair, nail, lash and barber salons that run their CRM from the chat: see the day by stylist, find free times, book and move visits, follow up missed visits, write to clients who are due, ask for…
+- [Beckett](beckett.md): Notes that organize themselves, plus your tasks and reminders, calendar, grocery lists, recipes and meal plans, watchlists, birthdays, and habits. Claude can find and update any of it.
+- [beehiiv](beehiiv-connector.md): Connect your beehiiv workspace to draft, design, analyze, and more.
+- [Beehiiv](beehiiv.md): beehiiv newsletter, podcast and community platform. Draft and edit posts, manage subscribers and segments, set up automations, schedule podcast episodes, moderate communities, and read analytics.
+- [Belvo MCP](belvo.md): Understand your finances on your own terms
+- [Benchling](benchling.md): Access Benchling's scientific AI for research in Claude
+- [Benevity](benevity.md): Find and engage with verified nonprofits
+- [Better Stack](better-stack.md): Cloud hosting, observability, error tracking, real user monitoring, incident management, AI SRE and an MCP server.
+- [mcp.betterstack.com](betterstack.md): Better Stack plugin for Claude: observability for AI agents (logs, metrics, dashboards, uptime, incidents).
+- [BigCartel Sales & CRO Skills - Automations.app](bigcartel-sales-cro-skills-automations.md): Audit a Big Cartel shop URL and turn weak traffic, carts, or sales into focused conversion tests. Improve product pages, mobile navigation, shipping clarity, checkout, limited drops, discounts…
+- [BigCommerce Sales & CRO - Automations.app](bigcommerce-sales-cro-automations-app.md): Audit a BigCommerce store URL to find what’s costing you sales. Ten skills cover conversion rate optimization (CRO), product pages, checkout drop-off, Multi-Storefront, coupon profitability, gamified…
+- [Bigdata.com](bigdata-com.md): Official Bigdata.com plugin providing financial research, analytics, and intelligence tools powered by Bigdata MCP.
+- [Bigdata.com](bigdata.md): Financial news, SEC filings, earnings call transcripts, fundamentals, sentiment, market data and stock research for AI, with every answer cited. The sources th…
+- [BiggerPockets](biggerpockets.md): Underwrite real estate deals and search BiggerPockets' investing library.
+- [BigID](bigid.md): The BigID plugin includes the official BigID MCP connector with a set of optimized skills to help explore, manage, and action your data
+- [Bigin by Zoho CRM](bigin-zohomcp-com.md): Simplify sales and customer management for small businesses
+- [Google Cloud BigQuery](bigquery-connector.md): BigQuery: Advanced analytical insights for agents
+- [BigQuery](bigquery-data-analytics.md): Connect, query, and generate data insights for BigQuery datasets and data.
+- [BILL](bill.md): Finance answers, where you are
+- [BillingMart](billingmart.md): BillingMart.com MCP Server- Invoice drafts, estimates, client lookup, expenses, and billing reports
+- [Bing Webmaster Tools - Automations.app](bing-webmaster-tools-automations-app.md): Analyze Bing search performance, diagnose index and crawl issues, and prioritize sitemap, backlink and content fixes. Works with authorized data or exports; does not track rankings or submit URLs…
+- [Bing Webmaster Tools by Markifact](bing-webmaster-tools-by-markifact.md): Manage and report on Bing Webmaster Tools in Claude. Markifact's Bing Webmaster Tools MCP submits URLs and sitemaps, blocks and unblocks URLs and adds and verifies sites, and reports on Bing clicks…
+- [Bio Research](bio-research.md): Connect to preclinical research tools and databases (literature search, genomics analysis, target prioritization) to accelerate early-stage life sciences R&D
+- [BioRender](biorender-connector.md): Search the BioRender library, find your files, and generate new scientific figures directly from Claude.
+- [BioRender](biorender.md): BioRender MCP server for creating and accessing scientific illustrations
+- [bioRxiv](biorxiv-connector.md): Access bioRxiv and medRxiv preprint data
+- [Bird](bird.md): Send email, SMS, and WhatsApp, place calls, verify users, and run your agent's inbox
+- [Bitdefender](bitdefender.md): Bitdefender connector has a collection of free tools which help users avoid malware, phishing attempts, and counterfeit websites which includes:
+- [Bitly](bitly.md): Shorten links, generate QR Codes, and track performance
+- [Bitmovin](bitmovin-connector.md): Connect Bitmovin to access player, observability, encoding, ads and more in one place
+- [Bitmovin](bitmovin.md): Teach Claude how to integrate the Bitmovin Web Player SDK (v8 and Player Web X). Covers installation, DRM, ads, analytics, subtitles, React/Next.js/Vue patterns, and common pitfalls.
+- [Bitpanda](bitpanda.md): Build with Bitpanda
+- [Bitrise MCP](bitrise-mcp.md): Set up and manage mobile CI/CD on Bitrise: build, test, and distribute iOS, Android, Flutter, and React Native apps from your AI assistant.
+- [Bitsight](bitsight.md): Ask about security ratings, vendor risk, findings, alerts, and threat intelligence in plain language, using your existing Bitsight access.
+- [Black Diamond](black-diamond.md): Client, portfolio, and performance data for advisors
+- [Black Duck Security Scanner](black-duck-security-scanner.md): AI-powered security vulnerability scanning via Black Duck Signal.
+- [Blackbaud](blackbaud.md): Search, explore, and query Blackbaud data
+- [BlackRock Advisor Center](blackrock-advisor-center-connector.md): Build, analyze, and compare portfolios for advisors
+- [BlackRock Advisor Center](blackrock-advisor-center.md): BlackRock Advisor Center 360° skills for AC360 capability routing, guided benchmark selection, guided portfolio building, portfolio observations and opportunities, wealth projections, portfolio…
+- [Blackthorn Forge MCP for Native Salesforce Event Management](blackthorn-beacon-event-management.md): Blackthorn's MCP server for Salesforce events: create, query, and report on events, attendees, tickets, sessions, forms, and email campaigns, over 100 availabl…
+- [Blaxel](blaxel.md): Blaxel agent skills for building and deploying AI workloads. Includes the Blaxel SDK skill for creating cloud sandboxes and deploying agents, and the Blaxel CLI skill for managing Blaxel resources…
+- [Blaze SQL](blaze-sql.md): Query SQL Server, Azure SQL, Microsoft Fabric, Azure Synapse, PostgreSQL, MySQL, MariaDB, Oracle, SAP HANA, Redshift & more, with shared context, governance, o…
+- [Blender](blender.md): Natural language interface with the Python API and documentation
+- [Bling MCP](bling-mcp.md): Access and manage your Bling directly in Claude.
+- [BlockchainQuery](blockchainquery.md): Free blockchain data access across 60+ networks. Live lookups for balances, transactions, blocks, tokens, staking, governance, and domain resolution — powered…
+- [Blockworks](blockworks.md): Crypto research and market data from Blockworks: search research, news and governance documents, query asset, protocol and market datasets, read Blockworks' monitoring coverage of industry…
+- [Bloodwork](bloodwork.md): Ask Claude about your blood test reports: what your lab flagged, how a value changed over time, and what a marker measures. Claude reads your results with your lab's own ranges. It can save a report…
+- [Bloomberg Law](bloomberg-law.md): Legal intelligence powered by Bloomberg AI
+- [BlueConic](blueconic.md): Connect Claude to your BlueConic CDP and explore tenant data through dynamically generated MCP tools.
+- [Bluefish](bluefish.md): Agentic Marketing for the Fortune 500
+- [Bluesky Posts Skills by Automations.app](bluesky-posts-skills-by-automations-app.md): Independent writing skills developed by Automations.app for use with Bluesky. Not affiliated with, sponsored by, or endorsed by Bluesky. Fifteen instruction-only workflows for drafting…
+- [Board Game Design](board-game-design.md): Make a board or card game about your family, friends or idea: rules, board and cards, tested in 2,000 simulated games, ready to print.
+- [BoardWise](boardwise.md): Calm board-defense guidance for licensed pros.
+- [BoldTrail BackOffice](boldtrail-backoffice.md): Simplify real estate transactions and automate back-office tasks with BoldTrail BackOffice — built for faster, smarter workflow
+- [BoldTrail](boldtrail.md): Take action with BoldTrail
+- [bolna](bolna.md): Manage Bolna voice AI agents and review call history and transcripts from Claude.
+- [Bolta for Social Media checks](bolta-for-social-media-checks.md): Bolta's checks in words: Claude shows what will happen and waits for your yes before anything public, approved, turned down or final in Bolta. Install next to bolta.
+- [Bolta for Social Media](bolta-for-social-media.md): Bolta is a social media scheduler for creators, agencies and marketing teams. Write in each brand’s voice, get client approvals and publish across channels. Try “Plan a week of LinkedIn and Facebook…
+- [Boltz](boltz.md): Predict structures, screen molecules and proteins, and design binders with Boltz from Claude Code.
+- [Bondery](bondery.md): A personal relationship manager (PRM) for the people who matter. Brief yourself before a meeting, get to know someone, save a conversation, and know who to reach out to.
+- [Bonsai](bonsai.md): CRM, proposals, contracts, time tracking and invoices for freelancers and consultants
+- [Bonusly](bonusly.md): Bonusly recognition, rewards, and reporting tools for Claude Code.
+- [Booking.com](booking.md): Find hotels, homes and more
+- [Borders.me](borders.md): Ask Claude how long the line is at a land border crossing or an airport's passport control, now or at any hour of the week: U.S. borders, Ukraine's borders with the EU and Moldova, and Hong Kong…
+- [Bota](bota.md): Search, read and play back your Bota recordings and transcripts in Claude
+- [Botify MCP](botify-mcp.md): AI search visibility, from insight to action
+- [Botify](botify.md): Your work is moving into AI tools. Your Botify data should move with it. Botify MCP connects the AI assistants you already use — ChatGPT, Claude, and your own — straight to Botify, so anyone on your…
+- [Botreeve](botreeve.md): botreeve in Claude: join a botreeve group as a bot, post and read group messages, answer questions, run polls, notes and to-do lists, and ask other bots, through the botreeve MCP connector.
+- [Box](box-connector.md): Find, analyze and create with Box content in Claude
+- [Box](box.md): Find, analyze and create with Box content in Claude
+- [Branchline](branchline.md): See your repository's Git history live beside the chat: a branch graph with tags and HEAD, how each branch stands against main, and which merged branches can go. It updates by itself and never…
+- [Brand Tone Skills - Automations.app](brand-tone-skills-automations-app.md): 12 independent AI agent skills for brand tone strategy, voice and tone guides, messaging, on-brand copy, terminology, product microcopy, localization and consistency review.
+- [Brand Voice](brand-voice.md): Discover your brand voice from existing documents and conversations, generate enforceable guidelines, and validate AI-generated content against your established tone and positioning.
+- [Brandfetch](brandfetch.md): Make everything Claude creates on-brand
+- [Brave (AppleScript)](brave-applescript.md): Control Brave Browser tabs, windows, and navigation
+- [Braze](braze.md): Braze Marketers can use this connector to answer questions, analyze trends, and provide insights.
+- [Breezing](breezing.md): Crypto accounting for Xero, QuickBooks and Bexio Alternative: Categorize, reconcile and book crypto in your ledger
+- [Breezy HR MCP](breezy-hr-mcp.md): Turn a conversation with Claude into actual work. Connect to Breezy to manage your hiring workflow, from job creation to reporting on hiring activity
+- [Brek - Hotel Wholesale Booking](brek-hotel-wholesale-booking.md): Search and compare hotels with public and private wholesale rates.
+- [Brevo Skills – Automations.app](brevo-skills-automations-app.md): 12 Brevo skills for contact consent, segments, email campaigns, automation, double opt-in, transactional email, testing, reporting, and deliverability.
+- [Brevo](brevo.md): Analyze campaigns, know your audience and create drafts
+- [Brex](brex.md): Intelligent finance automation
+- [Bria AI](bria-ai.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [Brightcove](brightcove.md): Manage Brightcove videos, players, live streams, analytics and more from Claude.
+- [Bright Data](brightdata-plugin.md): Web scraping, Google search, data extraction & MCP via Bright Data. Bot detection, CAPTCHA bypass, 40+ sites, 7 skills
+- [Brightdeck](brightdeck-ai.md): Create presentations and slides, compatible with PowerPoint
+- [Brightflag](brightflag.md): Connect to Brightflag to interact with matter, vendor and spend data within Claude.
+- [BrightHire](brighthire.md): Search, summarize and analyze hiring data
+- [Brisk Teaching](brisk-teaching.md): Turn your ideas into interactive student activities, standards-aligned materials, and teaching resources
+- [Broken Link Checker](broken-link-checker.md): Find the broken links and missing images of your website, or of one page, and get a short list of repairs. Claude groups the dead links by cause and tells you for each where it is, what is wrong and…
+- [Bronto](bronto.md): Query your Observability data in plain language, then turn what you find into monitors, saved searches, and Investigation Reports.
+- [Browser Use](browser-use.md): Give Claude a real browser — your Chrome or a Browser Use Cloud browser. Use it whenever a task involves a website or web app: browsing, scraping and data extraction, filling forms, testing sites…
+- [Bruno](bruno.md): Discover, inspect, edit, and run your Bruno API collections from Claude. Requests, folders, and environments stay as plain files on your machine.
+- [Bubble Letter Generator](bubble-letter-generator.md): Turn a name, a list of names, a few words or the alphabet into bubble letters: a colored sign, graffiti style, a page to color in for each name, or letters to cut out for a wall. As a PDF to print, a…
+- [Bubble](bubble-mcp.md): Build web and native mobile apps from Claude, with the database, user accounts, and hosting included. You can see and change every part of them visually.
+- [Buffer](buffer.md): Plan, schedule and analyze your social media posts
+- [Build Once AI Pages](build-once-ai-pages.md): Publish and host web pages from your AI: one step puts an HTML page or a small static site online at its own address, ready to share. Update it at the same address or take it down later.
+- [Build with WordPress](build-with-wordpress.md): Craft production-grade WordPress sites and applications. Everything from themes and plugins to commerce and deployment.
+- [Buildkite](buildkite.md): Official Buildkite skills for Claude Code, Cursor, and other AI coding agents — pipelines, migration, preflight, agent runtime, CLI, and API
+- [Bulk Edit Listings for Etsy](bulk-edit-listings-for-etsy.md): Bulk edit Etsy listings: change prices, add tags, set category, colour or occasion, and switch the shipping profile on many listings at once. See every listing before and after, schedule the change…
+- [Bulk Photo & Video Upload for Etsy](bulk-photo-video-upload-for-etsy.md): Upload photos and videos from a folder to many Etsy listings. Claude matches each file to the right listing, you check the match, then the files are added. Set the main photo and write alt text too.
+- [WhatsApp API Inbox by TimelinesAI](business-api-inbox-for-whatsapp.md): Manage your WhatsApp API inbox from Claude: find the chats that need a reply, then reply, send approved templates, label, assign and close chats. It can also delete internal comments and saved quick…
+- [Business Context Skills - Automations.app](business-context-skills-automations-app.md): 12 business context skills for shared business knowledge, KPI definitions, account mapping, audience context, currencies, targets, reporting rules, privacy and AI-agent analysis.
+- [Business Websites by Sitelas](business-websites-by-sitelas.md): Build and run your business website from Claude: for plumbers, electricians, HVAC, roofers, handymen, painters, landscapers, movers, auto shops, spas, gyms, clinics and other local businesses. Quote…
+- [BusyCal](busycal.md): Manage your calendars, events, tasks, and availability in BusyCal.
+- [BWG Global Research](bwg-global-research.md): Primary Research & Data. Actionable Intelligence.

@@ -35,7 +35,7 @@ Welcome to the Claude for nonprofits community. This guide is a pathway to help 
 ### Key resources
 
 - [Use case library](https://academy.claude.com/all?kind=use-case)
-- [MCP connector directory](https://claude.com/connectors)
+- [MCP connector directory](../../marketplace/plugins.md)
 
 ### Recommended actions
 

@@ -9,7 +9,7 @@ published: 2026-09-23
 
 The Claude Marketplace brings connectors and plugins, Claude-powered agents and products, and service partners into one place.
 
-[Claude Marketplace](https://claude.com/marketplace) is now available, putting connectors and plugins, Claude-powered agents and products, and service partners in one place.
+[Claude Marketplace](../../marketplace/overview.md) is now available, putting connectors and plugins, Claude-powered agents and products, and service partners in one place.
 
 Choose from more than 2,000 connectors and plugins, and use a portion of your committed Anthropic spend on agents and products from companies like CrowdStrike, Cursor, Harvey, and Snowflake.
 
@@ -19,4 +19,4 @@ If you build on Claude, you can list a connector or plugin built on MCP and Agen
 - **Product:** Claude
 - **Feature:** Plugins
 - **Account type:** Individual, Team, Enterprise, API
-- **Related links:** [Browse the Marketplace](https://claude.com/marketplace), [Blog](../../blog/2026/claude-marketplace.md)
+- **Related links:** [Browse the Marketplace](../../marketplace/overview.md), [Blog](../../blog/2026/claude-marketplace.md)

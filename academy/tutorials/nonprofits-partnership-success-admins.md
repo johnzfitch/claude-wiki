@@ -62,7 +62,7 @@ The framework below is flexible and self-paced. Move through the phases at whate
 
 - [Use case library](https://academy.claude.com/all?kind=use-case)
 - [View usage analytics for Team and Enterprise plans](../../help/team-analytics/view-usage-analytics-team-enterprise.md)
-- [MCP connector directory](https://claude.com/connectors)
+- [MCP connector directory](../../marketplace/plugins.md)
 
 #### Recommended actions
 

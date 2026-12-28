@@ -1,0 +1,71 @@
+# Claude Marketplace: plugins/o
+
+- [Oak National Academy](oak-national-academy-connector.md): Free, national curriculum-aligned Oak teaching resources
+- [Oak National Academy](oak-national-academy.md): Free, national curriculum-aligned Oak teaching resources.
+- [OG Ads Manager](og-ads-manager.md): Report on and manage Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, Apple Ads, Snapchat Ads, Reddit Ads, Pinterest Ads and ChatGPT Ads, plus GA4, Search Console, Tag Manager…
+- [Opus Growth for Google Ads: Manage, Audit & Report](og-for-google-ads-manage-audit-report.md): Manage your live Google Ads account in plain words. Audit the account, see which search terms waste budget, add negative keywords, create campaigns and ads, change budgets and bids, research keywords…
+- [OilPriceAPI — Oil, Gas & Commodity Prices](oilpriceapi-oil-gas-commodity-prices.md): Real-time oil, gas & commodity prices. 26 tools: spot, history, futures, alerts, market briefs.
+- [OKX-Global-ATK-Simple](okx-global-atk-simple.md): Crypto markets, smart money, news and portfolio data
+- [Omega Point](omega-point.md): Turn market, index, and portfolio data into decisions: institutional risk, performance, and factor analytics in one place.
+- [Omitly](omitly.md): Free on-device PDF tools for Claude: find sensitive content in a PDF, check whether a redacted PDF still exposes sensitive text, and merge, split, extract and edit pages. Omitly never uploads your…
+- [Omni Analytics](omni-analytics.md): Ask questions about your business through Omni's semantic model
+- [Omnicasa](omnicasa.md): Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.
+- [Omnisend MCP](omnisend-mcp.md): Build, analyze, and improve your Omnisend marketing
+- [OnChainDiligence](onchaindiligence.md): Inspect autonomous payments before execution and independently verify evidence afterward.
+- [OnePay](onepay.md): Get answers about your OnePay accounts from Claude
+- [OneSignal](onesignal-connector.md): Agentic access to OneSignal’s customer engagement platform for messaging, users, and analytics.
+- [OneSignal](onesignal.md): OneSignal onboarding for coding agents: install the OneSignal SDK, set up your push credentials, and verify that a real notification reaches your device.
+- [Oneteam](oneteam.md): The modern Employee Experience platform to connect, train, and retain the people who represent your brand every day.
+- [Onfire](onfire.md): GTM intelligence, prospecting, and buying signals
+- [OnlyFonts](onlyfonts.md): Ask Claude for free fonts and icons for whatever you are making, and get the code to use them on a website. Ask for a font like a paid one and get the closest free fonts, each shown in your own…
+- [ONLYOFFICE Developer Tools](onlyoffice-developer-tools.md): Agent skills for building integrations with ONLYOFFICE developer SDKs and tools. The README lists the skills the plugin currently ships.
+- [Ontora](ontora.md): Understand how your company works, uncover bottlenecks, and improve processes with knowledge from your team.
+- [Ontra](ontra.md): Query your Ontra data directly from any AI tool
+- [Open Targets](open-targets-connector.md): Drug target discovery and prioritisation platform
+- [Open Targets](open-targets.md): Drug target discovery and prioritisation platform. The Open Targets Platform is a comprehensive tool that supports systematic identification and prioritisation of potential therapeutic drug targets…
+- [OpenAI Ads by Markifact](openai-ads-by-markifact.md): Create, manage and report on OpenAI Ads in Claude. Markifact's OpenAI Ads (ChatGPT ads) MCP builds campaigns, ad groups and ads, manages budgets, bids, audiences, pixels and product feeds, and pulls…
+- [OpenAI Ads Optimizer by Automations.app](openai-ads-optimizer-by-automations-app.md): Independent educational skills by Automations.app for OpenAI ChatGPT Ads. Not affiliated with or endorsed by OpenAI. 19 skills for campaign planning, context hints, creative, budgets, conversion…
+- [OpenAlex](openalex-ourresearch.md): Search OpenAlex, the free and open index of the world's scholarly research, with skills that teach Claude to find literature on a topic, check reference lists, and map who works on a field.
+- [OpenAlex](openalex.md): Search 300 million research papers, citations and authors
+- [OpenLens](openlens.md): Track your brand's visibility across every major AI platform.
+- [OpenReplay](openreplay.md): Query and explore your replays and analytics.
+- [OpenRush](openrush.md): SEO and competitor analysis with live search data: keyword research, rank tracking, gap analysis, and site audits
+- [OpenSEO](openseo.md): SEO made simple.
+- [OpenSTAAD MCP Server](openstaad-mcp-server.md): MCP server for Bentley STAAD.Pro via the OpenSTAAD API
+- [OpenText SDP](opentext-sdp.md): Connect AI assistants to OpenText delivery products to securely search, create, and update work items and delivery data.
+- [Operations](operations-anthropics.md): Operational workflows: KYC document parsing and rules-grid evaluation
+- [Operations](operations.md): Optimize business operations — vendor management, process documentation, change management, capacity planning, and compliance tracking. Keep your organization running efficiently.
+- [Opsera DevSecOps](opsera-devsecops.md): Opsera DevSecOps Agent — AI-powered architecture analysis, security scanning, compliance auditing, and SQL security for your codebase. Free trial included.
+- [Optibot Code Review](optibot.md): AI code review that catches production bugs, business logic issues & security vulnerabilities in Claude Code.
+- [Optilogic](optilogic.md): AI-driven supply chain design and decision intelligence
+- [Opus Growth](opus-growth.md): Manage Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, ChatGPT Ads, Apple Ads, Snapchat Ads and Reddit Ads by chatting with AI
+- [OpusClip](opusclip.md): Turn long videos into viral short clips
+- [Oracle AI Data Platform Workbench Engineer Agent](oracle-ai-data-platform-workbench-1d18a1.md): 37-skill Oracle AIDP agent for Claude Code: Spark/Delta lakehouse in natural language.
+- [Oracle AI Data Platform Workbench Spark Connectors](oracle-ai-data-platform-workbench-spark.md): Oracle AI Data Platform Workbench Spark connectors for Claude Code. 26 connector skills covering Oracle, OCI, SaaS, JDBC, object storage, streaming, REST, Excel, and multi-cloud data sources…
+- [Oracle AI Data Platform Workbench Databricks Migrator](oracle-ai-data-platform-workbench.md): Databricks→AIDP migration: Automate notebooks, jobs, schedules, DDL via two-pass rewrite + execute/verify with Claude.
+- [NetSuite](oracle-netsuite.md): Connect Claude to NetSuite data for analysis & insights
+- [OracleDB](oracledb.md): Connect, query, and interact with Oracle Databases and their data.
+- [Orbit by Postman API and MCP Server](orbit-by-postman-api-and-mcp-server.md): Discover APIs using Postman Orbit, an agent-friendly search API designed for AI-powered app design.
+- [Order Management for Etsy](order-management-for-etsy.md): Manage Etsy orders in chat: see what to ship first, make a packing list, check personalization before you make the item, add tracking numbers, and answer "where is my order". You approve every…
+- [Ordinal](ordinal.md): Create, schedule, and measure LinkedIn content for B2B teams
+- [O’Reilly](oreilly.md): Discover O'Reilly's expert learning content
+- [Origin](origin.md): See what AI agents are doing across your endpoint fleet
+- [Orion](orion-advisor-solutions.md): Bring Orion Connect portfolio data and Redtail CRM together in Claude — prep for client meetings, capture follow-ups, prioritize your pipeline, and turn report…
+- [Orion by Gravity](orion.md): Get insights from your autonomous AI analyst
+- [Orla Finance Recipes](orla-finance-ai-recipes.md): See who owes you, which bills to pay this week, how long your cash lasts and what is holding up the month close. Attach an export, such as your open invoices, and ask, for example: "Who owes us and…
+- [Orla](orla.md): Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
+- [Orshot](orshot-connector.md): Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement
+- [Orshot](orshot.md): Make videos, social posts, carousels, ads and PDFs from Orshot templates, then post and schedule them. Works with the Orshot connector (https://mcp.orshot.com/mcp): add it and sign in so the skills…
+- [ORTEX](ortex.md): Better data. Better decisions. ORTEX's proprietary stock and financial data inside Claude, led by short interest: how heavily a stock is shorted, what it costs to borrow, days to cover and shares…
+- [Ory Agent Plugin](ory-agent-plugin.md): Ory plugin for Claude Code: scaffolding skills, a local Ory instance, and authentication, authorization, and audit for every tool call
+- [Otter.ai](otter-ai.md): Unlock your meeting intelligence
+- [Otto Travel](otto-travel.md): Plan, book, and manage business travel
+- [Our World in Data](our-world-in-data.md): Agent skills for working with Our World in Data: search published charts, explorers and articles, fetch the data and metadata behind them, embed charts, and cite the original sources. No API key.
+- [Outliner](outliner.md): Your Apple Notes, Reminders, Calendar, Contacts, Messages and Mail in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere else
+- [Output.ai](outputai.md): Workflow development tools
+- [Outreach](outreach.md): Unleash your team's best performance with Outreach AI
+- [Overstappen.nl](overstappen-nl.md): Vergelijk en bespaar op je vaste lasten
+- [Owkin](owkin-connector.md): Interact with AI agents built for biology
+- [Owkin](owkin.md): Interact with AI agents built for biology. Owkin build AI agents for biology to accelerate drug discovery and de-risk clinical trials. The Owkin connector currently powers HistoPLUS, an agent that…
+- [Oxford Economics](oxford-economics.md): Access Oxford Economics’ trusted economic analysis and data directly in Claude.
+- [Oxylabs Web API](oxylabs-web-api.md): Web search in any country: search the web, read web pages as clean Markdown, and look up company profiles with the Oxylabs Web API.

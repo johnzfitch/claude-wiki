@@ -49,7 +49,7 @@ New connectors bring in the CRM, custodian, portfolio reporting, financial plann
 - **Vanguard** brings information on its model portfolios and advisor investment solutions into Claude, so advisors can draw on Vanguard's trusted research, portfolio construction, and asset allocation expertise when making decisions for clients.
 - **Zocks**, the AI meeting assistant for financial advisors, brings Claude the client intelligence it captures from every conversation, including profiles, goals, life events, and commitments.
 
-These join other [connectors](https://claude.com/connectors) already available in Claude, including Microsoft 365, Salesforce, DocuSign, Box, S&P Global, Morningstar, and more.
+These join other [connectors](../../marketplace/plugins.md) already available in Claude, including Microsoft 365, Salesforce, DocuSign, Box, S&P Global, Morningstar, and more.
 
 The Claude for Financial Advisors plugin, which bundles advisor skills and connectors into a single install, works with BlackRock, Charles Schwab, Addepar, Envestnet, iCapital, Orion, Wealthbox, Wealth.com and Zocks, and advisors choose which of these to connect during guided setup. Some partners also offer their own plugins: BlackRock is launching one for Advisor Center, joining existing plugins from S&P Global and LSEG.
 
@@ -156,6 +156,6 @@ The advisor plugin is available today. We recommend Enterprise plans for registe
 
 If you don't have an Enterprise license, request one using this [form](https://forms.gle/y9YmFF2j4moRinJA7) and an Anthropic team member will reach out with next steps. Firms that request a new license before the end of September 2026 will also receive a one-time usage credit to help them get started with the plugin.
 
-Learn more [at our solutions page](../../product/solutions/financial-services.md#financial-advisors) and join [our webinar](https://claude.com/resources/webinars/inside-claude-for-financial-advisors) this Friday 9/18 at 11AM ET.
+Learn more [at our solutions page](../../product/solutions/financial-services.md#financial-advisors) and join [our webinar](../../events/webinars/inside-claude-for-financial-advisors.md) this Friday 9/18 at 11AM ET.
 
 *This article was originally published on September 14, 2026. It has been updated to include additional connectors from Anthropic partners.*

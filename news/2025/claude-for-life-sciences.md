@@ -20,7 +20,7 @@ To do this, we’re rolling out [several improvements](../../product/solutions/l
 
 First, we’ve improved Claude’s underlying performance. Our most capable model, Claude Sonnet 4.5, is significantly better than previous models at a range of life sciences tasks. For example, on Protocol QA, a benchmark that tests the model’s understanding and facility with laboratory protocols, Sonnet 4.5 scores 0.83, against a human baseline of 0.79, and Sonnet 4’s performance of 0.74.[^1] Sonnet 4.5 shows a similar improvement on its predecessor on BixBench, an evaluation that measures its performance on bioinformatics tasks.
 
-To make Claude more useful for scientific work, we’re now adding several [new connectors](https://claude.com/partners/mcp) to scientific platforms, the ability to use Agent Skills, and life sciences-specific support in the form of a prompt library and dedicated support.
+To make Claude more useful for scientific work, we’re now adding several [new connectors](../../marketplace/plugins.md) to scientific platforms, the ability to use Agent Skills, and life sciences-specific support in the form of a prompt library and dedicated support.
 
 ## Connecting Claude to scientific tools
 

@@ -1,12 +1,13 @@
 # Company
 
-Other anthropic.com pages: model overviews, policies, programs, the podcast.
+Other anthropic.com pages: model overviews, policies, programs, careers, the podcast.
 
 - [About Anthropic Interviewer](about-anthropic-interviewer.md): Anthropic Interviewer is a Claude-powered research tool that conducts conversational interviews at scale. Learn how 81,000 voices are shaping AI development.
 - [Company](about.md): AI will have a vast impact on the world. Anthropic is a public benefit corporation dedicated to securing its benefits and mitigating its risks.
 - [Anthropic’s AI for Science Program Official Rules](ai-for-science-program-rules.md): Anthropic’s AI for Science Program (the “Program”) is sponsored by Anthropic, PBC (“Anthropic,” “we,” “our,” or “us”).
 - [Beneficial Deployments](beneficial-deployments.md): Powerful AI could help solve some of the hardest problems we face. Anthropic’s Beneficial Deployments team aims to facilitate this progress while ensuring that the benefits are widely shared.
 - [Guidance on Candidates' AI Usage](candidate-ai-guidance.md): At Anthropic, we use Claude every day, so we’re looking for candidates who excel at collaborating with AI.
+- [Careers](careers.md): Anthropic builds Claude—AI designed to be helpful, honest, and harmless.
 - [Claude Corps](claude-corps.md): Claude Corps connects early-career talent with mission-driven nonprofits to put AI to work. Apply to be a fellow or host.
 - [Claude’s constitution](constitution.md): Claude’s constitution is a detailed description of Anthropic’s intentions for Claude’s values and behavior.
 - [Coordinated vulnerability disclosure for Claude-discovered vulnerabilities](coordinated-vulnerability-disclosure.md)
@@ -32,6 +33,10 @@ Other anthropic.com pages: model overviews, policies, programs, the podcast.
 - [Threat Intelligence](threat-intelligence.md): The Threat Intelligence team investigates real-world cases of misuse of Claude, and works with our Safeguards team to improve our defenses. To improve the safety and security of frontier AI models…
 - [Anthropic’s Transparency Hub](transparency.md): A look at Anthropic's key processes, programs, and practices for responsible AI development.
 - [VC Partner Program Official Terms](vc-partner-program-official-terms.md): The Anthropic VC Partner Program (the “Program”) is sponsored by Anthropic, PBC (“Anthropic,” “we,” “our,” or “us”).
+
+## careers
+
+- [Jobs](careers/jobs.md): Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.
 
 ## claude
 

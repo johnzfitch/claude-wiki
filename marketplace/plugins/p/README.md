@@ -1,0 +1,173 @@
+# Claude Marketplace: plugins/p
+
+- [Paddle](paddle.md): Read your Paddle account data and take actions across pricing, billing, and integration workflows.
+- [Padlet](padlet-mcp.md): Create and manage padlets
+- [Page2AI](page2ai.md): Convert a public web page URL to clean Markdown for LLM context: headings, code blocks with language hints, tables and tab panels kept, navigation dropped. Pass a query to get only the sections that…
+- [PagerDuty](pagerduty-connector.md): Official PagerDuty-hosted MCP: Manage incidents, services and on-call schedules
+- [PagerDuty Pre-Commit Risk Score](pagerduty.md): Score pre-commit diffs against PagerDuty incident history and surface deployment risk before you ship.
+- [pagesjaunes](pagesjaunes.md): Find the right local professional in France
+- [Google Ads and Meta Ads Skills by PaidSync.ai](paidsync-ads-skills.md): Ask about your Google Ads, Meta, LinkedIn, Microsoft Advertising, GA4 or Tag Manager in plain words and get answers from your live accounts through the bundled PaidSync connector: where am I wasting…
+- [PaidSync](paidsync.md): Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector…
+- [Palmate](palmate.md): Use Palmate from Claude: read your chatbot projects, conversations and statistics, run your WhatsApp templates and campaigns, and ask Palmate for changes as change requests.
+- [Secure AI Agents](pan-secure-ai-agents.md): Secure AI agent access with identity-first controls.
+- [PandaDoc](pandadoc-connector.md): Create, send, sign and track documents
+- [PandaDoc](pandadoc.md): Create proposals, quotes, contracts and NDAs, send them for e-signature (eSign) and track who has signed, right from your AI assistant. Official PandaDoc MCP server plus ready-made skills for NDAs…
+- [PanOS MCP](panos-mcp.md): Control Palo Alto Networks PA-Series firewalls and Panorama with AI. 117 tools across 16 modules: security policies, NAT, objects, VPN, logs, WildFire, GlobalP…
+- [Paperform](paperform.md): Create beautiful forms that do more. Take payments and bookings, get documents signed, automate what happens next and analyse the responses.
+- [Papermark](papermark.md): Manage your data rooms and tracked documents from Claude
+- [PaperOffice](paperoffice.md): Built for companies. Ready for AI agents. The headless DMS for Claude: search, read, extract, approve, send for signing and archive documents in your own accou…
+- [Papers with Code](papers-with-code.md): Search and read AI/ML papers, find related work and paper lineage, browse tasks, methods, conferences, and organizations, and inspect benchmark leaderboards through the public Papers with Code…
+- [Parallel Search](parallel-search.md): Web search, web research, and web scraping for public pages. Fact-check claims, find sources, and extract quotes from API docs. Get deep research reports with…
+- [Parallel](parallel.md): Web search, web research, and web scraping for public pages. Search the web and read pages without an account. Find sources for a fact check or competitor analysis. Use Parallel as a web scraper for…
+- [Parcel](parcel.md): Organize your job search. Compare job roles, tailor resumes and cover letters, and prepare for interviews using your saved career profile and job details.
+- [Passport & ID Photo](passport-id-photo.md): Passport & ID Photo: makes a passport or ID photo from a photo in your MegaScenes library, with a plain white or light grey background, cropped and sized to the US, EU/UK/Italy, Canada, India, China…
+- [Pasteapp](pasteapp.md): Local MCP server bridge for Paste — give Claude Desktop, Claude Code, Cursor, Codex, and other AI tools access to your Mac clipboard history and pinboards.
+- [Patchstack](patchstack.md): Connect a JS/Node project to Patchstack: check its packages for known vulnerabilities, add runtime protection, and get one link to connect your Patchstack account.
+- [Pathmode](pathmode.md): Connect AI agents to your Intent Layer. Get strategic context, dependency graphs, and implementation prompts.
+- [Patlytics](patlytics.md): Prior art, claims, and portfolio search
+- [Patsnap IP Plugin](patsnap-ip-plugin.md): Patent search, analytics and IP intelligence in your AI assistant, for prior art, FTO, landscapes and more. Every finding traceable to its source.
+- [Paxton Legal Research](paxton-legal-research.md): Research U.S. law in Claude—with citations you can open and verify.
+- [Paybooc](paybooc-shopping-rewards.md): Paybooc Shopping Rewards links and reward rates for partner online stores
+- [Paycor WISE Assistant](paycor-wise-assistant-paycorinc.md): Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete common Paycor workflow tasks, find workforce insights, and answer HR and payroll…
+- [Paycor WISE Assistant](paycor-wise-assistant.md): Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete Paycor workflow tasks, find workforce insights,…
+- [Payhawk](payhawk.md): Ask and act on company spend: cards, invoices, travel
+- [PayPal](paypal-connector.md): Access PayPal payments platform
+- [PayPal](paypal.md): PayPal development plugin for Claude — integrate payments, subscriptions, invoices, disputes, and more using PayPal's APIs and MCP server
+- [Paytm Payment Gateway](paytm-for-business.md): Make Claude your Paytm Payments assistant
+- [PCB Checker for KiCad](pcb-checker-for-kicad.md): Check a KiCad PCB or schematic before you order the circuit board. Claude runs KiCad's own rule checks, tells you what to fix and where, and exports Gerber and drill files, a schematic PDF, a picture…
+- [PDF.net](pdf-net.md): Generate and edit pdfs
+- [PDF Token Saver](pdf-token-saver.md): Paste the link to a PDF and ask your question. Claude reads the text, which takes about half the tokens of an attached PDF on average. For papers, long reports with page numbers, several PDFs at…
+- [PDF Tools](pdf-tools.md): Open any PDF already on your computer and work with it: read and search it in an interactive viewer, fill and sign forms, extract text and data, merge, split,…
+- [pdf-viewer](pdf-viewer-5f8ba9.md): Read, annotate, and interact with PDF files — interactive viewer with search, navigation, annotations, form filling, and text extraction
+- [PDF Viewer](pdf-viewer-connector.md): Demo PDF viewer that renders PDFs from allowed URLs like arxiv.org
+- [PDF Viewer](pdf-viewer.md): View, annotate, and sign PDFs in a live interactive viewer. Mark up contracts, fill forms with visual feedback, stamp approvals, and place signatures — then download the annotated copy.
+- [Peec AI](peec-ai.md): Analyze your brand's visibility across LLMs
+- [Pega Blueprint](pega-blueprint.md): AI-speed application design, built on enterprise-grade best practices
+- [Brand24](pending-brand24.md): Analyze online discussions
+- [Check](pending-check.md): Run payroll, manage workers, and file taxes via Check
+- [komoot](pending-komoot.md): Discover outdoor routes and highlights
+- [Pendo](pendo.md): Connect to Pendo for product and user insights
+- [Pennylane](pennylane-mcp.md): Ask Claude about your Pennylane data: invoices, bank transactions, ledger, financial statements and VAT, read-only.
+- [Perplexity Computer](perplexity-computer.md): Hand off Claude dashboards to Perplexity Computer and keep building on them
+- [Perseus Vault — Persistent Memory for Claude](perseus-vault-persistent-memory-claude.md): Persistent, deterministic memory for AI agents. They guess, we remember. 122 canonical MCP tools: remember, recall, search, link entities, bi-temporal journal…
+- [Perspective AI](perspective-ai.md): Find out why customers subscribe, stay or cancel. Design and field AI-moderated interviews with your customers, then read the themes and the transcripts behind…
+- [pg-aiguide](pg-aiguide.md): Search pg and Tiger docs, learn database skills
+- [PGA – Play Golf](pga-play-golf.md): Find a golf coach
+- [Phished](phished-connector.md): Phished's entire ZIR app at your fingertips directly in Claude
+- [Phished](phished.md): Phished MCP plus reporting, simulation and risk-detection scripts for Claude Code
+- [Phoenix by HG Insights](phoenix.md): AI-powered B2B data intelligence & analytics
+- [Photo Album Builder](photo-album-builder.md): Photo Album Builder: helps you pick 2 to 14 photos from your library and exports them as one finished album sheet — grid or strip — saved in your MegaScenes account.
+- [Photo Restoration](photo-restoration.md): Old or damaged photos from your MegaScenes library, restored: scratches, tears, creases, stains and faded colors repaired, the same photo with the same people.
+- [PHP LSP](php-lsp.md): PHP language server (Intelephense) for code intelligence
+- [Pi Security](pi-security.md): Agentic product security platform
+- [PicPay](picpay.md): PicPay. Seu próximo banco.
+- [Picsart Media Studio](picsart-media-studio.md): Turn your clips and photos into finished videos
+- [Pigment](pigment-connector.md): Analyze business data
+- [Pigment](pigment.md): Analyze business data and build planning models in your Pigment workspace
+- [Pinata](pinata.md): Upload, share and manage files on Pinata from Claude: the Pinata MCP server plus the pinata skill
+- [Pine Labs Payments Assistant](pine-labs-payments-assistant.md): Query your Pine Labs payments data in plain language — orders, transactions, settlements, subscriptions and success rates, plus integration help for developers.
+- [Pinecone](pinecone.md): Pinecone vector database integration. Streamline your Pinecone development with powerful tools for managing vector indexes, querying data, and rapid prototyping. Use slash commands like /quickstart…
+- [Pinegap](pinegap.md): AI-powered Equity Research Platform
+- [Pinelabs one](pinelabs-one.md): View transactions, settlements, stores, POS support, and PineAI workflows from your Pine Labs One merchant account.
+- [Pinterest Ads by Markifact](pinterest-ads-by-markifact.md): Create, manage and report on Pinterest Ads in Claude. Markifact's Pinterest Ads MCP builds campaigns, ad groups and image, video and carousel ads, manages budgets, keywords, audiences and promotions…
+- [Pinterest Ads Optimizer - Automations.app](pinterest-ads-optimizer-automations-app.md): 12 read-only Pinterest Ads skills for campaign audits, creative, keywords, Shopping, Performance+, attribution, budget pacing, and testing.
+- [Pipe17](pipe17.md): Search, analyze and act on orders, inventory and fulfillments in Pipe17
+- [Pipedrive](pipedrive-mcp.md): Find deals, update records, manage activities and work with your live CRM data using natural language.
+- [Pitch Agent](pitch-agent.md): Comps, precedents, LBO to a branded pitch deck, end to end
+- [Pitch](pitch.md): Create, edit, and share presentations, then see who engaged with them
+- [PitchBook Premium](pitchbook.md): PitchBook data, embedded in the way you work.
+- [Pixeltable](pixeltable.md): Build multimodal AI applications with Pixeltable -- tables, computed columns, embedding search, UDFs, tool-calling agents, and 25+ AI provider integrations.
+- [PlaceCall](placecall.md): Make AI voice and phone calls to US businesses: book a table, an appointment or a restaurant reservation, or ask a question. You confirm each call and get back…
+- [Plaid Developer Tools](plaid.md): Monitor, debug, and optimize your Plaid integration
+- [Planday](planday.md): Manage Planday scheduling (Early access)
+- [PlanetScale](planetscale-connector.md): Authenticated access to your Postgres and MySQL DB's
+- [PlanetScale](planetscale.md): An authenticated hosted MCP server that accesses your PlanetScale organizations, databases, branches, schema, and Insights data. Query against your data, surface slow queries, and get organizational…
+- [Planning Center](planning-center.md): Interact with your church data
+- [Plaud](plaud.md): Search and extract insights from your Plaud recordings.
+- [Play Sheet Music](play-sheet-music.md): Ask Claude to generate and play some sheet music for you with a visual component
+- [Playground](playground.md): Creates interactive HTML playgrounds — self-contained single-file explorers with visual controls, live preview, and prompt output with copy button
+- [PlayMCP](playmcp.md): Connect and use PlayMCP servers in your toolbox
+- [Playwright](playwright.md): Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing…
+- [Pliant](pliant.md): Query and manage your Pliant corporate spend, cards, team, and accounting directly in Claude.
+- [Plintify](plintify.md): Il mestiere della documentazione edile italiana per Claude: computo metrico dalle carte del progetto, capitolato, POS, SAL, verbale dei nuovi prezzi, cronoprogramma, chiusura del cantiere e computi…
+- [Plotly Cloud](plotly-cloud.md): Build and deploy Plotly Dash apps to Plotly Cloud from a conversation with Claude.
+- [Ploy](ploy.md): Make your website self-optimizing. Grow revenue.
+- [Plugin Developer Toolkit](plugin-dev.md): Plugin development toolkit with skills for creating agents, commands, hooks, MCP integrations, and comprehensive plugin structure guidance
+- [Plus AI MCP](plus-ai-mcp.md): Highest-rated MCP for professional presentation makers
+- [Finaloop](plus-margins.md): Accounting and inventory service for consumer brands. Ask your numbers anything in Claude.
+- [Pmitz](pmitz.md): Add subscription plans, feature access and usage limits to an application with Pmitz, on your own server or in a sandbox.
+- [Mojo — Pocket Capture](pocket-capture.md): Talk to your leads, funnel, and capture setup
+- [PocketSmith Complete Access](pocketsmith-complete-access.md): Search and categorise transactions, track your budgets and analyse spending trends, forecast your net worth and monitor your cashflow! Work with your live Pock…
+- [PointOne](pointone.md): Timekeeping and firm intelligence
+- [Polar Analytics](polar-analytics.md): Bring all your data in one place & connect it to Claude
+- [Polly](polly.md): Create polls, surveys, standups, Q&A, and more without leaving Claude
+- [Polywhaler](polywhaler.md): Whale trades, trade scores and Smart Money rankings for Polymarket and Kalshi, so Claude can research prediction market flow for you.
+- [Pop Ups & Forms - Poptin](pop-ups-forms-poptin.md): Analyze popup and form performance, and rename, pause, resume, move to another domain, or delete existing popups and forms in Poptin.
+- [Popcorn](popcorn-mcp.md): Connect your phone number to Claude and make calls.
+- [PopHIVE Public Health Data](pophive-public-health-data.md): Access near real-time public health data from PopHIVE dashboards including immunizations, respiratory diseases, chronic conditions, hospital capacity, injury/o…
+- [PopHIVE](pophive.md): Yale's harmonized US public health surveillance data
+- [Email Marketing & Pop Ups - Poptin](poptin.md): Run email marketing campaigns and manage popups and forms with Poptin in Claude. Draft newsletters or promotional emails, choose an email template, and preview exactly who can receive each campaign…
+- [Popups Design & Copy - Automations.app](popups-design-copy-automations-app.md): Turn your website URL and brand kit into popup design, popup copy, and mobile-ready HTML previews. Write headlines, offers, calls to action, signup forms, and success messages. Design lead capture…
+- [Porkbun](porkbun.md): Register and manage domains, DNS, DNSSEC, SSL, email forwarding, the marketplace, static hosting, and webhooks through the official Porkbun API.
+- [Port IO](port-io.md): Search your context lake and safely run actions
+- [PostHog](posthog-connector.md): Query, analyze, and manage your PostHog insights
+- [PostHog](posthog.md): Access PostHog analytics, feature flags, experiments, error tracking, and insights directly from your AI coding tool. Optionally capture Claude Code sessions to PostHog LLM Analytics.
+- [Postiz](postiz.md): Social media automation CLI: schedule posts, manage integrations, upload media, track analytics (28+ platforms)
+- [Postman](postman-connector.md): Give API context to your coding agents
+- [Postman](postman-postmanlabs.md): Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman…
+- [Postman](postman.md): Full API lifecycle management for Claude Code. Sync collections, generate client code, discover APIs, run tests, create mocks, publish docs, and audit security. Powered by the Postman MCP Server.
+- [Power BI Skills - Automations.app](power-bi-skills-automations-app.md): Agent Skills for Power BI semantic models, DAX, Power Query, refresh, security, report design, performance, governance, and marketing analytics.
+- [PowerPoint (By Anthropic)](powerpoint-by-anthropic.md): Control Microsoft PowerPoint with AppleScript automation
+- [PPC & Paid Media Skills - Automations.app](ppc-paid-media-skills-automations-app.md): 12 PPC and paid media agent skills for paid search, paid social, media buying, budget forecasting, campaign QA, creative testing, conversion measurement, attribution, and cross-channel optimization.
+- [PR Review Toolkit](pr-review-toolkit.md): Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification
+- [Prefect](prefect.md): Inspect Prefect workflows
+- [Presentations & Slides Design - Automations.app](presentations-slides-design-automations.md): 23 original presentation design skills for PowerPoint, Google Slides and other decks: story structure, slide layouts, typography, visual systems, charts, accessible design, investor and sales decks…
+- [Preset CLI Skills](preset-cli-skills.md): Preset CLI skills for explicit shell, scripting, and CI/CD workflows driven by the `sup` CLI (PyPI package `superset-sup`). Use only for CLI workflows; do not use for MCP-only work or as a substitute…
+- [Print on Demand Listings for Etsy](print-on-demand-listings-for-etsy.md): Write Etsy titles, 13 tags and descriptions for print on demand products. Works with your Printify shop: Claude reads the product, researches keywords, writes the text and, after you approve it…
+- [Print.com BV](printdotcom.md): Get inspired,configure and price print products from our full catalogue and manage Print.com orders without leaving Claude.
+- [Revalidata Contracts](prism-mcp.md): Revalidata – Contract Deadline Reader
+- [Prisma](prisma.md): Prisma MCP integration for Postgres database management, schema migrations, SQL queries, and connection string management. Provision Prisma Postgres databases, run migrations, and interact with your…
+- [Privacy Legal](privacy-legal.md): Triages processing activities, generates PIAs, reviews DPAs as controller or processor, drafts DSAR responses within statutory timelines, and monitors policy drift against practice.
+- [Privacy.com](privacy.md): Manage virtual cards and track your spending patterns
+- [Private Equity](private-equity.md): Private equity deal sourcing and workflow tools: company discovery, CRM integration, and founder outreach
+- [PrivCo Data](privco-data.md): PrivCo private-company intelligence: 17 MCP tools (company/people/funding/deal search, profiles, financials, contacts) plus a skill that teaches Claude the filter semantics and workflows.
+- [Process Street](process-street.md): Explore and update your Process Street data
+- [Product Hunt](product-hunt.md): Explore over a decade of Product Hunt launches, compare tools using community reviews, and discover startups worth researching. Create and manage your own laun…
+- [Product Legal](product-legal.md): Reviews product launches against your risk calibration, answers 'is this a problem?' questions in minutes, checks marketing copy for claims that need substantiation, and flags upcoming launches that…
+- [Product Management](product-management.md): Write feature specs, plan roadmaps, and synthesize user research faster. Keep stakeholders updated and stay ahead of the competitive landscape.
+- [Product Pricing for Etsy](product-pricing-for-etsy.md): Price your Etsy products: see every Etsy fee for your country, what is left for you, and the price you need for the profit you want. Check free shipping and Offsite Ads, or connect your shop and use…
+- [Product Tracking Skills](product-tracking-skills.md): AI agents making SaaS products data-ready—scan codebase, build tracking plan, generate code
+- [Productboard](productboard.md): Analyze customer feedback, develop your product roadmap, and automate product ops with Claude.
+- [Productised](productised.md): AI-Powered Inbound for Claude
+- [Productive](productive-io.md): Run projects, tasks, time tracking, budgets, and invoicing in your Productive workspace, straight from chat.
+- [Productivity](productivity.md): Manage tasks, plan your day, and build up memory of important context about your work. Syncs with your calendar, email, and chat to keep everything organized and on track.
+- [Profound](profound.md): Pull Profound Visibility, Citation, & AI Bot Visit Data
+- [Project Artifact](project-artifact.md): Generate and publish a project status artifact — an opinionated, tabbed status page (overview & success criteria, the workstream sequence, next steps, plus background / plan / risks & open questions…
+- [Promptless](promptless.md): Search, read, and edit your documentation
+- [PropertyMe](propertyme.md): Connect PropertyMe to Claude to access deeper insights and get more from your portfolios. Connected data includes properties, jobs, tasks, inspections, contacts and more.
+- [Proposal & eSign Proposals - Automations.app](proposal-esign-proposals-automations-app.md): Start with Prospero (https://www.goprospero.com/) for proposal templates and e-signature. Write business proposals and marketing proposals, draft contracts and client documents, and prepare them for…
+- [Propper](propper.md): Create, send, and track agreements for e-signature — generate documents from templates, place signature fields, route for signing, and monitor status.
+- [Proxy Mail QA](proxy-mail-qa.md): Test inboxes for your app's sign-up, login-code, magic-link and password-reset emails. Get an address, the code or link the moment it arrives (never the rest of the email), and why an email didn't…
+- [Public Holdings](public-holdings.md): View your Public portfolio, market data and preflight trades
+- [PubMatic](pubmatic.md): Manage campaigns, deals, reporting, and inventory in PubMatic directly from Claude using natural language.
+- [PubMed](pubmed-connector.md): Search biomedical literature from PubMed
+- [PubMed](pubmed.md): PubMed MCP server for searching biomedical literature and research articles
+- [Pulumi](pulumi.md): Build cloud infrastructure with Pulumi. Skills for writing infrastructure as code, troubleshooting deployments, managing secrets, and migrating from Terraform, CloudFormation, AWS CDK, or Azure ARM.
+- [Pursuit](pursuit.md): Find & Win Public Sector Opportunities Early
+- [Pushwoosh ManyMoney](pushwoosh-manymoney.md): Drive your Pushwoosh project in natural language — build segments, presets, and customer journeys, diagnose delivery, and analyze campaign performance, right f…
+- [Pydantic AI](pydantic-ai.md): Write accurate Pydantic AI code from the start. Up-to-date patterns, decision trees, and common gotchas for agents, t...
+- [Pylon](pylon.md): Search and manage Pylon support issues
+- [Pyright LSP](pyright-lsp.md): Python language server (Pyright) for type checking and code intelligence
+- [Pyvar Alm](pyvar-alm.md): 33 functions: Duration gap, NII/EVE, IRRBB 6 shocks, repricing, NMD, FTP
+- [Pyvar Arch API Gateway](pyvar-arch-api-gateway.md): Arch: FastAPI, Pydantic v2, JWT and API-key auth, orjson, rate limiting, OpenAPI
+- [Pyvar Arch Compute](pyvar-arch-compute.md): Arch: NumPy/Numba JIT, SciPy, Dask, Ray, Celery+Redis task dispatch
+- [Pyvar Arch Data Ingestion](pyvar-arch-data-ingestion.md): Arch: Polars lazy scan, PyArrow, Parquet, Arrow IPC, schema validation
+- [Pyvar Arch Observability](pyvar-arch-observability.md): Arch: Prometheus, Grafana, Sentry, Bandit, input validation security
+- [Pyvar Arch Storage](pyvar-arch-storage.md): Arch: Redis cache, PostgreSQL/SQLAlchemy, S3/MinIO Parquet object store
+- [Pyvar Credit Risk](pyvar-credit-risk.md): 55 functions: PD/LGD/EAD, IRB/SA, XVA full suite, IFRS 9 ECL, CDS, SA-CCR, scoring
+- [Pyvar Derivatives](pyvar-derivatives.md): 62 functions: BS/Heston/SABR/Dupire/LSM, exotic options, bonds, IRS/CDS, FX
+- [Pyvar Liquidity Risk](pyvar-liquidity-risk.md): 40 functions: LCR, NSFR, HQLA, cash flow, ILAAP, intraday, LiqVaR
+- [Pyvar Market Risk](pyvar-market-risk.md): 71 functions: VaR, ES, stress, Greeks, P&L attribution, backtesting, GARCH, FRTB SA/IMA
+- [Pyvar Operational Risk](pyvar-operational-risk.md): 44 functions: LDA, AMA, SMA, RCSA, KRI, scenario, BEICF, cyber/model/IT risk
+- [Pyvar Portfolio Analytics](pyvar-portfolio-analytics.md): 50 functions: Markowitz/BL/risk-parity, Sharpe/Sortino, Brinson, FF5, PCA, HMM, ESG
+- [Pyvar Regulatory](pyvar-regulatory.md): 30 functions: Basel III/IV, FRTB, ICAAP/SREP, MiFID II, EMIR, Solvency II, CRR2

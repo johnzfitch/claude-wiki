@@ -1,0 +1,118 @@
+# Claude Marketplace: plugins/t
+
+- [Tableau](tableau-connector.md): Helping agents see and understand data.
+- [Tableau](tableau.md): Explore Tableau content and generate/modify Tableau workbooks through the hosted Tableau MCP server.
+- [Tabs](tabs.md): Make complex revenue simple at scale.
+- [Tactiq](tactiq.md): Your meetings in Claude: transcripts, summaries, quotes and decisions, with sources.
+- [Taktile](taktile.md): Build, test, and explain automated decisions in Taktile
+- [Tally](tally.md): Create beautiful forms
+- [Tana](tana.md): Your meetings, decisions, and docs as Claude context.
+- [Tango](tango.md): Search for US Government Contracting Data
+- [Taokeh](taokeh.md): Accounting and payroll for Malaysian small businesses. Claude reads your live books and files drafts you approve in Taokeh. Nothing posts by itself.
+- [Taplio](taplio.md): Run your LinkedIn by talking to Claude. Schedule content, pull inspiration from 5M+ viral posts, and get your analytics as plain answers.
+- [Task Manager for GoHighLevel](task-manager-for-gohighlevel.md): Run your GoHighLevel tasks from the chat: a plan for today, overdue and open tasks by person, new tasks from plain words, new dates, done marks, and your project boards when Project Management is on…
+- [Taskaid](taskaid-connector.md): Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
+- [Taskaid](taskaid.md): Task management between you and your agents. Keep work, context and next steps connected across conversations and assistants.
+- [Taskrabbit Booking Assistance](taskrabbit.md): Find & book local Taskrabbit services near you
+- [Tavily](tavily-connector.md): Connect your AI agents to the web
+- [Tavily](tavily.md): Build AI applications with real-time web data using Tavily's search, extract, crawl, and research APIs.
+- [TaxAct](taxact.md): Estimate your refund, and check what documents you need
+- [Teable](teable.md): Work with your Teable projects from Claude: browse tables and fields, query, create, update and delete records, run read-only SQL, reach the rest of the Teable API, and build Teable apps locally with…
+- [TeamCity CLI](teamcity-cli.md): Agent skill for interacting with TeamCity CI/CD using the teamcity CLI. Enables Claude to explore builds, view logs, start jobs, manage queues, agents, and more.
+- [Teamtailor](teamtailor.md): Chat with your recruitment data: jobs, candidates, pipelines, and todos from Teamtailor.
+- [Techpool](techpool.md): Techpool field service operations in Claude: missions, schedules, field work reports, timesheets, expenses, invoices and clients, through the Techpool MCP connector. Your admin installs it once…
+- [Telegram Posts Skills - Automations.app](telegram-posts-skills-automations-app.md): 12 practical Telegram Posts Agent Skills for channel and group briefs, announcements, message formatting, media posts, link digests, discussion prompts, polls, pinned guides, offers, moderation…
+- [Telegram](telegram.md): Telegram channel for Claude Code — messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /telegram:access.
+- [Tella](tella-connector.md): Edit, polish, and publish your Tella videos by chatting with Claude.
+- [Tella](tella.md): Edit your Tella videos with Claude: connects the Tella MCP server and adds skills for removing mistakes, auto cuts, layouts, Shorts, planning videos, launch and changelog videos, titles, callouts…
+- [Telnyx AI](telnyx-ai.md): Troubleshoot Telnyx messaging, numbers, voice events and AI Assistants with ten offline guides. Compare sample configurations and interpret delivery, routing and indexing results.
+- [Temporal](temporal.md): Comprehensive skill for the entire Temporal lifecycle — developing applications, using the Temporal CLI, running and managing Temporal Server, and working with Temporal Cloud.
+- [Terminal49](terminal49.md): Track ocean shipments and containers
+- [Terraform](terraform.md): The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.
+- [TestChimp MCP](testchimp-mcp.md): QA platform for coding agents: plan, write, run and maintain tests from Claude.
+- [Testing](testing.md): Connect to Kobiton mobile testing platform - manage devices, run automation suites, and view test results
+- [TEXT TO QUANT](texttoquant.md): Backtest trading strategies written in plain English on real market data, with graded, honesty flagged reports.
+- [The Economist - Graphs](the-economist-graphs.md): Polls, charts & insights
+- [The Machine](the-machine.md): Finds what needs doing in your email, chats and calendar, and gets the next step ready. Go through your to-dos, promises and people in Claude. Nothing goes out without your OK.
+- [Theme Examples](theme-examples.md): An example plugin to read, copy and change: thirty-eight animated backdrops behind the chat in the desktop app, with frosted-glass panels: one per project or per session. /custom-theme list names…
+- [Theysaid](theysaid.md): Run AI-powered usability tests on any live app, prototype, or design and get actionable insights, all from your chat
+- [Things (AppleScript)](things-applescript.md): Claude Desktop Extension for Things, the award-winning personal task manager
+- [Third Bridge](third-bridge.md): Expert-led enhanced insights
+- [ThoughtSpot Spotter](thoughtspot-spotter.md): Your AI data analyst, from question to trusted insights
+- [ThoughtSpot Spottercode](thoughtspot-spottercode.md): ThoughtSpot developer documentation — search Visual Embed SDK, REST API v2, and developer guides
+- [Threads Insights - Automations.app](threads-insights-automations-app.md): Threads analytics skills for post and account insights, follower growth, audience breakdowns, link attribution, content testing, and organic performance reporting.
+- [Three.js 3D Viewer](threejs-3d-viewer.md): Demo 3D viewer that renders interactive 3D scenes and models using Three.js
+- [Thumbtack](thumbtack.md): Find and hire local pros in Claude
+- [ThunderPhone](thunderphone.md): Build, test and run AI phone agents from Claude: create agents, get numbers, place calls, run test suites and campaigns, and review recordings and transcripts.
+- [Thuztra](thuztra.md): Teaches Claude Code to use the Thuztra desktop app: check data, scan for look-ahead, backtest Python strategies through Thuztra, and read its curve-fit verdict honestly. Skill only; the workflow…
+- [Ticket Tailor](ticket-tailor.md): Event platform for managing tickets, orders & more
+- [Ticketmaster](ticketmaster.md): Search Ticketmaster For Events And View Tickets
+- [TikTok Ads by Markifact](tiktok-ads-by-markifact.md): Create, manage and report on TikTok Ads in Claude. Markifact's TikTok Ads MCP builds campaigns, ad groups and video and image ads, manages budgets, statuses and targeting, and pulls reports including…
+- [TikTok Ads Optimizer - Automations.app](tiktok-ads-optimizer-automations-app.md): Audit TikTok Ads campaigns, diagnose Pixel and Events API, plan Spark Ads and creative tests, and review Smart+, budgets, targeting, and catalog performance. Includes 11 read-only agent skills.
+- [TikTok Ads Skills by PaidSync.ai](tiktok-ads-skills-by-paidsync-ai.md): TikTok Ads skills: account audit, wasted spend, pixel and Events API check, creative fatigue, campaign build and results recap. Work from your TikTok Ads Manager exports, or live through the bundled…
+- [TikTok for Business](tiktok-for-business.md): Create, manage, and analyze advertising campaigns on TikTok
+- [Tiller](tiller.md): Connect to your transactions in your Tiller spreadsheet
+- [Timebase Atlas](timebase-atlas.md): Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can…
+- [Timebase Historian](timebase-historian.md): Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it…
+- [Tineo](tineo.md): Connect Tineo to Claude to review trips, flights, hotels and activities, and add or update itinerary details. Organize and share plans with friends in Tineo.
+- [Tines 3B](tines-3b.md): Create, test, and ship apps, agents, and automations on Tines 3B without leaving Claude.
+- [Tines](tines.md): Securely deploy servers in a matter of seconds in Tines
+- [Tiniest Cloud](tiniest-cloud.md): Build and put unlimited apps, websites, dashboards and reports online, free and secure, right from Claude with the Tiniest Cloud connector. Each one comes with sign-in, a database, realtime, push…
+- [Tinydot](tinydot.md): Make a website with Claude: write its pages, add images and files, and change its menus, colors and fonts, at name.tinydot.com or your own domain. A new site and the files you add are online at once…
+- [TinyFish](tinyfish-connector.md): Browser automation, web scraping, web search and fetch via a cloud browser agent: automate websites, log in to portals, submit forms, scrape social media, list…
+- [TinyFish](tinyfish.md): The complete web toolkit for your agent. Search the web and get answers in milliseconds. Fetch any URL and get clean markdown content back. Send a browser agent to navigate sites, fill forms, and…
+- [Tinyphone](tinyphone.md): Tinyphone keeps only the apps you choose on a kid's or a parent's iPhone. Ask Claude to see or change any phone's mode, apps, websites and Apple settings, and to find a lost phone. Claude asks you…
+- [Tinysend](tinysend.md): Ask Claude how your newsletter is doing, turn your notes into the next issue, and send it to your readers when you are ready. Claude can also start a newsletter, edit a draft and add or import…
+- [Titan Email](titan-email.md): Your email, calendar, tasks, and contacts — all accessible to Claude through Titan's secure MCP integration.
+- [tldraw](tldraw.md): Let Claude sketch, draw, and diagram with you
+- [tl;dv - AI Note Taker & Meeting Recorder: Transcripts, Summaries & Meeting Minutes](tldv.md): Meeting transcripts, notes & action items in Claude
+- [Todoist](todoist.md): Search, complete, and manage your tasks in Todoist
+- [Toffu](toffu.md): AI advertising agent for Google Ads, Meta Ads (Facebook Ads, Instagram), TikTok Ads, LinkedIn Ads, Microsoft Ads (Bing Ads): campaigns, ads performance, wasted…
+- [Together AI Skills](togetherai-skills.md): Agent Skills for Together AI platform — inference, training, embeddings, audio, video, images, function calling, and infrastructure
+- [Toggl Time Tracker](toggl-time-tracker.md): Track time and pull reports from Toggl Track — start/stop timers, log hours, weekly summaries
+- [Token Efficiency Audit](token-efficiency-audit.md): SOSA Level 3 plugin that audits and optimizes token usage across skills, scheduled tasks, plugins, and MCP connectors. Enforces the Orchestrated pillar's efficiency requirements (O6).
+- [Tomba MCP Server](tomba-mcp-server.md): MCP server for Tomba email finder and verification API
+- [Tomorrow.io Weather MCP App](tomorrow-io-weather-mcp-app.md): Interactive weather, air quality, pollen, and wildfire-risk widgets powered by Tomorrow.io — live forecasts and conditions for any location, right inside Claude
+- [TomTom Maps](tomtom-maps.md): TomTom maps, routing, geocoding & traffic data
+- [ToolUniverse](tooluniverse-connector.md): ToolUniverse: An ecosystem for democratizing AI scientists with 600+ scientific tools.
+- [ToolUniverse](tooluniverse.md): Democratizing AI scientists with ToolUniverse
+- [TopCounsel by The L Suite](topcounsel.md): Outside Counsel recommendations from Inhouse Counsel
+- [TouchDesigner](touchdesigner.md): Build and refine TouchDesigner projects with Claude. TouchDesigner must be installed, with the tdmcp.tox component running in it. Claude gets full control of the project you allow: it writes and runs…
+- [Tournament Bracket Maker](tournament-bracket-maker.md): Give Claude the teams or players and get a tournament bracket to print: a knockout, or a group stage with tables before it. Empty to fill in by hand, or with byes, times, courts and the results so…
+- [HighQ](tr-highq.md): Securely search your HighQ matter data
+- [Tracy AI Interviewer](tracy-at-qode.md): Set up one-to-one video interviews run by Tracy, AI interviewer, as a two-way natural conversation: suggest questions, invite participants after a preview, and…
+- [Transactional Email & Deliverability - Automations.app](transactional-email-deliverability.md): Build transactional emails with 8 skills for ecommerce, SaaS, and service websites. Draft receipts, order and shipping updates, password resets, magic links, verification codes, and booking…
+- [Transcription & Subtitles](transcription-subtitles.md): Transcription & Subtitles: turns the speech in an audio or video file from your MegaScenes library into text and SRT subtitles with timestamps, and can also save a copy of the video with the…
+- [Translate Listings for Etsy](translate-listings-for-etsy.md): Translate Etsy listings for buyers abroad: title, description and 13 tags side by side in German, French, Spanish and other languages, one listing or many. Translate buyer messages too. You approve…
+- [TravExp](travexp.md): Create rich, interactive travel itineraries
+- [Tray.ai](tray-ai.md): Automate 700+ apps & workflows with governance
+- [Tray iPaaS](tray-ipaas.md): Build, run, and validate Tray workflows in natural language. Research connectors, configure authentication, and test integrations without leaving your AI IDE. For Tray workspaces in the US region.
+- [Treblle](treblle.md): Read-only access to your Treblle APIs, requests, endpoints, customers, incidents, specifications, and governance reports.
+- [Tree-Structured Planning](tree-structured-planning.md): Tree-Structured Planning integration for coding agents. Read TSP plans, route implementation work, record progress back to the canvas, and reverse-map code to governing nodes. Learn more at…
+- [Trellis](trellis.md): Claude for Trial Court Litigators
+- [Trello](trello.md): Get things done in Trello
+- [TreppMCP](treppmcp.md): Bring Trepp's trusted CRE, CMBS, CRE CLO, and Lending data, analytics, and market intelligence directly into your AI workflows.
+- [TRES Finance Plugin](tres-finance-plugin.md): The first official TRES Finance plugin for Claude Code — blockchain accounting workflows, ledger management, and transaction analysis. Connects to the hosted TRES Finance MCP server; collects no…
+- [Tripadvisor](tripadvisor.md): Find your perfect hotel based on Tripadvisor reviews
+- [Triple Whale](triple-whale.md): Analyze your real-time data across every channel
+- [Trivago](trivago.md): Use trivago's powerful metasearch to find your ideal hotel and compare prices from multiple providers.
+- [Tropic](tropic.md): Save money on Software + AI contracts
+- [TrueGradient Planning Analysis](truegradient-planning-analysis.md): TrueGradient Planning Analysis — five skills that make Claude answer demand, supply and inventory questions from final, approved TrueGradient data only: forecast lookup with uncertainty intervals…
+- [Trussi AI](trussi-ai.md): Bring your Trussi roofing CRM into Claude - find projects and customers, track pipeline and schedules, pull dashboards and reports, and log updates without lea…
+- [Trustfull](trustfull.md): Bring Trustfull fraud intelligence and risk assessments into Claude.
+- [Tseha.io](tseha.md): Your coding standards, live in Claude
+- [Tumblr Posts Skills - Automations.app](tumblr-posts-skills-automations-app.md): 14 practical Agent Skills for writing, formatting, tagging, planning and reviewing Tumblr posts, media, reblogs, community discussions and queue-ready editorial calendars.
+- [TurboOffice](turbooffice.md): For US real estate agents: draft offers, contracts and CMAs, and track every deal to closing in TurboOffice. Its tools read and change your deals, and can email your clients and teammates. Sending…
+- [Turf](turf.md): Self-hosted, autonomous infrastructure-as-code tool, built on OpenTofu. Plan, apply and destroy your Terraform-compatible configurations from Claude Code. By default Claude applies a low-risk plan…
+- [Turkish Airlines](turkish-airlines.md): Search flights, plan trips, and manage bookings
+- [Turo](turo.md): Search Turo car rentals
+- [Turquoise](turquoise.md): Query Turquoise's proprietary healthcare pricing data
+- [Twelve Data](twelvedata.md): Real-time prices, 100+ technical indicators, and fundamentals for stocks, forex, crypto, and ETFs — ask in plain English, no API knowledge needed.
+- [TwelveLabs](twelvelabs.md): TwelveLabs video AI integration. Index, search, and analyze videos using TwelveLabs' multimodal AI platform.
+- [Twilio](twilio-developer-kit.md): Build on Twilio from Claude Code. Send SMS, WhatsApp, RCS and Twilio Email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration…
+- [Twilio](twilio.md): Find the right Twilio API for SMS, voice AI agents, email and OTP
+- [Twinkle Hub](twinkle-hub.md): Government and parliamentary open data from seven jurisdictions — legislation, court rulings, parliamentary records, procurement — in one queryable interface,…
+- [TwinMind](twinmind-app.md): AI notes & Memory
+- [Type](type.md): Bring your team's context, tools, and work to Claude
+- [Typefully - Social Media Scheduler](typefully.md): Social media scheduler for great writing on X (Twitter), LinkedIn, Substack, Threads, Bluesky, and Mastodon.
+- [TypeScript LSP](typescript-lsp.md): TypeScript/JavaScript language server for enhanced code intelligence

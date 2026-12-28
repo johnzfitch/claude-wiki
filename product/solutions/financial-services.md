@@ -194,9 +194,9 @@ Verisk, GLG, SS&C, Dun & Bradstreet, Fiscal.ai, IBISWorld, Moody's, Box, Third B
 ## Financial services resources
 
 - [Barclays scales Claude to upgrade operations and improve client experience](../../news/2026/barclays-scales-claude.md) (Blog)
-- [The Briefing: Financial Services](https://www.anthropic.com/events/the-briefing-financial-services-virtual-event) (Video)
+- [The Briefing: Financial Services](../../events/briefing-financial-services-virtual.md) (Video)
 - [Claude for financial services plugins](https://github.com/anthropics/financial-services) (Resource)
-- [How finance teams use Claude Cowork](https://www.anthropic.com/webinars/how-finance-teams-use-claude-cowork) (Webinar)
+- [How finance teams use Claude Cowork](../../events/webinars/how-finance-teams-use-claude-cowork.md) (Webinar)
 - [Claude for the financial industry: A practical deployment guide](../../papers/guides/deploying-claude-financial-services.md) (Guide)
 - [The AI investment firm](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/Claude-eBook-The-AI-investment-firm.pdf) (Guide)
 

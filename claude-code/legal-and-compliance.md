@@ -59,7 +59,7 @@ This does not restrict how customers provision and manage their own API keys or 
 
 Anthropic reserves the right to take measures to enforce these restrictions and may do so without prior notice.
 
-For questions about permitted authentication methods for your use case, please [contact sales](https://www.anthropic.com/contact-sales).
+For questions about permitted authentication methods for your use case, please [contact sales](../product/contact-sales.md).
 
 ## Security and trust
 

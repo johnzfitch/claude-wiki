@@ -24,7 +24,7 @@ Claude for Small Business is a toggle install that puts Claude to work inside th
 
 Toggle on Claude for Small Business inside Claude Cowork, connect the tools you already use, and pick the job. Claude does the work; you approve before anything sends, posts, or pays.
 
-It ships with **15 ready-to-run [agentic workflows](http://claude.com/plugins/small-business)** across finance, operations, sales, marketing, HR, and customer service. It also includes **15 skills built on the repeatable tasks** owners told us slow them down most.
+It ships with **15 ready-to-run [agentic workflows](../../marketplace/plugins/s/small-business.md)** across finance, operations, sales, marketing, HR, and customer service. It also includes **15 skills built on the repeatable tasks** owners told us slow them down most.
 
 These include:
 

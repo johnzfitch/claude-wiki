@@ -99,7 +99,7 @@ Combining MCP servers with skills allows Claude to act more like a domain-specia
 
 ### Distribute skills from an MCP server
 
-It's increasingly common for providers to publish a skill alongside their MCP server, so the agent gets both the raw capabilities and an opinionated playbook for using them well. [Canva](https://claude.com/connectors/atlassian), [Notion](https://claude.com/connectors/notion), [Sentry](https://claude.com/connectors/sentry), and more do this today in Claude, listing the skill next to their connector in our [web directory](https://claude.com/connectors).
+It's increasingly common for providers to publish a skill alongside their MCP server, so the agent gets both the raw capabilities and an opinionated playbook for using them well. [Canva](../../marketplace/plugins/a/atlassian-connector.md), [Notion](../../marketplace/plugins/n/notion-connector.md), [Sentry](../../marketplace/plugins/s/sentry-connector.md), and more do this today in Claude, listing the skill next to their connector in our [web directory](../../marketplace/plugins.md).
 
 To make that pairing portable across every client, the MCP community is actively working on an [extension](https://github.com/modelcontextprotocol/experimental-ext-skills) for delivering skills directly from servers. This way the client inherits the relevant expertise automatically, versioned with the API it depends on. We expect this pattern to see broad adoption as the extension stabilizes.
 

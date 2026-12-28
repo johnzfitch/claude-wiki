@@ -54,6 +54,6 @@ Claude also powers [Agent Mode natively inside Excel](https://support.microsoft.
 
 ## Getting started
 
-All Mac and Windows users on paid plans can access the improved communication between [Claude for Excel](../../product/claude-for-microsoft-365.md) ([see guide](../../claude-apps/office-agents/excel.md)) and [Claude for PowerPoint](../../product/claude-for-microsoft-365.md) ([see guide](../../claude-apps/office-agents/powerpoint.md)) in beta. Skills in Excel and PowerPoint are also available on all paid plans. For best practices on getting the most out of these new tools, [register for our webinar](https://claude.com/resources/webinars/best-practices-for-claude-in-excel-and-powerpoint).
+All Mac and Windows users on paid plans can access the improved communication between [Claude for Excel](../../product/claude-for-microsoft-365.md) ([see guide](../../claude-apps/office-agents/excel.md)) and [Claude for PowerPoint](../../product/claude-for-microsoft-365.md) ([see guide](../../claude-apps/office-agents/powerpoint.md)) in beta. Skills in Excel and PowerPoint are also available on all paid plans. For best practices on getting the most out of these new tools, [register for our webinar](../../events/webinars/best-practices-claude-excel-powerpoint.md).
 
 We're proud of our partnership with Microsoft and aspire to help more people experience the power of Microsoft 365 and Claude together.

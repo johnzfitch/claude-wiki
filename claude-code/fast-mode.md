@@ -260,7 +260,7 @@ In both cases, set `CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK=1`, which skips the che
 
 By default on the Anthropic API, fast mode a user turns on in an interactive session persists across sessions on a supported model. On Fable 5.2, fast mode persists only if the user [turned it on while using Fable 5.2](#switch-models-while-fast-mode-is-on).
 
-To make every session start with fast mode off, set `fastModePerSessionOptIn` to `true` in any [settings file](settings.md#settings-files-and-who-they-affect). Users then enable it with `/fast` in each session. Owners on [Team](../product/pricing.md#team--enterprise) or [Enterprise](https://anthropic.com/contact-sales) plans can deploy it organization-wide through [server-managed settings](server-managed-settings.md).
+To make every session start with fast mode off, set `fastModePerSessionOptIn` to `true` in any [settings file](settings.md#settings-files-and-who-they-affect). Users then enable it with `/fast` in each session. Owners on [Team](../product/pricing.md#team--enterprise) or [Enterprise](../product/contact-sales.md) plans can deploy it organization-wide through [server-managed settings](server-managed-settings.md).
 
 ```json
 {

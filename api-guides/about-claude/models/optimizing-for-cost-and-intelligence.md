@@ -1151,4 +1151,4 @@ Many of these benchmarks are public, so models might have seen their tasks in tr
 - [Session budgets](../../managed-agents/budgets.md): Put a hard dollar cap on a Managed Agents session.
 - [Pricing](../pricing.md): See current per-token pricing for every Claude model.
 - [Cookbook: cost optimization on the Claude API](../../../cookbook/cost-optimization.md): Apply these levers one at a time to a working agent in a runnable notebook, with cost per task after each step.
-- [Webinar: Building on the Claude Platform](https://www.anthropic.com/webinars/building-on-the-claude-platform-claude-fable-5-and-model-orchestration-patterns): Watch a walkthrough of the advisor and orchestrator patterns.
+- [Webinar: Building on the Claude Platform](../../../events/webinars/building-platform-fable-5-model.md): Watch a walkthrough of the advisor and orchestrator patterns.

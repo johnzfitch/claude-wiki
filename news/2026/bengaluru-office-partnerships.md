@@ -54,4 +54,4 @@ The Indian Ministry of Statistics and Programme Implementation (MoSPI), with the
 
 These partnerships will grow in the coming months and years through our expanded presence in India. Our new Bengaluru office—Anthropic’s second in Asia after [Tokyo](../2025/opening-our-tokyo-office.md)—has officially opened. Led by Managing Director of India [Irina Ghose](irina-ghose-managing-director-india.md), an enterprise and startup technology leader, the office will focus on hiring local talent across a wide array of roles.
 
-For information about career opportunities at our Bengaluru office, visit our [careers page](https://www.anthropic.com/careers).
+For information about career opportunities at our Bengaluru office, visit our [careers page](../../company/careers.md).

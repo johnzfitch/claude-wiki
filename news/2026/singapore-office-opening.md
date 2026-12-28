@@ -42,4 +42,4 @@ This week, senior leaders from Anthropic are in Singapore to open the office and
 
 Today, we hosted Builder Summit Singapore, bringing more than 300 developers together with engineering and product leaders from Anthropic. Earlier in the week, Singapore’s Claude community ambassadors held a meetup for more than 700 local builders.
 
-Our Singapore office is now open and hiring. To learn more about joining the team, visit our [careers page](https://www.anthropic.com/careers/jobs?office=4063231008).
+Our Singapore office is now open and hiring. To learn more about joining the team, visit our [careers page](../../company/careers/jobs.md).

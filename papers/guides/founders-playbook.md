@@ -644,6 +644,6 @@ The bottlenecks are no longer what you can build, but what you choose to build.
 
 - [Anthropic Startups Program:](../../product/programs/startups.md) For startups working with Anthropic's VC partners, the program provides free API credits, the highest tier of publicly available rate limits, and invitations to exclusive founder events and workshops.
 - [Claude community:](../../product/community.md) Forums and community spaces for builders.
-- [Live learning resources:](http://anthropic.com/events) Conferences, webinars, livestreams, and recordings.
+- [Live learning resources:](../../events/overview.md) Conferences, webinars, livestreams, and recordings.
 
 ### claude.ai

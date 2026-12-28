@@ -8,7 +8,7 @@ description: "Build a Claude plugin from scratch to encode your team's workflows
 
 A plugin is a group of files that can teach Claude how to do a specific job — encoding your methodology, your workflows, your tool connections.
 
-Anthropic publishes [pre-built plugins](https://claude.com/plugins) for common roles like [Sales](https://claude.com/plugins/sales), [Finance](https://claude.com/plugins/finance), and [Legal](https://claude.com/plugins/legal). Customizing those with your company's context can help tailor the plugin to your needs. Building from scratch is for when your team has workflows, processes, or institutional knowledge that existing plugins don't cover.
+Anthropic publishes [pre-built plugins](../../marketplace/plugins.md) for common roles like [Sales](../../marketplace/plugins/s/sales.md), [Finance](../../marketplace/plugins/f/finance.md), and [Legal](../../marketplace/plugins/l/legal.md). Customizing those with your company's context can help tailor the plugin to your needs. Building from scratch is for when your team has workflows, processes, or institutional knowledge that existing plugins don't cover.
 
 *To learn more about adding and using plugins, see* [*Use plugins in Claude*](../../help/features/use-plugins-in-claude.md).
 
@@ -56,7 +56,7 @@ When Claude finishes, it shows the plugin as a file card. Select **Save plugin**
 
 With detailed instructions, Claude can handle many of these workflows. A plugin packages them into skills anyone on the team can run.
 
-### [Finance](https://claude.com/plugins/finance)
+### [Finance](../../marketplace/plugins/f/finance.md)
 
 > Here's our P&L. Materiality threshold is $25K. Decompose by price, volume, and mix. Check these GL accounts against the subledger. Format the JE with debits on top.
 
@@ -66,7 +66,7 @@ With detailed instructions, Claude can handle many of these workflows. A plugin 
 
 ###### With your plugin: Skills load your chart of accounts, materiality thresholds, close calendar, and narrative standards. Connectors pull from your data warehouse. The skill runs the full process — a new analyst runs it and gets consistent rigor.
 
-### [Sales](https://claude.com/plugins/sales)
+### [Sales](../../marketplace/plugins/s/sales.md)
 
 > Pull usage data for Meridian Health from our analytics dashboard. Check for support escalations in the last 90 days. Compare their current contract against our pricing tiers. Score the renewal risk and flag expansion opportunities.
 
@@ -76,7 +76,7 @@ With detailed instructions, Claude can handle many of these workflows. A plugin 
 
 ###### With your plugin: Skills hold your scoring criteria and competitive positioning. Connectors pull from your CRM and analytics dashboard. Claude scores the account and flags expansion opportunities — consistent quality whether a senior rep or a new hire runs it.
 
-### [Legal](https://claude.com/plugins/legal)
+### [Legal](../../marketplace/plugins/l/legal.md)
 
 > Review this vendor agreement. Our standard on indemnification is capped at 2x contract value. Flag auto-renewals over 12 months. Use GREEN/YELLOW/RED.
 
@@ -100,9 +100,9 @@ With detailed instructions, Claude can handle many of these workflows. A plugin 
 - **Sharing with teammates isn't automatic, but you have options.** You can share a plugin as a `.plugin` file, host it on GitHub so teammates can get your updates, or have an admin provision it across your org. On Team and Enterprise plans, you can also select **Share** to give it to specific people. [*Learn more about sharing plugins.*](../../help/features/use-plugins-in-claude.md)
 - **Skills and connectors can also live outside plugins.** If you have personal context that applies across everything you do in Claude — not tied to one plugin — you can add a skill or a connector by itself.
 
-*Plugins are available to all paid plans (Pro, Max, Ultra, Team, Enterprise). Browse* [*available plugins*](https://claude.com/plugins).
+*Plugins are available to all paid plans (Pro, Max, Ultra, Team, Enterprise). Browse* [*available plugins*](../../marketplace/plugins.md).
 
 ## Learn more
 
 - [Use plugins in Claude](../../help/features/use-plugins-in-claude.md)
-- [Browse plugins](https://claude.com/plugins)
+- [Browse plugins](../../marketplace/plugins.md)

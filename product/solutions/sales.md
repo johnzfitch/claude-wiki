@@ -47,7 +47,7 @@ Ask Claude to research an account across the web, filings, news, and your CRM. G
 
 > **Prompt:** Research Lakeshore Industrial Group across the web, filings, recent news, and our CRM. Give me a one-page brief in our account-plan format.
 >
-> **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+> **Connectors:** [Hubspot](../../marketplace/plugins/h/hubspot.md), [Salesforce](../../marketplace/plugins/s/salesforce-connector.md)
 
 > **Account Brief: Lakeshore Industrial Group**
 >
@@ -88,7 +88,7 @@ A scheduled Claude task reads your calendar, finds each external meeting, and se
 
 > **Prompt:** Every weekday morning, find my external meetings and send me a brief for each: attendee bios, our last email threads, open opportunities in HubSpot, recent company news, and three talking points.
 >
-> **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Connectors:** [Hubspot](../../marketplace/plugins/h/hubspot.md), [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md)
 
 [Get a daily brief every morning — interactive demo](../demos/sales/meeting-prep.md)
 
@@ -98,7 +98,7 @@ Claude for PowerPoint builds the proposal in your template from the Gong transcr
 
 > **Prompt:** Build the proposal deck in our template from the Fireflies transcript, the account brief, and our pricing.
 >
-> **Connectors:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Fireflies](https://claude.com/marketplace/plugins/fireflies)
+> **Connectors:** [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md), [Fireflies](../../marketplace/plugins/f/fireflies.md)
 
 [Build customer-ready proposals from call notes — interactive demo](../demos/sales/proposals.md)
 
@@ -108,7 +108,7 @@ Claude for PowerPoint builds the proposal in your template from the Gong transcr
 
 > **Prompt:** /sales:pipeline-review — review the team's open opportunities and flag stalled deals, stage-age outliers, and missing next steps. Then /sales:forecast best, likely, and worst case with one action per at-risk deal.
 >
-> **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+> **Connectors:** [Hubspot](../../marketplace/plugins/h/hubspot.md), [Salesforce](../../marketplace/plugins/s/salesforce-connector.md)
 
 [Support pipeline review and weekly forecasts — interactive demo](../demos/sales/pipeline.md)
 
@@ -118,7 +118,7 @@ Claude for PowerPoint builds the proposal in your template from the Gong transcr
 
 > **Prompt:** /sales:call-summary — turn this call transcript into the follow-up email, next steps, and the CRM fields: use case, competition, decision process, and risks.
 >
-> **Connectors:** [Fireflies](https://claude.com/marketplace/plugins/fireflies), [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+> **Connectors:** [Fireflies](../../marketplace/plugins/f/fireflies.md), [Hubspot](../../marketplace/plugins/h/hubspot.md), [Salesforce](../../marketplace/plugins/s/salesforce-connector.md)
 
 [Get follow-up and notes after every call — interactive demo](../demos/sales/crm-updates.md)
 

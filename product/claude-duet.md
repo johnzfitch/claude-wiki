@@ -130,7 +130,7 @@ You can use Claude Duet on iOS, Android, desktop on Mac, and the web at claude.a
 
 ### What can Claude Duet see and do in my apps?
 
-Claude Duet works in the apps you connect, like your email, calendar, chat, and files, and it can browse the web. It can read and search your apps, draft in them, and create docs, spreadsheets, slides, and prototypes for you to review. You choose [which apps to connect](https://claude.com/marketplace/plugins), and you can disconnect one at any time.
+Claude Duet works in the apps you connect, like your email, calendar, chat, and files, and it can browse the web. It can read and search your apps, draft in them, and create docs, spreadsheets, slides, and prototypes for you to review. You choose [which apps to connect](../marketplace/plugins.md), and you can disconnect one at any time.
 
 ### Will Claude Duet act without checking with me?
 

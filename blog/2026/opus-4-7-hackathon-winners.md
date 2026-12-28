@@ -53,7 +53,7 @@ Wrench Board’s next phase is to build a community of electronics repairers int
 
 **Advice to other builders:** Go deep in the brainstorm and push back on the model.
 
-Alexis uses [Superpowers](https://claude.com/plugins/superpowers), a skills framework integrated into Claude that structures the brainstorm-then-plan steps, sometimes running brainstorms in parallel to make progress on different fronts. He starts in Claude Design, then hands off to Claude Code using the built-in button that shares the project directly, and pushes the model when it tells him no.
+Alexis uses [Superpowers](../../marketplace/plugins/s/superpowers.md), a skills framework integrated into Claude that structures the brainstorm-then-plan steps, sometimes running brainstorms in parallel to make progress on different fronts. He starts in Claude Design, then hands off to Claude Code using the built-in button that shares the project directly, and pushes the model when it tells him no.
 
 “During the hackathon, Claude told me several times that this or that wouldn't fit in the time available. In reality, I had plenty of time,” he says. “You have to know how to tell it, *I'm going to try anyway.*"
 

@@ -59,7 +59,7 @@ The frontier of AI is advancing rapidly, making it challenging to anticipate wha
 
 Additionally, Co-Founder and Chief Science Officer Jared Kaplan will serve as Anthropic’s Responsible Scaling Officer, succeeding Co-Founder and Chief Technology Officer Sam McCandlish who held this role over the last year. Sam oversaw the RSP’s initial implementation and will continue to focus on his duties as Chief Technology Officer. As we work to scale up our efforts on implementing the RSP, we’re also opening a position for a Head of Responsible Scaling. This role will be responsible for coordinating the many teams needed to iterate on and successfully comply with the RSP.
 
-If you would like to contribute to AI risk management at Anthropic, [we are hiring](https://www.anthropic.com/jobs)! Many of our teams now contribute to risk management via the RSP, including:
+If you would like to contribute to AI risk management at Anthropic, [we are hiring](../../company/careers/jobs.md)! Many of our teams now contribute to risk management via the RSP, including:
 
 - Frontier Red Team (responsible for threat modeling and capability assessments)
 - Trust & Safety (responsible for developing deployment safeguards)

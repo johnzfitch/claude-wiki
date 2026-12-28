@@ -15,11 +15,11 @@ To switch, add it from [**Plugins**](https://claude.ai/plugins) and connect your
 
 The new Intuit QuickBooks plugin is available in the US on every Claude plan, on web and desktop. Accountants can add Intuit Accountant Suite, a separate plugin in beta in the US, from **Plugins**.
 
-The older [Intuit QuickBooks connector](https://claude.com/marketplace/plugins/intuit-quickbooks) leaves Claude Marketplace on December 22, 2026, and stops working in January 2027.
+The older [Intuit QuickBooks connector](../../marketplace/plugins/i/intuit-quickbooks.md) leaves Claude Marketplace on December 22, 2026, and stops working in January 2027.
 
 Until it stops working, you can still use it to send invoices, estimates, and payment links, and get reports, bills, customers, payroll, and loan details. Once you've switched, move your automations and skills over and disconnect the older connector.
 
 - **Product:** Claude
 - **Feature:** Plugins
 - **Account type:** Individual, Team, Enterprise
-- **Related links:** [See the listing](https://claude.com/marketplace/plugins/intuit-quickbooks)
+- **Related links:** [See the listing](../../marketplace/plugins/i/intuit-quickbooks.md)

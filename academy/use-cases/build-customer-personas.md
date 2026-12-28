@@ -80,7 +80,7 @@ Identify quick wins that would reduce support volume and improve experience for 
 
 Claude's in-chat preview shows a simplified version of what it created. The actual file—Word document, spreadsheet, or artifact—contains formatting, features, and design elements that may not show up in the preview. Open the real file to see the complete work before asking Claude to revise anything.
 
-### [Connect](https://www.claude.com/partners/mcp) your tools to avoid stale data
+### [Connect](../../marketplace/plugins.md) your tools to avoid stale data
 
 Uploading files gives Claude a snapshot of your data at one moment. If you store customer interviews in Google Drive, support tickets in Zendesk, or feedback in Intercom, add those connectors so Claude can pull data directly. Your personas reflect current information without manually exporting and uploading files each time.
 

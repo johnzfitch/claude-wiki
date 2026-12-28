@@ -78,7 +78,7 @@ Ask Claude for the model and get a working sheet with formulas across tabs. Chan
 
 > **Prompt:** Build next year’s budget model from our FY26 actuals in Google Drive: revenue, headcount, and opex on their own tabs, rolling up to a summary. Keep the growth assumptions in one place.
 >
-> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+> **Connectors:** [Google Drive](../../marketplace/plugins/g/google-drive.md)
 >
 > **Made with:** Claude Sheets
 
@@ -102,7 +102,7 @@ Connect Salesforce and ask for your readout. You get a deck that leads with the 
 
 > **Prompt:** Pull Q3 pipeline, closed-won, and churn for my accounts from Salesforce and make a 10-slide QBR deck for my regional leadership. Lead with the number against the target, then top wins, top risks, and next quarter's plan. Keep it to one chart per slide.
 >
-> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+> **Connectors:** [Salesforce](../../marketplace/plugins/s/salesforce-connector.md)
 >
 > **Made with:** Claude Slides
 
@@ -114,7 +114,7 @@ Ask in plain language and get a dashboard that stays current, with the query beh
 
 > **Prompt:** Build a dashboard from our Snowflake trial signups that compares this week's signups with last month's, day by day and by channel. Show the query behind each chart and keep it refreshing.
 >
-> **Connectors:** [Snowflake](https://claude.com/marketplace/plugins/snowflake)
+> **Connectors:** [Snowflake](../../marketplace/plugins/s/snowflake.md)
 >
 > **Made with:** Claude Data
 
@@ -138,7 +138,7 @@ Give Claude the report and get an animated explainer of the numbers that matter,
 
 > **Prompt:** Turn the Q3 quarterly review in our Google Drive into a 30-second explainer for Friday's all-hands. Lead with ARR, customers and retention, then the three things that changed, and end on a recap.
 >
-> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+> **Connectors:** [Google Drive](../../marketplace/plugins/g/google-drive.md)
 >
 > **Made with:** Claude Motion
 
@@ -164,7 +164,7 @@ Start from your numbers in Intuit QuickBooks. Get a promotion plan, branded asse
 
 > **Prompt:** Find my weakest revenue month from last year and plan a promo to address it. Draft the strategy, generate the campaign assets in Canva, segment my list in HubSpot, and stage the send. Show me everything before anything goes out.
 >
-> **Connectors:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Canva](https://claude.com/marketplace/plugins/canva-connector)
+> **Connectors:** [Intuit QuickBooks](../../marketplace/plugins/i/intuit-quickbooks-labs.md), [Canva](../../marketplace/plugins/c/canva-connector.md)
 >
 > **Made with:** Claude Design
 
@@ -176,7 +176,7 @@ Start from your proposal and pull the prospect’s details from Salesforce. You 
 
 > **Prompt:** Turn this proposal into a one-pager a prospect will want to open. Pull their details from Salesforce and export it as a PDF.
 >
-> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+> **Connectors:** [Salesforce](../../marketplace/plugins/s/salesforce-connector.md), [Google Drive](../../marketplace/plugins/g/google-drive.md)
 >
 > **Made with:** Claude Design
 
@@ -188,7 +188,7 @@ Start with a rough idea and share a flow your team can click through and react t
 
 > **Prompt:** Turn this rough idea into a clickable flow. Share it so the team can react, then open a ticket in Linear once we agree on it.
 >
-> **Connectors:** [Linear](https://claude.com/marketplace/plugins/linear-connector), GitHub
+> **Connectors:** [Linear](../../marketplace/plugins/l/linear-connector.md), GitHub
 >
 > **Made with:** Claude Design
 
@@ -200,7 +200,7 @@ Get a deck that makes the case, from the problem to the ask. It can flag claims 
 
 > **Prompt:** Here are the notes from the call for the new sharing feature. Build a launch review deck for the exec review: problem, what we're shipping, what's out of scope, success metrics, timeline, and open risks. Pull the metrics and dates straight from the spec and don't invent anything that isn't in it.
 >
-> **Connectors:** [Notion](https://claude.com/marketplace/plugins/notion-connector)
+> **Connectors:** [Notion](../../marketplace/plugins/n/notion-connector.md)
 >
 > **Made with:** Claude Slides
 
@@ -236,7 +236,7 @@ Build from the benefits deck and process docs already in your Google Drive. When
 
 > **Prompt:** Turn our benefits outline into a Field Ops onboarding guide for the hires starting before the portal launch. Show the owner and status for each step, and change the guide when the program does.
 >
-> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+> **Connectors:** [Google Drive](../../marketplace/plugins/g/google-drive.md)
 >
 > **Made with:** Claude Docs
 
@@ -248,7 +248,7 @@ Ask for the spec in Slack with Claude Tag (beta), built from your roadmap in Not
 
 > **Prompt:** The team’s asking for the Client Portal PRD in Slack. Draft the spec from our roadmap in Notion, keep the open decisions visible so people can weigh in, and update the auth line on the page once we land it.
 >
-> **Connectors:** [Slack](https://claude.com/marketplace/plugins/slack-connector), [Notion](https://claude.com/marketplace/plugins/notion-connector)
+> **Connectors:** [Slack](../../marketplace/plugins/s/slack-connector.md), [Notion](../../marketplace/plugins/n/notion-connector.md)
 >
 > **Made with:** Claude Docs
 
@@ -260,7 +260,7 @@ Ask for a dashboard of your open Salesforce opportunities and share it with your
 
 > **Prompt:** Make a dashboard of our open Mountain West opportunities in Salesforce that close this quarter: pipeline by stage, the largest deals and who owns them. Keep it current as deals move.
 >
-> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
+> **Connectors:** [Salesforce](../../marketplace/plugins/s/salesforce-connector.md)
 >
 > **Made with:** Claude Data
 
@@ -272,7 +272,7 @@ Bring together the campaign brief and timeline you track in Asana, and your funn
 
 > **Prompt:** Turn the campaign brief and timeline we track in Asana into one page the team can comment on, and pull the latest funnel numbers from Amplitude. Refresh the charts as new data comes in.
 >
-> **Connectors:** [Asana](https://claude.com/marketplace/plugins/asana-connector), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector)
+> **Connectors:** [Asana](../../marketplace/plugins/a/asana-connector.md), [Amplitude](../../marketplace/plugins/a/amplitude-connector.md)
 >
 > **Made with:** Claude Docs
 

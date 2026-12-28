@@ -39,7 +39,7 @@ Through Model Context Protocol (MCP) [connectors](../../help/connectors/connecto
 
 *\*Available as Desktop Extensions for access on Claude Desktop App ([download here](https://claude.ai/download)).*
 
-Claude also includes connectors to other workplace and productivity platforms like Microsoft 365, Gmail, Google Drive, Box, Databricks, Slack, and many more. Explore [all available Claude connectors](https://claude.com/partners/mcp).
+Claude also includes connectors to other workplace and productivity platforms like Microsoft 365, Gmail, Google Drive, Box, Databricks, Slack, and many more. Explore [all available Claude connectors](../../marketplace/plugins.md).
 
 You can add custom connectors to connect Claude directly to the tools and data sources that matter most to your workflows. Learn more about [setting up custom connectors](../../help/connectors/get-started-custom-connectors-remote-mcp.md).
 

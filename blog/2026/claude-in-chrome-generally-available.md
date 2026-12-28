@@ -11,7 +11,7 @@ Give Claude a task in your browser, work across tabs, and continue the conversat
 
 Claude in Chrome is now generally available on every paid Claude plan. Claude can now also take actions autonomously in the browser, instead of needing approval for every one. A safety classifier validates each action before it’s performed to ensure it’s safe and matches your request.
 
-Many of the tools you use every day [connect to Claude](http://claude.com/connectors). But many others don’t, such as internal dashboards, legacy systems, and vendor portals. Claude in Chrome lets Claude access those. It can view the page you’re on and take actions like reading and typing text, clicking links, navigating between pages, and filling out forms, using your existing logins.
+Many of the tools you use every day [connect to Claude](../../marketplace/plugins.md). But many others don’t, such as internal dashboards, legacy systems, and vendor portals. Claude in Chrome lets Claude access those. It can view the page you’re on and take actions like reading and typing text, clicking links, navigating between pages, and filling out forms, using your existing logins.
 
 We first announced Claude in Chrome as a pilot last year, so we could test it while also shoring up our defenses against [prompt injection](../../api-guides/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md): malicious instructions hidden in websites, emails, or documents that try to trick an AI agent into acting against the user’s wishes. These defenses, described below, give us the confidence to make Claude in Chrome generally available.
 

@@ -1,0 +1,111 @@
+# Claude Marketplace: plugins/r
+
+- [Radix Underwriting](radix-underwriting.md): Skills for the Radix Underwriting MCP server, with the server connection bundled.
+- [RailCore](railcore-connector.md): Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved…
+- [RailCore](railcore.md): Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts. Connects to the…
+- [Rails Query](rails-query.md): Run read-only database queries against a Ruby on Rails 8.2+ app's database via `rails query` — ActiveRecord or SQL, s...
+- [Railway](railway-connector.md): Deploy, manage, and debug your apps and infrastructure on Railway
+- [Railway](railway.md): Railway agent skills and hosted MCP server for deploying, configuring, monitoring, and troubleshooting apps and infrastructure on Railway from Claude Code. Manage services, environments, deployments…
+- [Raindrop](raindrop-ai.md): Monitor your Agent
+- [RainFocus](rainfocus.md): Manage attendees, sessions, exhibitors, and meetings for your RainFocus-powered events — all from Claude.
+- [Rally MCP](rally-mcp.md): Find participant, pull study data and create studies
+- [Ralph Loop](ralph-loop.md): Continuous self-referential AI loops for interactive iterative development, implementing the Ralph Wiggum technique. Run Claude in a while-true loop with the same prompt until task completion.
+- [Ramp Data](ramp-data.md): Search and analyze Ramp spend across 50,000+ businesses
+- [Ramp](ramp.md): Analyze spend and handle expenses, bills and approvals in Ramp
+- [Rampify](rampify.md): SEO and AI search visibility: site audits, keyword research, Search Console insights, and fix-ready specs for your codebase
+- [Rapid7 Bulk Export](rapid7-bulk-export.md): Export and analyze Rapid7 InsightVM vulnerability data via SQL queries
+- [Rapid7 Platform MCP](rapid7-platform-mcp.md): The MCP for the Rapid7 platform
+- [Ratehub Mortgage](ratehub-mortgage.md): Find and compare Canada’s best mortgage rates
+- [RavenDB](ravendb.md): Read-only MCP diagnostics server for RavenDB.
+- [Ravio](ravio-mcp.md): Compensation data you can trust, directly in Claude
+- [Shop by Razorpay](razorpay-ace.md): Enable Agentic Commerce across Diverse Set of Merchants in India from Product Discovery to Payments
+- [Razorpay](razorpay.md): Turn Claude into your Razorpay Dashboard Assistant
+- [React Aria](react-aria.md): Build accessible UI components with React Aria.
+- [React Spectrum (S2)](react-spectrum-s2.md): Build apps with Adobe's React Spectrum component library.
+- [Read AI – AI Meeting Notes, Transcripts & Summaries](read-ai.md): Meeting notes, transcripts & action items in Claude
+- [Read and Send iMessages](read-and-send-imessages.md): Send, read, and manage messages through Apple's Messages app
+- [Read and Write Apple Notes](read-and-write-apple-notes.md): Read, write, and manage notes in Apple Notes
+- [Readwise](readwise.md): Save, read, search, and learn
+- [Real City Map Design for Minecraft](real-city-map-design-for-minecraft.md): Walk down your own street in Minecraft: name a town and get a world with its real streets, houses and hills. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+- [Realize Plugin](realize-plugin.md): Query Realize campaigns, pull performance reports, and create/update campaigns, ad items, and conversion rules through natural language — powered by the Realize remote MCP.
+- [Receipts](receipts.md): A personal Claude Code impact report for justifying your usage to a manager or a self-review: what you shipped, which projects it went to, and each project's share of your usage. Reads your…
+- [Recipe360](recipe360.md): Your AI runs your data workflows the same way every time, on any model, with a record of every run. Your data stays on your computer.
+- [Reclaim.ai](reclaim-ai.md): Advanced scheduling for personal and work calendars
+- [Reco](reco-connector.md): SaaS & AI security context for AI-native investigations
+- [Reco](reco.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [Recruiter BFF](recruiter-bff.md): A free job search plugin for job seekers. Paste a job posting and Recruiter BFF tells you if you're a match before you apply: a score from 1 to 5, the key requirements checked against your resume…
+- [Redacta](redacta.md): Pseudonymise patient identifiers and PII in text, and restore them — on-device, nothing leaves your machine.
+- [Reddit Ads by Markifact](reddit-ads-by-markifact.md): Create, manage and report on Reddit Ads in Claude. Markifact's Reddit Ads MCP builds campaigns, ad groups and image, video, carousel and text ads, targets communities, interests and keywords, manages…
+- [Reddit Ads Optimizer – Automations.app](reddit-ads-optimizer-automations-app.md): Audit Reddit Ads, review community and keyword targeting, draft transparent Reddit ad creative, and diagnose Reddit Pixel, Conversions API, attribution, CPA, and budget pacing with nine read-only…
+- [Reddit MCP Buddy](reddit-mcp-buddy.md): Browse Reddit directly in Claude Desktop. Search posts, analyze users, explore communities - no API keys needed.
+- [Redis Development](redis-development.md): Redis development best practices — data structures, query engine, vector search, caching, and performance optimization, plus live lookup of the official redis.io documentation
+- [Redo](redo.md): Manage returns, analytics and the rest of your Redo store from Claude.
+- [Redocly](redocly.md): Write, lint and document APIs with Redocly. Skills for Redocly CLI, lint rules and Redocly docs projects, plus live search across the Redocly documentation through the Redocly MCP server.
+- [Referent](referent.md): Legal AI Native CRM for law firms. Connects Claude to your firm's workspace over MCP: clients, matters, tasks, time tracking, calendar, documents, and billing.
+- [Regulatory Legal](regulatory-legal.md): Watches regulatory feeds, diffs new rules against your policy library, tracks comment deadlines and open gaps, and writes the digest your team reads Monday morning.
+- [Relativity](relativity.md): Organize Data. Discover the Truth. Act on It.
+- [RelayOrb](relayorb.md): Set up the RelayOrb LLM gateway for Claude Code, Codex or your apps, manage keys and budgets, share MCP tools and A2A agents, explain refused requests, and record MCP servers.
+- [Remember](remember.md): Continuous memory for Claude Code: extracts, summarizes, compresses conversations into tiered daily logs.
+- [Remesh](remesh.md): Research conversations with real people at scale. Design studies, recruit audiences, launch conversations, and explore results without leaving your workflow.
+- [Remote](remote-com-connector.md): Connect any AI to your Remote employment infrastructure
+- [Remote.com](remote-com.md): Access Remote's HR, payroll, contractor, time-off, and expense tools directly from Claude Code via the Remote MCP server.
+- [Render](render-connector.md): Create, deploy, and manage your Render cloud infrastructure with natural language.
+- [Render](render.md): Deploy, debug, and monitor applications on Render. Includes skills, an agent, slash commands, a render.yaml validation hook, and the Render MCP server preconfigured over OAuth.
+- [Replicant MCP](replicant-mcp.md): Android MCP server for AI-assisted Android development. Build APKs, launch emulators, manage devices, automate UI, and analyze logs.
+- [Replit](replit.md): Turn ideas into apps and websites instantly
+- [Reply.io MCP for Claude](reply-io-mcp-for-claude.md): Run your Reply.io outreach from Claude: build sequences, manage contacts, approve Jason AI SDR drafts, and track performance.
+- [Reprise](reprise.md): Build product tours & live sales demos
+- [Research Report Writer](research-report-writer.md): Ask a question and get a short report with the source beside each figure. Claude takes your links or finds sources, reads the text of the most important PDFs and web pages, shows where they disagree…
+- [Resend](resend-connector.md): Email for developers. The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.
+- [Resend](resend.md): Send and receive emails, build with React Email, follow deliverability best practices
+- [Resolume Arena MCP Server](resolume-arena-mcp-server.md): Control Resolume Arena using natural language
+- [Resolume Wire MCP Server](resolume-wire-mcp-server.md): Control Resolume Wire using natural language
+- [Restream](restream.md): Create and manage live streams on 30+ destinations
+- [Resy](resy.md): Find and book restaurants instantly
+- [Retool](retool.md): Build production apps and manage Retool with AI agents
+- [Revax](revax.md): MCP for Revax's tax research platform with cited answers across 30+ juristictions.
+- [Revealed](revealed.md): Always-on sales intelligence for healthcare
+- [RevenueCat](revenuecat.md): Set up RevenueCat, integrate it, and access data.
+- [Review Replies for Etsy](review-replies-for-etsy.md): Write replies to Etsy reviews in your own voice. Claude reads your recent reviews, drafts a polite answer for each one, helps with bad reviews, and shows what buyers praise or complain about most.
+- [Revnu](revnu.md): Your AI growth agent for GTM: marketing, sales, SEO, AI search, content, ads and launches
+- [Revolut X](revolut-x-67e1d4.md): Manage your crypto portfolio
+- [Revolut X](revolut-x.md): Check balances, view orders, analyze markets, and backtest trading strategies on Revolut X. All through natural language in Claude.
+- [Revvity Signals AI](revvity-signals-ai.md): Natural language access to Signals electronic notebook
+- [Revyl](revyl.md): Browse Revyl Atlas, your team's shared record of how your app behaves, and run live iOS and Android cloud devices from Claude.
+- [Rhizome AI](rhizome-ai.md): Answer any FDA, EMA, or other HA question with exact, page-level citations and exhaustive research
+- [RIA Sign](ria-sign.md): Electronic document signing via WhatsApp
+- [Richpanel AI](richpanel-ai.md): Run your Richpanel helpdesk and AI support agent from Claude.
+- [Rill](rill.md): Skills for developing and querying projects in the Rill business intelligence platform
+- [Rillet](rillet.md): Search, analyze, and act on your Rillet ERP data
+- [RingCentral Chat](ringcentral-chat.md): Stay on top of team communications and collaborate in RingCentral Team Chat directly within Claude.
+- [RingCentral Phone](ringcentral-phone.md): Calls, SMS, and voicemail
+- [RingCentral](ringcentral.md): Work with RingCentral phone and Team Chat: review calls, voicemail, SMS, and faxes; find colleagues; and manage messages, tasks, notes, events, teams, webhooks, and Adaptive Cards.
+- [Rippit](rippit.md): Load, store and run bulk AI analysis on large datasets, with every row read.
+- [Riskified Beacon Integration](riskified-beacon-integration.md): Riskified developer tools for Claude Code — automates beacon fraud-detection integration into merchant storefronts
+- [Risotto](risotto.md): Run Risotto tools and search tickets and knowledge
+- [Riverside](riverside-connector.md): Prep, edit, clip, and publish your videos and podcasts
+- [Riverside](riverside.md): Riverside podcast and recording platform. Browse recordings, search transcripts, manage content, and publish clips to YouTube, TikTok, and Instagram.
+- [Roam Research](roam-research.md): Let Claude read, search, and write in your Roam graphs
+- [Robin (Workplace)](robin-powered.md): Robin is the workplace platform teams use to manage desks, rooms, and hybrid office schedules, and optimize how their workplace is planned and used.
+- [Roboflow](roboflow.md): Build, search, and run computer vision with Roboflow
+- [Robutler](robutler.md): Build, remix, and run apps with agents, together
+- [Rocket Lawyer](rocketlawyer.md): Attorney access for contract reviews & legal protection
+- [RocketReach](rocketreach-connector.md): Verified work emails and phones from 700M+ contacts
+- [RocketReach](rocketreach.md): Find the right people and companies with rich search and buyer signals, access verified emails, phone numbers, and social profiles, and enrich accounts with the one-click RocketReach MCP server…
+- [Rockhopper](rockhopper.md): The audit trail and governance layer for every file your team and your AI touch.
+- [Rome2Rio](rome2rio.md): Discover how to get anywhere
+- [Rootly](rootly-connector.md): Connect AI agents to Rootly for incident management, on-call, and reliability data
+- [Rootly](rootly-rootlyhq.md): Incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives.
+- [Rootly](rootly.md): Full-lifecycle incident management from your IDE. Prevent incidents before deploy, respond in real-time, and learn from post-mortems -- powered by Rootly.
+- [RPG Maker Helper by oasis-b](rpg-maker-helper-by-oasis-b.md): Claude explains your RPG Maker MV or MZ project and finds its bugs: events, switches, items, maps and plugins, in the words of the editor. Read only.
+- [RSVPify](rsvpify.md): Run your event operations in RSVPify, end-to-end
+- [RT (Request Tracker)](rt-request-tracker.md): MCP server for RT (Request Tracker) — search tickets, manage queues, add comments and replies, and update ticket fields.
+- [Rtl Chat Fixer](rtl-chat-fixer.md): Fixes jumbled RTL text in Cowork/Claude Desktop chat by teaching Claude how to structure mixed-direction responses for Hebrew, Arabic, Persian, Urdu and other RTL languages.
+- [Ruby LSP](ruby-lsp.md): Ruby language server for code intelligence and analysis
+- [Rula](rula.md): Find a mental health provider who gets you, and takes your insurance.
+- [Runpod](runpod.md): Official Runpod agent skills and MCP server — run Runpod tasks (pods, serverless, templates, volumes) with runpodctl and flash, plus conceptual guidance and worked golden paths.
+- [Runway Dev](runway-dev-connector.md): Runway Dev helps you integrate video, image and audio generation into your apps through Runway’s API, with models from Runway and other providers.
+- [Runway Dev](runway-dev.md): Get guidance for integrating video, image and audio generation with the Runway API and official SDKs. Connect to your Runway Dev account to inspect available models and task errors, manage Model…
+- [Runway (runway.team)](runway-team.md): Automate, coordinate, and monitor your team's mobile app releases.
+- [Rust Analyzer LSP](rust-analyzer-lsp.md): Rust language server for code intelligence and analysis
+- [Rystad Energy - Ask Data](rystad-energy-ask-data.md): Connect to Rystad Energy databases and extract data intelligence across all energy markets.

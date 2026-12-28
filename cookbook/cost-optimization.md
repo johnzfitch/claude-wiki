@@ -2480,7 +2480,7 @@ Use the table below to map your workload's shape to the levers that may help red
 
 **Non-API surfaces.** This cookbook only addresses cost optimization levers on the Claude API. It doesn't cover framework or product abstractions like the Agent SDK, Claude Code, or Managed Agents, which wrap the API and several of these levers for you.
 
-**Building evals.** Optimizing cost on your own workloads requires a robust eval suite to avoid severe quality regressions. If you need assistance building evals, start with [Demystifying evals for AI agents](../engineering/demystifying-evals-for-ai-agents.md) and the webinar [Evals for AI agents: how product builders get the most out of every new model](https://www.anthropic.com/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model).
+**Building evals.** Optimizing cost on your own workloads requires a robust eval suite to avoid severe quality regressions. If you need assistance building evals, start with [Demystifying evals for AI agents](../engineering/demystifying-evals-for-ai-agents.md) and the webinar [Evals for AI agents: how product builders get the most out of every new model](../events/webinars/evals-ai-agents-product-builders-most.md).
 
 **Latency optimization.** Several of the techniques above trade added latency for lower cost, most obviously the Batch API, tool_search deferral, and code execution round-trips. Tuning for latency involves a different set of tradeoffs and we plan to cover it in a follow-up cookbook.
 

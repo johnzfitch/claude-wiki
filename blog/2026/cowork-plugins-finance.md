@@ -42,7 +42,7 @@ Beyond these five plugins, finance professionals also rely on proprietary data a
 
 ## Partner-led connectors and plugins
 
-In addition to existing financial MCP [connectors](https://claude.com/connectors#connectors) we already support, two new MCP connectors give Claude direct access to institutional data platforms.
+In addition to existing financial MCP [connectors](../../marketplace/plugins.md#connectors) we already support, two new MCP connectors give Claude direct access to institutional data platforms.
 
 - The **FactSet** connector brings real-time market data, fundamental analysis, earnings estimates, and research insights into Claude, to enhance users’ financial analysis and investment research workflows with trusted, institutional-quality data.
 - The **MSCI** connector brings MSCI’s trusted index data into Claude, enabling users to access MSCI’s proprietary index data and quickly gain insights into index performance, exposures, constituents and methodologies.

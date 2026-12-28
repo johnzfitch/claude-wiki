@@ -71,7 +71,7 @@ We gave [small business owners and entrepreneurs](lessons-from-1000-small-busine
 
 **Important decisions stay with you.** Claude Duet reads, drafts, and prepares work on its own. It’s built to check with you before important actions, like sending an email or making a purchase, but it won’t always ask first, for example when it runs a task you’ve scheduled. A few things are off-limits even with your approval, like trading securities or moving money between accounts. You’re also able to disconnect any app Claude Duet has access to.
 
-**Connect with the tools your business runs on.** Claude Duet can use the over 6,000 connectors and plugins in the [Claude Marketplace](https://claude.com/marketplace/connectors-plugins) to:
+**Connect with the tools your business runs on.** Claude Duet can use the over 6,000 connectors and plugins in the [Claude Marketplace](../../marketplace/plugins.md) to:
 
 - Find the Gmail and Slack messages you’ve missed and help you reply.
 - Check Intuit QuickBooks or Stripe for unpaid invoices and draft reminders.

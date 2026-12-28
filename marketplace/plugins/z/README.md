@@ -1,0 +1,52 @@
+# Claude Marketplace: plugins/z
+
+- [Zacks Data](zacks-data.md): Trusted Financial Data from Zacks Investment Research
+- [Zapier](zapier-connector.md): Automate workflows across 10k+ apps. Run one-off actions or build automations with triggers and actions for Facebook Lead Ads, Typeform, LinkedIn, Instagram, Y…
+- [Zapier for Customer Support](zapier-for-customer-support.md): Work the support queue in Zendesk, Freshdesk, Help Scout, Intercom and Front: find tickets and read their history, draft replies for agent approval, look up the customer's Recharge subscription…
+- [Zapier for Home Services](zapier-for-home-services.md): Run the office side of a home service business with Jobber, Housecall Pro and ServiceTitan: answer new leads, chase open estimates, text appointment reminders and get more Google reviews. Works…
+- [Zapier for Real Estate](zapier-for-real-estate.md): Work real estate leads and deals in Follow Up Boss, kvCORE and Lofty: find and update contacts, add notes and tasks, text new leads within minutes, rank who to call first, post new listings and open…
+- [Zapier for Sales](zapier-for-sales.md): Work leads and deals in Follow Up Boss, Pipedrive, Salesforce, HubSpot, Close, Zoho CRM and LeadConnector: text new leads within minutes, log Plaud, Fathom and Fireflies call notes to the CRM, create…
+- [Zapier](zapier.md): Automate workflows across 10,000+ apps. Run one-off actions or build automations with triggers and actions for Facebook Lead Ads, Typeform, LinkedIn, Instagram, YouTube, Google Ads, Telegram…
+- [Zebra BI](zebra-bi.md): The Zebra BI MCP connector bundled with the skills that put it to work: interactive IBCS-style charts and tables of your business data, variance explanations, and data stories you can export as a…
+- [Zeeg](zeeg.md): Work with your Zeeg scheduling, CRM and AI phone agents from Claude: book and move meetings, keep CRM records clean, and review and tune voice agents. Every voice agent call opens by telling the…
+- [Zendesk MCP Bridge](zendesk-mcp-bridge.md): Triage, investigate, update and report on Zendesk tickets.
+- [Zilliz](zilliz.md): Zilliz Cloud management plugin with 14 skills covering cluster lifecycle, collection schema, vector search, index tun...
+- [Zillow](zillow.md): Search homes, rentals, neighborhoods, and affordability
+- [Zip](zip.md): Look up purchase requests, approvals, vendors, purchase orders and invoices in Zip, the AI for Procurement platform, directly from Claude.
+- [ZipRecruiter](ziprecruiter.md): Search ZipRecruiter jobs and apply without leaving Claude. Find remote, part time and full time jobs near you.
+- [Zite](zite.md): Manage and query your Zite data
+- [Zocdoc](zocdoc.md): Find in-network doctors, see ratings from real patients, and book instantly
+- [Zocks Advisor Intelligence](zocks-advisor-intelligence.md): Seven skills for financial advisors, built exclusively on Zocks' structured meeting intelligence: behavioral profiles and relationship temperature, attrition-risk ranking, a held-away asset pipeline…
+- [Zocks](zocks.md): Analyze client conversations, patterns, and insights.
+- [Zoho Analytics](zoho-analytics.md): Turn natural language into data insights. Analyze BI data, visualize trends, and answer complex business questions using Zoho Analytics
+- [Zoho Books](zoho-books.md): Zoho Books MCP for Smart Finance Ops
+- [Zoho CRM](zoho-crm.md): MCP Server for Zoho CRM Workflows
+- [Zoho Desk](zoho-desk.md): Zoho Desk MCP for Customer Support Automation
+- [Zoho Projects](zoho-projects.md): Zoho Projects MCP for Task & Project Automation
+- [Zoho Show](zoho-show.md): Create, edit and manage presentation decks
+- [Zoho Analytics Cloud](zohoanalytics.md): Zoho Analytics MCP Server lets AI assistants query and analyze business data using natural language.
+- [Zoho Billing](zohobilling.md): Zoho Billing MCP Server lets AI assistants access and manage billing and subscription data using natural language.
+- [Zoho Books](zohobooks.md): Accounting tasks made simple with Claude
+- [Zoho CRM](zohocrm.md): Connect Claude to Zoho CRM, the cloud sales and customer platform. Query, create, update, and delete records, customize modules and fields, and manage workflow…
+- [Zoho Desk](zohodesk.md): Zoho Desk MCP Server lets AI assistants access and manage customer support data using natural language.
+- [Zoho Invoice](zohoinvoice.md): Zoho Invoice MCP Server lets AI assistants manage invoices, payments, and billing data using natural language.
+- [Zoho Mail](zohomail.md): Zoho Mail MCP Server lets AI assistants access and manage emails using natural language.
+- [Zoho PageSense](zohopagesense.md): Zoho PageSense MCP Server lets AI assistants analyze and optimize website experiences using natural language.
+- [Zoho Payroll](zohopayroll.md): Zoho Payroll MCP Server lets AI assistants manage payroll operations and employee compensation using natural language.
+- [Zoho People](zohopeople.md): Zoho People MCP Server lets AI assistants access and manage employee and HR data using natural language.
+- [Zoho Projects](zohoprojects.md): Control Zoho Projects data and task operations through MCP tools.
+- [Zoho Sign](zohosign.md): Digital signature workflows for businesses
+- [Zoho Solo](zohosolo.md): Zoho Solo MCP Server lets AI assistants manage day-to-day business operations using natural language.
+- [Zoho Sprints](zohosprints.md): Zoho Sprints MCP Server lets AI assistants manage agile projects, sprints, and work items using natural language.
+- [Zoho WorkDrive](zohoworkdrive.md): Zoho WorkDrive MCP Server lets AI assistants manage files and folders using natural language.
+- [Zomato](zomato.md): Fast & easy online food ordering and delivery service
+- [Zoom Canvas](zoom-canvas.md): Create, organize, and share files effortlessly
+- [Zoom for Claude](zoom-for-claude.md): Search, recap, and act on your Zoom meetings
+- [Zoom Plugin](zoom-plugin.md): Claude plugin for planning, building, and debugging Zoom integrations across REST APIs, SDKs, webhooks, bots, and MCP...
+- [Zoom Whiteboard for Claude](zoom-whiteboard-for-claude.md): Create and manage AI-powered whiteboards in Zoom directly from Claude.
+- [ZoomInfo](zoominfo-connector.md): Find prospects. Research accounts. Enrich buyers with verified B2B data. Act on intent signals.
+- [ZoomInfo](zoominfo.md): Search companies and contacts, enrich leads, find lookalikes, and get AI-ranked contact recommendations. Pre-built skills chain multiple ZoomInfo tools into complete B2B sales workflows.
+- [Zscaler MCP Server](zscaler-mcp-server.md): Zscaler MCP Server — AI-powered management of the Zscaler Zero Trust Exchange across ZIA, ZPA, ZDX, ZCC, ZTW, ZIdentity, EASM, Z-Insights, ZMS, and ZCell via t…
+- [Zscaler MCP Server](zscaler.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [ZSky](zsky.md): Finish the images you already have, in Claude: a YouTube thumbnail or cover with a correctly spelled headline, one image exported as a matched ad set in every placement size with your copy and logo…
+- [Zyte Web Data](zyte-web-data.md): Zyte Web Data for Claude Code

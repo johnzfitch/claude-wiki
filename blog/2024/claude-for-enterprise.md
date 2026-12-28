@@ -13,7 +13,7 @@ Today, we’re announcing the [Claude Enterprise plan](../../product/solutions/e
 
 Teams with more context do better work. The Claude Enterprise plan offers an expanded 500K context window, more usage capacity, and a native GitHub integration so you can work on entire codebases with Claude. It also includes enterprise-grade security features—like SSO, role-based permissions, and admin tooling—that help protect your data and team.
 
-With Claude, your organization’s knowledge is easier to share and reuse, enabling every individual on the team to quickly and consistently produce their best work. At the same time, your data is protected. We do not train Claude on your conversations and content. To get started with the Enterprise plan, [contact our sales team](https://www.anthropic.com/contact-sales).
+With Claude, your organization’s knowledge is easier to share and reuse, enabling every individual on the team to quickly and consistently produce their best work. At the same time, your data is protected. We do not train Claude on your conversations and content. To get started with the Enterprise plan, [contact our sales team](../../product/contact-sales.md).
 
 ## Enterprise-grade control
 
@@ -54,4 +54,4 @@ Early customers like GitLab and Midjourney have used Claude for Work across a va
 
 ### Getting started
 
-To get started with the Claude Enterprise plan and unlock the full potential of AI for your organization, [contact our sales team](https://www.anthropic.com/contact-sales) today.
+To get started with the Claude Enterprise plan and unlock the full potential of AI for your organization, [contact our sales team](../../product/contact-sales.md) today.

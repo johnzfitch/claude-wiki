@@ -1,0 +1,36 @@
+---
+title: "GSC (Search Console) Optimizer - Automations.app"
+source_url: https://claude.com/marketplace/plugins/gsc-search-console-optimizer-automations-app
+description: "Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 technical Google Search Console optimizer skills for property mapping, authorized read queries, pagination, data freshness, filters, GA4 alignment, bulk export and report QA. Connect GSC at…"
+updated: 2026-12-28
+---
+
+# GSC (Search Console) Optimizer - Automations.app
+
+Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 technical Google Search Console optimizer skills for property mapping, authorized read queries, pagination, data freshness, filters, GA4 alignment, bulk export and report QA. Connect GSC at https://automations.app/data-sources/google-search-console/ for more accurate, data-backed Claude insights and reports when
+
+[Add to Claude](https://claude.ai/plugins/id/77e747ef-e831-4cbe-b6c4-63237abd3176%40anthropic-plugin-directory)
+
+- **Developer tier:** Verified
+- **Made by:** Automations.app
+- **Categories:** Marketing, Logs and errors, Websites
+- **Source:** [GitHub](https://github.com/email-marketing-skills-hub/gsc-optimizer)
+- **Listed:** December 2026
+- **More info:** [Developer website](https://automations.app/), [Support](https://automations.app/)
+
+## What’s included
+
+### Skills
+
+- **gsc-api-access-and-revocation**: Review Search Console OAuth scopes, property permissions, grant isolation, revocation and authorized read-operation allowlists. Use when designing or troubleshooting a GSC API or MCP connector, not wh…
+- **gsc-api-bounded-pagination**: Plan a reproducible daily Search Analytics extraction with rowLimit/startRow pagination, request budget, retry and deduplication boundaries. Use for paginated query results or diagnosing incomplete ex…
+- **gsc-api-bulk-export-contract**: Audit an already authorized Search Console bulk-export dataset, its daily partitions, table grain, missing exports and cost-safe query planning. Use for large exports or reconciliation with Search Ana…
+- **gsc-api-completeness-reconciliation**: Reconcile Search Console chart totals, aggregate API requests, dimensional rows and CSV exports without confusing privacy omissions, row caps, aggregation or sampling. Use when counts disagree.
+- **gsc-api-filter-compatibility**: Validate Search Analytics filter operators, dimension grouping, search appearance, branded classification and advanced search scope compatibility. Use to repair invalid API requests without altering t…
+- **gsc-api-freshness-windows**: Design date windows and freshness metadata for Search Console final, recent and hourly API results. Use when comparing reports, detecting incomplete days or scheduling authorized incremental retrieval…
+- **gsc-api-ga4-scope-alignment**: Map Google Search Console properties and GA4 web streams, align dates and landing-page scope, and validate safe aggregated comparisons of search clicks and sessions. Use before linking, joining or rec…
+- **gsc-api-property-mapping**: Build a technical mapping from Search Console API inventory to selected website properties, including Domain and URL-prefix matching, stable IDs and overlap constraints. Use to diagnose connector sele…
+- **gsc-api-quota-error-budget**: Plan or debug Search Console API throttling and error handling using provider load quotas, request limits, precise status classification and bounded retries. Use for resilient connector execution with…
+- **gsc-api-report-evidence-contract**: Create a versioned evidence manifest, synthetic fixtures and QA checklist for a Search Console API or MCP report, including exact scope, units, freshness, completeness and provenance. Use before compa…
+- **gsc-api-search-query-contract**: Design and validate a bounded Search Analytics API request body with dates, dimensions, search type, data state, aggregation and output schema. Use before implementing a read query or reviewing an API…
+- **gsc-api-url-inspection-contract**: Build a bounded read-only URL Inspection API request and evidence schema under an approved property, validating indexed snapshot fields and failure states. Use to design or debug URL Inspection integr…

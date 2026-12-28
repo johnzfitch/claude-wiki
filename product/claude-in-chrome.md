@@ -96,7 +96,7 @@ Access internal tools, legacy portals, admin consoles, and invoice systems. Clau
 
 ### Your whole setup, in the side panel
 
-The [skills](skills.md), [plugins](https://claude.com/plugins), and [plugins](https://claude.com/marketplace/plugins) you've already built are available in your side panel session, with nothing to set up in the browser.
+The [skills](skills.md), [plugins](../marketplace/plugins.md), and [plugins](../marketplace/plugins.md) you've already built are available in your side panel session, with nothing to set up in the browser.
 
 ### Your session follows you
 

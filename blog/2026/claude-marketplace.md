@@ -9,7 +9,7 @@ published: 2026-09-23
 
 Find the tools and services to do more with Claude, or list what you've built to grow alongside Claude customers.
 
-Starting today, the [Claude Marketplace](https://claude.com/platform/marketplace) brings plugins and connectors, agents and products, and service partners into one place. For customers, it provides a single destination to find the right tools and services. For builders and partners, it offers an easier way to reach teams using Claude.
+Starting today, the [Claude Marketplace](../../marketplace/agents-products.md) brings plugins and connectors, agents and products, and service partners into one place. For customers, it provides a single destination to find the right tools and services. For builders and partners, it offers an easier way to reach teams using Claude.
 
 ## For customers: discover tools and services to help you do more with Claude
 
@@ -61,4 +61,4 @@ Using Claude Marketplace, CodeRabbit put part of its Anthropic commitment toward
 
 ## Getting started
 
-[Claude Marketplace](https://claude.com/platform/marketplace) is live today. Explore the tools, agents, and services that can help your teams do more with Claude. For partners, see the [ways to join the marketplace](http://claude.com/marketplace#join) and grow alongside Claude customers.
+[Claude Marketplace](../../marketplace/agents-products.md) is live today. Explore the tools, agents, and services that can help your teams do more with Claude. For partners, see the [ways to join the marketplace](../../marketplace/overview.md#bring-it-to-the-claude-marketplace) and grow alongside Claude customers.

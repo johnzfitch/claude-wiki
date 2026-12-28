@@ -146,7 +146,7 @@ Yes. A single skill can coordinate multiple MCP servers at once. A technical com
 
 ### Can I build multiple skills for one MCP server?
 
-Yes. A skill can enhance the value you get from a single MCP connection. Notion demonstrates this pattern with separate skills for meeting prep, research, knowledge capture, and spec-to-implementation—check them out [here](https://claude.com/connectors/notion).
+Yes. A skill can enhance the value you get from a single MCP connection. Notion demonstrates this pattern with separate skills for meeting prep, research, knowledge capture, and spec-to-implementation—check them out [here](../../marketplace/plugins/n/notion-connector.md).
 
 ## Getting started
 

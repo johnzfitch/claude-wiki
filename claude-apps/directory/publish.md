@@ -17,7 +17,7 @@ If you're ready to submit, open the [developer portal](https://claude.ai/directo
 > * If you're still deciding what goes in your plugin, see [Decide what to include in your plugin](../connectors/building/what-to-build.md)
 > * If you want to build a small example plugin and submit it, see [Build your first plugin](../plugins/quickstart.md)
 > * If you want to share a plugin without a public listing, use [your own marketplace](../../claude-code/plugins/publish.md) for Claude Code or [roll it out to your whole organization](../plugins/org-rollout.md)
-> * If you came here from [Claude Marketplace](https://claude.com/marketplace), the website where you browse plugins, connectors, partner products, and service partners, you're in the right place: there's no separate Claude Marketplace submission, and you submit to the directory instead
+> * If you came here from [Claude Marketplace](../../marketplace/overview.md), the website where you browse plugins, connectors, partner products, and service partners, you're in the right place: there's no separate Claude Marketplace submission, and you submit to the directory instead
 
 ## Before you submit to the directory
 

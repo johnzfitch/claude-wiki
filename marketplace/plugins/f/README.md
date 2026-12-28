@@ -1,0 +1,91 @@
+# Claude Marketplace: plugins/f
+
+- [Facebook Ads by Markifact](facebook-ads-by-markifact.md): Create, manage and report on Facebook Ads in Claude. Markifact's Facebook Ads MCP builds Facebook and Instagram campaigns, ad sets and ads, manages budgets, bids, audiences and creatives, and pulls…
+- [Facebook Ads Optimizer - Automations.app](facebook-ads-optimizer-automations-app.md): Audit Facebook and Instagram ads, check Meta Pixel and Conversions API, draft creative, and plan read-only Meta Ads improvements. Includes 10 instruction-only skills.
+- [Facebook Posts Skills - Automations.app](facebook-posts-skills-automations-app.md): 12 organic Facebook Page post Agent Skills for editorial briefs, captions, calendars, link previews, accessible visuals, approval packets, post inventory, insights, format reviews, comment drafts…
+- [FactSet AI-Ready Data](factset.md): Access institutional-quality financial data and analytics
+- [Fakechat](fakechat.md): Localhost iMessage-style web chat for Claude Code — test surface with file upload and edits. No tokens, no access control.
+- [Fantastical](fantastical.md): Read events and tasks, create new items, make basic edits, and delete items from Fantastical for Mac.
+- [Faraday](faraday.md): Get the context you need to engage your customers effectively
+- [Fastly Agent Toolkit](fastly-agent-toolkit.md): Fastly development tools and platform skills
+- [Fastmail](fastmail.md): An MCP server for Fastmail customers and accounts
+- [Fathom – Your Meeting Intelligence Layer](fathom.md): Your meeting notes, transcripts, and context – now part of every Claude conversation
+- [Fax.Plus](fax-plus.md): Send and receive faxes securely from Claude
+- [FeatPaper](featpaper.md): Make documents and reports as desktop and mobile PDFs and register them on FeatPaper. Creating documents and downloading files works without login; registering uploads requires login.
+- [Feature Dev](feature-dev.md): Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review
+- [Featurebase](featurebase.md): Connect Claude to Featurebase for customer support, feedback, CRM, tickets, and help center workflows.
+- [Fellow.ai](fellow-ai.md): Chat with your meetings to uncover actionable insights
+- [Felt Maps](felt-maps.md): Map and analyze your geospatial data
+- [Fever Event Discovery](fever-event-discovery.md): Discover live entertainment events worldwide
+- [Fibery](fibery-connector.md): Build your modular workspace with Claude: describe any process, from roadmaps and CRM to hiring and OKRs, and get it set up in Fibery, a work platform for orgs…
+- [Fibery](fibery.md): Describe how your company, team, shop or club works and get it running in Fibery, from sales and OKRs to repair orders, production queues and volunteer programs. Also audits your workspace.
+- [Fibtec DocuGen](fibtec-docugen.md): Check your DocuGen credit and the status and delivery facts of your documentation sessions from Claude Code. Read-only: it cannot upload, start, spend or download. DocuGen is in pilot: access is by…
+- [FiftyOne](fiftyone.md): Build high-quality datasets and computer vision models. Visualize datasets, analyze models, find duplicates, run infe...
+- [Figma](figma-connector.md): Generate diagrams and better code from Figma context
+- [Figma](figma.md): Figma integration: access design files, extract components, read tokens, translate to code. Bridge design-development gap.
+- [Files.com](files-com.md): The Secure File Orchestration Platform
+- [Filesystem](filesystem.md): Let Claude access your filesystem to read and write files.
+- [Filevine](filevine-api.md): Connect Claude to Filevine through the Filevine API to securely access and work with Filevine data and functionality.
+- [Finaloop](finaloop.md): Finaloop is an accounting and inventory service for consumer brands that sell through ecommerce, retail and wholesale. Your books run in real time and are closed every month. Your inventory is…
+- [Finance Toolkit](finance-toolkit.md): Give AI assistants access to 200+ financial metrics calculated transparently from raw financial statements, not pulled from third-party endpoints.
+- [Finance](finance.md): Streamline finance and accounting workflows, from journal entries and reconciliation to financial statements and variance analysis. Speed up audit prep, month-end close, and keeping your books clean.
+- [Financial Advisors](financial-advisors.md): Prep for client meetings, handle follow-up, and pull briefs together from the tools you already use.
+- [Financial Analysis](financial-analysis.md): Core financial modeling and analysis tools: DCF, comps, LBO, 3-statement models, competitive analysis, and deck QC
+- [Financial Datasets](financial-datasets.md): Access stock market data
+- [Find Your Great](find-your-great.md): Understand your work impact — ask about what you actually did, decided, and changed.
+- [Fingerprint](fingerprint-connector.md): Fraud prevention through device intelligence. Query identification events and manage your Fingerprint workspace to detect bots, account takeovers, and suspicio…
+- [Fingerprint](fingerprint.md): Fingerprint Device Intelligence
+- [FINNY](finny.md): Your FINNY campaigns, website visitor tracking, and prospect uploads in Claude.
+- [Firebase](firebase.md): Google Firebase MCP integration. Manage Firestore databases, authentication, cloud functions, hosting, and storage. Build and manage your Firebase backend directly from your development workflow.
+- [Firecrawl](firecrawl-connector.md): Search and extract web data
+- [Firecrawl](firecrawl.md): Scrape, search, crawl, and map the web with a single command.
+- [Fireflies](fireflies.md): Search, summarize and act on your Fireflies meetings, and send Fred, the Fireflies AI assistant, to work across every call.
+- [Firefox Control](firefox-control.md): Control Mozilla Firefox: tabs, history and web content (privacy aware)
+- [Firestore Native](firestore-native.md): Connect and interact with Firestore databases, collections, and documents.
+- [Firetiger](firetiger.md): Claude Code plugin for Firetiger observability workflows and MCP-powered investigations.
+- [Fiscal.ai](fiscal-ai-connector.md): Clean Public Equity Fundamental Data
+- [Fiscal.ai](fiscal-ai.md): Source-linked public-company financial data and research through the production Fiscal.ai MCP.
+- [Fitch Solutions](fitch-solutions.md): Fitch credit intelligence, inside your AI workflow
+- [Fiverr](fiverr-mcp.md): Find and hire freelancers
+- [Flai Google](flai-google.md): Analyze Google Analytics 4 (GA4) and Google Ads with read-only MCP. Compare campaign spend, traffic, landing pages and conversions.
+- [Flexpa](flexpa.md): All your health records, from your doctor's office to your health insurance, in one place
+- [Flexport](flexport.md): Make global trade so easy that there will be more of it.
+- [Flint](flint.md): Build and manage websites with Flint's AI website builder through natural conversation.
+- [Flipsnack](flipsnack.md): Find, create, update, share, embed, and get analytics for the flipbooks in your Flipsnack account.
+- [FlitIQ — FMCSA Carrier Intelligence](flitiq-fmcsa-carrier-intelligence.md): Look up U.S. motor carriers, check CSA safety scores, verify insurance, and save carriers to your FlitIQ pipeline — all inside Claude. Requires a FlitIQ Pro or…
+- [Floot](floot-mcp-updated.md): Build and host websites and mobile apps using your own Claude subscription.
+- [Flourish Financial](flourish-financial.md): Securely access and analyze Flourish client data from Claude
+- [Flourish](flourish-studio.md): Turn data into interactive charts you can edit
+- [Flume](flume.md): Find and price ceramic and porcelain floor and wall tile and vinyl flooring for projects in the US: products that look like a photo, the tiles in a room photo, alternatives to a pasted product link…
+- [FlyBest Hotels — AI Travel Booking](flybest-hotels-ai-travel-booking.md): Search and book hotels for your trip. Compare live public and travel advisor rates at luxury hotels, with totals, cancellation terms and Advisor Exclusive Benefits such as breakfast for two or a…
+- [FMP](fmp.md): Comprehensive financial market data
+- [Folder](folder.md): Keep files from your chats in Folder, then find, read and edit them in any later chat. They show in Finder, the Files app and at folder.dev, and Folder never reads your computer. Claude can also put…
+- [Followrabbit](followrabbit.md): GCP cost optimization: review changes for impact and auto-apply savings using followrabbit CLI.
+- [Form Creator](form-creator.md): Create Jotform forms and graded quizzes from a description or a file. Find an existing form, preview it, edit fields or notifications, and get a share link or embed code. Review responses, compare…
+- [Form Design & Copy - Automations.app](form-design-copy-automations-app.md): Design website forms and write conversion-focused form copy with 12 skills. Use your website URL and optional brand kit to draft lead capture, email signup, contact, quote request, demo, booking, and…
+- [Form.io](form-io.md): Form.io MCP server + skill library. Bundles the Form.io MCP server and a skill library covering every endpoint in the Form.io API, plus form JSON schema guidance for generating and editing Form.io…
+- [Fourthwall](fourthwall.md): Make custom merch & streetwear
+- [Fragua Data Spain](fragua-data-spain.md): Spanish real estate insights from Fragua by Atlas Real Estate Analytics.
+- [Fragua Data USA](fragua-data-usa.md): U.S. real estate market data from Fragua by Atlas Real Estate Analytics.
+- [Framer](framer.md): Design, update, and publish websites with Framer
+- [Franklin Templeton Funds and Insights](franklin-templeton-funds-and-insights.md): Explore public Franklin Templeton fund information, document links and published investment insights.
+- [freee](freee-connector.md): freeeの各種プロダクトへのデータ下書作成、自動登録、登録済みデータの分析 / Draft, register, and analyze data across freee products
+- [freee](freee.md): Official freee plugin to work with freee Accounting, HR, Invoice and other freee products through the freee Remote MCP server, with API references and task recipes. freee API を MCP…
+- [FreshBooks](freshbooks.md): Ask Claude how your business is really doing — straight from your FreshBooks financials
+- [Freshservice](freshservice.md): Manage tickets, assets, changes, and IT requests
+- [Frontend Design](frontend-design.md): Frontend design skill for UI/UX implementation
+- [Frontify](frontify.md): Access your brand guidelines, assets and creative templates
+- [Fulfil](fulfil.md): Ask questions and get work done in Fulfil, the ERP for growing e-commerce brands: orders, inventory, fulfillment, EDI and accounting.
+- [FullEnrich](fullenrich-mcp.md): Find B2B prospects and companies, enrich work emails and phone numbers, and export results.
+- [FullEnrich](fullenrich.md): FullEnrich MCP search, enrichment, and CSV/JSON export for AI agents. Find prospects, enrich verified emails and phone numbers via waterfall enrichment (25+ data providers), and export results…
+- [Fullstory](fullstory-connector.md): Product analytics with receipts. Build segments, compute metrics, and analyze conversions from your Fullstory behavioral data. Then pull the real sessions to b…
+- [Fullstory](fullstory.md): Connect Claude to Fullstory to query behavioral analytics, session replays, and customer experience insights.
+- [Function Health](function.md): Lab test insights, health answers, nutrition plans
+- [Functionize MCP](functionize-mcp.md): Connects Claude to the hosted Functionize MCP server and bundles skills for driving it well: test authoring, session management, and agent-orchestration workflows.
+- [Fund Admin](fund-admin.md): Fund administration and finance ops skills: GL reconciliation, break tracing, accruals, roll-forwards, variance commentary, NAV tie-out
+- [Fundraise Up for Donors](fundraise-up-for-donors.md): Give to a nonprofit without leaving the conversation
+- [Fundraise Up for Organizations](fundraise-up-for-organizations.md): Turn your fundraising data into actionable insights, right in your AI chat
+- [Funnel](funnel.md): Cross-channel marketing analytics across 600+ connectors
+- [FXMacroData](fxmacrodata.md): Official economic data, release calendars and actual release times, with source-linked charts, release replays and FX backtests.
+- [Fysigo](fysigo.md): 18+ only. Run your Fysigo coaching practice from Claude: training programs, clients and assignments, member-entered peptide and supplement logs and schedules, sleep and recovery, workout logs…
+- [Fyxer](fyxer.md): Search your inbox, and draft replies in your voice

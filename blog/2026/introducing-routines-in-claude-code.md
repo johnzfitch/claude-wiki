@@ -11,7 +11,7 @@ Define repeatable routines that work your backlog, review your PRs, and respond 
 
 Today, we're introducing routines in Claude Code in research preview. A routine is a Claude Code automation you configure once — including a prompt, repo, and connectors — and then run on a schedule, from an API call, or in response to an event. Routines run on [Claude Code’s web infrastructure](../../claude-code/claude-code-on-the-web.md), so nothing depends on your laptop being open.
 
-Developers already use Claude Code to automate the software development cycle, but until now, they've managed cron jobs, infrastructure, and additional tooling like MCP servers themselves. Routines ship with access to your repos and your [connectors](https://claude.com/connectors), so you can package up automations and set them to run on a schedule or trigger.
+Developers already use Claude Code to automate the software development cycle, but until now, they've managed cron jobs, infrastructure, and additional tooling like MCP servers themselves. Routines ship with access to your repos and your [connectors](../../marketplace/plugins.md), so you can package up automations and set them to run on a schedule or trigger.
 
 ## How it works
 

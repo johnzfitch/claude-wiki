@@ -13,7 +13,7 @@ Building a product powered by Claude? Register your interest to join the partner
 
 Looking to buy through Marketplace instead? [Request to buy](marketplace-contact-sales.md)
 
-To link your own Claude billing to a platform, go to that platform directly. [See partners that support linked billing](https://claude.com/marketplace/agents-products?howYouPay=linkedBilling).
+To link your own Claude billing to a platform, go to that platform directly. [See partners that support linked billing](../marketplace/agents-products.md).
 
 To offer linked billing (beta), see our [Docs page](../api-guides/manage-claude/oauth-apps/linked-billing.md) and get started in Console at [platform.claude.com/settings/oauth-apps](https://platform.claude.com/settings/oauth-apps).
 

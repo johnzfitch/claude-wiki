@@ -71,7 +71,7 @@ Enterprises can drive internal adoption of AI tools and applications more effect
 
 MCP provides end-users with seamless connectivity between their favorite AI assistants and work tools. It makes it easier to automate tasks and avoid copying and pasting across tabs. In short, MCP gives AI greater access and connectivity to your world.
 
-In [Claude](https://claude.ai), you can instantly connect to MCP Servers, known as [**Connectors**](https://claude.com/partners/mcp). This provides you with a straightforward way to connect Claude to your favorite work apps.
+In [Claude](https://claude.ai), you can instantly connect to MCP Servers, known as [**Connectors**](../../marketplace/plugins.md). This provides you with a straightforward way to connect Claude to your favorite work apps.
 
 ## Connectors (MCP) in action
 
@@ -115,7 +115,7 @@ Two paths exist based on your needs.
 
 ### Connectors in Claude
 
-[Connectors](https://claude.com/partners/mcp) are pre-built, giving Claude instant access to tools, databases, and applications, and providing you with a new set of capabilities. Open [Claude](https://claude.ai/directory), browse available connectors, and click to add them.
+[Connectors](../../marketplace/plugins.md) are pre-built, giving Claude instant access to tools, databases, and applications, and providing you with a new set of capabilities. Open [Claude](https://claude.ai/directory), browse available connectors, and click to add them.
 
 ### Build custom MCP connections
 
@@ -135,7 +135,7 @@ No. MCP is an open-source protocol. While Claude pioneered adoption of MCP, othe
 
 ### Do I need programming skills to use MCP?
 
-Not for using [connectors](https://claude.com/partners/mcp). Browse, install, authenticate. That's it. Building custom MCP servers requires TypeScript or Python knowledge, but the growing [connector library](https://claude.com/partners/mcp) covers most mainstream tools.
+Not for using [connectors](../../marketplace/plugins.md). Browse, install, authenticate. That's it. Building custom MCP servers requires TypeScript or Python knowledge, but the growing [connector library](../../marketplace/plugins.md) covers most mainstream tools.
 
 ### How does security work for MCP?
 

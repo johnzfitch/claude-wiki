@@ -113,7 +113,7 @@ Qualifying legal aid clinics, public defenders, and nonprofit legal services org
 
 ## Trusted across the legal industry
 
-Firms and in-house teams have moved from testing Claude to running their practice on it — and the legal tools they rely on are increasingly built on Claude too. At our [Briefing: Enterprise Agents](https://www.anthropic.com/events/the-briefing-enterprise-agents-virtual-event) in February, Thomson Reuters showcased CoCounsel rebuilt on the Claude Agent SDK; with today's release, that integration runs both ways. Harvey, Solve Intelligence, and others below are doing the same.
+Firms and in-house teams have moved from testing Claude to running their practice on it — and the legal tools they rely on are increasingly built on Claude too. At our [Briefing: Enterprise Agents](../../events/briefing-enterprise-agents-virtual-event.md) in February, Thomson Reuters showcased CoCounsel rebuilt on the Claude Agent SDK; with today's release, that integration runs both ways. Harvey, Solve Intelligence, and others below are doing the same.
 
 These updates build on Claude Opus 4.7, our most capable publicly available model for legal reasoning and long-document work.
 

@@ -1,0 +1,46 @@
+---
+title: "Together AI Skills"
+source_url: https://claude.com/marketplace/plugins/togetherai-skills
+description: "Agent Skills for Together AI platform — inference, training, embeddings, audio, video, images, function calling, and infrastructure"
+updated: 2026-12-28
+---
+
+# Together AI Skills
+
+Agent Skills for Together AI platform — inference, training, embeddings, audio, video, images, function calling, and infrastructure
+
+[Add to Claude](https://claude.ai/plugins/id/600e26d7-7f57-42ea-a9e9-b8f25525d000%40anthropic-plugin-directory)
+
+Claude Code:
+
+```
+claude plugin install togetherai-skills@claude-plugins-official
+```
+
+- **Developer tier:** Verified
+- **Install in:** Claude Code
+- **Categories:** Engineering, Software and SaaS, AI models and agents, Code, Designs and media, Servers and cloud
+- **Source:** [GitHub](https://github.com/togethercomputer/skills)
+- **Listed:** April 2026
+- **More info:** [Developer website](https://github.com/togethercomputer/skills)
+
+Agent Skills for Together AI platform — inference, training, embeddings, audio, video, images, function calling, and infrastructure. Covers serverless chat completions, image/video generation, fine-tuning, batch inference, evaluations, sandboxes, dedicated endpoints, and GPU clusters.
+
+## What’s included
+
+### Skills
+
+- **together-audio**: Text-to-speech and speech-to-text via Together AI, including REST, streaming, and realtime WebSocket TTS, plus transcription, translation, diarization, timestamps, and live STT. Reach for it whenever…
+- **together-batch-inference**: High-volume, asynchronous offline inference at up to 50% lower cost via Together AI's Batch API. Prepare JSONL inputs, upload files, create jobs, poll status, and download outputs. Reach for it whenev…
+- **together-chat-completions**: Real-time and streaming text generation via Together AI's OpenAI-compatible chat/completions API, including multi-turn conversations, tool and function calling, structured JSON outputs, and reasoning…
+- **together-dedicated-containers**: Custom Dockerized inference workers on Together AI's managed GPU infrastructure. Build with Sprocket SDK, configure with Jig CLI, submit async queue jobs, and poll results. Reach for it whenever the u…
+- **together-dedicated-model-inference**: Deploy and operate models on dedicated GPUs with Together AI's Dedicated Model Inference (DMI, the v2 dedicated endpoints API): beta endpoints, deployments, deployment profiles and hardware configs, a…
+- **together-embeddings**: Dense vector embeddings, semantic search, RAG pipelines, and reranking via Together AI. Generate embeddings with open-source models and rerank results behind dedicated endpoints. Reach for it whenever…
+- **together-evaluations**: LLM-as-a-judge evaluation framework on Together AI. Classify, score, and compare model outputs, select judge models, use external-provider judges or targets, poll results and download reports. Reach f…
+- **together-fine-tuning**: LoRA, full fine-tuning, DPO preference tuning, VLM training, function-calling tuning, reasoning tuning, and BYOM uploads on Together AI. Reach for it whenever the user wants to adapt a model on custom…
+- **together-gpu-clusters**: On-demand and reserved GPU clusters (H100, H200, B200) on Together AI with Kubernetes or Slurm orchestration, shared storage, credential management, and cluster scaling for ML and HPC jobs. Reach for…
+- **together-images**: Text-to-image generation and image editing via Together AI, including FLUX and Kontext models, LoRA-based styling, reference-image guidance, and local image downloads. Reach for it whenever the user w…
+- **together-kueue**: Install and use the Kueue job-queueing controller on a Together AI Kubernetes GPU cluster to gate jobs on quota. Covers installing Kueue, defining ResourceFlavor, ClusterQueue, and LocalQueue quota, s…
+- **together-sandboxes**: Remote Python execution in managed sandboxes on Together AI with stateful sessions, file uploads, data analysis, chart generation, and notebook-like runs via the Sandboxes API. Reach for it whenever t…
+- **together-video**: Text-to-video and image-to-video generation via Together AI, including keyframe control, model and dimension selection, asynchronous job polling, and video downloads. Reach for it whenever the user wa…
+- **together-volcano**: Install and use the Volcano batch scheduler on a Together AI Kubernetes GPU cluster for gang scheduling. Covers installing Volcano, creating queues, submitting all-or-nothing gang-scheduled jobs (vcjo…

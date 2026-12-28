@@ -103,7 +103,7 @@ Chat is everyone's Level 0. Claude Cowork is where Levels 1 through 4 happen for
 
 The rest of this guide is organized around exactly that: Section 3 covers getting teams from Level 0 to Level 1, Section 4 covers moving the organization from Level 1 to Level 4, and Section 5 shows what Level 4 looks like in practice across four Anthropic teams.
 
-Learn how to tackle the adoption ladder by watching [Claude Cowork in an Hour,](https://www.anthropic.com/webinars/claude-cowork-in-an-hour-where-do-i-start) our on-demand webinar.
+Learn how to tackle the adoption ladder by watching [Claude Cowork in an Hour,](../../events/webinars/claude-cowork-hour-start.md) our on-demand webinar.
 
 Thomson Reuters: Moving judgment up the stack
 
@@ -316,8 +316,8 @@ The teams in this guide didn't transform how they work in a single step. They ea
 
 ### Watch
 
-- [The future of AI at work: Introducing Claude Cowork](https://www.anthropic.com/webinars/future-of-ai-at-work-introducing-cowork) (webinar)
-- [Claude Cowork in an hour](https://www.anthropic.com/webinars/claude-cowork-in-an-hour-where-do-i-start) (webinar)
+- [The future of AI at work: Introducing Claude Cowork](../../events/webinars/future-of-ai-at-work-introducing-cowork.md) (webinar)
+- [Claude Cowork in an hour](../../events/webinars/claude-cowork-hour-start.md) (webinar)
 
 ### Get started
 

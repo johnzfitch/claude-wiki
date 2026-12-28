@@ -20,7 +20,7 @@ One year ago, we [introduced](../2024/model-context-protocol.md) MCP as a univer
 
 *[Image: Significant Milestone in MCP's first year]*
 
-We’re continuing to invest in MCP’s growth. Claude now has a directory with over 75 [connectors](https://claude.com/connectors) (powered by MCP), and we recently launched [Tool Search and Programmatic Tool Calling](../../engineering/advanced-tool-use.md) capabilities in our API to help optimize production-scale MCP deployments, handling thousands of tools efficiently and reducing latency in complex agent workflows.  
+We’re continuing to invest in MCP’s growth. Claude now has a directory with over 75 [connectors](../../marketplace/plugins.md) (powered by MCP), and we recently launched [Tool Search and Programmatic Tool Calling](../../engineering/advanced-tool-use.md) capabilities in our API to help optimize production-scale MCP deployments, handling thousands of tools efficiently and reducing latency in complex agent workflows.  
 MCP now has an official, community-driven [Registry](https://github.com/modelcontextprotocol/registry) for discovering available MCP servers, and the [November 25th](https://blog.modelcontextprotocol.io/posts/2025-11-25-first-mcp-anniversary/) spec release introduced many new features, including asynchronous operations, statelessness, server identity, and official extensions. There are also official SDKs (Software Development Kits) for MCP in all major programming languages with 97M+ monthly SDK downloads across Python and TypeScript.  
 Since its inception, we’ve been committed to ensuring MCP remains open-source, community-driven and vendor-neutral. Today, we further that commitment by donating MCP to the Linux Foundation.
 

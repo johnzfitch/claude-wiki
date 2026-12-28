@@ -20,4 +20,4 @@ Australia and New Zealand rank 4th and 8th globally in Claude.ai usage, relative
 
 We're also exploring opportunities to expand our compute capacity in Australia—a natural fit given our longstanding belief that democracies should lead in AI development, and one that aligns with the Australian government's own ambitions to become a trusted destination for sustainable AI infrastructure. We're exploring adding local capacity through our third-party partners in Australia, using infrastructure already in place. This is among the most consistent requests we hear from Australian enterprises and government agencies, particularly those with data residency requirements. Beyond that, we're in early conversations about longer-term infrastructure in the region, and we'll share more as those plans take shape.
 
-For information about career opportunities at our new Sydney office, visit [anthropic.com/careers](http://anthropic.com/careers).
+For information about career opportunities at our new Sydney office, visit [anthropic.com/careers](../../company/careers.md).

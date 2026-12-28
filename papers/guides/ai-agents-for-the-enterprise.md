@@ -283,7 +283,7 @@ Teams moving to centralize AI within their operations now (vs treating agentic A
 
 Your organization doesn’t need a perfect plan. It only needs a specific starting point, quantifiable success criteria, and the willingness to learn from what happens next.
 
-[Contact Anthropic's sales team to](https://anthropic.com/contact-sales) scope a pilot tailored to your use cases and define success criteria before you begin. Or [explore Claude Enterprise](../../product/solutions/enterprise.md) for details on security, governance, admin controls, and deployment options that match your organization's requirements.
+[Contact Anthropic's sales team to](../../product/contact-sales.md) scope a pilot tailored to your use cases and define success criteria before you begin. Or [explore Claude Enterprise](../../product/solutions/enterprise.md) for details on security, governance, admin controls, and deployment options that match your organization's requirements.
 
 ## Resources
 

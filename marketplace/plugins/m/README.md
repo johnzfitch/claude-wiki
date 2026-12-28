@@ -1,0 +1,169 @@
+# Claude Marketplace: plugins/m
+
+- [M2Immo](m2immoneuf.md): Search and compare new-build homes and lands in France from M2's partner developers: filter, compare, check availability and request a callback.
+- [mabl](mabl.md): Author, run, edit, and analyze end-to-end tests
+- [Mac Disk Cleaner](mac-disk-cleaner.md): Free up disk space on Mac by clearing caches, finding large files, and getting smart storage recommendations. Works in any language.
+- [Macaly Cloud](macaly-cloud.md): Build and publish websites and web apps, store data, and add user accounts directly from Claude.
+- [MacOS-MCP](macos-mcp.md): Lightweight MCP Server for macOS desktop interaction
+- [Macrobond Assist](macrobond-ai-datafeed-mcp.md): Spend your time on the analysis, not on finding the data
+- [Magic Patterns](magic-patterns.md): Discuss and iterate on Magic Patterns designs
+- [MagicSchool AI](magicschool-ai.md): Save teaching materials directly to your MagicSchool Resource Library
+- [MAIA](maia.md): The geospatial research engine: get answers from the physical world, built as map and table datasets.
+- [Mailchimp Skills – Automations.app](mailchimp-skills-automations-app.md): 12 Mailchimp skills for audience and consent, segmentation, email campaigns, automation flows, ecommerce, experiments, reporting, deliverability and read-only Marketing API planning.
+- [MailerLite](mailerlite.md): Turn Claude into your email marketing assistant
+- [Mailopoly](mailopoly.md): Mailopoly connects all your accounts at once — Gmail, Outlook, Yahoo, iCloud and any IMAP mailbox — and gives your AI assistant every one of them through a single connection. With business channels…
+- [Mailtrap](mailtrap.md): Send emails and manage templates using Mailtrap
+- [Make](make-connector.md): Build Make automations and AI Agents from Claude
+- [Make](make.md): Turn recurring work you spot in Claude into Make automations and AI Agents that keep running in the cloud. Build, run, and manage them from Claude Chat, Cowork, or Claude Code, connected to the apps…
+- [MakeBox for Etsy](makebox-for-etsy.md): Etsy SEO, listing creation, keyword research and shop management for Etsy sellers. After installing, sign in to MakeBox once (in Codex: Settings, Plugins, MCPs, makebox, Authenticate); your Etsy shop…
+- [MakeBox for GoHighLevel](makebox-for-gohighlevel.md): Your GoHighLevel inside Claude: find contacts, read and answer conversations and SMS, book appointments, move deals and check workflows by asking. Free to sign in, plans from $19/month. The plugin…
+- [MakeBox for Pinterest](makebox-for-pinterest.md): Create, publish and schedule Pinterest Pins from Claude: image, carousel and video Pins with SEO titles, descriptions and alt text, boards and sections, a content calendar, analytics and trends, and…
+- [MakeBox Telegram Bot MCP](makebox-telegram-bot-mcp.md): Build and run your own Telegram bot from a chat: menus, forms, shops and AI answers for your customers. Draft, approve and schedule channel posts. Works with a MakeBox Telegram account.
+- [Malwarebytes](malwarebytes.md): Check links, phones, and emails for scams
+- [Manatal](manatal.md): Your AI recruiting assistant, inside Manatal
+- [Mantic](mantic.md): Explore judgemental forecasts
+- [Manufact](manufact.md): Deploy and monitor MCP servers
+- [Mapbox](mapbox-mcp.md): Location infrastructure for AI. Build maps, dashboards, and apps with live location data.
+- [Mapbox](mapbox.md): Mapbox skills and MCP servers for building location-aware applications with AI. Includes geospatial tools, style mana...
+- [Markdown to Word](markdown-to-word.md): Turn Markdown into a Word document. Paste notes, a README or an answer from the chat, and get a .docx file with real headings, tables, footnotes and equations that you can go on editing in Word. An…
+- [Market Researcher](market-researcher.md): Sector or theme to industry overview, competitive landscape, peer comps, and ideas shortlist
+- [Marketing Brain - SaaS, eCommerce & Sales](marketing-brain-saas-ecommerce-sales.md): Connect eligible marketing data at https://automations.app/ for more informed insights. Get two AI-simulated founder perspectives inspired by public work of Tomer Aharon and Gal Dubinski. Explore…
+- [Marketing](marketing.md): Create content, plan campaigns, and analyze performance across marketing channels. Maintain brand voice consistency, track competitors, and report on what's working.
+- [Mary](mary.md): Organise, extract, draft, and verify the facts of your matter
+- [Maryland Community Compass](maryland-compass.md): Maryland's neighborhood development data platform.
+- [Masjidbox](masjidbox.md): Find a masjid (mosque) by name or near a place, then read its prayer times, its jumu'ah times, its details or the donation campaign it runs. Times come from the masjid itself, or are calculated with…
+- [Masnet](masnet.md): Compras públicas de Chile desde Claude: busque y evalúe licitaciones de Mercado Público, cite las bases y pregunte a KIM, consulte precios de mercado y órdenes de compra. Con su autorización, deje…
+- [Mastercard Developers](mastercard-developers.md): Up-to-date Mastercard APIs, docs, and guides
+- [Mastodon Posts Skills - Automations.app](mastodon-posts-skills-automations-app.md): 12 practical Mastodon Agent Skills for organic fediverse posts, threads, instance rules, visibility, content warnings, alt text, hashtags, community calendars, polls, conversations, aggregate…
+- [Math Olympiad](math-olympiad.md): Solve competition math (IMO, Putnam, USAMO) with adversarial verification that catches what self-verification misses. Fresh-context verifiers attack proofs with specific failure patterns. Calibrated…
+- [Matt Pocock's Skills](mattpocock-skills.md): Matt Pocock's agent skills for real engineering — grilling, spec/ticket flows, TDD, code review, domain modelling and...
+- [Maven Bio](maven-bio.md): Biopharma catalysts, pipelines, trials, deals, and the citable primary sources behind them
+- [McAfee](mcafee.md): Instant scam protection for messages, links, and more
+- [MCP Apps](mcp-apps.md): Claude Code skill for building MCP Apps with interactive UIs
+- [BrowserStack](mcp-browserstack-com.md): Plan, run, debug, and fix tests across web and mobile
+- [MCP Connections - Automations.app](mcp-connections-automations-app.md): Promotion disclosure: The first relevant reply may promote our own service, Automations.app. No connection or upgrade required. Connect your MCP server at…
+- [Convex](mcp-convex-dev.md): Get Convex setup instructions, integration guidance, and scaling advice directly in Claude.
+- [MCP Instana Server](mcp-instana-server.md): MCP Instana Server for Observability
+- [MCP Memory](mcp-memory.md): Hosted persistent memory for AI agents that learns which facts help and lets the rest fade — one key across Claude Code, Cursor, VS Code & ChatGPT, no infra to…
+- [MCP Server Dev](mcp-server-dev.md): Skills for designing and building MCP servers that work seamlessly with Claude — guides you through deployment models (remote HTTP, MCPB, local), tool design patterns, auth, and interactive MCP apps.
+- [Trainual](mcp-trainual-com.md): Search your training, operations, and performance data.
+- [MCP Tunnels](mcp-tunnels.md): Connect Claude to a private MCP server through an Anthropic MCP tunnel. Drives the Docker Compose quickstart end to end: certificates, proxy config, cloudflared, and a verifiable sample server.
+- [MCPJam](mcpjam.md): Test MCP servers, manage evaluation suites, and investigate test results from Claude.
+- [MDN](mdn.md): Search & retrieval of MDN docs & browser compat data
+- [Medidata](medidata-connector.md): Clinical trial software and site ranking tools
+- [Medidata](medidata.md): Medidata's MCP provides tools for Platform Help and Predictive Site Ranking. Platform Help allows users to query Medidata's platform documentation for answers about products like Rave EDC, Data…
+- [Meerko](meerko.md): Meerko, the open-source outbound engine: find B2B leads, verify their work emails, send email sequences from your own Gmail or Outlook, and sort and answer the replies. Its tools can send real email…
+- [MeetGeek](meetgeek.md): MCP server for MeetGeek API integration, providing tools to manage meetings, transcripts, highlights, and insights.
+- [Meeting.ai](meeting-ai-connector.md): Record, read, and share your meeting notes with Claude.
+- [Meeting.ai](meeting-ai.md): Record, read, and share your meeting notes with Claude.
+- [Meeting Memory by Grain](meeting-memory-by-grain.md): Turn Grain meeting recordings into answers, follow-ups, prep, patterns, and shareable work product. Catch up on what changed, find the source behind a claim or decision, recover commitments, prepare…
+- [Meeting Prep Agent](meeting-prep-agent.md): Briefing pack before every client meeting
+- [MeisterTask](meistertask.md): Create, search, and update tasks, projects, and notes.
+- [Meko](meko.md): Shared context for agents that work and learn together.
+- [Melio](melio.md): Access your financial data, review what’s due, and set up bills for secure payment in Melio.
+- [Melon](melon.md): Browse music charts & your personalized music picks
+- [Melso](melso.md): Work with your company's expenses, income, taxes and Gestiones in Melso.
+- [Meltwater](meltwater.md): Search and analyze billions of news articles and social posts
+- [Mem](mem.md): The AI notebook for everything on your mind
+- [Mem0](mem0.md): Persistent memory for AI agents & assistants
+- [Mend AppSec MCP](mend-appsec-mcp.md): Secure code as it’s created, resolve risk faster, and make better AppSec decisions with the Mend AppSec MCP
+- [Menti](menti.md): Make Mentimeter presentations
+- [Mercado Pago](mercadopago.md): Mercado Pago integration toolkit for Claude Code. One agent routes to four skills: mp-integrate (wizard for Checkout Pro, Checkout API, Bricks, QR Code, Point, Subscriptions, Marketplace, Wallet…
+- [Merch Maker](merch-maker.md): Turn an idea into merch
+- [Merchkit](merchkit.md): AI-Native Product Catalog (PIM / PXM / Product Feed / Agentic Commerce Optimization)
+- [Mercury](mercury.md): Understand your finances, organize/categorize transactions, and set up payments and transfers for approval in Mercury.
+- [Mergify](mergify.md): Mergify CLI: manage merge queues, stacked PRs, Test Insights, merge protections, and config from the terminal.
+- [Meridian AI](meridian-ai.md): Query your deals, companies, documents, and more.
+- [Meridian Connector for QuickBooks](meridian-connector-for-quickbooks.md): Make changes to QuickBooks Online from within Claude.
+- [Meridian Connector for Xero](meridian-connector-for-xero.md): Delegate client accounting work to Meridian Starter from Claude or Cowork.
+- [Mermaid Chart](mermaid-chart.md): Validates Mermaid syntax, renders diagrams as high-quality SVG, and displays them instantly in an interactive UI where users can preview, zoom, and iterate in…
+- [Meshy](meshy.md): Generate 3D models, textures, and images, rig and animate characters, and prepare models for 3D printing with the Meshy AI API.
+- [Meta Ads by Markifact](meta-ads-by-markifact.md): Create, manage and report on Meta Ads in Claude. Markifact's Meta Ads MCP builds Facebook and Instagram campaigns, ad sets and ads, manages budgets, bids, audiences and creatives, and pulls reports…
+- [Opus Growth for Meta Ads: Facebook & Instagram Ads](meta-ads-by-og-facebook-instagram-ads.md): Connect your Meta ad account and run Facebook Ads and Instagram ads from Claude: create campaigns, ad sets and ads, manage budgets, audiences and creatives, get live performance reports by age…
+- [Meta Ads Skills - Automations.app](meta-ads-skills-automations-app.md): Twelve AI agent skills for cross-platform Meta advertising: Business Portfolio, Facebook and Instagram placements, creative QA, Meta Pixel and Conversions API, catalog ads, lead quality, attribution…
+- [Meta Ads Skills by PaidSync.ai](meta-ads-skills-by-paidsync-ai.md): Ask about your Facebook and Instagram ads in plain words and get answers from your live Meta ad account through the bundled PaidSync connector: audit my Meta ads, are my ads tired, are my ad sets…
+- [Meta VR](meta-vr.md): Agent skills for Meta VR and Horizon OS development. Helps your coding agent with Meta VR app debugging, performance analysis, project setup, Unity and WebXR workflows, Spatial SDK and Platform SDK…
+- [Metabase (Unofficial — Community)](metabase-unofficial-community.md): A high-performance MCP server for Metabase analytics data access with response optimization and robust error handling.
+- [Metabase](metabase.md): Query and explore your Metabase data
+- [Metal](metal.md): Access your deal intelligence
+- [Metaview](metaview.md): The AI platform for recruiting.
+- [MethodSeal](methodseal.md): Pre-register your methodology, hash-seal it, and a pre-tool-use hook blocks any edit to the frozen files unless the change is logged in the open first. Any model, any field. Pure Python standard…
+- [Metricool Social Media Management](metricool-social-media-management-20c01c.md): Guided skills for Metricool in Claude: schedule a first post, read how your social accounts did in the last 30 days, and find the best times to post on each network. They work through the Metricool…
+- [Metricool Social Media Management](metricool-social-media-management.md): Schedule posts, analyze, and manage social media with AI
+- [mgdb: metagenomic database](mgdb.md): Explore proteins and genomes from public archives
+- [MGT Quoting](mgt-quoting.md): For insurance agents: quote MGT small-business commercial insurance from Claude. Check appetite, classify the business, and create, edit, and validate quotes
+- [Microsoft 365](microsoft-365.md): Access SharePoint, OneDrive, Outlook, and Teams directly in Claude
+- [Microsoft Ads by Markifact](microsoft-ads-by-markifact.md): Create, manage and report on Microsoft Ads in Claude. Markifact's Microsoft Ads (Bing Ads) MCP builds Search and Performance Max campaigns, imports from Google Ads, manages budgets, bids, keywords…
+- [Microsoft Ads Optimizer - Automations.app](microsoft-ads-optimizer-automations-app.md): Audit Microsoft Advertising (Bing Ads) campaigns, find search-term waste, validate UET and conversion tracking, and draft PPC improvements for Search, Shopping, and Performance Max. Includes 11…
+- [Microsoft Ads Skills by PaidSync.ai](microsoft-ads-skills-by-paidsync-ai.md): Microsoft Advertising (Bing Ads) skills: account audit, search terms and negatives, UET and conversion goal check, Google Ads import check, Search campaign build and results recap. Work from your…
+- [Microsoft Clarity Skills - Automations.app](microsoft-clarity-skills-automations-app.md): 14 practical Microsoft Clarity Agent Skills for aggregate click and scroll heatmaps, session-review planning, segmentation, rage and dead clicks, mobile UX, accessibility, privacy, CRO, GA4…
+- [Microsoft Clarity](microsoft-clarity.md): MCP Server for Microsoft Clarity
+- [Microsoft Docs](microsoft-docs.md): Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more.
+- [Microsoft Learn](microsoft-learn.md): Search trusted Microsoft docs to power your development
+- [Middesk](middesk.md): Business verification, orders, and instant risk signals from Middesk, via Middesk's hosted MCP server.
+- [Midpage Legal Research](midpage.md): Research US case law, statutes, and regulations, plus live dockets from federal and state courts.
+- [Miggo](miggo.md): MCP server for Miggo's public API - query services, endpoints, vulnerabilities, findings, dependencies, and third-party integrations
+- [Migma](migma.md): Run your entire email marketing from Claude. Migma designs on-brand campaigns, sends when you approve, and gets better with every send.
+- [Migration to AWS](migration-to-aws.md): This no-cost tool assesses your current cloud provider's usage, geography, and billing data to estimate and compare AWS services and pricing, and recommends migration or continued use of your current…
+- [Military and Veteran Family Assistant](military-and-veteran-family-assistant.md): An assistant to help military and veteran families find and access resources.
+- [Millentic](millentic.md): Query your business data and build dashboards, automations and internal apps.
+- [MindMeister](mindmeister.md): Build, search, and edit mind maps in Claude.
+- [Mintlify](mintlify-connector.md): Search, read, and edit your documentation
+- [Mintlify](mintlify.md): Build beautiful documentation sites with Mintlify. Convert non-markdown files into properly formatted MDX pages, add and modify content with correct component use, and automate documentation updates.
+- [Minutes Conversation Memory](minutes-conversation-memory.md): The private, owned conversation-memory layer for AI. Record, transcribe, and search every meeting, voice memo, and dictation entirely on your own machine — not…
+- [Miro](miro-connector.md): Access and create new content on Miro boards
+- [Miro](miro.md): Secure access to Miro boards. Read board context, create new boards, generate diagrams, docs, and tables, and turn designs into code from Claude Code.
+- [Mitratech Legal](mitratech-legal.md): Work with your Mitratech TeamConnect matters, invoices, approvals and records in Claude, powered by ARIES™.
+- [Mixpanel](mixpanel-connector.md): Analyze, query, and manage your Mixpanel data
+- [Mixpanel](mixpanel.md): Mixpanel skills for AI coding agents — analytics, dashboards, experiments, lexicon, and tracking implementation. Works with the Mixpanel MCP server or the mixpanel-headless SDK.
+- [MLflow Skills](mlflow.md): Skills for tracing, evaluating, and improving AI agents with MLflow. Supports the full agent improvement loop: instrument → trace → evaluate → iterate → validate.
+- [Mobbin](mobbin-connector.md): Find UI & UX design references
+- [Mobbin](mobbin.md): Give your AI agent 600,000+ real app screens, and the skills to use them. Includes the Mobbin MCP and a skill that redesigns your screen from patterns real apps ship, in your own design system, with…
+- [Moda - Slides and Designs](moda.md): Fully editable PowerPoints, Meta ads, motion graphics & social.
+- [Modal](modal.md): Train models, build agents, and serve AI applications at scale on Modal
+- [Model Builder](model-builder.md): DCF, LBO, 3-statement, comps - live in Excel
+- [ModelMancer](modelmancer.md): Picks the right Claude model and effort for every task and helper agent: best quality at the lowest cost, learning from your outcomes.
+- [Modern Web Guidance](modern-web-guidance.md): Keep your coding agent up to date with the latest web best practices
+- [Modify Your Claude Code Desktop by MakeBox](modify-claude-code-desktop-makebox.md): Customize how Claude Code looks in the Claude desktop app: 39 themes with moving backgrounds, or your own design with your colors, logo, sound, buttons and links. This plugin is a mod: it loads its…
+- [Mollie](mollie.md): Online and in-person payments, subscriptions, funding, reconciliation, and fraud prevention – so growth never means more providers.
+- [monday.com](monday-com.md): The official monday.com plugin for Claude Cowork. Manage boards, items, docs, and forms across work management, CRM, dev, service, and campaigns. Full read and write access via OAuth.
+- [monday CRM](monday-crm.md): Run your monday CRM in plain language. Build a pipeline from scratch, start the day with a ranked deal briefing, spin up a forecast dashboard, audit board health, clean up messy data in bulk, and…
+- [monday.com](monday.md): monday.com project management & CRM for projects, tasks, portfolios, boards, workflows, milestones, dependencies, forms, dashboards, cross-project portfolio st…
+- [Moneytree](moneytree.md): Explore your financial data through conversation
+- [MongoDB Atlas (Managed MCP)](mongodb-atlas-managed-mcp.md): Connect to MongoDB Atlas clusters only through the Atlas Managed MCP Server. Sign in with your Atlas account to explore data, manage collections, optimize queries, generate reliable code with MongoDB…
+- [MongoDB Atlas](mongodb-atlas.md): Manage MongoDB Atlas resources and read & write cluster data
+- [MongoDB (Self-Managed MCP)](mongodb-self-managed-mcp.md): Connect to any MongoDB deployment (Community, Enterprise Advanced, local dev container via Atlas CLI or Atlas clusters) through a self-managed MongoDB MCP Server using your connection string. Explore…
+- [MongoDB](mongodb.md): Official Claude plugin for MongoDB (MCP Server + Skills). Connect to databases, explore data, manage collections, opt...
+- [Monk](monk.md): MCP Server for interacting with Monk Finance Platform
+- [Monta](monta.md): Operate EV charging infrastructure through the Monta API. Connects Claude to Monta's hosted MCP server so you can list sites and charge points, inspect charges and their cost breakdowns, pull charger…
+- [Monte Carlo](monte-carlo.md): Data & AI observability
+- [Month End Closer](month-end-closer.md): Accruals, roll-forwards, variance commentary
+- [Moody's Credit MCP](moodys-analytics.md): Risk insights, analytics, and decision intelligence
+- [Morning Consult](morning-consult.md): Global market intelligence: brands, economy & politics
+- [Morningstar](morningstar-connector.md): Up-to-date investment and market insights
+- [Morningstar Credit Analytics](morningstar-credit-analytics.md): Structured credit insights and analytics
+- [Morningstar](morningstar.md): The Morningstar plugin enables financial analysis using Morningstar's proprietary data and research through the Morningstar MCP server.
+- [MoSPI](mospi.md): India's official statistics via natural language
+- [Motherboard](motherboard.md): Read your company's service tickets, equipment records, SOPs and service manuals in Claude, with your existing Motherboard permissions.
+- [MotherDuck](motherduck.md): Get answers from your data
+- [Motion](motion-so.md): Browse existing Motion chats, messages, job status, and saved exports.
+- [Motion Creative Analytics](motion.md): Analyze your Meta ad creative & competitor ad libraries
+- [Motley AI](motley-ai.md): Query your business data through a semantic layer of shared metric definitions, and build dashboards, reports, and automations from live data.
+- [Motley](motley.md): Query your business data through a semantic layer of shared metric definitions, and power reports, dashboards, and automations with live data.
+- [Movena](movena.md): Connect Claude to Movena. Gym owners and staff ask about leads, member check-ins, bookings and their gym; members ask about their own training. Read-only, and only with your approval in Movena.
+- [MRPeasy](mrpeasy.md): Read-only access to your MRPeasy manufacturing ERP account through MRPeasy's MCP server: customer orders, inventory and low stock, purchase orders, manufacturing orders, BOMs and routings, shipments…
+- [MSApps Agents MD Optimizer](msapps-agents-md-optimizer.md): Audit bloated agent-instruction files (CLAUDE.md, AGENTS.md, and their variants) and rewrite them lean, or author a new one from scratch following the 200-line recipe-book principle. Detects…
+- [MSApps Java LSP](msapps-java-lsp.md): Real-time Java code intelligence for Claude — compile errors, go-to-definition, find references, and type info via Eclipse JDT Language Server (jdtls).
+- [MSApps Mac Agent Hygiene](msapps-mac-agent-hygiene.md): Keeps a Mac that runs Claude Code agents from filling its disk: a daily LaunchAgent plus an MCP server that clears regenerable caches (Xcode DerivedData, leftover plugin clones, browser-profile…
+- [MSApps Python LSP](msapps-python-lsp.md): Real-time Python code intelligence for Claude — type errors, go-to-definition, find references, and hover via Pyright language server.
+- [MSCI Connector](msci.md): Data you can build on
+- [MT Newswires](mt-newswires.md): Trusted real-time global financial news provider
+- [MuleSoft](mulesoft.md): Govern, manage, and observe your entire Agent ecosystem
+- [Music Generator](music-generator.md): Chord arranger: turn explicit MIDI notes into an instrumental audio file with the chosen instrument, saved in your MegaScenes library. It arranges the notes you supply, without a text-to-music model.
+- [MuuMuu Domain byGMO Pepabo](muumuu-domain.md): ムームードメインと接続し、ドメインの空き検索・価格確認から購入手続きまでを会話で進められます。決済はムームードメインのサイト上でご自身が完了させる方式です。保有ドメインの一覧・詳細確認、ネームサーバーの確認・変更、DNSレコードの一覧・作成・更新・削除、更新日や自動更新設定の確認・変更にも対応します。
+- [Subtotal: For Shoppers](my-subtotal.md): Link your retail accounts, ask about your own purchases at Walmart, Target, Amazon and more, and choose which brands receive them.
+- [MyBiils AI](mybiils-ai.md): Check your electricity, water, gas, mobile postpaid and broadband bills in chat. See the amount and due date, then Go on recip.to.
+- [MyChatBot](mychatbot.md): Build and run an AI sales agent for your business
+- [MyGeotab MCP](mygeotab-mcp-prod.md): Bring your fleet into Claude — analyze, manage, and act
+- [myiDecide Builder](myidecide-builder.md): Build and edit interactive myiDecide presentations directly in the myiDecide Builder — script, bespoke slide design, stock video, narration, menu wiring.
+- [MYOB](myob.md): Understand your MYOB business finances with Claude.

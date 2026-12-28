@@ -94,7 +94,7 @@ There will also be times when no patch exists. VulnCheck found that [nearly 29%]
 
 In April, we recommended [adding AI code review to CI](preparing-security-for-ai-offense.md) and blocking merges on high-confidence security findings. Make an agent's security review mandatory on every pull request, including the ones other agents write, and include infrastructure as code and pipeline configuration. Run it in advisory mode on a few repositories first and tune it until developers trust the findings, then make it a required check with a logged path for exceptions.
 
-Keep a threat model in each repository, and update it in the same pull request as any change that affects it. Many teams threat model once at design time, and the document goes stale as the code changes. If you don't have one yet, the [Claude Security plugin](https://claude.com/marketplace/plugins/claude-security) (beta) can read your code and draft a version for you to review.
+Keep a threat model in each repository, and update it in the same pull request as any change that affects it. Many teams threat model once at design time, and the document goes stale as the code changes. If you don't have one yet, the [Claude Security plugin](../../marketplace/plugins/c/claude-security.md) (beta) can read your code and draft a version for you to review.
 
 An agent can compare each change against the model and flag a new entry point, data flow, dependency, or trust boundary that it doesn't cover, then draft the update for the author to approve. A current threat model also gives the reviewing agent the context to tell which findings matter.
 

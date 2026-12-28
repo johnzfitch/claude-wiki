@@ -44,7 +44,7 @@ Platforms that support linked billing today include Asana, ClickHouse, Factory, 
 
 ## Getting started
 
-Linked billing is available today in beta on the Claude Platform. Third-party platforms can add support by creating an app in [Console](https://platform.claude.com/settings/oauth-apps) and following the steps in the [docs](../../api-guides/manage-claude/oauth-apps/linked-billing.md). Claude Platform customers can link their organization from any supported platform, and find platforms that offer linked billing on [Claude Marketplace](https://claude.com/marketplace/agents-products?howYouPay=linkedBilling).
+Linked billing is available today in beta on the Claude Platform. Third-party platforms can add support by creating an app in [Console](https://platform.claude.com/settings/oauth-apps) and following the steps in the [docs](../../api-guides/manage-claude/oauth-apps/linked-billing.md). Claude Platform customers can link their organization from any supported platform, and find platforms that offer linked billing on [Claude Marketplace](../../marketplace/agents-products.md).
 
 > “Manually copying API keys is inherently insecure. With linked billing, admins can now use their committed Claude spend directly with the Linear cloud coding agent in a click.”
 >

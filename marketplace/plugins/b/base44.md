@@ -1,0 +1,46 @@
+---
+title: "Base44"
+source_url: https://claude.com/marketplace/plugins/base44
+description: "Build and deploy Base44 full-stack apps with CLI project management and JavaScript/TypeScript SDK development skills"
+updated: 2026-12-28
+---
+
+# Base44
+
+Build and deploy Base44 full-stack apps with CLI project management and JavaScript/TypeScript SDK development skills
+
+[Add to Claude](https://claude.ai/plugins/id/fb09fb48-1e6e-4e97-940b-b18b4858b4a1%40anthropic-plugin-directory)
+
+Claude Code:
+
+```
+claude plugin install base44@claude-plugins-official
+```
+
+- **Developer tier:** Verified
+- **Install in:** Claude Code
+- **Categories:** Engineering, AI models and agents, APIs, Code, Automation and workflows, Servers and cloud
+- **Source:** [GitHub](https://github.com/base44/skills)
+- **Listed:** April 2026
+- **More info:** [Developer website](https://docs.base44.com/)
+
+Build and deploy Base44 full-stack apps with CLI project management and JavaScript/TypeScript SDK development skills
+
+## What’s included
+
+### Skills
+
+- **base44-cli**: The base44 CLI is used for EVERYTHING related to base44 projects: resource configuration (entities, backend functions, realtime actors, ai agents), initialization and actions (resource creation, deplo…
+- **base44-platform-actors**: Base44 realtime actors: stateful server rooms over WebSockets (Durable Objects) under base44/actors/\<Name>/entry.ts for multiplayer, collaborative boards, presence, live cursors, chat rooms and auctio…
+- **base44-platform-agents**: Base44 in-app AI agents: JSON agent configs under base44/agents/ with entity, backend-function or server-route tools, WhatsApp and Telegram channels, the agents SDK for conversation UIs, and code agen…
+- **base44-platform-backend-functions**: Base44 server-side code: backend functions (HTTP handlers in base44/functions/\<name>/entry.ts on Cloudflare Workers) for Vite SPA apps, or TanStack Start server functions and server routes. Secrets, t…
+- **base44-platform-connectors**: Base44 app connectors: OAuth integrations with external services (Google, Slack, GitHub and more) in shared, app-user and BYO-shared modes, how to connect one from an external agent, and how server co…
+- **base44-platform-entities**: Base44 entities: the JSON-schema data models under base44/entities/, the entity SDK, and row-level security (RLS) rules. Use when adding or changing stored data, queries, or per-user access rules in a…
+- **base44-platform-frontend**: Frontend coding standards for Base44 web and native mobile apps: code conventions, the installed packages, routing (React Router in the Vite SPA, file routes in TanStack Start, expo-router in native m…
+- **base44-platform-integrations-sdk**: Base44 built-in integrations on the SDK client: InvokeLLM, SendEmail, file uploads (public and private), signed URLs, data extraction and image generation, with every Core endpoint's input schema, plu…
+- **base44-platform-platform**: Base44 platform concepts for a web or native mobile app: entities, backend functions or server code, workflows, pages and layouts, the project file structure, authentication (platform login vs the cus…
+- **base44-platform-workflows**: Base44 workflows: trigger-driven automated processes defined as CNCF Serverless Workflow files under base44/workflows/ (scheduled, entity, connector, in-app agent, auth, publish and payment triggers;…
+- **base44-remote-dev**: Develop a Base44 app remotely from your own coding agent (Claude Code, claude.ai, or any MCP client) by connecting it to the Base44 sandbox. Cloud agents connect over MCP; local agents can connect ove…
+- **base44-sandbox**: Develop a Base44 app remotely inside Base44's cloud sandbox using your own agent — no local checkout and no deploy/push commands. The implementation is remote: writing a resource file into the sandbox…
+- **base44-sdk**: The base44 SDK is the library to communicate with base44 services. In projects, you use it to communicate with remote resources (entities, backend functions, realtime actors, ai agents, and the AI gat…
+- **base44-troubleshooter**: Troubleshoot production issues using backend function logs and workflow run history. Use when investigating app errors, debugging function calls, diagnosing why a scheduled job or automation failed, o…

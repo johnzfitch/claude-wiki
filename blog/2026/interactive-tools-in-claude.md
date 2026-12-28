@@ -17,22 +17,22 @@ Claude already connects to your tools and takes actions on your behalf. Now, wit
 
 Here's what you can now do directly in Claude:
 
-- [Amplitude](https://claude.com/connectors/amplitude) – Build analytics charts, then explore trends and adjust parameters interactively to uncover hidden insights.
-- [Asana](https://claude.com/connectors/asana) – Turn chats into projects, tasks, and timelines your team can see and execute in Asana.
-- [Box](https://claude.com/connectors/box) - Search for files, preview documents inline, then extract insights and ask questions about your content.
+- [Amplitude](../../marketplace/plugins/a/amplitude-connector.md) – Build analytics charts, then explore trends and adjust parameters interactively to uncover hidden insights.
+- [Asana](../../marketplace/plugins/a/asana-connector.md) – Turn chats into projects, tasks, and timelines your team can see and execute in Asana.
+- [Box](../../marketplace/plugins/b/box-connector.md) - Search for files, preview documents inline, then extract insights and ask questions about your content.
 
 [Video](https://youtu.be/wjCUO-5lVhk)
 
-- [Canva](https://claude.com/connectors/canva) - Create presentation outlines, then customize branding and design in real-time to produce client-ready decks.
-- [Clay](https://claude.com/connectors/clay) - Research companies, find contacts with email and phone info, pull data like company size and funding, then draft personalized outreach directly in your conversation.
+- [Canva](../../marketplace/plugins/c/canva-connector.md) - Create presentation outlines, then customize branding and design in real-time to produce client-ready decks.
+- [Clay](../../marketplace/plugins/c/clay.md) - Research companies, find contacts with email and phone info, pull data like company size and funding, then draft personalized outreach directly in your conversation.
 
 [Video](https://youtu.be/pWcxmn4xjtw)
 
-- [Figma](https://claude.com/connectors/figma) – Prompt to turn text and images into flow charts, Gantt charts, or other visual diagrams in FigJam.
-- [Hex](https://claude.com/connectors/hex) - Ask data questions and get answers complete with interactive charts, tables, and citations.
+- [Figma](../../marketplace/plugins/f/figma-connector.md) – Prompt to turn text and images into flow charts, Gantt charts, or other visual diagrams in FigJam.
+- [Hex](../../marketplace/plugins/h/hex.md) - Ask data questions and get answers complete with interactive charts, tables, and citations.
 
-- [monday.com](https://claude.com/connectors/monday) - Manage your work, run projects, update boards, smartly assign tasks, and visualize progress with insights.
-- [Slack](https://claude.com/connectors/slack) (from Salesforce) – Search and retrieve Slack conversations for context, generate message drafts, format them your way, and review before you post.
+- [monday.com](../../marketplace/plugins/m/monday.md) - Manage your work, run projects, update boards, smartly assign tasks, and visualize progress with insights.
+- [Slack](../../marketplace/plugins/s/slack-connector.md) (from Salesforce) – Search and retrieve Slack conversations for context, generate message drafts, format them your way, and review before you post.
 
 Coming soon: **Salesforce** - Bring enterprise context to Claude with Agentforce 360, enabling teams to reason, collaborate, and act from a single, connected interface.
 

@@ -31,13 +31,13 @@ To power their AI features, ThoughtSpot uses Snowflake's inference API to run mo
 
 > ““Our Agentic Analytics platform runs on Claude, so buying Snowflake’s inference API through Claude Marketplace was the natural path. We applied a commitment we’d already made, so the purchase came out of budget we’d already approved,” said Francois Lopitaux, SVP Product Management at ThoughtSpot.”
 
-ThoughtSpot is also growing alongside Claude. Its AI analyst, [Spotter](https://claude.com/connectors/thoughtspot-spotter), is available as a connector for Claude, so users can analyze their data, build and explore dashboards, and take actions without leaving Claude.
+ThoughtSpot is also growing alongside Claude. Its AI analyst, [Spotter](../../marketplace/plugins/t/thoughtspot-spotter.md), is available as a connector for Claude, so users can analyze their data, build and explore dashboards, and take actions without leaving Claude.
 
 > ““Spotter, our AI analyst, is already in Claude’s connectors directory, and we’d like to sell our agentic products through the marketplace ourselves so our customers can do exactly what we just did," Lopitaux added.”
 
 ## CodeRabbit runs its coding agents on Vercel
 
-[CodeRabbit](https://claude.com/platform/marketplace/coderabbit) builds on Claude to [validate AI-generated code](coderabbit-agent-orchestration.md) so engineering teams can control what ships. Its agents write and test code, so they need a safe place to run it. [Vercel Sandbox](https://vercel.com/sandbox) runs each agent's code in an isolated Linux microVM with its own filesystem and network, away from other jobs and CodeRabbit's own systems. [Vercel Workflows](https://vercel.com/workflows) coordinates the work, so long-running jobs can pause, resume and finish without hitting a time limit.
+[CodeRabbit](../../marketplace/agents-products/coderabbit.md) builds on Claude to [validate AI-generated code](coderabbit-agent-orchestration.md) so engineering teams can control what ships. Its agents write and test code, so they need a safe place to run it. [Vercel Sandbox](https://vercel.com/sandbox) runs each agent's code in an isolated Linux microVM with its own filesystem and network, away from other jobs and CodeRabbit's own systems. [Vercel Workflows](https://vercel.com/workflows) coordinates the work, so long-running jobs can pause, resume and finish without hitting a time limit.
 
 When CodeRabbit's engineering and product leaders wanted to move from a pay-as-you-go Vercel plan to a committed one, the company funded the upgrade from its recently expanded Anthropic commitment. With the budget already approved, the deal closed within a week.
 
@@ -45,7 +45,7 @@ When CodeRabbit's engineering and product leaders wanted to move from a pay-as-y
 
 ## Snowflake and Vercel grow with customers building on Claude
 
-For sellers like [Snowflake](https://claude.com/platform/marketplace/snowflake) and [Vercel](https://claude.com/platform/marketplace/vercel), Claude Marketplace is a way to reach customers who already build on Claude and offer those with an Anthropic commitment a faster way to buy.
+For sellers like [Snowflake](../../marketplace/agents-products/snowflake.md) and [Vercel](../../marketplace/agents-products/vercel.md), Claude Marketplace is a way to reach customers who already build on Claude and offer those with an Anthropic commitment a faster way to buy.
 
 > ““AI is trusted when it’s grounded in data and context. Claude runs directly in Snowflake, so our customers’ governance, context and permissions are already in place as the foundation for trusted insights on day one. Claude Marketplace makes it easy to extend that relationship, letting customers direct part of their Anthropic commitment straight to Snowflake for AI workloads. It’s a motion we’re growing with Anthropic across our shared accounts,” said Omar Bed-Mohamed, Director, Enterprise Technology Partnerships, Snowflake.”
 
@@ -53,6 +53,6 @@ For sellers like [Snowflake](https://claude.com/platform/marketplace/snowflake) 
 
 ## Buying through Claude Marketplace
 
-Building with Claude often means pulling in the data platforms and infrastructure your teams already depend on. [Claude Marketplace](https://claude.com/marketplace) lets customers put part of their Anthropic commitment toward partners like Vercel, Snowflake, and more, so teams spend less time on procurement and more time on what they're building.
+Building with Claude often means pulling in the data platforms and infrastructure your teams already depend on. [Claude Marketplace](../../marketplace/overview.md) lets customers put part of their Anthropic commitment toward partners like Vercel, Snowflake, and more, so teams spend less time on procurement and more time on what they're building.
 
 Using your Anthropic commitment this way is in limited preview. If you have one, talk to your account team or [submit a request](../../product/marketplace-contact-sales.md) to see if you're eligible. [Learn more about Claude Marketplace](claude-marketplace.md).

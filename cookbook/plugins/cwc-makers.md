@@ -6,7 +6,7 @@ description: "Seamless onboarding for the Code-with-Claude Makers Cardputer: one
 
 # cwc-makers
 
-Seamless onboarding for the [Code-with-Claude Makers](https://claude.com/cwc-makers) Cardputer kit.
+Seamless onboarding for the [Code-with-Claude Makers](../../events/code-with-claude/makers.md) Cardputer kit.
 
 ## What it does
 

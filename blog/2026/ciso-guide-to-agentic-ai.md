@@ -131,6 +131,6 @@ The framework above is only useful if it changes a decision in your organization
 
 Waiting for zero risk means waiting forever. The web is adversarial, the models are evolving fast, and the organizations that learn to size and accept this risk now are the ones that get the advantage.
 
-*For the controls, attestations, and white papers behind this post, start at [trust.anthropic.com](https://trust.anthropic.com). Check out [our companion piece](preparing-security-for-ai-offense.md) on defending against AI-accelerated offense. Jason goes deeper on this framework in the [Secure the Advantage webinar](https://claude.com/resources/webinars/secure-the-advantage-a-cisos-guide-to-agentic-ai).*
+*For the controls, attestations, and white papers behind this post, start at [trust.anthropic.com](https://trust.anthropic.com). Check out [our companion piece](preparing-security-for-ai-offense.md) on defending against AI-accelerated offense. Jason goes deeper on this framework in the [Secure the Advantage webinar](../../events/webinars/secure-advantage-cisos-guide-agentic-ai.md).*
 
 *This article was written by Jason Clinton, Deputy CISO, Anthropic.*

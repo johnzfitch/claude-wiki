@@ -15,7 +15,7 @@ Claude Enterprise gives your entire organization access to [Claude,](../../produ
 
 Your teams can brainstorm with Claude, delegate coding tasks from the web and terminal, or hand off complex multi-step projects and get back finished deliverables. With Cowork [using plugins](cowork-plugins.md), you can turn Claude into a specialist for sales, finance, legal, marketing, and more.
 
-Claude also works with the tools your teams already use. Connect to Microsoft 365, Slack, and other platforms through [connectors](https://claude.com/connectors), or collaborate with Claude directly in [Excel](../../product/claude-for-microsoft-365.md) and [PowerPoint](../../product/claude-for-microsoft-365.md) through built-in chat sidebars.
+Claude also works with the tools your teams already use. Connect to Microsoft 365, Slack, and other platforms through [connectors](../../marketplace/plugins.md), or collaborate with Claude directly in [Excel](../../product/claude-for-microsoft-365.md) and [PowerPoint](../../product/claude-for-microsoft-365.md) through built-in chat sidebars.
 
 Claude Enterprise includes the security and administrative controls organizations need to deploy AI at scale:
 

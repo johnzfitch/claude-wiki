@@ -9,7 +9,7 @@ published: 2026-05-26
 
 Couldn't make it to London? Keynotes and breakout sessions are now live.
 
-This week in London, we brought [Code w/ Claude](https://claude.com/code-with-claude/london) to Europe. The event brought together builders, developers, and founders for two days of keynotes, breakout sessions, and workshops with the teams building Claude.
+This week in London, we brought [Code w/ Claude](../../events/code-with-claude/london.md) to Europe. The event brought together builders, developers, and founders for two days of keynotes, breakout sessions, and workshops with the teams building Claude.
 
 *Cat Wu, Head of Product, Claude Code, chats with an attendee between sessions.*
 
@@ -17,7 +17,7 @@ Boris Cherny, Head of Claude Code, kicked off [the keynote](https://www.youtube.
 
 Somewhere along the way, he suggested, programming got complicated. Compilers, typecheckers, build systems, and each layer pushed the distance between "I have an idea" and "it runs" a little further out. With agents, that distance is collapsing again: you describe a problem, and the program shows up. It's the calculator feeling, except the calculator can write a distributed system.
 
-From workshops highlighting how to [go beyond the basics](https://claude.com/code-with-claude/session/ldn-beyond-the-basics-with-claude-code) with Claude Code to optimizing [thinking budgets and effort levels](https://claude.com/code-with-claude/session/ldn-the-thinking-lever) across our models, we demonstrated how Anthropic and customers like [Spotify](https://claude.com/code-with-claude/session/ldn-coding-is-no-longer-the-constraint-scaling-devex-to-teams-and-agents-at-spotify), [Base44](https://claude.com/code-with-claude/session/ldn-from-one-person-to-80-scaling-a-hypergrowth-engineering-org-with-claude-code), and [Legora](https://claude.com/code-with-claude/session/ldn-what-legal-agents-inherit-from-coding-agents-lessons-from-legora) are already recapturing this experience.
+From workshops highlighting how to [go beyond the basics](../../events/code-with-claude/london/beyond-the-basics-with-claude-code.md) with Claude Code to optimizing [thinking budgets and effort levels](../../events/code-with-claude/london/the-thinking-lever.md) across our models, we demonstrated how Anthropic and customers like [Spotify](../../events/code-with-claude/london/coding-no-longer-constraint-scaling.md), [Base44](../../events/code-with-claude/london/one-person-80-scaling-hypergrowth.md), and [Legora](../../events/code-with-claude/london/legal-agents-inherit-coding-agents.md) are already recapturing this experience.
 
 ## What was announced
 
@@ -34,8 +34,8 @@ Teams including Amplitude, Clay, and Rogo are already building on Managed Agents
 
 *Lisa Crofoot, Research Product Manager, presents during the Code w/ Claude London keynote.*
 
-If you missed the livestream, check our keynote and breakout session [recordings](https://claude.com/code-with-claude/london).
+If you missed the livestream, check our keynote and breakout session [recordings](../../events/code-with-claude/london.md).
 
-Code w/ Claude heads to [Tokyo](https://claude.com/code-with-claude/tokyo) next (June 5–6). All Day 1 keynotes and breakout sessions will be streamed live.
+Code w/ Claude heads to [Tokyo](../../events/code-with-claude/tokyo.md) next (June 5–6). All Day 1 keynotes and breakout sessions will be streamed live.
 
 *Stay tuned for technical tutorials, guides, and customer stories inspired by our talks.*

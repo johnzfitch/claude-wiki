@@ -104,4 +104,4 @@ The blueprint is available today. [Contact our sales team](../../product/contact
 2. Read the engineering deep-dive at [claude.com/blog/the-anatomy-of-effective-commerce-agents.](the-anatomy-of-effective-commerce-agents.md)
 3. See the vertical demos and request a working session at [claude.com/solutions/commerce](../../product/solutions/commerce.md).
 
-Register for our [webinar](https://claude.com/resources/webinars/building-claude-commerce-agents) to see the deep dive where we'll share live walkthroughs, demos, and cover how commerce builders can get the most out of Claude.
+Register for our [webinar](../../events/webinars/building-claude-commerce-agents.md) to see the deep dive where we'll share live walkthroughs, demos, and cover how commerce builders can get the most out of Claude.

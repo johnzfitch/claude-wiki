@@ -1,0 +1,17 @@
+---
+title: "Running every layer of two businesses with Claude Code"
+source_url: https://claude.com/code-with-claude/session/ldn-ext-running-every-layer-of-two-businesses-with-claude-code
+description: "Claude Code across every function of two businesses: scoping, proposals, agentic products, security scans, newsletters, market research, pushing code to production. Not a deep dive on one feature; practical look at Claude as operating system."
+updated: 2026-12-28
+---
+
+# Running every layer of two businesses with Claude Code
+
+Claude Code across every function of two businesses: scoping, proposals, agentic products, security scans, newsletters, market research, pushing code to production. Not a deep dive on one feature; practical look at Claude as operating system.
+
+## Details
+
+- **City:** London, UK
+- **Date:** 20 May 2026
+- **Time:** 15:35 – 16:05
+- **Speaker(s):** Kevin Collins, Founder, echofold.ai / fractium.ai

@@ -1,0 +1,29 @@
+---
+title: "Bitmovin"
+source_url: https://claude.com/marketplace/plugins/bitmovin
+description: "Teach Claude how to integrate the Bitmovin Web Player SDK (v8 and Player Web X). Covers installation, DRM, ads, analytics, subtitles, React/Next.js/Vue patterns, and common pitfalls."
+updated: 2026-12-28
+---
+
+# Bitmovin
+
+Teach Claude how to integrate the Bitmovin Web Player SDK (v8 and Player Web X). Covers installation, DRM, ads, analytics, subtitles, React/Next.js/Vue patterns, and common pitfalls.
+
+- **Developer tier:** Verified
+- **Source:** [GitHub](https://github.com/bitmovin/skills)
+- **Listed:** May 2026
+- **More info:** [Developer website](https://github.com/bitmovin/skills)
+
+## What’s included
+
+### Skills
+
+- **bitmovin**: Hub skill for Bitmovin video infrastructure. Use when the user mentions Bitmovin, asks about video playback, encoding, transcoding, streaming, player integration, video analytics, content delivery opt…
+- **bitmovin-encoding-live**: Guide a user through creating and starting a Bitmovin live encoding (RTMP, redundant RTMP, SRT, or a custom-built template assembled from the user's free-text use case using the Encoding Template sche…
+- **bitmovin-encoding-vod**: Guide a user through creating and starting a Bitmovin VOD encoding (H.264 per-title, H.264 fixed ladder, AV1 per-title for UGC, H.264 hardware-accelerated sports clips, or a custom-built template asse…
+- **bitmovin-observability-ad-report**: Snapshot-style ad operations report for a Bitmovin Analytics license. Use whenever someone asks for an "ad ops report", "ad health check", "ad funnel", "weekly ad review", "VAST error breakdown", "adv…
+- **bitmovin-observability-collector-integration**: Integrate the Bitmovin Observability (Analytics) collector into any video player on any platform. Use WHENEVER a developer wants to add Bitmovin Analytics / Observability tracking, "set up the collect…
+- **bitmovin-observability-root-cause-analysis**: Root-cause analysis for a video QoE metric that moved — startup time, rebuffer ratio, error rate, bitrate, video-start-failures — using the Bitmovin Observability MCP. Use whenever someone asks WHY a…
+- **bitmovin-player-android**: Integrate and troubleshoot the Bitmovin Android Player SDK in Kotlin/Compose Android apps, including playback setup, Web UI, PiP/fullscreen handlers, media session, cast, TV variants, and source-loadi…
+- **bitmovin-player-ios**: Integrate and troubleshoot the Bitmovin Player SDK for iOS, tvOS, and visionOS in Swift, SwiftUI, UIKit, and existing Objective-C apps, including playback setup, player lifecycle, source loading, DRM,…
+- **bitmovin-player-web**: Integrate the Bitmovin Web Player SDK into a web app. Use when the user asks to add video playback, embed a player, play HLS/DASH/MP4/WHEP/MOQ, set up DRM (Widevine/PlayReady/FairPlay), integrate ads,…

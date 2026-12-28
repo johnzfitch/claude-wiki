@@ -11,7 +11,7 @@ updated: 2026-09-10
 
 Claude Corps is a fully funded, 12-month paid fellowship that places early-career talent inside mission-driven nonprofits. Fellows tackle your organization’s operational challenges and strengthen your programs, giving your team hands-on AI support to advance your mission. Anthropic funds and manages the program, CodePath employs and trains the fellows, and Social Finance supports learning and measurement.
 
-[Watch informational webinar](https://www.anthropic.com/webinars/claude-corps-how-to-become-a-host-organization)
+[Watch informational webinar](../../events/webinars/claude-corps-become-host-organization.md)
 
 ## Review process
 
@@ -79,7 +79,7 @@ Cohort 1 places approximately 100 fellows at host organizations across the Unite
 
 - **One application.** [Apply here](https://form.typeform.com/to/X0apETWF). The application takes about 30 minutes to complete. You’ll provide details about your organization, sponsor, and supervisor, and answer a few short questions about why you want to participate and what you’d want a fellow to work on. [Download the full application as a PDF](../../papers/guides/claude-corps-host-application.md) to coordinate internally first if you’d like.
 - **Deadlines.** Applications are rolling across all three cohort start dates (October 2026, March 2027, and August 2027). To be considered for Cohort 1 (fellows start October 19, 2026), apply by 11:59 pm PT on Friday, July 17, 2026.
-- **Want to learn more first?** [Watch our information host organization webinar here](https://www.anthropic.com/webinars/claude-corps-how-to-become-a-host-organization).
+- **Want to learn more first?** [Watch our information host organization webinar here](../../events/webinars/claude-corps-become-host-organization.md).
 
 ## The fellows
 
@@ -137,7 +137,7 @@ Complete the [host organization application](https://form.typeform.com/to/X0apET
 
 Applications are rolling. However, the cutoff for hosting the first cohort starting in October 2026 is 11:59 pm PT on Friday, July 17, 2026. We encourage host organizations to apply early.
 
-To learn more before applying, [watch the host org webinar](https://www.anthropic.com/webinars/claude-corps-how-to-become-a-host-organization).
+To learn more before applying, [watch the host org webinar](../../events/webinars/claude-corps-become-host-organization.md).
 
 ### What does Anthropic look for when selecting host organizations?
 
@@ -245,7 +245,7 @@ We’ll send all three agreements after a host organization has been selected fo
 
 ### Where can hosts ask additional questions?
 
-[Watch the Claude Corps host organization webinar](https://www.anthropic.com/webinars/claude-corps-how-to-become-a-host-organization). We walk through the program and the application and answer questions from prospective host orgs.
+[Watch the Claude Corps host organization webinar](../../events/webinars/claude-corps-become-host-organization.md). We walk through the program and the application and answer questions from prospective host orgs.
 
 This FAQ will be updated throughout 2026-2027 to reflect the latest details.
 

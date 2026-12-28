@@ -218,11 +218,11 @@ The security review your team runs before the pilot. Chapter 2, Setting up for a
 
 [How an Anthropic sales leader runs a 4,000-account book](../../blog/2026/anthropic-sales-leader-cowork.md)
 
-[Webinar: How Anthropic's sales team run their week with Claude](https://www.anthropic.com/webinars/how-anthropics-sales-leader-runs-his-week-with-claude)
+[Webinar: How Anthropic's sales team run their week with Claude](../../events/webinars/anthropics-sales-leader-runs-his-week.md)
 
 [How Anthropic's business development team uses Claude to run inbound and outbound at scale](../../blog/2026/anthropics-business-development-team.md)
 
-[Webinar: Claude for Business Development Representatives](https://www.anthropic.com/webinars/claude-for-business-development-representatives)
+[Webinar: Claude for Business Development Representatives](../../events/webinars/business-development-representatives.md)
 
 [How one Anthropic seller rebuilt his team's workflows](../../blog/2026/anthropic-uses-claude-gtm-engineering.md)
 
@@ -230,7 +230,7 @@ The security review your team runs before the pilot. Chapter 2, Setting up for a
 
 ### Set up and scale Claude for your organization
 
-[Anthropic's Sales plugin](https://claude.com/plugins/sales)
+[Anthropic's Sales plugin](../../marketplace/plugins/s/sales.md)
 
 [Using Claude for sales account research](../../academy/tutorials/claude-cowork-sales-account-research.md)
 

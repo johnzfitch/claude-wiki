@@ -19,7 +19,7 @@ Creating skills is now simpler. Describe what you want and Claude helps build it
 
 ## Skills directory
 
-A growing collection of partner-built skills is now available at [claude.com/connectors](https://claude.com/connectors).
+A growing collection of partner-built skills is now available at [claude.com/connectors](../../marketplace/plugins.md).
 
 [Video](https://youtu.be/NGAFwBfuiJ8)
 
@@ -59,7 +59,7 @@ We're also publishing [Agent Skills](../../agent-skills/home.md) as an open stan
 
 ## Getting started
 
-- **Claude Apps:** Browse the [skills directory](https://claude.com/connectors) and enable in Settings > Capabilities > Skills.
+- **Claude Apps:** Browse the [skills directory](../../marketplace/plugins.md) and enable in Settings > Capabilities > Skills.
 - **Claude Code:** Install from the plugin directory or check skills into your repository.
 - **Claude Developer Platform (API):** Use skills via the /v1/skills endpoint. See [documentation](../../api-guides/agents-and-tools/agent-skills/overview.md).
 

@@ -76,4 +76,4 @@ We also monitor harmful Claude traffic, going beyond single prompts and individu
 
 Safeguarding AI use is too important for any one organization to tackle alone. We actively seek [feedback](../../help/safeguards/report-block-remove-content-claude.md) and partnership from users, researchers, policymakers, and civil society organizations. We also build on feedback from the public, including via an ongoing [bug bounty program](testing-safety-defenses-bug-bounty.md) for testing our defenses.
 
-To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](https://www.anthropic.com/jobs?team=4002065008).
+To support our work, we’re actively looking to hire people who can help us tackle these problems. If you’re interested in working on our Safeguards team, we encourage you to check out our [Careers page](../../company/careers/jobs.md).

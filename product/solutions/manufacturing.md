@@ -45,7 +45,7 @@ Share an inspection finding and Claude writes the NCR against its requirement, c
 
 > **Prompt:** Draft the 8D for the INSP-1105 bore nonconformance.
 >
-> **Plugins:** [Infor](https://claude.com/marketplace/plugins/infor), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** [Infor](../../marketplace/plugins/i/infor.md), [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md)
 
 > **8D: DRAFT customer version**
 >
@@ -174,7 +174,7 @@ Forward an RFQ. Claude fills in your intake form, lists what’s missing from th
 
 > **Prompt:** Build a quote workbook for PN-4471-B Rev 2 at 50 and 200 pieces.
 >
-> **Plugins:** Oracle NetSuite, [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** Oracle NetSuite, [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md)
 
 [Internal quote workbook in Excel with inquiry intake and bid check](../demos/manufacturing/rfq-to-quote-spreadsheet.md)
 
@@ -184,7 +184,7 @@ Set the schedule once. Claude joins overnight production, downtime, and scrap ex
 
 > **Prompt:** Build the morning report workbook for Fairview 1103's Nov 2 shift.
 >
-> **Plugins:** [Infor](https://claude.com/marketplace/plugins/infor), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** [Infor](../../marketplace/plugins/i/infor.md), [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md)
 
 [Morning report workbook in Excel](../demos/manufacturing/morning-report-email.md)
 
@@ -240,7 +240,7 @@ Set your target parameters. Claude generates variants in Autodesk Fusion from yo
 
 > **Prompt:** Compare the 3, 4 and 5 mm bracket wall thicknesses for PN-4471-B and recommend one in a short deck.
 >
-> **Plugin:** [Autodesk Fusion](https://claude.com/marketplace/plugins/autodesk-fusion)
+> **Plugin:** [Autodesk Fusion](../../marketplace/plugins/a/autodesk-fusion.md)
 
 [Bracket wall thickness trade study slides in PowerPoint](../demos/manufacturing/trade-study-presentation.md)
 
@@ -308,7 +308,7 @@ Claude for Manufacturing is Claude tailored to your facility. It’s AI for manu
 
 ### What types of tasks can Claude for Manufacturing help me with?
 
-With the [Claude for Manufacturing plugin](https://claude.com/marketplace/plugins), Claude drafts quotes, NCRs, 8Ds, and production reports from your facility’s records, and your team reviews each one.
+With the [Claude for Manufacturing plugin](../../marketplace/plugins.md), Claude drafts quotes, NCRs, 8Ds, and production reports from your facility’s records, and your team reviews each one.
 
 ### Does Claude replace our manufacturing quoting software?
 
@@ -324,7 +324,7 @@ No. Claude drafts documents for your team to review. It doesn’t run production
 
 ### Which plans include the plugin, and how do we install it?
 
-The plugin is available on [paid plans](../pricing.md), including Enterprise bought through [AWS Marketplace](../partners/claude-on-aws.md). Admins install it from the [plugin directory](https://claude.com/marketplace/plugins). After that, anyone with access can say “set us up,” and Claude asks which systems you run, tests the connections, and lists anything still missing.
+The plugin is available on [paid plans](../pricing.md), including Enterprise bought through [AWS Marketplace](../partners/claude-on-aws.md). Admins install it from the [plugin directory](../../marketplace/plugins.md). After that, anyone with access can say “set us up,” and Claude asks which systems you run, tests the connections, and lists anything still missing.
 
 ### We’re a process manufacturer. Is this for us?
 

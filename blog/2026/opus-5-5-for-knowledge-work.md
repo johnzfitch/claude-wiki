@@ -93,7 +93,7 @@ Next, Claude turned the analysis into a document that holds charts and interacti
 
 The manager then asked Claude to turn the doc into board slides that opened with the answer. For teammates who don't use Claude, docs export to Word, PDF, or Google Docs, and decks export to PowerPoint, PDF, or Google Slides.
 
-To see the whole project, including the Q&A, [watch the Opus 5.5 for Work session on demand](https://claude.com/resources/webinars/opus-5-5-for-work).
+To see the whole project, including the Q&A, [watch the Opus 5.5 for Work session on demand](../../events/webinars/opus-5-5-for-work.md).
 
 ## Try Opus 5.5 on your own work
 

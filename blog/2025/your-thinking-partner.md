@@ -27,7 +27,7 @@ Sometimes you need to talk through an idea before it's ready to write down. Voic
 
 A thinking partner isn't useful if it's stuck in one place. Claude now meets you where you're working: on mobile to draft messages, create calendar invites, or make plans using your location.
 
-In your browser with [Claude in Chrome](../../product/claude-in-chrome.md) to handle forms, extract data, and automate repetitive steps. And connected to tools like [Notion](https://claude.com/connectors/notion), [Canva](https://claude.com/connectors/canva), [Slack](https://claude.com/connectors/slack), [Linear](https://claude.com/connectors/linear), [Figma](https://claude.com/connectors/figma), [and more](https://claude.com/connectors) so Claude can pull in context and take action directly.
+In your browser with [Claude in Chrome](../../product/claude-in-chrome.md) to handle forms, extract data, and automate repetitive steps. And connected to tools like [Notion](../../marketplace/plugins/n/notion-connector.md), [Canva](../../marketplace/plugins/c/canva-connector.md), [Slack](../../marketplace/plugins/s/slack-connector.md), [Linear](../../marketplace/plugins/l/linear-connector.md), [Figma](../../marketplace/plugins/f/figma-connector.md), [and more](../../marketplace/plugins.md) so Claude can pull in context and take action directly.
 
 When you're ready to build, Claude can run analysis, create [polished documents, spreadsheets, and presentations](create-files.md), or help you [prototype websites and interactive tools](http://claude.ai/artifacts) right in the conversation.
 

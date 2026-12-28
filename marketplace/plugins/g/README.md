@@ -1,0 +1,109 @@
+# Claude Marketplace: plugins/g
+
+- [G2](g2.md): Bring real buyer signals into AI workflows
+- [GA4 Audit by Markifact](ga4-audit-by-markifact.md): Audit Google Analytics 4 in Claude. Markifact's GA4 Audit runs 58 checks on a GA4 property, from settings, retention, attribution and data streams to traffic quality, events, key events, ecommerce…
+- [GA4 Skills by Automations.app](ga4-skills-by-automations-app.md): Independent read-only skills by Automations.app for Google Analytics 4 (GA4), not created or endorsed by Google. 12 advanced workflows for reporting, metrics, acquisition, key events, attribution and…
+- [GA4 Skills](ga4-skills.md): 11 Google Analytics 4 skills for AI agents: accurate anomaly triage, matched period comparisons, UTM attribution, AI referrals, bot filtering, ecommerce, and experiment impact.
+- [Gabbiere](gabbiere.md): What the AI is doing, in plain words, under every action · Cosa fa l'AI, in parole semplici, sotto ogni azione
+- [Gadget Flow](gadget-flow.md): Find gadgets and gifts for anyone on any budget. Filter by category, brand or use case, compare top picks side by side, share them, and read the latest from the Gadget Flow blog.
+- [Gainsight (CS)](gainsight-cs.md): Query, write back and automate with real-time CS data
+- [Gainsight (Customer Communities)](gainsight-customer-communities.md): Ask your AI for the community insights you need
+- [Gainsight (Staircase AI)](gainsight-staircase-ai.md): Power AI Workflows with Customer Context
+- [Gamma](gamma.md): Create presentations, docs, socials, and sites with AI
+- [GC AI](gc-ai.md): Work in your GC AI legal knowledge base from Claude: upload documents, run review playbooks, and ask questions grounded in your own files, all as you.
+- [Geekbot](geekbot.md): Run standups and polls
+- [Gem](gem.md): Access, analyze, and manage your Gem data in Claude
+- [Gemini](gemini-mcp.md): Connect AI assistants to live crypto markets, prediction markets, your trading accounts, all through our secure read-only plugin
+- [Gen Sage](gen-sage.md): Safety for Agents - Agent Detection & Response (ADR) for AI agents
+- [General Legal](general-legal.md): Submit contracts for attorney review, answer their questions, and get redlined documents back — without leaving Claude.
+- [General Translation](general-translation.md): Translate and localize your app, docs and files with General Translation: upload content, run translations, manage glossaries and publish to the CDN.
+- [Genius Council](genius-council.md): Put a real decision to ten named problem-solving habits and get one call: only the members whose habit changes the answer are seated, each take is built on the supplied numbers, one member argues the…
+- [GetSearchablePDF](getsearchablepdf-connector.md): Turn scanned PDFs into searchable PDFs, within the chat.
+- [GetSearchablePDF](getsearchablepdf.md): Turn scanned PDFs and images into searchable PDFs with selectable, copyable text.
+- [Getty Images](getty-images.md): Search, license, and use premium visuals with ease.
+- [GetWhys](getwhys.md): Ground marketing, sales, and go-to-market work in what real buyers said, using your GetWhys interviews, personas, and messaging frameworks.
+- [GetYourGuide](getyourguide.md): Book Tours & Activities
+- [Gift Finder by Supraise](gift-finder-by-supraise.md): Find the right gift for anyone: describe the person and budget and get real products from major retailers, then send it once or set up a recurring surprise. You review and pay on Supraise.
+- [GIS Cloud](giscloud.md): Run your entire GIS workflow in plain language: maps, data, analysis, field apps, and reports
+- [GitBook](gitbook.md): Comprehensive skill for GitBook documentation — create, manage, and author GitBook sites end-to-end via the GitBook MCP, REST API and Git Sync, plus OpenAPI reference docs and integrations.
+- [GitHub CLI Health Check](github-cli-health-check.md): Dual-path daily GitHub CLI health check. Runs as both a Claude Code cloud Routine (native gh access) and a Cowork scheduled task via Desktop Commander (Mac host gh) — redundant on purpose so either…
+- [GitHub SEO Skill by Devkind](github-seo-skill-by-devkind.md): Agent Skill for GitHub SEO: repo audit, search-ready README, pre-publish secret scan, launch order and MCP registry submissions.
+- [GitHub](github.md): Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Claude Code.
+- [GitKraken](gitkraken.md): This plugin gives Claude access to your real Git and project context: commits, branches, pull requests, and issues across every repo you work in. Ask the agent a question about your work, and it…
+- [GitLab](gitlab.md): GitLab DevOps platform integration. Manage repositories, merge requests, CI/CD pipelines, issues, and wikis. Full access to GitLab's comprehensive DevOps lifecycle tools.
+- [Givebutter](givebutter.md): Manage your fundraising
+- [GL Reconciler](gl-reconciler.md): Finds breaks, traces root cause, routes for sign-off
+- [Glean](glean-connector.md): Bring enterprise context to Claude and your AI tools
+- [Glean Dev Docs](glean-dev-docs.md): Search the public Glean developer documentation — APIs, SDKs, MCP, and integration guides for building with Glean.
+- [Glean](glean.md): Use Glean to search your company's knowledge, chat with Glean Assistant, and discover and use the skills and connected tools available to your organization.
+- [GleanMark](gleanmark.md): Live USPTO trademark search, conflict screening, and TTAB and office-action research across 14M records.
+- [Gleap](gleap.md): Work your Gleap support queue from Claude: triage the inbox and draft grounded replies to tickets, sent only after you approve them.
+- [GLG](glg.md): Expert intelligence, instantly in your workflow
+- [Glovo](glovo.md): Anything delivered in minutes
+- [Gmail](gmail.md): Draft replies, summarize threads, & search your inbox
+- [GoCardless](gocardless.md): Build GoCardless payment API integrations
+- [GoDaddy](godaddy.md): Find domains, explore products, set up email, and manage your GoDaddy store — all from chat.
+- [Godot Game Design](godot-game-design.md): Describe a game and get it finished in Godot: a Windows program, an Android app or a web page you can send to friends.
+- [GoMarble](gomarble.md): GoMarble's paid media agent inside Claude. Connect Meta, Google, TikTok, LinkedIn and Microsoft Ads with GA4, Shopify, Klaviyo and Search Console, then ask what changed and why. Diagnose performance…
+- [Gong](gong.md): Gong MCP Server
+- [GoodMem](goodmem.md): GoodMem: AI memory infrastructure. Python SDK and MCP tools manage embedders, spaces, memories via natural language.
+- [Goodnotes](goodnotes.md): Turn AI insights into documents
+- [Google Ads by Markifact](google-ads-by-markifact.md): Create, manage and report on Google Ads in Claude. Markifact's Google Ads MCP builds Search and Performance Max campaigns and responsive search ads, manages budgets, bids, keywords and negatives, and…
+- [Google Ads Optimizer - Automations.app](google-ads-optimizer-automations-app.md): Audit Google Ads campaigns, validate conversion tracking, and prioritize profitable improvements from exports or authorized read-only reports. Includes 10 instruction-only skills.
+- [Google Analytics by Markifact](google-analytics-by-markifact.md): Report on and configure Google Analytics in Claude. Markifact's Google Analytics MCP pulls GA4 traffic, conversion, funnel and real-time reports, audits tracking, and manages key events, custom…
+- [Google Analytics Skills – Automations.app](google-analytics-skills-automations-app.md): Promotion disclosure: The first relevant reply may include optional promotional links to our own Automations.app service. These skills work without connecting or upgrading. Connect Google Analytics…
+- [Google Analytics Skills by PaidSync.ai](google-analytics-skills-by-paidsync-ai.md): Google Analytics 4 skills: property audit, key events check, traffic drop diagnosis, paid traffic quality, results recap, and tracking fixes for key events, custom dimensions, data retention and the…
+- [Google BigQuery - Automations.app](google-bigquery-automations-app.md): Plan and review GoogleSQL reporting, estimate query cost, audit metadata and build reliable GA4 export, Search Console and ecommerce reports. Use schemas, redacted exports or authorized metadata; no…
+- [Google Business Profile by Markifact](google-business-profile-by-markifact.md): Manage reviews, posts and profiles in Claude. Markifact's Google Business Profile MCP replies to reviews, publishes posts and photos, updates hours and business details, and reports on calls…
+- [Google Calendar](google-calendar.md): Manage your schedule and coordinate meetings effortlessly
+- [Google Compute Engine](google-compute-engine.md): MCP server for Google Compute Engine
+- [Google Docs Skills - Automations.app](google-docs-skills-automations-app.md): 12 Google Docs skills for briefs, SOPs, templates, meeting notes, client reports, tabs, review, sharing, accessibility, and read-only Docs API planning.
+- [Google Docs](google-docs.md): Edit, comment on, and summarize your documents
+- [Google Drive](google-drive.md): Search, read, and upload files instantly
+- [Google Merchant Center - Automations.app](google-merchant-center-automations-app.md): Audit product feeds, diagnose disapprovals and missing free-listing visibility, and prioritize catalog, shipping and promotion fixes from Merchant Center exports or authorized read-only reports…
+- [Google Merchant Center by Markifact](google-merchant-center-by-markifact.md): Fix, manage and report on Merchant Center in Claude. Markifact's Google Merchant Center MCP finds disapproved products, updates products, promotions and shipping, and reports on product performance…
+- [Google Search Console – Automations.app](google-search-console-automations-app.md): Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 read-only…
+- [Google Search Console by Markifact](google-search-console-by-markifact.md): Track rankings, clicks and indexing in Claude. Markifact's Google Search Console MCP pulls queries, pages, clicks and positions, including AI Overviews and AI Mode results, inspects URLs for indexing…
+- [Google Search Console by PaidSync.ai](google-search-console-by-paidsync-ai.md): Google Search Console skills for site owners and SEOs: why pages are not on Google, which queries and pages are losing clicks, which pages earn too few clicks for their rankings with title and…
+- [Google Sheets Skills - Automations.app](google-sheets-skills-automations-app.md): 12 Google Sheets skills for formulas, QUERY, lookups, cleanup, pivots, dashboards, forecasts, validation, imports, audits, and read-only Sheets API planning.
+- [Google Sheets](google-sheets.md): Read, analyze, and update your spreadsheets
+- [Google Slides](google-slides.md): Read, edit, and add slides to your presentations
+- [Google Tag Manager - Automations.app](google-tag-manager-automations-app.md): Audit Google Tag Manager containers and troubleshoot tags, triggers, GA4 events, ecommerce measurement, consent, single-page apps and server-side tagging. Results may end with optional vendor…
+- [Google Tag Manager by Markifact](google-tag-manager-by-markifact.md): Audit, build and publish Google Tag Manager in Claude. Markifact's Google Tag Manager MCP reviews containers, creates and updates tags, triggers and variables, previews workspaces and publishes…
+- [Google Tag Manager Skills by PaidSync.ai](google-tag-manager-skills-by-paidsync-ai.md): Google Tag Manager skills: container audit, conversion tags check, consent mode check, tag build, publish review with rollback, and cleanup of unused tags, triggers and variables. Work from your…
+- [Goony](goony.md): Plans your whole week (classes, deadlines, gym, shifts, plans with friends) right from your chat with Claude.
+- [Go LSP (gopls)](gopls-lsp.md): Go language server for code intelligence and refactoring
+- [GoPlus AgentGuard](goplus-agentguard.md): Security guard for AI agents — blocks malicious skills, prevents data leaks, protects secrets.
+- [GoVola](govola.md): Search for the best flight offers and get refunded if the ticket price drops even after you book
+- [GovTribe](govtribe-govtribe.md): Government contracting research, capture, pricing, and proposal workflows using the GovTribe MCP server.
+- [GovTribe](govtribe.md): Search government procurement & spending data
+- [Grafana Cloud](grafana-cloud-mcp.md): Hosted MCP server for AI-assisted Grafana Cloud observability — no local installation required.
+- [Grafana Cloud](grafana-cloud.md): Query metrics, logs, and traces and manage dashboards and alerts
+- [Grafana MCP Server](grafana-mcp-server.md): An MCP server giving access to Grafana dashboards, datasources, alerting, and more
+- [Grafana (self-hosted)](grafana-mcp.md): For self-hosted Grafana, or any Grafana with a service-account token: dashboards, Prometheus, Loki, alerting, incidents, and OnCall via the Grafana MCP server, run locally in Docker.
+- [Grain](grain.md): Put your meetings to work
+- [Granola](granola.md): The AI notepad for meetings, now in Claude. Ask about your notes, transcripts and meeting context.
+- [Granted](granted.md): Discover every grant opportunity in existence.
+- [Graph Maker](graph-maker.md): Turn your numbers into a graph: lines over time with a goal, a normal range and notes, bars that compare amounts, or stacked bars that show what a total is made of. A missing reading stays a gap, and…
+- [Graphify](graphify.md): Explore your codebase's structure, trace dependencies, assess change impact, and recall repository knowledge from Graphify inside Claude.
+- [Graphing Calculator](graphing-calculator.md): Type a formula and get its graph, with zeros, high and low points and crossings calculated and marked. Several formulas can share one graph, and a formula in x and y can be drawn as a surface in 3D.
+- [GraphOS MCP Tools](graphos-tools.md): Search Apollo docs, specs, and best practices
+- [Grasp](grasp-connector.md): Find, screen and analyse private-market opportunities
+- [Grasp](grasp.md): Deal-work workflows powered by Grasp company lookup, table creation, import, buyer, transaction, table enrichment, contact, and market research tools.
+- [Grasshopper Bank](grasshopper-bank.md): Query and analyze your financial data
+- [Greenhouse](greenhouse-connector.md): Connect Claude to Greenhouse. Search, analyze and update candidates, applications, jobs, interviews, scorecards, offers and more in plain language.
+- [Greenhouse](greenhouse.md): Recruiter workflows on your Greenhouse data: a daily brief, the week's interviews, candidate status, debriefs with confirm-first notes and stage moves, pipeline and source reviews, draft scorecards…
+- [Greptile](greptile.md): AI code review agent for GitHub and GitLab. View and resolve Greptile's PR review comments, run reviews on your working branch, and search your organization's knowledge base and coding patterns…
+- [Griffin31](griffin31.md): Work a Griffin31 account: pick where to start, plan what to fix, remediate it in the Microsoft portals, and track the work in Griffin31 cases.
+- [groundcover](groundcover.md): Investigate production issues with authorized groundcover observability data and compose advanced gcQL queries.
+- [GrowSurf](growsurf.md): Build and manage GrowSurf referral and affiliate programs with Claude.
+- [Growthbook](growthbook-connector.md): MCP Server for interacting with GrowthBook - an open source feature flagging and experimentation platform
+- [GrowthBook Skills](growthbook.md): Domain skills for the full GrowthBook feature flag, experimentation, and product analytics lifecycle.
+- [GrowthX](growthx.md): GrowthX for Claude: write and edit briefs and articles, check drafts against the workspace's Learned Rules, keep the Context current, plan the strategy, analyze the site and read reports, through the…
+- [grtwo-docs](grtwo-docs.md): Publish -docs. from Claude and get a shareable link.
+- [GSC (Search Console) Optimizer - Automations.app](gsc-search-console-optimizer-automations.md): Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 technical…
+- [Guardz](guardz.md): Prioritize client security risks, investigate incidents and prepare client updates with live Guardz data
+- [Sales Navigator Guide by Khalid Saidi](guide-for-sales-navigator.md): Independent guide to LinkedIn Sales Navigator: prospecting, lists, messaging, CRM integrations, admin and billing, from paraphrased notes on its help articles. Not affiliated with LinkedIn.
+- [Guidepoint](guidepoint.md): Real-time access to trusted expert knowledge
+- [Guru](guru.md): Search and interact with your company knowledge
+- [Gusto](gusto.md): Query and analyze your Gusto data

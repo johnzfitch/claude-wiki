@@ -58,6 +58,6 @@ AWS, Caylent, Deepsense AI, Deloitte, GitLab, Google Cloud, Quantium, Slalom, Tr
 
 ## Coding modernization resources
 
-- [Claude Code for Financial Services](https://claude.com/resources/webinars/claude-code-financial-services) (Webinar)
+- [Claude Code for Financial Services](../../events/webinars/claude-code-financial-services.md) (Webinar)
 - [The Code Modernization Playbook](https://resources.anthropic.com/code-modernization-playbook) (eBook)
 - [How AI helps break the cost barrier to COBOL modernization](../../blog/2026/ai-and-cobol-modernization-cost.md) (Blog)

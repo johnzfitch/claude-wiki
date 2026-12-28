@@ -201,7 +201,7 @@ Use the plugin to take the blueprint and your chosen reference implementation an
 
 - [Announcing Claude Commerce agents](../../blog/2026/claude-for-commerce-agents.md) (Blog)
 - [Fork the repository to get started](https://github.com/anthropics/commerce-agents) (Repo)
-- [Building Claude Commerce Agents](https://claude.com/resources/webinars/building-claude-commerce-agents) (Webinar)
+- [Building Claude Commerce Agents](../../events/webinars/building-claude-commerce-agents.md) (Webinar)
 - [The anatomy of effective commerce agents](../../blog/2026/the-anatomy-of-effective-commerce-agents.md) (Blog)
 - [Explore Claude Managed Agents](../../blog/2026/claude-managed-agents.md) (Blog)
 - [The Enterprise AI Transformation Guide for Retail](https://resources.anthropic.com/hubfs/The-Enterprise-AI-Transformation-Guide-for-Retail.pdf) (Guide)

@@ -1,0 +1,103 @@
+# Claude Marketplace: plugins/l
+
+- [La Growth Machine](la-growth-machine.md): Connect La Growth Machine to Claude — manage campaigns, leads, audiences and conversations directly from AI.
+- [Lacuna Research](lacuna-research.md): Literature search over 2.3M ML and AI papers with full text, author profiles and research directions.
+- [AI Chatbot Builder by Landbot](landbot.md): Build no-code AI chatbots and agents for your website and WhatsApp. Describe what you need and Claude builds it in Landbot. Nothing goes live until you say so. • Lead generation: capture leads, ask…
+- [Langfuse Observability](langfuse-observability.md): The Langfuse x Claude Code Observability Plugin
+- [Langfuse](langfuse.md): Skills for working with Langfuse, the open-source LLM engineering platform for tracing, prompt management, and evaluation.
+- [Laravel Boost](laravel-boost.md): Laravel development toolkit MCP server. Provides intelligent assistance for Laravel applications including Artisan commands, Eloquent queries, routing, migrations, and framework-specific code…
+- [lastminute.com](lastminute-com.md): Search, compare and book flights, dynamic packages (flight + hotel) and hotels across global airlines and hotel suppliers.
+- [LatchBio](latchbio.md): Analyze data and launch bioinformatics workflows
+- [LaTeX to PDF](latex-to-pdf.md): Get a resume, CV, cover letter, paper or set of slides as a PDF. Claude writes the LaTeX, or takes your .tex file or zipped project from a link, compiles it, checks the first page and the warnings…
+- [Lattice](lattice.md): Lattice, wherever you work.
+- [LaunchDarkly](launchdarkly.md): LaunchDarkly agent skills and MCP servers for feature flag management, AgentControl, and metrics
+- [LaunchNotes](launchnotes.md): Bring LaunchNotes into your AI assistant — draft your announcements, turn feedback into roadmap items, and recap how your launches land, in your own voice.
+- [Law Student](law-student.md): Drills Socratically, briefs cases, builds outlines, runs bar prep sessions tuned to your jurisdiction, grades IRAC practice, and plans the study schedule — without ever writing it for you.
+- [Lawstronaut](lawstronaut.md): 52+ million verified legal records, sourced directly from official authorities.
+- [Lawtern](lawtern.md): Zweryfikowane źródła prawa polskiego i UE (przepisy, orzecznictwo, decyzje, rejestry, kalkulatory) przez konektor MCP Lawtern oraz pakiet skilli kancelaryjnych: research, weryfikacja podmiotów…
+- [Lawve AI](lawve-ai.md): Discover expert-written skills for legal work
+- [LawVu](lawvu.md): Operating system for in-house legal teams
+- [LawY](lawy.md): Efficiently work with your legal matters and documents from within Claude.
+- [Layerz: Financial Models](layerz.md): Budgets, forecasts, business plans and cash flow plans your agent builds and keeps as live financial models: items, formulas, dependencies, scenarios. Five skills (first session, business plan…
+- [Lead Follow-Up for GoHighLevel](lead-follow-up-for-gohighlevel.md): See which GoHighLevel leads are waiting for an answer, get a ready SMS or email for each one, and send only what you approve. Also finds leads that went quiet, sets reminders and shows who replied…
+- [Leadfeeder](leadfeeder-connector.md): Find, enrich, and act on the companies on your site
+- [Leadfeeder](leadfeeder.md): Turn website visitor signals into pipeline. Six Leadfeeder-powered skills — Getting Started, Daily Visitor Brief, Visitor Company Brief, Outreach Companion, Find My Buyer, and Add to Pipeline — let…
+- [LeanData MCP](leandata-mcp.md): Connect Claude to LeanData to administer pools, manage meetings, and audit routing.
+- [Learn with Coursera](learn-with-coursera.md): Turn any learning intent into a personalized Coursera experience. Asks three quick questions (topic, familiarity, preferred format), searches Coursera's catalog, and delivers the right next step — a…
+- [Learning Commons](learning-commons-knowledge-graph.md): K-12 standards, skills, and learning progressions
+- [Learning Output Style](learning-output-style.md): Interactive learning mode that requests meaningful code contributions at decision points (mimics the unshipped Learning output style)
+- [dot.](leaveadot.md): Get feedback on anything you build in Claude.
+- [Leeward Product Management Toolkit](leeward-product-management-toolkit.md): Product management (PM) skills, commands and agents for the whole job: market research, competitive analysis, strategy, pricing, launch planning, PRDs, sprint planning, OKRs, stakeholder updates and…
+- [Legal Brain Agent](legal-brain-agent.md): 日本最大級の法律データベースを基盤にした、法務特化AIエージェント
+- [Legal Builder Hub](legal-builder-hub.md): Finds, evaluates, and installs community legal skills — with a security review gate before anything lands in your environment.
+- [Legal Clinic](legal-clinic.md): Sets up the clinic, onboards students, runs structured intake, tracks deadlines with malpractice-aware caution, and hands off cases at semester end — built within ABA Formal Op. 512.
+- [Legal Data Hunter](legal-data-hunter.md): Search 23M+ legal docs in 160+ jurisdictions.
+- [Legal](legal.md): Speed up contract review, NDA triage, and compliance workflows for in-house legal teams. Draft legal briefs, organize precedent research, and manage institutional knowledge.
+- [LegalZoom](legalzoom-connector.md): Attorney guidance & tools for business & personal needs
+- [LegalZoom](legalzoom.md): LegalZoom Plugin - AI-powered business legal assistance with contract review and attorney consultation
+- [Legistry](legistry.md): Gründung, Buchführung und Jahresabschluss für GmbH und UG: Buchungen und Belege nachschlagen, Rechnungen schreiben und Meldungen an Finanzamt und Gewerbeamt vo…
+- [Legora](legora.md): Ask legal questions and get grounded answers with citations.
+- [lemlist](lemlist.md): AI agents find signals, enrich leads, enable outreach
+- [Lens Studio](lens-studio.md): An agentic AI system that help you build, debug, and generate Lenses for Snapchat and Spectacles
+- [LetMeWatch](letmewatch.md): Give Claude eyes for video. Extracts key frames using scene detection and lets Claude analyze screen recordings, bug reports, tutorials, and any video content.
+- [LetsBot](letsbot.md): Manage your Letsbot conversations and get smart reports
+- [LetsFG | Book the best flights or hotels](letsfg.md): Don't book before checking here: same hotels often 20% cheaper, every airline in the world, real trip costs. Then we book it for you.
+- [Levels](levels.md): Use your Levels glucose, meals and lab data in Claude, and log from the chat.
+- [Lifesight](lifesight.md): Lifesight is an agentic marketing measurement platform that combines MMM and Causal Attribution to measure incremental ROI, forecast outcomes and optimize budg…
+- [Light](light.md): Work with your Light finance data in Claude
+- [Lightbringer](lightbringer.md): Patent and invention management for your AI assistant — search your portfolio, draft, validate and submit inventions, and collaborate on patent reviews without…
+- [Lightfield](lightfield.md): CRM that remembers everything and works for you.
+- [LILT](lilt.md): High-quality translation with human verification
+- [Lindo AI](lindo-ai.md): Create websites, pages, and blog posts with AI. Manage clients and credits.
+- [Linear](linear-connector.md): Manage issues, projects & team workflows in Linear
+- [Linear](linear.md): Linear issue tracking integration. Create issues, manage projects, update statuses, search across workspaces, and streamline your software development workflow with Linear's modern issue tracker.
+- [LinkedIn Ads by Markifact](linkedin-ads-by-markifact.md): Create, manage and report on LinkedIn Ads in Claude. Markifact's LinkedIn Ads MCP builds campaigns, lead gen forms and image, video and document ads, manages budgets, bids and targeting, and reports…
+- [LinkedIn Ads Optimizer – Automations.app](linkedin-ads-optimizer-automations-app.md): Audit LinkedIn Ads in Campaign Manager for B2B pipeline, Lead Gen Forms, targeting, creative, objectives, Insight Tag, Conversions API, attribution, budgets and experiments. Includes 12…
+- [LinkedIn Ads Skills by PaidSync.ai](linkedin-ads-skills-by-paidsync-ai.md): LinkedIn Ads skills for Campaign Manager: account audit, wasted spend by job title, seniority and company, Insight Tag and conversion tracking check, Lead Gen Forms review and build, campaign build…
+- [LinkedIn Hiring Pro](linkedin-hiring-pro.md): Draft, review, and post one free LinkedIn job from Claude.
+- [LinkedIn Posts Skills - Automations.app](linkedin-posts-skills-automations-app.md): 12 LinkedIn organic post skills for editorial planning, thought leadership, tutorials, case studies, launches, carousels, media, polls and analytics. Instruction-only, no built-in network client or…
+- [Linkly](linkly-connector.md): Create and manage short links, track click analytics, and automate URL management.
+- [Linkly](linkly.md): Create branded short links, track click analytics, and keep the links in your docs healthy — powered by the official Linkly MCP connector.
+- [LinkSquares](linksquares.md): Automate legal intake and contract intelligence — create agreements, manage legal requests, and search your contract data directly from Claude.
+- [Liquid LSP](liquid-lsp.md): LSP integration for Shopify Liquid templates via the Shopify CLI theme language server.
+- [Liquid Skills](liquid-skills.md): Liquid language fundamentals, CSS/JS/HTML coding standards, and WCAG accessibility patterns for Shopify themes
+- [Listen Labs](listen-labs.md): Analyze user insights from Listen Labs
+- [Litera](litera.md): Compare documents with a legal-grade redline and search your firm’s clients, matters, relationships, finances, and experience, all inside Claude.
+- [Litigation Legal](litigation-legal.md): Manages the litigation portfolio — matters, deadlines, holds, demands, outside counsel — and does the work: claim charts (patent and civil), chronologies, depo prep, privilege logs, brief drafting…
+- [Litmus MCP](litmus-mcp.md): Connect Claude to Litmus Edge industrial devices through your Litmus MCP Server.
+- [Livestorm](livestorm.md): Manage and analyze your webinars from Claude
+- [Living World Kit Lite for RPG Maker by oasis-b](living-world-kit-lite-rpg-maker-oasis-b.md): Claude finds the bugs in your RPG Maker MV or MZ project and shows how to fix them. Comes with its own MCP server, so big projects are checked faster and more exactly. Free and read only.
+- [LlamaParse](llamaparse.md): Turn your documents into agent-ready context for Claude
+- [Lloyd by The L Suite](lloyd.md): Inhouse counsel insights for members of The L Suite
+- [Local Falcon](local-falcon-7832b1.md): Monitor and improve visibility across AI search platforms (ChatGPT, Gemini, Grok, Google AI Overviews, AI Mode) and in local search (Google Maps, Apple Maps) w…
+- [Local Falcon](local-falcon.md): AI visibility and local search intelligence platform
+- [Logfire](logfire.md): Add Logfire observability to Python applications with auto-instrumentation for FastAPI, httpx, asyncpg, SQLAlchemy, a...
+- [LogMeIn Resolve](logmein-resolve.md): RMM and unified endpoint management (UEM) for IT teams and MSPs — manage devices, tickets, and alerts, start remote support, and connect Resolve with your othe…
+- [Logo Generator](logo-generator.md): Brand mark studio: draw a vector symbol and wordmark from your brand name and palette, saved in your MegaScenes library. Brand marks drawn without a generative media model.
+- [LogRocket](logrocket.md): Connect Claude Code to LogRocket to query session replays, metrics, issues, and user behavior using natural language.
+- [LOIS](lois.md): Ask questions about your Filevine matter documents and get answers grounded in them.
+- [LSEG](london-stock-exchange-group.md): Access best in class data & analytics across a broad spectrum of asset classes.
+- [Long Session](long-session.md): Tells Claude to write a handoff when the context passes a token threshold (once per 50k band, and before running a plan approved late), checks CLAUDE.md and skill files against size budgets, and adds…
+- [Looker](looker.md): Connect to Looker and interact with your data using LookML.
+- [Loomi Connect](loomi-connect.md): Bloomreach's layer for exposing commerce intelligence, marketing, analytics, and search.
+- [Loopio](loopio.md): Search approved response content, answer entire RFPs, and manage projects effortlessly.
+- [Loops](loops.md): Run Loops with Claude
+- [Lorikeet](lorikeet.md): A universal concierge for complex businesses
+- [Lovable](lovable-connector.md): Build, iterate, inspect, and deploy Lovable apps
+- [Lovable](lovable.md): Build, run and grow real apps from Claude with Lovable. Bundles the official Lovable MCP server (remote, OAuth 2.1) with 13 skills: launch pages, a CRM filled with lookalike customers, research and…
+- [LSEG](lseg.md): Price bonds, analyze yield curves, evaluate FX carry trades, value options, and build macro dashboards using LSEG financial data and analytics.
+- [Lua LSP](lua-lsp.md): Lua language server for code intelligence
+- [Lucid](lucid-connector.md): Ideate, diagram, and align teams
+- [Lucid](lucid.md): Create diagrams, flowcharts, process maps, and whiteboards your team can edit in Lucidchart and Lucidspark
+- [Lukka Prediction Markets Data MCP](lukka-predmar.md): Prediction market intelligence across several venues, including Kalshi and Polymarket: market discovery, classification, pricing, open interest and volume.
+- [Lumen](lumen.md): Precise local semantic code search via MCP. Indexes your codebase with Go AST parsing, embeds with Ollama or LM Studi...
+- [Lumin](lumin-82219f.md): Smarter Workflows for Files and Signatures
+- [Lumin](lumin.md): Contracts, templates, e-signatures and PDFs, all handled in Lumin from your Claude chat.
+- [Lumnia](lumnia.md): Draft legal requests, shortlist law firms and compare proposals in Claude. Send invitations through Lumnia or, with your approval, your connected mail tool such as Outlook. Confirm the engagement in…
+- [Lumonic](lumonic.md): Analyze portfolio data and reporting in Claude
+- [LunarCrush](lunarcrush.md): Add real-time social media data to your searches
+- [Lusha](lusha-connector.md): Find and enrich B2B contacts and companies
+- [Lusha Talent Sourcing](lusha-talent-sourcing.md): Lusha Talent Sourcing: Find best-fit talent, get verified contact details, and see who may be open to a move.
+- [Lusha](lusha.md): Prospect, enrich, and build call-ready lead lists using Lusha's B2B intelligence platform — verified phone numbers, company signals, and lookalike targeting.
+- [Lyrenth](lyrenth.md): Read any web page as a clean, token-efficient AIDocument.
+- [LZ Virtual Mail](lz-virtual-mail.md): Manage your physical mail from anywhere

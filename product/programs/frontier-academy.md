@@ -55,4 +55,4 @@ The FDE Residency is in early access with a select group of customers and partne
 
 - [Claude Academy](https://academy.claude.com/) (Open to everyone)
 - [Certifications and Partner Basecamp](https://anthropic.skilljar.com/page/claude-partner-network-learning-path) (For partner organizations)
-- [Claude Marketplace](https://claude.com/marketplace) (For teams using Claude)
+- [Claude Marketplace](../../marketplace/overview.md) (For teams using Claude)

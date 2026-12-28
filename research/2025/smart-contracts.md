@@ -360,7 +360,7 @@ Our findings have implications that extend far beyond blockchain exploits. The s
 
 Importantly, the same agents capable of exploiting vulnerabilities can also be deployed to patch them. We hope that this post helps to update defenders' mental model of the risks to match reality—now is the time to adopt AI for defense.
 
-*If you want to contribute to work like this, Anthropic is [hiring](https://www.anthropic.com/careers) LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like [MATS](https://www.matsprogram.org/) (the program that hosted Winnie and Cole, the two primary authors of this study) or [Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/) that offer excellent entry points.*
+*If you want to contribute to work like this, Anthropic is [hiring](../../company/careers.md) LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like [MATS](https://www.matsprogram.org/) (the program that hosted Winnie and Cole, the two primary authors of this study) or [Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/) that offer excellent entry points.*
 
 ## Appendix
 

@@ -20,4 +20,4 @@ Anthropic plans to officially open its first office in Asia in the coming months
 
 The Japanese HQ will also allow Anthropic to deepen its partnerships with businesses, policymakers, platform partners like Amazon Bedrock and Google Cloud Vertex, and academic and creative industries in Japan and across Asia.
 
-For more information about current career opportunities at Anthropic Japan, visit [anthropic.com/careers](http://anthropic.com/careers).
+For more information about current career opportunities at Anthropic Japan, visit [anthropic.com/careers](../../company/careers.md).

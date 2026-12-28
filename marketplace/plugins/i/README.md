@@ -1,0 +1,77 @@
+# Claude Marketplace: plugins/i
+
+- [IBISWorld](ibisworld.md): Financials, risk data and analysis on 50,000 industries
+- [ICD-10 Codes](icd-10-codes.md): Access ICD-10-CM and ICD-10-PCS code sets
+- [ICE Data Services](ice-data-services.md): Analyze U.S. fixed income trade and reference data
+- [Internet Computer](icp.md): Ask questions and perform actions across Internet Computer (ICP) apps using your Internet Identity.
+- [IDC Quanta](idc-quanta-connector.md): IDC Quanta connects Claude to 60+ years of trusted and proprietary IDC research and data embedded into your answers, outputs and artefact, with every figure ci…
+- [IDC Quanta](idc-quanta.md): IDC market intelligence and technology sourcing in Claude, grounded in live IDC data with cited sources. Ask about market size and forecasts, vendor share and rankings, IT spending, MarketScape…
+- [idealista](idealista.md): Find properties to buy or rent
+- [Idiolect](idiolect.md): Make Claude write in your real writing voice.
+- [IDMP Plugin](idmp-plugin.md): TDengine IDMP plugin with packaged skills for discovery, schema inspection, and safe operational workflows.
+- [IFTTT](ifttt.md): Connect, control, and automate 1,000+ apps with IFTTT
+- [iHatePosting](ihateposting.md): Social media automation skill for the iHatePosting CLI, for scheduling posts, managing integrations, uploading media, and tracking analytics across 15 platforms including X, LinkedIn (profiles and…
+- [IHME GBD](ihme-gbd.md): Explore IHME Global Burden of Disease data: causes of death, disease burden, and risk factors worldwide.
+- [Image Enhancer](image-enhancer.md): Image enhancer: sharpen and restore a blurry, noisy or old photo from your MegaScenes library, with cleaner detail, less grain and restored faces, at a higher resolution.
+- [Image Generator](image-generator.md): Shape illustration: assemble a modular pattern tile from explicit shapes, repetitions, layout and palette, saved in your MegaScenes library. Pattern tiles composed without a generative media model.
+- [Image Upscaler](image-upscaler.md): Image upscaler: enlarge, enhance and sharpen an image from your MegaScenes library to 2x or 4x for print, wallpapers and 4K screens. The larger file is generated in seconds.
+- [iManage Work](imanage.md): Governed knowledge. AI ready.
+- [iMessage](imessage.md): iMessage channel for Claude Code — reads chat.db directly, sends via AppleScript. Built-in access control; manage pairing, allowlists, and policy via /imessage:access.
+- [incident.io](incident-io-connector.md): See and manage everything in incident.io
+- [incident.io](incident-io.md): Makes your agent fluent in incident.io: responding to and investigating incidents, working with on-call schedules and escalations, and authoring the operational content — runbooks, skills, and…
+- [Indeed](indeed.md): Search for jobs on Indeed
+- [Inductive Bio](inductive-bio.md): State-of-the-art ADMET prediction models for drug discovery
+- [InfiniteWatch MCP](infinitewatch-mcp.md): Analyze customer interactions, identify trends, and uncover operational risks with InfiniteWatch in Claude
+- [Infobip Documentation](infobip-documentation.md): Search and browse Infobip docs from Claude
+- [Infobip Message](infobip-message.md): Send SMS, RCS, MMS, and Viber messages through Infobip in Claude
+- [Infor Industry AI for Claude](infor-industry-ai-for-claude.md): For buyers, production planners and customer service reps in Infor M3: the buyer's morning view and delayed-PO impact analysis, the planner's at-risk manufacturing orders with fixes, and the rep's…
+- [Infor](infor.md): Unlock Claude for your Infor apps with Velocity Suite. Get live answers and take action on orders, inventory, production, and finance, all within your own Info…
+- [Informatica Catalog Discovery](informatica-catalog-discovery.md): The Catalog Discovery MCP server allows your AI agents to discover and explore enterprise data assets in Cloud Data Governance and Catalog
+- [Informatica Data Exploration](informatica-data-exploration.md): Domain-agent MCP for data exploration and MDM entity discovery in IDMC. Exposes the Claire discovery agent's skills for exploring dataset content and mastered…
+- [Informatica](informatica-for-claude-platform.md): Governed catalog discovery for Informatica Intelligent Data Management Cloud.
+- [InfoTrack](infotrack.md): Australian legal, property and compliance searches
+- [Infrahub](infrahub.md): A Claude Code plugin to support developing on top of Infrahub. Includes skills for schemas, objects, checks, generators, transforms, menus, data analysis, repo auditing, concept teaching, and…
+- [InHeat Control](inheat-control.md): InHeat Control for Claude: ask about the buildings, apartments and controllers you manage in InHeat Admin. Read-only. For InHeat customers in the European Union.
+- [Inkbox](inkbox.md): Email, SMS, iMessage, and WhatsApp for AI agents
+- [Insider One](insider-one.md): Query Insider One CDP and APIs using natural language
+- [Insight Timer](insight-timer.md): Emotional health & sleep
+- [Instacart](instacart.md): Groceries and more delivered as fast as 30 minutes
+- [Instagram Insights – Automations.app](instagram-insights-automations-app.md): Analyze Instagram Insights for professional accounts: Reels, Stories, carousels, reach, engagement, retention, and follower growth. Nine read-only skills for reporting and experiments from authorized…
+- [Instagram Posts Skills - Automations.app](instagram-posts-skills-automations-app.md): 12 practical Instagram Posts Agent Skills for static feed post briefs, single-image design, carousel storyboards, captions, educational and product posts, offers, social proof, brand voice…
+- [Instagram Reels Skills - Automations.app](instagram-reels-skills-automations-app.md): 12 instruction-only Instagram Reels skills for concepts, hooks, scripts, storyboards, pacing, captions, covers, accessible editing, production briefs, series, Insights analysis and creative tests.
+- [Instagram](instagram.md): Answer Instagram DMs and comments from Claude: sign in with Instagram to see your conversations and comments and send the replies you approve, or paste a conversation to get a reply drafted in your…
+- [Instrumentl](instrumentl.md): Find, evaluate, and manage your grants
+- [Intapp Celeste](intapp-celeste.md): Securely, compliantly access Intapp Celeste products
+- [Interactive Brokers (IBKR)](interactive-brokers.md): Trade, invest, analyze, and manage global markets
+- [Intercom](intercom-connector.md): Access to Intercom data for better customer insights
+- [Intercom](intercom.md): Intercom integration for Claude Code. Search conversations, analyze customer support patterns, look up contacts and companies, and install the Intercom Messenger. Connect your Intercom workspace to…
+- [Interior Design AI](interior-design-ai.md): Room plan studio: turn a room brief into a finished top-down furniture plan with a style palette, saved in your MegaScenes library. Room plans composed without a generative media model.
+- [Intralinks DealCentre AI](intralinks-dealcentre-ai.md): AI-powered access to DealCentre AI data rooms for M&A due diligence
+- [Introhive](introhive.md): Power your AI with firm-wide relationship intelligence
+- [Intuit Accountant Suite](intuit-accountant-suite-connector.md): Categorize, reconcile, close and report on QuickBooks client books, built for accounting and bookkeeping firms.
+- [Intuit Accountant Suite](intuit-accountant-suite.md): Bring your client books and firm permissions into Claude. Don't have an Intuit Accountant Suite account? Create a free account to get started. Switch between clients in one conversation with the same…
+- [Intuit Credit Karma](intuit-credit-karma.md): Credit score factors & insights
+- [Intuit Developer](intuit-developer-connector.md): Build and test integrations with Intuit APIs.
+- [Intuit Developer](intuit-developer.md): Build QuickBooks integrations with the Intuit Developer Platform — workspace and app setup, sandbox management, browser OAuth, and generate verified QuickBooks API calls through the Intuit Developer…
+- [Intuit Mailchimp](intuit-mailchimp.md): Create marketing campaigns
+- [Intuit QuickBooks](intuit-quickbooks-labs.md): Categorize bank transactions, reconcile accounts, send invoices, and run reports with QuickBooks in Claude.
+- [\[Retiring\] Intuit QuickBooks](intuit-quickbooks.md): This connector is retiring. It leaves the directory on Dec 22, 2026 and stops working in January 2027. To keep using QuickBooks in Claude, connect Intuit QuickBooks, or Intuit Accountant Suite [Beta]…
+- [Intuit TurboTax](intuit-turbotax.md): Estimate tax refunds and connect with live tax experts
+- [Invesco for Advisors](invesco-for-advisors.md): Tools to help solve your investing and business challenges
+- [Investment Banking](investment-banking.md): Investment banking productivity tools: client and market insights, deck creation, financial analysis, and transaction management
+- [Invezgo](invezgo.md): Indonesian stock market data (IDX/BEI): prices, broker summary, foreign flow, shareholders, financials, and screener, plus your Invezgo portfolio and watchlist.
+- [Invoices & Payments for GoHighLevel](invoices-payments-for-gohighlevel.md): See who owes you money in GoHighLevel and for how long, send invoices and payment reminders you approve first, set up recurring invoices, check what was paid, and record cash or bank payments. You…
+- [IONOS Cloud MCP](ionoscloud-mcp.md): Inspect and manage IONOS CLOUD infrastructure via MCP
+- [IP Author](ip-author.md): Patent search and analysis
+- [IP Legal](ip-legal.md): Runs first-pass trademark clearance and freedom-to-operate triage, screens invention disclosures for initial patentability, drafts and triages cease-and-desist letters and DMCA takedowns (send and…
+- [IPGeolocation.io MCP Server](ipgeolocation-io-mcp-server.md): Official MCP server for IP geolocation, IP security, abuse contacts, ASN, timezone, astronomy, and user-agent parsing.
+- [iQuota Hotels](iquota-hotels.md): Search live availability and book independent hotels, apartments and villas directly with the property, through the iQuota MCP server. The traveller pays the property.
+- [Ironclad Contracts](ironclad.md): Plain language search for faster contract answers and manage your contractual obligations
+- [IronFlock](ironflock-connector.md): Connect Claude to your industrial machines and IoT data with IronFlock, bringing real-world manufacturing insights into your AI workflows.
+- [IronFlock](ironflock.md): Connect Claude to IronFlock in the cloud with browser sign-in. Work with devices, apps, alarms, logs and project data. Add the optional IronFlock Appliance plugin for a direct connection to a local…
+- [isolved People Cloud](isolved.md): Your isolved data, inside Claude
+- [Isometric](isometric.md): Agentic certification for the industrial economy
+- [item](item.md): Search, analyze, and act on CRM data
+- [itinovo CRM](itinovo-crm.md): Work on itinovo, the CRM for travel agencies, tour operators and DMCs, by talking to Claude: turn a client's request into a draft quote, follow up the quotes waiting for an answer, load suppliers'…
+- [iubenda: Privacy policy & cookie banner](iubenda.md): GDPR and CCPA compliance: cookie consent, cookie scanner, and terms and conditions
+- [Ivo](ivo.md): Explore your contracts, ask questions with supporting evidence, and build renewal calendars with Ivo.

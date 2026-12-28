@@ -119,7 +119,7 @@ Our work is a step towards understanding the persuasive capabilities of language
 
 Similar to recent work by [Salvi et al. (2024)](https://arxiv.org/abs/2403.14380), which explored the persuasive effects of language models in interactive and personalized settings for more divisive topics, we are actively extending our work to more interactive, dialogue-based contexts. Additionally, it will be important to investigate real-world impacts beyond people's stated opinions—do persuasive AI arguments actually influence people's decisions and actions? Further research and responsible deployment practices will be required to mitigate the potential risks of rapidly advancing, and increasingly persuasive, language models.
 
-If you’re interested in pursuing these research ideas or other ways in which AI might affect society, [we’re hiring](https://www.anthropic.com/careers#open-roles) for our Societal Impacts team and we’d love to hear from you!
+If you’re interested in pursuing these research ideas or other ways in which AI might affect society, [we’re hiring](../../company/careers.md#open-roles) for our Societal Impacts team and we’d love to hear from you!
 
 If you’d like to cite this post you can use the following Bibtex key:
 

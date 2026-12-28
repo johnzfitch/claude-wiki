@@ -9,7 +9,7 @@ published: 2026-10-27
 
 *Best practices for managing costs and measuring return on investment for Claude Code on Google Cloud.*
 
-As organizations delegate more work to Claude Code, spend grows with it, and platform teams need a way to both control costs and understand impact. Inspired by [a recent webinar](https://www.anthropic.com/webinars/how-to-control-costs-and-show-roi-for-claude-code-on-google-cloud) with Google Cloud, we share how organizations using Claude Code can better track and optimize these considerations on Google Cloud, including three core levers: control, track, and prove.
+As organizations delegate more work to Claude Code, spend grows with it, and platform teams need a way to both control costs and understand impact. Inspired by [a recent webinar](../../events/webinars/control-costs-show-roi-code-google-cloud.md) with Google Cloud, we share how organizations using Claude Code can better track and optimize these considerations on Google Cloud, including three core levers: control, track, and prove.
 
 ## Controls for managing Claude Code spend
 

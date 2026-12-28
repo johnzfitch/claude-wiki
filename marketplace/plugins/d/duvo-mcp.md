@@ -1,0 +1,28 @@
+---
+title: "Duvo"
+source_url: https://claude.com/marketplace/plugins/duvo-mcp
+description: "Create, monitor, and manage your Duvo automations"
+updated: 2026-12-28
+---
+
+# Duvo
+
+Create, monitor, and manage your Duvo automations
+
+[Add to Claude](https://claude.ai/directory/c18411ac-92ca-44ca-92d6-e58ef0a58259)
+
+- **Developer tier:** Verified
+- **Categories:** Data & analytics, Developer tools, Productivity
+- **Made by:** [Duvo](https://duvo.ai/)
+- **Sign-in:** Required
+- **Plugin URL:** `https://api.duvo.ai/v2/mcp`
+- **Listed:** July 2026
+- **More info:** [Documentation](https://docs.duvo.ai/mcp/overview), [Support](mailto:info@duvo.ai), [Privacy policy](https://www.duvo.ai/privacy)
+
+Connect your Duvo workspace to start and monitor agent runs, manage case queues, and pull up Clarity processes and Pulse dashboards.
+
+## Tools
+
+`answerPulseDashboardQuestion`, `assignCaseLabels`, `assignClarityProcessLabels`, `attachPulseDashboardConnection`, `attachRevisionIntegrations`, `attachRevisionLogin`, `attachRevisionSecret`, `authorizeMcpOAuth`, `bulkReprocessCases`, `bulkUpdateCasePriority`, `bulkUpdateCaseStatus`, `checkMcpOAuth`, `consumeAgentSuggestion`, `createAgent`, `createAgentCaseTrigger`, `createAgentFolder`, `createCases`, `createClarityLandscapeNode`, `createClarityProcess`, `createClarityProcessLabel`, `createClarityProcessLink`, `createConnection`, `createCredential`, `createCustomIntegration`, `createEvalRubric`, `createFileUploadUrl`, `createOrgTeam`, `createPulseDashboard`, `createQueue`, `createQueueLabel`, `createRevision`, `createSandbox`, `createSandboxUploadUrl`, `createSchedule`, `createSecret`, `createSkill`, `deleteAgent`, `deleteAgentCaseTrigger`, `deleteAgentFolder`, `deleteAllNotifications`, `deleteCase`, `deleteClarityLandscapeNode`, `deleteClarityProcessLabel`, `deleteClarityProcessLink`, `deleteConnection`, `deleteCredential`, `deleteCustomIntegration`, `deleteEvalRubric`, `deleteFile`, `deletePulseDashboard`, `deleteQueue`, `deleteQueueLabel`, `deleteReadNotifications`, `deleteSchedule`, `deleteSecret`, `deleteSkill`, `detachPulseDashboardConnection`, `detachRevisionLogin`, `detachRevisionSecret`, `dismissNotification`, `downloadSkill`, `duplicatePulseDashboard`, `exportPulseDashboardHtml`, `generateClarityProcessLandscape`, `getAgent`, `getAgentCaseTrigger`, `getAgentMemoryFile`, `getAgentSuggestion`, `getCase`, `getClarityCapture`, `getClarityHierarchyPeople`, `getClarityProcess`, `getClarityProcessLandscape`, `getClarityProcessSnapshot`, `getClarityProcessTree`, `getConnection`, `getConnectionCredentials`, `getCredential`, `getEvalRubrics`, `getEvalScores`, `getFileContent`, `getFileDownloadUrl`, `getLegacyClarityProcess`, `getNotification`, `getNotificationCounts`, `getOrgInsightsHeadline`, `getOrgInsightsMetrics`, `getOrgInsightsUsageChart`, `getProfile`, `getPulseDashboard`, `getPulseDashboardHtml`, `getPulseDashboardPdf`, `getPulseDashboardVersionHtml`, `getQueue`, `getRevision`, `getRevisionCaseQueueSetup`, `getRun`, `getRunEvaluation`, `getSecret`, `getSkillFileContent`, `getTeam`, `getUnreadNotificationCount`, `inviteOrgMember`, `listAgentCaseTriggers`, `listAgentFolders`, `listAgentMemoryFiles`, `listAgentRevisions`, `listAgentSchedules`, `listAgentSuggestions`, `listAgentTriggerTypes`, `listAgentTriggers`, `listAgents`, `listAvailableClarityProcessLabels`, `listCaseLabels`, `listCaseRunRecentMessages`, `listCaseRuns`, `listCases`, `listClarityExtraCaptureRequests`, `listClarityLandscapeCaptures`, `listClarityProcessAssignedLabels`, `listClarityProcessLabels`, `listClarityProcessLinks`, `listClarityProcessSnapshots`, `listClarityProcessSummaries`, `listClarityProcesses`, `listConnections`, `listCredentials`, `listFiles`, `listIntegrations`, `listMyOrganizations`, `listMyTeams`, `listNotifications`, `listOrgTeams`, `listPluginCatalog`, `listPulseDashboardConnections`, `listPulseDashboardMessages`, `listPulseDashboardVersions`, `listPulseDashboards`, `listQueueAgents`, `listQueueLabels`, `listQueues`, `listRevisionIntegrationConnections`, `listRevisionIntegrationQueues`, `listRevisionIntegrations`, `listRevisionLogins`, `listRevisionSecrets`, `listRunMessages`, `listRuns`, `listSandboxFiles`, `listSecrets`, `listSkillAssignments`, `listSkillFiles`, `listSkills`, `listSystemSkills`, `listTeamMembers`, `markAllNotificationsRead`, `markNotificationRead`, `moveAgent`, `moveAgentsToFolder`, `movePulseDashboard`, `pinRevisionIntegrationConnection`, `postRunMessage`, `previewAgentCaseTriggerConflicts`, `probeMcpServer`, `promoteRevision`, `proposeClarityLandscapeProcess`, `publishPulseDashboard`, `refreshPulseDashboard`, `rejectAgentSuggestion`, `removeRevisionIntegration`, `renameFile`, `replaceEvalRubrics`, `replaceRevisionIntegrationQueues`, `respondToHumanRequest`, `restorePulseDashboardVersion`, `searchCases`, `sendPulseDashboardMessage`, `setClarityLandscapeNodePlacement`, `setClarityLandscapePriorities`, `startNativeOAuth`, `startRun`, `stopPulseDashboardMessage`, `stopRun`, `unlinkCaseLabels`, `unlinkClarityProcessLabels`, `unpinRevisionIntegrationConnection`, `updateAgent`, `updateAgentCaseTrigger`, `updateAgentFolder`, `updateClarityLandscapeNode`, `updateClarityProcessLabel`, `updateClarityProcessLink`, `updateConnection`, `updateCredential`, `updateEvalRubric`, `updateFileContent`, `updatePulseDashboard`, `updateQueue`, `updateQueueLabel`, `updateRevision`, `updateSchedule`, `updateSecret`, `updateSkillFile`, `uploadSandboxFile`, `upsertAgentTrigger`
+
+Only use plugins from developers you trust. Anthropic does not control which tools developers make available and cannot verify that they will work as intended or that they won’t change.

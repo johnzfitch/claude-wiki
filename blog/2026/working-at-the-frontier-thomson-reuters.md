@@ -37,7 +37,7 @@ The change shows up in what customers report. Research that "would take dozens o
 
 For Thomson Reuters, building agents isn't about creating a smarter chatbot. It reflects a new way to deliver existing products. Hron and his team set out to teach an agent to use all the tools the company used to offer as standalone software. A single agent now has access to hundreds of company tools — simultaneously.
 
-That shift changed how Thomson Reuters [evaluated models](https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model). "Our big test for Claude is to really assess how good it is at making plans and using these tools effectively and correctly," he says.
+That shift changed how Thomson Reuters [evaluated models](../../events/webinars/evals-ai-agents-product-builders-most.md). "Our big test for Claude is to really assess how good it is at making plans and using these tools effectively and correctly," he says.
 
 CoCounsel Legal shows what that looks like. It used to run separate skills one after another. Rebuilt on the [Claude Agent SDK](../2025/building-agents-claude-agent-sdk.md), it now plans, delegates, and orchestrates across tools and content sources in real time, so a professional can define the outcome instead of dictating every step. Customer data remains protected and is not used to train third-party models.
 

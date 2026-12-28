@@ -47,7 +47,7 @@ Sales is full of people who got into the job for the customer conversations. Cla
 
 Two patterns from my own week are worth taking back to a sales team.
 
-The first is to put prep on a schedule. Scheduled tasks run themselves; I don’t have to remember to do any of the small daily tasks that end up taking a fair bit of time collectively. Encoding the team's required format into the skill matters too: my forecast lands in the exact layout my leadership reads, so my Monday time goes to commentary instead of formatting. If you want a starting point for your setup, Anthropic's [Sales plugin](https://claude.com/plugins/sales) ships with baseline skills, including the call prep one. Those are meant to be customized to match how your team actually works.
+The first is to put prep on a schedule. Scheduled tasks run themselves; I don’t have to remember to do any of the small daily tasks that end up taking a fair bit of time collectively. Encoding the team's required format into the skill matters too: my forecast lands in the exact layout my leadership reads, so my Monday time goes to commentary instead of formatting. If you want a starting point for your setup, Anthropic's [Sales plugin](../../marketplace/plugins/s/sales.md) ships with baseline skills, including the call prep one. Those are meant to be customized to match how your team actually works.
 
 The second is to run big strategic projects as overnight Claude Cowork routines. The 4,000-account scoring run is the showcase example, but the same shape works for TAM sizing, account research, comp benchmarking, anything historically deferred because no team had the hours for it. You can refine the prompt the next morning, if needed.
 

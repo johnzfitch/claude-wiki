@@ -19,7 +19,6 @@ Claude Community Events are hosted globally by Claude Community Ambassadors. Mee
 
 [View all](https://luma.com/claudecommunity)
 
-- [Bhopal | Claude Code Workshop, Bhopal, IN, December 27, 2026](https://luma.com/claude-27q4)
 - [Taipei | Claude Meetup Year End Party, Xicun Village, TW, December 30, 2026](https://luma.com/claude-u287)
 - [Claude Community Bhopal - Year End Meetup, Bhopal, IN, December 30, 2026](https://luma.com/claude-y475)
 - [Claude Community Bhopal: New Year Meetup 2027 🎉, Bhopal, IN, January 1, 2027](https://luma.com/claude-7zj4)
@@ -27,6 +26,7 @@ Claude Community Events are hosted globally by Claude Community Ambassadors. Mee
 - [Boston | Claude Gov AI Impact Lab, Cambridge, US, January 9, 2027](https://luma.com/claude-njf8)
 - [Sacramento | Claude Conversation, Sacramento, US, January 9, 2027](https://luma.com/claude-k2kz)
 - [Las Vegas | Beginner Claude Workshop for Small Business, Las Vegas, US, January 12, 2027](https://luma.com/claude-qm28)
+- [Budapest | Claude Meetup for Everyone, Budapest, HU, January 13, 2027](https://luma.com/claude-ueub)
 
 ## Bring your big ideas in to the world
 

@@ -53,4 +53,4 @@ Claude for Manufacturing doesn’t operate equipment. For that, Anthropic is dev
 
 On Team or Enterprise plans, [install the plugin](https://claude.ai/customize/plugins/id/45112ff2-6233-4954-b8ec-c448ef2d1e59%40anthropic-plugin-directory) and tell Claude, “Set us up.” Claude asks which systems the team uses, tests the connectors, and reports which skills can’t fully run yet.
 
-To see the plugin at work, [register for our technical webinar](https://claude.com/resources/webinars/claude-for-manufacturing-put-your-plants-know-how-to-work) on November 17 at 11:00 a.m. ET. To talk through a company’s manufacturing systems, [contact our sales team](../../product/contact-sales.md).
+To see the plugin at work, [register for our technical webinar](../../events/webinars/manufacturing-put-plants-know-work.md) on November 17 at 11:00 a.m. ET. To talk through a company’s manufacturing systems, [contact our sales team](../../product/contact-sales.md).

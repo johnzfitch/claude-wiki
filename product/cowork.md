@@ -63,7 +63,7 @@ Schedule a report once and get it daily, weekly, or monthly. Claude pulls the nu
 
 > **Prompt:** Every Monday morning, build last week's marketing readout. Pull web views and signups from Amplitude, and the newsletter, social, and webinar numbers from Marketing/Channel-tracker in Drive. Compare everything to the week before. Slide one: company name and the week. Slide two: awareness metrics with anything that moved more than 10% flagged. Slide three: consideration metrics, same flags. Note any trend worth watching and anything you couldn't pull. Save to Marketing/Weekly in Drive.
 >
-> **Plugins:** [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** [Amplitude](../marketplace/plugins/a/amplitude-connector.md), [Microsoft 365](../marketplace/plugins/m/microsoft-365.md)
 
 [Schedule recurring reports, ready for review — interactive demo](demos/cowork/program-impact-report-deck.md)
 
@@ -73,7 +73,7 @@ Hand off recurring close work. Point Claude at the folder of regional exports an
 
 > **Prompt:** Our October close is in the Close/October folder. Pull actuals from the four regional exports, roll them into one summary tab, and compare against the budget file. Flag any line where the variance is over 5% or over $50k. Give me a tab per region plus the summary, and a short note on what didn't reconcile.
 >
-> **Plugins:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** [Microsoft 365](../marketplace/plugins/m/microsoft-365.md)
 
 [Reconcile data in spreadsheets — interactive demo](demos/cowork/workforce-toolkit-viewer.md)
 
@@ -83,7 +83,7 @@ Hand off first-pass contract review. Point Claude at the folder of inbound agree
 
 > **Prompt:** These vendor agreements in Contracts/Inbound are up for review. Check each one against our playbook in Legal/Playbook.docx and write me a memo per contract: where it departs from our positions, how far, and which departures are worth pushing back on. Cite the clause number for every issue. Flag anything the playbook doesn't cover.
 >
-> **Plugins:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** [Microsoft 365](../marketplace/plugins/m/microsoft-365.md)
 
 > **Kelmswick Supply Co. — MSA review**
 >
@@ -155,7 +155,7 @@ Hand off the read-back. Point Claude at a quarter of call notes and come back to
 
 > **Prompt:** My call notes for this quarter are in Deals/Q3. Read through them and write me a memo: where each open deal stands, what the customer said was blocking it, and who has to sign off. Then a section on objections that came up across more than one deal. Quote the note each point comes from. Call out any account I haven't touched in three weeks.
 >
-> **Plugins:** [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector)
+> **Plugins:** [Amplitude](../marketplace/plugins/a/amplitude-connector.md), [Google Drive](../marketplace/plugins/g/google-drive.md), [Slack](../marketplace/plugins/s/slack-connector.md)
 
 [Analyze every objection you’ve heard this quarter, in one place — interactive demo](demos/cowork/q3-deal-memo-slack.md)
 

@@ -1,0 +1,110 @@
+# Claude Marketplace: plugins/d
+
+- [D&B Digital Audiences](d-b-digital-audiences.md): Discover the Right Audiences Faster
+- [D&B Hoovers](d-b-hoovers.md): Access trusted D&B intelligence, contacts, and signals to uncover opportunities and take the next best action.
+- [Daffy MCP](daffy-mcp.md): Check your Daffy fund, donations and charities
+- [Dagster+ MCP](dagster-mcp.md): Investigate issues and take action in your Dagster+ deployment from Claude.
+- [Daloopa](daloopa-connector.md): Financial fundamental data and KPIs with hyperlinks
+- [Daloopa](daloopa.md): Financial analysis skills powered by Daloopa's institutional-grade data
+- [Dart and Flutter](dart-and-flutter.md): Official Claude plugin for Dart and Flutter that installs Flutter/Dart Skills and Dart MCP server for building natively compiled, visually stunning applications for mobile, web, desktop, and embedded…
+- [Darwinbox](darwinbox-mcp.md): Apply leave, track attendance, manage hiring and onboarding, file expenses and more in Darwinbox with your existing Darwinbox permissions.
+- [Dash](dash.md): Search and browse documentation from Dash, the macOS API documentation browser.
+- [Dash0](dash0.md): OpenTelemetry observability for Claude Code sessions. Captures tool calls, LLM invocations, token usage, and errors a...
+- [Data Agent Kit Starter Pack](data-agent-kit-starter-pack.md): This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. It acts as an expert assistant, allowing you to use natural language prompts…
+- [Data Engineering](data-engineering.md): Data engineering plugin - warehouse exploration, pipeline authoring, Airflow integration
+- [Data Studio Skills - Automations.app](data-studio-skills-automations-app.md): Build and audit Google Data Studio (formerly Looker Studio) dashboards with skills for GA4, Search Console, Google Sheets, BigQuery, calculated fields, blends, filters, and secure report sharing.
+- [Data](data.md): Write SQL, explore datasets, and generate insights faster. Build visualizations and dashboards, and turn raw data into clear stories for stakeholders.
+- [Databases on AWS](databases-on-aws.md): Expert database guidance for the AWS database portfolio. Design schemas, execute queries, handle migrations, and choose the right database for your workload.
+- [Databricks Genie](databricks-connector.md): Ground your agent in Genie's trusted data insights.
+- [Databricks](databricks.md): Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration. On CLI v1.27.0+…
+- [DataCamp](datacamp.md): DataCamp catalog and team admin for your AI assistant
+- [Datadog](datadog-connector.md): Debug and resolve issues using Datadog telemetry
+- [Datadog](datadog.md): Use Datadog directly in Claude Code through a preconfigured Datadog MCP server. Query logs, metrics, traces, dashboards, and more through natural conversation. This plugin is in preview.
+- [Prophecy DataGPT](datagpt-prophecy.md): Governed data work for business teams, right in Claude
+- [DataGrail](datagrail.md): Secure, production-ready AI orchestration for privacy
+- [DataHub Cloud](datahub-cloud.md): DataHub Cloud plugin — search the catalog, trace lineage, check data quality, and write SQL grounded in real metadata via the DataHub Cloud MCP server.
+- [DataHub Skills](datahub-skills.md): DataHub development and interaction toolkit with connector planning, PR review, catalog search, metadata enrichment, lineage tracing, data quality management, and connection setup skills
+- [DataHub](datahub.md): Connect AI agents to enterprise data & context
+- [Dataiku Headless](dataiku-headless.md): Connect your agent to Dataiku: inspect projects, datasets, recipes, ML, and agents with typed MCP tools, and drive Dataiku Cobuild to build project-level assets.
+- [Dataproc](dataproc.md): Manage Dataproc clusters and jobs.
+- [Datarails FinanceOS](datarails-financeos.md): Query and analyze your company's consolidated financial data from Datarails FinanceOS.
+- [DataRobot Agent Skills](datarobot-agent-skills.md): DataRobot skills for AI/ML workflows — model training, deployment, predictions, feature engineering, monitoring, explainability, data preparation, App Framework CI/CD, and external agent monitoring.
+- [Datasite](datasite.md): Manage your M&A data room from Claude
+- [Microsoft Dataverse](dataverse-connector.md): Query, create, update, and search your Dataverse data
+- [Microsoft Dataverse](dataverse.md): Microsoft Dataverse plugin for coding agents, covering record CRUD, bulk data operations, advanced queries, schema and metadata, administration, security, environment management, and solution…
+- [Day AI](day-ai.md): Know everything about your prospects & customers with CRMx
+- [Dazzer](dazzer.md): Dazzer for your AI: a memory you and your team's AI tools read from and save to. It connects your AI to Dazzer, where you sign in with your Dazzer account, and adds Dazzer's rules for using it as…
+- [D&B Finance Analytics](db-fa-mcp.md): Commercial credit decisioning and portfolio risk workflows for AI
+- [dbt](dbt.md): Explore, query, and build with dbt projects
+- [dealpuffin](dealpuffin.md): Saas coupon marketplace for early adopters
+- [Deel](deel.md): Manage your global workforce, right in Claude.
+- [Deepcalc](deepcalc.md): Find mistakes in Excel and CSV files, clean up messy lists, compare two versions, and build budgets, loan calculators and financial models with working formulas. Look up US sales tax by address, EU…
+- [DeepEval](deepeval.md): Skills for adding DeepEval evaluations, tracing, datasets, Confident AI reports, and iterative improvement loops to AI applications.
+- [DeepIP](deepip.md): Patent search, file history, and litigation tools
+- [DeepL](deepl.md): Translate text and documents across 100+ languages, with your preferred styles applied
+- [Deepline](deepline.md): Find prospects, enrich work contacts and automate GTM workflows. Track account signals like hiring, funding and company news. Plan comparisons may promote Deepline’s paid plans. Your sending…
+- [Defense.com Threat Analysis](defense-com-threat-analysis.md): Access your Defense.com portal to view open threats, security issues, and team workload
+- [Definely](definely.md): Structured contract review tools for legal teams
+- [Delegating to Agents](delegating-to-agents.md): Hand bounded work to another AI agent CLI or TUI (Codex, Cursor, Pi, Claude Code, Hermes) with a complete brief, an isolated workspace, watchable progress and results reported back up the chain…
+- [Delinea Secret Server](delinea-secret-server.md): Work with Delinea Secret Server and the Delinea Platform from Claude: find and use secrets without exposing passwords, run SQL reports, and manage folders, users, groups, roles and access requests.
+- [Delulus Director](delulus-director.md): Course guidance for students of the Delulus Productions filmmaking course: story, Script Draft, characters, directing, performance, editing and video prompts.
+- [Denodo MCP Connector](denodo-mcp-connector.md): Connect Claude Desktop to a Denodo Virtual DataPort database via MCP
+- [Deploy on AWS](deploy-on-aws.md): Deploy applications to AWS with architecture recommendations, cost estimates, and IaC deployment. Generate validated AWS architecture diagrams as draw.io XML.
+- [Descope](descope.md): Descope authentication skills: integration, Auth0/Okta/WorkOS/Stytch/PingOne/Frontegg/FusionAuth migration, Terraform, FGA authorization schemas, security review, BYOS custom UI, and Descope flows
+- [Descript](descript-descriptinc.md): Descript is a video and podcast editor you direct from Claude. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social…
+- [Descript](descript.md): Transcribe, edit, clean up, and clip videos and podcasts
+- [Descrybe Legal Engine](descrybe.md): Ground your work in clean, structured U.S. primary law
+- [Design](design.md): Accelerate design workflows — critique, design system management, UX writing, accessibility audits, research synthesis, and dev handoff. From exploration to pixel-perfect specs.
+- [Desktop Commander](desktop-commander-connector.md): Build, explore, and automate on your local machine with access to files and terminal.
+- [Desktop Commander](desktop-commander.md): MCP server for terminal commands, process management, and file operations across text, code, PDF, DOCX, Excel, images, and structured data.
+- [Desktop Steward](desktop-steward.md): Let Claude work with the files and paperwork on your own Mac or Windows PC, through the free Desktop Steward app. Files: find, read and tidy folders, rename by content, find duplicates and what fills…
+- [DevExpress Blazor Components](devexpress-blazor-components.md): DevExpress Blazor skills: AI Chat, charts, gauges, Grid, Treelist, Pivot Table, Scheduler, Combo Box, Ribbon, and Toolbar.
+- [DevExpress Office & PDF File API](devexpress-office-pdf-file-api.md): DevExpress Office File API skills: Spreadsheet, Word Processing, legacy PDF, new PDF (CTP), Presentation, Barcode, Unit Conversion, Excel Export, Zip, and AI-Powered Extensions for headless .NET…
+- [DevRev](devrev.md): Search and update your company's knowledge graph
+- [Dext](dext.md): For accounting and bookkeeping firms: ask Dext about client data health, VAT and CT positions, aged debt, workflow and team capacity - across one client or you…
+- [Demographic and Health Surveys](dhs-program.md): Data from The Demographic and Health Surveys Program
+- [Dice](dice.md): Find active tech jobs on Dice
+- [Didit](didit.md): Verify identities, screen for fraud, and monitor transactions in natural language
+- [Diffchecker](diffchecker.md): Compare text, images, and spreadsheets, or redline Word and PDF documents, on your computer with Diffchecker Desktop.
+- [Diffit](diffit.md): Quality, classroom-ready resources for anything
+- [Digits](digits.md): Track and analyze your finances with Digits
+- [DirectBooker](directbooker.md): Find great hotels, then book direct. Search, availability, and reservations.
+- [Discord Messages Skills by Automations.app](discord-messages-skills-automations-app.md): Independent writing skills developed by Automations.app for use with Discord. Not affiliated with, sponsored by, or endorsed by Discord. Draft channel messages, announcements, replies, forum posts…
+- [Discord](discord.md): Discord channel for Claude Code — messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /discord:access.
+- [Display & Video 360 by Markifact](display-video-360-by-markifact.md): Create, manage and report on DV360 in Claude. Markifact's Display & Video 360 MCP builds campaigns, insertion orders and line items, manages budgets, pacing, targeting, channels and keyword lists…
+- [Display & Video 360 Skills - Automations.app](display-video-360-skills-automations-app.md): 12 AI agent skills for Google Display & Video 360 (DV360): programmatic campaign planning, PMP deals, pacing, creative, Floodlight, reporting and experiments.
+- [Diversion](diversion.md): Link Claude Code conversations to commits in Diversion and synced Git repos to ask why a change was made. Session recording is off by default. Run /plugin configure diversion@diversion, turn on…
+- [D&B Risk Analytics](dnb-risk-analytics.md): Execute risk workflows powered by the D&B Commercial Graph™
+- [Docfarm](docfarm.md): Host, share, track and collaborate on anything you build with AI
+- [Docling MCP](docling-mcp.md): Docling MCP Server - Document processing and analysis with remote API and local conversion support
+- [DocSend](docsend-com.md): Manage data rooms, track engagement, and move deals forward with Dropbox DocSend in Claude
+- [Docsworth](docsworth.md): Team-owned, verified engineering knowledge for Claude Code: an MCP server that cites only canonical pages inside their review SLA, plus skills to draft, update and verify runbooks through PRs.
+- [Document Skills](document-skills.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [DocuSeal](docuseal.md): Sign, send & manage documents with DocuSeal
+- [Docusign](docusign.md): Intelligent, secure contract management by Docusign
+- [Does It Make Sense?](does-it-make-sense.md): Explain an existing build, trace actual behavior back to the end goal, and recommend evidence-backed refinements within scope. By Lex from SigmaStudioz.
+- [Principal Driven Domain Design](domain-driven-design.md): Principal Driven Domain Design: principal-level domain architecture, reusable engines, module gap tracing, and explicit agent handoffs. By Lex from SigmaStudioz.
+- [Domino Data Lab](dominodatalab.md): Full Domino Data Lab platform support — workspaces, jobs, model deployment, experiment tracking, GenAI tracing, Spark/Ray/Dask, and app deployment for data science teams
+- [Domino's India](dominos-india.md): Discover, customise, and order your favourite Domino's meals—all without leaving the conversation.
+- [DoubleVerify](doubleverify.md): [Beta] The single plugin for all DoubleVerify agentic capabilities, connecting you to DV campaign performance data, insights, recommendations and workflows.
+- [Dovetail](dovetail.md): Turn scattered feedback into decisions grounded in customer evidence
+- [Drafts](drafts.md): MCP server for interacting with the Drafts app on macOS
+- [Dragonboat](dragonboat.md): Run agentic PDLC with Dragonboat's live operating context: from strategy, insights, investments, to products, portfolio, roadmaps, delivery, and outcomes.
+- [Drata](drata.md): Agentic Trust Management on demand.
+- [Draup for Sales](draup-for-sales.md): Account intelligence for B2B sellers: priorities, buyers, signals, tech stack, deals and hiring for any company, from Draup's proprietary data.
+- [Dremio Cloud](dremio-cloud.md): Analyze and get insights from your lakehouse data
+- [Dropbox](dropbox-connector.md): Search, organize, and take action on your Dropbox content
+- [Dropbox](dropbox.md): The Dropbox plugin for Claude connects your Dropbox files directly to Claude, so you can search, organize, save generated content, and create sharing links without switching tools. It respects your…
+- [droplinked](droplinked.md): Discover and verify products across droplinked's KYB-attested merchant network. Read-only agentic-commerce discovery.
+- [DrugBank](drugbank.md): Decision-ready biopharma intelligence for drug, target, and pipeline evaluation.
+- [DualEntry](dualentry.md): Search, create, and manage your DualEntry accounting data
+- [DuckDB Skills](duckdb-skills.md): DuckDB-powered skills for Claude Code: read any data file, attach and query DuckDB databases, search DuckDB/DuckLake ...
+- [Duende Agent Skills](duende-skills.md): Duende development skills and agents for Claude Code — covering OAuth/OIDC protocols, IdentityServer, token management, ASP.NET Core authentication/authorization, BFF patterns, and secure identity…
+- [Duvo](duvo-mcp.md): Create, monitor, and manage your Duvo automations
+- [Dx Devextreme](dx-devextreme.md): DevExtreme skills: App Setup, DataGrid, Scheduler, Form, Chat, Button, SelectBox, DateBox, CheckBox, NumberBox, TextBox, TextArea, DataSource, and Theming for Angular, React, Vue, jQuery, and ASP.NET…
+- [Dx Reporting](dx-reporting.md): DevExpress XtraReports skills for .NET, ASP.NET Core, Blazor, WinForms, WPF, and Visual Studio designer code patterns: runtime report creation, web and desktop viewer/designer integration, safe…
+- [Dx Winforms](dx-winforms.md): DevExpress WinForms skills: Data Grid, Tree List, Pivot Grid, Property Grid, Charts, Scheduler, AI Chat, Data Editors, Loading Indicators, Layout Management, Ribbon and Bars, Accordion, Tab Control…
+- [Dx Xaf](dx-xaf.md): DevExpress XAF (eXpressApp Framework) skills: business model, business logic, controllers, views, editors, filtering, appearance, validation, security, reports, and performance for EF Core and XPO.
+- [DynamicWhere.ex](dynamicwhere-ex.md): Helps Claude write correct C# and JSON for DynamicWhere.ex, the .NET library that turns a JSON filter into an EF Core query: dynamic filter, sort, paging, joins and grouping over IQueryable and…
+- [Dynatrace MCP Server](dynatrace-mcp-server.md): [DEPRECATED] Access Dynatrace observability data: logs, metrics, problems, vulnerabilities via DQL and Dynatrace Intelligence
+- [Dynatrace](dynatrace.md): Connect Claude Code to your Dynatrace environment and investigate production issues, review deployments, and check for vulnerabilities using real data pulled directly into your session: root cause…

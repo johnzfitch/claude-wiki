@@ -30,7 +30,7 @@ Upload core reference materials: At minimum, provide your review playbook or gui
 
 Enable Google Drive integration: Claude can pull your playbooks, templates, and term lists directly from shared drives.
 
-Other Document connectors. If you use other document storage, you can connect [Microsoft 365](https://claude.com/connectors/microsoft-365), [Notion](https://claude.com/connectors/notion), and [Box](https://claude.com/connectors/box) accounts, or use [other connectors](https://claude.com/connectors/) to access your documentation.
+Other Document connectors. If you use other document storage, you can connect [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md), [Notion](../../marketplace/plugins/n/notion-connector.md), and [Box](../../marketplace/plugins/b/box-connector.md) accounts, or use [other connectors](../../marketplace/plugins.md) to access your documentation.
 
 Sample redlines or review comments: If you have examples of completed reviews, these help Claude learn your commenting style and severity calibrations.
 

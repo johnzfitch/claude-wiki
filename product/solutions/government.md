@@ -108,7 +108,7 @@ Clear the backlog and answer residents the same day. A plain-language assistant 
 
 > **Prompt:** Let's prep materials for my meetings. This needs Comms team review for public release as an update on the backlog and what we're doing about it. Their comms guidance doc is in my Google Drive. Keep placeholders for date, contact info, and corrective actions. For now, focus on the findings and why we're prioritizing this.
 >
-> **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+> **Connectors:** [Google Drive](../../marketplace/plugins/g/google-drive.md)
 
 [Serve residents faster — interactive demo](../demos/government/govt-state-local.md)
 

@@ -25,7 +25,7 @@ Dig into your numbers in Intuit QuickBooks, plan a promotion to get sales up, ge
 
 > **Prompt:** Find my weakest revenue month from last year and plan a promo to address it. Draft the strategy, generate the campaign assets in Canva, segment my list in HubSpot, and stage the send. Show me everything before anything goes out.
 >
-> **Connectors:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Canva](https://claude.com/marketplace/plugins/canva-connector)
+> **Connectors:** [Intuit QuickBooks](../marketplace/plugins/i/intuit-quickbooks-labs.md), [Canva](../marketplace/plugins/c/canva-connector.md)
 
 [Run your next campaign to grow your business — interactive demo](demos/artifacts/design/campaign-assets.md)
 
@@ -35,7 +35,7 @@ Make something a prospect actually wants to open, without waiting on a design qu
 
 > **Prompt:** Turn this proposal into a one-pager a prospect will want to open. Pull their details from Salesforce and export it as a PDF.
 >
-> **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+> **Connectors:** [Salesforce](../marketplace/plugins/s/salesforce-connector.md), [Google Drive](../marketplace/plugins/g/google-drive.md)
 
 [Turn a proposal into a one-pager — interactive demo](demos/artifacts/design/one-pager.md)
 
@@ -45,7 +45,7 @@ Turn a rough idea into a clickable flow your team can react to, before anyone wr
 
 > **Prompt:** Turn this rough idea into a clickable flow. Share it so the team can react, then open a ticket in Linear once we agree on it.
 >
-> **Connectors:** [Linear](https://claude.com/marketplace/plugins/linear-connector), GitHub
+> **Connectors:** [Linear](../marketplace/plugins/l/linear-connector.md), GitHub
 
 [Mock up the flow before it’s a ticket — interactive demo](demos/artifacts/design/mockups.md)
 

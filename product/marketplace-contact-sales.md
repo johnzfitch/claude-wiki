@@ -11,7 +11,7 @@ Have an existing Anthropic commitment? Talk to your account team to start using 
 
 Looking to sell on Marketplace instead? [Apply as a partner](marketplace-partners.md)
 
-Want to link your Claude billing to a partner platform? This form is for buying through your Anthropic commitment. [See partners that support linked billing](https://claude.com/marketplace/agents-products?howYouPay=linkedBilling)
+Want to link your Claude billing to a partner platform? This form is for buying through your Anthropic commitment. [See partners that support linked billing](../marketplace/agents-products.md)
 
 ## FAQ
 

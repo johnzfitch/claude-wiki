@@ -35,7 +35,7 @@ You can choose how Claude checks in with you. By default, Claude asks before tak
 
 If you mostly use chat, you don’t have to do anything different. When you want to hand over something bigger, try the next report or deck you’d normally build yourself. If you’ve been [working in Cowork](https://claude.com/resources/guides/claude-cowork-product-guide), everything is where you left it: your chats, projects, artifacts, connectors, and skills. When you open the app, pick up where you left off.
 
-This is rolling out to Pro, Max, and Ultra plans first, in the Claude app on web, desktop, and mobile over the coming weeks to existing and new users on these plans. There’s nothing to turn on. Team and Free plans will follow soon, and [Enterprise admins](https://claude.com/resources/webinars/unified-claude-what-it-means-for-admins) will hear from us at least 30 days before anything changes for their organizations.
+This is rolling out to Pro, Max, and Ultra plans first, in the Claude app on web, desktop, and mobile over the coming weeks to existing and new users on these plans. There’s nothing to turn on. Team and Free plans will follow soon, and [Enterprise admins](../../events/webinars/unified-claude-what-it-means-for-admins.md) will hear from us at least 30 days before anything changes for their organizations.
 
 Update, October 23: the unified experience is now [generally available for Claude Enterprise](unified-claude-enterprise.md).
 

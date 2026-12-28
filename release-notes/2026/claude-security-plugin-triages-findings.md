@@ -9,7 +9,7 @@ published: 2026-11-24
 
 The Claude Security plugin for Claude Code now triages findings you already have, analyzes a repository's attack surface, and reviews pull requests in GitHub Actions, in beta.
 
-The [Claude Security plugin](https://claude.com/marketplace/plugins/claude-security) for Claude Code now triages a findings list you already have. It takes findings from your existing scanners as a SARIF file, checks each one, and returns the ones it judges valid, in fix order. Check what it rejects, and use only a list from a source you trust.
+The [Claude Security plugin](../../marketplace/plugins/c/claude-security.md) for Claude Code now triages a findings list you already have. It takes findings from your existing scanners as a SARIF file, checks each one, and returns the ones it judges valid, in fix order. Check what it rejects, and use only a list from a source you trust.
 
 The plugin now analyzes a repository's attack surface, and it also reviews pull requests in GitHub Actions. Pull request review runs through the plugin's GitHub Action, which needs a GitHub-hosted Linux runner on GitHub.com and Claude API access or a third-party provider. It can't sign in with a Claude subscription.
 
@@ -26,4 +26,4 @@ To install the plugin, run `/plugin install claude-security@claude-plugins-offic
 - **Feature:** Plugins
 - **Department:** Engineering, Security
 - **Account type:** Individual, Team, Enterprise, API
-- **Related links:** [Get the plugin](https://claude.com/marketplace/plugins/claude-security), [Docs](../../claude-code/claude-security.md)
+- **Related links:** [Get the plugin](../../marketplace/plugins/c/claude-security.md), [Docs](../../claude-code/claude-security.md)

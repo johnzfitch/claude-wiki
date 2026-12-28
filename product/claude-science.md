@@ -160,7 +160,7 @@ Connectors bring your internal APIs, ELNs, and bespoke pipelines into the workfl
 - [Making Claude Science easier to use and share](../blog/2026/claude-science-easier-to-use-and-share.md) (Blog)
 - [Get started with Claude Science](../claude-apps/claude-science/overview.md) (Docs)
 - [See how you can accelerate scientific discovery with Claude](https://www.youtube.com/watch?v=i8g1pdzWJik&t=2643s) (Demo)
-- [Claude Science AMA: How to accelerate scientific discovery](https://claude.com/resources/webinars/claude-science-ama-how-to-accelerate-scientific-discovery) (Webinar)
+- [Claude Science AMA: How to accelerate scientific discovery](../events/webinars/science-ama-accelerate-scientific.md) (Webinar)
 
 ## FAQ
 

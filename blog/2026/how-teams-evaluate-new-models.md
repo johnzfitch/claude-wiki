@@ -135,4 +135,4 @@ Looking across these teams, the same best practices keep showing up:
 
 "Evals should be an obsession for any company that builds AI," said Rogo’s Alex Wang.
 
-To build your first eval suite, watch our on-demand session, [Evals for AI agents](https://claude.com/resources/webinars/evals-for-ai-agents-how-product-builders-get-the-most-out-of-every-new-model).
+To build your first eval suite, watch our on-demand session, [Evals for AI agents](../../events/webinars/evals-ai-agents-product-builders-most.md).

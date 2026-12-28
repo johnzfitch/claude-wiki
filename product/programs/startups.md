@@ -55,7 +55,7 @@ The conversation covers multi-agent orchestration, MCP in production, autonomous
 [Video](https://youtu.be/OFDm3T7pVlc)
 
 - [The founder's playbook: Building an AI-native startup from idea, MVP, launch, to scale](../../papers/guides/founders-playbook.md) (Ebook)
-- [How Warp builds self improving agents on Claude](https://www.anthropic.com/webinars/how-warp-builds-self-improving-agents-on-claude) (Webinar)
+- [How Warp builds self improving agents on Claude](../../events/webinars/warp-builds-self-improving-agents-claude.md) (Webinar)
 - [How CodeRabbit used Claude to build an agent orchestration system](../../customers/coderabbit.md) (Case study)
 - [The Claude Code guide for startups](../../blog/2026/claude-code-guide-for-startups.md) (Guide)
 

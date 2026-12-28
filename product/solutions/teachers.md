@@ -41,7 +41,7 @@ Create new lesson plans, or update existing files on your desktop using Cowork. 
 
 > **Prompt:** Plan a 45-minute 7th grade math lesson on solving two-step equations. I teach from Illustrative Math and my students have mastered one-step equations. Create student materials that include a do-now, worked example, and exit ticket. Prepare a presentation I can give in class tomorrow.
 >
-> **Plugins:** [Learning Commons](https://claude.com/marketplace/plugins/learning-commons-knowledge-graph), [Coteach](https://claude.com/marketplace/plugins/coteach)
+> **Plugins:** [Learning Commons](../../marketplace/plugins/l/learning-commons-knowledge-graph.md), [Coteach](../../marketplace/plugins/c/coteach.md)
 
 [Plan a lesson based on real curriculum — interactive demo](../demos/teachers/plan-lessons-use-cases2.md)
 
@@ -55,7 +55,7 @@ Whether and how educational data may be used in Claude for Teachers is determine
 >
 > **Attachments:** 4th-grade-ELA-lesson (PDF, 500 kb), class-reading-levels-deidentified (PDF, 100 kb)
 >
-> **Plugins:** [Learning Commons](https://claude.com/marketplace/plugins/learning-commons-knowledge-graph)
+> **Plugins:** [Learning Commons](../../marketplace/plugins/l/learning-commons-knowledge-graph.md)
 
 [Differentiate for every student in the room — interactive demo](../demos/teachers/differentiate-instruction-use-case.md)
 
@@ -65,7 +65,7 @@ Generate a quiz or short assessment tied to specific standards. Review and adjus
 
 > **Prompt:** Create a 10-question formative assessment for 8th grade science on photosynthesis, aligned to NGSS MS-LS1-6. Include two levels of difficulty and an answer key.
 >
-> **Plugins:** [Learning Commons](https://claude.com/marketplace/plugins/learning-commons-knowledge-graph), [Brisk Teaching](https://claude.com/marketplace/plugins/brisk-teaching)
+> **Plugins:** [Learning Commons](../../marketplace/plugins/l/learning-commons-knowledge-graph.md), [Brisk Teaching](../../marketplace/plugins/b/brisk-teaching.md)
 
 > **Photosynthesis Check-In**
 >
@@ -198,7 +198,7 @@ With scheduled tasks in Claude Cowork, Claude can draft a classroom newsletter o
 >
 > **Attachments:** week-of-june-23-lessons (PDF, 512 KB)
 >
-> **Plugins:** [Gmail](https://claude.com/marketplace/plugins/gmail), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
+> **Plugins:** [Gmail](../../marketplace/plugins/g/gmail.md), [Microsoft 365](../../marketplace/plugins/m/microsoft-365.md)
 
 [Draft parent emails and newsletters — interactive demo](../demos/teachers/communicate-with-families-use-case.md)
 
@@ -208,7 +208,7 @@ Tell Claude your learning objective to unpack the common misconceptions for that
 
 > **Prompt:** What are the most common misconceptions 5th graders have about multiplying fractions? Give me three discussion questions that surface each one.
 >
-> **Plugins:** [Eedi](https://claude.com/marketplace/plugins/eedi), [Learning Commons](https://claude.com/marketplace/plugins/learning-commons-knowledge-graph)
+> **Plugins:** [Eedi](../../marketplace/plugins/e/eedi.md), [Learning Commons](../../marketplace/plugins/l/learning-commons-knowledge-graph.md)
 
 > **Fraction Multiplication**
 >

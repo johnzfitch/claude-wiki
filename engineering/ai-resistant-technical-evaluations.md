@@ -145,4 +145,4 @@ Performance benchmarks (measured in clock cycles from the simulated machine):
 
 [Download it on GitHub](https://github.com/anthropics/original_performance_takehome). If you optimize below 1487 cycles, beating Claude's best performance at launch, email us at [performance-recruiting@anthropic.com](mailto:performance-recruiting@anthropic.com) with your code and a resume.
 
-Or you can [apply through our typical process](https://www.anthropic.com/careers/jobs), which uses our (now) Claude-resistant take-home. We're curious how long it lasts.
+Or you can [apply through our typical process](../company/careers/jobs.md), which uses our (now) Claude-resistant take-home. We're curious how long it lasts.

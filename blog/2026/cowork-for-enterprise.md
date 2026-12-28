@@ -61,4 +61,4 @@ Claude Cowork and Claude Code on Desktop are generally available today on all pa
 
 For admins deploying Claude across your organization: [configure role-based access controls](../../help/team-admin/set-up-role-based-permissions-enterprise.md), group spend limits and [OpenTelemetry](../../claude-apps/cowork/monitoring.md) from the admin console. Claude Cowork usage data is available in the admin dashboard, and the Analytics API is documented [here](../../api-guides/manage-claude/analytics-api.md).
 
-For a deployment walkthrough, join our April 16th [webinar](https://claude.com/resources/webinars/deploying-cowork-across-the-enterprise-with-paypal) with PayPal.
+For a deployment walkthrough, join our April 16th [webinar](../../events/webinars/deploying-cowork-across-enterprise.md) with PayPal.

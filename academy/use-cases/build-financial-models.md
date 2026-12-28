@@ -36,9 +36,9 @@ Connect your data platforms so Claude conducts research and analysis based on cu
 
 ### Required context
 
-Use [connectors](../../help/connectors/connectors-extend-claude-capabilities.md) to give Claude access to financial data providers. Browse through the connector library in your settings to find tools from [trusted financial partners](https://claude.com/partners/mcp).
+Use [connectors](../../help/connectors/connectors-extend-claude-capabilities.md) to give Claude access to financial data providers. Browse through the connector library in your settings to find tools from [trusted financial partners](../../marketplace/plugins.md).
 
-Enable connections to [S&P Global](https://claude.com/marketplace/plugins/s-p-global), [Daloopa](https://claude.com/marketplace/plugins/daloopa-connector), and [Box](https://claude.ai/directory/box) so Claude can access your financial research stack.
+Enable connections to [S&P Global](../../marketplace/plugins/s/s-p-global.md), [Daloopa](../../marketplace/plugins/d/daloopa-connector.md), and [Box](https://claude.ai/directory/box) so Claude can access your financial research stack.
 
 - [Daloopa](https://claude.ai/directory/daloopa)
 - [Box](https://claude.ai/directory/box)

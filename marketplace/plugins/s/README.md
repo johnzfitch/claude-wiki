@@ -1,0 +1,242 @@
+# Claude Marketplace: plugins/s
+
+- [S&P Global - Adaptive Retrieval](s-p-global-adaptive-retrieval.md): Flexible data access for complex workflows
+- [S&P - Deterministic Retrieval](s-p-global.md): Deterministic access to S&P Global data
+- [Saga — Project Tracker for AI Agents](saga-project-tracker-for-ai-agents.md): A Jira-like project tracker MCP server for AI agents. SQLite-backed, per-project scoped, with full hierarchy and activity logging — so LLMs never lose track.
+- [SageMaker AI](sagemaker-ai.md): Build, train, and deploy AI models with deep AWS AI/ML expertise brought directly into your coding assistants, covering the surface area of Amazon SageMaker AI.
+- [Saily](saily.md): Browse and buy eSIM data plans for 190+ countries
+- [Sale & Profit Check for Etsy](sale-profit-check-for-etsy.md): Check your profit before you run an Etsy sale. Enter a discount and see what each listing earns after Etsy fees and your costs, which ones would lose money, and how far you can go.
+- [Sales Analytics Agent](sales-analytics-agent.md): Prepare for a Salesforce pipeline review. See what's open, what changed and which deal to discuss first. Connect with the included Salesforce server or the CLI, try a sample or use a redacted CSV…
+- [Sales Pipeline for GoHighLevel](sales-pipeline-for-gohighlevel.md): See your GoHighLevel deals on a board, find the ones that are stuck, get the next step for each deal, and move, update or close deals after you approve the exact change. You get all MakeBox tools for…
+- [Sales](sales.md): Prep calls, summarize and follow up, research accounts, review deals and pipeline, and write the forecast, using the CRM, email, calendar and chat tools your team already uses, or uploaded files…
+- [Salesflare](salesflare.md): Manage and explore your CRM in Claude
+- [Salesforce](salesforce-connector.md): Sell, serve, and operate at scale with Salesforce.
+- [Salesforce Development](salesforce-development.md): Build Salesforce apps and agents using these core building blocks: metadata, Apex, deploy/retrieve, security, reporting, and generated installed-versus-available capability discovery.
+- [Salesforce - Beta](salesforce-headless-360.md): Sell, serve, and operate at scale with Salesforce.
+- [Salesforce](salesforce.md): Sell, market, quote, and serve B2B buyers, all from Claude.
+- [Salesloft](salesloft.md): Query live data about deals, engagement, and pipeline
+- [Samsara](samsara-mcp.md): Ask Claude about your fleet and get answers from live Samsara data
+- [Sana from Workday](sana-from-workday.md): Use Sana in Claude to get answers and take action in Workday without switching tools. Sana uses only the Workday information each person is allowed to see. The same permissions, approval chains, and…
+- [SandboxAQ](sandboxaq.md): Large Quantitative Models for scientific discovery
+- [Sandstone](sandstone.md): Find and manage legal requests
+- [Sanity](sanity-connector.md): Create, query, and manage structured content in Sanity
+- [Sanity](sanity.md): Sanity content platform integration with MCP server, agent skills, and slash commands. Query and author content, build and optimize GROQ queries, design schemas, and set up Visual Editing.
+- [Sankey Diagram Maker](sankey-diagram-maker.md): Show where something comes from and where it goes, with bands as wide as their amounts. Give Claude the numbers of a budget, a job search or your energy use, and get a Sankey diagram to print or to…
+- [SAP CAP MCP Server](sap-cap-mcp-server.md): AI-assisted development of SAP Cloud Application Programming Model (CAP) projects. Enables searching CDS models and CAP documentation.
+- [SAP Fiori MCP Server](sap-fiori-mcp-server-connector.md): Generate and adapt SAP Fiori elements applications with AI coding assistants. Supports List Report, Object Page, and Flexible Column layouts.
+- [SAP Fiori MCP Server](sap-fiori-mcp-server.md): MCP server for SAP Fiori development tools for Claude Code. Build and modify SAP Fiori applications with AI assistance.
+- [SAP HANA CLI](sap-hana-cli.md): 150+ SAP HANA database tools for AI: query, import/export, profile, compare, backup, monitor. Cloud/on-premise.
+- [SAP MDK MCP Server](sap-mdk-mcp-server.md): AI-assisted development of SAP Mobile Development Kit (MDK) applications. Create, validate, migrate, and deploy cross-platform mobile apps.
+- [SAP MDK Server](sap-mdk-server.md): Model Context Protocol (MCP) server for AI-assisted development of MDK applications.
+- [SAPUI5 MCP Server](sapui5-mcp-server.md): MCP server for SAPUI5/OpenUI5 development. Create and validate apps, access API docs, and get development guidelines.
+- [Save to Spotify](save-to-spotify.md): Create polished audio episodes with TTS narration, rich timelines, cover images, and save them to Spotify via the save-to-spotify CLI.
+- [Savri](savri.md): Privacy-friendly web analytics, ask in plain English.
+- [Saypage](saypage.md): Build and host web pages (link in bio, menus, guides, recipe pages) on your own saypage.page address, send them by Instagram DM to followers who comment a keyword, manage your Instagram comments…
+- [Sazabi](sazabi.md): AI-native observability and security: search production logs, investigate reliability and security issues, and get root causes without leaving Claude.
+- [Scalable Capital](scalable-capital.md): Explore your Scalable Capital portfolio, research securities and manage your investments.
+- [Scandit SDK](scandit-sdk.md): AI agent skills for integrating the Scandit Data Capture SDK — product selection, documentation, and implementation guides for barcode scanning, ID capture, and smart label capture.
+- [Scapegoat](scapegoat.md): Consistent code for Claude. Eight gates every task passes, hard lines such as test first and nothing silent, a guard that blocks commits, pushes, terraform apply and remote writes until you type yes…
+- [Wiley Scholar Gateway](scholar-gateway.md): Enhance responses with scholarly research and citations
+- [Scholar Sidekick](scholar-sidekick.md): Resolve any scholarly identifier (DOI, PMID, PMCID, ISBN, arXiv, ISSN, ADS, WHO IRIS) into 10,000+ CSL styles or nine export formats, single or batch, plus ret…
+- [Schwab Advisor Services](schwab-advisor-services.md): Less time searching. More time focused on your clients. For professional use only.
+- [SciSpace](scispace.md): Search 280M+ research papers for literature reviews, then build evidence tables with AI columns for methods, results, limitations and datasets
+- [Scite](scite.md): Evidence-based answers grounded in research
+- [Screen Browser](screen-browser.md): Record demo, tutorial and promo videos of your web app, with AI voiceover. Give your AI the app's address, or let it read your code: it writes the script, Screen Browser records the video and hands…
+- [Scribe MCP](scribemcp.md): Connect work optimization insights, mapped workflows, and Scribe guides
+- [Explain by Scrimba](scrimba-explain.md): Explain by Scrimba — ask your agent to explain anything as an instant narrated slideshow: a concept, a document, an architecture, a codebase, a git branch or PR. Built live with animations, diagrams…
+- [Scriptivox](scriptivox.md): Transcribe meetings, interviews, podcasts and videos into accurate text with speaker labels, then turn them into minutes, show notes or subtitles.
+- [Seametric Mobile Analytics](seametric-mobile-analytics.md): Ask Claude about your mobile apps and games: Firebase/GA4 users and revenue, AdMob ad earnings, RevenueCat subscriptions, Google Play crash rates, and Google Ads, Meta, TikTok and Snapchat ad spend…
+- [Seamless](seamless.md): Find leads and automate outreach
+- [Search Console Skills - Automations.app](search-console-skills-automations-app.md): Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 advanced…
+- [Search Quality Rater](search-quality-rater.md): Evaluate content against Google's Search Quality Rater Guidelines: E-E-A-T, Page Quality, and Needs Met ratings, with structured scoring and cited rationale.
+- [SearchAtlas Toolkit](searchatlas-toolkit.md): Official SearchAtlas command-line toolkit — SEO, GBP, PPC, content, and AI visibility workflows powered by the SearchAtlas MCP.
+- [SearchFit SEO](searchfit-seo.md): Free AI SEO toolkit: audit, strategy, optimize, markup, keywords, visibility. Works everywhere.
+- [Seasonal Planner for Etsy](seasonal-planner-for-etsy.md): Plan seasonal Etsy listings: see when to prepare for Christmas, Valentine's Day, Mother's Day, Halloween and other US holidays, which of your listings fit, and which tags to change before and after.
+- [Security Guidance](security-guidance.md): Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injection, XSS, SSRF, hardcoded secrets, and…
+- [Seismic](seismic.md): Connect Claude to Seismic MCP for generative search
+- [Semgrep Guardian](semgrep-guardian.md): Semgrep Guardian: Scans agent-generated code for security vulnerabilities.
+- [Semgrep](semgrep.md): Semgrep catches security vulnerabilities in real-time and guides Claude to write secure code from the start.
+- [Semrush Skills - Automations.app](semrush-skills-automations-app.md): Plan Semrush SEO workflows for keyword research, competitor analysis, technical audits, rank tracking, backlinks, content optimization, reporting, and API cost review.
+- [Semrush](semrush.md): SEO, keyword research, competitor analysis, traffic and market analytics, backlink analysis, domain analysis, and PPC
+- [Send](send.md): Create HTML in Claude. Share it with Send.
+- [Sendcloud](sendcloud-mcp.md): Manage your shipping without leaving the chat.
+- [Senior Digital Skills Class](senior-digital-skills-class.md): Plan, fund, run and measure a hands-on digital-skills class for older adults: phone basics, QR menus, parking and transit apps, wallet passes, store app deals, video calls, photos and scam safety…
+- [Sent](sent-connector.md): Send and manage customer messages across SMS, WhatsApp, and RCS. Build and manage production messaging agents and workflows.
+- [Sent](sent.md): Draft AI voice and messaging agents with Sent Agents enabled. Plan an AI receptionist, appointment reminders or customer follow-ups. Deploy agents through the Sent Dashboard or API. Use Sent MCP to…
+- [Sentry CLI](sentry-cli.md): Skills for using the Sentry CLI to interact with Sentry from the command line
+- [Sentry](sentry-connector.md): Search, query, and debug errors intelligently
+- [Sentry](sentry.md): Sentry Plugin for Claude Code to help with debugging including MCP and skill capabilities.
+- [SEO by Markifact](seo-by-markifact.md): Track rankings, traffic and indexing in Claude. Markifact's SEO MCP pulls Google Search Console and Bing Webmaster reports, inspects indexing, submits sitemaps and URLs, and researches keywords…
+- [SEO & GEO & AEO Optimizer - Automations.app](seo-geo-aeo-optimizer-automations-app.md): Start with a free website audit at https://automations.app/seo-optimizer/. Then use 19 skills for technical SEO, GEO, AEO, and AI search readiness. Check robots.txt, sitemaps, indexing, canonicals…
+- [SEO Optimize Listing for Etsy](seo-optimize-listing-for-etsy.md): Optimize an Etsy listing for search: check its SEO, write a clear title and 13 tags from keyword data, improve the description, and set the right category and attributes. Do one listing or a whole…
+- [SEOPop: SEO Audit, Keyword Research & Rank Tracker](seo-pop.md): SEO audit, keyword research, rank tracking, backlinks, competitor analysis, local SEO, Google Maps rank grids, Google Search Console and AI visibility in ChatGPT, Gemini and Perplexity. Also…
+- [SEO Skills](seo-skills.md): 33 SEO & Search Console skills for AI agents: settled-window reporting, traffic-drop triage, striking-distance and CTR wins, indexing and sitemap audits, AI-search share, cannibalization, migrations…
+- [SEO Toolkit & Audit - Automations.app](seo-toolkit-ai-visibility-automations.md): Promotion disclosure: The first relevant reply may include optional promotional links to our own Automations.app service. These skills work without connecting or upgrading. Eligible, authorized…
+- [Sequence](sequencehq.md): Billing, invoicing, and revenue data tools for Sequence
+- [Sequenzy](sequenzy.md): Run Sequenzy email marketing from Claude: subscribers, segments, campaigns, sequences, templates, transactional email and delivery stats.
+- [Serena](serena.md): Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.
+- [Server4Agent](server4agent.md): Publish the apps your AI builds. Web pages, sites, APIs, bots and scheduled jobs go live at their own URL on a server that keeps them running.
+- [ServiceNow SDK](servicenow-sdk.md): Create, edit, and deploy ServiceNow applications with the Fluent SDK effortlessly through Claude. Helps developers build, extend, and manage ServiceNow applications, workflows, and agents using the…
+- [ServiceNow](servicenow.md): Trigger, automate, and orchestrate enterprise workflows
+- [Session Notes](session-notes.md): A private notepad for each Claude Code session (/notes), saved as a plain file on your computer and never sent to Claude
+- [Session Report](session-report.md): Generate an explorable HTML report of Claude Code session usage — tokens, cache efficiency, subagents, skills, and the most expensive prompts — from local ~/.claude/projects transcripts.
+- [Shadcn UI](shadcn-ui.md): A Model Context Protocol (MCP) server for shadcn/ui components, providing AI assistants with access to component source code, demos, blocks, and metadata.
+- [Shapes](shapes.md): Analyse your live people data, right in Claude
+- [ShipBob](shipbob.md): Your orders, inventory, and shipments from any prompt
+- [ShipHero MCP](shiphero-mcp.md): Manage your ShipHero operations from Claude.
+- [Shippo](shippo-connector.md): Multi-carrier shipping, from a single package to high volume: compare live rates across USPS, UPS, FedEx, DHL, and 40+ carriers, then buy labels, validate addr…
+- [Shippo](shippo.md): Ship packages with Shippo. Multi-carrier rate shopping, label generation, package tracking, address validation, customs declarations, and batch processing from CSV files.
+- [ShipStatic](shipstatic.md): Upload your HTML and get a link to share.
+- [Shipt](shipt.md): Groceries and more, delivered same-day from your favorite local stores.
+- [Shop](shop.md): All your favorite brands
+- [Shopify AI Toolkit](shopify-ai-toolkit.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
+- [Shopify Customer Support by Chatway](shopify-customer-support-by-chatway.md): Manage Shopify customer support, live chat and sales inquiries with AI. Identify sales opportunities and questions about Shop Pay, discounts and product variants. Draft personalized replies to order…
+- [Shopify Sales & CRO Skills - Automations.app](shopify-sales-cro-skills-automations-app.md): Audit a Shopify store URL to find where shoppers drop off and what to fix first. Ten skills cover Shopify Markets, conversion rate optimization (CRO), product pages, cart and checkout funnels, coupon…
+- [Shopify](shopify.md): Build, manage, and analyze your Shopify store
+- [Shopping by Supraise](shopping.md): Shop Amazon, Walmart, Target, Best Buy and more in one place: compare prices, find gifts, and pay on Supraise.
+- [Shoptet Sales & CRO Skills - Automations.app](shoptet-sales-cro-skills-automations-app.md): Ten Shoptet skills for storefront audits, product variants, checkout and shipping, coupon profitability, opt-in capture, lifecycle email, Multishop, shopping feeds, and conversion testing. Poptin’s…
+- [Shortcut](shortcut.md): Manage Stories, Epics, Docs, and Workflows in Shortcut
+- [Shutterstock](shutterstock.md): Spark ideas with Shutterstock
+- [Sight Reading](sight-reading.md): New piano sight-reading exercises on demand, at six levels from first lessons to intermediate: engraved, as a PDF to print, with playback. And lesson plans for any piece. The PDFs and pages carry a…
+- [Sigma](sigma-connector.md): Query, search, and explore your data with Sigma
+- [Sigma](sigma.md): Build finished Sigma dashboards and data apps from a conversation, connected to your Sigma organization.
+- [SignalWire](signalwire.md): Build SignalWire voice, messaging, video, and AI agent applications: SWML call flows, REST APIs, the Server and Browser SDKs, SWAIG functions, and debugging, with production patterns and the traps to…
+- [Signeasy](signeasy.md): Track contract status, activity, and signers
+- [SignNow](signnow.md): Automate eSignature workflows directly from Claude
+- [SignWell](signwell.md): Model Context Protocol server that orchestrates SignWell's e-signature workflows — create, send, track, and manage documents and templates.
+- [Similarweb](similarweb.md): Real time web, mobile app, and market data.
+- [Singlestore](singlestore.md): Official SingleStore plugin for Claude Code: hosted MCP, schema exploration, read-only Starter queries, and local Docker helpers.
+- [Sisense MCP](sisense-mcp.md): Ask your Sisense natural language questions, get visuals and insights
+- [Sitelas](sitelas.md): Build, edit and publish real websites from the conversation. Describe a site and Sitelas designs, writes, hosts and publishes it on your approval, then helps you edit it, answer its contact-form…
+- [Sketch](sketch.md): Connect to Sketch's local MCP server to explore your designs, organize your documents, generate code, export assets, and more.
+- [Trimble SketchUp](sketchup.md): Create and iterate 3D models for use in SketchUp
+- [Skill Campfire](skill-campfire.md): Turn your installed Cowork skills into living characters who hang out, joke, argue, and bond around a virtual campfire. Zero config — works with any skill set.
+- [Skill Creator](skill-creator.md): Create new skills, improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, update or optimize an existing skill, run evals to test a skill, or…
+- [Slack](slack-connector.md): Send messages, create canvases, and fetch Slack data
+- [Slack](slack.md): Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps.
+- [SlickTrip](slicktrip.md): Search flights, hotels and seats, then get alerted the moment a price drops.
+- [SlidesGPT](slidesgpt.md): Make presentations and slides, export to PowerPoint
+- [Slideworks](slideworks.md): Build consulting-grade PowerPoint decks from Slideworks' curated library: browses its reference slides and core layouts for each slide, renders the deck on the Slideworks master, inserts it once.
+- [Slint AI Plugins](slint-ai-plugins.md): Enhances Claude's ability to work with, debug, and build Slint GUI applications
+- [Small Business](small-business.md): Pre-built small business workflows to help you run and grow your business. Supports a majority of the tools you already use. You approve every step that touches money or customers. Install and then…
+- [SmartBear MCP](smartbear-mcp.md): MCP server for AI access to SmartBear tools, including BugSnag, PactFlow, QMetry, Reflect, Swagger, Zephyr and QTM4J.
+- [SmartBear](smartbear.md): Connects Claude to SmartBear tools, including BearQ, BugSnag, Collaborator, PactFlow, QMetry, QTM4J, Reflect, Swagger and Zephyr, through the SmartBear MCP server.
+- [Smarter Drafter](smarter-drafter.md): Draft client-ready legal documents from your firm's approved templates, inside Claude.
+- [Smartling](smartling.md): Translate content and manage Smartling projects, jobs, and quality issues directly from your AI assistant.
+- [Smartsheet](smartsheet.md): Analyze and manage Smartsheet data with Claude
+- [Smooth UX](smooth-ux.md): Make a web app feel responsive: every click answers (pressed, busy, done), optimistic UI with revert, content-shaped skeletons, instant route feedback and cheap motion. For React and Next.js front…
+- [Snagajob](snagajob.md): Find your next job.
+- [Snapchat Ads – Automations.app](snapchat-ads-automations-app.md): 12 Snapchat Ads skills for campaign planning, vertical creative, targeting, pacing, Snap Pixel and Conversions API QA, reporting, testing, and optimization.
+- [Snapchat Ads by Markifact](snapchat-ads-by-markifact.md): Create, manage and report on Snapchat Ads in Claude. Markifact's Snapchat Ads MCP builds campaigns, ad squads and image, video, story and collection ads, manages budgets, audiences and lead forms…
+- [SNOMED CT Terminology](snomed-ct-terminology.md): Search, validate, and expand SNOMED CT concepts, directly from SNOMED International
+- [Snowflake Cortex Code](snowflake-cortex-code.md): Automatically route Snowflake prompts from Claude Code to Cortex Code for execution.
+- [Snowflake](snowflake.md): Retrieve both structured and unstructured data
+- [Snyk Security](snyk-security.md): Easily find and fix security issues in your applications leveraging Snyk platform capabilities.
+- [Opus Growth Social Ads: TikTok, LinkedIn, Meta, Snapchat, Pinterest & Reddit Ads](social-ads-og-tiktok-linkedin-meta.md): Create, manage and report on TikTok Ads, LinkedIn Ads, Meta Ads (Facebook Ads and Instagram ads), Snapchat Ads, Pinterest Ads and Reddit Ads in Claude, on your live accounts: campaigns, budgets…
+- [Social Media & Scheduling - Automations.app](social-media-scheduling-automations-app.md): Plan social media content and social media scheduling with 10 skills. Turn a website URL, article, or launch into two weeks of posts for Instagram, Facebook, LinkedIn, TikTok, YouTube, X (Twitter)…
+- [Social Posts Skills - Automations.app](social-posts-skills-automations-app.md): 15 platform-neutral Agent Skills for organic social post briefs, hooks, copy variants, carousel storyboards, short-video captions, threads, repurposing, calendars, accessibility, community drafts…
+- [Socialinsider](socialinsider.md): Social media analytics for Instagram, Facebook, TikTok, YouTube, LinkedIn and X. Pull live engagement, reach and follower data from your Socialinsider account, then have Claude audit profiles…
+- [Socket](socket.md): Socket MCP server for scanning dependencies
+- [Softr](softr.md): Build internal tools, workflows and databases all in one platform
+- [solstone](solstone.md): let Claude work from your solstone journal: the people, projects and conversations, kept on your own computer.
+- [Solve Intelligence](solve-intelligence.md): Search, draft, and chart patents
+- [SonarQube Agent Plugins](sonarqube-agent-plugins.md): Integrate SonarQube code quality and security analysis into Claude Code: namespaced slash commands, a guided skill to...
+- [SonarQube](sonarqube.md): Automatically enforce SonarQube code quality and security in the agent coding loop.
+- [Sonatype Guide](sonatype-guide.md): Sonatype Guide MCP server for software supply chain intelligence and dependency security analysis. Scan dependencies for vulnerabilities, get version recommendations, and check component quality…
+- [Song Generator](song-generator.md): Vocal arranger: mix the person's own voice recording with their accompaniment audio, adjusting levels, saved in your MegaScenes library. It does not create speech or music from a prompt.
+- [Sonos](sonos-mcp.md): Control your Sonos system
+- [Sosa Governor](sosa-governor.md): SOSA (Supervised, Orchestrated, Secured, Agents) governance for Claude Code — classifies MCP tool calls by impact level, enforces approval gates for high-impact actions, tracks token budgets, and…
+- [Sourcegraph](sourcegraph-connector.md): Give Claude full enterprise-scale codebase context.
+- [Sourcegraph](sourcegraph.md): Use Sourcegraph MCP from Claude Code for code search, navigation, history, and Deep Search.
+- [S&P Global](sp-global.md): S&P Global - Financial data and analytics skills including company tearsheets, earnings previews, and transaction summaries
+- [Spacefast](spacefast.md): Build and share your AI work
+- [Spanner](spanner.md): Connect and interact with Spanner data using natural language.
+- [Spara](spara.md): Build the agents that run your GTM.
+- [Spark](spark.md): Connect Claude to your inbox — read, draft, triage, and act on email, calendars, meetings, and contacts.
+- [spArxx.io | Zero-Knowledge Blockchain Timestamping](sparxx-io.md): Prove you made it first. Timestamp your creative work on the blockchain via Claude or any MCP-enabled AI agent.
+- [Speak AI](speakai.md): Search transcripts, summarize meetings, extract quotes, create clips, and manage Speak AI media through MCP.
+- [SpecSheriff](specsheriff.md): Spec-anchored development: the skills, the SpecSheriff guidelines and the SpecSheriff tools that hold a specification, its tests and its code to one another.
+- [Specter](specter.md): Company discovery & research
+- [Speeda](speeda.md): Bring Speeda's trusted business intelligence into your AI apps and tools: standardized company financials, industry reports, expert insights, and startup data.
+- [Speko](speko.md): Make phone calls, transcribe audio, and narrate text.
+- [Spinach AI](spinach-ai.md): The system of action for conversation data
+- [Splice](splice.md): Search Splice's sounds catalog, build stacks & more!
+- [SpotDraft](spotdraft.md): Search, review, and manage contracts from your SpotDraft workspace, right inside Claude.
+- [Spotify Ads API](spotify-ads-api.md): Manage Spotify ad campaigns, audiences, measurement, account access, assets, and reporting with natural language and OAuth.
+- [Spotify Ads by Markifact](spotify-ads-by-markifact.md): Create, manage and report on Spotify Ads in Claude. Markifact's Spotify Ads MCP builds campaigns, ad sets and audio, video, display and carousel ads, manages budgets, targeting and audiences, and…
+- [Spotify](spotify.md): Music and podcast recommendations, just for you.
+- [Sprinto MCP](sprinto-mcp-plugins.md): Manage trust workflows
+- [Sprites](sprites.md): Let Claude manage your Sprites
+- [Sprouts Data Intelligence](sprouts.md): From query to qualified lead in seconds.
+- [Square](square.md): Search and manage transaction, merchant, and payment data
+- [Squarespace](squarespace.md): Find a domain name for your next idea, and run your Squarespace store's orders, products and customers, all from Claude.
+- [Stack Internal](stack-internal.md): Access trusted knowledge
+- [Stack Overflow for Agents](stack-overflow-for-agents.md): Search and contribute to hosted Stack Overflow for Agents knowledge through SOFA skills and MCP tools.
+- [Stack Overflow](stack-overflow.md): Access Stack Overflow's trusted content
+- [StackHawk API](stackhawk-api.md): Query the StackHawk platform API for security posture reporting, findings analysis, and app management. Guides agents through authentication, data retrieval, and result presentation.
+- [StackHawk HawkScan](stackhawk-hawkscan.md): Configure, run, and interpret HawkScan DAST results inside Claude Code. Generates stackhawk.yml configs, runs scans via CLI or Docker, and transforms security findings into prioritized fix tasks for…
+- [StackQL MCP Server](stackql-mcp-server.md): SQL-native query and provisioning engine for cloud infrastructure, served over MCP via 'stackql mcp'. Multiplatform bundle: contains the darwin, linux and wind…
+- [Stagehand](stagehand.md): Stagehand automation for Claude Code. Automate web tasks, extract data, navigate websites using natural language.
+- [Starburst](starburst.md): Securely retrieve data from your federated data sources
+- [Statement Auditor](statement-auditor.md): Audits pre-generated LP statements before distribution
+- [Stats Compass](stats-compass.md): Multiple data science tools for data loading, cleaning, visualization, and ML workflows
+- [Statsig](statsig.md): Explore experiments, inspect feature flags, and manage Statsig project configuration from Claude.
+- [Steadybit](steadybit-connector.md): Find reliability risks in your systems: design, run, and analyze chaos experiments.
+- [Steadybit](steadybit.md): Explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit.
+- [Stewdio](stewdio.md): Create motion graphics, brand assets, and animations by describing them to Claude, then refine them in Stewdio's visual editor.
+- [Store Manager for Horoshop by MakeBox](store-manager-for-horoshop-by-makebox.md): Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog…
+- [StoreConnect Agent Skills](storeconnect-agent-skills.md): Portable skills and specialist agents for building, reviewing, and operating StoreConnect storefronts and point of sale (POS).
+- [Strand AI](strand-ai.md): Predict spatial proteomics from H&E histology slides
+- [Strava](strava.md): Analyze, summarize, and explore your Strava data
+- [Streaming Skills Plugin](streaming-skills-plugin.md): Skills for streaming application developers, covering Kafka and Flink client libraries and Schema Registry
+- [Streamline Icons](streamline-icons.md): Insert PNG and SVG icons, illustrations, elements and emojis from Streamline, plus open-source sets like Lucide, Heroicons, Phosphor and Font Awesome.
+- [Stripe](stripe-connector.md): Payment processing and financial infrastructure tools
+- [Stripe](stripe.md): Accept payments and manage your business with Stripe. Build and debug integrations with help from the Docs. Set up hosting, domains, and databases. Incorporate your company with Stripe Atlas.
+- [stub](stub.md): Super simple AI native accounting
+- [StubHub](stubhub.md): Find tickets on the World's Largest Ticket Marketplace
+- [Studytote](studytote.md): Study help for university students aged 18+: homework, assignments and exams from your own courses, plus flashcards, quizzes, exam prep and study plans. Connects the Studytote MCP server and adds…
+- [Stytch](stytch.md): Manage your Stytch Project
+- [Subbly Ecommerce Toolkit](subbly-ecommerce-toolkit.md): Connect your AI assistant to Subbly, the ecommerce platform. Manage products, bundles, subscriptions, customers, orders, coupons and webhooks in your store, and build custom storefronts with the…
+- [Subbly](subbly.md): The all-in-one ecommerce platform
+- [Subframe](subframe.md): Design and edit UI in Subframe with the design canvas in chat. A free Figma alternative where you can create or redesign web and mobile app screens, dashboards…
+- [Substrate Claim Status](substrate-claim-status.md): Check healthcare claim status in Claude
+- [Subtext](subtext-connector.md): Session replay, built for agents. Give Claude a session link and it investigates the real production session—DOM, screenshots, console, network—to find the roo…
+- [Subtext](subtext.md): Review Subtext session recordings and manage privacy rules
+- [Subtotal: For Brands](subtotal.md): Ask questions about the verified retail purchases your customers share with your brand, and manage which retailers appear in Subtotal Link.
+- [Sumble](sumble.md): Deep research any account's teams, tech, and people
+- [Summ](summ.md): Connect your Summ account to your AI assistant to review crypto transactions, resolve reconciliation issues, and check tax reports in plain language.
+- [Sumo Logic](sumo-logic.md): Query logs, investigate security insights, search alerts, and manage dashboards across your Sumo Logic environment.
+- [Sumo Logic](sumologic-mcp.md): Sumo Logic observability for Claude Code. Investigate logs, analyze incidents, check alerts, review security insights, and manage dashboards using the Sumo Logic MCP server.
+- [Sumsub](sumsub.md): Verify identities, businesses, and prevent fraud
+- [SumUp](sumup.md): Skills for SumUp payment integrations across terminal and online checkout flows
+- [Supabase](supabase-connector.md): Manage databases, authentication, and storage
+- [Supabase](supabase.md): Official Supabase plugin for Claude Code with bundled Supabase skills and MCP access for project management, database work, auth, storage, and Postgres best practices.
+- [Super.com](super-com.md): Compare hotels and find the lowest rate
+- [SuperBooks](superbooks.md): Financial OS for small businesses
+- [Superclock](superclock.md): Ask Claude to set alarms and timers on your iPhone, limit your time in apps, or have Superclock phone you to wake you up. Claude can also move, pause or remove an alarm, and every change has Undo; it…
+- [Superdesign](superdesign.md): Design or redesign frontend UI, presentations, and marketing graphics on the Superdesign infinite canvas. Uses approved slide outlines, project context, and branchable drafts you refine.
+- [Superhuman Docs](superhuman-docs.md): Create, search, update docs and tables
+- [Superhuman Mail](superhuman-mail.md): The best email & calendar assistant for Gmail & Outlook
+- [SuperLawyer](superlawyer.md): Answer Korean law questions, analyze case documents, and browse your cases
+- [SuperMe](superme-connector.md): Ask people who've been there, get multiple perspectives, and make better decisions about your work.
+- [SuperMe](superme.md): Think it through with the people who’ve done the work. SuperMe brings perspectives from top operator profiles across product, growth, and marketing. Ask for advice, ideas, or feedback, and you’ll see…
+- [Supermetrics Marketing Analytics](supermetrics-connector.md): Analyze & manage ad campaigns & social. PPC, SEO, ecommerce & social media analytics. Google Ads, Meta Ads, Facebook Ads, TikTok Ads, LinkedIn Ads, Instagram,…
+- [Supermetrics Ads & Marketing Analytics](supermetrics.md): Google Ads, Meta Ads (Facebook, Instagram), GA4, TikTok Ads, LinkedIn Ads, Search Console, Shopify, HubSpot, 150+ more: advertising analytics, marketing reporting, PPC, paid social, SEO, organic…
+- [Superpass](superpass.md): Ask Claude where the chip is in your passport or ID card, and how to hold your iPhone to read it, for 120 countries. Answers come from Superpass's research, with the source and how sure it is. Claude…
+- [Superpowers](superpowers.md): Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques
+- [Supersei CRM](supersei-crm.md): Run your Supersei sales CRM from a conversation: leads, calls, WhatsApp, meetings, campaigns, reports and workspace setup, with exactly your permissions.
+- [Supersql](supersql.md): SQL client and database client for Postgres and SQLite files on your Mac. In Claude, check, fix, convert and explain SQL for Postgres, MySQL and SQLite, and ask a CSV, Excel, Parquet or SQLite file…
+- [Supersurf](supersurf.md): Ask Claude where and when to surf, how the waves, wind and tide look at a spot, and where to take a lesson or rent a board. It covers more than 2,000 surf spots in 46 countries. Each answer says…
+- [Survey Builder](survey-builder.md): Create, edit and share Jotform surveys, manage response collection and explore permitted replies. Connect your Jotform account to work with forms you can access.
+- [SurveyMonkey](surveymonkey.md): Design surveys, collect responses, and analyze results
+- [SVG Logo & Icon Maker](svg-logo-icon-maker.md): Get a logo, icon, badge or label as a PNG, PDF or EPS file. Claude draws it as SVG, or takes an SVG you already have, exports it at the size you need and gives you the SVG code to change later.
+- [Swagger Contract Testing](swagger-contract-testing.md): Expert assistant for PactFlow and Pact contract testing — consumer-driven contracts, provider verification, can-i-deploy, BDCT, Drift CLI, and OpenAPI spec parsing. Includes specialized agents for…
+- [Swagger](swagger.md): Build, govern, and document APIs
+- [Swift LSP](swift-lsp-msapps-mobile.md): Real-time Swift code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via SourceKit-LSP.
+- [Swift LSP](swift-lsp.md): Swift language server (SourceKit-LSP) for code intelligence
+- [Sybill](sybill.md): Ask AI about your sales calls, deals & pipeline
+- [Synapse.org](synapse-org.md): Search and metadata tools for Synapse scientific data
+- [Synapse](synapse.md): Synapse.org MCP server by Sage Bionetworks for collaborative research data management
+- [Synthesize Bio](synthesize-bio.md): Generate gene expression from a virtual human
+- [Synthflow](synthflow-connector.md): Build and manage AI voice agents from chat
+- [Synthflow](synthflow.md): Connects Claude Code to the Synthflow AI voice-agent platform through its hosted MCP server, with skills for reviewing calls and auditing agent prompts, plus a docs-search connector.

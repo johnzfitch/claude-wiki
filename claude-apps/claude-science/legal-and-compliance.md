@@ -30,7 +30,7 @@ Claude Science usage is subject to the [Anthropic Usage Policy](../../company/le
 
 Claude Science authenticates with Anthropic's servers using OAuth tokens. OAuth authentication is intended exclusively for purchasers of Claude Pro, Max, Team, and Enterprise subscription plans and is designed to support ordinary use of Claude Science and other native Anthropic applications. More information about how users can authenticate with OAuth tokens can be found in [Logging in to your Claude account](../../help/account/log-in-to-your-claude-account.md).\
 Anthropic reserves the right to take measures to enforce these restrictions and may do so without prior notice.\
-For questions about permitted authentication methods for your use case, please [contact sales](https://www.anthropic.com/contact-sales).
+For questions about permitted authentication methods for your use case, please [contact sales](../../product/contact-sales.md).
 
 ## Security and trust
 

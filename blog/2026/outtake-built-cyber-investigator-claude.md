@@ -139,6 +139,6 @@ Outtake is now scoring the level of trust at the exact point where the agent rea
 
 Recon Agent is live and running investigations today. If you want to go deeper on how Outtake uses Claude to map adversarial infrastructure at scale:
 
-- *[View the full webinar](https://claude.com/resources/webinars/outtake-built-cyber-investigator-claude) for a live demo and deeper discussion of how Outtake uses Claude to autonomously investigate and map threat infrastructure at scale.*
+- *[View the full webinar](../../events/webinars/outtake-built-cyber-investigator-claude.md) for a live demo and deeper discussion of how Outtake uses Claude to autonomously investigate and map threat infrastructure at scale.*
 - *[See Recon Agent in action](https://www.outtake.ai/solutions/recon-agent). Explore how the agent moves from a single impersonation to a full threat actor profile.*
 - *[Get a free Recon Agent assessment](https://www.outtake.ai/recon-agent-assessment) to see what an investigation surfaces on your own exposure.*

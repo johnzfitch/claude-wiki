@@ -28,7 +28,7 @@ Ask Claude to repurpose your blog post, whitepaper, or presentation into multi-c
 
 ## 2. Give Claude context
 
-To access your content, enable [integrations](../../help/connectors/connectors-extend-claude-capabilities.md) and [connectors](https://claude.com/partners/mcp) that give Claude access to the tools where your work is stored.
+To access your content, enable [integrations](../../help/connectors/connectors-extend-claude-capabilities.md) and [connectors](../../marketplace/plugins.md) that give Claude access to the tools where your work is stored.
 
 ### Required context
 

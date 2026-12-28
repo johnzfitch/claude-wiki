@@ -48,7 +48,7 @@ Here are two prompts that can help you evolve your idea into an output:
 
 ## Provide context with your constraints
 
-Context is the information Claude works from, and in Claude Cowork that means your prompt, whatever files and folders you’ve shared, and any tools you’ve connected, such as Asana, Hubspot, Jira, Slack, or [others](http://claude.com/connectors).
+Context is the information Claude works from, and in Claude Cowork that means your prompt, whatever files and folders you’ve shared, and any tools you’ve connected, such as Asana, Hubspot, Jira, Slack, or [others](../../marketplace/plugins.md).
 
 When you give Claude Fable 5 a task in Claude Cowork, think of how you'd brief a colleague on a report. You wouldn't hand them a list of rules, but chances are you'd tell them who it's for, when it's needed, and what it has to accomplish, and trust them to make good decisions from there. Claude Fable 5 works the same way.
 
