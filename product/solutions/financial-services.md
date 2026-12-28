@@ -131,7 +131,7 @@ Build pitch books, comps tables, and CIMs directly in PowerPoint and Excel. Clau
 >
 > **Attachments:** Meridian_CIM_2026 (pdf, 842 kb), Peer_Financials_Q1 (xlsx, 156 lines)
 
-[Pitch materials for investment bankers — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-pitch-materials.html)
+[Pitch materials for investment bankers — interactive demo](../demos/financial/fsi-pitch-materials.md)
 
 ### Commercial banking: Credit underwriting for commercial bankers
 
@@ -141,7 +141,7 @@ Draft credit memos and underwriting models directly in Excel. Claude pulls sprea
 >
 > **Attachments:** Financials_2023-2026 (pdf, 1.2 mb), Covenant_Terms (xlsx, 48 lines)
 
-[Credit underwriting for commercial bankers — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-credit-underwriting.html)
+[Credit underwriting for commercial bankers — interactive demo](../demos/financial/fsi-credit-underwriting.md)
 
 ### Asset management: Portfolio reporting for asset managers
 
@@ -153,7 +153,7 @@ Asset management teams can generate IC memos, performance decks, and portfolio r
 >
 > **Attachments:** Holdings_Q1_2026 (csv, 340 lines), Benchmark_Returns (xlsx, 82 lines)
 
-[Portfolio reporting for asset managers — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-portfolio-reporting.html)
+[Portfolio reporting for asset managers — interactive demo](../demos/financial/fsi-portfolio-reporting.md)
 
 ### Actuarial review for insurance teams
 
@@ -163,7 +163,7 @@ Review actuarial workbooks and regulatory filings directly in Excel. Claude vali
 >
 > **Attachments:** Reserve_Analysis_2026 (xlsx, 215 lines), Regulatory_Filing (docx, 38 pages)
 
-[Actuarial review for insurance teams — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial/v3/fsi-actuarial-review.html)
+[Actuarial review for insurance teams — interactive demo](../demos/financial/fsi-actuarial-review.md)
 
 ## More products for financial services
 

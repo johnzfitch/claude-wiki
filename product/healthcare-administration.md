@@ -423,7 +423,7 @@ Or read the [documentation](../claude-code/overview.md)
 >
 > **Attachments:** Quarterly Performance (csv, 977 lines), Strategic Metrics (json, 92 kb)
 
-[Sales — interactive demo](https://assets.claude.ai/brand/artifacts/migrated/business-performance-vs-opportunity-matrix--9d1a62f7.html)
+[Sales — interactive demo](demos/migrated/business-performance-vs-opportunity.md)
 
 ### Product Management
 

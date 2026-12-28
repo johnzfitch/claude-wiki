@@ -27,7 +27,7 @@ Dig into your numbers in Intuit QuickBooks, plan a promotion to get sales up, ge
 >
 > **Connectors:** [Intuit QuickBooks](https://claude.com/marketplace/plugins/intuit-quickbooks-labs), [Canva](https://claude.com/marketplace/plugins/canva-connector)
 
-[Run your next campaign to grow your business — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/campaign-assets.html)
+[Run your next campaign to grow your business — interactive demo](demos/artifacts/design/campaign-assets.md)
 
 ### One-pagers: Turn a proposal into a one-pager
 
@@ -37,7 +37,7 @@ Make something a prospect actually wants to open, without waiting on a design qu
 >
 > **Connectors:** [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
 
-[Turn a proposal into a one-pager — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/one-pager.html)
+[Turn a proposal into a one-pager — interactive demo](demos/artifacts/design/one-pager.md)
 
 ### Mockups: Mock up the flow before it’s a ticket
 
@@ -47,7 +47,7 @@ Turn a rough idea into a clickable flow your team can react to, before anyone wr
 >
 > **Connectors:** [Linear](https://claude.com/marketplace/plugins/linear-connector), GitHub
 
-[Mock up the flow before it’s a ticket — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/mockups.html)
+[Mock up the flow before it’s a ticket — interactive demo](demos/artifacts/design/mockups.md)
 
 ## How it works
 

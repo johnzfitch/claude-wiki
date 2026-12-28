@@ -14,7 +14,7 @@ Claude automatically reviews PRs, verifies findings, and posts comments ranked b
 
 Available on Claude Team and Enterprise plans with repos on GitHub. [Compare plans](pricing.md#team--enterprise).
 
-[Claude’s review of a GitHub pull request: three verified issues ranked by severity, with a comment explaining how a payment retry could charge a customer twice](https://assets.claude.ai/brand/artifacts/product/code-review/code-review-hero.html)
+[Claude’s review of a GitHub pull request: three verified issues ranked by severity, with a comment explaining how a payment retry could charge a customer twice](demos/code-review/hero.md)
 
 ## Capabilities
 
@@ -44,7 +44,7 @@ By default, reviews look for bugs that would break production. Your team can cha
 
 Most reviews finish in 6 to 10 minutes, so findings are waiting by the time a reviewer opens the pull request.
 
-[A sample Ultrareview run in the terminal](https://assets.claude.ai/brand/artifacts/product/code-review/terminal.html)
+[A sample Ultrareview run in the terminal](demos/code-review/terminal.md)
 
 ## Run a review from the terminal
 
@@ -60,19 +60,19 @@ Your team sets the rules, and merging stays with you.
 
 Run a review when a pull request opens, on every push, or only when someone asks. New repos start on every push.
 
-[A repo’s Code Review settings with the review runs menu open: once after PR creation, after every push, or manual](https://assets.claude.ai/brand/artifacts/product/code-review/review-runs.html)
+[A repo’s Code Review settings with the review runs menu open: once after PR creation, after every push, or manual](demos/code-review/review-runs.md)
 
 ### Choose repos and a review level
 
 Pick a repo you want to review. Each starts on Standard, or set your own level: Quick for routine code, Deep for what’s critical.
 
-[A repo’s Code Review settings with the review level menu open: Default (Standard), Quick, Standard, or Deep](https://assets.claude.ai/brand/artifacts/product/code-review/review-level.html)
+[A repo’s Code Review settings with the review level menu open: Default (Standard), Quick, Standard, or Deep](demos/code-review/review-level.md)
 
 ### Comments: Ask for a review in a comment
 
 Anyone with write access can comment `@claude review` on a pull request to start a review, drafts and forks included.
 
-[A draft pull request where a comment says @claude review and the Claude Code Review check is in progress](https://assets.claude.ai/brand/artifacts/product/code-review/comment.html)
+[A draft pull request where a comment says @claude review and the Claude Code Review check is in progress](demos/code-review/comment.md)
 
 ## Built and used by Anthropic to review code
 

@@ -176,7 +176,7 @@ Forward an RFQ. Claude fills in your intake form, lists what’s missing from th
 >
 > **Plugins:** Oracle NetSuite, [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
 
-[Internal quote workbook in Excel with inquiry intake and bid check](https://assets.claude.ai/brand/artifacts/solutions/manufacturing/2-rfq-to-quote_spreadsheet.html?v=6)
+[Internal quote workbook in Excel with inquiry intake and bid check](../demos/manufacturing/rfq-to-quote-spreadsheet.md)
 
 ### Open the morning report with last night’s numbers
 
@@ -186,7 +186,7 @@ Set the schedule once. Claude joins overnight production, downtime, and scrap ex
 >
 > **Plugins:** [Infor](https://claude.com/marketplace/plugins/infor), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
 
-[Morning report workbook in Excel](https://assets.claude.ai/brand/artifacts/solutions/manufacturing/3-morning-report_email.html?v=4)
+[Morning report workbook in Excel](../demos/manufacturing/morning-report-email.md)
 
 ### Machine down: Rank likely causes when a machine goes down
 
@@ -242,7 +242,7 @@ Set your target parameters. Claude generates variants in Autodesk Fusion from yo
 >
 > **Plugin:** [Autodesk Fusion](https://claude.com/marketplace/plugins/autodesk-fusion)
 
-[Bracket wall thickness trade study slides in PowerPoint](https://assets.claude.ai/brand/artifacts/solutions/manufacturing/5-trade-study_presentation.html?v=3)
+[Bracket wall thickness trade study slides in PowerPoint](../demos/manufacturing/trade-study-presentation.md)
 
 ## Claude works with your tools
 

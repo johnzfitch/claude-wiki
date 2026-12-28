@@ -119,7 +119,7 @@ Claude pulls the client record, open items, portfolio, and plan snapshot from yo
 >
 > **Prompt:** [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector), [Addepar MCP](https://claude.com/marketplace/plugins/addepar), Envestnet
 
-[Walk in knowing the whole household — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/meeting-prep.html)
+[Walk in knowing the whole household — interactive demo](../demos/financial-advisors/meeting-prep.md)
 
 ### Meeting follow-up: Log the follow-up before your next meeting
 
@@ -129,7 +129,7 @@ Claude turns the meeting into a CRM note, the follow-ups you committed to, and t
 >
 > **Prompt:** [Zocks](https://claude.com/marketplace/plugins/zocks), [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector)
 
-[Log the follow-up before your next meeting — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/meeting-followup.html)
+[Log the follow-up before your next meeting — interactive demo](../demos/financial-advisors/meeting-followup.md)
 
 ### Compliance and AI policy: A second read on client-facing language
 
@@ -139,7 +139,7 @@ Claude pre-checks client-facing drafts against the SEC Marketing Rule, flags wha
 >
 > **Prompt:** [Box](https://claude.com/marketplace/plugins/box-connector), [Wealthbox](https://claude.com/marketplace/plugins/wealthbox-connector), [Addepar MCP](https://claude.com/marketplace/plugins/addepar)
 
-[A second read on client-facing language — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/financial%20advisors/compliance-email.html)
+[A second read on client-facing language — interactive demo](../demos/financial-advisors/compliance-email.md)
 
 ## More products for financial advisors
 

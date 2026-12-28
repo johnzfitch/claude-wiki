@@ -59,6 +59,370 @@ Products, pricing, solutions, partners, programs, community and contact pages on
 - [Refer a customer to Anthropic](contact-sales/try.md): Submit the information for the organization you are referring.
 - [VC Partner program](contact-sales/vc-partner.md): Anthropic works with venture capital firms and startup accelerators globally to bring exclusive benefits to your portfolio companies.
 
+## demos/artifacts
+
+- [Client Portal launch workshop](demos/artifacts/client-portal-launch-workshop.md): Demo shown on “Artifacts”
+- [FY27 operating budget](demos/artifacts/fy27-operating-budget.md): Demo shown on “Artifacts”
+- [Plan and stage your next campaign — interactive demo](demos/artifacts/plan-stage-next-campaign-interactive.md): Demo shown on “Artifacts”
+- [Q1 FY27 planning](demos/artifacts/q1-fy27-planning.md): Demo shown on “Artifacts”
+- [Q3 revenue story](demos/artifacts/q3-revenue-story.md): Demo shown on “Artifacts”
+
+## demos/artifacts/dashboards
+
+- [Open opportunities — Mountain West](demos/artifacts/dashboards/pipeline-dashboard.md): Demo shown on “Artifacts”
+- [Revenue by region: Q4 to date](demos/artifacts/dashboards/revenue-dashboard.md): Demo shown on “Artifacts”
+- [Signups — this week vs. last month](demos/artifacts/dashboards/signups-dashboard.md): Demo shown on “Artifacts”
+
+## demos/artifacts/design
+
+- [Run your next campaign to grow your business — interactive demo](demos/artifacts/design/campaign-assets.md): Demo shown on “Claude Design”
+- [Mock up the flow before it’s a ticket — interactive demo](demos/artifacts/design/mockups.md): Demo shown on “Claude Design”
+- [Turn a proposal into a one-pager — interactive demo](demos/artifacts/design/one-pager.md): Demo shown on “Claude Design”
+
+## demos/artifacts/docs
+
+- [Field Ops onboarding — first 30 days](demos/artifacts/docs/hr-onboarding.md): Demo shown on “Artifacts”
+- [Client Portal launch — campaign](demos/artifacts/docs/marketing-campaign.md): Demo shown on “Artifacts”
+- [Client Portal — product spec](demos/artifacts/docs/product-spec.md): Demo shown on “Artifacts”
+
+## demos/artifacts/explore
+
+- [Artifacts from Explore on claude.ai](demos/artifacts/explore/collage-real.md): Demo shown on “Artifacts”
+
+## demos/artifacts/motion
+
+- [Getting started with Client Portal](demos/artifacts/motion/product-walkthrough.md): Demo shown on “Artifacts”
+- [Q3 FY26 in 30 seconds](demos/artifacts/motion/quarterly-explainer.md): Demo shown on “Artifacts”
+
+## demos/artifacts/slides
+
+- [Job sync retry queue — design review — Coldharbour](demos/artifacts/slides/design-review-deck.md): Demo shown on “Artifacts”
+- [Mountain West — Q3 FY26 QBR — Slatebeck](demos/artifacts/slides/qbr-deck.md): Demo shown on “Artifacts”
+
+## demos/claude-code-for-enterprise
+
+- [Claude Tag](demos/claude-code-for-enterprise/claude-tag.md): Demo shown on “Claude Code for Enterprise”
+- [Code Review](demos/claude-code-for-enterprise/code-review-pull-request.md): Demo shown on “Claude Code for Enterprise”
+- [Scheduled tasks](demos/claude-code-for-enterprise/scheduled-tasks.md): Demo shown on “Claude Code for Enterprise”
+
+## demos/claude-managed-agents
+
+- [Anatomy of a run – Memory and dreaming](demos/claude-managed-agents/memory.md): Demo shown on “Claude Managed Agents”
+- [Anatomy of a run – Multiagent orchestration](demos/claude-managed-agents/multiagent-orchestration.md): Demo shown on “Claude Managed Agents”
+- [Anatomy of a run – Outcomes](demos/claude-managed-agents/outcomes.md): Demo shown on “Claude Managed Agents”
+- [Anatomy of a run – Scheduled deployments](demos/claude-managed-agents/scheduled-deployments.md): Demo shown on “Claude Managed Agents”
+- [Anatomy of a run – Self-hosted sandboxes](demos/claude-managed-agents/self-hosted-sandboxes.md): Demo shown on “Claude Managed Agents”
+- [Anatomy of a run – Vaults](demos/claude-managed-agents/vaults.md): Demo shown on “Claude Managed Agents”
+
+## demos/claude-ship
+
+- [Approvals · GitHub](demos/claude-ship/approvals.md): Demo shown on “Claude Ship”
+- [Code Review · GitHub](demos/claude-ship/code-review.md): Demo shown on “Claude Ship”
+- [PR Steward · GitHub](demos/claude-ship/pr-steward.md): Demo shown on “Claude Ship”
+- [/ship in the terminal](demos/claude-ship/terminal.md): Demo shown on “Claude Ship”
+
+## demos/code-review
+
+- [Ask for a review in a comment](demos/code-review/comment.md): Demo shown on “Code Review”
+- [Code Review on a pull request](demos/code-review/hero.md): Demo shown on “Code Review”
+- [Choose repos and a review level](demos/code-review/review-level.md): Demo shown on “Code Review”
+- [Pick where reviews run](demos/code-review/review-runs.md): Demo shown on “Code Review”
+- [Ultrareview in the terminal](demos/code-review/terminal.md): Demo shown on “Code Review”
+
+## demos/commerce
+
+- [ACME Merchant](demos/commerce/retail-merchant.md): Demo shown on “Claude for commerce”
+- [ACME](demos/commerce/retail.md): Demo shown on “Claude for commerce”
+- [ACME Mobile Merchant](demos/commerce/telecom-ops.md): Demo shown on “Claude for commerce”
+- [ACME Mobile](demos/commerce/telecom.md): Demo shown on “Claude for commerce”
+- [ACME Tickets Merchant](demos/commerce/tickets-boxoffice.md): Demo shown on “Claude for commerce”
+- [ACME Tickets](demos/commerce/tickets.md): Demo shown on “Claude for commerce”
+- [ACME Travel Merchant](demos/commerce/travel-supplier.md): Demo shown on “Claude for commerce”
+- [ACME Travel](demos/commerce/travel.md): Demo shown on “Claude for commerce”
+
+## demos/cowork
+
+- [Weekly marketing readout](demos/cowork/program-impact-report-deck.md): Demo shown on “Claude Cowork”
+- [Analyze every objection you’ve heard this quarter, in one place — interactive demo](demos/cowork/q3-deal-memo-slack.md): Demo shown on “Claude Cowork”
+- [workforce-program-toolkit.xlsx](demos/cowork/workforce-toolkit-viewer.md): Demo shown on “Claude Cowork”
+
+## demos/enterprise
+
+- [Access by team](demos/enterprise/access-by-team.md): Demo shown on “Claude Enterprise”
+- [Business teams: compare vendor contracts](demos/enterprise/business-teams.md): Demo shown on “Claude Enterprise”
+- [Cybersecurity: review a pull request for injection risks](demos/enterprise/cybersecurity.md): Demo shown on “Claude Enterprise”
+- [Data and privacy](demos/enterprise/data-and-privacy.md): Demo shown on “Claude Enterprise”
+- [Engineering: plan a legacy billing API migration](demos/enterprise/engineering.md): Demo shown on “Claude Enterprise”
+- [Financial services: draft a credit memo](demos/enterprise/financial-services.md): Demo shown on “Claude Enterprise”
+- [Frontier safeguards](demos/enterprise/frontier-safeguards.md): Demo shown on “Claude Enterprise”
+- [Life sciences: summarize trial safety findings](demos/enterprise/life-sciences.md): Demo shown on “Claude Enterprise”
+- [Monthly spend](demos/enterprise/monthly-spend.md): Demo shown on “Claude Enterprise”
+- [Technology companies: build a support agent](demos/enterprise/technology-companies.md): Demo shown on “Claude Enterprise”
+
+## demos/financial
+
+- [Reserve Adequacy Overview](demos/financial/fsi-actuarial-review.md): Demo shown on “Claude for financial services”
+- [Credit Underwriting — Financial Spread](demos/financial/fsi-credit-underwriting.md): Demo shown on “Claude for financial services”
+- [Meridian Software — Valuation Summary](demos/financial/fsi-pitch-materials.md): Demo shown on “Claude for financial services”
+- [Q1 2026 Performance Summary](demos/financial/fsi-portfolio-reporting.md): Demo shown on “Claude for financial services”
+
+## demos/financial-advisors
+
+- [Client Stories page — Marketing Rule pre-check before your sign-off](demos/financial-advisors/compliance-email.md): Demo shown on “Claude for financial advisors”
+- [Ostrelby check-in — draft for approval](demos/financial-advisors/meeting-followup.md): Demo shown on “Claude for financial advisors”
+- [Ostrelby household — Q3 check-in prep](demos/financial-advisors/meeting-prep.md): Demo shown on “Claude for financial advisors”
+
+## demos/government
+
+- [Screening and Girls’ Attendance Brief](demos/government/govt-internationalgovt.md): Demo shown on “Claude for government”
+- [BAA comms review package draft](demos/government/govt-state-local.md): Demo shown on “Claude for government”
+
+## demos/healthcare
+
+- [Patient message triage](demos/healthcare/triage.md): Demo shown on “Healthcare”
+
+## demos/legal
+
+- [Ask Legal Front Door](demos/legal/ask-legal.md): Demo shown on “Claude for legal teams”
+- [Jurisdiction Survey Matrix](demos/legal/jurisdiction-survey-matrix.md): Demo shown on “Claude for legal teams”
+- [Matter Board](demos/legal/matter-board.md): Demo shown on “Claude for legal teams”
+- [Playbook Deviation Board](demos/legal/playbook-deviation-board.md): Demo shown on “Claude for legal teams”
+- [Regulatory Horizon Scan](demos/legal/regulatory-horizon-scan.md): Demo shown on “Claude for legal teams”
+- [Tabular Review](demos/legal/tabular-review.md): Demo shown on “Claude for legal teams”
+
+## demos/manufacturing
+
+- [Quote Q-4418](demos/manufacturing/morning-report-email.md): Demo shown on “Manufacturing”
+- [Quote Q-4418](demos/manufacturing/rfq-to-quote-spreadsheet.md): Demo shown on “Manufacturing”
+- [Bracket trade study](demos/manufacturing/trade-study-presentation.md): Demo shown on “Manufacturing”
+
+## demos/migrated
+
+- [Business Performance vs Opportunity Matrix](demos/migrated/business-performance-vs-opportunity.md): Demo shown on “AI in healthcare administration”
+
+## demos/overview
+
+- [Action items — running list](demos/overview/action-tracking-slack.md): Demo shown on “Claude”
+- [Slatebeck Fall Readout — three proof cards](demos/overview/asset-creation.md): Demo shown on “Claude”
+- [Audience intelligence — last 30 days](demos/overview/audience-intelligence.md): Demo shown on “Claude”
+- [Call prep — Wed, Aug 19](demos/overview/call-prep-doc.md): Demo shown on “Claude”
+- [Weekly campaign readout](demos/overview/campaign-readout-deck.md): Demo shown on “Claude”
+- [Northfield SOW v2 — redlined](demos/overview/contract-redline.md): Demo shown on “Claude”
+- [Opportunity review — Aug 12–18](demos/overview/crm-hygiene.md): Demo shown on “Claude”
+- [Deposition prep — Calder witness](demos/overview/deposition-prep.md): Demo shown on “Claude”
+- [Dunhollow Q3 FY26 — earnings comps](demos/overview/earnings-comps-deck.md): Demo shown on “Claude”
+- [Customer feedback digest — Aug 24–30](demos/overview/feedback-digest.md): Demo shown on “Claude”
+- [H2 reforecast — headcount plan v3](demos/overview/h2-reforecast.md): Demo shown on “Claude”
+- [sr-pm-jd-draft — checked](demos/overview/jd-check.md): Demo shown on “Claude”
+- [Research memo — Corvex matter](demos/overview/legal-research.md): Demo shown on “Claude”
+- [Merit analysis — 2026 comp cycle](demos/overview/merit-analysis.md): Demo shown on “Claude”
+- [Product metrics — Aug 24–30](demos/overview/metrics-dashboard.md): Demo shown on “Claude”
+- [Month-end close — July 2026](demos/overview/month-end-close.md): Demo shown on “Claude”
+- [Northfield Q2 business review](demos/overview/qbr-deck.md): Demo shown on “Claude”
+- [Engagement survey H1 2026 — exec readout](demos/overview/survey-readout.md): Demo shown on “Claude”
+
+## demos/overview/films
+
+- [Ask — Account brief](demos/overview/films/account-research-brief-ask.md): Demo shown on “Claude”
+- [Northwind Traders — account brief](demos/overview/films/account-research-brief.md): Demo shown on “Claude”
+- [Ask — Account health](demos/overview/films/account-tracking-ask.md): Demo shown on “Claude”
+- [Account health: the result](demos/overview/films/account-tracking.md): Demo shown on “Claude”
+- [Ask — Ad performance recap](demos/overview/films/ad-performance-recap-ask.md): Demo shown on “Claude”
+- [spring-launch-ad-recap](demos/overview/films/ad-performance-recap.md): Demo shown on “Claude”
+- [Ask — Ad-hoc answer](demos/overview/films/answer-the-adhoc-ask.md): Demo shown on “Claude”
+- [What moved EMEA gross margin, Q1 to Q2 FY26](demos/overview/films/answer-the-adhoc.md): Demo shown on “Claude”
+- [Ask — Ask-the-company agent](demos/overview/films/ask-the-company-ask.md): Demo shown on “Claude”
+- [Ask-the-company agent: the result](demos/overview/films/ask-the-company.md): Demo shown on “Claude”
+- [Ask — /on-brand skill](demos/overview/films/brand-guidelines-skill-ask.md): Demo shown on “Claude”
+- [on-brand-skill-spec](demos/overview/films/brand-guidelines-skill.md): Demo shown on “Claude”
+- [Ask — Call prep sheet](demos/overview/films/call-prep-sheet-ask.md): Demo shown on “Claude”
+- [Call prep sheet: the result](demos/overview/films/call-prep-sheet.md): Demo shown on “Claude”
+- [Ask — Campaign brief](demos/overview/films/campaign-brief-ask.md): Demo shown on “Claude”
+- [Campaign brief: the result](demos/overview/films/campaign-brief.md): Demo shown on “Claude”
+- [Ask — Clickable prototype](demos/overview/films/clickable-prototype-ask.md): Demo shown on “Claude”
+- [invite-flow-prototype](demos/overview/films/clickable-prototype.md): Demo shown on “Claude”
+- [Ask — Cloud cost anomalies](demos/overview/films/cloud-cost-anomalies-ask.md): Demo shown on “Claude”
+- [Cloud cost anomalies: the result](demos/overview/films/cloud-cost-anomalies.md): Demo shown on “Claude”
+- [Ask — Competitive teardown](demos/overview/films/competitive-teardown-ask.md): Demo shown on “Claude”
+- [Competitive teardown: the result](demos/overview/films/competitive-teardown.md): Demo shown on “Claude”
+- [Ask — Competitive comparison](demos/overview/films/competitor-comparison-ask.md): Demo shown on “Claude”
+- [acme-comparison-deck](demos/overview/films/competitor-comparison.md): Demo shown on “Claude”
+- [Ask — MSA redline](demos/overview/films/contract-playbook-review-ask.md): Demo shown on “Claude”
+- [Halyard-MSA-v3-playbook-review](demos/overview/films/contract-playbook-review.md): Demo shown on “Claude”
+- [Ask — Contracts to ledger](demos/overview/films/contract-to-ledger-ask.md): Demo shown on “Claude”
+- [rev-rec-intake-q2](demos/overview/films/contract-to-ledger.md): Demo shown on “Claude”
+- [Ask — Data-room diligence](demos/overview/films/data-room-diligence-ask.md): Demo shown on “Claude”
+- [Silvern-diligence-summary](demos/overview/films/data-room-diligence.md): Demo shown on “Claude”
+- [Ask — Streaming RFC](demos/overview/films/design-doc-ask.md): Demo shown on “Claude”
+- [Streaming RFC: the result](demos/overview/films/design-doc.md): Demo shown on “Claude”
+- [Ask — Heuristic audit](demos/overview/films/design-heuristic-audit-ask.md): Demo shown on “Claude”
+- [heuristic-audit-scores](demos/overview/films/design-heuristic-audit.md): Demo shown on “Claude”
+- [Ask — Design-drift review](demos/overview/films/design-police-ask.md): Demo shown on “Claude”
+- [design-system-review-sprint-42](demos/overview/films/design-police.md): Demo shown on “Claude”
+- [Ask — Design spec](demos/overview/films/design-spec-from-threads-ask.md): Demo shown on “Claude”
+- [checkout-redesign-spec-v1](demos/overview/films/design-spec-from-threads.md): Demo shown on “Claude”
+- [Ask — Performance review drafts](demos/overview/films/eng-performance-reviews-ask.md): Demo shown on “Claude”
+- [elena-barna-2026-Q1](demos/overview/films/eng-performance-reviews.md): Demo shown on “Claude”
+- [Ask — Survey action plan](demos/overview/films/engagement-survey-themes-ask.md): Demo shown on “Claude”
+- [Survey action plan: the result](demos/overview/films/engagement-survey-themes.md): Demo shown on “Claude”
+- [Ask — Variance commentary](demos/overview/films/explain-a-variance-ask.md): Demo shown on “Claude”
+- [Variance commentary: the result](demos/overview/films/explain-a-variance.md): Demo shown on “Claude”
+- [Ask — Voice of customer](demos/overview/films/feedback-synthesis-ask.md): Demo shown on “Claude”
+- [Voice of the customer — Q2 2026](demos/overview/films/feedback-synthesis.md): Demo shown on “Claude”
+- [Ask — Forecast scenarios](demos/overview/films/forecast-scenarios-ask.md): Demo shown on “Claude”
+- [fy26-driver-model-scenarios](demos/overview/films/forecast-scenarios.md): Demo shown on “Claude”
+- [Ask — Headcount recon](demos/overview/films/headcount-reconciliation-ask.md): Demo shown on “Claude”
+- [march-headcount-recon](demos/overview/films/headcount-reconciliation.md): Demo shown on “Claude”
+- [Ask — Incident postmortem](demos/overview/films/incident-postmortem-ask.md): Demo shown on “Claude”
+- [Incident postmortem: the result](demos/overview/films/incident-postmortem.md): Demo shown on “Claude”
+- [Ask — Interview debrief](demos/overview/films/interview-debrief-ask.md): Demo shown on “Claude”
+- [senior-pm-growth-debrief-brief](demos/overview/films/interview-debrief.md): Demo shown on “Claude”
+- [Ask — Launch readiness](demos/overview/films/launch-readiness-ask.md): Demo shown on “Claude”
+- [saved-views-readiness-2026-08-27](demos/overview/films/launch-readiness.md): Demo shown on “Claude”
+- [Ask — Legal research memo](demos/overview/films/legal-research-memo-ask.md): Demo shown on “Claude”
+- [Research memo — Norwell indemnity tender](demos/overview/films/legal-research-memo.md): Demo shown on “Claude”
+- [Ask — Message sweep](demos/overview/films/message-sweep-ask.md): Demo shown on “Claude”
+- [Message sweep: the result](demos/overview/films/message-sweep.md): Demo shown on “Claude”
+- [Ask — Metric narrative](demos/overview/films/metrics-narrative-ask.md): Demo shown on “Claude”
+- [Week 34 activation anomaly](demos/overview/films/metrics-narrative.md): Demo shown on “Claude”
+- [Ask — Morning brief](demos/overview/films/morning-evening-ask.md): Demo shown on “Claude”
+- [Morning brief: the result](demos/overview/films/morning-evening.md): Demo shown on “Claude”
+- [Ask — Voice profile](demos/overview/films/my-voice-ask.md): Demo shown on “Claude”
+- [Voice profile: the result](demos/overview/films/my-voice.md): Demo shown on “Claude”
+- [Ask — NDA triage](demos/overview/films/nda-review-ask.md): Demo shown on “Claude”
+- [NDA triage: the result](demos/overview/films/nda-review.md): Demo shown on “Claude”
+- [Ask — Offer package](demos/overview/films/offer-process-ask.md): Demo shown on “Claude”
+- [Excited to talk — your Kitewell offer call](demos/overview/films/offer-process.md): Demo shown on “Claude”
+- [Ask — Campaign content set](demos/overview/films/on-brand-content-ask.md): Demo shown on “Claude”
+- [Campaign content set: the result](demos/overview/films/on-brand-content.md): Demo shown on “Claude”
+- [Ask — On-call handoff](demos/overview/films/oncall-handoff-brief-ask.md): Demo shown on “Claude”
+- [handoff-2026-W35](demos/overview/films/oncall-handoff-brief.md): Demo shown on “Claude”
+- [Ask — Role spec](demos/overview/films/open-new-role-ask.md): Demo shown on “Claude”
+- [senior-pm-growth-role-spec](demos/overview/films/open-new-role.md): Demo shown on “Claude”
+- [Ask — Counsel invoice review](demos/overview/films/outside-counsel-review-ask.md): Demo shown on “Claude”
+- [HL-Q2-talking-points](demos/overview/films/outside-counsel-review.md): Demo shown on “Claude”
+- [Ask — Pattern audit](demos/overview/films/pattern-consistency-audit-ask.md): Demo shown on “Claude”
+- [Pattern audit: the result](demos/overview/films/pattern-consistency-audit.md): Demo shown on “Claude”
+- [Ask — /performance-review skill](demos/overview/films/performance-review-admin-ask.md): Demo shown on “Claude”
+- [performance-review-skill-spec](demos/overview/films/performance-review-admin.md): Demo shown on “Claude”
+- [Ask — Pipeline review](demos/overview/films/pipeline-review-ask.md): Demo shown on “Claude”
+- [Pipeline review: the result](demos/overview/films/pipeline-review.md): Demo shown on “Claude”
+- [Ask — Saved-views PRD](demos/overview/films/prd-from-a-one-pager-ask.md): Demo shown on “Claude”
+- [Saved-views PRD: the result](demos/overview/films/prd-from-a-one-pager.md): Demo shown on “Claude”
+- [Ask — Intercompany recon](demos/overview/films/recon-journal-entries-ask.md): Demo shown on “Claude”
+- [march-intercompany-recon](demos/overview/films/recon-journal-entries.md): Demo shown on “Claude”
+- [Ask — Compliance brief](demos/overview/films/regulatory-analysis-ask.md): Demo shown on “Claude”
+- [EU-AI-Act-applicability-brief](demos/overview/films/regulatory-analysis.md): Demo shown on “Claude”
+- [Ask — Renewal risk board](demos/overview/films/renewal-risk-audit-ask.md): Demo shown on “Claude”
+- [Q3 renewal risk — next 90 days](demos/overview/films/renewal-risk-audit.md): Demo shown on “Claude”
+- [Ask — Content repurpose](demos/overview/films/repurpose-content-ask.md): Demo shown on “Claude”
+- [Content repurpose: the result](demos/overview/films/repurpose-content.md): Demo shown on “Claude”
+- [Ask — SOX controls doc](demos/overview/films/sox-controls-doc-ask.md): Demo shown on “Claude”
+- [SOX controls doc: the result](demos/overview/films/sox-controls-doc.md): Demo shown on “Claude”
+- [Ask — Sprint retro](demos/overview/films/sprint-retro-handoff-ask.md): Demo shown on “Claude”
+- [sprint-08-retro](demos/overview/films/sprint-retro-handoff.md): Demo shown on “Claude”
+- [Ask — Customer incident review](demos/overview/films/support-incident-postmortem-ask.md): Demo shown on “Claude”
+- [INC-4417 — customer incident review](demos/overview/films/support-incident-postmortem.md): Demo shown on “Claude”
+- [Ask — Decision log](demos/overview/films/thread-to-decision-ask.md): Demo shown on “Claude”
+- [decision-log — Marketing Ops](demos/overview/films/thread-to-decision.md): Demo shown on “Claude”
+- [Ask — Call themes brief](demos/overview/films/transcript-themes-ask.md): Demo shown on “Claude”
+- [q2-call-themes-brief](demos/overview/films/transcript-themes.md): Demo shown on “Claude”
+- [Ask — Research findings](demos/overview/films/uxr-synthesis-ask.md): Demo shown on “Claude”
+- [onboarding-research-findings](demos/overview/films/uxr-synthesis.md): Demo shown on “Claude”
+- [Ask — Variance exec slides](demos/overview/films/variance-exec-slides-ask.md): Demo shown on “Claude”
+- [march-variance-exec](demos/overview/films/variance-exec-slides.md): Demo shown on “Claude”
+- [Ask — Negotiation brief](demos/overview/films/vendor-negotiation-ask.md): Demo shown on “Claude”
+- [northwind-negotiation-brief](demos/overview/films/vendor-negotiation.md): Demo shown on “Claude”
+- [Ask — Vendor risk memo](demos/overview/films/vendor-risk-review-ask.md): Demo shown on “Claude”
+- [northwind-vendor-risk-review](demos/overview/films/vendor-risk-review.md): Demo shown on “Claude”
+- [Ask — Week-ahead prep](demos/overview/films/week-ahead-prep-ask.md): Demo shown on “Claude”
+- [week-ahead-2026-04-27](demos/overview/films/week-ahead-prep.md): Demo shown on “Claude”
+
+## demos/overview/roles
+
+- [Ask — Asset creation](demos/overview/roles/asset-creation-ask.md): Demo shown on “Claude”
+- [Slatebeck Fall Readout — three proof cards](demos/overview/roles/asset-creation.md): Demo shown on “Claude”
+- [Ask — Audience intelligence](demos/overview/roles/audience-intelligence-ask.md): Demo shown on “Claude”
+- [Audience intelligence — last 30 days](demos/overview/roles/audience-intelligence.md): Demo shown on “Claude”
+- [Ask — Budget reforecast](demos/overview/roles/budget-reforecast-ask.md): Demo shown on “Claude”
+- [H2 reforecast — headcount plan v3](demos/overview/roles/budget-reforecast.md): Demo shown on “Claude”
+- [Ask — Call prep](demos/overview/roles/call-prep-ask.md): Demo shown on “Claude”
+- [Call prep — Wed, Aug 19](demos/overview/roles/call-prep.md): Demo shown on “Claude”
+- [Ask — Campaign readout](demos/overview/roles/campaign-readout-ask.md): Demo shown on “Claude”
+- [Weekly campaign readout](demos/overview/roles/campaign-readout.md): Demo shown on “Claude”
+- [Ask — Competitive intel](demos/overview/roles/competitive-intel-ask.md): Demo shown on “Claude”
+- [Competitor pricing Aug 2026](demos/overview/roles/competitive-intel.md): Demo shown on “Claude”
+- [Ask — Contract redline](demos/overview/roles/contract-redline-ask.md): Demo shown on “Claude”
+- [Northfield SOW v2 — redlined](demos/overview/roles/contract-redline.md): Demo shown on “Claude”
+- [Ask — CRM hygiene](demos/overview/roles/crm-hygiene-ask.md): Demo shown on “Claude”
+- [Opportunity review — Aug 12–18](demos/overview/roles/crm-hygiene.md): Demo shown on “Claude”
+- [Ask — Deposition prep](demos/overview/roles/deposition-prep-ask.md): Demo shown on “Claude”
+- [Deposition prep — Calder witness](demos/overview/roles/deposition-prep.md): Demo shown on “Claude”
+- [Ask — Earnings comps](demos/overview/roles/earnings-comps-ask.md): Demo shown on “Claude”
+- [Dunhollow Q3 FY26 — earnings comps](demos/overview/roles/earnings-comps.md): Demo shown on “Claude”
+- [Ask — Infringement triage](demos/overview/roles/infringement-triage-ask.md): Demo shown on “Claude”
+- [Trademark triage — flagged sites Aug 2026](demos/overview/roles/infringement-triage.md): Demo shown on “Claude”
+- [Ask — JD check](demos/overview/roles/jd-check-ask.md): Demo shown on “Claude”
+- [sr-pm-jd-draft — checked](demos/overview/roles/jd-check.md): Demo shown on “Claude”
+- [Ask — Legal research drafting](demos/overview/roles/legal-research-ask.md): Demo shown on “Claude”
+- [Research memo — Corvex matter](demos/overview/roles/legal-research.md): Demo shown on “Claude”
+- [Ask — Merit analysis](demos/overview/roles/merit-analysis-ask.md): Demo shown on “Claude”
+- [Merit analysis — 2026 comp cycle](demos/overview/roles/merit-analysis.md): Demo shown on “Claude”
+- [Ask — Month-end close](demos/overview/roles/month-end-close-ask.md): Demo shown on “Claude”
+- [Month-end close — July 2026](demos/overview/roles/month-end-close.md): Demo shown on “Claude”
+- [Ask — QBR deck](demos/overview/roles/qbr-deck-ask.md): Demo shown on “Claude”
+- [Northfield Q2 business review](demos/overview/roles/qbr-deck.md): Demo shown on “Claude”
+- [Ask — Status roll-up](demos/overview/roles/status-roll-up-ask.md): Demo shown on “Claude”
+- [#team-atlas — weekly roll-up](demos/overview/roles/status-roll-up.md): Demo shown on “Claude”
+- [Ask — Survey readout](demos/overview/roles/survey-readout-ask.md): Demo shown on “Claude”
+- [Engagement survey H1 2026 — exec readout](demos/overview/roles/survey-readout.md): Demo shown on “Claude”
+
+## demos/sales
+
+- [Get follow-up and notes after every call — interactive demo](demos/sales/crm-updates.md): Demo shown on “Claude for sales teams”
+- [Slack — Monday brief](demos/sales/meeting-prep.md): Demo shown on “Claude for sales teams”
+- [Pipeline Review & Q3 Forecast](demos/sales/pipeline.md): Demo shown on “Claude for sales teams”
+- [Build customer-ready proposals from call notes — interactive demo](demos/sales/proposals.md): Demo shown on “Claude for sales teams”
+
+## demos/science
+
+- [Literature review — Claude Science](demos/science/artifact-hero-litreview.md): Demo shown on “Claude Science (beta)”
+- [Cross-species Samosa — file viewer](demos/science/artifact-hero-samosa-viewer.md): Demo shown on “Claude Science (beta)”
+- [SCVI Hyperparameter Screen — Claude Science](demos/science/artifact-hero-scvi-screen.md): Demo shown on “Claude Science (beta)”
+- [KRAS inhibitors · Ketcher](demos/science/artifact-kras-inhibitor-series.md): Demo shown on “Claude Science (beta)”
+- [Rhodopsin (RHO) — 46 vertebrates · IQ-TREE](demos/science/artifact-rhodopsin-spectral-tuning.md): Demo shown on “Claude Science (beta)”
+- [Tabula Sapiens](demos/science/artifact-tabula-sapiens-atlas.md): Demo shown on “Claude Science (beta)”
+- [KRAS · P01116 · Protein Dashboard](demos/science/protein-dashboard.md): Demo shown on “Claude Science (beta)”
+
+## demos/security
+
+- [Security API integration](demos/security/claude-developer-platform.md): Demo shown on “Claude for Cybersecurity”
+- [Firefox security bug fixes by month](demos/security/firefox-security-fixes-chart.md): Demo shown on “Claude for Cybersecurity”
+- [Model exploit capability](demos/security/model-exploitation-chart.md): Demo shown on “Claude for Cybersecurity”
+
+## demos/small-business
+
+- [Re: Coffee service for Harbor Dental Group offices](demos/small-business/smb-leads.md): Demo shown on “Claude for small business”
+- [Coffee-Club-Push-Calendar](demos/small-business/smb-marketing.md): Demo shown on “Claude for small business”
+- [Slack — Monday brief](demos/small-business/smb-monday-brief.md): Demo shown on “Claude for small business”
+
+## demos/tag
+
+- [Watch what matters — interactive demo](demos/tag/alert-triage.md): Demo shown on “Tag Claude in Slack”
+- [Build from the thread — interactive demo](demos/tag/auth-bugfix.md): Demo shown on “Tag Claude in Slack”
+- [Prep before calls — interactive demo](demos/tag/call-prep.md): Demo shown on “Tag Claude in Slack”
+- [Catch up fast — interactive demo](demos/tag/catch-up.md): Demo shown on “Tag Claude in Slack”
+- [Pull the numbers — interactive demo](demos/tag/numbers.md): Demo shown on “Tag Claude in Slack”
+- [Product visual — Slack weekly digest](demos/tag/pv-digest.md): Demo shown on “Tag Claude in Slack”
+- [Product visual — Slack incident triage](demos/tag/pv-tag-in.md): Demo shown on “Tag Claude in Slack”
+- [Product visual — Slack PR triage](demos/tag/pv-triage.md): Demo shown on “Tag Claude in Slack”
+
+## demos/teachers
+
+- [Draft parent emails and newsletters — interactive demo](demos/teachers/communicate-with-families-use-case.md): Demo shown on “Claude for K-12 teachers”
+- [Spreadsheet](demos/teachers/differentiate-instruction-use-case.md): Demo shown on “Claude for K-12 teachers”
+- [Solving Two-Step Equations](demos/teachers/plan-lessons-use-cases2.md): Demo shown on “Claude for K-12 teachers”
+
 ## features
 
 - [Artifacts](features/artifacts.md): Make docs, decks, spreadsheets, whiteboards, designs, dashboards and animated explainers anywhere you work with Claude.

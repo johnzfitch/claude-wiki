@@ -62,7 +62,7 @@ Download into common file types, including PowerPoint, Google Slides, Excel, CSV
 
 Send visuals, slides, sheets, boards, dashboards, and animations to the tools you already use, and keep going there.
 
-[Fifteen artifacts from Explore on claude.ai, including Sheet City, Team Standup, Hackathon HQ, Office Designer, and a new hire guide](https://assets.claude.ai/brand/artifacts/product/artifacts/explore/explore-collage-real-v3.html)
+[Fifteen artifacts from Explore on claude.ai, including Sheet City, Team Standup, Hackathon HQ, Office Designer, and a new hire guide](../demos/artifacts/explore/collage-real.md)
 
 ## Find one you like, and make it your own
 
@@ -82,7 +82,7 @@ Ask Claude for the model and get a working sheet with formulas across tabs. Chan
 >
 > **Made with:** Claude Sheets
 
-[Build next year’s budget model — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/bf0da32651a7.html)
+[Build next year’s budget model — interactive demo](../demos/artifacts/fy27-operating-budget.md)
 
 ### Revenue stories: Show leadership a revenue story, not a dashboard
 
@@ -94,7 +94,7 @@ Claude writes a data story on your certified revenue definition, with numbers th
 >
 > **Made with:** Claude Data
 
-[Show leadership a revenue story, not a dashboard — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/bd3590fbe312.html)
+[Show leadership a revenue story, not a dashboard — interactive demo](../demos/artifacts/q3-revenue-story.md)
 
 ### QBR readouts: Build your QBR deck from your Salesforce data
 
@@ -106,7 +106,7 @@ Connect Salesforce and ask for your readout. You get a deck that leads with the 
 >
 > **Made with:** Claude Slides
 
-[Build your QBR deck from your Salesforce data — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/slides/qbr-deck.html)
+[Build your QBR deck from your Salesforce data — interactive demo](../demos/artifacts/slides/qbr-deck.md)
 
 ### Compare this week’s signups with last month’s
 
@@ -118,7 +118,7 @@ Ask in plain language and get a dashboard that stays current, with the query beh
 >
 > **Made with:** Claude Data
 
-[Compare this week’s signups with last month’s — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/dashboards/signups-dashboard.html)
+[Compare this week’s signups with last month’s — interactive demo](../demos/artifacts/dashboards/signups-dashboard.md)
 
 ### Break down this quarter’s revenue by region
 
@@ -130,7 +130,7 @@ Ask for revenue by region and get a dashboard you can check before you share it,
 >
 > **Made with:** Claude Data
 
-[Break down this quarter’s revenue by region — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/dashboards/revenue-dashboard.html)
+[Break down this quarter’s revenue by region — interactive demo](../demos/artifacts/dashboards/revenue-dashboard.md)
 
 ### Quarterly explainers: Turn a quarterly report into a 30-second explainer
 
@@ -142,7 +142,7 @@ Give Claude the report and get an animated explainer of the numbers that matter,
 >
 > **Made with:** Claude Motion
 
-[Turn a quarterly report into a 30-second explainer — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/motion/quarterly-explainer.html)
+[Turn a quarterly report into a 30-second explainer — interactive demo](../demos/artifacts/motion/quarterly-explainer.md)
 
 ## Pitch and launch an idea
 
@@ -156,7 +156,7 @@ Talk the idea through and Claude lays it out on a shared board, groups it into t
 >
 > **Made with:** Claude Whiteboards
 
-[Workshop your launch — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/de80ad38bac4.html)
+[Workshop your launch — interactive demo](../demos/artifacts/client-portal-launch-workshop.md)
 
 ### Campaign assets: Plan and stage your next campaign
 
@@ -168,7 +168,7 @@ Start from your numbers in Intuit QuickBooks. Get a promotion plan, branded asse
 >
 > **Made with:** Claude Design
 
-[Plan and stage your next campaign — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/f45166ce19fc.html)
+[Plan and stage your next campaign — interactive demo](../demos/artifacts/plan-stage-next-campaign-interactive.md)
 
 ### One-pagers: Turn a proposal into a one-pager
 
@@ -180,7 +180,7 @@ Start from your proposal and pull the prospect’s details from Salesforce. You 
 >
 > **Made with:** Claude Design
 
-[Turn a proposal into a one-pager — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/one-pager.html)
+[Turn a proposal into a one-pager — interactive demo](../demos/artifacts/design/one-pager.md)
 
 ### Mockups: Mock up an idea as a clickable flow
 
@@ -192,7 +192,7 @@ Start with a rough idea and share a flow your team can click through and react t
 >
 > **Made with:** Claude Design
 
-[Mock up an idea as a clickable flow — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/design/mockups.html)
+[Mock up an idea as a clickable flow — interactive demo](../demos/artifacts/design/mockups.md)
 
 ### Pitch decks: Turn fuzzy notes into a pitch deck
 
@@ -204,7 +204,7 @@ Get a deck that makes the case, from the problem to the ask. It can flag claims 
 >
 > **Made with:** Claude Slides
 
-[Turn fuzzy notes into a pitch deck — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/slides/design-review-deck.html)
+[Turn fuzzy notes into a pitch deck — interactive demo](../demos/artifacts/slides/design-review-deck.md)
 
 ### Product walkthroughs: Walk a customer through your product
 
@@ -214,7 +214,7 @@ Describe the steps in your own words and get a short animated walkthrough for cu
 >
 > **Made with:** Claude Motion
 
-[Walk a customer through your product — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/motion/product-walkthrough.html)
+[Walk a customer through your product — interactive demo](../demos/artifacts/motion/product-walkthrough.md)
 
 ## Keep the team aligned
 
@@ -228,7 +228,7 @@ Everyone on the same board with Claude: follow a teammate’s cursor, drop notes
 >
 > **Made with:** Claude Whiteboards
 
-[Plan the quarter together, live — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/c5ac2de39e/c088b529fbff.html)
+[Plan the quarter together, live — interactive demo](../demos/artifacts/q1-fy27-planning.md)
 
 ### Onboarding guides that stay current
 
@@ -240,7 +240,7 @@ Build from the benefits deck and process docs already in your Google Drive. When
 >
 > **Made with:** Claude Docs
 
-[Onboarding guides that stay current — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/docs/hr-onboarding.html)
+[Onboarding guides that stay current — interactive demo](../demos/artifacts/docs/hr-onboarding.md)
 
 ### Living specs: Write a spec once, and it follows your roadmap
 
@@ -252,7 +252,7 @@ Ask for the spec in Slack with Claude Tag (beta), built from your roadmap in Not
 >
 > **Made with:** Claude Docs
 
-[Write a spec once, and it follows your roadmap — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/docs/product-spec.html)
+[Write a spec once, and it follows your roadmap — interactive demo](../demos/artifacts/docs/product-spec.md)
 
 ### Pipeline dashboards: See your open opportunities as deals move
 
@@ -264,7 +264,7 @@ Ask for a dashboard of your open Salesforce opportunities and share it with your
 >
 > **Made with:** Claude Data
 
-[See your open opportunities as deals move — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/dashboards/pipeline-dashboard.html)
+[See your open opportunities as deals move — interactive demo](../demos/artifacts/dashboards/pipeline-dashboard.md)
 
 ### Campaign briefs: Make a living campaign brief
 
@@ -276,7 +276,7 @@ Bring together the campaign brief and timeline you track in Asana, and your funn
 >
 > **Made with:** Claude Docs
 
-[Make a living campaign brief — interactive demo](https://assets.claude.ai/brand/artifacts/product/artifacts/docs/marketing-campaign.html)
+[Make a living campaign brief — interactive demo](../demos/artifacts/docs/marketing-campaign.md)
 
 ## FAQ
 

@@ -65,7 +65,7 @@ Get a brief highlighting your cash, weekend sales, the week ahead, and the one t
 >
 > **Plugins:** [Xero](https://claude.com/marketplace/plugins/xero), [Shopify](https://claude.com/marketplace/plugins/shopify), [Gusto](https://claude.com/marketplace/plugins/gusto)
 
-[Get a handle on Monday — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/small-business/smb-monday-brief.html)
+[Get a handle on Monday — interactive demo](../demos/small-business/smb-monday-brief.md)
 
 ### Close books: Close the books
 
@@ -144,7 +144,7 @@ Claude can work all hours, so a 9pm inquiry will get a reply with two real meeti
 >
 > **Plugins:** [Gmail](https://claude.com/marketplace/plugins/gmail), [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Apollo.io](https://claude.com/marketplace/plugins/apollo-connector)
 
-[Never lose a lead — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/small-business/smb-leads.html)
+[Never lose a lead — interactive demo](../demos/small-business/smb-leads.md)
 
 ### Run your marketing
 
@@ -154,7 +154,7 @@ Keep your signups high. Claude can build a two-week posting calendar with produc
 >
 > **Plugins:** [Canva](https://claude.com/marketplace/plugins/canva-connector), [Shopify](https://claude.com/marketplace/plugins/shopify)
 
-[Run your marketing — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/small-business/smb-marketing.html)
+[Run your marketing — interactive demo](../demos/small-business/smb-marketing.md)
 
 ### Build agents: Build what we didn’t ship
 

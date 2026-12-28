@@ -99,37 +99,37 @@ Teams use legal artifacts, our new ready-to-use tools, across daily tasks. Ask C
 
 Attach a set of agreements and Claude lays them out with one row per agreement and questions worth asking across the top. Every answer links to the exact passage it came from, risky ones are flagged, and a new column asks another question about every agreement.
 
-[Tabular review: interactive demo](https://assets.claude.ai/brand/artifacts/solutions/legal/oct2026/tabular-review.html)
+[Tabular review: interactive demo](../demos/legal/tabular-review.md)
 
 ### Regulatory tracking: Track what’s coming and when
 
 Describe what your company does and where it operates. Claude places upcoming laws and regulations on a timeline grouped by topic, scores each for its impact on your business, and links every development to its official source.
 
-[Regulatory horizon scan: interactive demo](https://assets.claude.ai/brand/artifacts/solutions/legal/oct2026/regulatory-horizon-scan_v2.html)
+[Regulatory horizon scan: interactive demo](../demos/legal/regulatory-horizon-scan.md)
 
 ### Legal intake: Give every Legal question one front door
 
 Add your approved guidance and who covers what. Colleagues ask in plain words, routine questions get an answer straight away, and everything else reaches the right lawyer with a status you can track: on time, at risk, late, or waiting on the requester.
 
-[Ask Legal front door: interactive demo](https://assets.claude.ai/brand/artifacts/solutions/legal/oct2026/ask-legal_V2.html)
+[Ask Legal front door: interactive demo](../demos/legal/ask-legal.md)
 
 ### Jurisdiction surveys: Compare the law across jurisdictions
 
 Name a question and the countries or states that matter. Claude answers it for each one in a single table, marks where the answer is yes, no, or conditional, and links every cell to the law it relies on.
 
-[Multi-jurisdiction survey matrix: interactive demo](https://assets.claude.ai/brand/artifacts/solutions/legal/oct2026/jurisdiction-survey-matrix.html)
+[Multi-jurisdiction survey matrix: interactive demo](../demos/legal/jurisdiction-survey-matrix.md)
 
 ### Playbook review: Check contracts against your playbook
 
 Attach your playbook and contracts to check. Each clause is marked standard, fallback, deviation, or missing, with quoted wording beside your position, and anything that needs sign-off goes to the right approver.
 
-[Playbook deviation board: interactive demo](https://assets.claude.ai/brand/artifacts/solutions/legal/oct2026/playbook-deviation-board.html)
+[Playbook deviation board: interactive demo](../demos/legal/playbook-deviation-board.md)
 
 ### Matter tracking: View each open matter and next steps
 
 Bring your matter list and recent activity. Claude sorts each matter by stage, names its next step, and flags hearings, limitation dates, and offers about to run out.
 
-[Matter board: interactive demo](https://assets.claude.ai/brand/artifacts/solutions/legal/oct2026/matter-board-v3.html)
+[Matter board: interactive demo](../demos/legal/matter-board.md)
 
 **Ready-to-use legal artifacts**
 

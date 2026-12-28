@@ -57,7 +57,7 @@ Join datasets across departments, see where health and education outcomes overla
 >
 > **Attachments:** District_Health_Facilities_Q2_2026 (XLSX, 4.2 MB), School_Enrollment_2026 (CSV, 23.6 MB)
 
-[Turn department data into national programs — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/government/govt-internationalgovt.html)
+[Turn department data into national programs — interactive demo](../demos/government/govt-internationalgovt.md)
 
 ### Federal civilian agencies: Modernize legacy technology
 
@@ -110,7 +110,7 @@ Clear the backlog and answer residents the same day. A plain-language assistant 
 >
 > **Connectors:** [Google Drive](https://claude.com/marketplace/plugins/google-drive)
 
-[Serve residents faster — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/government/govt-state-local.html)
+[Serve residents faster — interactive demo](../demos/government/govt-state-local.md)
 
 ### GovTech: Build the next generation of government software
 

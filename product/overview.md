@@ -42,7 +42,7 @@ Claude reads each transcript, pulls action items and owners into one list, posts
 >
 > From Calendar, From Slack
 
-[Running action-item list posted in #product-team, kept by Claude](https://assets.claude.ai/brand/artifacts/product/overview/action-tracking-slack.html)
+[Running action-item list posted in #product-team, kept by Claude](demos/overview/action-tracking-slack.md)
 
 #### Organize customer feedback into a digest
 
@@ -57,7 +57,7 @@ Claude pulls feedback from Slack, Gmail, support, and survey tools, clusters it 
 >
 > From Slack, From Gmail, From Word
 
-[Weekly customer feedback digest with roadmap ties, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/feedback-digest.html)
+[Weekly customer feedback digest with roadmap ties, built by Claude](demos/overview/feedback-digest.md)
 
 #### Update your H2 budget for your leadership check-in
 
@@ -74,7 +74,7 @@ Keep your budget up to date. Work with Claude to roll H2 numbers forward with a 
 >
 > From Drive, From Excel
 
-[H2 budget reforecast with every changed cell flagged and the one line that didn’t tie out, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/h2-reforecast.html)
+[H2 budget reforecast with every changed cell flagged and the one line that didn’t tie out, built by Claude](demos/overview/h2-reforecast.md)
 
 ### Marketing: Share an idea, get a draft back.
 
@@ -92,7 +92,7 @@ Set it up once. Every Monday, Claude pulls last week’s web, ad, and channel nu
 >
 > From Amplitude, From BigQuery, From PowerPoint
 
-[Weekly campaign readout deck for Aug 17–23, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/campaign-readout-deck.html)
+[Weekly campaign readout deck for Aug 17–23, built by Claude](demos/overview/campaign-readout-deck.md)
 
 #### Build on-brand assets to show the team
 
@@ -106,7 +106,7 @@ Build on-brand social assets, decks, or landing page mockups quickly. Upload you
 >
 > From Drive
 
-[Fall Readout proof sheet, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/asset-creation.html)
+[Fall Readout proof sheet, built by Claude](demos/overview/asset-creation.md)
 
 #### What your audience is saying before the next meeting
 
@@ -121,7 +121,7 @@ Claude gathers feedback from your Gmail survey label and #brand-mentions in Slac
 >
 > From Gmail, From Slack, From Word
 
-[Audience themes memo for the last 30 days, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/audience-intelligence.html)
+[Audience themes memo for the last 30 days, built by Claude](demos/overview/audience-intelligence.md)
 
 ### Sales: More time with customers.
 
@@ -142,7 +142,7 @@ Stay on top of your meetings. Claude reads today’s schedule in Google Calendar
 >
 > From Calendar, From Salesforce, From Slack
 
-[Call prep — Wed, Aug 19](https://assets.claude.ai/brand/artifacts/product/overview/call-prep-doc.html)
+[Call prep — Wed, Aug 19](demos/overview/call-prep-doc.md)
 
 #### Assemble your QBR for review
 
@@ -161,7 +161,7 @@ Get ahead of your deck. Claude pulls the account from Salesforce, plus last quar
 >
 > From Salesforce, From Excel, From PowerPoint
 
-[Northfield Q2 business review deck, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/qbr-deck.html)
+[Northfield Q2 business review deck, built by Claude](demos/overview/qbr-deck.md)
 
 #### Keep opportunities up to date before you sign off
 
@@ -175,7 +175,7 @@ Hand off the upkeep. Claude reads your call transcripts and notes, drafts the op
 >
 > From Gong, From Salesforce, From Word
 
-[Salesforce opportunity review for Aug 12–18, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/crm-hygiene.html)
+[Salesforce opportunity review for Aug 12–18, built by Claude](demos/overview/crm-hygiene.md)
 
 ### Finance: Review more, reconcile less.
 
@@ -192,7 +192,7 @@ Claude pulls the transcript and filing, extracts guidance and KPIs, compares to 
 >
 > From Drive, From Excel, From PowerPoint
 
-[Dunhollow Q3 FY26 earnings comps deck, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/earnings-comps-deck.html)
+[Dunhollow Q3 FY26 earnings comps deck, built by Claude](demos/overview/earnings-comps-deck.md)
 
 #### Reconcile every region in one summary before lunch
 
@@ -207,7 +207,7 @@ Keep your data clean. Ask Claude to reconcile regional exports, each in their ow
 >
 > From Excel
 
-[July 2026 month-end close workbook, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/month-end-close.html)
+[July 2026 month-end close workbook, built by Claude](demos/overview/month-end-close.md)
 
 #### Update your H2 budget for your leadership check-in
 
@@ -224,7 +224,7 @@ Keep your budget up to date. Work with Claude to roll H2 numbers forward with a 
 >
 > From Drive, From Excel
 
-[H2 budget reforecast with every changed cell flagged and the one line that didn’t tie out, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/h2-reforecast.html)
+[H2 budget reforecast with every changed cell flagged and the one line that didn’t tie out, built by Claude](demos/overview/h2-reforecast.md)
 
 ### Human resources: Focus on people, not ops.
 
@@ -241,7 +241,7 @@ Ask Claude to review a job description before it goes out. It checks it against 
 >
 > From Drive, From Word
 
-[Senior Program Manager JD, redlined by Claude](https://assets.claude.ai/brand/artifacts/product/overview/jd-check.html)
+[Senior Program Manager JD, redlined by Claude](demos/overview/jd-check.md)
 
 #### Cluster comments into themes before the meeting
 
@@ -255,7 +255,7 @@ Hand Claude your open-text survey results and ask it to group them by theme and 
 >
 > From Drive, From PowerPoint
 
-[Engagement survey exec readout, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/survey-readout.html)
+[Engagement survey exec readout, built by Claude](demos/overview/survey-readout.md)
 
 #### Do merit math and draft comp letters before you go
 
@@ -270,7 +270,7 @@ Make compensation packets easier. Run the merit analysis in Claude for Excel, th
 >
 > From Excel, From Word
 
-[2026 merit cycle analysis and comp letters, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/merit-analysis.html)
+[2026 merit cycle analysis and comp letters, built by Claude](demos/overview/merit-analysis.md)
 
 ### Legal: Claude drafts, you decide.
 
@@ -286,7 +286,7 @@ Start your morning with the research already done. Ask Claude to pull case law f
 >
 > From CourtListener, From Word
 
-[Corvex matter research memo with every citation verified, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/legal-research.html)
+[Corvex matter research memo with every citation verified, built by Claude](demos/overview/legal-research.md)
 
 #### Prepare for depositions and witness interviews
 
@@ -300,7 +300,7 @@ Walk in with a working list, not a script. Ask Claude to pull the documents from
 >
 > From Everlaw, From Excel
 
-[Deposition prep workbook for the Calder witness, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/deposition-prep.html)
+[Deposition prep workbook for the Calder witness, built by Claude](demos/overview/deposition-prep.md)
 
 #### Redline NDAs or SOWs before the end of the day
 
@@ -314,7 +314,7 @@ Speed up contract review with services like Ironclad and iManage. Ask Claude to 
 >
 > From Drive, From Word
 
-[Northfield SOW v2 with tracked changes and comments, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/contract-redline.html)
+[Northfield SOW v2 with tracked changes and comments, built by Claude](demos/overview/contract-redline.md)
 
 ### Product: Less digging, more decisions.
 
@@ -331,7 +331,7 @@ Claude reads each transcript, pulls action items and owners into one list, posts
 >
 > From Calendar, From Slack
 
-[Running action-item list posted in #product-team, kept by Claude](https://assets.claude.ai/brand/artifacts/product/overview/action-tracking-slack.html)
+[Running action-item list posted in #product-team, kept by Claude](demos/overview/action-tracking-slack.md)
 
 #### Organize customer feedback into a digest
 
@@ -346,7 +346,7 @@ Claude pulls feedback from Slack, Gmail, support, and survey tools, clusters it 
 >
 > From Slack, From Gmail, From Word
 
-[Weekly customer feedback digest with roadmap ties, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/feedback-digest.html)
+[Weekly customer feedback digest with roadmap ties, built by Claude](demos/overview/feedback-digest.md)
 
 #### Understand your product data before you sign off
 
@@ -361,7 +361,7 @@ Claude connects to analytics services like BigQuery, or reviews an export from G
 >
 > From BigQuery, From Sheets
 
-[Product metrics dashboard for Aug 24–30, built by Claude](https://assets.claude.ai/brand/artifacts/product/overview/metrics-dashboard.html)
+[Product metrics dashboard for Aug 24–30, built by Claude](demos/overview/metrics-dashboard.md)
 
 > “I gave Claude a call transcript, a couple of knowledge-based articles, and the first output was amazing. It genuinely felt like it was my voice. I felt that I was working with a strategic partner.
 >
@@ -463,192 +463,192 @@ Claude keeps context, projects, and preferences, repeats a saved skill your way,
 ### Marketing
 
 - **Campaign readout**: Set it up once. Every Monday, Claude pulls last week’s web, ad, and channel numbers from Amplitude and BigQuery, flags anything that moved more than 10%, and delivers it to you as a PowerPoint deck.  
-  [Campaign readout: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__campaign-readout__2.ask.html), [Campaign readout: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__campaign-readout__2.html), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [BigQuery](https://claude.com/marketplace/plugins/bigquery-connector)
+  [Campaign readout: the conversation](demos/overview/roles/campaign-readout-ask.md), [Campaign readout: the result](demos/overview/roles/campaign-readout.md), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [BigQuery](https://claude.com/marketplace/plugins/bigquery-connector)
 - **Asset creation**: Build on-brand social assets, decks, or landing page mockups quickly. Upload your brand guidelines or writing skill, say what you need, and Claude starts designing. Download a first version and share with Design to polish, or share your project so Sales can build a one-pager without putting in a request.  
-  [Asset creation: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__asset-creation__15.ask.html), [Asset creation: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__asset-creation__15.html), [Skills](skills.md)
+  [Asset creation: the conversation](demos/overview/roles/asset-creation-ask.md), [Asset creation: the result](demos/overview/roles/asset-creation.md), [Skills](skills.md)
 - **Audience intelligence**: Claude gathers feedback from your Gmail survey label and the #brand-mentions channel in Slack, along with social chatter and news coverage, then clusters it into themes for a prioritized readout or a scheduled digest.  
-  [Audience intelligence: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__audience-intelligence__1.ask.html), [Audience intelligence: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__audience-intelligence__1.html), [Gmail](https://claude.com/marketplace/plugins/gmail), [Slack](https://claude.com/marketplace/plugins/slack-connector)
+  [Audience intelligence: the conversation](demos/overview/roles/audience-intelligence-ask.md), [Audience intelligence: the result](demos/overview/roles/audience-intelligence.md), [Gmail](https://claude.com/marketplace/plugins/gmail), [Slack](https://claude.com/marketplace/plugins/slack-connector)
 - **Competitive intelligence**: Claude pulls your competitors’ current pricing and positioning into one sourced spreadsheet you can share with the team.  
-  [Competitive intelligence: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__competitive-intel__0.ask.html), [Competitive intelligence: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__competitive-intel__0.html)
+  [Competitive intelligence: the conversation](demos/overview/roles/competitive-intel-ask.md), [Competitive intelligence: the result](demos/overview/roles/competitive-intel.md)
 - **Competitive comparison** (10 min): Sales wants to know how you compare with a competitor.  
-  [Competitive comparison: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__competitor-comparison__0.ask.html), [Competitive comparison: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__competitor-comparison__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [View use case](../academy/use-cases/competitor-comparison.md)
+  [Competitive comparison: the conversation](demos/overview/films/competitor-comparison-ask.md), [Competitive comparison: the result](demos/overview/films/competitor-comparison.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [View use case](../academy/use-cases/competitor-comparison.md)
 - **Campaign brief** (10 min): You have rough notes from the planning call and need a campaign brief.  
-  [Campaign brief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__campaign-brief__0.ask.html), [Campaign brief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__campaign-brief__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/campaign-brief.md)
+  [Campaign brief: the conversation](demos/overview/films/campaign-brief-ask.md), [Campaign brief: the result](demos/overview/films/campaign-brief.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/campaign-brief.md)
 - **Campaign content set** (10 min): You have a campaign brief and need every piece drafted in the brand voice.  
-  [Campaign content set: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__on-brand-content__0.ask.html), [Campaign content set: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__on-brand-content__0.html), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/on-brand-content.md)
+  [Campaign content set: the conversation](demos/overview/films/on-brand-content-ask.md), [Campaign content set: the result](demos/overview/films/on-brand-content.md), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/on-brand-content.md)
 - **Ad performance recap** (10 min): Your weekly ad recap is due, and each platform has its own export.  
-  [Ad performance recap: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__ad-performance-recap__0.ask.html), [Ad performance recap: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__ad-performance-recap__0.html), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/ad-performance-recap.md)
+  [Ad performance recap: the conversation](demos/overview/films/ad-performance-recap-ask.md), [Ad performance recap: the result](demos/overview/films/ad-performance-recap.md), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/ad-performance-recap.md)
 
 ### Sales
 
 - **Call prep**: Stay on top of your meetings. Claude reads today’s schedule in Google Calendar, pulls the relevant threads from Salesforce and Slack, and hands you a short brief in Word before each one.  
-  [Call prep: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__call-prep__3.ask.html), [Call prep: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__call-prep__3.html), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail)
+  [Call prep: the conversation](demos/overview/roles/call-prep-ask.md), [Call prep: the result](demos/overview/roles/call-prep.md), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail)
 - **QBR deck**: Get ahead of your deck. Ask Claude to pull the account from Salesforce, plus last quarter’s deck and your notes from Google Drive. It can ask clarifying questions, then get to work on the new deck using your company PowerPoint template.  
-  [QBR deck: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__qbr-deck__4.ask.html), [QBR deck: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__qbr-deck__4.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+  [QBR deck: the conversation](demos/overview/roles/qbr-deck-ask.md), [QBR deck: the result](demos/overview/roles/qbr-deck.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
 - **CRM hygiene**: Hand off the upkeep. Claude reads your call transcripts from Gong and your notes, drafts the opportunity field updates in Word, then fills them in Salesforce, with an option to flag and fix data-quality issues across your records with your approval, so you walk into a call with numbers you trust.  
-  [CRM hygiene: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__crm-hygiene__5.ask.html), [CRM hygiene: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__crm-hygiene__5.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360)
+  [CRM hygiene: the conversation](demos/overview/roles/crm-hygiene-ask.md), [CRM hygiene: the result](demos/overview/roles/crm-hygiene.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360)
 - **Pipeline review** (10 min): You need to know which open deals are at risk before the pipeline review.  
-  [Pipeline review: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__pipeline-review__0.ask.html), [Pipeline review: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__pipeline-review__0.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/pipeline-review.md)
+  [Pipeline review: the conversation](demos/overview/films/pipeline-review-ask.md), [Pipeline review: the result](demos/overview/films/pipeline-review.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/pipeline-review.md)
 - **Account brief** (10 min): You have a customer call tomorrow and need a one-page brief on the account.  
-  [Account brief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__account-research-brief__0.ask.html), [Account brief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__account-research-brief__0.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/account-research-brief.md)
+  [Account brief: the conversation](demos/overview/films/account-research-brief-ask.md), [Account brief: the result](demos/overview/films/account-research-brief.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/account-research-brief.md)
 - **Call themes brief** (10 min): You have a quarter of sales call transcripts and need the themes across them.  
-  [Call themes brief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__transcript-themes__0.ask.html), [Call themes brief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__transcript-themes__0.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/transcript-themes.md)
+  [Call themes brief: the conversation](demos/overview/films/transcript-themes-ask.md), [Call themes brief: the result](demos/overview/films/transcript-themes.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/transcript-themes.md)
 - **Account health** (10 min): You need to know how healthy a customer account really is.  
-  [Account health: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__account-tracking__0.ask.html), [Account health: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__account-tracking__0.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/account-tracking.md)
+  [Account health: the conversation](demos/overview/films/account-tracking-ask.md), [Account health: the result](demos/overview/films/account-tracking.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/account-tracking.md)
 - **Call prep sheet** (10 min): You have a sales call tomorrow and need to know what to ask.  
-  [Call prep sheet: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__call-prep-sheet__0.ask.html), [Call prep sheet: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__call-prep-sheet__0.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/call-prep-sheet.md)
+  [Call prep sheet: the conversation](demos/overview/films/call-prep-sheet-ask.md), [Call prep sheet: the result](demos/overview/films/call-prep-sheet.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/call-prep-sheet.md)
 - **Renewal risk board** (15 min): You need one current view of which renewals are at risk this quarter.  
-  [Renewal risk board: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__renewal-risk-audit__0.ask.html), [Renewal risk board: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__renewal-risk-audit__0.html), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [View use case](../academy/use-cases/renewal-risk-audit.md)
+  [Renewal risk board: the conversation](demos/overview/films/renewal-risk-audit-ask.md), [Renewal risk board: the result](demos/overview/films/renewal-risk-audit.md), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [View use case](../academy/use-cases/renewal-risk-audit.md)
 
 ### Finance
 
 - **Earnings comps**: Ask Claude to build your earnings comps. It pulls the transcript and filing, extracts guidance and KPIs, and compares to consensus, then hands you a slide in PowerPoint for the meeting with the full comps table in Claude for Excel behind it.  
-  [Earnings comps: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__earnings-comps__6.ask.html), [Earnings comps: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__earnings-comps__6.html), [Skills](skills.md)
+  [Earnings comps: the conversation](demos/overview/roles/earnings-comps-ask.md), [Earnings comps: the result](demos/overview/roles/earnings-comps.md), [Skills](skills.md)
 - **Month-end close**: Keep your data clean. Ask Claude to reconcile regional exports, each in their own format, into one consolidated summary in Claude for Excel with variances flagged for review.  
-  [Month-end close: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__month-end-close__7.ask.html), [Month-end close: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__month-end-close__7.html)
+  [Month-end close: the conversation](demos/overview/roles/month-end-close-ask.md), [Month-end close: the result](demos/overview/roles/month-end-close.md)
 - **Budget reforecast**: Keep your budget up to date. Work with Claude to roll H2 numbers forward with a new headcount plan in Claude for Excel, and it flags every changed cell with notes.  
-  [Budget reforecast: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__budget-reforecast__8.ask.html), [Budget reforecast: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__budget-reforecast__8.html)
+  [Budget reforecast: the conversation](demos/overview/roles/budget-reforecast-ask.md), [Budget reforecast: the result](demos/overview/roles/budget-reforecast.md)
 - **Variance exec slides** (10 min): Your variance workbook is done and leadership needs it as a few slides.  
-  [Variance exec slides: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__variance-exec-slides__0.ask.html), [Variance exec slides: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__variance-exec-slides__0.html), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [View use case](../academy/use-cases/variance-exec-slides.md)
+  [Variance exec slides: the conversation](demos/overview/films/variance-exec-slides-ask.md), [Variance exec slides: the result](demos/overview/films/variance-exec-slides.md), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [View use case](../academy/use-cases/variance-exec-slides.md)
 - **Forecast scenarios** (10 min): Leadership asks for three forecast cases and the reasons behind each one.  
-  [Forecast scenarios: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__forecast-scenarios__0.ask.html), [Forecast scenarios: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__forecast-scenarios__0.html), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/forecast-scenarios.md)
+  [Forecast scenarios: the conversation](demos/overview/films/forecast-scenarios-ask.md), [Forecast scenarios: the result](demos/overview/films/forecast-scenarios.md), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/forecast-scenarios.md)
 - **Contracts to ledger** (10 min): This week's signed contracts need to go into the ledger under your policy.  
-  [Contracts to ledger: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__contract-to-ledger__0.ask.html), [Contracts to ledger: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__contract-to-ledger__0.html), [Ironclad](https://claude.com/connectors/ironclad-contracts), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [View use case](../academy/use-cases/contract-to-ledger.md)
+  [Contracts to ledger: the conversation](demos/overview/films/contract-to-ledger-ask.md), [Contracts to ledger: the result](demos/overview/films/contract-to-ledger.md), [Ironclad](https://claude.com/connectors/ironclad-contracts), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Salesforce](https://claude.com/marketplace/plugins/salesforce-headless-360), [View use case](../academy/use-cases/contract-to-ledger.md)
 - **SOX controls doc** (10 min): Audit needs your process documented and you only have walkthrough notes.  
-  [SOX controls doc: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__sox-controls-doc__0.ask.html), [SOX controls doc: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__sox-controls-doc__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/sox-controls-doc.md)
+  [SOX controls doc: the conversation](demos/overview/films/sox-controls-doc-ask.md), [SOX controls doc: the result](demos/overview/films/sox-controls-doc.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/sox-controls-doc.md)
 - **Variance commentary** (10 min): The month has closed and you need to explain what moved against budget.  
-  [Variance commentary: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__explain-a-variance__0.ask.html), [Variance commentary: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__explain-a-variance__0.html), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/explain-a-variance.md)
+  [Variance commentary: the conversation](demos/overview/films/explain-a-variance-ask.md), [Variance commentary: the result](demos/overview/films/explain-a-variance.md), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/explain-a-variance.md)
 - **Intercompany recon** (10 min): Your two ledgers don't agree and you need the entries that fix it.  
-  [Intercompany recon: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__recon-journal-entries__0.ask.html), [Intercompany recon: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__recon-journal-entries__0.html), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/recon-journal-entries.md)
+  [Intercompany recon: the conversation](demos/overview/films/recon-journal-entries-ask.md), [Intercompany recon: the result](demos/overview/films/recon-journal-entries.md), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/recon-journal-entries.md)
 - **Headcount recon** (10 min): You need one headcount number, and your systems each say something different.  
-  [Headcount recon: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__headcount-reconciliation__0.ask.html), [Headcount recon: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__headcount-reconciliation__0.html), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/headcount-reconciliation.md)
+  [Headcount recon: the conversation](demos/overview/films/headcount-reconciliation-ask.md), [Headcount recon: the result](demos/overview/films/headcount-reconciliation.md), [Oracle NetSuite](https://claude.com/marketplace/plugins/oracle-netsuite), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/headcount-reconciliation.md)
 
 ### Human resources
 
 - **JD check**: Ask Claude to review a job description before it goes out. It checks it against your leveling guide for your review, then returns the edited doc in Claude for Word and an interview kit for your final sign off.  
-  [JD check: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__jd-check__9.ask.html), [JD check: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__jd-check__9.html)
+  [JD check: the conversation](demos/overview/roles/jd-check-ask.md), [JD check: the result](demos/overview/roles/jd-check.md)
 - **Survey readout**: Hand Claude your open text survey results from a pulse or engagement survey and ask it to group them by theme and get started on your executive deck. Claude gets to work in your PowerPoint presentation. You edit and make it yours.  
-  [Survey readout: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__survey-readout__10.ask.html), [Survey readout: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__survey-readout__10.html)
+  [Survey readout: the conversation](demos/overview/roles/survey-readout-ask.md), [Survey readout: the result](demos/overview/roles/survey-readout.md)
 - **Merit analysis**: Make compensation packets easier. Run the merit analysis in Claude for Excel, then Claude picks the context back up to draft the comp letters in Claude for Word.  
-  [Merit analysis: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__merit-analysis__11.ask.html), [Merit analysis: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__merit-analysis__11.html)
+  [Merit analysis: the conversation](demos/overview/roles/merit-analysis-ask.md), [Merit analysis: the result](demos/overview/roles/merit-analysis.md)
 - **Survey action plan** (10 min): Your engagement survey results are in and leadership needs themes and actions.  
-  [Survey action plan: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__engagement-survey-themes__0.ask.html), [Survey action plan: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__engagement-survey-themes__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/engagement-survey-themes.md)
+  [Survey action plan: the conversation](demos/overview/films/engagement-survey-themes-ask.md), [Survey action plan: the result](demos/overview/films/engagement-survey-themes.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/engagement-survey-themes.md)
 - **Interview debrief** (10 min): Five interviewers scored a candidate, and the debrief is tomorrow.  
-  [Interview debrief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__interview-debrief__0.ask.html), [Interview debrief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__interview-debrief__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/interview-debrief.md)
+  [Interview debrief: the conversation](demos/overview/films/interview-debrief-ask.md), [Interview debrief: the result](demos/overview/films/interview-debrief.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/interview-debrief.md)
 - **/performance-review skill** (10 min): You run the review cycle and want every manager to follow the same process.  
-  [/performance-review skill: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__performance-review-admin__0.ask.html), [/performance-review skill: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__performance-review-admin__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Asana](https://claude.com/marketplace/plugins/asana-connector), [View use case](../academy/use-cases/performance-review-admin.md)
+  [/performance-review skill: the conversation](demos/overview/films/performance-review-admin-ask.md), [/performance-review skill: the result](demos/overview/films/performance-review-admin.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Asana](https://claude.com/marketplace/plugins/asana-connector), [View use case](../academy/use-cases/performance-review-admin.md)
 - **Role spec** (10 min): You are opening a new role and need a spec for the recruiter.  
-  [Role spec: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__open-new-role__0.ask.html), [Role spec: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__open-new-role__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/open-new-role.md)
+  [Role spec: the conversation](demos/overview/films/open-new-role-ask.md), [Role spec: the result](demos/overview/films/open-new-role.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/open-new-role.md)
 - **Offer package** (10 min): Your finalist's pay is approved and you need the offer ready to send.  
-  [Offer package: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__offer-process__0.ask.html), [Offer package: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__offer-process__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/offer-process.md)
+  [Offer package: the conversation](demos/overview/films/offer-process-ask.md), [Offer package: the result](demos/overview/films/offer-process.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/offer-process.md)
 
 ### Legal
 
 - **Legal research drafting**: Start your morning with the research already done. Ask Claude to pull case law from CourtListener, verify citations, and draft a memo in Claude for Word summarizing the precedent and how it applies to your matter.  
-  [Legal research drafting: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__legal-research__16.ask.html), [Legal research drafting: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__legal-research__16.html), [CourtListener](https://claude.com/marketplace/plugins/courtlistener)
+  [Legal research drafting: the conversation](demos/overview/roles/legal-research-ask.md), [Legal research drafting: the result](demos/overview/roles/legal-research.md), [CourtListener](https://claude.com/marketplace/plugins/courtlistener)
 - **Deposition prep**: Walk in with a working list, not a script. Ask Claude to pull the relevant documents from Everlaw, build a chronology, and lay out your questions by topic in an Excel spreadsheet you can check off live.  
-  [Deposition prep: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__deposition-prep__17.ask.html), [Deposition prep: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__deposition-prep__17.html), [Everlaw](https://claude.com/marketplace/plugins/everlaw)
+  [Deposition prep: the conversation](demos/overview/roles/deposition-prep-ask.md), [Deposition prep: the result](demos/overview/roles/deposition-prep.md), [Everlaw](https://claude.com/marketplace/plugins/everlaw)
 - **Contract redline**: Speed up reviewing contracts with connected services like IronClad Contracts and iManage Work. Ask Claude to redline a contract against your playbook in Claude for Word and get back tracked changes for review.  
-  [Contract redline: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__contract-redline__13.ask.html), [Contract redline: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__contract-redline__13.html), [iManage](https://claude.com/marketplace/plugins/imanage), [Ironclad](https://claude.com/connectors/ironclad-contracts)
+  [Contract redline: the conversation](demos/overview/roles/contract-redline-ask.md), [Contract redline: the result](demos/overview/roles/contract-redline.md), [iManage](https://claude.com/marketplace/plugins/imanage), [Ironclad](https://claude.com/connectors/ironclad-contracts)
 - **Status roll-up**: Someone tags @Claude in the Slack channel, and it pulls the week’s status and posts it where everyone can see.  
-  [Status roll-up: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__status-roll-up__12.ask.html), [Status roll-up: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__status-roll-up__12.html), [Slack](https://claude.com/marketplace/plugins/slack-connector)
+  [Status roll-up: the conversation](demos/overview/roles/status-roll-up-ask.md), [Status roll-up: the result](demos/overview/roles/status-roll-up.md), [Slack](https://claude.com/marketplace/plugins/slack-connector)
 - **Infringement triage**: Triage against trademark enforcement playbook and get it done before the end of the day. Claude can build a three-phase pipeline that visits flagged sites using Claude in Chrome, screenshots them, and runs them through the trademark playbook to produce a priority-ranked infringement report for your review, filed away in Google Drive.  
-  [Infringement triage: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__infringement-triage__14.ask.html), [Infringement triage: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-roles__infringement-triage__14.html), [Claude in Chrome](claude-in-chrome.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+  [Infringement triage: the conversation](demos/overview/roles/infringement-triage-ask.md), [Infringement triage: the result](demos/overview/roles/infringement-triage.md), [Claude in Chrome](claude-in-chrome.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
 - **NDA triage** (10 min): NDAs keep coming in, and only the unusual ones need a lawyer's time.  
-  [NDA triage: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__nda-review__0.ask.html), [NDA triage: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__nda-review__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/nda-review.md)
+  [NDA triage: the conversation](demos/overview/films/nda-review-ask.md), [NDA triage: the result](demos/overview/films/nda-review.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/nda-review.md)
 - **MSA redline** (15 min): You need to review a long incoming agreement against your playbook.  
-  [MSA redline: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__contract-playbook-review__0.ask.html), [MSA redline: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__contract-playbook-review__0.html), [Ironclad](https://claude.com/connectors/ironclad-contracts), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [iManage](https://claude.com/marketplace/plugins/imanage), [View use case](../academy/use-cases/contract-playbook-review.md)
+  [MSA redline: the conversation](demos/overview/films/contract-playbook-review-ask.md), [MSA redline: the result](demos/overview/films/contract-playbook-review.md), [Ironclad](https://claude.com/connectors/ironclad-contracts), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [iManage](https://claude.com/marketplace/plugins/imanage), [View use case](../academy/use-cases/contract-playbook-review.md)
 - **Compliance brief** (10 min): A new regulation is out and you need to know what applies to you.  
-  [Compliance brief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__regulatory-analysis__0.ask.html), [Compliance brief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__regulatory-analysis__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/regulatory-analysis.md)
+  [Compliance brief: the conversation](demos/overview/films/regulatory-analysis-ask.md), [Compliance brief: the result](demos/overview/films/regulatory-analysis.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/regulatory-analysis.md)
 - **Data-room diligence** (15 min): You have hundreds of deal documents to review, and every finding must be cited.  
-  [Data-room diligence: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__data-room-diligence__0.ask.html), [Data-room diligence: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__data-room-diligence__0.html), [iManage](https://claude.com/marketplace/plugins/imanage), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/data-room-diligence.md)
+  [Data-room diligence: the conversation](demos/overview/films/data-room-diligence-ask.md), [Data-room diligence: the result](demos/overview/films/data-room-diligence.md), [iManage](https://claude.com/marketplace/plugins/imanage), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/data-room-diligence.md)
 
 ### Product
 
 - **Action tracking**: Keep everyone in the loop and up to date before and after meetings. Claude reads your meeting transcript, pulls action items and owners into one list, posts it for the team in Slack, and follows up on opens before the next team meeting it sees on Google Calendar. Prompt: After each of my meetings this week, read the transcript and pull out action items and owners. Post a running list to my team channel and remind owners two days before the next meeting if their item’s still open.  
-  [Action tracking: the result](https://assets.claude.ai/brand/artifacts/product/overview/action-tracking-slack.html), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Slack](https://claude.com/marketplace/plugins/slack-connector)
+  [Action tracking: the result](demos/overview/action-tracking-slack.md), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Slack](https://claude.com/marketplace/plugins/slack-connector)
 - **Feedback digest**: Streamline and gather customer insights from multiple places. Claude pulls feedback from Slack, Gmail, support, and survey tools, clusters it by theme, ties it to the roadmap, and delivers a weekly digest in Word everyone can review. Prompt: Pull customer feedback from Slack, email, and support from the last week. Group it into themes with counts, tie each to a roadmap item, and post the digest to my team channel.  
-  [Feedback digest: the result](https://assets.claude.ai/brand/artifacts/product/overview/feedback-digest.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail)
+  [Feedback digest: the result](demos/overview/feedback-digest.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail)
 - **Metrics dashboard**: Pull data into a dashboard. Claude connects to your analytics services like BigQuery, or reviews an export from Google Sheets and builds a metrics dashboard. It can answer specific data questions with charts. Prompt: Connect to my analytics data and build a product metrics dashboard: DAU/WAU, weekly retention, funnel conversion, and feature adoption. Explain any trends I should pay attention to this week.  
-  [Metrics dashboard: the result](https://assets.claude.ai/brand/artifacts/product/overview/metrics-dashboard.html), [BigQuery](https://claude.com/marketplace/plugins/bigquery-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
+  [Metrics dashboard: the result](demos/overview/metrics-dashboard.md), [BigQuery](https://claude.com/marketplace/plugins/bigquery-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive)
 - **Voice of customer** (10 min): You need the themes in your customer feedback before planning starts.  
-  [Voice of customer: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__feedback-synthesis__0.ask.html), [Voice of customer: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__feedback-synthesis__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/feedback-synthesis.md)
+  [Voice of customer: the conversation](demos/overview/films/feedback-synthesis-ask.md), [Voice of customer: the result](demos/overview/films/feedback-synthesis.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/feedback-synthesis.md)
 - **Launch readiness** (10 min): Your launch is close and you need to know what is still blocked.  
-  [Launch readiness: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__launch-readiness__0.ask.html), [Launch readiness: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__launch-readiness__0.html), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/launch-readiness.md)
+  [Launch readiness: the conversation](demos/overview/films/launch-readiness-ask.md), [Launch readiness: the result](demos/overview/films/launch-readiness.md), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/launch-readiness.md)
 - **Saved-views PRD** (6 min): You have a one-page problem statement and need a full PRD.  
-  [Saved-views PRD: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__prd-from-a-one-pager__0.ask.html), [Saved-views PRD: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__prd-from-a-one-pager__0.html), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/prd-from-a-one-pager.md)
+  [Saved-views PRD: the conversation](demos/overview/films/prd-from-a-one-pager-ask.md), [Saved-views PRD: the result](demos/overview/films/prd-from-a-one-pager.md), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/prd-from-a-one-pager.md)
 - **Competitive teardown** (10 min): You want to know what competitors shipped that your product does not have yet.  
-  [Competitive teardown: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__competitive-teardown__0.ask.html), [Competitive teardown: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__competitive-teardown__0.html), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/competitive-teardown.md)
+  [Competitive teardown: the conversation](demos/overview/films/competitive-teardown-ask.md), [Competitive teardown: the result](demos/overview/films/competitive-teardown.md), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/competitive-teardown.md)
 - **Metric narrative** (10 min): A number on your dashboard fell and you need to explain why.  
-  [Metric narrative: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__metrics-narrative__0.ask.html), [Metric narrative: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__metrics-narrative__0.html), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [View use case](../academy/use-cases/metrics-narrative.md)
+  [Metric narrative: the conversation](demos/overview/films/metrics-narrative-ask.md), [Metric narrative: the result](demos/overview/films/metrics-narrative.md), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [View use case](../academy/use-cases/metrics-narrative.md)
 
 ### Engineering
 
 - **Ask-the-company agent** (10 min): Your team keeps asking who owns what, and the answers are scattered.  
-  [Ask-the-company agent: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__ask-the-company__0.ask.html), [Ask-the-company agent: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__ask-the-company__0.html), [View use case](../academy/use-cases/ask-the-company.md)
+  [Ask-the-company agent: the conversation](demos/overview/films/ask-the-company-ask.md), [Ask-the-company agent: the result](demos/overview/films/ask-the-company.md), [View use case](../academy/use-cases/ask-the-company.md)
 - **Incident postmortem** (10 min): The incident is over and you need to write the postmortem.  
-  [Incident postmortem: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__incident-postmortem__0.ask.html), [Incident postmortem: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__incident-postmortem__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/incident-postmortem.md)
+  [Incident postmortem: the conversation](demos/overview/films/incident-postmortem-ask.md), [Incident postmortem: the result](demos/overview/films/incident-postmortem.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/incident-postmortem.md)
 - **Cloud cost anomalies** (10 min): Your cloud bill jumped and you need to know where and why.  
-  [Cloud cost anomalies: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__cloud-cost-anomalies__0.ask.html), [Cloud cost anomalies: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__cloud-cost-anomalies__0.html), [View use case](../academy/use-cases/cloud-cost-anomalies.md)
+  [Cloud cost anomalies: the conversation](demos/overview/films/cloud-cost-anomalies-ask.md), [Cloud cost anomalies: the result](demos/overview/films/cloud-cost-anomalies.md), [View use case](../academy/use-cases/cloud-cost-anomalies.md)
 - **On-call handoff** (10 min): Your on-call shift is ending and the next person needs to know what happened.  
-  [On-call handoff: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__oncall-handoff-brief__0.ask.html), [On-call handoff: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__oncall-handoff-brief__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/oncall-handoff-brief.md)
+  [On-call handoff: the conversation](demos/overview/films/oncall-handoff-brief-ask.md), [On-call handoff: the result](demos/overview/films/oncall-handoff-brief.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/oncall-handoff-brief.md)
 - **Sprint retro** (10 min): The sprint has closed and you need the retro and the on-call handoff written.  
-  [Sprint retro: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__sprint-retro-handoff__0.ask.html), [Sprint retro: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__sprint-retro-handoff__0.html), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/sprint-retro-handoff.md)
+  [Sprint retro: the conversation](demos/overview/films/sprint-retro-handoff-ask.md), [Sprint retro: the result](demos/overview/films/sprint-retro-handoff.md), [Linear](https://claude.com/marketplace/plugins/linear-connector), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/sprint-retro-handoff.md)
 - **Performance review drafts** (10 min): You have performance reviews to write for each of your reports.  
-  [Performance review drafts: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__eng-performance-reviews__0.ask.html), [Performance review drafts: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__eng-performance-reviews__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [View use case](../academy/use-cases/eng-performance-reviews.md)
+  [Performance review drafts: the conversation](demos/overview/films/eng-performance-reviews-ask.md), [Performance review drafts: the result](demos/overview/films/eng-performance-reviews.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Linear](https://claude.com/marketplace/plugins/linear-connector), [View use case](../academy/use-cases/eng-performance-reviews.md)
 - **Streaming RFC** (10 min): You need to turn rough notes into a design doc your team can review.  
-  [Streaming RFC: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-doc__0.ask.html), [Streaming RFC: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-doc__0.html), [View use case](../academy/use-cases/design-doc.md)
+  [Streaming RFC: the conversation](demos/overview/films/design-doc-ask.md), [Streaming RFC: the result](demos/overview/films/design-doc.md), [View use case](../academy/use-cases/design-doc.md)
 
 ### Productivity
 
 - **Week-ahead prep** (10 min): Your calendar for next week is full and nothing is prepared yet.  
-  [Week-ahead prep: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__week-ahead-prep__0.ask.html), [Week-ahead prep: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__week-ahead-prep__0.html), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail), [View use case](../academy/use-cases/week-ahead-prep.md)
+  [Week-ahead prep: the conversation](demos/overview/films/week-ahead-prep-ask.md), [Week-ahead prep: the result](demos/overview/films/week-ahead-prep.md), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail), [View use case](../academy/use-cases/week-ahead-prep.md)
 - **Decision log** (10 min): A long thread reached a decision, and your team keeps a decision log.  
-  [Decision log: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__thread-to-decision__0.ask.html), [Decision log: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__thread-to-decision__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/thread-to-decision.md)
+  [Decision log: the conversation](demos/overview/films/thread-to-decision-ask.md), [Decision log: the result](demos/overview/films/thread-to-decision.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/thread-to-decision.md)
 - **Voice profile** (10 min): You want every draft Claude writes for you to sound like you.  
-  [Voice profile: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__my-voice__0.ask.html), [Voice profile: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__my-voice__0.html), [Gmail](https://claude.com/marketplace/plugins/gmail), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/my-voice.md)
+  [Voice profile: the conversation](demos/overview/films/my-voice-ask.md), [Voice profile: the result](demos/overview/films/my-voice.md), [Gmail](https://claude.com/marketplace/plugins/gmail), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/my-voice.md)
 - **Message sweep** (10 min): You come back to a pile of unread messages across chat and mail.  
-  [Message sweep: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__message-sweep__0.ask.html), [Message sweep: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__message-sweep__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Gmail](https://claude.com/marketplace/plugins/gmail), [View use case](../academy/use-cases/message-sweep.md)
+  [Message sweep: the conversation](demos/overview/films/message-sweep-ask.md), [Message sweep: the result](demos/overview/films/message-sweep.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Gmail](https://claude.com/marketplace/plugins/gmail), [View use case](../academy/use-cases/message-sweep.md)
 - **Morning brief** (10 min): You want to start the day knowing what needs you first.  
-  [Morning brief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__morning-evening__0.ask.html), [Morning brief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__morning-evening__0.html), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail), [View use case](../academy/use-cases/morning-evening.md)
+  [Morning brief: the conversation](demos/overview/films/morning-evening-ask.md), [Morning brief: the result](demos/overview/films/morning-evening.md), [Google Calendar](https://claude.com/marketplace/plugins/google-calendar), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Gmail](https://claude.com/marketplace/plugins/gmail), [View use case](../academy/use-cases/morning-evening.md)
 
 - **Legal research memo** (10 min): A colleague has emailed you a legal question and needs a cited memo.  
-  [Legal research memo: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__legal-research-memo__0.ask.html), [Legal research memo: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__legal-research-memo__0.html), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [iManage](https://claude.com/marketplace/plugins/imanage), [View use case](../academy/use-cases/legal-research-memo.md)
+  [Legal research memo: the conversation](demos/overview/films/legal-research-memo-ask.md), [Legal research memo: the result](demos/overview/films/legal-research-memo.md), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [iManage](https://claude.com/marketplace/plugins/imanage), [View use case](../academy/use-cases/legal-research-memo.md)
 - **Counsel invoice review** (10 min): Your law firms' invoices are in and you need to review them.  
-  [Counsel invoice review: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__outside-counsel-review__0.ask.html), [Counsel invoice review: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__outside-counsel-review__0.html), [iManage](https://claude.com/marketplace/plugins/imanage), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [NetDocuments](https://claude.com/connectors/netdocuments), [View use case](../academy/use-cases/outside-counsel-review.md)
+  [Counsel invoice review: the conversation](demos/overview/films/outside-counsel-review-ask.md), [Counsel invoice review: the result](demos/overview/films/outside-counsel-review.md), [iManage](https://claude.com/marketplace/plugins/imanage), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [NetDocuments](https://claude.com/connectors/netdocuments), [View use case](../academy/use-cases/outside-counsel-review.md)
 - **Content repurpose** (10 min): You have one webinar talk and each channel needs its own version of it.  
-  [Content repurpose: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__repurpose-content__0.ask.html), [Content repurpose: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__repurpose-content__0.html), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/repurpose-content.md)
+  [Content repurpose: the conversation](demos/overview/films/repurpose-content-ask.md), [Content repurpose: the result](demos/overview/films/repurpose-content.md), [HubSpot](https://claude.com/marketplace/plugins/hubspot), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/repurpose-content.md)
 
 ### Operations
 
 - **Customer incident review** (10 min): After an outage, your customers need a clear account of what happened.  
-  [Customer incident review: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__support-incident-postmortem__0.ask.html), [Customer incident review: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__support-incident-postmortem__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/support-incident-postmortem.md)
+  [Customer incident review: the conversation](demos/overview/films/support-incident-postmortem-ask.md), [Customer incident review: the result](demos/overview/films/support-incident-postmortem.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/support-incident-postmortem.md)
 - **Vendor risk memo** (10 min): You need a go or no-go on a new vendor against your risk framework.  
-  [Vendor risk memo: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__vendor-risk-review__0.ask.html), [Vendor risk memo: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__vendor-risk-review__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Ironclad](https://claude.com/connectors/ironclad-contracts), [View use case](../academy/use-cases/vendor-risk-review.md)
+  [Vendor risk memo: the conversation](demos/overview/films/vendor-risk-review-ask.md), [Vendor risk memo: the result](demos/overview/films/vendor-risk-review.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Ironclad](https://claude.com/connectors/ironclad-contracts), [View use case](../academy/use-cases/vendor-risk-review.md)
 - **Negotiation brief** (10 min): A vendor's renewal proposal is in and you need to prepare the negotiation.  
-  [Negotiation brief: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__vendor-negotiation__0.ask.html), [Negotiation brief: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__vendor-negotiation__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Brex](https://claude.com/connectors/brex), [View use case](../academy/use-cases/vendor-negotiation.md)
+  [Negotiation brief: the conversation](demos/overview/films/vendor-negotiation-ask.md), [Negotiation brief: the result](demos/overview/films/vendor-negotiation.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Brex](https://claude.com/connectors/brex), [View use case](../academy/use-cases/vendor-negotiation.md)
 
 ### Design
 
 - **Design-drift review** (15 min): You check by eye whether shipped screens still follow the design system.  
-  [Design-drift review: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-police__0.ask.html), [Design-drift review: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-police__0.html), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/design-police.md)
+  [Design-drift review: the conversation](demos/overview/films/design-police-ask.md), [Design-drift review: the result](demos/overview/films/design-police.md), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Slack](https://claude.com/marketplace/plugins/slack-connector), [View use case](../academy/use-cases/design-police.md)
 - **Design spec** (10 min): Your design decisions are scattered across threads, and you need one spec.  
-  [Design spec: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-spec-from-threads__0.ask.html), [Design spec: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-spec-from-threads__0.html), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Figma](https://claude.com/marketplace/plugins/figma-connector), [View use case](../academy/use-cases/design-spec-from-threads.md)
+  [Design spec: the conversation](demos/overview/films/design-spec-from-threads-ask.md), [Design spec: the result](demos/overview/films/design-spec-from-threads.md), [Slack](https://claude.com/marketplace/plugins/slack-connector), [Figma](https://claude.com/marketplace/plugins/figma-connector), [View use case](../academy/use-cases/design-spec-from-threads.md)
 - **Research findings** (10 min): Your user interviews are done, and the team needs the findings this week.  
-  [Research findings: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__uxr-synthesis__0.ask.html), [Research findings: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__uxr-synthesis__0.html), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/uxr-synthesis.md)
+  [Research findings: the conversation](demos/overview/films/uxr-synthesis-ask.md), [Research findings: the result](demos/overview/films/uxr-synthesis.md), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/uxr-synthesis.md)
 - **Heuristic audit** (10 min): You want to compare a competitor's sign-up flow with your own, step by step.  
-  [Heuristic audit: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-heuristic-audit__0.ask.html), [Heuristic audit: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__design-heuristic-audit__0.html), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/design-heuristic-audit.md)
+  [Heuristic audit: the conversation](demos/overview/films/design-heuristic-audit-ask.md), [Heuristic audit: the result](demos/overview/films/design-heuristic-audit.md), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/design-heuristic-audit.md)
 - **/on-brand skill** (15 min): You want every team's drafts to follow the brand without your review.  
-  [/on-brand skill: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__brand-guidelines-skill__0.ask.html), [/on-brand skill: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__brand-guidelines-skill__0.html), [Figma](https://claude.com/marketplace/plugins/figma-connector), [View use case](../academy/use-cases/brand-guidelines-skill.md)
+  [/on-brand skill: the conversation](demos/overview/films/brand-guidelines-skill-ask.md), [/on-brand skill: the result](demos/overview/films/brand-guidelines-skill.md), [Figma](https://claude.com/marketplace/plugins/figma-connector), [View use case](../academy/use-cases/brand-guidelines-skill.md)
 - **Pattern audit** (10 min): You are about to design something the product may already have.  
-  [Pattern audit: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__pattern-consistency-audit__0.ask.html), [Pattern audit: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__pattern-consistency-audit__0.html), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [View use case](../academy/use-cases/pattern-consistency-audit.md)
+  [Pattern audit: the conversation](demos/overview/films/pattern-consistency-audit-ask.md), [Pattern audit: the result](demos/overview/films/pattern-consistency-audit.md), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [View use case](../academy/use-cases/pattern-consistency-audit.md)
 - **Clickable prototype** (15 min): You need a version of a new flow that people can actually click through.  
-  [Clickable prototype: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__clickable-prototype__0.ask.html), [Clickable prototype: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__clickable-prototype__0.html), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/clickable-prototype.md)
+  [Clickable prototype: the conversation](demos/overview/films/clickable-prototype-ask.md), [Clickable prototype: the result](demos/overview/films/clickable-prototype.md), [Figma](https://claude.com/marketplace/plugins/figma-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [View use case](../academy/use-cases/clickable-prototype.md)
 
 ### Data
 
 - **Ad-hoc answer** (10 min): Finance asks you to explain why a number fell this month.  
-  [Ad-hoc answer: the conversation](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__answer-the-adhoc__0.ask.html), [Ad-hoc answer: the result](https://assets.claude.ai/brand/artifacts/product/overview/overview-films__answer-the-adhoc__0.html), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/answer-the-adhoc.md)
+  [Ad-hoc answer: the conversation](demos/overview/films/answer-the-adhoc-ask.md), [Ad-hoc answer: the result](demos/overview/films/answer-the-adhoc.md), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [View use case](../academy/use-cases/answer-the-adhoc.md)
 
 ### Everyone
 

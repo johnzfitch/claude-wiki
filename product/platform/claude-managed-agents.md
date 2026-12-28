@@ -47,37 +47,37 @@ Claude Managed Agents gives you composable APIs and the infrastructure to run th
 
 Claude writes what it learns to memory, and later sessions read from it.
 
-[demo](https://assets.claude.ai/brand/artifacts/platform/claude-managed-agents/1-memory_v7.html)
+[demo](../demos/claude-managed-agents/memory.md)
 
 ### A lead agent assigns work to specialists
 
 Each specialist has its own model, prompts, and tools. They share a filesystem to collaborate in.
 
-[demo](https://assets.claude.ai/brand/artifacts/platform/claude-managed-agents/2-multiagent-orchestration_v7.html)
+[demo](../demos/claude-managed-agents/multiagent-orchestration.md)
 
 ### Claude grades its own work, then fixes it
 
 The grader scores each output and sends it back for revision until it meets your bar.
 
-[demo](https://assets.claude.ai/brand/artifacts/platform/claude-managed-agents/3-outcomes_v7.html)
+[demo](../demos/claude-managed-agents/outcomes.md)
 
 ### Credentials stay out of the sandbox
 
 The vault adds your secrets at the network boundary, so the agent only handles a placeholder.
 
-[demo](https://assets.claude.ai/brand/artifacts/platform/claude-managed-agents/4-vaults_v7.html)
+[demo](../demos/claude-managed-agents/vaults.md)
 
 ### Agents run on a schedule you set
 
 Runs at the times you set. Memory persists between runs.
 
-[demo](https://assets.claude.ai/brand/artifacts/platform/claude-managed-agents/5-scheduled-deployments_v7.html)
+[demo](../demos/claude-managed-agents/scheduled-deployments.md)
 
 ### Agents’ tools can run in your environment
 
 Tools run and execute on files in your infrastructure, using clients preconfigured to your specifications.
 
-[demo](https://assets.claude.ai/brand/artifacts/platform/claude-managed-agents/6-self-hosted-sandboxes_v7.html)
+[demo](../demos/claude-managed-agents/self-hosted-sandboxes.md)
 
 ## How teams use Claude Managed Agents
 

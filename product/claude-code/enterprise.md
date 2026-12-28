@@ -125,19 +125,19 @@ We post service incidents on our [status page](https://status.claude.com/), and 
 
 Tag @Claude in a thread with a bug report or a feature request. Claude reads the whole thread, works through the task in stages, and posts the pull request back in the thread. Everything stays in the channel history, where your team can see it.
 
-[A Slack thread where a teammate tags Claude and it replies with the change it made](https://assets.claude.ai/brand/artifacts/claude-code-for-enterprise/claude-tag.html)
+[A Slack thread where a teammate tags Claude and it replies with the change it made](../demos/claude-code-for-enterprise/claude-tag.md)
 
 ### Scheduled tasks: Set recurring work to run on its own (Beta)
 
 Save a prompt, your repositories, and your plugins once. Claude Code runs them in the cloud on a schedule, from an API call, or when a GitHub event fires. Each run is a full session you can open, follow, and steer.
 
-[A scheduled task in Claude Code that updated dependencies and opened a pull request on its own](https://assets.claude.ai/brand/artifacts/claude-code-for-enterprise/scheduled-tasks.html?v=3)
+[A scheduled task in Claude Code that updated dependencies and opened a pull request on its own](../demos/claude-code-for-enterprise/scheduled-tasks.md)
 
 ### Code Review on your pull requests
 
 Code Review can check pull requests automatically, in the repositories you choose. The optional security guidance plugin reviews the code Claude writes as it goes, and Claude Security (beta) finds and suggests fixes for issues in the code you already have.
 
-[Claude's review comment on a pull request, flagging a bug on the line that causes it](https://assets.claude.ai/brand/artifacts/claude-code-for-enterprise/code-review-pull-request.html)
+[Claude's review comment on a pull request, flagging a bug on the line that causes it](../demos/claude-code-for-enterprise/code-review-pull-request.md)
 
 ## Do more with Claude Code for Enterprise
 

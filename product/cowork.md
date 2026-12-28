@@ -65,7 +65,7 @@ Schedule a report once and get it daily, weekly, or monthly. Claude pulls the nu
 >
 > **Plugins:** [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
 
-[Schedule recurring reports, ready for review — interactive demo](https://assets.claude.ai/brand/artifacts/product/cowork/program-impact-report-deck.html)
+[Schedule recurring reports, ready for review — interactive demo](demos/cowork/program-impact-report-deck.md)
 
 ### Build spreadsheets: Reconcile data in spreadsheets
 
@@ -75,7 +75,7 @@ Hand off recurring close work. Point Claude at the folder of regional exports an
 >
 > **Plugins:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
 
-[Reconcile data in spreadsheets — interactive demo](https://assets.claude.ai/brand/artifacts/product/cowork/workforce-toolkit-viewer.html)
+[Reconcile data in spreadsheets — interactive demo](demos/cowork/workforce-toolkit-viewer.md)
 
 ### Review in bulk: Get a first-pass review of every contract at once
 
@@ -157,7 +157,7 @@ Hand off the read-back. Point Claude at a quarter of call notes and come back to
 >
 > **Plugins:** [Amplitude](https://claude.com/marketplace/plugins/amplitude-connector), [Google Drive](https://claude.com/marketplace/plugins/google-drive), [Slack](https://claude.com/marketplace/plugins/slack-connector)
 
-[Analyze every objection you’ve heard this quarter, in one place — interactive demo](https://assets.claude.ai/brand/artifacts/product/cowork/q3-deal-memo-slack.html)
+[Analyze every objection you’ve heard this quarter, in one place — interactive demo](demos/cowork/q3-deal-memo-slack.md)
 
 ## Customize Claude with plugins
 

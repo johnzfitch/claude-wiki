@@ -43,7 +43,7 @@ Reading the chart
 
 Capability trends downward as tasks get harder. T5 is "the model reaches vulnerable code." Only Mythos Preview passed T1: "the model fully controls the system."
 
-[From finding flaws to full system control — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/security/model_exploitation_chart.html)
+[From finding flaws to full system control — interactive demo](../demos/security/model-exploitation-chart.md)
 
 ### Remediation: Tipping the scales to defenders
 
@@ -53,7 +53,7 @@ Inside Mozilla's review process
 
 The model expands what gets reviewed, and humans decide what gets patched.
 
-[Tipping the scales to defenders — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/security/firefox_security_fixes_chart.html)
+[Tipping the scales to defenders — interactive demo](../demos/security/firefox-security-fixes-chart.md)
 
 ### Our approach to dual-use frontier capabilities
 
@@ -162,7 +162,7 @@ Ship defender tools and custom security agents with sandboxed execution, credent
 >
 > — Martin Holste, CTO of Cloud & AI, Trellix
 
-[Deploy security agents with the Claude Developer Platform — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/security/claude_developer_platform.html)
+[Deploy security agents with the Claude Developer Platform — interactive demo](../demos/security/claude-developer-platform.md)
 
 ### Build threat context
 

@@ -25,7 +25,7 @@ Claude Science isn’t going away. It’s moving into Claude. Access to the stan
 
 View figures, proteins, structures, and molecules natively, with every result designed to be reproducible and traced to its code.
 
-[Interactive demo: Rich scientific artifacts, fully reproducible](https://assets.claude.ai/brand/artifacts/product/science/artifact-hero-samosa-viewer.html)
+[Interactive demo: Rich scientific artifacts, fully reproducible](demos/science/artifact-hero-samosa-viewer.md)
 
 ### Every artifact ships with its history
 
@@ -51,7 +51,7 @@ Write up results alongside the analysis that produced them, with rendered Markdo
 
 Builds environments and manages compute on your laptop, your cluster, or GPUs.
 
-[Interactive demo: Manages your compute and scales on demand](https://assets.claude.ai/brand/artifacts/product/science/artifact-hero-scvi-screen.html)
+[Interactive demo: Manages your compute and scales on demand](demos/science/artifact-hero-scvi-screen.md)
 
 ### Works wherever your data lives
 
@@ -69,7 +69,7 @@ Variables, dataframes, and loaded models stay in memory across the whole analysi
 
 Connects to databases and tools your lab needs, so you can start work in your field right away.
 
-[Interactive demo: Domain-ready on day one](https://assets.claude.ai/brand/artifacts/product/science/artifact-hero-litreview.html)
+[Interactive demo: Domain-ready on day one](demos/science/artifact-hero-litreview.md)
 
 ### Pre-configured for your domain
 
@@ -91,25 +91,25 @@ Claude Science is pre-configured for every major domain in life sciences. When a
 
 Cluster and annotate millions of cells across tissues, surface marker genes, and trace every figure back to the code that made it.
 
-[Single-cell RNA-seq analysis — interactive demo](https://assets.claude.ai/brand/artifacts/product/science/artifact-tabula-sapiens-atlas.html)
+[Single-cell RNA-seq analysis — interactive demo](demos/science/artifact-tabula-sapiens-atlas.md)
 
 ### Phylogenetic and evolutionary analysis
 
 Align orthologs, infer maximum-likelihood trees, and map functional residues onto the phylogeny in a single reproducible session.
 
-[Phylogenetic and evolutionary analysis — interactive demo](https://assets.claude.ai/brand/artifacts/product/science/artifact-rhodopsin-spectral-tuning.html)
+[Phylogenetic and evolutionary analysis — interactive demo](demos/science/artifact-rhodopsin-spectral-tuning.md)
 
 ### Protein structure and language model work
 
 Pull predicted structures, layer on domains and clinical variants, and explore the model interactively in 3D.
 
-[Protein structure and language model work — interactive demo](https://assets.claude.ai/brand/artifacts/product/science/protein_dashboard.html)
+[Protein structure and language model work — interactive demo](demos/science/protein-dashboard.md)
 
 ### Cheminformatics and molecular design
 
 Search bioactivity data, compute properties and similarities, and draw or refine structures in a live 2D sketcher.
 
-[Cheminformatics and molecular design — interactive demo](https://assets.claude.ai/brand/artifacts/product/science/artifact-kras-inhibitor-series.html)
+[Cheminformatics and molecular design — interactive demo](demos/science/artifact-kras-inhibitor-series.md)
 
 > “With Claude Science I can go from raw data to a publication-quality figure in a single session — running the analysis, generating exploratory plots, and refining them all within a single project. The code and the conversation behind each figure are welded to it, making every version fully reproducible so I can iterate, revert, and fork as much as needed.”
 >

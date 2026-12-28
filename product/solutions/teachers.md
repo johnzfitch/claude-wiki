@@ -43,7 +43,7 @@ Create new lesson plans, or update existing files on your desktop using Cowork. 
 >
 > **Plugins:** [Learning Commons](https://claude.com/marketplace/plugins/learning-commons-knowledge-graph), [Coteach](https://claude.com/marketplace/plugins/coteach)
 
-[Plan a lesson based on real curriculum — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/teachers/plan-lessons-use-cases2.html)
+[Plan a lesson based on real curriculum — interactive demo](../demos/teachers/plan-lessons-use-cases2.md)
 
 ### Differentiate instruction: Differentiate for every student in the room
 
@@ -57,7 +57,7 @@ Whether and how educational data may be used in Claude for Teachers is determine
 >
 > **Plugins:** [Learning Commons](https://claude.com/marketplace/plugins/learning-commons-knowledge-graph)
 
-[Differentiate for every student in the room — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/teachers/differentiate-instruction-use-case.html)
+[Differentiate for every student in the room — interactive demo](../demos/teachers/differentiate-instruction-use-case.md)
 
 ### Assess for understanding: Build quizzes and check for understanding
 
@@ -200,7 +200,7 @@ With scheduled tasks in Claude Cowork, Claude can draft a classroom newsletter o
 >
 > **Plugins:** [Gmail](https://claude.com/marketplace/plugins/gmail), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
 
-[Draft parent emails and newsletters — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/teachers/communicate-with-families-use-case.html)
+[Draft parent emails and newsletters — interactive demo](../demos/teachers/communicate-with-families-use-case.md)
 
 ### Anticipate misconceptions: See where students will struggle before they do
 

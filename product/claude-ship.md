@@ -36,7 +36,7 @@ Code Review uses multiple agents to find bugs that can break production. It post
 - Findings ranked Important, Nit, or Pre-existing
 - Tune what gets flagged with REVIEW.md
 
-[Code Review posts a finding on a pull request](https://assets.claude.ai/brand/artifacts/product/claude-ship/code-review.html)
+[Code Review posts a finding on a pull request](demos/claude-ship/code-review.md)
 
 ### Red PRs back to green
 
@@ -46,7 +46,7 @@ PR Steward works on review feedback, failing checks, and merge conflicts in the 
 - Keeps pull requests up to date as the main branch changes
 - Starts on its own, or only when a developer asks
 
-[PR Steward pushes fixes until the pull request’s checks pass](https://assets.claude.ai/brand/artifacts/product/claude-ship/pr-steward.html)
+[PR Steward pushes fixes until the pull request’s checks pass](demos/claude-ship/pr-steward.md)
 
 ### Your rules decide who signs off
 
@@ -56,7 +56,7 @@ Write your policy as a file in your repo. Claude can approve routine changes whe
 - Set how many people each change needs
 - Require a person on sensitive code, and choose whether the author counts
 
-[Approvals sends a billing change to finance, finance approves, and the pull request merges](https://assets.claude.ai/brand/artifacts/product/claude-ship/approvals.html)
+[Approvals sends a billing change to finance, finance approves, and the pull request merges](demos/claude-ship/approvals.md)
 
 ## How to get started with Claude Ship
 
@@ -78,7 +78,7 @@ Start in Manual mode, where a developer comments `@claude steward` to start it. 
 
 Start in observe mode, where Claude Approvals posts its decision but approves nothing. When it matches your reviewers, enforce it, require the check in GitHub, and add more repos.
 
-[Running /ship in Claude Code opens a pull request, resolves a finding and a failing check, and leaves it ready for a reviewer](https://assets.claude.ai/brand/artifacts/product/claude-ship/terminal.html)
+[Running /ship in Claude Code opens a pull request, resolves a finding and a failing check, and leaves it ready for a reviewer](demos/claude-ship/terminal.md)
 
 ## Not an admin? Start your own pull requests in Claude Code with /ship
 

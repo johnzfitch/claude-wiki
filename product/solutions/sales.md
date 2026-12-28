@@ -90,7 +90,7 @@ A scheduled Claude task reads your calendar, finds each external meeting, and se
 >
 > **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365)
 
-[Get a daily brief every morning — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-meeting-prep.html)
+[Get a daily brief every morning — interactive demo](../demos/sales/meeting-prep.md)
 
 ### Proposals and RFPs: Build customer-ready proposals from call notes
 
@@ -100,7 +100,7 @@ Claude for PowerPoint builds the proposal in your template from the Gong transcr
 >
 > **Connectors:** [Microsoft 365](https://claude.com/marketplace/plugins/microsoft-365), [Fireflies](https://claude.com/marketplace/plugins/fireflies)
 
-[Build customer-ready proposals from call notes — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-proposals.html)
+[Build customer-ready proposals from call notes — interactive demo](../demos/sales/proposals.md)
 
 ### Pipeline and forecast: Support pipeline review and weekly forecasts
 
@@ -110,7 +110,7 @@ Claude for PowerPoint builds the proposal in your template from the Gong transcr
 >
 > **Connectors:** [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
 
-[Support pipeline review and weekly forecasts — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-pipeline.html)
+[Support pipeline review and weekly forecasts — interactive demo](../demos/sales/pipeline.md)
 
 ### CRM updates: Get follow-up and notes after every call
 
@@ -120,7 +120,7 @@ Claude for PowerPoint builds the proposal in your template from the Gong transcr
 >
 > **Connectors:** [Fireflies](https://claude.com/marketplace/plugins/fireflies), [Hubspot](https://claude.com/marketplace/plugins/hubspot), [Salesforce](https://claude.com/marketplace/plugins/salesforce-connector)
 
-[Get follow-up and notes after every call — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/sales/sales-crm-updates.html)
+[Get follow-up and notes after every call — interactive demo](../demos/sales/crm-updates.md)
 
 > “With Salesforce in Claude, our sellers turn live data into meeting briefings in seconds instead of hours. As our sales team grows, every new rep starts with a full picture of the law firms we serve.”
 >

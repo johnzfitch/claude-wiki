@@ -221,7 +221,7 @@ Sort hundreds of patient messages a day in seconds. Claude identifies urgent iss
 >
 > **Attachments:** Patient Portal Batch 1 (csv, 10kb), Patient Portal Batch 2 (csv, 9kb)
 
-[Care coordination and patient messaging triage — interactive demo](https://assets.claude.ai/brand/artifacts/solutions/healthcare/triage.html)
+[Care coordination and patient messaging triage — interactive demo](../demos/healthcare/triage.md)
 
 ### Ambient scribing for clinical documentation
 
