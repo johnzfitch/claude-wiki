@@ -47,7 +47,7 @@ Each binder on the shelf is one of these folders, as thick as its page count. Th
   <tr><td><a href="./claude-apps/"><code>claude-apps/</code></a></td><td>Claude on the web, desktop, Slack and Office: connectors, plugins, skills, Cowork, Claude Tag</td></tr>
   <tr><td><a href="./help/"><code>help/</code></a></td><td>Help Center: apps, plans, billing, accounts, connectors, and the Privacy Center</td></tr>
   <tr><td><a href="./academy/"><code>academy/</code></a></td><td>Claude Academy: step-by-step tutorials and use cases</td></tr>
-  <tr><td><a href="./product/"><code>product/</code></a></td><td>Products, pricing, solutions, partners</td></tr>
+  <tr><td><a href="./product/"><code>product/</code></a></td><td>Products, pricing, solutions, partners, community and contact pages, and the demos they show</td></tr>
   <tr><td><a href="./blog/"><code>blog/</code></a></td><td>Articles from claude.com, by year</td></tr>
   <tr><td><a href="./customers/"><code>customers/</code></a></td><td>Case studies</td></tr>
   <tr><th colspan="2" align="left">Anthropic &nbsp;<sub>green binders</sub></th></tr>
@@ -55,7 +55,7 @@ Each binder on the shelf is one of these folders, as thick as its page count. Th
   <tr><td><a href="./research/"><code>research/</code></a></td><td>Research posts, by year</td></tr>
   <tr><td><a href="./engineering/"><code>engineering/</code></a></td><td>Engineering posts</td></tr>
   <tr><td><a href="./papers/"><code>papers/</code></a></td><td>Text of published PDFs: system cards, papers, policy documents</td></tr>
-  <tr><td><a href="./company/"><code>company/</code></a></td><td>Policies, model overviews, programs</td></tr>
+  <tr><td><a href="./company/"><code>company/</code></a></td><td>Policies, model overviews, programs, the podcast</td></tr>
 </table>
 
 Open any folder and you get a list of its pages with a line on what each one is about.
@@ -176,6 +176,8 @@ It all comes from Anthropic's own sites and GitHub repos, plus the MCP and Agent
 - Images and videos. Where a picture had a description, it's kept as `*[Image: …]*`.
 - The plugin marketplace, events, webinars and web guides (`/resources/guides/`) on claude.com. Some of the guides are in `papers/guides/` as PDFs.
 - Job pages.
+- The fields of sign-up and contact forms. You get the text around them.
+- Formulas in the example spreadsheets. You get the values.
 - The courses of Claude Academy.
 - The developer blog on [claude.dev](https://claude.dev). Its terms don't allow republishing.
 - The per-language copies of the API reference. You get the language-neutral one.
