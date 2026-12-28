@@ -2,7 +2,7 @@
 title: "Plugin commands reference"
 source_url: https://code.claude.com/docs/en/plugins/cli-reference
 description: "Reference for the claude plugin shell commands, /plugin and /reload-plugins in a session, and the flags that load a plugin for one session."
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Plugin commands reference
@@ -192,7 +192,7 @@ When you uninstall the plugin's only remaining installation, Claude Code deletes
 
 In these cases, you see `keptData: true` with `--json`, or `· data preserved` if `/plugin` asked about the data. Unless you chose to keep the data, `keptData: true` and `· data preserved` require Claude Code v2.1.281 or later. The `savedKept` field requires Claude Code v2.1.282 or later.
 
-When Claude Code deletes the options and secrets, it also deletes the files that v2.1.326 or later extracted into `~/.claude/plugins/mcpb/` from the plugin's [MCP bundles](components.md#include-a-packaged-mcpb-server). It keeps them while another plugin uses an identical bundle. Any extracted files you still find there are [cleaned up automatically](../claude-directory.md#cleaned-up-automatically) once no session has used them for the `cleanupPeriodDays` period.
+When Claude Code deletes the options and secrets, it also deletes the files that v2.1.326 or later extracted into `~/.claude/plugins/mcpb/` from the plugin's [MCP bundles](components.md#include-a-packaged-mcpb-server). It keeps them while another plugin uses an identical bundle. Any extracted files you still find there are [cleaned up automatically](../claude-directory.md#cleaned-up-automatically) once no session has used them for the `cleanupPeriodDays` period. For the plugin's MCP sign-ins, see [Remove a plugin you no longer trust](security.md#remove-a-plugin-you-no-longer-trust).
 
 ### plugin enable
 

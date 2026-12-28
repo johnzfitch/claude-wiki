@@ -2,7 +2,7 @@
 title: "Extension Support Matrix"
 source_url: https://modelcontextprotocol.io/extensions/client-matrix
 description: "Which MCP clients implement which official extensions"
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Extension Support Matrix
@@ -92,6 +92,7 @@ Platforms that manage or route connections between MCP clients and servers.
 | [Archestra.AI](https://www.archestra.ai/) |  |  |  |  |  |  |
 | [agentgateway](https://agentgateway.dev/) |  |  |  |  |  |  |
 | [ToolHive](https://github.com/stacklok/toolhive) |  |  |  |  |  |  |
+| [Kody](https://kody.codes) |  |  |  |  |  | Poll, webhook |
 
 > [!NOTE]
 > An Events entry that names delivery modes means the client supports only those modes out of poll, push and webhook. Clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.

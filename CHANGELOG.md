@@ -6,6 +6,7 @@ Rows before 25 December 2026 come from the previous version of this mirror. It d
 
 | Date | New | Updated | Removed | Highlights |
 |------|----:|--------:|--------:|------------|
+| [2026-12-28](changelog/2026-12/28.md) |  | 49 |  | [Build an MCP client](mcp/docs/2026-07-28/develop/build-client.md), [Build an MCP client](mcp/docs/draft/develop/build-client.md), [Tools reference](claude-code/tools-reference.md) |
 | [2026-12-27](changelog/2026-12/27.md) |  | 6 |  | [Build an MCP server](mcp/docs/2026-07-28/develop/build-server.md), [Build an MCP server](mcp/docs/draft/develop/build-server.md), [How configuration keys apply in Code sessions](claude-apps/third-party/claude-desktop/code-keys.md) |
 | [2026-12-26](changelog/2026-12/26.md) |  | 28 |  | [Group Charter Template](mcp/community/charter-template.md), [Build an MCP App](mcp/extensions/apps/build.md), [Filesystem MCP Server](mcp/servers/filesystem.md) |
 | [2026-12-25 23:26 UTC](changelog/2026-12/25.md#2026-12-25-2326-utc) | 3 | 50 |  | [Add a key to Claude Code managed settings](claude-apps/third-party/claude-desktop/code-managed-settings.md) and 1 more in `claude-apps/third-party/claude-desktop`, [AI Contribution Policy](mcp/community/ai-policy.md), [Build an MCP client](mcp/docs/2026-07-28/develop/build-client.md) |

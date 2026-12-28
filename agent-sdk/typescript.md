@@ -2,7 +2,7 @@
 title: "Agent SDK reference - TypeScript"
 source_url: https://code.claude.com/docs/en/agent-sdk/typescript
 description: "Complete API reference for the TypeScript Agent SDK, including all functions, types, and interfaces."
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Agent SDK reference - TypeScript
@@ -497,7 +497,7 @@ function resolveSettings(
 | Parameter | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `options.cwd` | `string` | `process.cwd()` | Directory to resolve project and local settings relative to |
-| `options.settingSources` | [`SettingSource`](#settingsource)`[]` | All sources | Which filesystem sources to load. Pass `[]` to skip user, project, and local settings. [Endpoint-managed policy](../claude-code/managed-settings.md#choose-a-delivery-mechanism) loads in all cases. `resolveSettings()` includes server-managed settings only when you pass `options.serverManagedSettings` |
+| `options.settingSources` | [`SettingSource`](#settingsource)`[]` | All sources | Which filesystem sources to load. Pass `[]` to skip user, project, and local settings. [Endpoint-managed policy](../claude-code/managed-settings.md#choose-a-delivery-mechanism) loads independently of this option |
 | `options.managedSettings` | `Settings` | `undefined` | Policy-tier settings supplied by the embedding host. Follows the same rules as [`managedSettings` in `Options`](#options), except that `resolveSettings()` doesn't execute a configured [`policyHelper`](../claude-code/settings-reference.md#policyhelper), so the snapshot can include settings that a live session drops |
 | `options.serverManagedSettings` | `Settings` | `undefined` | Server-managed settings payload from `/api/claude_code/settings`. Non-restrictive keys pass through unfiltered |
 | `options.readRegistryPolicy` | `() => { hklm: string \| null; hkcu: string \| null } \| undefined` | `undefined` | On native Windows, a synchronous function that returns the string in the [policy registry value](../claude-code/managed-settings.md#choose-a-delivery-mechanism) named `Settings` from each hive, so the SDK doesn't start `reg.exe`. Return `null` for a hive with no value. If the function returns `undefined` or throws, the SDK starts `reg.exe`. Requires Agent SDK v0.3.345 or later |
@@ -599,7 +599,7 @@ Configuration object for the `query()` function.
 | `permissionMode` | [`PermissionMode`](#permissionmode) | `undefined` | Permission mode for the session. If you omit it and nothing else sets a permission mode, such as a [`permissions.defaultMode`](../claude-code/settings-reference.md#permissionsdefaultmode) setting, the session starts in `default`. See [Permission modes](permissions.md#permission-modes) |
 | `permissionPromptToolName` | `string` | `undefined` | MCP tool name for permission prompts |
 | `permissionPrompts` | `'host' \| 'none'` | `'host'` | Who answers permission prompts: `'host'` routes them to your [`canUseTool`](#canusetool) callback or the `permissionPromptToolName` tool, and `'none'` [denies the calls that would have prompted](permissions.md#how-permissions-are-evaluated). Requires Claude Code v2.1.259 or later |
-| `persistSession` | `boolean` | `true` | When `false`, disables session persistence to disk. Sessions cannot be resumed later |
+| `persistSession` | `boolean` | `true` | When `false`, Claude Code skips writing a transcript to disk, so you can't resume the session later. Some session files are [still saved to disk](../claude-code/claude-directory.md#plaintext-storage) |
 | `planModeInstructions` | `string` | `undefined` | Custom workflow instructions for plan mode. When `permissionMode` is `'plan'`, this string replaces the default plan-mode workflow body. The CLI adds its plan-mode preamble and a footer that tells Claude how to hand over the plan |
 | `plugins` | [`SdkPluginConfig`](#sdkpluginconfig)`[]` | `[]` | Load custom plugins from local paths. See [Plugins](plugins.md) for details |
 | `projectConfigRoot` | `string` | `undefined` | Absolute path of the trusted checkout that `cwd` is a worktree of. Claude Code reads project settings, `.mcp.json`, and the project's `.claude/` commands, agents, skills, workflows, routines, and output styles from this directory instead of `cwd`, and sets `CLAUDE_PROJECT_DIR` to it. Hooks, helper scripts such as `apiKeyHelper`, and stdio MCP servers start with this directory as their working directory. `CLAUDE.md` files and `.claude/rules/` still load from `cwd`. Requires Claude Code v2.1.275 or later |
@@ -796,7 +796,8 @@ To change the permission mode mid-session, call the `setPermissionMode()` method
 
 Only some keys take effect mid-session:
 
-* **Applied on the next turn**: `ultracode`, `permissions` rules, `permissions.additionalDirectories`, `hooks`, `skillOverrides`, `fastMode`, `agent`. Switching `agent` also applies that agent's model override and hooks on the next turn. Its system prompt applies on the next turn. In a session that [reuses a recorded system prompt](modifying-system-prompts.md#change-the-prompt-of-an-existing-session), it applies once the session is compacted.
+* **Applied on the next turn**: `ultracode`, `permissions` rules, `permissions.additionalDirectories`, `hooks`, `skillOverrides`, `agent`. Switching `agent` also applies that agent's model override and hooks on the next turn. Its system prompt applies on the next turn. In a session that [reuses a recorded system prompt](modifying-system-prompts.md#change-the-prompt-of-an-existing-session), it applies once the session is compacted.
+* **Applied by the next turn, and can apply sooner when you turn it off**: `fastMode`
 * **Applied during the current turn**: `model`. If you switch `model` while Claude is working on a turn, the response Claude is already generating finishes on the old model, and the rest of the turn, starting with the next call Claude Code makes to the model, uses the new one. Subagents keep their own model. Before v2.1.212, a mid-turn switch waited for the next turn.
 * **Applied by the next turn**: `effortLevel`. The level applies from Claude Code's next call to the model. If [changing effort keeps the prompt cache](../claude-code/prompt-caching.md#changing-effort-level), as on Claude Opus 5.5 with an API key or a Claude subscription, expect it on the next turn instead.
 * **No effect mid-session**: the system prompt options. These are resolved once at startup, so the running session keeps the original value even though the call succeeds. To change them, start a new session.
@@ -1402,11 +1403,13 @@ Permission rules you pass in `allowedTools` or `settings` [add to](../claude-cod
 
 ### `PermissionMode`
 
+Permission modes for controlling tool execution. For the controls that still apply in `bypassPermissions` mode, see [Bypass permissions mode](permissions.md#bypass-permissions-mode-bypasspermissions).
+
 ```typescript
 type PermissionMode =
   | "default" // Standard permission behavior
   | "acceptEdits" // Auto-accept file edits
-  | "bypassPermissions" // Bypass permission checks; explicit ask rules still prompt
+  | "bypassPermissions" // Bypass most permission checks
   | "plan" // Planning mode - Claude explores and plans
   | "dontAsk" // Deny calls that would otherwise prompt
   | "auto"; // A model classifier reviews actions such as shell commands and network requests
@@ -6336,7 +6339,14 @@ type SandboxSettings = {
 | `ripgrep` | `{ command: string; args?: string[] }` | `undefined` | Custom ripgrep binary configuration for sandbox environments |
 
 > [!NOTE]
-> The sandbox depends on platform support and, on Linux, tools like `bubblewrap` and `socat`. When `enabled` is `true` and the sandbox can't start, `query()` reports a `result` message with `subtype: "error_during_execution"` and the reason in `errors`. For a single message `query()` call, the SDK throws after yielding that error result, so wrap the loop in a try block to continue past it. See [Handle the result](agent-loop.md#handle-the-result) for the error contract.
+> The sandbox depends on platform support. On Linux, it also needs tools like `bubblewrap` and `socat`.
+>
+> When an enabled sandbox fails its [startup check](../claude-code/settings-reference.md#sandboxfailifunavailable), `query()` reports a `result` message with these fields:
+>
+> * **`subtype`**: `"error_during_execution"`
+> * **`errors`**: the reason
+>
+> A single message `query()` call [throws after yielding the error result](agent-loop.md#handle-the-result), so wrap the loop in a try block to continue past the failure.
 >
 > To run unsandboxed instead, set `failIfUnavailable: false`.
 

@@ -2,7 +2,7 @@
 title: "Explore the .claude directory"
 source_url: https://code.claude.com/docs/en/claude-directory
 description: "Where Claude Code reads CLAUDE.md, settings.json, hooks, skills, commands, subagents, workflows, rules, and auto memory. Explore the .claude directory in your project and ~/.claude in your home directory."
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Explore the .claude directory
@@ -404,7 +404,10 @@ Transcripts and history are not encrypted at rest. OS file permissions are the o
 
 * Lower `cleanupPeriodDays` to shorten how long Claude Code keeps transcripts
 * Set [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays) to give Claude Desktop and Cowork transcripts an age limit too
-* Set the [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](env-vars.md) environment variable to skip writing transcripts and prompt history in any mode. In non-interactive mode, you can instead pass `--no-session-persistence` alongside `-p`, or set `persistSession: false` in the TypeScript Agent SDK; the Python SDK has no equivalent option.
+* Skip writing transcripts with one of these options. With any of them, some session files are still saved to disk, such as [debug logs](#cleaned-up-automatically) while debug logging is on.
+  * **Interactive, `-p`, or Agent SDK session**: set the [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](env-vars.md) environment variable, which also skips prompt history
+  * **`-p` session**: pass the `--no-session-persistence` flag
+  * **TypeScript Agent SDK**: set the `persistSession` option to `false`
 * Use [permission rules](permissions.md) to deny reads of credential files
 
 ### Clear local data

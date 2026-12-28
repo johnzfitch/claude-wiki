@@ -2,7 +2,7 @@
 title: "Understanding Authorization in MCP"
 source_url: https://modelcontextprotocol.io/docs/draft/tutorials/security/authorization
 description: "Learn how to implement secure authorization for MCP servers using OAuth 2.1 to protect sensitive resources and operations"
-updated: 2026-12-03
+updated: 2026-12-28
 ---
 
 # Understanding Authorization in MCP
@@ -215,6 +215,7 @@ With a [Client ID Metadata Document](https://datatracker.ietf.org/doc/html/draft
   "client_id": "https://app.example.com/oauth/client-metadata.json",
   "client_name": "Example MCP Client",
   "redirect_uris": ["http://127.0.0.1:8090/callback"],
+  "application_type": "native",
   "grant_types": ["authorization_code", "refresh_token"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "none"

@@ -2,7 +2,7 @@
 title: "Hooks reference"
 source_url: https://code.claude.com/docs/en/hooks
 description: "Reference for Claude Code hook events, configuration schema, JSON input/output formats, exit codes, async hooks, HTTP hooks, prompt hooks, and MCP tool hooks."
-updated: 2026-12-23
+updated: 2026-12-28
 ---
 
 # Hooks reference
@@ -3386,6 +3386,8 @@ In addition to the [common input fields](#common-input-fields), ConfigChange hoo
   "file_path": "/Users/.../my-project/.claude/settings.json"
 }
 ```
+
+When several skill, command, or agent files change together, such as when you switch Git branches, your hook can run once for all of them. The `file_path` field then names one of the files or the folder that contains them.
 
 #### ConfigChange decision control
 

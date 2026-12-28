@@ -2,7 +2,7 @@
 title: "Interactive mode"
 source_url: https://code.claude.com/docs/en/interactive-mode
 description: "Reference for keyboard shortcuts, input modes, and interactive features in Claude Code sessions."
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Interactive mode
@@ -393,7 +393,7 @@ Claude Code runs some commands as soon as you send them instead of queueing them
 
 * [`/model`](model-config.md#setting-your-model): once you confirm the [cache warning](prompt-caching.md#switching-models), if Claude Code shows one, Claude Code uses the new model from the next request it makes in that turn
 * `/effort`: the next message you send runs at the new level. To [start it in the turn Claude is already working on](model-config.md#when-a-new-effort-level-starts), queue a message while Claude is running tool calls
-* [`/fast`](fast-mode.md#toggle-fast-mode): Claude Code keeps the fast mode setting that was active when the turn started, so your speed change applies from your next turn. If turning fast mode on also [switches your model](prompt-caching.md#turning-on-fast-mode), Claude Code uses the new model from its next request in that turn
+* `/fast`: the speed changes by your next turn, and [can change sooner when you turn fast mode off](fast-mode.md#toggle-fast-mode-while-claude-is-working). If turning fast mode on also [switches your model](prompt-caching.md#turning-on-fast-mode), Claude Code uses the new model from its next request in the running turn
 
 ### Background a session with messages queued
 

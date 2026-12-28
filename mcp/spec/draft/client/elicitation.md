@@ -2,7 +2,7 @@
 title: "Elicitation"
 source_url: https://modelcontextprotocol.io/specification/draft/client/elicitation
 description: "The Model Context Protocol (MCP) provides a standardized way for servers to request additional information from users through the client during interactions."
-updated: 2026-12-25
+updated: 2026-12-28
 ---
 
 # Elicitation
@@ -422,7 +422,7 @@ sequenceDiagram
 
     Client->>UserAgent: Open URL
     Client->>Server: tools/call(id: 2, Accept Response, requestState)
-    Note over Server: Server uses requestState to discover url info. <br/> It may need to block until the request is fulfilled.
+    Note over Server: Server uses requestState to discover url info. <br/> It may block until the request is fulfilled<br/>or respond with another InputRequiredResult.
 
     Note over User,UserAgent: User interaction
     UserAgent-->>Server: Interaction complete

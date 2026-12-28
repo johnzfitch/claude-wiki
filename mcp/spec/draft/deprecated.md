@@ -2,7 +2,7 @@
 title: "Deprecated Features"
 source_url: https://modelcontextprotocol.io/specification/draft/deprecated
 description: "This page is the registry of specification features that are currently in the Deprecated state under the feature lifecycle and deprecation policy (SEP-2596)."
-updated: 2026-11-09
+updated: 2026-12-28
 ---
 
 # Deprecated Features
@@ -31,11 +31,11 @@ deprecation notices and changelog entries, which are the normative records.
 | [Logging](server/utilities/logging.md) | [SEP-2577](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2577) | `2026-07-28` | Log to `stderr` for stdio transports; use [OpenTelemetry](https://opentelemetry.io/) for observability | First revision released on or after 2027-07-28 |
 | [Dynamic Client Registration](basic/authorization/client-registration.md#dynamic-client-registration) | [PR #2858](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2858) | `2026-07-28` | [Client ID Metadata Documents](basic/authorization/client-registration.md#client-id-metadata-documents) | First revision released on or after 2027-07-28 |
 | `includeContext: "thisServer"` / `"allServers"` ([Sampling](client/sampling.md#capabilities)) | [SEP-2596](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2596) | `2025-11-25` | Omit the field or use `"none"` | Follows Sampling ([SEP-2577](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2577)) |
-| [HTTP+SSE transport](../2024-11-05/basic/transports.md#http-with-sse) | [SEP-2596](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2596) | `2025-03-26` | [Streamable HTTP](basic/transports/streamable-http.md) | Three months after SEP-2596 reaches Final |
+| [HTTP+SSE transport](../2024-11-05/basic/transports.md#http-with-sse) | [SEP-2596](https://github.com/modelcontextprotocol/modelcontextprotocol/pull/2596) | `2025-03-26` | [Streamable HTTP](basic/transports/streamable-http.md) | First revision released on or after 2026-09-03 |
 
 The HTTP+SSE transport and the `includeContext` values were already described
 as deprecated before the lifecycle policy existed; SEP-2596 reclassifies them
-as Deprecated under its [transition provisions](../../community/feature-lifecycle.md).
+as Deprecated under its [transition provisions](../../seps/2596-spec-feature-lifecycle-deprecation.md#transition).
 
 ## Removed
 

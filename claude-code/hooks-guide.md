@@ -2,7 +2,7 @@
 title: "Automate actions with hooks"
 source_url: https://code.claude.com/docs/en/hooks-guide
 description: "Run shell commands automatically when Claude Code edits files, finishes tasks, or needs input. Format code, send notifications, validate commands, and enforce project rules."
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Automate actions with hooks
@@ -364,7 +364,7 @@ This example appends each `ConfigChange` event to an audit log. Add this to `~/.
 
 The matcher filters by configuration type: `user_settings`, `project_settings`, `local_settings`, `policy_settings`, or `skills`. For the input schema and the changes that skip the hook, see the [ConfigChange reference](hooks.md#configchange).
 
-To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`: the hook appends one JSON line per change with the timestamp, source, and file path.
+To confirm the hook records changes, edit a settings file in another editor while a session is running, then open `~/claude-config-audit.log`. The hook appends a JSON line with the timestamp, source, and file path.
 
 ### Reload environment when directory or files change
 

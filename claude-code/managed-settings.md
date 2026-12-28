@@ -2,7 +2,7 @@
 title: "Deploy managed settings"
 source_url: https://code.claude.com/docs/en/managed-settings
 description: "Deploy managed settings to every developer's machine: delivery mechanisms per OS, how Claude Code combines managed sources, and how to verify enforcement."
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
 # Deploy managed settings
@@ -50,7 +50,15 @@ Save the file as `managed-settings.json` in the system directory for the operati
 
 **3. Confirm the policy applied**
 
-On one machine, run `/status` inside Claude Code. The `Setting sources` line shows `Enterprise managed settings (file)`. Roll out to the rest of the fleet after that. [Check that a policy is in force](#check-that-a-policy-is-in-force) covers what to look at when the line doesn't show `Enterprise managed settings (file)`.
+On one machine, run `/status` inside Claude Code in a terminal.
+
+When the file applies, the output lists it as a setting source:
+
+```text
+Setting sources: Enterprise managed settings (file)
+```
+
+If the file is listed, roll out to the rest of the fleet. Otherwise, see [Check that a policy is in force](#check-that-a-policy-is-in-force).
 
 ## Choose a delivery mechanism
 
@@ -329,7 +337,9 @@ A developer reports that a policy isn't applying, or you want to confirm a rollo
 
 ### Read the source in /status
 
-On the developer's machine, run `/status` inside Claude Code and read the `Setting sources` line. When a managed source is in effect, the line lists `Enterprise managed settings` with the source Claude Code selected in parentheses:
+To see which managed source Claude Code selected, run `/status` inside the [Claude Code CLI](quickstart.md) in a terminal on the developer's machine and read the `Setting sources` line. In the [Claude Desktop](desktop.md) Code tab, the command opens a card that doesn't show this line.
+
+When a managed source is in effect, the line lists `Enterprise managed settings` with the source that Claude Code selected in parentheses:
 
 * `(remote)`: server-managed settings from claude.ai or a gateway
 * `(plist)` or `(HKLM)`: an MDM or OS policy
@@ -344,7 +354,10 @@ These `/status` lines name a managed source that reached the machine and that Cl
 * `Skipped sources`: Claude Code selected another source. [How Claude Code combines managed sources](#how-claude-code-combines-managed-sources) gives the order. Requires Claude Code v2.1.242 or later.
 * `Partly applied sources`: the developer is signed in to an Enterprise Admin Console organization, and some of the source's settings [apply alongside the organization's](../claude-apps/third-party/claude-desktop/admin-console-claude-code.md#which-settings-take-priority). Requires Claude Code v2.1.336 or later
 
-On v2.1.242 or later, if no `/status` line names your managed settings file or MDM policy, check that it sits at [the location for the OS](#where-each-mechanism-stores-the-policy). Also check that it contains a [policy key](#how-claude-code-combines-managed-sources) rather than only the control keys. If no line names your server-managed settings, run `claude doctor`, which reports the [fetch outcome](server-managed-settings.md#verify-settings-delivery).
+On v2.1.242 or later, if no `/status` line names a source you deployed, check that source:
+
+* **Managed settings file or MDM policy**: confirm that it sits at [the location for the OS](#where-each-mechanism-stores-the-policy) and contains a [policy key](#how-claude-code-combines-managed-sources)
+* **Server-managed settings**: on v2.1.248 or later, run `claude doctor` in a shell on the developer's machine to see the [fetch outcome](server-managed-settings.md#verify-settings-delivery)
 
 ### Find entries Claude Code dropped
 

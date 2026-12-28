@@ -2,7 +2,7 @@
 title: "Tools"
 source_url: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
 description: "The Model Context Protocol (MCP) allows servers to expose tools that can be invoked by language models."
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Tools
@@ -169,6 +169,8 @@ To invoke a tool, clients send a `tools/call` request:
   }
 }
 ```
+
+If the response to a `tools/call` request is lost, the tool may already have run, and calling it again can repeat its effects. For tools from trusted servers, the `readOnlyHint` and `idempotentHint` [annotations](../schema.md#toolannotations) can help clients decide whether a retry is safe.
 
 ### Input Required Tool Results
 

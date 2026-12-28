@@ -2,7 +2,7 @@
 title: "Commands"
 source_url: https://code.claude.com/docs/en/commands
 description: "Reference for commands available in Claude Code, including built-in commands and bundled skills."
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Commands
@@ -103,7 +103,7 @@ In the table below, `<arg>` indicates a required argument and `[arg]` indicates 
 | `/eval-builder [question]` | **[Skill](skills.md#bundled-skills).** [Test `/code-review`](eval-builder.md) on your repository's past bugs and tune `REVIEW.md` from the results, or [test a Claude Approvals custom classifier](eval-builder.md#use-eval-builder-to-test-an-approvals-classifier). Requires a Claude subscription sign-in, Claude Code v2.1.346 or later, and [feature-flag fetching](env-vars.md#features-that-need-feature-flag-fetching) |
 | `/exit` | Exit the CLI. In an attached [background session](agent-view.md#attach-to-a-session), this detaches and the session keeps running. Alias: `/quit` |
 | `/export [filename]` | Export the current conversation as plain text. With a filename, writes directly to that file, and on v2.1.327 or later refuses one that already exists. Without, opens a dialog to copy to clipboard or save to a file |
-| `/fast [on\|off]` | Toggle [fast mode](fast-mode.md) on or off. Run it while Claude is responding and Claude Code toggles fast mode without waiting for the turn to end, though the running turn finishes at its original speed. Before v2.1.242, Claude Code decided from a feature flag it fetched from Anthropic whether to run the command mid-turn or queue it until the turn finished, and always queued it in a session that doesn't [fetch feature flags](env-vars.md#features-that-need-feature-flag-fetching). Availability in non-interactive mode with `-p` is limited; see [Toggle fast mode](fast-mode.md#toggle-fast-mode) |
+| `/fast [on\|off]` | Toggle [fast mode](fast-mode.md) on or off, including [while Claude is working](fast-mode.md#toggle-fast-mode-while-claude-is-working). Availability in non-interactive mode with `-p` is limited; see [Toggle fast mode](fast-mode.md#toggle-fast-mode) |
 | `/feedback [report]` | Send product feedback about Claude Code. Opens the same dialog as [`/bug`](#all-commands), with the same consent step, sending rules, and mid-turn behavior. For feedback drafts that Claude saved earlier, see [SendFeedback tool behavior](tools-reference.md#sendfeedback-tool-behavior) |
 | `/fewer-permission-prompts` | **[Skill](skills.md#bundled-skills).** Scan your transcripts for common read-only Bash and MCP tool calls, then add a prioritized allowlist to project `.claude/settings.json` to reduce permission prompts |
 | `/focus` | Toggle the focus view, which shows only your last prompt, a one-line tool-call summary with edit diffstats, and the final response. In the terminal, `/focus` requires [fullscreen rendering](fullscreen.md) and stays in effect across sessions; set [`viewMode`](settings-reference.md#viewmode) in settings to override it. From a Remote Control client, `/focus` [lasts for the current session only](remote-control.md#limitations) and requires Claude Code v2.1.281 or later |

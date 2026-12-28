@@ -2,7 +2,7 @@
 title: "Checkpointing"
 source_url: https://code.claude.com/docs/en/checkpointing
 description: "Track, rewind, and summarize Claude's edits and conversation to manage session state."
-updated: 2026-12-16
+updated: 2026-12-28
 ---
 
 # Checkpointing
@@ -44,9 +44,15 @@ After restoring the conversation or choosing Summarize from here, the original p
 
 Choosing Summarize up to here leaves you at the end of the conversation with the input empty. With either summarize option, a **Summarized conversation** marker appears in the conversation where the compressed messages were.
 
+#### Delete rewound messages
+
+The messages you rewound past stay in the session's [transcript](sessions.md#where-transcripts-are-stored) until the [retention sweep](claude-directory.md#cleaned-up-automatically) deletes it, and your prompts stay in your [prompt history](claude-directory.md#kept-until-you-delete-them).
+
+To delete a project's transcripts, prompt history, and related state, run [`claude purge`](claude-directory.md#clear-local-data) in your shell. Images and [large text](terminal-config.md#paste-large-content) you pasted remain after you purge, until the retention sweep deletes them by age. To delete them sooner, delete `~/.claude/paste-cache/` and each session's `images/` folder under [Claude Code's temp directory](claude-directory.md#session-scratchpad-directory).
+
 #### Rewound messages can return if you exit before your next prompt
 
-To remove the returned messages again, run `/rewind` in the session and select the same prompt, then **Restore conversation**. Before you exit, send Claude a prompt, because Claude Code saves the rewound conversation together with that prompt. Files you restored stay as the rewind left them.
+To remove rewound messages that came back, run `/rewind` in the session, select the prompt you rewound to, then select the **Restore conversation** option. Before you exit, send Claude a prompt. Files you restored stay as the rewind left them.
 
 #### Rewind past a cleared conversation
 

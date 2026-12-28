@@ -2,7 +2,7 @@
 title: "Client Registration"
 source_url: https://modelcontextprotocol.io/specification/draft/basic/authorization/client-registration
 description: "MCP clients and authorization servers SHOULD support OAuth Client ID Metadata Documents as specified in OAuth Client ID Metadata Document for client registration."
-updated: 2026-11-24
+updated: 2026-12-28
 ---
 
 # Client Registration
@@ -65,6 +65,7 @@ Key requirements include:
     "http://127.0.0.1:3000/callback",
     "http://[::1]:3000/callback"
   ],
+  "application_type": "native",
   "grant_types": ["authorization_code"],
   "response_types": ["code"],
   "token_endpoint_auth_method": "none"

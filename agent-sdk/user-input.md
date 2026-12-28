@@ -2,7 +2,7 @@
 title: "Handle approvals and user input"
 source_url: https://code.claude.com/docs/en/agent-sdk/user-input
 description: "Surface Claude's approval requests and clarifying questions to users, then return their decisions to the SDK."
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 # Handle approvals and user input
@@ -79,7 +79,7 @@ The `input` object contains tool-specific parameters. Common examples:
 | `Edit` | `file_path`, `old_string`, `new_string` |
 | `Read` | `file_path`, `offset`, `limit` |
 
-See the SDK reference for complete input schemas: [Python](python.md#tool-inputoutput-types) | [TypeScript](typescript.md#tool-input-types).
+See the SDK reference for input schemas: [Python](python.md#tool-inputoutput-types) | [TypeScript](typescript.md#tool-input-types).
 
 You can display this information to the user so they can decide whether to allow or reject the action, then return the appropriate response.
 
