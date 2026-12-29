@@ -12,7 +12,7 @@
 - [JFrog](jfrog.md): Official JFrog plugin. Connect Claude Code to JFrog to manage, secure, and govern your software supply chain. Give agents the context to build secure, compliant software.
 - [Jitter](jitter.md): Turn your ideas and context into on-brand motion videos, fully editable in Jitter.
 - [Jobber](jobber.md): Get answers and take action with context from your Jobber account
-- [Jotform App Builder](jotform-apps.md): Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and sha…
+- [App Builder by Jotform](jotform-apps.md): Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and sha…
 - [Jotform Sign](jotform-sign.md): Create, share, and edit e-signature documents right inside Claude
 - [Jotform](jotform.md): Create forms, surveys, quizzes & analyze submissions
 - [Juicebox](juicebox.md): Launch sourcing agents and get candidate and usage insights from Juicebox in Claude.

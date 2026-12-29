@@ -2,7 +2,7 @@
 title: "Claude Ship"
 source_url: https://code.claude.com/docs/en/claude-ship
 description: "Meet the Claude Ship agents for GitHub pull requests: Code Review, PR Steward, and Claude Approvals"
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 # Claude Ship
@@ -44,7 +44,7 @@ Steward is designed not to approve or merge pull requests. Use branch protection
 [Claude Approvals](approvals.md) is a check that reports who still has to approve. You write its policy file, which can set how many people have to approve changes to a path, and where Claude can post an approving review. The check blocks a merge only where you [make it a required check in GitHub](approvals-setup.md#enforce-your-policy-and-require-claude-approvals), and normally not in observe mode.
 
 > [!WARNING]
-> If you use GitHub auto-merge or a merge queue with a policy that doesn't require a person's approval, a change can merge without anyone acting. See [Merges without human review](approvals-github-rules.md#merges-without-human-review).
+> If you use GitHub auto-merge or a merge queue with a policy that doesn't require a person's approval, a change can merge without anyone acting. See [Auto-merge and merge queues](approvals-github-rules.md#auto-merge-and-merge-queues).
 
 ## Set up Claude Ship
 

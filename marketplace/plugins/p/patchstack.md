@@ -16,7 +16,7 @@ Connect a JS/Node project to Patchstack: check its packages for known vulnerabil
 - **Categories:** Engineering, Code, Dependencies and packages
 - **Source:** [GitHub](https://github.com/patchstack/connect/tree/HEAD/claude-plugin)
 - **Listed:** December 2026
-- **More info:** [Developer website](https://github.com/patchstack/connect), [Documentation](https://github.com/patchstack/connect), [Support](https://github.com/patchstack/connect/issues), [Privacy policy](https://patchstack.com/privacy-policy/), [Terms of service](https://patchstack.com/terms-and-conditions/)
+- **More info:** [Developer website](https://patchstack.com/), [Documentation](https://github.com/patchstack/connect), [Support](https://github.com/patchstack/connect/issues), [Privacy policy](https://patchstack.com/privacy-policy/), [Terms of service](https://patchstack.com/terms-and-conditions/)
 
 ## What’s included
 

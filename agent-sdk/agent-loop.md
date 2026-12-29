@@ -2,7 +2,7 @@
 title: "How the agent loop works"
 source_url: https://code.claude.com/docs/en/agent-sdk/agent-loop
 description: "Understand the message lifecycle, tool execution, context window, and architecture that power your SDK agents."
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 # How the agent loop works
@@ -182,7 +182,7 @@ Claude determines which tools to call based on the task, but you control whether
 * **`disallowed_tools` / `disallowedTools`** blocks listed tools, regardless of other settings. See [Permissions](permissions.md) for the order that rules are checked before a tool runs.
 * **`permission_mode` / `permissionMode`** controls how much human oversight you want. The SDK evaluates the active mode together with your allow and deny rules in a fixed order, described in [How permissions are evaluated](permissions.md#how-permissions-are-evaluated). See [Permission mode](#permission-mode) for available modes.
 
-You can also scope individual tools with rules like `"Bash(npm test)"` to auto-approve specific commands. See [Permissions](permissions.md) for the full rule syntax.
+You can also scope individual tools with rules like `"Bash(npm test)"` to auto-approve specific commands. For other rule patterns, see [Permission rule syntax](../claude-code/permissions.md#permission-rule-syntax).
 
 When a tool is denied, Claude receives a rejection message as the tool result and typically attempts a different approach or reports that it couldn't proceed.
 

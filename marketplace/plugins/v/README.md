@@ -4,6 +4,7 @@
 - [Vaadin Skills](vaadin-skills.md): Skills and tools for building high-quality Vaadin 25 applications with Java/Flow — theming, visual design, form layout, browserless UI testing, and reviewing code for workarounds where Vaadin already…
 - [Vaadin](vaadin.md): Build Vaadin applications with current Vaadin documentation and Java API lookups, Vaadin Directory add-on search, and skills for project setup, Aura theming, visual design, form layouts, browserless…
 - [Vaisala Xweather](vaisala-xweather.md): Access real-time, forecast, and historical weather.
+- [Vakilat Research Skill](vakilat-research-skill.md): Search, read and check the judgments of the Supreme Court of India from 1950 and of the High Courts Vakilat holds, with each court's own paragraph numbers, word-for-word quote checks, a check of…
 - [Validity Engage](validity-engage.md): Connects to Validity Engage to retrieve Inbox placement, Deliverability and Competitor Intelligence & Inspiration data
 - [Vals](vals.md): Build and deploy on Val Town. Bundles the Val Town MCP server and platform skills (HTTP vals, cron/intervals, SQLite,...
 - [Val Town](valtown.md): Build and deploy on Val Town. Bundles the Val Town MCP server and platform skills (HTTP vals, cron/intervals, SQLite, email, OAuth, React UI, third-party integrations, templates).
@@ -43,7 +44,7 @@
 - [Video to Text](video-to-text.md): Transcribe a video to text and get a clean, readable transcript with times and speakers, in the chat or as a file. Subtitles too, if you ask for them. Attach the video or link to the file.
 - [VideoDB](videodb-connector.md): Watch, search and edit videos with Claude. Find moments by what’s said or shown, then turn them into shareable clips.
 - [VideoDB](videodb.md): Video editing, transcripts, summaries, clips, highlights, Shorts and Reels, subtitles and video search. Answers, summaries and translations come from VideoDB's hosted AI models. The VideoDB server…
-- [VideoRecompress Studio](videorecompress-studio.md): VideoRecompress Studio on your Windows PC from your AI agent: shrinking video files with H.265/AV1 and GPU encoding, one file or a whole folder. Runs locally on your files.
+- [VideoRecompress Studio](videorecompress-studio.md): Shrink video files on your Windows PC with H.265/AV1 and GPU encoding, a whole folder at a time. Runs on your own PC.
 - [vidIQ](vidiq-connector.md): Research and create for YouTube, Instagram & TikTok
 - [vidIQ](vidiq.md): Use live vidIQ creator intelligence to research YouTube and short-form video, analyze performance, and make stronger content decisions.
 - [Visier](visier.md): Find people, productivity and business impact insights

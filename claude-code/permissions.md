@@ -403,7 +403,7 @@ A `Read` deny rule also blocks the [Edit and Write tools](errors.md#file-is-cove
 > * A command that reads files without naming them, such as `grep -r pattern .` run from the directory that holds the file
 > * A subprocess that reads or writes files indirectly, like a Python or Node script that opens files itself
 >
-> To add operating system limits on sandboxed shell commands, [enable the sandbox](sandboxing.md) and [turn off the unsandboxed retry](sandbox-setup.md#turn-off-unsandboxed-retries).
+> To add operating system limits on sandboxed shell commands, [enable the sandbox](sandbox-setup.md#turn-on-bash-sandboxing) and [turn off the unsandboxed retry](sandbox-setup.md#turn-off-unsandboxed-retries).
 
 #### Limit file access through MCP servers
 

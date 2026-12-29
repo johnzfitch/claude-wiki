@@ -2,7 +2,7 @@
 title: "Jobs"
 source_url: https://www.anthropic.com/careers/jobs
 description: "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Jobs
@@ -322,6 +322,7 @@ updated: 2026-12-28
 - [SOX, Order-to-Cash](https://job-boards.greenhouse.io/anthropic/jobs/5512234008): San Francisco, CA
 - [Staff Software Engineer, Finance Engineering](https://job-boards.greenhouse.io/anthropic/jobs/5457716008): New York City, NY; San Francisco, CA; Seattle, WA
 - [Strategic Deals Lead, Compute & Infrastructure](https://job-boards.greenhouse.io/anthropic/jobs/5418014008): San Francisco, CA
+- [Strategic Sourcing Business Partner, Life Sciences](https://job-boards.greenhouse.io/anthropic/jobs/5520359008): San Francisco, CA; Seattle, WA
 - [Treasury, Commodities Risk Management](https://job-boards.greenhouse.io/anthropic/jobs/5506332008): New York City, NY; San Francisco, CA; Seattle, WA
 - [Treasury, FX Risk Management](https://job-boards.greenhouse.io/anthropic/jobs/5497077008): New York City, NY; San Francisco, CA; Seattle, WA
 
@@ -344,7 +345,6 @@ updated: 2026-12-28
 - [Commercial Counsel, Procurement](https://job-boards.greenhouse.io/anthropic/jobs/5499848008): San Francisco, CA | New York City, NY
 - [Commercial Counsel, Product Partnerships](https://job-boards.greenhouse.io/anthropic/jobs/5494132008): San Francisco, CA | New York City, NY
 - [Commercial Counsel, SPARC](https://job-boards.greenhouse.io/anthropic/jobs/5275765008): San Francisco, CA | New York City, NY
-- [Commercial Legal Specialist, Technical AI Implementation](https://job-boards.greenhouse.io/anthropic/jobs/5432000008): San Francisco, CA | New York City, NY
 - [Compute & Infrastructure Counsel, Hardware](https://job-boards.greenhouse.io/anthropic/jobs/5519901008): San Francisco, CA | New York City, NY; Seattle, WA
 - [Compute & Infrastructure Counsel, Networks & Datacenter Operations](https://job-boards.greenhouse.io/anthropic/jobs/5501579008): New York City, NY; San Francisco, CA; Seattle, WA; Washington, DC
 - [Compute & Infrastructure Counsel, Regulatory Compliance](https://job-boards.greenhouse.io/anthropic/jobs/5504676008): New York City, NY; San Francisco, CA; Seattle, WA; Washington, DC

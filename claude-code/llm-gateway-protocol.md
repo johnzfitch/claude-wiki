@@ -2,7 +2,7 @@
 title: "Claude Code gateway compatibility guide"
 source_url: https://code.claude.com/docs/en/llm-gateway-protocol
 description: "Keep an LLM gateway compatible with Claude Code: the endpoints it calls, the headers and body fields to forward, and what breaks when they're stripped."
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Claude Code gateway compatibility guide
@@ -46,7 +46,7 @@ Google Cloud's Agent Platform is Google Cloud's Claude endpoint, formerly Vertex
 
 ### Foundry and Claude Platform on AWS
 
-Microsoft Foundry and the [Claude Platform on AWS](claude-platform-on-aws.md) implement the Anthropic Messages format. Claude Code routes to them through their own variables, `ANTHROPIC_FOUNDRY_BASE_URL` and `ANTHROPIC_AWS_BASE_URL`, but a gateway fronting either implements the Anthropic Messages row in [API formats](#api-formats). A gateway fronting the Claude Platform on AWS must also forward the `anthropic-workspace-id` header, which [that platform requires on every request](claude-platform-on-aws.md).
+Microsoft Foundry and the [Claude Platform on AWS](claude-platform-on-aws.md) implement the Anthropic Messages format. Claude Code routes to them through their own variables, `ANTHROPIC_FOUNDRY_BASE_URL` and `ANTHROPIC_AWS_BASE_URL`, but a gateway fronting either implements the Anthropic Messages row in [API formats](#api-formats). A gateway fronting the Claude Platform on AWS must also forward the `anthropic-workspace-id` header, which [that platform requires on every request](claude-platform-on-aws.md#2-configure-claude-code).
 
 ### Optional endpoints and startup traffic
 
@@ -405,7 +405,7 @@ Discovery applies only to the Anthropic Messages format. It doesn't run when:
 * Any `CLAUDE_CODE_USE_*` provider variable is set, even if `ANTHROPIC_BASE_URL` is also set
 * `ANTHROPIC_BASE_URL` is unset or points at `api.anthropic.com`
 
-Discovery still runs when [nonessential traffic is turned off](llm-gateway-connect.md#turn-off-traffic-outside-the-gateway-path), because the request goes only to your gateway. Before v2.1.257, discovery didn't run while nonessential traffic was turned off.
+Discovery still runs when [nonessential traffic is turned off](llm-gateway-connect.md#turn-off-traffic-outside-the-gateway-path), because the request goes only to your gateway.
 
 ### Request and response
 

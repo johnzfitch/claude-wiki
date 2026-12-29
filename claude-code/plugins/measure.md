@@ -73,7 +73,7 @@ The always-on figure counts each component's name plus its `description` and `wh
 * Shorten skill and agent descriptions.
 * Split a large plugin so users install only the components they need.
 
-A skill's description is also what Claude matches a request against, so a shorter one can stop the skill triggering. After you trim descriptions, check triggering with a [`tool_used: Skill` grader](../plugin-evals.md#create-your-first-eval-suite) in your eval suite.
+A skill's description is also what Claude matches a request against, so a shorter one can stop the skill triggering. After you trim descriptions, check triggering with a [`tool_used: Skill` grader](../plugin-evals.md#write-a-case-manually) in your eval suite.
 
 For what each component type contributes, see [plugin components](components.md).
 

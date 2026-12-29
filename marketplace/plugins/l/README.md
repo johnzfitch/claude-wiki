@@ -43,6 +43,7 @@
 - [LetsBot](letsbot.md): Manage your Letsbot conversations and get smart reports
 - [LetsFG | Book the best flights or hotels](letsfg.md): Don't book before checking here: same hotels often 20% cheaper, every airline in the world, real trip costs. Then we book it for you.
 - [Levels](levels.md): Use your Levels glucose, meals and lab data in Claude, and log from the chat.
+- [LexTandem](lextandem.md): Permet à Claude de répondre en droit français à partir des sources officielles (décisions de justice, lois, doctrine), avec des citations exactes et le lien de chaque source.
 - [Lifesight](lifesight.md): Lifesight is an agentic marketing measurement platform that combines MMM and Causal Attribution to measure incremental ROI, forecast outcomes and optimize budg…
 - [Light](light.md): Work with your Light finance data in Claude
 - [Lightbringer](lightbringer.md): Patent and invention management for your AI assistant — search your portfolio, draft, validate and submit inventions, and collaborate on patent reviews without…
@@ -65,6 +66,7 @@
 - [Litera](litera.md): Compare documents with a legal-grade redline and search your firm’s clients, matters, relationships, finances, and experience, all inside Claude.
 - [Litigation Legal](litigation-legal.md): Manages the litigation portfolio — matters, deadlines, holds, demands, outside counsel — and does the work: claim charts (patent and civil), chronologies, depo prep, privilege logs, brief drafting…
 - [Litmus MCP](litmus-mcp.md): Connect Claude to Litmus Edge industrial devices through your Litmus MCP Server.
+- [Live Gantt](live-gantt.md): A local, live Gantt chart of Claude Code and Codex plans, agents, external runs, and milestone forecasts.
 - [Livestorm](livestorm.md): Manage and analyze your webinars from Claude
 - [Living World Kit Lite for RPG Maker by oasis-b](living-world-kit-lite-rpg-maker-oasis-b.md): Claude finds the bugs in your RPG Maker MV or MZ project and shows how to fix them. Comes with its own MCP server, so big projects are checked faster and more exactly. Free and read only.
 - [LlamaParse](llamaparse.md): Turn your documents into agent-ready context for Claude

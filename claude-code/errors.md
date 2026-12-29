@@ -2,7 +2,7 @@
 title: "Error reference"
 source_url: https://code.claude.com/docs/en/errors
 description: "Look up Claude Code runtime error messages with what each one means and how to fix it."
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Error reference
@@ -410,7 +410,7 @@ The following table lists error messages and the section or step for each.
 | `/big-bets needs auto mode` | [Auto mode](permission-modes.md#eliminate-permission-prompts-with-auto-mode) |
 | `/big-bets isn't available on your plan` / `/big-bets isn't available on Standard seats` / `/big-bets isn't available for your account yet` / `/big-bets needs a Max, Ultra, or Enterprise plan, or a Premium Team seat` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#find-high-value-work-with-big-bets) |
 | `Ask your admin to turn on /big-bets` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#find-high-value-work-with-big-bets) |
-| `Your organization doesn’t allow this upload`, from `/big-bets` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#find-high-value-work-with-big-bets) |
+| `Your organization doesn’t allow this upload`, from `/big-bets` | [Your organization doesn't allow this upload](claude-code-on-the-web.md#your-organization-doesnt-allow-this-upload) |
 | `/big-bets couldn’t start` / `/big-bets seems to have stopped` / `/big-bets ended without a results link` | [Find high-value work with `/big-bets`](claude-code-on-the-web.md#find-high-value-work-with-big-bets) |
 | `Ultrareview clones <owner>/<repo> in the cloud with the GitHub account connected to your Claude account, and none is connected` | [Command-line errors](#no-github-account-is-connected-to-your-claude-account) |
 | `Your connected GitHub account can't see <owner>/<repo>` | [Command-line errors](#your-connected-github-account-cant-see-the-repository) |
@@ -725,7 +725,7 @@ The following table lists error messages and the section or step for each.
 | `The file backups are still being copied. Nothing was changed. Try again in a moment.` | Select the same point in [`/rewind`](checkpointing.md) again. When you restore code soon after [`/branch`](sessions.md#branch-a-session), Claude Code can still be copying the file backups to the new session. |
 | `Transcript writes are failing (...)` | [Session saving warnings](#transcript-writes-are-failing) |
 | `Transcript saving is off — CLAUDE_CODE_SKIP_PROMPT_HISTORY is set` | [Session saving warnings](#transcript-saving-is-off-because-claude_code_skip_prompt_history-is-set) |
-| `Can't save this conversation` / `Can't save conversation to <folder>` | To keep a copy of the conversation, run [`/export`](commands.md) before you exit. If a file or broken symlink blocks the folder path that the message shows, move the file or repair the symlink. |
+| `Can't save this conversation` / `Can't save conversation to <folder>` | To keep a copy of the conversation, run [`/export`](commands.md#all-commands) before you exit. If a file or broken symlink blocks the folder path that the message shows, move the file or repair the symlink. |
 | `Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker` | [Session saving warnings](#transcript-saving-is-off-because-of-an-inherited-claude_code_child_session-marker) |
 | `Claude Code's fullscreen renderer didn't finish starting last time on this machine` / `Claude Code's fullscreen renderer has repeatedly failed to start on this machine` | [Fullscreen rendering](fullscreen.md#claude-codes-fullscreen-renderer-didnt-finish-starting-last-time-appears-at-startup) |
 | `Claude Code exited after an unrecoverable interface error (...)` | [Configuration warnings](#claude-code-exited-after-an-unrecoverable-interface-error) |
@@ -3009,7 +3009,7 @@ Claude Code sends beta-only fields such as `context_management` and tool search'
 * If your gateway drops the header, configure it to forward the `anthropic-beta` header. See [feature pass-through](llm-gateway-protocol.md#feature-pass-through) for what gateways must forward.
 * As a fallback, set [`CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`](env-vars.md) before launching. [Disable pre-release capabilities](llm-gateway-protocol.md#disable-pre-release-capabilities) covers the exact scope.
 
-Before v2.1.302, this error could also name the field `diagnostics` with no gateway involved. It appeared when a session that had already used the Anthropic API moved to Amazon Bedrock or Google Cloud's Agent Platform without a restart. For example, a session you left open moves to Bedrock when you run [`/setup-bedrock`](commands.md) in another Claude Code window. On those versions, run `/clear` in that session or restart it.
+Before v2.1.302, this error could also name the field `diagnostics` with no gateway involved. It appeared when a session that had already used the Anthropic API moved to Amazon Bedrock or Google Cloud's Agent Platform without a restart. For example, a session you left open moves to Bedrock when you run [`/setup-bedrock`](commands.md#all-commands) in another Claude Code window. On those versions, run `/clear` in that session or restart it.
 
 ### Tool input schema is invalid
 
@@ -3299,7 +3299,7 @@ Before v2.1.265, the notice said the model was `saved as your default for new se
 
 ### Advisor is less capable than the current main model
 
-Your [advisor model](advisor.md) ranks below your session's main model, so Claude Code keeps the selection but doesn't attach the advisor to the main model's requests.
+Your [advisor model](advisor.md#choose-an-advisor-model) ranks below your session's main model, so Claude Code keeps the selection but doesn't attach the advisor to the main model's requests.
 
 ```text
 Advisor set to Opus 4.8
@@ -3361,7 +3361,7 @@ API Error: 400 ... max_tokens must be greater than thinking.budget_tokens
 **What to do:**
 
 * Raise [`CLAUDE_CODE_MAX_OUTPUT_TOKENS`](env-vars.md) above the thinking budget
-* See [Extended thinking](model-config.md#extended-thinking) for how the budget interacts with output length
+* See the [`MAX_THINKING_TOKENS` variable](env-vars.md#variables) for how the budget interacts with output length
 
 ### Response exceeded the output token maximum
 
@@ -4492,7 +4492,7 @@ You started a [cloud session](claude-code-on-the-web.md) from your local reposit
 GitHub isn't connected to your Claude account, so this repository can't be cloned in the cloud. Run /web-setup to connect with your GitHub CLI login, or connect on the web at https://claude.ai/connect-github
 ```
 
-When you create a cloud scheduled task with [`/schedule`](routines.md), the same message appears as a setup note that names the repository; the note doesn't block creating the task.
+When you create a cloud scheduled task with [`/schedule`](routines.md#create-from-the-cli), the same message appears as a setup note that names the repository; the note doesn't block creating the task.
 
 **What to do:**
 
@@ -4572,7 +4572,7 @@ You passed a session ID to `claude --resume <session-id>` and no saved transcrip
 No conversation found with session ID: <session-id>
 ```
 
-Claude Code exits with code 1 after showing the message. Claude Code [searches the current project first, then every other project on this machine](sessions.md#where-the-session-picker-looks) for the ID. Before v2.1.223, the lookup stopped at the current project directory and its git worktrees, so resume from the directory the session last worked in.
+Claude Code exits with code 1 after showing the message. Claude Code [searches the current project first, then every other project on this machine](sessions.md#resume-by-session-id-or-name) for the ID. Before v2.1.223, the lookup stopped at the current project directory and its git worktrees, so resume from the directory the session last worked in.
 
 Common causes:
 
@@ -6428,7 +6428,7 @@ Transcript saving is off — inherited CLAUDE_CODE_CHILD_SESSION marker · resta
 
 **What to do:**
 
-* To keep a copy of this conversation, enter [`/export`](commands.md) in the session
+* To keep a copy of this conversation, enter [`/export`](commands.md#all-commands) in the session
 * To save your next session, exit, then start `claude` from your shell with [`CLAUDE_CODE_FORCE_SESSION_PERSISTENCE=1`](env-vars.md) set
 
 Before v2.1.337, Claude Code didn't save an interactive session that you started inside another one.

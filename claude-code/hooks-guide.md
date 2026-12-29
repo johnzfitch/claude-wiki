@@ -775,7 +775,7 @@ The `SessionEnd` event supports matchers on the reason the session ended. This h
 
 #### Filter by tool name and arguments with the `if` field
 
-The `if` field uses [permission rule syntax](permissions.md) to filter hooks by tool name and arguments together.
+The `if` field uses [permission rule syntax](permissions.md#permission-rule-syntax) to filter hooks by tool name and arguments together.
 
 Add a pattern in parentheses, such as `Bash(git *)`, after these tool names:
 

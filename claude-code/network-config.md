@@ -2,7 +2,7 @@
 title: "Enterprise network configuration"
 source_url: https://code.claude.com/docs/en/network-config
 description: "Configure Claude Code for enterprise environments with proxy servers, custom Certificate Authorities (CA), and mutual Transport Layer Security (mTLS) authentication."
-updated: 2026-12-17
+updated: 2026-12-29
 ---
 
 # Enterprise network configuration
@@ -17,6 +17,8 @@ Set these environment variables before you launch Claude Code. Variables exporte
 When you [sign in to a remote MCP server](mcp.md#authenticate-with-remote-mcp-servers), Claude Code applies your [proxy](#proxy-configuration), [CA](#custom-ca-certificates), and [client certificate](#mtls-authentication) variables to the sign-in requests it sends. For [`claude mcp login`](mcp.md#authenticate-from-the-command-line), set the variables in your shell, `~/.claude/settings.json`, or a [managed settings file](managed-settings.md#deploy-a-managed-settings-file), not in project or local settings.
 
 ## Proxy configuration
+
+To check that your proxy or gateway works with Anthropic's TLS certificates, see [Test for P-384 support](../api-reference/errors.md#test-for-p-384-support).
 
 ### Environment variables
 

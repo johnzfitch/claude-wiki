@@ -1,13 +1,13 @@
 ---
 title: "AppScreens"
 source_url: https://claude.com/marketplace/plugins/appscreens
-description: "Create editable App Store and Google Play screenshots from real app captures: templates, benefit-led copy, visual iteration, localization, validated exports and approved store uploads. Includes inspiration, screenshot audits, A/B test planning and release preparation. These skills are made by AppScreens and may suggest AppScreens' own paid service, for example at the end of a…"
-updated: 2026-12-28
+description: "Turn real app captures into editable App Store screenshots and Google Play screenshots with AppScreens MCP. Ask Claude to write captions, preview iPhone and Android layouts and export a ZIP. Reuse the same project in your browser for the next release. Paid plans add translation and direct store uploads after your approval. These skills are made by AppScreens and may suggest AppScreens' own paid…"
+updated: 2026-12-29
 ---
 
 # AppScreens
 
-Create editable App Store and Google Play screenshots from real app captures: templates, benefit-led copy, visual iteration, localization, validated exports and approved store uploads. Includes inspiration, screenshot audits, A/B test planning and release preparation. These skills are made by AppScreens and may suggest AppScreens' own paid service, for example at the end of a screenshot-inspiration brief.
+Turn real app captures into editable App Store screenshots and Google Play screenshots with AppScreens MCP. Ask Claude to write captions, preview iPhone and Android layouts and export a ZIP. Reuse the same project in your browser for the next release. Paid plans add translation and direct store uploads after your approval. These skills are made by AppScreens and may suggest AppScreens' own paid service.
 
 [Add to Claude](https://claude.ai/plugins/id/9e50db20-d21d-4d28-ad42-7bbaf5e212eb%40anthropic-plugin-directory)
 

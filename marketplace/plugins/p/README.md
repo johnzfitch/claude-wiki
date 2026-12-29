@@ -79,6 +79,7 @@
 - [Pixeltable](pixeltable.md): Build multimodal AI applications with Pixeltable -- tables, computed columns, embedding search, UDFs, tool-calling agents, and 25+ AI provider integrations.
 - [PlaceCall](placecall.md): Make AI voice and phone calls to US businesses: book a table, an appointment or a restaurant reservation, or ask a question. You confirm each call and get back…
 - [Plaid Developer Tools](plaid.md): Monitor, debug, and optimize your Plaid integration
+- [Planable](planable.md): Production-ready skills for social media managers using Planable: draft post batches, clear the approval queue, audit the calendar, build monthly performance reports, compare clients, surface content…
 - [Planday](planday.md): Manage Planday scheduling (Early access)
 - [PlanetScale](planetscale-connector.md): Authenticated access to your Postgres and MySQL DB's
 - [PlanetScale](planetscale.md): An authenticated hosted MCP server that accesses your PlanetScale organizations, databases, branches, schema, and Insights data. Query against your data, surface slow queries, and get organizational…
@@ -90,6 +91,7 @@
 - [Playwright](playwright.md): Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing…
 - [Pliant](pliant.md): Query and manage your Pliant corporate spend, cards, team, and accounting directly in Claude.
 - [Plintify](plintify.md): Il mestiere della documentazione edile italiana per Claude: computo metrico dalle carte del progetto, capitolato, POS, SAL, verbale dei nuovi prezzi, cronoprogramma, chiusura del cantiere e computi…
+- [Ploten](ploten.md): Ploten is a report MCP server for Power BI Desktop. Claude Code edits the report you have open, live, with no save and no reload. This plugin starts the Ploten that you installed on your Windows PC.
 - [Plotly Cloud](plotly-cloud.md): Build and deploy Plotly Dash apps to Plotly Cloud from a conversation with Claude.
 - [Ploy](ploy.md): Make your website self-optimizing. Grow revenue.
 - [Plugin Developer Toolkit](plugin-dev.md): Plugin development toolkit with skills for creating agents, commands, hooks, MCP integrations, and comprehensive plugin structure guidance
@@ -98,6 +100,7 @@
 - [Pmitz](pmitz.md): Add subscription plans, feature access and usage limits to an application with Pmitz, on your own server or in a sandbox.
 - [Mojo — Pocket Capture](pocket-capture.md): Talk to your leads, funnel, and capture setup
 - [PocketSmith Complete Access](pocketsmith-complete-access.md): Search and categorise transactions, track your budgets and analyse spending trends, forecast your net worth and monitor your cashflow! Work with your live Pock…
+- [Podcast Search by Listen Notes](podcast-search-by-listen-notes.md): Podcast research, PR leads, media monitoring, playlist management, on-demand transcription, and API billing with Listen Notes.
 - [PointOne](pointone.md): Timekeeping and firm intelligence
 - [Polar Analytics](polar-analytics.md): Bring all your data in one place & connect it to Claude
 - [Polly](polly.md): Create polls, surveys, standups, Q&A, and more without leaving Claude
@@ -146,7 +149,7 @@
 - [Promptless](promptless.md): Search, read, and edit your documentation
 - [PropertyMe](propertyme.md): Connect PropertyMe to Claude to access deeper insights and get more from your portfolios. Connected data includes properties, jobs, tasks, inspections, contacts and more.
 - [Proposal & eSign Proposals - Automations.app](proposal-esign-proposals-automations-app.md): Start with Prospero (https://www.goprospero.com/) for proposal templates and e-signature. Write business proposals and marketing proposals, draft contracts and client documents, and prepare them for…
-- [Propper](propper.md): Create, send, and track agreements for e-signature — generate documents from templates, place signature fields, route for signing, and monitor status.
+- [Propper](propper.md): Create, sign and manage agreements in Claude: generate documents from templates, send them for e-signature, and track every agreement to completion.
 - [Proxy Mail QA](proxy-mail-qa.md): Test inboxes for your app's sign-up, login-code, magic-link and password-reset emails. Get an address, the code or link the moment it arrives (never the rest of the email), and why an email didn't…
 - [Public Holdings](public-holdings.md): View your Public portfolio, market data and preflight trades
 - [PubMatic](pubmatic.md): Manage campaigns, deals, reporting, and inventory in PubMatic directly from Claude using natural language.

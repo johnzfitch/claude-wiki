@@ -2,7 +2,7 @@
 title: "Troubleshoot PR Steward"
 source_url: https://code.claude.com/docs/en/pr-steward-troubleshooting
 description: "Fix a PR Steward that didn't start, stopped, or paused on a GitHub pull request, and resolve the messages that you see while setting it up"
-updated: 2026-12-18
+updated: 2026-12-29
 ---
 
 # Troubleshoot PR Steward
@@ -85,6 +85,7 @@ This table gives the next step for comments PR Steward posts when it doesn't sta
 | :--- | :--- |
 | `PR Steward didn't start: only someone with write access` | Have a person with write access add the `claude-pr-steward-watching` label or comment `@claude steward` |
 | `PR Steward hasn't started: your organization has no extra usage available` | Ask an Owner to add usage credits or raise the spend limit in [**Organization settings > Usage**](https://claude.ai/admin-settings/usage). If you asked PR Steward to start, it then starts when you ask again. Otherwise, it starts at the next push. On a bot's pull request, comment `@claude steward` instead |
+| `PR Steward hasn't started: this repository has reached its monthly spend limit` | Ask an Owner to raise the [repository's monthly spend limit](code-review-costs.md#set-a-monthly-spend-limit-for-a-repository), or wait for the first of the month (UTC). Then comment `@claude steward` |
 | `PR Steward hasn't started: billing for PR Steward isn't set up` | Ask an Owner or Claude Ship admin to pick a repository where PR Steward is on and [change its **Steward** setting](pr-steward-setup.md#choose-when-pr-steward-starts-in-each-repository) to another option than **Off**. They can change it back straight away |
 | `PR Steward hasn't started: your Claude organization hasn't picked where it runs yet` | Ask an Owner to [select an environment for PR Steward](pr-steward-setup.md#choose-the-environment-pr-steward-runs-in), then comment `@claude steward` |
 | `PR Steward hasn't started: it can't use the environment that your Claude organization picked for it` | Ask an Owner to [select another environment for PR Steward](pr-steward-setup.md#choose-the-environment-pr-steward-runs-in), then comment `@claude steward` |
@@ -112,6 +113,8 @@ Comments PR Steward posts when it stops or pauses are listed here by their openi
 
 | Comment says | What it means | What to do |
 | :--- | :--- | :--- |
+| `PR Steward is paused on this pull request: this repository has reached its monthly spend limit` | PR Steward's spend reached the [repository's monthly spend limit](code-review-costs.md#set-a-monthly-spend-limit-for-a-repository) | Ask an Owner to raise the limit, or wait for the first of the month (UTC). Then push to the pull request or comment on it |
+| `Claude PR Steward: I've stopped watching this pull request because this repository has reached its monthly spend limit` | PR Steward runs in a self-hosted environment, and its spend reached the [repository's monthly spend limit](code-review-costs.md#set-a-monthly-spend-limit-for-a-repository) | Ask an Owner to raise the limit, or wait for the first of the month (UTC). Then start PR Steward again as the comment says |
 | `PR Steward is paused on this pull request` | Usage credits ran out while PR Steward was working, or billing setup is unfinished, as the comment says | Ask an Owner to add usage credits or raise the spend limit, or to finish billing setup as the comment describes. PR Steward picks up again at the next push or comment |
 | `Claude PR Steward stopped watching this pull request: this session's spend reached the repository's PR Steward budget` | This session reached the [spend cap](pr-steward-setup.md#set-pr-stewards-spend-limits) that's set for the repository | Finish the remaining work yourself, or add the `claude-pr-steward-watching` label again to start a new session |
 | `Claude PR Steward stopped watching this pull request because several of its requests to the model were declined` | PR Steward stopped so that it wouldn't keep sending requests that were being declined | Finish the remaining work yourself, or start PR Steward again if the comment says how. A new session is [billed as usual](pr-steward.md#what-pr-steward-costs), and it can also stop if its requests keep being declined |

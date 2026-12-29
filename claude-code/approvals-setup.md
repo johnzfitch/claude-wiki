@@ -2,7 +2,7 @@
 title: "Set up Claude Approvals"
 source_url: https://code.claude.com/docs/en/approvals-setup
 description: "Turn on Claude Approvals in a GitHub repository: start in observe mode, enforce the policy, require the check, limit what it spends, and turn it off"
-updated: 2026-12-18
+updated: 2026-12-29
 ---
 
 # Set up Claude Approvals
@@ -171,7 +171,7 @@ On that page, the **Claude Code Review** row under **Services** can start withou
 
 If a reseller bills your organization, ask your reseller for a limit.
 
-At Code Review's limit, a check that needs Claude's review can stop passing. Raise the limit or wait for the [next billing period](code-review-costs.md#limit-your-spend).
+When Code Review reaches its limit [for your organization](code-review-costs.md#limit-your-spend) or [for a repository](code-review-costs.md#set-a-monthly-spend-limit-for-a-repository), a check that needs Claude's review can stop passing. Raise the limit or wait for it to reset.
 
 ## Turn off Approvals
 

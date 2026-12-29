@@ -3574,8 +3574,8 @@ Claude Code reads `watchPaths` and `systemMessage` from their JSON output and di
 Runs when Claude Code creates a worktree in cases such as these:
 
 * You start a session with `claude --worktree`
-* Claude creates a worktree during a session and switches into it with the [`EnterWorktree`](tools-reference.md) tool
-* A [subagent uses `isolation: "worktree"`](sub-agents.md#choose-the-subagent-scope)
+* Claude creates a worktree during a session and switches into it with the [`EnterWorktree`](tools-reference.md#enterworktree-tool-behavior) tool
+* A [subagent uses `isolation: "worktree"`](worktrees.md#isolate-subagents-with-worktrees)
 * A [workflow](workflows.md#migrate-many-files-in-parallel) runs an agent in its own worktree
 * Claude Code isolates a [background session](agent-view.md#how-file-edits-are-isolated) in its own worktree
 * [`claude remote-control`](remote-control.md#start-a-remote-control-session) in `worktree` mode starts a session in its own worktree

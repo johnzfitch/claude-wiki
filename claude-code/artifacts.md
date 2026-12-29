@@ -465,7 +465,7 @@ To turn artifacts off for your own sessions regardless of your organization's se
 
 | Where | What to do |
 | :--- | :--- |
-| [`/config`](commands.md) | Turn the **Artifacts** row off, which writes [`"enableArtifact": false`](settings-reference.md#enableartifact) to your user settings |
+| [`/config`](commands.md#all-commands) | Turn the **Artifacts** row off, which writes [`"enableArtifact": false`](settings-reference.md#enableartifact) to your user settings |
 | [Settings file](settings.md) | Set `"enableArtifact": false`. The deprecated `"disableArtifact": true` also turns artifacts off |
 | [Environment variable](env-vars.md) | Set `CLAUDE_CODE_DISABLE_ARTIFACT=1` |
 | [Permission rule](permissions.md) | Add `Artifact` to `permissions.deny` |

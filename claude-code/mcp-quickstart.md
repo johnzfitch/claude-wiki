@@ -2,7 +2,7 @@
 title: "Connect to MCP servers"
 source_url: https://code.claude.com/docs/en/mcp-quickstart
 description: "Add an MCP server to Claude Code, verify the connection, and find the configuration on disk."
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Connect to MCP servers
@@ -124,7 +124,7 @@ The `claude mcp add` command writes the server to one of three scopes, stored ac
 
 On Windows, `~/.claude.json` resolves to `%USERPROFILE%\.claude.json`, typically `C:\Users\YourName\.claude.json`. If you've set [`CLAUDE_CONFIG_DIR`](env-vars.md), Claude Code reads `.claude.json` from inside that directory instead.
 
-Run `claude mcp get claude-code-docs` to see which scope holds a server's definition. For how the scopes interact when the same server is defined in more than one, see [MCP installation scopes](mcp.md#mcp-installation-scopes).
+Run `claude mcp get claude-code-docs` to see which scope contains a server's definition. For how the scopes interact when the same server is defined in more than one, see [Scope hierarchy and precedence](mcp.md#scope-hierarchy-and-precedence).
 
 ## Change server scope
 

@@ -71,3 +71,4 @@
 - [Exporter.dev](exporter-dev.md): Export Apple Notes, Messages, Mail, Bear, Logseq, Claude Code sessions, documents, Apple Health, WhatsApp and more to Markdown files and Obsidian with Exporter for Mac and iPhone, and search and read…
 - [Extend](extend.md): Turn documents into structured data
 - [Lena](extuitive.md): Bulk-upload ad creative and build campaigns from your AI agent. Every ad lands paused, ready to review.
+- [이지램스 (ezREMS)](ezrems.md): 이지램스(ezREMS) PMS의 월간 운영 현황, 계약 만기, 미납 현황을 Claude에서 확인하고 후속 조치를 준비합니다. Review property operations, lease expirations and overdue balances with your ezREMS PMS account.

@@ -29,7 +29,7 @@ On Ubuntu, [AppArmor can stop bubblewrap from starting](sandbox-troubleshooting.
 
 **Windows**
 
-On Windows, run Claude Code in [WSL2](setup.md) to use Bash sandboxing, and install what the Linux and WSL2 tab lists.
+On Windows, run Claude Code in [WSL2](setup.md#set-up-on-windows) to use Bash sandboxing, and install what the Linux and WSL2 tab lists.
 
 ## Turn on Bash sandboxing
 

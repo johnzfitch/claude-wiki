@@ -4,6 +4,7 @@
 - [B12](b12.md): B12 plugin with two skills: Website Generator (create a B12 website from a brief description) and B12 Website Editor (edit a live B12 website using Claude's browser access in Claude Cowork).
 - [Backdrop](backdrop.md): An open gallery of animated backgrounds for Claude Desktop. Pick one, paste its command, and it moves behind your chat in the Code tab. Or make your own for free and share it.
 - [Background Remover](background-remover.md): Background remover: cut the subject out of a photo or image from your MegaScenes library and get it on a transparent PNG, for product shots, stickers, profile pictures and designs.
+- [BacklinkGPT](backlinkgpt.md): Read saved backlink wins, compare search traffic around link placements and summarize outreach and AI visibility trends for one BacklinkGPT workspace.
 - [Backlog](backlog.md): MCP Server
 - [Backstory](backstory.md): Get answers on every deal
 - [Badger Maps (Standard)](badger-maps-standard.md): Badger Maps is the #1 field sales platform

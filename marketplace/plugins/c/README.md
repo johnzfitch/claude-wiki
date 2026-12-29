@@ -14,6 +14,7 @@
 - [Canva Design Skills - Automations.app](canva-design-skills-automations-app.md): Twelve independent Canva design workflows for briefs, brand kits, social assets, ads, presentations, templates, accessibility and export.
 - [Canva](canva.md): Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.
 - [Capital Group](capital-group.md): Investment and portfolio insights, right in your workflow
+- [Carbon+Alt+Delete](carbon-alt-delete.md): Carbon+Alt+Delete MCP connector with skills for sustainability consultants: the CADdy companion, project diarist, support and custom-field workflows.
 - [Carbon Arc](carbonarc.md): Data infrastructure for the AI economy
 - [Carbone Skill](carbone-skill.md): Official Carbone templating reference: tags, loops, conditions, formatters, aggregators, output formats
 - [Cardboard](cardboard.md): Edit videos in minutes: upload clips, cut, add titles, preview and export in chat
@@ -90,6 +91,7 @@
 - [Claude Security plugin](claude-security.md): Find and fix vulnerabilities before attackers exploit them. A team of agents maps your code, hunts for exploitable flaws and challenges every finding, so you spend your time on real bugs. Get patches…
 - [Clawifi](clawifi.md): Web access for Claude in five tools: search the web, read pages and PDFs, map and crawl sites, and extract named fields, through the hosted Clawifi API.
 - [Clay](clay.md): Find prospects. Research accounts. Personalize outreach
+- [Cleaning Business CRM by MakeBox](cleaning-business-crm-by-makebox.md): Run your cleaning business CRM from Claude: answer requests, quote by your own price rules, plan regular visits, ask for reviews. It works with the CRM you connect through MakeBox, ours or your…
 - [Clear Street Studio](clear-street-studio.md): Query your Clear Street Studio portfolio in Claude: holdings, positions, orders, trades, and P&L and more.
 - [Clear Street](clearstreet.md): Research and Analyze Stocks and Options.
 - [Clerk](clerk.md): Add authentication, organizations, and billing
@@ -174,6 +176,7 @@
 - [Control Chrome](control-chrome.md): Control Google Chrome browser tabs, windows, and navigation
 - [Control your Mac](control-your-mac.md): Execute AppleScript to automate tasks on macOS.
 - [Control Plane](controlplane.md): Deploy, scale, and debug cloud apps from one platform
+- [Conv2pdf](conv2pdf.md): Convert Office documents, images, e-books and web pages to PDF, convert PDFs to Word or to images, and merge, split, compress, protect or number the PDFs of your computer. Hosted in the EU.
 - [Conversations & SMS for GoHighLevel](conversations-sms-for-gohighlevel.md): Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and…
 - [Convertfile](convertfile.md): Convert a picture, a sound or a text file with Claude and get a download link, and learn how any conversion goes in the Convertfile app on your Mac, iPhone or iPad. Files are converted on…
 - [Convex Backend](convex-backend.md): Convex backend skill for building reactive, type-safe, production-grade backends. Helps Claude design schemas, server...

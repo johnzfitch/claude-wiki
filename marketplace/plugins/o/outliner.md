@@ -1,13 +1,13 @@
 ---
 title: "Outliner"
 source_url: https://claude.com/marketplace/plugins/outliner
-description: "Your Apple Notes, Reminders, Calendar, Contacts, Messages and Mail in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere else"
-updated: 2026-12-28
+description: "Your Apple Notes, Reminders, Calendar, Contacts, Messages, Mail and Maps in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere else"
+updated: 2026-12-29
 ---
 
 # Outliner
 
-Your Apple Notes, Reminders, Calendar, Contacts, Messages and Mail in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere else
+Your Apple Notes, Reminders, Calendar, Contacts, Messages, Mail and Maps in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere else
 
 [Add to Claude](https://claude.ai/plugins/id/f55eb055-305e-47fb-87cc-24450bc4d932%40anthropic-plugin-directory)
 
@@ -35,7 +35,7 @@ Your Apple Notes, Reminders, Calendar, Contacts, Messages and Mail in Claude, th
 - **outliner-files**: The person's files on their Mac through Outliner: finding one, and sharing or stop sharing an iCloud Drive file. Use when they ask for a file, a document's place, or to share one.
 - **outliner-history**: Outliner's history and undo for Apple Notes, Reminders, Calendar and Contacts: History in the app shows what changed and who changed it, a note's versions line by line, trying a change first, what ask…
 - **outliner-install**: Installing Outliner on a Mac and connecting an assistant: the free download, connecting the Apple apps one by one, then connecting the Mac to the assistant in setup or in Settings › Claude. Use when t…
-- **outliner-maps**: Apple Maps through Outliner: finding places, a place's hours, phone and ratings, the way there, and the person's own favorites, guides and visits. Use when they ask where to go, when a place opens, ho…
+- **outliner-maps**: Apple Maps through Outliner: finding places, a place's hours, phone and ratings, the way there, and the person's own favorites, guides and visits, read and changed. Use when they ask where to go, when…
 - **outliner-meeting-prep**: Meeting prep from the person's Apple apps through Outliner: the event, who comes, the last messages and mail with each of them, and the notes and reminders that name them or the meeting. Use when they…
 - **outliner-messages-mail**: The person's Apple Messages and Mail through Outliner: who is waiting on a reply, what someone said, a mail's text, and sending a message. Use when they ask about their messages or mail, or to text so…
 - **outliner-notes**: The person's Apple Notes through Outliner: finding a note, adding to it, changing it, moving it between folders, renaming tags, and what a note said before. Use when they ask about their notes, today'…

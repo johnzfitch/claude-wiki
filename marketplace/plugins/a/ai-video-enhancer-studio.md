@@ -1,13 +1,13 @@
 ---
 title: "AI Video Enhancer Studio"
 source_url: https://claude.com/marketplace/plugins/ai-video-enhancer-studio
-description: "AI Video Enhancer Studio on your Windows PC from your AI agent: stabilizing, denoising, old-tape restoration, upscaling and frame-rate conversion of videos on any Windows PC (NVIDIA RTX for AI upscaling). Runs locally on your files."
-updated: 2026-12-28
+description: "Restore tapes, stabilize, denoise and upscale video on any Windows PC (NVIDIA RTX for AI upscaling). Runs on your own PC."
+updated: 2026-12-29
 ---
 
 # AI Video Enhancer Studio
 
-AI Video Enhancer Studio on your Windows PC from your AI agent: stabilizing, denoising, old-tape restoration, upscaling and frame-rate conversion of videos on any Windows PC (NVIDIA RTX for AI upscaling). Runs locally on your files.
+Restore tapes, stabilize, denoise and upscale video on any Windows PC (NVIDIA RTX for AI upscaling). Runs on your own PC.
 
 [Add to Claude](https://claude.ai/plugins/id/e746ed54-67aa-403f-8eab-a80743a23f41%40anthropic-plugin-directory)
 
@@ -26,7 +26,7 @@ AI Video Enhancer Studio on your Windows PC from your AI agent: stabilizing, den
 
 ### Skills
 
-- **contenta-video-enhancer**: Enhance videos with the AI Video Enhancer Studio CLI (aivideoenhancer) - NVIDIA Video Super Resolution upscaling, RIFE frame interpolation to 30/60 fps, stabilization, rolling-shutter correction, deno…
+- **contenta-video-enhancer**: Restore and enhance videos on the user's own Windows PC with AI Video Enhancer Studio (the aivideoenhancer command line and this plugin's MCP tools). Use when the user asks to clean up old VHS, Video8…
 
 ### Commands
 

@@ -2,7 +2,7 @@
 title: "Carta Investors"
 source_url: https://claude.com/marketplace/plugins/carta-investors
 description: "Carta Investors plugin — write-capable skills for querying and updating investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server"
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Carta Investors
@@ -19,7 +19,7 @@ claude plugin install carta-investors@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Finance, Financial services, APIs, Databases, Designs and media, Files and documents
+- **Categories:** Finance, Financial services, APIs, Databases, Designs and media, Files and documents, Finances
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/carta/plugins/tree/HEAD/plugins/carta-investors)
 - **Listed:** April 2026
@@ -40,7 +40,7 @@ Carta Investors plugin — skills for querying investor data, performance benchm
 - **carta-credit-card-reconciliation**: Open a fund's Credit Card Companion page in Claude Desktop's browser pane, beside the chat; list or summarize its credit card transactions; stage, discard or book a split across funds/accounts for one…
 - **carta-data-collection**: Data collection for an investment firm's portfolio companies — asking them for financials, KPIs and documents, managing what has been asked, and the data collection companion page. TRIGGER on data col…
 - **carta-download-firm-document**: Download a document from your firm's Documents page in Carta (LPA, NDA, side letter, engagement letter, capital call notice, and so on). Finds the document by title, type, fund, company, investor or d…
-- **carta-explore-data**: PRIMARY & DEFAULT skill for ALL Carta investors data queries on Carta Web / Fund Admin (except LPPA / LP Portfolio Analytics queries), even a fragment naming no fund: investments, portfolio companies,…
+- **carta-explore-data**: PRIMARY & DEFAULT for ALL Carta investors data queries on Carta Web / Fund Admin (except LPPA / LP Portfolio Analytics queries), even a fragment naming no fund: investments, LP contacts, portfolio com…
 - **carta-form-adv**: Pulls Form ADV Part 1A filing data from Carta fund administration and builds an interactive HTML filing guide plus an Excel filing reference. Covers Items 5.C.(2), 5.D and 5.F (5.F.(3): RAUM of non-US…
 - **carta-fund-admin-requests**: Tracks the GP's Carta Fund Admin requests, and sends one when the Carta Workhub can't open or the user attached files. Reads and answers Carta's replies. TRIGGER: "check on my request", "did Carta rep…
 - **carta-fund-forecasting**: Fund Forecasting (Tactyc) read-only analytics — fund performance and per-investment metrics for funds IN FUND FORECASTING (Tactyc) ONLY, a separate system from Carta Web / Fund Admin. Metrics: TVPI, D…

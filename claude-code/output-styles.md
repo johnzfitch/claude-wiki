@@ -153,7 +153,7 @@ Use `flowchart TD` for control flow and `sequenceDiagram` for request paths. Kee
 
 Run `/output-style <style>` in the terminal, or run `/config` and select your style under **Output style**. Claude uses the new style starting with your next message. In the terminal, Claude Code reads style files when it starts, so if you create or edit one during a running session, restart Claude Code to pick up the change.
 
-[Plugins](plugins/manifest-reference.md) can also ship output styles in an `output-styles/` directory.
+[Plugins](plugins/components.md#themes-and-output-styles) can also ship output styles in an `output-styles/` directory.
 
 ### Frontmatter reference
 

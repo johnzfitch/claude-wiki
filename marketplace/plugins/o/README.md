@@ -5,12 +5,14 @@
 - [OG Ads Manager](og-ads-manager.md): Report on and manage Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, Apple Ads, Snapchat Ads, Reddit Ads, Pinterest Ads and ChatGPT Ads, plus GA4, Search Console, Tag Manager…
 - [Opus Growth for Google Ads: Manage, Audit & Report](og-for-google-ads-manage-audit-report.md): Manage your live Google Ads account in plain words. Audit the account, see which search terms waste budget, add negative keywords, create campaigns and ads, change budgets and bids, research keywords…
 - [OilPriceAPI — Oil, Gas & Commodity Prices](oilpriceapi-oil-gas-commodity-prices.md): Real-time oil, gas & commodity prices. 26 tools: spot, history, futures, alerts, market briefs.
+- [Oktio.app](oktio-app.md): Instagram analytics and creator tools in Claude: review your performance, price, prepare and run brand deals, build media kits and campaign reports, prove your stats with Oktio Verified, run giveaway…
 - [OKX-Global-ATK-Simple](okx-global-atk-simple.md): Crypto markets, smart money, news and portfolio data
 - [Omega Point](omega-point.md): Turn market, index, and portfolio data into decisions: institutional risk, performance, and factor analytics in one place.
 - [Omitly](omitly.md): Free on-device PDF tools for Claude: find sensitive content in a PDF, check whether a redacted PDF still exposes sensitive text, and merge, split, extract and edit pages. Omitly never uploads your…
 - [Omni Analytics](omni-analytics.md): Ask questions about your business through Omni's semantic model
 - [Omnicasa](omnicasa.md): Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.
 - [Omnisend MCP](omnisend-mcp.md): Build, analyze, and improve your Omnisend marketing
+- [OnArrival Travel](onarrival-travel.md): Search and book flights and hotels on your OnArrival account. Every booking ends in a payment link you pay on Razorpay's secure page.
 - [OnChainDiligence](onchaindiligence.md): Inspect autonomous payments before execution and independently verify evidence afterward.
 - [OnePay](onepay.md): Get answers about your OnePay accounts from Claude
 - [OneSignal](onesignal-connector.md): Agentic access to OneSignal’s customer engagement platform for messaging, users, and analytics.
@@ -21,6 +23,7 @@
 - [ONLYOFFICE Developer Tools](onlyoffice-developer-tools.md): Agent skills for building integrations with ONLYOFFICE developer SDKs and tools. The README lists the skills the plugin currently ships.
 - [Ontora](ontora.md): Understand how your company works, uncover bottlenecks, and improve processes with knowledge from your team.
 - [Ontra](ontra.md): Query your Ontra data directly from any AI tool
+- [Oorbital](oorbital.md): Oorbi improves your prompts inside the AI you already use, saves what works as reusable Moves, and finds and uses your Moves, your company's and Oorbital's, in the AIs you use, in Oorbi in Chrome and…
 - [Open Targets](open-targets-connector.md): Drug target discovery and prioritisation platform
 - [Open Targets](open-targets.md): Drug target discovery and prioritisation platform. The Open Targets Platform is a comprehensive tool that supports systematic identification and prioritisation of potential therapeutic drug targets…
 - [OpenAI Ads by Markifact](openai-ads-by-markifact.md): Create, manage and report on OpenAI Ads in Claude. Markifact's OpenAI Ads (ChatGPT ads) MCP builds campaigns, ad groups and ads, manages budgets, bids, audiences, pixels and product feeds, and pulls…
@@ -53,6 +56,7 @@
 - [Orion](orion-advisor-solutions.md): Bring Orion Connect portfolio data and Redtail CRM together in Claude — prep for client meetings, capture follow-ups, prioritize your pipeline, and turn report…
 - [Orion by Gravity](orion.md): Get insights from your autonomous AI analyst
 - [Orla Finance Recipes](orla-finance-ai-recipes.md): See who owes you, which bills to pay this week, how long your cash lasts and what is holding up the month close. Attach an export, such as your open invoices, and ask, for example: "Who owes us and…
+- [Orla Finance](orla-finance.md): Bookkeeping in Claude: accounts payable, cash flow, month-end close and bank statement imports. Works with your books in Orla. Skills included, more prompt recipes on orla.finance. Sort transactions…
 - [Orla](orla.md): Your books, open to Claude: accounts and balances, transactions, budgets, net worth, who owes whom. It records and sorts. It cannot move money.
 - [Orshot](orshot-connector.md): Automate Videos, PDFs and Images from templates for marketing, post to social platforms, and track and grow engagement
 - [Orshot](orshot.md): Make videos, social posts, carousels, ads and PDFs from Orshot templates, then post and schedule them. Works with the Orshot connector (https://mcp.orshot.com/mcp): add it and sign in so the skills…
@@ -61,7 +65,7 @@
 - [Otter.ai](otter-ai.md): Unlock your meeting intelligence
 - [Otto Travel](otto-travel.md): Plan, book, and manage business travel
 - [Our World in Data](our-world-in-data.md): Agent skills for working with Our World in Data: search published charts, explorers and articles, fetch the data and metadata behind them, embed charts, and cite the original sources. No API key.
-- [Outliner](outliner.md): Your Apple Notes, Reminders, Calendar, Contacts, Messages and Mail in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere else
+- [Outliner](outliner.md): Your Apple Notes, Reminders, Calendar, Contacts, Messages, Mail and Maps in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere…
 - [Output.ai](outputai.md): Workflow development tools
 - [Outreach](outreach.md): Unleash your team's best performance with Outreach AI
 - [Overstappen.nl](overstappen-nl.md): Vergelijk en bespaar op je vaste lasten

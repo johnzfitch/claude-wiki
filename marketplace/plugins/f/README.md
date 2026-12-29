@@ -47,7 +47,8 @@
 - [Fiscal.ai](fiscal-ai.md): Source-linked public-company financial data and research through the production Fiscal.ai MCP.
 - [Fitch Solutions](fitch-solutions.md): Fitch credit intelligence, inside your AI workflow
 - [Fiverr](fiverr-mcp.md): Find and hire freelancers
-- [Flai Google](flai-google.md): Analyze Google Analytics 4 (GA4) and Google Ads with read-only MCP. Compare campaign spend, traffic, landing pages and conversions.
+- [Flai Google](flai-google.md): Read-only Google Ads and Google Analytics 4 (GA4) analysis with skills for wasted spend, search terms, negative keywords, key event checks, landing pages and conversions.
+- [Flask](flask.md): Make better videos by giving better feedback. Talk and draw over the video to share what you really mean, and your agent makes the next version from it. For Flask (flask.do), the video review app…
 - [Flexpa](flexpa.md): All your health records, from your doctor's office to your health insurance, in one place
 - [Flexport](flexport.md): Make global trade so easy that there will be more of it.
 - [Flint](flint.md): Build and manage websites with Flint's AI website builder through natural conversation.
@@ -64,6 +65,7 @@
 - [Form Creator](form-creator.md): Create Jotform forms and graded quizzes from a description or a file. Find an existing form, preview it, edit fields or notifications, and get a share link or embed code. Review responses, compare…
 - [Form Design & Copy - Automations.app](form-design-copy-automations-app.md): Design website forms and write conversion-focused form copy with 12 skills. Use your website URL and optional brand kit to draft lead capture, email signup, contact, quote request, demo, booking, and…
 - [Form.io](form-io.md): Form.io MCP server + skill library. Bundles the Form.io MCP server and a skill library covering every endpoint in the Form.io API, plus form JSON schema guidance for generating and editing Form.io…
+- [Fountain](fountain.md): Set up Fountain for your podcast: your show, your channels, the look of your clips, and your preferences.
 - [Fourthwall](fourthwall.md): Make custom merch & streetwear
 - [Fragua Data Spain](fragua-data-spain.md): Spanish real estate insights from Fragua by Atlas Real Estate Analytics.
 - [Fragua Data USA](fragua-data-usa.md): U.S. real estate market data from Fragua by Atlas Real Estate Analytics.
@@ -86,6 +88,7 @@
 - [Fundraise Up for Donors](fundraise-up-for-donors.md): Give to a nonprofit without leaving the conversation
 - [Fundraise Up for Organizations](fundraise-up-for-organizations.md): Turn your fundraising data into actionable insights, right in your AI chat
 - [Funnel](funnel.md): Cross-channel marketing analytics across 600+ connectors
+- [FusionAuth](fusionauth.md): Install FusionAuth locally with Docker, add FusionAuth login to an app with OpenID Connect, and answer FusionAuth questions from the docs through the FusionAuth Docs MCP server.
 - [FXMacroData](fxmacrodata.md): Official economic data, release calendars and actual release times, with source-linked charts, release replays and FX backtests.
 - [Fysigo](fysigo.md): 18+ only. Run your Fysigo coaching practice from Claude: training programs, clients and assignments, member-entered peptide and supplement logs and schedules, sleep and recovery, workout logs…
 - [Fyxer](fyxer.md): Search your inbox, and draft replies in your voice

@@ -34,7 +34,7 @@ These Claude Code capabilities are available in the SDK:
 | MCP | Connect external tools and data sources via the Model Context Protocol | [MCP](mcp.md) |
 | Permissions | Control which tools run automatically, which need approval | [Permissions](permissions.md) |
 | Sessions | Maintain context across exchanges, resume or fork later | [Sessions](sessions.md) |
-| Skills, commands, and memory | Load automatically from your project's `.claude/` and from `~/.claude/`, same as Claude Code | [Skills](skills.md), [Commands](skills.md#commands-in-agent-sdk-sessions), [Memory](modifying-system-prompts.md), [Configuration loading](claude-code-features.md) |
+| Skills, commands, and memory | Load automatically from your project's `.claude/` and from `~/.claude/`, same as Claude Code | [Skills](skills.md), [Commands](skills.md#commands-in-agent-sdk-sessions), [Memory](modifying-system-prompts.md#claudemd-files-for-project-level-instructions), [Configuration loading](claude-code-features.md) |
 | Plugins | Package skills, agents, hooks, and MCP servers, and load them by local path | [Plugins](plugins.md) |
 
 ## Get started

@@ -2,7 +2,7 @@
 title: "Connect Claude Code to tools via MCP"
 source_url: https://code.claude.com/docs/en/mcp
 description: "Learn how to connect Claude Code to your tools with the Model Context Protocol."
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Connect Claude Code to tools via MCP
@@ -37,20 +37,21 @@ You can also have Claude scaffold a server for you with the official [`mcp-serve
 
 **1. Install the plugin**
 
-In the VS Code extension or the desktop app, follow [Install a plugin](plugins/install.md#install-a-plugin) instead of this step. In a terminal, start Claude Code by running `claude`, then enter this at its prompt:
+To install in the VS Code extension or desktop app, follow [Install a plugin](plugins/install.md#install-a-plugin).
+
+In a terminal, run `claude`, then paste this command at the Claude Code prompt:
 
 ```
 /plugin install mcp-server-dev@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
+In the panel that opens, select **Install for you (user scope)** to install for all your projects. The install is done when you see `Plugin is now active.`
 
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-If the install summary reports `Run /reload-plugins to apply.`, Claude Code then runs that reload for you. If the reload warns that your next message would re-read the conversation, run `/reload-plugins --force`.
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
 **2. Run the build skill**
+
+To start building your server, run the plugin's build skill at the Claude Code prompt:
 
 ```
 /mcp-server-dev:build-mcp-server
@@ -2103,7 +2104,7 @@ To restrict the connector's skills and unconfigured tools together, change **Def
 
 [Per-tool controls](#organization-controls-on-connector-tools) don't apply to skills.
 
-On devices you manage, developers can also sign in with a personal plan, an API key, or a long-lived token, where your organization's defaults don't apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](server-managed-settings.md#platform-availability):
+On devices you manage, developers can also sign in with a personal plan, an API key, or a long-lived token, where your organization's defaults don't apply. To turn skills off on those devices, set these keys to `true` in a [managed settings file or MDM policy](managed-settings.md#choose-a-delivery-mechanism):
 
 * **`disableDirectMcpSkills`**: turns off skills from servers other than connectors
 * **[`disableClaudeAiConnectors`](#disable-claudeai-connectors)**: turns off the connectors Claude Code fetches, including their skills and tools

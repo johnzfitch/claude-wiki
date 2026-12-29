@@ -1,19 +1,19 @@
 ---
 title: "Abo Fles"
 source_url: https://claude.com/marketplace/plugins/abo-fles
-description: "Picks the right Claude model and effort for every subagent, so cheap jobs stop running on expensive settings. Haiku reads, Sonnet checks, Opus builds, and each task ends with a receipt in real tokens and dollars. Includes specialist reviewers, a question judge, a git guard and a work memo."
-updated: 2026-12-28
+description: "Model routing and cost tracking for Claude Code subagents. Each agent gets the right model and effort, so cheap jobs stop using expensive settings. Haiku reads, Sonnet checks, Opus builds. Every task that uses agents ends with a receipt of token usage in real tokens and dollars. It shows what you spend and what you save. With an agent budget, a multi-agent workflow and specialist reviewers for…"
+updated: 2026-12-29
 ---
 
 # Abo Fles
 
-Picks the right Claude model and effort for every subagent, so cheap jobs stop running on expensive settings. Haiku reads, Sonnet checks, Opus builds, and each task ends with a receipt in real tokens and dollars. Includes specialist reviewers, a question judge, a git guard and a work memo.
+Model routing and cost tracking for Claude Code subagents. Each agent gets the right model and effort, so cheap jobs stop using expensive settings. Haiku reads, Sonnet checks, Opus builds. Every task that uses agents ends with a receipt of token usage in real tokens and dollars. It shows what you spend and what you save. With an agent budget, a multi-agent workflow and specialist reviewers for code review. Also a question judge, a git guard and a work memo. The companion Abo Fles Pane shows it
 
 [Add to Claude](https://claude.ai/plugins/id/a282f861-bb06-4d41-9859-1ac554cef54e%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** Sajadh92
-- **Categories:** Engineering, AI models and agents, Code, Designs and media
+- **Categories:** Engineering, AI models and agents, Code
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/sajadh92/abofles/tree/HEAD/plugins/abofles)
 - **Listed:** December 2026

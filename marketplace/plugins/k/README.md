@@ -7,6 +7,7 @@
 - [KARP Inspector Lite](karp-inspector-lite.md): Semantic codebase search for Claude Desktop. Find code by meaning, not just keywords. Zero API keys, zero setup.
 - [Katana Cloud Inventory](katana-cloud-inventory.md): Run inventory, orders and production in Katana from Claude
 - [Kauneonga](kauneonga.md): Work with your answering service from Claude: check your messages, set up follow-up To Dos, and update who's on call and how they're reached, with your own client portal login.
+- [Keel: Hyperliquid backtesting](keel-hyperliquid-backtesting.md): Backtesting and paper trading for the strategy you describe. Market screener, research, indicators and signals for quant and algo strategies on Hyperliquid perps: crypto, stocks, forex, gold and oil.
 - [Keel](keel.md): Build & backtest Hyperliquid strategies
 - [Keenable](keenable.md): Web search and clean page extraction through Keenable's hosted MCP server, with skills for everyday web research and cited multi-source research. Keyless: no signup or API key.
 - [Kemory Plugin](kemory-plugin.md): Persistent cross-session memory via Kemory: hooks that keep recall quality improving, a skill for using memory well, and opt-in session capture.

@@ -271,7 +271,7 @@ For background code, start your session in auto or `bypassPermissions` mode. If 
 
 ### Stop code in progress
 
-To stop code while Claude is responding or waiting for the code, press `Esc`. To stop background code after Claude finishes responding, run [`/tasks`](commands.md) in the session, select the running task, and press `x`.
+To stop code while Claude is responding or waiting for the code, press `Esc`. To stop background code after Claude finishes responding, run [`/tasks`](commands.md#all-commands) in the session, select the running task, and press `x`.
 
 After you stop the code, check `/tasks` for [subagents](sub-agents.md), [shell commands](interactive-mode.md#background-bash-commands), and [MCP calls](mcp.md#automatic-backgrounding-of-long-tool-calls) that the code started and that are still running. To stop one, select it and press `x`.
 

@@ -2,7 +2,7 @@
 title: "AWS Core"
 source_url: https://claude.com/marketplace/plugins/aws-core
 description: "Build, deploy, and operate applications on AWS. Skills to author infrastructure-as-code (CDK, CloudFormation), use core services (Lambda, API Gateway, Step Functions, ECS/Fargate, ECR, IAM, Amazon Bedrock with Knowledge Bases and Guardrails, AWS Blocks, AWS Amplify), select and operate databases across relational, key-value, document, wide-column, graph, time-series, and in-memory engines (Aurora…"
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # AWS Core
@@ -19,7 +19,7 @@ claude plugin install aws-core@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Engineering, Software and SaaS, AI models and agents, APIs, Code, Databases, Files and documents, Logs and errors, Automation and workflows, Servers and cloud
+- **Categories:** Engineering, AI models and agents, APIs, Code, Databases, Logs and errors, Automation and workflows, Servers and cloud
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/HEAD/plugins/aws-core)
 - **Listed:** May 2026
@@ -40,7 +40,7 @@ Build, deploy, and operate applications on AWS. Skills to author infrastructure-
 - **aws-amplify**: AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static s…
 - **aws-app-monetization**: Sets up pricing and billing for a customer-facing app with paying end users, using AWS App Monetization. Finds what to charge for, recommends plans and prices, creates them after the developer approve…
 - **aws-auth**: Adds user authentication to web and mobile apps with Amazon Cognito (user pools and identity pools) and the AWS Amplify client auth libraries. Covers sign-up/sign-in flows and the login page (Cognito-…
-- **aws-billing-and-cost-management**: Analyze AWS costs, find savings, manage budgets, evaluate Savings Plans and Reserved Instances, right-size EC2/Lambda/RDS/EBS with Compute Optimizer, look up service pricing, query CUR with Athena, de…
+- **aws-billing-and-cost-management**: Analyzes AWS costs, finds savings, manages budgets, evaluates Savings Plans and Reserved Instances, right-sizes EC2/Lambda/RDS/EBS with Compute Optimizer, looks up service pricing, estimates the month…
 - **aws-cdk**: Authors, deploys, and troubleshoots AWS infrastructure using CDK with TypeScript or Python. Covers best practices, stack architecture, and construct patterns. Applies when writing CDK constructs, boot…
 - **aws-cdk-blocks**: Guides building or extending apps with AWS CDK Blocks (formerly AWS Blocks), an Infrastructure-from-Code framework on CDK. Each Block packages an application capability with its infrastructure, the ap…
 - **aws-cloudformation**: Authors, validates, and troubleshoots AWS CloudFormation templates. Covers template authoring with secure defaults, local validation with either cfn-lint or cloudformation-validate, cfn-guard security…

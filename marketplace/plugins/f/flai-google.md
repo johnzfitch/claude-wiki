@@ -1,19 +1,19 @@
 ---
 title: "Flai Google"
 source_url: https://claude.com/marketplace/plugins/flai-google
-description: "Analyze Google Analytics 4 (GA4) and Google Ads with read-only MCP. Compare campaign spend, traffic, landing pages and conversions."
-updated: 2026-12-28
+description: "Read-only Google Ads and Google Analytics 4 (GA4) analysis with skills for wasted spend, search terms, negative keywords, key event checks, landing pages and conversions."
+updated: 2026-12-29
 ---
 
 # Flai Google
 
-Analyze Google Analytics 4 (GA4) and Google Ads with read-only MCP. Compare campaign spend, traffic, landing pages and conversions.
+Read-only Google Ads and Google Analytics 4 (GA4) analysis with skills for wasted spend, search terms, negative keywords, key event checks, landing pages and conversions.
 
 [Add to Claude](https://claude.ai/plugins/id/40ea8484-a5d7-4229-bc8b-a0a93047ecbc%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** FlaiData
-- **Categories:** Marketing, Finances, Websites
+- **Categories:** Marketing, APIs
 - **Source:** [GitHub](https://github.com/flaidata/google-analytics-ads-ai/tree/HEAD/plugins/flai-google)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://github.com/FlaiData/google-analytics-ads-ai), [Documentation](https://github.com/FlaiData/google-analytics-ads-ai/blob/main/docs/MCP_SETUP.md), [Support](https://github.com/FlaiData/google-analytics-ads-ai/issues), [Privacy policy](https://github.com/FlaiData/google-analytics-ads-ai/blob/main/plugins/flai-google/PRIVACY.md)
@@ -27,4 +27,6 @@ Analyze Google Analytics 4 (GA4) and Google Ads with read-only MCP. Compare camp
 
 ### Skills
 
+- **ga4-key-event-check**: This skill should be used when the user asks to "check GA4 key events", "audit GA4 conversion tracking", "why are conversions missing in Google Analytics", "did tracking break", "key events dropped to…
+- **google-ads-wasted-spend**: This skill should be used when the user asks to "find wasted spend", "review search terms", "suggest negative keywords", "clean up Google Ads search queries", "which keywords spend without converting"…
 - **google-reporting**: Analyze Google Analytics and Google Ads, compare campaign performance, and explain trends using the connected read-only tools.

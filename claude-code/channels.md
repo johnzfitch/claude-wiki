@@ -2,7 +2,7 @@
 title: "Push events into a running session with channels"
 source_url: https://code.claude.com/docs/en/channels
 description: "Use channels to push messages, alerts, and webhooks into your Claude Code session from an MCP server. Forward CI results, chat messages, and monitoring events so Claude can react while you're away."
-updated: 2026-12-21
+updated: 2026-12-29
 ---
 
 # Push events into a running session with channels
@@ -36,18 +36,15 @@ Open [BotFather](https://t.me/BotFather) in Telegram and send `/newbot`. Give it
 
 **2. Install the plugin**
 
-Start Claude Code by running `claude` in your terminal, then enter this at its prompt:
+To install the Telegram plugin, run `claude` in your terminal, then paste this command at the Claude Code prompt:
 
 ```
 /plugin install telegram@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
+In the panel that opens, select **Install for you (user scope)** to have the plugin in all your projects. The install is done when you see `Plugin is now active.`
 
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-When the install asks for an installation scope, choose the user scope option so the plugin is available across all your projects. Check the install summary: if it reports `Run /reload-plugins to apply.`, see [Apply plugin changes without restarting](plugins/cli-reference.md#reload-plugins) to make the plugin's configure command available.
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
 **3. Configure your token**
 
@@ -61,11 +58,19 @@ This saves it to `~/.claude/channels/telegram/.env`. You can also set `TELEGRAM_
 
 **4. Restart with channels enabled**
 
-Exit Claude Code and restart with the channel flag. This starts the Telegram plugin, which begins polling for messages from your bot:
+To let messages to your bot reach the session, exit Claude Code and restart with the channel flag:
 
 ```bash
 claude --channels plugin:telegram@claude-plugins-official
 ```
+
+Then, to start the plugin's [MCP server](mcp.md#plugin-provided-mcp-servers) with your token, reconnect it at the Claude Code prompt:
+
+```
+/mcp reconnect plugin:telegram:telegram
+```
+
+You see `Reconnected to plugin:telegram:telegram` when it starts.
 
 **5. Pair your account**
 
@@ -114,18 +119,15 @@ Open the generated URL to add the bot to your server.
 
 **4. Install the plugin**
 
-Start Claude Code by running `claude` in your terminal, then enter this at its prompt:
+To install the Discord plugin, run `claude` in your terminal, then paste this command at the Claude Code prompt:
 
 ```
 /plugin install discord@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
+In the panel that opens, select **Install for you (user scope)** to have the plugin in all your projects. The install is done when you see `Plugin is now active.`
 
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-When the install asks for an installation scope, choose the user scope option so the plugin is available across all your projects. Check the install summary: if it reports `Run /reload-plugins to apply.`, see [Apply plugin changes without restarting](plugins/cli-reference.md#reload-plugins) to make the plugin's configure command available.
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
 **5. Configure your token**
 
@@ -139,11 +141,19 @@ This saves it to `~/.claude/channels/discord/.env`. You can also set `DISCORD_BO
 
 **6. Restart with channels enabled**
 
-Exit Claude Code and restart with the channel flag. This connects the Discord plugin so your bot can receive and respond to messages:
+To let messages to your bot reach the session, exit Claude Code and restart with the channel flag:
 
 ```bash
 claude --channels plugin:discord@claude-plugins-official
 ```
+
+Then, to start the plugin's [MCP server](mcp.md#plugin-provided-mcp-servers) with your token, reconnect it at the Claude Code prompt:
+
+```
+/mcp reconnect plugin:discord:discord
+```
+
+You see `Reconnected to plugin:discord:discord` when it starts.
 
 **7. Pair your account**
 
@@ -178,20 +188,15 @@ If the prompt doesn't appear or you clicked Don't Allow, grant access manually u
 
 **2. Install the plugin**
 
-Start Claude Code by running `claude` in your terminal, then enter this at its prompt:
+To install the iMessage plugin, run `claude` in your terminal, then paste this command at the Claude Code prompt:
 
 ```
 /plugin install imessage@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
+In the panel that opens, select **Install for you (user scope)** to have the plugin in all your projects. The install is done when you see `Plugin is now active.`
 
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-When the install asks for an installation scope, choose the user scope option so the plugin is available across all your projects.
-
-If the install summary reports `Run /reload-plugins to apply.`, you don't need to act on it here, because restarting in the next step picks up the plugin.
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
 **3. Restart with channels enabled**
 
@@ -232,20 +237,15 @@ To try the fakechat demo, you'll need:
 
 **1. Install the fakechat channel plugin**
 
-Start Claude Code by running `claude` in your terminal, then enter the install command at its prompt:
+To install the fakechat plugin, run `claude` in your terminal, then paste this command at the Claude Code prompt:
 
 ```text
 /plugin install fakechat@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
+In the panel that opens, select **Install for you (user scope)** to have the plugin in all your projects. The install is done when you see `Plugin is now active.`
 
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-When the install asks for an installation scope, choose the user scope option so the plugin is available across all your projects.
-
-If the install summary reports `Run /reload-plugins to apply.`, you don't need to act on it here, because restarting in the next step picks up the plugin.
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
 **2. Restart with the channel enabled**
 

@@ -2,7 +2,7 @@
 title: "Feature availability"
 source_url: https://code.claude.com/docs/en/feature-availability
 description: "Compare which Claude Code features work on each Anthropic subscription plan, the Anthropic Console, and cloud providers such as Amazon Bedrock and Google Cloud."
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Feature availability
@@ -201,7 +201,7 @@ In Enterprise organizations with the [HIPAA configuration](hipaa-setup.md) appli
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Cloud sessions](claude-code-on-the-web.md) | ✓ | ✓ | ✓ | ✓ | ✓ <sup>[6](#availability-by-subscription-plan)</sup> |
 | [Cloud scheduled tasks](routines.md) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [`/big-bets`](claude-code-on-the-web.md#find-high-value-work-with-big-bets) | ✗ | ✓ | ✓ | [Premium seats](../help/plans-team/what-is-the-team-plan.md) | Owner-enabled <sup>[6](#availability-by-subscription-plan)</sup> |
+| [`/big-bets`](claude-code-on-the-web.md#find-high-value-work-with-big-bets) | ✗ | ✓ | ✓ | [Premium seats](../help/plans-team/what-is-the-team-plan.md) | ✗ |
 | [Remote Control](remote-control.md) | ✓ | ✓ | ✓ | Owner-enabled | Owner-enabled |
 | Voice calls in [Desktop, claude.ai/code](desktop.md#talk-to-claude-in-a-voice-call), and [mobile cloud sessions](mobile.md#start-and-monitor-cloud-sessions) | ✓ | ✓ | ✓ | ✓ | ✗ |
 | [Channels](channels.md) | ✓ | ✓ | ✓ | Admin-enabled | Admin-enabled |

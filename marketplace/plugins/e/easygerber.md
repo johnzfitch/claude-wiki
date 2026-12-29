@@ -2,7 +2,7 @@
 title: "EasyGerber"
 source_url: https://claude.com/marketplace/plugins/easygerber
 description: "AI PCB design, layout, and routing"
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # EasyGerber
@@ -26,4 +26,4 @@ AI PCB design, layout, and routing
 
 ### Skills
 
-- **easygerber**: Create, inspect, revise, export, or explicitly delete EasyGerber circuit boards, or submit user-requested EasyGerber feedback, using its remote MCP tools. Use for EasyGerber board work, bug reports, a…
+- **easygerber**: Create, inspect, revise, export, or explicitly delete EasyGerber circuit boards, manage saved Part Lists, or submit user-requested EasyGerber feedback using its remote MCP tools. Use for EasyGerber bo…

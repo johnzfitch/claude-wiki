@@ -62,6 +62,7 @@
 - [Resolume Wire MCP Server](resolume-wire-mcp-server.md): Control Resolume Wire using natural language
 - [Restream](restream.md): Create and manage live streams on 30+ destinations
 - [Resy](resy.md): Find and book restaurants instantly
+- [Reteno](reteno.md): Reteno email creation, editing, localization, analytics, deliverability, Business Profile updates, segments and workflows
 - [Retool](retool.md): Build production apps and manage Retool with AI agents
 - [Revax](revax.md): MCP for Revax's tax research platform with cited answers across 30+ juristictions.
 - [Revealed](revealed.md): Always-on sales intelligence for healthcare

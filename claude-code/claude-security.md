@@ -2,7 +2,7 @@
 title: "Scan your codebase for vulnerabilities"
 source_url: https://code.claude.com/docs/en/claude-security
 description: "Install the Claude Security plugin to scan your codebase for vulnerabilities in a Claude Code session and turn findings into patches you review and apply."
-updated: 2026-12-19
+updated: 2026-12-29
 ---
 
 # Scan your codebase for vulnerabilities
@@ -48,22 +48,15 @@ On a third-party provider, the `sonnet` alias can resolve to a different version
 
 In the VS Code extension or the desktop app, install it by following [Install a plugin](plugins/install.md#install-a-plugin).
 
-In a terminal, start Claude Code by running `claude`, then enter this at its prompt to install from the [official Anthropic marketplace](plugins/anthropic-marketplaces.md):
+To install the plugin in a terminal from the [official Anthropic marketplace](plugins/anthropic-marketplaces.md), run `claude`, then paste this command at the Claude Code prompt:
 
 ```text
 /plugin install claude-security@claude-plugins-official
 ```
 
-If you're asked for an [install scope](plugins/install.md#choose-an-install-scope), choose user scope to have the plugin in every project.
+In the panel that opens, select **Install for you (user scope)** to have the plugin in all your projects. When you see `Plugin is now active.`, you're ready to [scan and fix your codebase](#scan-and-fix-your-codebase).
 
-If the install fails, match the message Claude Code reports:
-
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "claude-security" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-Check the install summary. If it reports `Run /reload-plugins to apply.`, see [Apply plugin changes without restarting](plugins/cli-reference.md#reload-plugins) to activate the plugin in your current session.
-
-Once the plugin is active, you're ready to [scan and fix your codebase](#scan-and-fix-your-codebase).
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
 ### Update the plugin
 

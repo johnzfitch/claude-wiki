@@ -2,7 +2,7 @@
 title: "Explore the .claude directory"
 source_url: https://code.claude.com/docs/en/claude-directory
 description: "Where Claude Code reads CLAUDE.md, settings.json, hooks, skills, commands, subagents, workflows, rules, and auto memory. Explore the .claude directory in your project and ~/.claude in your home directory."
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Explore the .claude directory
@@ -230,7 +230,7 @@ The following table shows where common changes belong:
 | Give Claude project context and conventions | `CLAUDE.md` | project or global | [Memory](memory.md) |
 | Allow or block specific tool calls | `settings.json` `permissions` or `hooks` | project or global | [Permissions](permissions.md), [Hooks](hooks.md) |
 | Run a script before or after tool calls | `settings.json` `hooks` | project or global | [Hooks](hooks.md) |
-| Set environment variables for the session | `settings.json` `env` | project or global | [Settings](settings-reference.md#all-settings) |
+| Set environment variables for the session | `settings.json` `env` | project or global | [Settings](settings-reference.md#env) |
 | Keep personal overrides out of git | `settings.local.json` | project only | [Settings scopes](settings.md#settings-files-and-who-they-affect) |
 | Add a prompt or capability you invoke with `/name` | `skills/<name>/SKILL.md` | project or global | [Skills](skills.md) |
 | Define a specialized subagent with its own tools | `agents/*.md` | project or global | [Subagents](sub-agents.md) |
@@ -341,12 +341,7 @@ Session files in `sessions/`, auto memory, and Claude Desktop and Cowork transcr
   Claude Code can't tell from these files whether a session on another machine or in another container is running. If you share `~/.claude` between several machines or containers, a running session can be missing from [`claude agents --json`](agent-view.md#list-sessions-as-json).
 * **`seed-admin/`**: scratch git directories Claude Code makes while packaging your repository for an [ultrareview](ultrareview.md) or a [cloud session upload](claude-code-on-the-web.md#send-local-repositories-without-github). When an upload ends, or in a later session if it was interrupted, Claude Code removes that upload's directory and leaves `seed-admin/` in place.
 * **Auto memory**: the sweep doesn't delete the memory files in a project's [auto memory](memory.md#auto-memory) directory, `projects/<project>/memory/`. Claude Code removes that directory only if it has been empty for the whole retention period. Before v2.1.228, the sweep treated folders inside the memory directory as session data and could delete old files beneath it.
-* **Claude Desktop and Cowork transcripts**: Claude Code keeps the transcript of a session you started or most recently continued in Claude Desktop or Cowork at any age. To give these transcripts an age limit, set [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays). Requires Claude Code v2.1.248 or later; earlier versions delete them after `cleanupPeriodDays`.
-
-  Claude Code deletes these transcripts after `cleanupPeriodDays` instead in cases such as these:
-
-  * [Managed settings](managed-settings.md) set `cleanupPeriodDays`
-  * The [HIPAA configuration applies to your sessions](hipaa-setup.md#check-how-developers-sign-in-and-connect)
+* **Claude Desktop and Cowork transcripts**: see [Code tab transcript retention](#code-tab-transcript-retention) and [Cowork transcript retention](#cowork-transcript-retention).
 
 Claude Code skips the age-based sweep in these cases:
 
@@ -356,6 +351,19 @@ Claude Code skips the age-based sweep in these cases:
 When [managed settings](managed-settings.md) provide `cleanupPeriodDays`, Claude Code runs the sweep at the managed value even when a lower-priority settings file has errors.
 
 To check that the machines in your organization run the sweep with the retention period you set, see [Check the retention sweep](monitoring-usage.md#check-the-retention-sweep).
+
+#### Code tab transcript retention
+
+By default, Claude Code keeps transcripts of sessions you started or last continued in Claude Desktop's [Code tab](desktop.md) at any age. To set a limit, see the [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays) setting and its version requirement.
+
+Claude Code ignores any limit and deletes these transcripts after `cleanupPeriodDays` when your organization's configuration requires it, for example:
+
+* `cleanupPeriodDays` from [managed settings](managed-settings.md#where-each-mechanism-stores-the-policy) is in effect
+* The [HIPAA configuration applies to your sessions](hipaa-setup.md#check-how-developers-sign-in-and-connect)
+
+#### Cowork transcript retention
+
+Claude Code doesn't delete the transcripts of a closed local Cowork session, however old they are. Claude Desktop can delete them, for example under the [HIPAA configuration](../claude-apps/cowork/hipaa-setup.md#when-claude-desktop-deletes-cowork-tasks). While a session is open, Claude Code can delete transcripts that the session no longer uses, such as when `cleanupPeriodDays` from [managed settings](managed-settings.md#where-and-when-a-policy-applies) is in effect in the session.
 
 ### Session scratchpad directory
 
@@ -403,7 +411,7 @@ Depending on which features you use, `~/.claude/` also holds files that the tabl
 Transcripts and history are not encrypted at rest. OS file permissions are the only protection. If a tool reads a `.env` file or a command prints a credential, that value is written to `projects/<project>/<session>.jsonl`. You can reduce exposure in the following ways:
 
 * Lower `cleanupPeriodDays` to shorten how long Claude Code keeps transcripts
-* Set [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays) to give Claude Desktop and Cowork transcripts an age limit too
+* To give transcripts from Claude Desktop's Code tab an age limit too, see the [`desktopSessionCleanupPeriodDays`](settings-reference.md#desktopsessioncleanupperioddays) setting and its version requirement
 * Skip writing transcripts with one of these options. With any of them, some session files are still saved to disk, such as [debug logs](#cleaned-up-automatically) while debug logging is on.
   * **Interactive, `-p`, or Agent SDK session**: set the [`CLAUDE_CODE_SKIP_PROMPT_HISTORY`](env-vars.md) environment variable, which also skips prompt history
   * **`-p` session**: pass the `--no-session-persistence` flag

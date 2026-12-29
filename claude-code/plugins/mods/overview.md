@@ -2,7 +2,7 @@
 title: "Mods overview"
 source_url: https://code.claude.com/docs/en/plugins/mods/overview
 description: "Add panes, commands, and tool call rules to Claude Code with a mod. See what a mod can do, how to make or install one, and where mods run."
-updated: 2026-12-17
+updated: 2026-12-29
 ---
 
 # Mods overview
@@ -20,7 +20,7 @@ Settings hooks, skills, status lines, and MCP servers work from outside Claude C
 * **Redraw Claude Code's interface**: replace or restyle parts Claude Code draws itself, such as a tool call's row or the spinner. See [Change what Claude Code already draws](interface.md#change-what-claude-code-already-draws).
 * **Step into a tool call or a request**: for example, hold a tool call while you ask the user a question, answer it without running the tool, or send one request to a different model. See [Guard or change a tool call](events.md#guard-or-change-a-tool-call) and [Follow a turn](events.md#follow-a-turn).
 * **Run your own code on a command**: a `/command` that runs your function at once, with no Claude turn, even while Claude is working. See [Add a command or a tool](api.md#add-a-command-or-a-tool).
-* **Share data between hooks**: a mod's hooks share the variables in its file, so what one hook records, another can show. For example, one hook can count tool calls while another shows the count beside the spinner, or one can read each request's token usage while another charts it in a pane. See [React to events](events.md).
+* **Share data between hooks**: a mod's hooks share the variables in its file, so what one hook records, another can show. For example, one hook can count tool calls while another shows the count beside the spinner. See [How a mod works](#how-a-mod-works).
 
 Mods work in the Claude Code CLI, the Code tab of the Claude Desktop app, and the VS Code extension. See [Where mods run](#where-mods-run) for how they behave elsewhere, such as in `claude -p` and cloud sessions. If a settings hook, a skill, or an MCP server already does what you need, [compare them](#compare-mods-settings-hooks-skills-and-mcp-servers) before you write a mod. To manage mods for an organization, see [Manage mods for your organization](admin.md).
 

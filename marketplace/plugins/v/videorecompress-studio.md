@@ -1,19 +1,19 @@
 ---
 title: "VideoRecompress Studio"
 source_url: https://claude.com/marketplace/plugins/videorecompress-studio
-description: "VideoRecompress Studio on your Windows PC from your AI agent: shrinking video files with H.265/AV1 and GPU encoding, one file or a whole folder. Runs locally on your files."
-updated: 2026-12-28
+description: "Shrink video files on your Windows PC with H.265/AV1 and GPU encoding, a whole folder at a time. Runs on your own PC."
+updated: 2026-12-29
 ---
 
 # VideoRecompress Studio
 
-VideoRecompress Studio on your Windows PC from your AI agent: shrinking video files with H.265/AV1 and GPU encoding, one file or a whole folder. Runs locally on your files.
+Shrink video files on your Windows PC with H.265/AV1 and GPU encoding, a whole folder at a time. Runs on your own PC.
 
 [Add to Claude](https://claude.ai/plugins/id/e1246186-5ec6-457e-a851-de6ab6ffc811%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** ContentaSoft AB
-- **Categories:** Photos and videos (my own), Designs and media, Files and documents
+- **Categories:** Photos and videos (my own), Files and documents
 - **Source:** [GitHub](https://github.com/contentasoftware/videorecompress-studio-plugin)
 - **Listed:** October 2026
 - **More info:** [Developer website](https://www.contenta-software.com/videorecompress/)
@@ -26,7 +26,7 @@ VideoRecompress Studio on your Windows PC from your AI agent: shrinking video fi
 
 ### Skills
 
-- **contenta-video**: Compress and re-encode video files with the VideoRecompress Studio CLI (videorecompress). Use when the user asks to shrink videos, convert to H.265/HEVC, AV1 or VP9, prepare videos for WhatsApp, Disco…
+- **contenta-video**: Shrink and re-encode videos on the user's own Windows PC with VideoRecompress Studio (the videorecompress command line and this plugin's MCP tools). Use when the user asks to make a video that is too…
 
 ### Commands
 

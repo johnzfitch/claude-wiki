@@ -2,7 +2,7 @@
 title: "Configure auto mode"
 source_url: https://code.claude.com/docs/en/auto-mode-config
 description: "Tell the auto mode classifier which repos, buckets, and domains your organization trusts, set your own block and allow rules, and inspect your config."
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 # Configure auto mode
@@ -273,7 +273,7 @@ In auto mode, Claude can read deny rules from your settings so that it can avoid
 
 ## Edit rules from `/permissions`
 
-To view and edit classifier rules and `environment` entries without opening a settings file, run [`/permissions`](permissions.md#manage-permissions) in the CLI and select the **Auto mode** tab. The tab requires Claude Code v2.1.246 or later, and it appears only when [auto mode is available](permission-modes.md#eliminate-permission-prompts-with-auto-mode) to your session.
+To view and edit classifier rules and `environment` entries without opening a settings file, run [`/permissions`](permissions.md#manage-permissions) in the CLI and select the **Auto mode** tab. The tab appears only when [auto mode is available](permission-modes.md#eliminate-permission-prompts-with-auto-mode) to your session.
 
 Claude Code shows entries from [managed settings](server-managed-settings.md) or the `--settings` flag as read-only, and saves every change you make on the tab to `~/.claude/settings.json`.
 

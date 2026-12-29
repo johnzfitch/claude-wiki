@@ -2,7 +2,7 @@
 title: "Set up Claude Code in a monorepo or large codebase"
 source_url: https://code.claude.com/docs/en/large-codebases
 description: "Configure Claude Code for monorepos and large single-tree codebases with nested CLAUDE.md files, sparse worktrees, code intelligence, and per-package skills so Claude stays focused on the code you're working in."
-updated: 2026-12-20
+updated: 2026-12-29
 ---
 
 # Set up Claude Code in a monorepo or large codebase
@@ -200,12 +200,9 @@ The official marketplace has plugins for TypeScript, Python, Go, Rust, and other
 /plugin install typescript-lsp@claude-plugins-official
 ```
 
-If the install fails, match the message Claude Code reports:
+To fix an install error, search for its message in [Troubleshoot plugins](plugins/troubleshooting.md).
 
-* `Marketplace "claude-plugins-official" not found`: add the marketplace with `/plugin marketplace add anthropics/claude-plugins-official`, then retry the install.
-* `Plugin "<name>" not found in marketplace "claude-plugins-official"`: your local copy of the marketplace catalog may be out of date. Refresh it with `/plugin marketplace update claude-plugins-official`, then retry the install. If the retry prints the same message, see [Plugin not found in marketplace](plugins/troubleshooting.md#plugin-name-not-found-in-marketplace-marketplace).
-
-To turn a plugin on for everyone in the repository, add it to the [`enabledPlugins` project setting](settings-reference.md#plugins-and-skills). Each person still [installs it](plugins/loading.md#enabled-in-project-settings-but-not-installed).
+To turn a plugin on for everyone in the repository, add it to the [`enabledPlugins` project setting](settings-reference.md#enabledplugins). Each person still [installs it](plugins/loading.md#enabled-in-project-settings-but-not-installed).
 
 Code intelligence plugins require the language's language server binary on each developer's machine. See [which binary each language requires](plugins/code-intelligence.md). Installing from the official marketplace requires network access to GitHub, where the marketplace is hosted. On a restricted network, [add the marketplace from an internal Git host or local path](plugins/install.md#add-a-marketplace) instead.
 

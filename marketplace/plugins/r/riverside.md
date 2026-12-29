@@ -2,7 +2,7 @@
 title: "Riverside"
 source_url: https://claude.com/marketplace/plugins/riverside
 description: "Riverside podcast and recording platform. Browse recordings, search transcripts, manage content, and publish clips to YouTube, TikTok, and Instagram."
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 # Riverside
@@ -12,7 +12,7 @@ Riverside podcast and recording platform. Browse recordings, search transcripts,
 [Add to Claude](https://claude.ai/plugins/id/c4475daa-cdd2-40dc-98d5-3d6f89608a91%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
-- **Categories:** Music, Designs and media, Files and documents, Music and podcasts, Websites
+- **Categories:** Designs and media, Music and podcasts, Websites
 - **Source:** [GitHub](https://github.com/riversidefm/riverside-mcp-public)
 - **Listed:** August 2026
 - **More info:** [Developer website](https://riverside.com/)
@@ -32,4 +32,4 @@ Riverside podcast and recording platform. Browse recordings, search transcripts,
 - **setup**: Use when installing or connecting Riverside on Claude Code, Cursor, ChatGPT, or Codex; when authentication, 401, auth-loop, tool-not-found, account, or plan issues prevent tools from working; or when…
 - **social-publishing**: Use when the user wants to post, share, publish, upload, or schedule a Riverside clip or edit (including one they describe by what was said), an image from their Riverside media library, or a caption-…
 - **studio-prep**: Use when the user wants to import or paste a prep doc, outline, run of show, or talking points into the teleprompter script of a Riverside studio, or to read, replace, or add to that script before a r…
-- **video-editing**: Use when the user wants to cut, trim, clean up, caption, lay out, crop, brand, add overlays, stock media or music to, or otherwise change the content of a Riverside edit, or to turn a raw recording in…
+- **video-editing**: Use when the user wants to change a Riverside edit (cuts, trims, cleanup, captions, layout, crop, color correction, color grading, branding, overlays, stock media or music) or turn a raw recording int…

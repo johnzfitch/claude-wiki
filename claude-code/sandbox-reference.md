@@ -103,7 +103,7 @@ Programs configured in Claude Code can run with the same access you have on your
 
 * Command [hooks](hooks.md)
 * Local [MCP servers](mcp.md)
-* [Plugin](plugins/security.md) LSP servers and monitors
+* [Plugin](plugins/security.md#understand-what-a-plugin-can-do) LSP servers and monitors
 * [Mods](plugins/mods/overview.md#what-a-mod-can-reach)
 * Your [status line](statusline.md) command and [`apiKeyHelper`](settings-reference.md#apikeyhelper) script
 

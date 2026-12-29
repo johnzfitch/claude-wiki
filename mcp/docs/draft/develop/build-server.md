@@ -2,7 +2,7 @@
 title: "Build an MCP server"
 source_url: https://modelcontextprotocol.io/docs/draft/develop/build-server
 description: "Get started building your own server to use in Claude for Desktop and other clients."
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 # Build an MCP server
@@ -975,701 +975,6 @@ This tells Claude for Desktop:
 
 Save the file, and restart **Claude for Desktop**.
 
-**Java**
-
-> [!NOTE]
-> This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Java SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](../../../spec/draft/basic/versioning.md#backward-compatibility-with-initialization-based-versions).
-
-> [!NOTE]
-> This is a quickstart demo based on Spring AI MCP auto-configuration and boot starters.
-> To learn how to create sync and async MCP Servers, manually, consult the [Java SDK Server](https://java.sdk.modelcontextprotocol.io/) documentation.
-
-Let's get started with building our weather server!
-[You can find the complete code for what we'll be building here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-stdio-server)
-
-For more information, see the [MCP Server Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) reference documentation.
-For manual MCP Server implementation, refer to the [MCP Server Java SDK documentation](https://java.sdk.modelcontextprotocol.io/).
-
-### Logging in MCP Servers
-
-When implementing MCP servers, be careful about how you handle logging:
-
-**For STDIO-based servers:** Never use `System.out.println()` or `System.out.print()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.
-
-**For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
-
-### Best Practices
-
-* Use a logging library that writes to stderr or files.
-* Ensure any configured logging library will not write to stdout.
-
-### System requirements
-
-* Java 17 or higher installed.
-* [Spring Boot 4.1.x](https://docs.spring.io/spring-boot/installing.html) or higher
-
-### Set up your environment
-
-Use the [Spring Initializer](https://start.spring.io/) to bootstrap the project.
-
-You will need to add the following dependencies:
-
-**Maven**
-
-```xml
-<dependencies>
-      <dependency>
-          <groupId>org.springframework.ai</groupId>
-          <artifactId>spring-ai-starter-mcp-server</artifactId>
-      </dependency>
-
-      <dependency>
-          <groupId>org.springframework</groupId>
-          <artifactId>spring-web</artifactId>
-      </dependency>
-</dependencies>
-```
-
-**Gradle**
-
-```groovy
-dependencies {
-  implementation "org.springframework.ai:spring-ai-starter-mcp-server"
-  implementation "org.springframework:spring-web"
-}
-```
-
-Then configure your application by setting the application properties:
-
-**`application.properties`**
-
-```bash
-spring.main.bannerMode=off
-logging.pattern.console=
-```
-
-**`application.yml`**
-
-```yaml
-logging:
-  pattern:
-    console:
-spring:
-  main:
-    banner-mode: off
-```
-
-The [Server Configuration Properties](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html#_configuration_properties) documents all available properties.
-
-Now let's dive into building your server.
-
-## Building your server
-
-### Weather Service
-
-Let's implement a [WeatherService.java](https://github.com/spring-projects/spring-ai-examples/blob/main/model-context-protocol/weather/starter-stdio-server/src/main/java/org/springframework/ai/mcp/sample/server/WeatherService.java) that uses a REST client to query the data from the National Weather Service API:
-
-```java
-@Service
-public class WeatherService {
-
-	private final RestClient restClient;
-
-	public WeatherService() {
-		this.restClient = RestClient.builder()
-			.baseUrl("https://api.weather.gov")
-			.defaultHeader("Accept", "application/geo+json")
-			.defaultHeader("User-Agent", "WeatherApiClient/1.0 (your@email.com)")
-			.build();
-	}
-
-  @Tool(description = "Get weather forecast for a specific latitude/longitude")
-  public String getWeatherForecastByLocation(
-      double latitude,   // Latitude coordinate
-      double longitude   // Longitude coordinate
-  ) {
-      // Returns detailed forecast including:
-      // - Temperature and unit
-      // - Wind speed and direction
-      // - Detailed forecast description
-  }
-
-  @Tool(description = "Get weather alerts for a US state")
-  public String getAlerts(
-      @ToolParam(description = "Two-letter US state code (e.g. CA, NY)") String state
-  ) {
-      // Returns active alerts including:
-      // - Event type
-      // - Affected area
-      // - Severity
-      // - Description
-      // - Safety instructions
-  }
-
-  // ......
-}
-```
-
-The `@Service` annotation will auto-register the service in your application context.
-The Spring AI `@Tool` annotation makes it easy to create and maintain MCP tools.
-
-The auto-configuration will automatically register these tools with the MCP server.
-
-### Create your Boot Application
-
-```java
-@SpringBootApplication
-public class McpServerApplication {
-
-	public static void main(String[] args) {
-		SpringApplication.run(McpServerApplication.class, args);
-	}
-
-	@Bean
-	public ToolCallbackProvider weatherTools(WeatherService weatherService) {
-		return  MethodToolCallbackProvider.builder().toolObjects(weatherService).build();
-	}
-}
-```
-
-Uses the `MethodToolCallbackProvider` utils to convert the `@Tool` methods into actionable callbacks used by the MCP server.
-
-### Running the server
-
-Finally, let's build the server:
-
-```bash
-./mvnw clean install
-```
-
-This will generate an `mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar` file within the `target` folder.
-
-Let's now test your server from an existing MCP host, Claude for Desktop.
-
-## Testing your server with Claude for Desktop
-
-First, make sure you have Claude for Desktop installed.
-[You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
-
-We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
-To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
-Make sure to create the file if it doesn't exist.
-
-For example, if you have [VS Code](https://code.visualstudio.com/) installed:
-
-**Linux**
-
-```bash
-code ~/.config/Claude/claude_desktop_config.json
-```
-
-**macOS**
-
-```bash
-code ~/Library/Application\ Support/Claude/claude_desktop_config.json
-```
-
-**Windows**
-
-```powershell
-code $env:AppData\Claude\claude_desktop_config.json
-```
-
-You'll then add your servers in the `mcpServers` key.
-The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
-
-In this case, we'll add our single weather server like so:
-
-**macOS/Linux**
-
-```json
-{
-  "mcpServers": {
-    "spring-ai-mcp-weather": {
-      "command": "java",
-      "args": [
-        "-Dspring.ai.mcp.server.stdio=true",
-        "-jar",
-        "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
-      ]
-    }
-  }
-}
-```
-
-**Windows**
-
-```json
-{
-  "mcpServers": {
-    "spring-ai-mcp-weather": {
-      "command": "java",
-      "args": [
-        "-Dspring.ai.mcp.server.stdio=true",
-        "-jar",
-        "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
-      ]
-    }
-  }
-}
-```
-
-> [!NOTE]
-> Make sure you pass in the absolute path to your server.
-
-This tells Claude for Desktop:
-
-1. There's an MCP server named "spring-ai-mcp-weather"
-2. To launch it by running `java -Dspring.ai.mcp.server.stdio=true -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
-
-Save the file, and restart **Claude for Desktop**.
-
-## Testing your server with Java client
-
-### Create an MCP Client manually
-
-Use the `McpClient` to connect to the server:
-
-```java
-var stdioParams = ServerParameters.builder("java")
-  .args("-Dspring.ai.mcp.server.stdio=true", "-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
-  .build();
-
-var stdioTransport = new StdioClientTransport(stdioParams, McpJsonDefaults.getMapper());
-
-var mcpClient = McpClient.sync(stdioTransport).build();
-
-mcpClient.initialize();
-
-ListToolsResult toolsList = mcpClient.listTools();
-
-CallToolResult weather = mcpClient.callTool(
-  new CallToolRequest("getWeatherForecastByLocation",
-      Map.of("latitude", 47.6062, "longitude", -122.3321)));
-
-CallToolResult alert = mcpClient.callTool(
-  new CallToolRequest("getAlerts", Map.of("state", "NY")));
-
-mcpClient.closeGracefully();
-```
-
-### Use MCP Client Boot Starter
-
-Create a new boot starter application using the `spring-ai-starter-mcp-client` dependency:
-
-```xml
-<dependency>
-    <groupId>org.springframework.ai</groupId>
-    <artifactId>spring-ai-starter-mcp-client</artifactId>
-</dependency>
-```
-
-and set the `spring.ai.mcp.client.stdio.servers-configuration` property to point to your `claude_desktop_config.json`.
-You can reuse the existing Anthropic Desktop configuration:
-
-```properties
-spring.ai.mcp.client.stdio.servers-configuration=file:PATH/TO/claude_desktop_config.json
-```
-
-When you start your client application, the auto-configuration will automatically create MCP clients from the claude_desktop_config.json.
-
-For more information, see the [MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html) reference documentation.
-
-## More Java MCP Server examples
-
-The [starter-webflux-server](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-webflux-server) demonstrates how to create an HTTP-based MCP server with the WebFlux starter.
-Set the `spring.ai.mcp.server.protocol=STREAMABLE` property to serve it over Streamable HTTP.
-It showcases how to define and register MCP Tools, Resources, and Prompts, using the Spring Boot's auto-configuration capabilities.
-
-**Kotlin**
-
-> [!NOTE]
-> This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](../../../spec/draft/basic/versioning.md#backward-compatibility-with-initialization-based-versions).
-
-Let's get started with building our weather server! [You can find the complete code for what we'll be building here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/weather-stdio-server)
-
-### Prerequisite knowledge
-
-This quickstart assumes you have familiarity with:
-
-* Kotlin
-* LLMs like Claude
-
-### Logging in MCP Servers
-
-When implementing MCP servers, be careful about how you handle logging:
-
-**For STDIO-based servers:** Never use `println()`, as it writes to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.
-
-**For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
-
-### Best Practices
-
-* Use a logging library that writes to stderr or files.
-
-### System requirements
-
-* JDK 17 or higher installed.
-
-### Set up your environment
-
-First, let's install `java` and `gradle` if you haven't already.
-You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/).
-Verify your `java` installation:
-
-```bash
-java --version
-```
-
-Now, let's create and set up your project:
-
-**macOS/Linux**
-
-```bash
-# Create a new directory for our project
-mkdir weather
-cd weather
-
-# Initialize a new kotlin project
-gradle init
-```
-
-**Windows**
-
-```powershell
-# Create a new directory for our project
-md weather
-cd weather
-
-# Initialize a new kotlin project
-gradle init
-```
-
-After running `gradle init`, select **Application** as the project type, **Kotlin** as the programming language.
-
-Alternatively, you can create a Kotlin application using the [IntelliJ IDEA project wizard](https://kotlinlang.org/docs/jvm-get-started.html).
-
-After creating the project, replace the contents of your `build.gradle.kts` with:
-
-**`build.gradle.kts`**
-
-```kotlin
-// Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
-val mcpVersion = "0.16.0"
-val ktorVersion = "3.2.3"
-val slf4jVersion = "2.0.17"
-
-plugins {
-    kotlin("jvm") version "2.3.20"
-    kotlin("plugin.serialization") version "2.3.20"
-    id("com.gradleup.shadow") version "8.3.9"
-    application
-}
-
-repositories {
-    mavenCentral()
-}
-
-application {
-    mainClass.set("MainKt")
-}
-
-dependencies {
-    implementation("io.modelcontextprotocol:kotlin-sdk:$mcpVersion")
-    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
-    implementation("io.ktor:ktor-client-cio:$ktorVersion")
-    implementation("org.slf4j:slf4j-simple:$slf4jVersion")
-}
-```
-
-Verify that everything is set up correctly:
-
-```bash
-./gradlew build
-```
-
-Now let's dive into building your server.
-
-## Building your server
-
-### Setting up the instance
-
-Add a server initialization function:
-
-```kotlin
-fun runMcpServer() {
-    val server = Server(
-        Implementation(
-            name = "weather",
-            version = "1.0.0",
-        ),
-        ServerOptions(
-            capabilities = ServerCapabilities(tools = ServerCapabilities.Tools(listChanged = true)),
-        ),
-    )
-
-    // register tools on server here
-
-    val transport = StdioServerTransport(
-        System.`in`.asInput(),
-        System.out.asSink().buffered(),
-    )
-
-    runBlocking {
-        val session = server.createSession(transport)
-        val done = Job()
-        session.onClose {
-            done.complete()
-        }
-        done.join()
-    }
-}
-```
-
-### Weather API helper functions
-
-Next, let's add functions and data classes for querying and converting responses from the National Weather Service API:
-
-```kotlin
-val httpClient = HttpClient(CIO) {
-    defaultRequest {
-        url("https://api.weather.gov")
-        headers {
-            append("Accept", "application/geo+json")
-            append("User-Agent", "WeatherApiClient/1.0")
-        }
-        contentType(ContentType.Application.Json)
-    }
-    install(ContentNegotiation) {
-        json(Json { ignoreUnknownKeys = true })
-    }
-}
-
-// Extension function to fetch weather alerts for a given state
-suspend fun HttpClient.getAlerts(state: String): List<String> {
-    val alerts = this.get("/alerts/active/area/${state.uppercase()}").body<AlertsResponse>()
-    return alerts.features.map { feature ->
-        """
-            Event: ${feature.properties.event}
-            Area: ${feature.properties.areaDesc}
-            Severity: ${feature.properties.severity}
-            Status: ${feature.properties.status}
-            Headline: ${feature.properties.headline}
-        """.trimIndent()
-    }
-}
-
-// Extension function to fetch forecast information for given latitude and longitude
-suspend fun HttpClient.getForecast(latitude: Double, longitude: Double): List<String> {
-    val points = this.get("/points/$latitude,$longitude").body<PointsResponse>()
-    val forecastUrl = points.properties.forecast ?: error("No forecast URL available")
-    val forecast = this.get(forecastUrl).body<ForecastResponse>()
-    return forecast.properties.periods.map { period ->
-        """
-            ${period.name}:
-            Temperature: ${period.temperature}°${period.temperatureUnit}
-            Wind: ${period.windSpeed} ${period.windDirection}
-            ${period.shortForecast}
-        """.trimIndent()
-    }
-}
-
-@Serializable
-data class PointsResponse(val properties: PointsProperties)
-
-@Serializable
-data class PointsProperties(val forecast: String? = null)
-
-@Serializable
-data class ForecastResponse(val properties: ForecastProperties)
-
-@Serializable
-data class ForecastProperties(val periods: List<ForecastPeriod> = emptyList())
-
-@Serializable
-data class ForecastPeriod(
-    val name: String? = null,
-    val temperature: Int? = null,
-    val temperatureUnit: String? = null,
-    val windSpeed: String? = null,
-    val windDirection: String? = null,
-    val shortForecast: String? = null,
-)
-
-@Serializable
-data class AlertsResponse(val features: List<AlertFeature> = emptyList())
-
-@Serializable
-data class AlertFeature(val properties: AlertProperties)
-
-@Serializable
-data class AlertProperties(
-    val event: String? = null,
-    val areaDesc: String? = null,
-    val severity: String? = null,
-    val status: String? = null,
-    val headline: String? = null,
-)
-```
-
-### Implementing tool execution
-
-The tool execution handler is responsible for actually executing the logic of each tool. Let's add it:
-
-```kotlin
-// Register weather tools
-
-server.addTool(
-    name = "get_alerts",
-    description = "Get weather alerts for a US state. Input is a two-letter US state code (e.g. CA, NY)",
-    inputSchema = ToolSchema(
-        properties = buildJsonObject {
-            putJsonObject("state") {
-                put("type", "string")
-                put("description", "Two-letter US state code (e.g. CA, NY)")
-            }
-        },
-        required = listOf("state"),
-    ),
-) { request ->
-    val state = request.arguments?.get("state")?.jsonPrimitive?.content
-        ?: return@addTool CallToolResult(
-            content = listOf(TextContent("The 'state' parameter is required.")),
-            isError = true,
-        )
-
-    val alerts = httpClient.getAlerts(state)
-    CallToolResult(content = alerts.map { TextContent(it) })
-}
-
-server.addTool(
-    name = "get_forecast",
-    description = "Get weather forecast for a location. Note: only US locations are supported by the NWS API.",
-    inputSchema = ToolSchema(
-        properties = buildJsonObject {
-            putJsonObject("latitude") {
-                put("type", "number")
-                put("description", "Latitude of the location")
-            }
-            putJsonObject("longitude") {
-                put("type", "number")
-                put("description", "Longitude of the location")
-            }
-        },
-        required = listOf("latitude", "longitude"),
-    ),
-) { request ->
-    val latitude = request.arguments?.get("latitude")?.jsonPrimitive?.doubleOrNull
-    val longitude = request.arguments?.get("longitude")?.jsonPrimitive?.doubleOrNull
-    if (latitude == null || longitude == null) {
-        return@addTool CallToolResult(
-            content = listOf(TextContent("The 'latitude' and 'longitude' parameters are required.")),
-            isError = true,
-        )
-    }
-
-    val forecast = httpClient.getForecast(latitude, longitude)
-    CallToolResult(content = forecast.map { TextContent(it) })
-}
-```
-
-### Running the server
-
-Finally, implement the main function to run the server:
-
-```kotlin
-fun main() = runMcpServer()
-```
-
-You can run the server directly during development:
-
-```bash
-./gradlew run
-```
-
-For production use, build the shadow JAR:
-
-```bash
-./gradlew build
-java -jar build/libs/weather-all.jar
-```
-
-Let's now test your server from an existing MCP host, Claude for Desktop.
-
-## Testing your server with Claude for Desktop
-
-First, make sure you have Claude for Desktop installed. [You can install the latest version
-here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
-
-We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
-To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
-Make sure to create the file if it doesn't exist.
-
-For example, if you have [VS Code](https://code.visualstudio.com/) installed:
-
-**Linux**
-
-```bash
-code ~/.config/Claude/claude_desktop_config.json
-```
-
-**macOS**
-
-```bash
-code ~/Library/Application\ Support/Claude/claude_desktop_config.json
-```
-
-**Windows**
-
-```powershell
-code $env:AppData\Claude\claude_desktop_config.json
-```
-
-You'll then add your servers in the `mcpServers` key.
-The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
-
-In this case, we'll add our single weather server like so:
-
-**macOS/Linux**
-
-```json
-{
-  "mcpServers": {
-    "weather": {
-      "command": "java",
-      "args": [
-        "-jar",
-        "/ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar"
-      ]
-    }
-  }
-}
-```
-
-**Windows**
-
-```json
-{
-  "mcpServers": {
-    "weather": {
-      "command": "java",
-      "args": [
-        "-jar",
-        "C:\\PATH\\TO\\PARENT\\FOLDER\\weather\\build\\libs\\weather-all.jar"
-      ]
-    }
-  }
-}
-```
-
-This tells Claude for Desktop:
-
-1. There's an MCP server named "weather"
-2. Launch it by running `java -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar`
-
-Save the file, and restart **Claude for Desktop**.
-
 **C#**
 
 Let's get started with building our weather server! [You can find the complete code for what we'll be building here.](https://github.com/modelcontextprotocol/csharp-sdk/tree/main/samples/QuickstartWeatherServer)
@@ -1970,7 +1275,8 @@ logger.info("Processing request")
 
 ### System requirements
 
-* Ruby 2.7 or higher installed.
+* Ruby 3.4 or higher installed.
+* You must use the [Ruby MCP SDK](https://github.com/modelcontextprotocol/ruby-sdk) 1.6.0 or higher (see the [SDK documentation](https://ruby.sdk.modelcontextprotocol.io/)).
 
 ### Set up your environment
 
@@ -2032,13 +1338,25 @@ require "uri"
 
 NWS_API_BASE = "https://api.weather.gov"
 USER_AGENT = "weather-app/1.0"
+
+# Hints for hosts: both tools only read data, and they read it from an outside
+# service (the NWS API). The gem sends all four hints, so set each one
+# explicitly: its defaults (destructive, not idempotent) suit a tool that writes.
+WEATHER_TOOL_ANNOTATIONS = {
+  read_only_hint: true,
+  destructive_hint: false,
+  idempotent_hint: true,
+  open_world_hint: true
+}.freeze
 ```
 
 The `mcp` gem provides the Model Context Protocol SDK for Ruby, with classes for server implementation and stdio transport.
 
+`WEATHER_TOOL_ANNOTATIONS` holds the [annotations](../../../spec/draft/schema.md#toolannotations) that both tools share. They tell a host that the tools only read data, and that the data comes from an outside service, so a host can, for example, run them without asking the user to confirm each call. Annotations are hints, not guarantees: a host should rely on them only for servers it trusts.
+
 ### Helper methods
 
-Next, let's add helper methods for querying and formatting data from the National Weather Service API:
+Next, let's add helper methods for querying the National Weather Service API, formatting alerts and reporting errors:
 
 ```ruby
 module HelperMethods
@@ -2048,114 +1366,224 @@ module HelperMethods
     request["User-Agent"] = USER_AGENT
     request["Accept"] = "application/geo+json"
 
-    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true) do |http|
+    response = Net::HTTP.start(uri.hostname, uri.port, use_ssl: true, read_timeout: 30) do |http|
       http.request(request)
     end
-
-    raise "HTTP #{response.code}: #{response.message}" unless response.is_a?(Net::HTTPSuccess)
+    return unless response.is_a?(Net::HTTPSuccess)
 
     JSON.parse(response.body)
+  rescue StandardError
+    nil
   end
 
-  def format_alert(feature)
-    properties = feature["properties"]
-
-    <<~ALERT
-      Event: #{properties["event"] || "Unknown"}
-      Area: #{properties["areaDesc"] || "Unknown"}
-      Severity: #{properties["severity"] || "Unknown"}
-      Description: #{properties["description"] || "No description available"}
-      Instructions: #{properties["instruction"] || "No specific instructions provided"}
+  def format_alert(alert)
+    <<~ALERT.chomp
+      Event: #{alert[:event]}
+      Area: #{alert[:area]}
+      Severity: #{alert[:severity]}
+      Description: #{alert[:description]}
+      Instructions: #{alert[:instructions]}
     ALERT
+  end
+
+  # A tool that declares an output schema MUST return conforming structured
+  # content, so a failure path has to be an error result rather than a bare
+  # text one. Error results are exempt from output schema validation.
+  def error_response(text)
+    MCP::Tool::Response.new([{ type: "text", text: text }], error: true)
   end
 end
 ```
 
 ### Implementing tool execution
 
-Now let's define our tool classes. Each tool subclasses `MCP::Tool` and implements the tool logic:
+Now let's define our tool classes. Each tool subclasses `MCP::Tool`, describes itself with class-level declarations, and implements its logic in a `call` class method. Let's start with `get_alerts`:
 
 ```ruby
 class GetAlerts < MCP::Tool
   extend HelperMethods
 
   tool_name "get_alerts"
-  description "Get weather alerts for a US state"
+  title "Get Weather Alerts"
+  description "Get weather alerts for a US state."
+  annotations(**WEATHER_TOOL_ANNOTATIONS)
   input_schema(
     properties: {
       state: {
         type: "string",
+        minLength: 2,
+        maxLength: 2,
         description: "Two-letter US state code (e.g. CA, NY)"
       }
     },
     required: ["state"]
   )
 
-  def self.call(state:)
-    url = "#{NWS_API_BASE}/alerts/active/area/#{state.upcase}"
-    data = make_nws_request(url)
+  output_schema(
+    properties: {
+      alerts: {
+        type: "array",
+        description: "Active alerts, empty if there are none",
+        items: {
+          type: "object",
+          properties: {
+            event: { type: "string", description: "The kind of weather event" },
+            area: { type: "string", description: "The area the alert covers" },
+            severity: { type: "string", description: "How severe the event is" },
+            description: { type: "string", description: "What is happening" },
+            instructions: { type: "string", description: "What people in the area should do" }
+          },
+          required: ["event", "area", "severity", "description", "instructions"]
+        }
+      }
+    },
+    required: ["alerts"]
+  )
 
-    if data["features"].empty?
-      return MCP::Tool::Response.new([{
-        type: "text",
-        text: "No active alerts for this state."
-      }])
+  class << self
+    def call(state:, server_context: nil)
+      state_code = state.upcase
+      data = make_nws_request("#{NWS_API_BASE}/alerts/active/area/#{state_code}")
+      return error_response("Unable to fetch alerts for #{state_code}.") unless data.is_a?(Hash) && data["features"]
+
+      # No alerts is an empty list, not an error.
+      alerts = data["features"].map do |feature|
+        properties = feature["properties"] || {}
+        {
+          event: properties["event"] || "Unknown",
+          area: properties["areaDesc"] || "Unknown",
+          severity: properties["severity"] || "Unknown",
+          description: properties["description"] || "No description available",
+          instructions: properties["instruction"] || "No specific instructions provided"
+        }
+      end
+
+      text = if alerts.empty?
+        "No active alerts for #{state_code}."
+      else
+        alerts.map { |alert| format_alert(alert) }.join("\n---\n")
+      end
+
+      MCP::Tool::Response.new(
+        [{ type: "text", text: text }],
+        structured_content: { alerts: alerts }
+      )
     end
-
-    alerts = data["features"].map { |feature| format_alert(feature) }
-    MCP::Tool::Response.new([{
-      type: "text",
-      text: alerts.join("\n---\n")
-    }])
   end
 end
+```
 
+The `output_schema` tells clients what shape of data to expect, and each `description` explains a field to whoever reads the schema. `get_alerts` wraps its list in an object because clients that use protocol version 2025-11-25 or earlier only accept an object at the top level of an output schema.
+
+Then add `get_forecast`:
+
+```ruby
 class GetForecast < MCP::Tool
   extend HelperMethods
 
   tool_name "get_forecast"
-  description "Get weather forecast for a location"
+  title "Get Weather Forecast"
+  description "Get weather forecast for a location."
+  annotations(**WEATHER_TOOL_ANNOTATIONS)
   input_schema(
     properties: {
       latitude: {
         type: "number",
+        minimum: -90,
+        maximum: 90,
         description: "Latitude of the location"
       },
       longitude: {
         type: "number",
+        minimum: -180,
+        maximum: 180,
         description: "Longitude of the location"
       }
     },
     required: ["latitude", "longitude"]
   )
 
-  def self.call(latitude:, longitude:)
-    # First get the forecast grid endpoint.
-    points_url = "#{NWS_API_BASE}/points/#{latitude},#{longitude}"
-    points_data = make_nws_request(points_url)
+  output_schema(
+    type: "object",
+    properties: {
+      latitude: { type: "number", description: "Latitude the forecast is for" },
+      longitude: { type: "number", description: "Longitude the forecast is for" },
+      periods: {
+        type: "array",
+        description: "The forecast periods, soonest first",
+        items: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            temperature: { type: "integer" },
+            temperature_unit: { type: "string" },
+            wind_speed: { type: "string" },
+            wind_direction: { type: "string" },
+            detailed_forecast: { type: "string" }
+          },
+          required: ["name", "temperature", "temperature_unit", "wind_speed", "wind_direction", "detailed_forecast"]
+        }
+      }
+    },
+    required: ["latitude", "longitude", "periods"]
+  )
 
-    # Get the forecast URL from the points response.
-    forecast_url = points_data["properties"]["forecast"]
-    forecast_data = make_nws_request(forecast_url)
+  class << self
+    def call(latitude:, longitude:, server_context: nil)
+      # First get the forecast grid endpoint. NWS redirects coordinates with more
+      # than 4 decimal places, so round them.
+      points_data = make_nws_request(format("%s/points/%.4f,%.4f", NWS_API_BASE, latitude, longitude))
+      forecast_url = points_data.dig("properties", "forecast") if points_data.is_a?(Hash)
+      return error_response("Unable to fetch forecast data for this location.") unless forecast_url
 
-    # Format the periods into a readable forecast.
-    periods = forecast_data["properties"]["periods"]
-    forecasts = periods.first(5).map do |period|
-      <<~FORECAST
-        #{period["name"]}:
-        Temperature: #{period["temperature"]}°#{period["temperatureUnit"]}
-        Wind: #{period["windSpeed"]} #{period["windDirection"]}
-        Forecast: #{period["detailedForecast"]}
-      FORECAST
+      forecast_data = make_nws_request(forecast_url)
+      return error_response("Unable to fetch detailed forecast.") unless forecast_data.is_a?(Hash)
+
+      # Only show the next 5 periods.
+      periods = (forecast_data.dig("properties", "periods") || []).first(5)
+      return error_response("No forecast periods available.") if periods.empty?
+
+      forecast = {
+        latitude: latitude,
+        longitude: longitude,
+        periods: periods.map do |period|
+          {
+            name: period["name"],
+            temperature: period["temperature"],
+            temperature_unit: period["temperatureUnit"],
+            wind_speed: period["windSpeed"],
+            wind_direction: period["windDirection"],
+            detailed_forecast: period["detailedForecast"]
+          }
+        end
+      }
+
+      text = forecast[:periods].map do |period|
+        <<~FORECAST.chomp
+          #{period[:name]}:
+          Temperature: #{period[:temperature]}°#{period[:temperature_unit]}
+          Wind: #{period[:wind_speed]} #{period[:wind_direction]}
+          Forecast: #{period[:detailed_forecast]}
+        FORECAST
+      end.join("\n---\n")
+
+      MCP::Tool::Response.new(
+        [{ type: "text", text: text }],
+        structured_content: forecast
+      )
     end
-
-    MCP::Tool::Response.new([{
-      type: "text",
-      text: forecasts.join("\n---\n")
-    }])
   end
 end
 ```
+
+Each tool returns its result in two forms:
+
+* `content`, the first argument of `MCP::Tool::Response.new`, holds text for the model to read.
+* `structured_content` holds the same data as JSON that matches the tool's output schema, for applications to use directly. See [Structured Content](../../../spec/draft/server/tools.md#structured-content) in the specification.
+
+The constraints in each `input_schema`, such as `minimum: -90`, become part of the schema that clients see, and the SDK rejects a call that breaks them before your code runs.
+
+When a request to the weather service fails, the tool returns `error_response`. The client receives it as a tool result marked as an error, so the model can see what went wrong.
 
 ### Running the server
 
@@ -2165,12 +1593,16 @@ Finally, initialize and run the server:
 server = MCP::Server.new(
   name: "weather",
   version: "1.0.0",
-  tools: [GetAlerts, GetForecast]
+  tools: [GetAlerts, GetForecast],
+  # The gem otherwise advertises prompts, resources and logging as well.
+  capabilities: { tools: {} }
 )
 
 transport = MCP::Server::Transports::StdioTransport.new(server)
 transport.open
 ```
+
+`capabilities` tells clients what the server offers. This one has only tools, so it lists nothing else.
 
 Your server is complete! Run `bundle exec ruby weather.rb` to start the MCP server, which will listen for messages from MCP hosts.
 
@@ -3219,6 +2651,701 @@ This tells Claude for Desktop:
 
 1. There's an MCP server named "weather"
 2. Launch it by running the compiled binary at the specified path
+
+Save the file, and restart **Claude for Desktop**.
+
+**Java**
+
+> [!NOTE]
+> This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Java SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](../../../spec/draft/basic/versioning.md#backward-compatibility-with-initialization-based-versions).
+
+> [!NOTE]
+> This is a quickstart demo based on Spring AI MCP auto-configuration and boot starters.
+> To learn how to create sync and async MCP Servers, manually, consult the [Java SDK Server](https://java.sdk.modelcontextprotocol.io/) documentation.
+
+Let's get started with building our weather server!
+[You can find the complete code for what we'll be building here.](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-stdio-server)
+
+For more information, see the [MCP Server Boot Starter](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html) reference documentation.
+For manual MCP Server implementation, refer to the [MCP Server Java SDK documentation](https://java.sdk.modelcontextprotocol.io/).
+
+### Logging in MCP Servers
+
+When implementing MCP servers, be careful about how you handle logging:
+
+**For STDIO-based servers:** Never use `System.out.println()` or `System.out.print()`, as they write to standard output (stdout). Writing to stdout will corrupt the JSON-RPC messages and break your server.
+
+**For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
+
+### Best Practices
+
+* Use a logging library that writes to stderr or files.
+* Ensure any configured logging library will not write to stdout.
+
+### System requirements
+
+* Java 17 or higher installed.
+* [Spring Boot 4.1.x](https://docs.spring.io/spring-boot/installing.html) or higher
+
+### Set up your environment
+
+Use the [Spring Initializer](https://start.spring.io/) to bootstrap the project.
+
+You will need to add the following dependencies:
+
+**Maven**
+
+```xml
+<dependencies>
+      <dependency>
+          <groupId>org.springframework.ai</groupId>
+          <artifactId>spring-ai-starter-mcp-server</artifactId>
+      </dependency>
+
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-web</artifactId>
+      </dependency>
+</dependencies>
+```
+
+**Gradle**
+
+```groovy
+dependencies {
+  implementation "org.springframework.ai:spring-ai-starter-mcp-server"
+  implementation "org.springframework:spring-web"
+}
+```
+
+Then configure your application by setting the application properties:
+
+**`application.properties`**
+
+```bash
+spring.main.bannerMode=off
+logging.pattern.console=
+```
+
+**`application.yml`**
+
+```yaml
+logging:
+  pattern:
+    console:
+spring:
+  main:
+    banner-mode: off
+```
+
+The [Server Configuration Properties](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-server-boot-starter-docs.html#_configuration_properties) documents all available properties.
+
+Now let's dive into building your server.
+
+## Building your server
+
+### Weather Service
+
+Let's implement a [WeatherService.java](https://github.com/spring-projects/spring-ai-examples/blob/main/model-context-protocol/weather/starter-stdio-server/src/main/java/org/springframework/ai/mcp/sample/server/WeatherService.java) that uses a REST client to query the data from the National Weather Service API:
+
+```java
+@Service
+public class WeatherService {
+
+	private final RestClient restClient;
+
+	public WeatherService() {
+		this.restClient = RestClient.builder()
+			.baseUrl("https://api.weather.gov")
+			.defaultHeader("Accept", "application/geo+json")
+			.defaultHeader("User-Agent", "WeatherApiClient/1.0 (your@email.com)")
+			.build();
+	}
+
+  @Tool(description = "Get weather forecast for a specific latitude/longitude")
+  public String getWeatherForecastByLocation(
+      double latitude,   // Latitude coordinate
+      double longitude   // Longitude coordinate
+  ) {
+      // Returns detailed forecast including:
+      // - Temperature and unit
+      // - Wind speed and direction
+      // - Detailed forecast description
+  }
+
+  @Tool(description = "Get weather alerts for a US state")
+  public String getAlerts(
+      @ToolParam(description = "Two-letter US state code (e.g. CA, NY)") String state
+  ) {
+      // Returns active alerts including:
+      // - Event type
+      // - Affected area
+      // - Severity
+      // - Description
+      // - Safety instructions
+  }
+
+  // ......
+}
+```
+
+The `@Service` annotation will auto-register the service in your application context.
+The Spring AI `@Tool` annotation makes it easy to create and maintain MCP tools.
+
+The auto-configuration will automatically register these tools with the MCP server.
+
+### Create your Boot Application
+
+```java
+@SpringBootApplication
+public class McpServerApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(McpServerApplication.class, args);
+	}
+
+	@Bean
+	public ToolCallbackProvider weatherTools(WeatherService weatherService) {
+		return  MethodToolCallbackProvider.builder().toolObjects(weatherService).build();
+	}
+}
+```
+
+Uses the `MethodToolCallbackProvider` utils to convert the `@Tool` methods into actionable callbacks used by the MCP server.
+
+### Running the server
+
+Finally, let's build the server:
+
+```bash
+./mvnw clean install
+```
+
+This will generate an `mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar` file within the `target` folder.
+
+Let's now test your server from an existing MCP host, Claude for Desktop.
+
+## Testing your server with Claude for Desktop
+
+First, make sure you have Claude for Desktop installed.
+[You can install the latest version here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
+
+We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
+To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
+Make sure to create the file if it doesn't exist.
+
+For example, if you have [VS Code](https://code.visualstudio.com/) installed:
+
+**Linux**
+
+```bash
+code ~/.config/Claude/claude_desktop_config.json
+```
+
+**macOS**
+
+```bash
+code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+```
+
+**Windows**
+
+```powershell
+code $env:AppData\Claude\claude_desktop_config.json
+```
+
+You'll then add your servers in the `mcpServers` key.
+The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
+
+In this case, we'll add our single weather server like so:
+
+**macOS/Linux**
+
+```json
+{
+  "mcpServers": {
+    "spring-ai-mcp-weather": {
+      "command": "java",
+      "args": [
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-jar",
+        "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
+      ]
+    }
+  }
+}
+```
+
+**Windows**
+
+```json
+{
+  "mcpServers": {
+    "spring-ai-mcp-weather": {
+      "command": "java",
+      "args": [
+        "-Dspring.ai.mcp.server.stdio=true",
+        "-jar",
+        "C:\\ABSOLUTE\\PATH\\TO\\PARENT\\FOLDER\\mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar"
+      ]
+    }
+  }
+}
+```
+
+> [!NOTE]
+> Make sure you pass in the absolute path to your server.
+
+This tells Claude for Desktop:
+
+1. There's an MCP server named "spring-ai-mcp-weather"
+2. To launch it by running `java -Dspring.ai.mcp.server.stdio=true -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar`
+
+Save the file, and restart **Claude for Desktop**.
+
+## Testing your server with Java client
+
+### Create an MCP Client manually
+
+Use the `McpClient` to connect to the server:
+
+```java
+var stdioParams = ServerParameters.builder("java")
+  .args("-Dspring.ai.mcp.server.stdio=true", "-jar", "/ABSOLUTE/PATH/TO/PARENT/FOLDER/mcp-weather-stdio-server-0.0.1-SNAPSHOT.jar")
+  .build();
+
+var stdioTransport = new StdioClientTransport(stdioParams, McpJsonDefaults.getMapper());
+
+var mcpClient = McpClient.sync(stdioTransport).build();
+
+mcpClient.initialize();
+
+ListToolsResult toolsList = mcpClient.listTools();
+
+CallToolResult weather = mcpClient.callTool(
+  new CallToolRequest("getWeatherForecastByLocation",
+      Map.of("latitude", 47.6062, "longitude", -122.3321)));
+
+CallToolResult alert = mcpClient.callTool(
+  new CallToolRequest("getAlerts", Map.of("state", "NY")));
+
+mcpClient.closeGracefully();
+```
+
+### Use MCP Client Boot Starter
+
+Create a new boot starter application using the `spring-ai-starter-mcp-client` dependency:
+
+```xml
+<dependency>
+    <groupId>org.springframework.ai</groupId>
+    <artifactId>spring-ai-starter-mcp-client</artifactId>
+</dependency>
+```
+
+and set the `spring.ai.mcp.client.stdio.servers-configuration` property to point to your `claude_desktop_config.json`.
+You can reuse the existing Anthropic Desktop configuration:
+
+```properties
+spring.ai.mcp.client.stdio.servers-configuration=file:PATH/TO/claude_desktop_config.json
+```
+
+When you start your client application, the auto-configuration will automatically create MCP clients from the claude_desktop_config.json.
+
+For more information, see the [MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/api/mcp/mcp-client-boot-starter-docs.html) reference documentation.
+
+## More Java MCP Server examples
+
+The [starter-webflux-server](https://github.com/spring-projects/spring-ai-examples/tree/main/model-context-protocol/weather/starter-webflux-server) demonstrates how to create an HTTP-based MCP server with the WebFlux starter.
+Set the `spring.ai.mcp.server.protocol=STREAMABLE` property to serve it over Streamable HTTP.
+It showcases how to define and register MCP Tools, Resources, and Prompts, using the Spring Boot's auto-configuration capabilities.
+
+**Kotlin**
+
+> [!NOTE]
+> This server uses MCP protocol version 2025-11-25, as supported by the latest stable release of the Kotlin SDK. Clients that also support that version can connect to it, but clients that support only 2026-07-28 cannot. See [backward compatibility](../../../spec/draft/basic/versioning.md#backward-compatibility-with-initialization-based-versions).
+
+Let's get started with building our weather server! [You can find the complete code for what we'll be building here.](https://github.com/modelcontextprotocol/kotlin-sdk/tree/main/samples/weather-stdio-server)
+
+### Prerequisite knowledge
+
+This quickstart assumes you have familiarity with:
+
+* Kotlin
+* LLMs like Claude
+
+### Logging in MCP Servers
+
+When implementing MCP servers, be careful about how you handle logging:
+
+**For STDIO-based servers:** Never use `println()`, as it writes to standard output (stdout) by default. Writing to stdout will corrupt the JSON-RPC messages and break your server.
+
+**For HTTP-based servers:** Standard output logging is fine since it doesn't interfere with HTTP responses.
+
+### Best Practices
+
+* Use a logging library that writes to stderr or files.
+
+### System requirements
+
+* JDK 17 or higher installed.
+
+### Set up your environment
+
+First, let's install `java` and `gradle` if you haven't already.
+You can download `java` from [official Oracle JDK website](https://www.oracle.com/java/technologies/downloads/).
+Verify your `java` installation:
+
+```bash
+java --version
+```
+
+Now, let's create and set up your project:
+
+**macOS/Linux**
+
+```bash
+# Create a new directory for our project
+mkdir weather
+cd weather
+
+# Initialize a new kotlin project
+gradle init
+```
+
+**Windows**
+
+```powershell
+# Create a new directory for our project
+md weather
+cd weather
+
+# Initialize a new kotlin project
+gradle init
+```
+
+After running `gradle init`, select **Application** as the project type, **Kotlin** as the programming language.
+
+Alternatively, you can create a Kotlin application using the [IntelliJ IDEA project wizard](https://kotlinlang.org/docs/jvm-get-started.html).
+
+After creating the project, replace the contents of your `build.gradle.kts` with:
+
+**`build.gradle.kts`**
+
+```kotlin
+// Check latest versions at https://github.com/modelcontextprotocol/kotlin-sdk/releases
+val mcpVersion = "0.16.0"
+val ktorVersion = "3.2.3"
+val slf4jVersion = "2.0.17"
+
+plugins {
+    kotlin("jvm") version "2.3.20"
+    kotlin("plugin.serialization") version "2.3.20"
+    id("com.gradleup.shadow") version "8.3.9"
+    application
+}
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass.set("MainKt")
+}
+
+dependencies {
+    implementation("io.modelcontextprotocol:kotlin-sdk:$mcpVersion")
+    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
+    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+    implementation("io.ktor:ktor-client-cio:$ktorVersion")
+    implementation("org.slf4j:slf4j-simple:$slf4jVersion")
+}
+```
+
+Verify that everything is set up correctly:
+
+```bash
+./gradlew build
+```
+
+Now let's dive into building your server.
+
+## Building your server
+
+### Setting up the instance
+
+Add a server initialization function:
+
+```kotlin
+fun runMcpServer() {
+    val server = Server(
+        Implementation(
+            name = "weather",
+            version = "1.0.0",
+        ),
+        ServerOptions(
+            capabilities = ServerCapabilities(tools = ServerCapabilities.Tools(listChanged = true)),
+        ),
+    )
+
+    // register tools on server here
+
+    val transport = StdioServerTransport(
+        System.`in`.asInput(),
+        System.out.asSink().buffered(),
+    )
+
+    runBlocking {
+        val session = server.createSession(transport)
+        val done = Job()
+        session.onClose {
+            done.complete()
+        }
+        done.join()
+    }
+}
+```
+
+### Weather API helper functions
+
+Next, let's add functions and data classes for querying and converting responses from the National Weather Service API:
+
+```kotlin
+val httpClient = HttpClient(CIO) {
+    defaultRequest {
+        url("https://api.weather.gov")
+        headers {
+            append("Accept", "application/geo+json")
+            append("User-Agent", "WeatherApiClient/1.0")
+        }
+        contentType(ContentType.Application.Json)
+    }
+    install(ContentNegotiation) {
+        json(Json { ignoreUnknownKeys = true })
+    }
+}
+
+// Extension function to fetch weather alerts for a given state
+suspend fun HttpClient.getAlerts(state: String): List<String> {
+    val alerts = this.get("/alerts/active/area/${state.uppercase()}").body<AlertsResponse>()
+    return alerts.features.map { feature ->
+        """
+            Event: ${feature.properties.event}
+            Area: ${feature.properties.areaDesc}
+            Severity: ${feature.properties.severity}
+            Status: ${feature.properties.status}
+            Headline: ${feature.properties.headline}
+        """.trimIndent()
+    }
+}
+
+// Extension function to fetch forecast information for given latitude and longitude
+suspend fun HttpClient.getForecast(latitude: Double, longitude: Double): List<String> {
+    val points = this.get("/points/$latitude,$longitude").body<PointsResponse>()
+    val forecastUrl = points.properties.forecast ?: error("No forecast URL available")
+    val forecast = this.get(forecastUrl).body<ForecastResponse>()
+    return forecast.properties.periods.map { period ->
+        """
+            ${period.name}:
+            Temperature: ${period.temperature}°${period.temperatureUnit}
+            Wind: ${period.windSpeed} ${period.windDirection}
+            ${period.shortForecast}
+        """.trimIndent()
+    }
+}
+
+@Serializable
+data class PointsResponse(val properties: PointsProperties)
+
+@Serializable
+data class PointsProperties(val forecast: String? = null)
+
+@Serializable
+data class ForecastResponse(val properties: ForecastProperties)
+
+@Serializable
+data class ForecastProperties(val periods: List<ForecastPeriod> = emptyList())
+
+@Serializable
+data class ForecastPeriod(
+    val name: String? = null,
+    val temperature: Int? = null,
+    val temperatureUnit: String? = null,
+    val windSpeed: String? = null,
+    val windDirection: String? = null,
+    val shortForecast: String? = null,
+)
+
+@Serializable
+data class AlertsResponse(val features: List<AlertFeature> = emptyList())
+
+@Serializable
+data class AlertFeature(val properties: AlertProperties)
+
+@Serializable
+data class AlertProperties(
+    val event: String? = null,
+    val areaDesc: String? = null,
+    val severity: String? = null,
+    val status: String? = null,
+    val headline: String? = null,
+)
+```
+
+### Implementing tool execution
+
+The tool execution handler is responsible for actually executing the logic of each tool. Let's add it:
+
+```kotlin
+// Register weather tools
+
+server.addTool(
+    name = "get_alerts",
+    description = "Get weather alerts for a US state. Input is a two-letter US state code (e.g. CA, NY)",
+    inputSchema = ToolSchema(
+        properties = buildJsonObject {
+            putJsonObject("state") {
+                put("type", "string")
+                put("description", "Two-letter US state code (e.g. CA, NY)")
+            }
+        },
+        required = listOf("state"),
+    ),
+) { request ->
+    val state = request.arguments?.get("state")?.jsonPrimitive?.content
+        ?: return@addTool CallToolResult(
+            content = listOf(TextContent("The 'state' parameter is required.")),
+            isError = true,
+        )
+
+    val alerts = httpClient.getAlerts(state)
+    CallToolResult(content = alerts.map { TextContent(it) })
+}
+
+server.addTool(
+    name = "get_forecast",
+    description = "Get weather forecast for a location. Note: only US locations are supported by the NWS API.",
+    inputSchema = ToolSchema(
+        properties = buildJsonObject {
+            putJsonObject("latitude") {
+                put("type", "number")
+                put("description", "Latitude of the location")
+            }
+            putJsonObject("longitude") {
+                put("type", "number")
+                put("description", "Longitude of the location")
+            }
+        },
+        required = listOf("latitude", "longitude"),
+    ),
+) { request ->
+    val latitude = request.arguments?.get("latitude")?.jsonPrimitive?.doubleOrNull
+    val longitude = request.arguments?.get("longitude")?.jsonPrimitive?.doubleOrNull
+    if (latitude == null || longitude == null) {
+        return@addTool CallToolResult(
+            content = listOf(TextContent("The 'latitude' and 'longitude' parameters are required.")),
+            isError = true,
+        )
+    }
+
+    val forecast = httpClient.getForecast(latitude, longitude)
+    CallToolResult(content = forecast.map { TextContent(it) })
+}
+```
+
+### Running the server
+
+Finally, implement the main function to run the server:
+
+```kotlin
+fun main() = runMcpServer()
+```
+
+You can run the server directly during development:
+
+```bash
+./gradlew run
+```
+
+For production use, build the shadow JAR:
+
+```bash
+./gradlew build
+java -jar build/libs/weather-all.jar
+```
+
+Let's now test your server from an existing MCP host, Claude for Desktop.
+
+## Testing your server with Claude for Desktop
+
+First, make sure you have Claude for Desktop installed. [You can install the latest version
+here.](https://claude.ai/download) If you already have Claude for Desktop, **make sure it's updated to the latest version.**
+
+We'll need to configure Claude for Desktop for whichever MCP servers you want to use.
+To do this, open your Claude for Desktop App configuration at `~/Library/Application Support/Claude/claude_desktop_config.json` in a text editor.
+Make sure to create the file if it doesn't exist.
+
+For example, if you have [VS Code](https://code.visualstudio.com/) installed:
+
+**Linux**
+
+```bash
+code ~/.config/Claude/claude_desktop_config.json
+```
+
+**macOS**
+
+```bash
+code ~/Library/Application\ Support/Claude/claude_desktop_config.json
+```
+
+**Windows**
+
+```powershell
+code $env:AppData\Claude\claude_desktop_config.json
+```
+
+You'll then add your servers in the `mcpServers` key.
+The MCP UI elements will only show up in Claude for Desktop if at least one server is properly configured.
+
+In this case, we'll add our single weather server like so:
+
+**macOS/Linux**
+
+```json
+{
+  "mcpServers": {
+    "weather": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "/ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar"
+      ]
+    }
+  }
+}
+```
+
+**Windows**
+
+```json
+{
+  "mcpServers": {
+    "weather": {
+      "command": "java",
+      "args": [
+        "-jar",
+        "C:\\PATH\\TO\\PARENT\\FOLDER\\weather\\build\\libs\\weather-all.jar"
+      ]
+    }
+  }
+}
+```
+
+This tells Claude for Desktop:
+
+1. There's an MCP server named "weather"
+2. Launch it by running `java -jar /ABSOLUTE/PATH/TO/PARENT/FOLDER/weather/build/libs/weather-all.jar`
 
 Save the file, and restart **Claude for Desktop**.
 

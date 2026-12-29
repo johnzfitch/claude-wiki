@@ -1,11 +1,11 @@
 ---
-title: "Jotform App Builder"
+title: "App Builder by Jotform"
 source_url: https://claude.com/marketplace/plugins/jotform-apps
 description: "Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and sha…"
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
-# Jotform App Builder
+# App Builder by Jotform
 
 Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and share apps.
 

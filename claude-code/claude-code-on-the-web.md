@@ -2,7 +2,7 @@
 title: "Use Claude Code in the cloud"
 source_url: https://code.claude.com/docs/en/claude-code-on-the-web
 description: "Run Claude Code sessions in the cloud from your browser, phone, Desktop app, or terminal, move them with `--cloud` and `--teleport`, and auto-fix pull requests."
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 # Use Claude Code in the cloud
@@ -212,7 +212,7 @@ When you teleport a session, Claude verifies you're in the correct repository an
 > [!NOTE]
 > If Claude Code has [compacted](context-window.md#what-survives-compaction) the cloud session, which it does automatically in a long session, the earlier messages it summarized aren't copied to your terminal. Claude continues from the summary. To read the original messages, scroll up in the cloud session on claude.ai or in the Claude mobile app.
 
-The terminal gets its own copy of the session: new work there stays local and doesn't appear in the cloud session on claude.ai or the Claude mobile app. To keep steering from your phone after teleporting, start [`/remote-control`](remote-control.md) in the local session.
+The terminal gets its own copy of the session: new work there stays local and doesn't appear in the cloud session on claude.ai or the Claude mobile app. To keep steering from your phone after teleporting, start [`/remote-control`](remote-control.md#start-a-remote-control-session) in the local session.
 
 #### Teleport requirements
 
@@ -401,7 +401,7 @@ Claude can watch a pull request and automatically respond to CI failures and rev
 There are a few ways to turn on auto-fix depending on where the PR came from and what device you're using:
 
 * **PRs created in a cloud session**: open the session at claude.ai/code and find the pull request in the [**Changes** card](#review-changes). Open the **⋯** menu next to the pull request's title and turn on **Auto-fix**
-* **From your terminal**: run [`/autofix-pr`](commands.md) while on the PR's branch. Claude Code detects the open PR with `gh`, spawns a cloud session, and turns on auto-fix in one step
+* **From your terminal**: run [`/autofix-pr`](commands.md#all-commands) while on the PR's branch. Claude Code detects the open PR with `gh`, spawns a cloud session, and turns on auto-fix in one step
 * **From the mobile app**: tell Claude to auto-fix the PR, for example "watch this PR and fix any CI failures or review comments"
 * **Any existing PR**: paste the PR URL into a session and tell Claude to auto-fix it
 
@@ -426,22 +426,37 @@ Claude may reply to review comment threads on GitHub as part of resolving them. 
 
 ## Find high-value work with `/big-bets`
 
-To find the work that could make or save you the most money, run `/big-bets` at the Claude Code prompt or in a [new cloud session](https://claude.ai/code?q=/big-bets). The command starts a cloud session in [auto mode](permission-modes.md#eliminate-permission-prompts-with-auto-mode) whichever permission mode you're in, so auto mode must be available to you.
+`/big-bets` finds and ranks the large jobs, such as a new feature or a cost fix, that could make or save you the most money. Claude researches your repository or idea in a cloud session, using sources such as your code, issues, git history, and the web. You see an estimate of what each job is worth and choose which jobs Claude works on.
 
-`/big-bets` is in public beta on [some plans](feature-availability.md#availability-by-subscription-plan). It's rolling out gradually, starting with Max, Ultra, and Team, so check whether your `/` menu lists it. It's unavailable in organizations with the [HIPAA configuration](hipaa-setup.md#what-developers-see-in-cloud-sessions).
+Use `/big-bets` on a work or personal project when you're deciding which large job to take on next, for example:
 
-To focus the search, add an area or idea:
+* **A cost keeps growing**: find work that lowers one of your largest bills
+* **You're losing revenue**: find work that collects revenue you haven't billed or keeps customers from leaving
+* **A goal seems out of reach**: see what Claude could build, and how long Claude would take compared with a human team
+* **You have an idea, with or without a repository**: describe it to see what it could be worth and how it ranks against other jobs
+
+> [!NOTE]
+> `/big-bets` is in public beta on [some plans](feature-availability.md#availability-by-subscription-plan). It's unavailable in organizations with the [HIPAA configuration](hipaa-setup.md#what-developers-see-in-cloud-sessions).
+>
+> If you see `Ask your admin to turn on /big-bets` on a Team plan, ask an [Owner](server-managed-settings.md#access-control) to turn on the **Big bets** toggle at [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code).
+
+### Run `/big-bets`
+
+To have Claude find and rank high-value jobs, enter `/big-bets` at the Claude Code prompt or in a [new cloud session](https://claude.ai/code?q=/big-bets). The command requires access to [auto mode](permission-modes.md#eliminate-permission-prompts-with-auto-mode).
+
+To focus the search on a goal or an idea, add a prompt after the command:
 
 ```text
 /big-bets cut our cloud bill
 ```
 
-The dialog that opens tells you if the run uploads your repository. After you confirm the run, Claude works in a cloud session for about an hour and publishes the results as an [artifact](artifacts.md). Claude might use your [connectors](mcp.md#how-connectors-reach-claude-code). An Enterprise [retention policy](artifacts.md#set-a-retention-policy-on-enterprise-plans) can delete the artifact. The policy [generally doesn't apply](../help/team-security/configure-custom-data-retention-controls.md) to the cloud session.
+The dialog that opens tells you if the run uploads your repository. After you confirm the run, a cloud session starts in auto mode. Most runs finish within an hour.
 
-Where `/big-bets` is available on Team and Enterprise, an [Owner](server-managed-settings.md#access-control) turns it on or off with the **Big bets** toggle at [**Organization settings > Claude Code**](https://claude.ai/admin-settings/claude-code). The toggle is off by default on Enterprise. If [custom roles](../help/team-admin/manage-custom-roles-on-enterprise-plans.md) govern your access, you also need a role with the **Big bets** permission.
+To help Claude find more jobs, open the cloud session after it starts and attach your project's bills and usage data. Claude can also use the [connectors](mcp.md#how-connectors-reach-claude-code) you've set up. To point Claude at one, name it in a message in the session.
 
-> [!NOTE]
-> While the [**Allow self-hosted environments** setting](self-hosted-environments.md#availability-and-limitations) is on for your organization, a run that needs to upload your repository stops with `Your organization doesn’t allow this upload`. To avoid the upload, push the repository to github.com and install the [Claude GitHub App](#github-authentication-options) on it.
+### Start a job from the `/big-bets` results
+
+When a `/big-bets` run finishes, Claude posts the results in the cloud session. To have Claude do a job, reply in the session with the job's number. If [artifacts are available](artifacts.md#availability) to you, you can also open the linked artifact, click **Start** on a job, and send the prepared message.
 
 ## Security and isolation
 
@@ -491,6 +506,10 @@ When `claude --cloud` prints a line starting with `Branch <name> is not on GitHu
 
 You see this line when, for example, you never pushed the branch, or GitHub deleted it after its pull request merged. If the starting point the line names has what your task needs, use the session as it is. Otherwise, push the branch and start a new session so that it clones your branch.
 
+### Your organization doesn't allow this upload
+
+While the [**Allow self-hosted environments** setting](self-hosted-environments.md#availability-and-limitations) is on for your organization, a [`/big-bets`](#find-high-value-work-with-big-bets) run that needs to upload your repository stops with `Your organization doesn’t allow this upload`. To avoid the upload, push the repository to github.com and install the [Claude GitHub App](#github-authentication-options) on it.
+
 ### Remote Control session expired or access denied
 
 `--teleport` connects through the same Remote Control session infrastructure that cloud sessions use, so authentication and session-expiry errors surface with Remote Control wording. You may see `Remote Control session expired` or `Access denied`. The connection token is short-lived and scoped to your account.
@@ -498,6 +517,15 @@ You see this line when, for example, you never pushed the branch, or GitHub dele
 * Run `/login` locally to refresh your credentials, then reconnect
 * Confirm you are signed in to the same account that owns the session
 * If you see `Remote Control may not be available for this organization`, an Owner has not enabled cloud sessions for your organization
+
+### `Sign in again to load this session` in a cloud session
+
+A cloud session can ask you to sign in again after you [connect your computer](#connect-a-session-to-your-computer) to it, even if the **Require trusted devices** setting is off.
+
+To stop the sign-in prompts, move your work to a new cloud session:
+
+1. If the session [can push to a repository](#limitations), sign in and ask Claude to commit and push your work.
+2. Start a new cloud session [from the pushed branch](web-quickstart.md#start-a-task) without connecting your computer.
 
 ### Errors when sending to a cloud session
 

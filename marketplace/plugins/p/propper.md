@@ -1,18 +1,18 @@
 ---
 title: "Propper"
 source_url: https://claude.com/marketplace/plugins/propper
-description: "Create, send, and track agreements for e-signature — generate documents from templates, place signature fields, route for signing, and monitor status."
-updated: 2026-12-28
+description: "Create, sign and manage agreements in Claude: generate documents from templates, send them for e-signature, and track every agreement to completion."
+updated: 2026-12-29
 ---
 
 # Propper
 
-Create, send, and track agreements for e-signature — generate documents from templates, place signature fields, route for signing, and monitor status.
+Create, sign and manage agreements in Claude: generate documents from templates, send them for e-signature, and track every agreement to completion.
 
 [Add to Claude](https://claude.ai/plugins/id/e0f05099-f175-473e-b874-cd8452d1bfae%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
-- **Categories:** Legal, Files and documents
+- **Categories:** Legal, APIs, Files and documents
 - **Source:** [GitHub](https://github.com/mypropper/skills)
 - **Listed:** September 2026
 - **More info:** [Developer website](https://propper.ai/)
