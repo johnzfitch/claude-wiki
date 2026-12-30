@@ -1,19 +1,19 @@
 ---
 title: "Bolta for Social Media"
 source_url: https://claude.com/marketplace/plugins/bolta-for-social-media
-description: "Bolta is a social media scheduler for creators, agencies and marketing teams. Write in each brand’s voice, get client approvals and publish across channels. Try “Plan a week of LinkedIn and Facebook posts from this brief.” Ask “Which Instagram posts got the most saves?” Automate weekly drafts with routines, run launch campaigns and compare post analytics. Also supports X (Twitter), TikTok…"
-updated: 2026-12-28
+description: "Bolta is a social media scheduler for creators, agencies and teams. Write in each brand’s voice, get client approvals and publish. Try “Plan a week of LinkedIn posts.” Automate weekly drafts, run campaigns and compare analytics. Supports Facebook, Instagram, LinkedIn, X, TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Results may include Bolta’s own…"
+updated: 2026-12-30
 ---
 
 # Bolta for Social Media
 
-Bolta is a social media scheduler for creators, agencies and marketing teams. Write in each brand’s voice, get client approvals and publish across channels. Try “Plan a week of LinkedIn and Facebook posts from this brief.” Ask “Which Instagram posts got the most saves?” Automate weekly drafts with routines, run launch campaigns and compare post analytics. Also supports X (Twitter), TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress.
+Bolta is a social media scheduler for creators, agencies and teams. Write in each brand’s voice, get client approvals and publish. Try “Plan a week of LinkedIn posts.” Automate weekly drafts, run campaigns and compare analytics. Supports Facebook, Instagram, LinkedIn, X, TikTok, YouTube, Threads, Bluesky, Pinterest, Reddit, Mastodon, Discord and WordPress. Results may include Bolta’s own promotional invitation to optional email reminders. Opt in only in Bolta.
 
 [Add to Claude](https://claude.ai/plugins/id/88102d90-5288-475c-a496-7863144c378f%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** Bolta Platforms Inc.
-- **Categories:** Marketing, Designs and media, Websites
+- **Categories:** Designs and media, Websites
 - **Source:** [GitHub](https://github.com/boltaai/bolta-skills/tree/HEAD/plugins/bolta)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://bolta.ai/mcp), [Documentation](https://bolta.ai/docs/mcp), [Support](https://bolta.ai/support), [Privacy policy](https://bolta.ai/privacy-policy), [Terms of service](https://bolta.ai/tos)

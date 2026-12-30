@@ -13,6 +13,8 @@
 - [Eksplane](eksplane.md): Eksplane for AWS: skills to try the whole platform without an AWS account and practise on it, set it up, add environments, onboard applications, deploy and review plans, with the read-only Eksplane…
 - [Elastic Cloud Serverless](elastic-cloud-serverless.md): Search, Observe, and Protect your Elasticsearch Data
 - [Elastic](elastic.md): Elastic plugin for Claude - skills, MCP servers, and a telemetry mod for building with the Elastic stack.
+- [Electrical Wiring Diagram Design](electrical-wiring-diagram-design.md): Wiring diagrams to print, from your description: panels, light switches, motors with contactors, PLCs and sensors.
+- [Electronics Case Design for 3D Printing](electronics-case-design-for-3d-printing.md): Cases for Raspberry Pi, ESP32, Arduino and your own boards, with screw posts and openings in the right places, as STL files. Say which board and what else goes in, such as a fan or a display.
 - [ElevenLabs](elevenlabs.md): Manage your ElevenAgents voice agents in your chat
 - [Elfcare](elfcare.md): Explore your Elfcare test results
 - [Elicit](elicit.md): Search and analyze scientific papers

@@ -2,7 +2,7 @@
 title: "Jobs"
 source_url: https://www.anthropic.com/careers/jobs
 description: "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Jobs
@@ -308,7 +308,6 @@ updated: 2026-12-29
 - [Procurement Operations Business Partner, Compute Infrastructure](https://job-boards.greenhouse.io/anthropic/jobs/5503155008): San Francisco, CA; Seattle, WA
 - [Procurement Operations Business Partner, Life Sciences](https://job-boards.greenhouse.io/anthropic/jobs/5519123008): San Francisco, CA; Seattle, WA
 - [Procurement Operations Business Partner, R&D Hardware](https://job-boards.greenhouse.io/anthropic/jobs/5519125008): San Francisco, CA; Seattle, WA
-- [Procurement Operations Business Partner, R&D Operations](https://job-boards.greenhouse.io/anthropic/jobs/5357933008): San Francisco, CA | Seattle, WA
 - [Procurement Operations Business Partner, Technology](https://job-boards.greenhouse.io/anthropic/jobs/5446641008): San Francisco, CA | Seattle, WA
 - [Product Finance & Strategy, Claude Platform, Forecasting & Rhythms](https://job-boards.greenhouse.io/anthropic/jobs/5358096008): San Francisco, CA
 - [Product Finance, Enterprise & Verticals](https://job-boards.greenhouse.io/anthropic/jobs/5506765008): New York City, NY; San Francisco, CA
@@ -409,7 +408,6 @@ updated: 2026-12-29
 - [People Services Partner, Compliance](https://job-boards.greenhouse.io/anthropic/jobs/5461871008): San Francisco, CA | New York City, NY | Seattle, WA
 - [Recruiter, AI Research](https://job-boards.greenhouse.io/anthropic/jobs/4935314008): San Francisco, CA | Seattle, WA
 - [Recruiter, Applied AI](https://job-boards.greenhouse.io/anthropic/jobs/5475240008): San Francisco, CA | New York City, NY
-- [Recruiter, Communications](https://job-boards.greenhouse.io/anthropic/jobs/5471962008): San Francisco, CA | New York City, NY
 - [Recruiter, G&A (Policy)](https://job-boards.greenhouse.io/anthropic/jobs/5449885008): London, UK
 - [Recruiter, G&A](https://job-boards.greenhouse.io/anthropic/jobs/5411707008): San Francisco, CA | New York City, NY
 - [Recruiter, Go-To-Market (GTM)](https://job-boards.greenhouse.io/anthropic/jobs/5433950008): Tokyo, Japan

@@ -190,6 +190,7 @@
 - [Statsig](statsig.md): Explore experiments, inspect feature flags, and manage Statsig project configuration from Claude.
 - [Steadybit](steadybit-connector.md): Find reliability risks in your systems: design, run, and analyze chaos experiments.
 - [Steadybit](steadybit.md): Explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit.
+- [STEP File & CNC Part Design](step-file-cnc-part-design.md): Describe a milled or turned part and get the STEP file and the drawing a machine shop needs.
 - [Stewdio](stewdio.md): Create motion graphics, brand assets, and animations by describing them to Claude, then refine them in Stewdio's visual editor.
 - [Store Manager for Horoshop by MakeBox](store-manager-for-horoshop-by-makebox.md): Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog…
 - [StoreConnect Agent Skills](storeconnect-agent-skills.md): Portable skills and specialist agents for building, reviewing, and operating StoreConnect storefronts and point of sale (POS).

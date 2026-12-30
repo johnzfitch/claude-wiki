@@ -13,7 +13,7 @@ Describe a racing or driving game and play it, with your own tracks, cars and ri
 
 - **Developer tier:** Verified
 - **Made by:** Pagespool
-- **Categories:** Games
+- **Categories:** Games, Problems and puzzles
 - **Source:** [GitHub](https://github.com/pagespool-com/pagespool/tree/HEAD/plugins/pagespool-racing-game-design)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://pagespool.com/connectors/game-builder-for-godot), [Documentation](https://pagespool.com/connectors/game-builder-for-godot), [Support](https://pagespool.com/support), [Privacy policy](https://pagespool.com/privacy), [Terms of service](https://pagespool.com/terms)

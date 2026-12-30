@@ -28,6 +28,7 @@
 - [Read and Write Apple Notes](read-and-write-apple-notes.md): Read, write, and manage notes in Apple Notes
 - [Readwise](readwise.md): Save, read, search, and learn
 - [Real City Map Design for Minecraft](real-city-map-design-for-minecraft.md): Walk down your own street in Minecraft: name a town and get a world with its real streets, houses and hills. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+- [Realistic 3D Game Design](realistic-3d-game-design.md): Make a 3D game look real: light, shadows, materials, weather and film colors, for your own idea or a game you made here.
 - [Realize Plugin](realize-plugin.md): Query Realize campaigns, pull performance reports, and create/update campaigns, ad items, and conversion rules through natural language — powered by the Realize remote MCP.
 - [Receipts](receipts.md): A personal Claude Code impact report for justifying your usage to a manager or a self-review: what you shipped, which projects it went to, and each project's share of your usage. Reads your…
 - [Recipe360](recipe360.md): Your AI runs your data workflows the same way every time, on any model, with a record of every run. Your data stays on your computer.
@@ -52,10 +53,12 @@
 - [Remote.com](remote-com.md): Access Remote's HR, payroll, contractor, time-off, and expense tools directly from Claude Code via the Remote MCP server.
 - [Render](render-connector.md): Create, deploy, and manage your Render cloud infrastructure with natural language.
 - [Render](render.md): Deploy, debug, and monitor applications on Render. Includes skills, an agent, slash commands, a render.yaml validation hook, and the Render MCP server preconfigured over OAuth.
+- [Replacement Part Design for 3D Printing](replacement-part-design-for-3d-printing.md): Measure the broken part and get a new one for your 3D printer: knobs, clips, gears, battery covers, caps and feet. Claude tells you which measurements to take and designs the part as an STL file.
 - [Replicant MCP](replicant-mcp.md): Android MCP server for AI-assisted Android development. Build APKs, launch emulators, manage devices, automate UI, and analyze logs.
 - [Replit](replit.md): Turn ideas into apps and websites instantly
 - [Reply.io MCP for Claude](reply-io-mcp-for-claude.md): Run your Reply.io outreach from Claude: build sequences, manage contacts, approve Jason AI SDR drafts, and track performance.
 - [Reprise](reprise.md): Build product tours & live sales demos
+- [Research Paper Reader](research-paper-reader.md): Give links to research papers and get what they say, compared side by side, with page numbers.
 - [Research Report Writer](research-report-writer.md): Ask a question and get a short report with the source beside each figure. Claude takes your links or finds sources, reads the text of the most important PDFs and web pages, shows where they disagree…
 - [Resend](resend-connector.md): Email for developers. The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.
 - [Resend](resend.md): Send and receive emails, build with React Email, follow deliverability best practices

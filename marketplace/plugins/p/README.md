@@ -65,7 +65,7 @@
 - [Pi Security](pi-security.md): Agentic product security platform
 - [PicPay](picpay.md): PicPay. Seu próximo banco.
 - [Picsart Media Studio](picsart-media-studio.md): Turn your clips and photos into finished videos
-- [Pie Project Management Skills](pie-project-management-skills.md): Connect Claude to Pie and plan a complete Pie project or recipe from a short request, using the same planning rules as Pie's Create from AI.
+- [Pie Project Management (connector + skills)](pie-project-management-skills.md): Connect Claude to Pie and plan a complete Pie project or recipe from a short request, using the same planning rules as Pie's Create from AI.
 - [Pigment](pigment-connector.md): Analyze business data
 - [Pigment](pigment.md): Analyze business data and build planning models in your Pigment workspace
 - [Pinata](pinata.md): Upload, share and manage files on Pinata from Claude: the Pinata MCP server plus the pinata skill

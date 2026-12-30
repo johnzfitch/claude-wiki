@@ -7,7 +7,9 @@
 - [2D Game Design](2d-game-design.md): Describe a 2D game and play it: puzzle, shooter, arcade or top-down adventure, as a web page, a Windows program or an Android app.
 - [3D CAD Converter](3d-cad-converter.md): Convert STEP, IGES, STL, OBJ, FBX, glTF and 3MF files on your Windows PC, one file or a folder. Runs on your own PC.
 - [3D Game Maker](3d-game-maker.md): Describe a 3D game and play it: racing, open world, shooter or adventure, as a web page, a Windows program or an Android app.
+- [3D Home Design](3d-home-design.md): Describe your house and walk through it in 3D: rooms, windows, furniture and the light at any hour.
 - [3D Horror Game Design](3d-horror-game-design.md): Describe a horror game and play it: dark rooms, a flashlight, sounds and something that hunts you.
+- [3D Level Design for Games](3d-level-design-for-games.md): Describe a level or a place for your game and walk through it: streets, caves, castles, stations or race tracks.
 - [3D Print Designer](3d-print-designer.md): Describe a part you need, such as a bracket, a box or a spacer, and get an STL or 3MF file for your 3D printer. Claude writes the design as OpenSCAD code, checks a picture and the measurements, and…
 - [3D Terrain Design for Games](3d-terrain-design-for-games.md): Put a real mountain, island or canyon into your game: name it and get its landscape for Unity, Unreal Engine or Godot.
 - [42Crunch API Security Testing](42crunch-api-security-testing.md): Catch API security issues during development: audit, scan, remediate, validate with AI guardrails in Claude Code.

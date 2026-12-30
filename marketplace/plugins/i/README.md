@@ -9,6 +9,7 @@
 - [idealista](idealista.md): Find properties to buy or rent
 - [Idiolect](idiolect.md): Make Claude write in your real writing voice.
 - [IDMP Plugin](idmp-plugin.md): TDengine IDMP plugin with packaged skills for discovery, schema inspection, and safe operational workflows.
+- [IFG European Tax Law](ifg-european-tax-law.md): European tax and customs law in force at the date of the facts for tax advisers, lawyers, accountants, and corporate teams: exact statutory wording, applicability status, historical and future…
 - [IFTTT](ifttt.md): Connect, control, and automate 1,000+ apps with IFTTT
 - [iHatePosting](ihateposting.md): Social media automation skill for the iHatePosting CLI, for scheduling posts, managing integrations, uploading media, and tracking analytics across 15 platforms including X, LinkedIn (profiles and…
 - [IHME GBD](ihme-gbd.md): Explore IHME Global Burden of Disease data: causes of death, disease burden, and risk factors worldwide.

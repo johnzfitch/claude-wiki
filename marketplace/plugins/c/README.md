@@ -58,6 +58,7 @@
 - [Checkout.com](checkout-com.md): Investigate, troubleshoot, and understand payment operations.
 - [ChEMBL](chembl-connector.md): Access the ChEMBL Database
 - [Chess Analysis](chess-analysis.md): Paste a finished chess game and see where it turned. Claude has Stockfish check every move, explains the blunders and the stronger moves, and gives you a page to print with boards and a chart. Up to…
+- [Chess Training](chess-training.md): Paste your chess games, learn what to play next time and practice on your own mistakes.
 - [Chrome DevTools](chrome-devtools-mcp.md): Control and inspect a live Chrome browser from your coding agent. Record performance traces, analyze network requests...
 - [Chronograph GP](chronograph-gp.md): Portfolio monitoring, valuations, and analytics for private capital GP teams. Portfolio-company one-pagers, fund quarterly review packs, markup/markdown briefs, TVPI attribution, and…
 - [Chronograph LP](chronograph-lp.md): Portfolio monitoring and analytics for private capital LP teams. Cashflow forecasting, commitment pacing, look-through exposure scans, and GP-meeting prep against your Chronograph data.
@@ -157,6 +158,7 @@
 - [CommonQuant](commonquant.md): Check stock research and sources. Test rules with virtual cash in historical replay and paper trading where available. Not financial advice.
 - [Community Funding NZ](community-funding-nz.md): Search 380+ New Zealand community grant funders, with deadlines, priorities and application questions, so your AI can find funders and draft applications.
 - [LMTY Skills](competitive-skills-by-lmty.md): AI skills for company and market research: research any company, track how your market and competitors are moving, prepare for competitive deals, and see what people say about you in public. Open…
+- [Competitor Analysis & Market Research](competitor-analysis-market-research.md): Paste the links to your competitors' websites and get one table: offers, prices, audience and claims, with a link to the page each entry comes from.
 - [Competitor Shop Tracker for Etsy](competitor-shop-tracker-for-etsy.md): Track competitor shops on Etsy: save shops to follow, see their public sales, reviews and listing counts, look at their most viewed listings, and find tags your own listing does not use yet.
 - [Concentriq LS](concentriq-ls.md): Search, annotate, and get insights on your pathology images.
 - [Conductor](conductor.md): Analyze your brand presence and sentiment in AI

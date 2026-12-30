@@ -2,7 +2,7 @@
 title: "Cleaning Business CRM by MakeBox"
 source_url: https://claude.com/marketplace/plugins/cleaning-business-crm-by-makebox
 description: "Run your cleaning business CRM from Claude: answer requests, quote by your own price rules, plan regular visits, ask for reviews. It works with the CRM you connect through MakeBox, ours or your GoHighLevel; the plugin alone is not a CRM. Claude is told to ask before changes. You get all MakeBox tools for GoHighLevel, not only cleaning work: more than 700 actions for contacts, conversations…"
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Cleaning Business CRM by MakeBox
@@ -13,7 +13,7 @@ Run your cleaning business CRM from Claude: answer requests, quote by your own p
 
 - **Developer tier:** Verified
 - **Made by:** MakeBox AI
-- **Categories:** Operations, Retail and e-commerce, Contacts and leads, Email and messages, Finances, Tickets and tasks
+- **Categories:** Operations, Contacts and leads, Email and messages, Finances, Tickets and tasks
 - **Source:** [GitHub](https://github.com/russol07/makebox-cleaning-business-crm-plugin)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://makebox.ai/gohighlevel-plugins), [Documentation](https://makebox.ai/gohighlevel-plugins), [Support](https://mcp.makebox.ai/account/support-ghl.html), [Privacy policy](https://mcp.makebox.ai/account/privacy-ghl.html), [Terms of service](https://mcp.makebox.ai/account/terms-ghl.html)

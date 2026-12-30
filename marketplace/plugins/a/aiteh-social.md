@@ -16,7 +16,7 @@ Agenții de social media ai aplicației AITEH Social: publicare și analist, plu
 - **Categories:** Marketing, Designs and media
 - **Source:** [GitHub](https://github.com/aiteh-global/aiteh-social-plugin/tree/HEAD/plugins/aiteh-social)
 - **Listed:** December 2026
-- **More info:** [Developer website](https://www.aitehglobal.com/), [Privacy policy](https://www.aitehglobal.com/social-agent/politica-de-confidentialitate)
+- **More info:** [Developer website](https://www.aitehglobal.com/), [Documentation](https://www.aitehglobal.com/en/social-agent/claude-setup-guide), [Support](https://www.aitehglobal.com/en/contact), [Privacy policy](https://www.aitehglobal.com/en/social-agent/privacy-policy), [Terms of service](https://www.aitehglobal.com/en/social-agent/terms-of-use)
 
 ## What’s included
 

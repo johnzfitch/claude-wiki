@@ -1,11 +1,11 @@
 ---
-title: "Pie Project Management Skills"
+title: "Pie Project Management (connector + skills)"
 source_url: https://claude.com/marketplace/plugins/pie-project-management-skills
 description: "Connect Claude to Pie and plan a complete Pie project or recipe from a short request, using the same planning rules as Pie's Create from AI."
 updated: 2026-12-30
 ---
 
-# Pie Project Management Skills
+# Pie Project Management (connector + skills)
 
 Connect Claude to Pie and plan a complete Pie project or recipe from a short request, using the same planning rules as Pie's Create from AI.
 

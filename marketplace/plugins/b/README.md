@@ -78,7 +78,7 @@
 - [BoldTrail](boldtrail.md): Take action with BoldTrail
 - [bolna](bolna.md): Manage Bolna voice AI agents and review call history and transcripts from Claude.
 - [Bolta for Social Media checks](bolta-for-social-media-checks.md): Bolta's checks in words: Claude shows what will happen and waits for your yes before anything public, approved, turned down or final in Bolta. Install next to bolta.
-- [Bolta for Social Media](bolta-for-social-media.md): Bolta is a social media scheduler for creators, agencies and marketing teams. Write in each brand’s voice, get client approvals and publish across channels. Try “Plan a week of LinkedIn and Facebook…
+- [Bolta for Social Media](bolta-for-social-media.md): Bolta is a social media scheduler for creators, agencies and teams. Write in each brand’s voice, get client approvals and publish. Try “Plan a week of LinkedIn posts.” Automate weekly drafts, run…
 - [Boltz](boltz.md): Predict structures, screen molecules and proteins, and design binders with Boltz from Claude Code.
 - [Bondery](bondery.md): A personal relationship manager (PRM) for the people who matter. Brief yourself before a meeting, get to know someone, save a conversation, and know who to reach out to.
 - [Bonsai](bonsai.md): CRM, proposals, contracts, time tracking and invoices for freelancers and consultants

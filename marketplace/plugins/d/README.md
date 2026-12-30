@@ -95,6 +95,7 @@
 - [Dragonboat](dragonboat.md): Run agentic PDLC with Dragonboat's live operating context: from strategy, insights, investments, to products, portfolio, roadmaps, delivery, and outcomes.
 - [Drata](drata.md): Agentic Trust Management on demand.
 - [Draup for Sales](draup-for-sales.md): Account intelligence for B2B sellers: priorities, buyers, signals, tech stack, deals and hiring for any company, from Draup's proprietary data.
+- [Drawer Organizer Design for Gridfinity](drawer-organizer-design-for-gridfinity.md): Bins and baseplates that fit your drawer and your tools, as STL files for your 3D printer. Say how big the drawer is and what goes in, and Claude plans the grid and designs the bins.
 - [Dremio Cloud](dremio-cloud.md): Analyze and get insights from your lakehouse data
 - [Dropbox](dropbox-connector.md): Search, organize, and take action on your Dropbox content
 - [Dropbox](dropbox.md): The Dropbox plugin for Claude connects your Dropbox files directly to Claude, so you can search, organize, save generated content, and create sharing links without switching tools. It respects your…
