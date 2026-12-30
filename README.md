@@ -7,13 +7,13 @@
   <a href="./CHANGELOG.md"><b>What changed</b></a> &nbsp;&middot;&nbsp;
   <a href="#folders">Folders</a> &nbsp;&middot;&nbsp;
   <a href="#find-a-page">Find a page</a> &nbsp;&middot;&nbsp;
-  <a href="#whats-in-here-and-what-isnt">What&rsquo;s in here</a> &nbsp;&middot;&nbsp;
+  <a href="#whats-included">What&rsquo;s included</a> &nbsp;&middot;&nbsp;
   <a href="./AGENTS.md">For agents</a>
 </p>
 
-Thousands of pages of Claude docs as plain Markdown, one `.md` file per page, checked against the originals every day. Read them offline, grep them, diff them, or hand them to a model.
+Claude Wiki is a mirror of Anthropic's Claude documentation in Markdown. It covers the Claude API, Claude Code, the Agent SDK, MCP, the Help Center, the plugin marketplace, release notes, engineering posts, research and system cards. Every page is its own `.md` file, so you can read it offline, search it, or give it to an AI agent.
 
-I didn't want tons of lines changing on every sync, so a file changes when its page changes, not because the sync ran. That keeps the [changelog](./CHANGELOG.md) clean and the diffs worth reading.
+Every day we pull the pages again and merge in anything new or edited, so you can easily see what's different from the day before. There's a clean [changelog](./CHANGELOG.md) with a row for each day.
 
 > [!NOTE]
 > This is unofficial. It's not affiliated with or endorsed by Anthropic.
@@ -27,11 +27,11 @@ grep -ril "prompt caching" api-guides            # full text, one folder
 grep -i "rate limit" index.jsonl | jq -r .path   # titles and descriptions
 ```
 
-Just browsing on GitHub? Press <kbd>t</kbd> and start typing a file name.
+On GitHub, press <kbd>t</kbd> and start typing a file name.
 
 ## Folders
 
-Each binder on the shelf is one of these folders, and the more pages it has, the thicker it is. The orange sheets are the pages that changed on the date on the card. The pale ones sticking up changed in the days before that.
+Each binder in the banner is one of these folders. Folders with more pages are thicker. The orange sheets are pages that were added or edited on the date shown, and the pale ones sticking up are from the days before.
 
 <table>
   <tr><th colspan="2" align="left">Building with Claude &nbsp;<sub>dark binders</sub></th></tr>
@@ -61,9 +61,9 @@ Each binder on the shelf is one of these folders, and the more pages it has, the
   <tr><td><a href="./company/"><code>company/</code></a></td><td>Policies, model overviews, programs, careers and open roles, the podcast</td></tr>
 </table>
 
-Open any folder and you get a list of its pages with a line on what each one is about.
+Open a folder to see a list of its pages with a short description of each.
 
-Some topics live in two places. How Claude works in Slack, Chrome or Office is in `claude-apps/`, and the questions people have about using it are in `help/`.
+Some topics are in two folders. For Slack, Chrome and Office, the docs are in `claude-apps/` and the support articles are in `help/`.
 
 ## Find a page
 
@@ -78,18 +78,18 @@ For Claude Code and the API, the path mostly follows the URL:
 | `platform.claude.com/docs/en/build-with-claude/prompt-caching` | `api-guides/build-with-claude/prompt-caching.md` |
 | `platform.claude.com/docs/en/api/messages/create` | `api-reference/messages/create.md` |
 
-Underscores turn into hyphens and I shortened a few names. Everything else is filed by topic or year, so look it up:
+Underscores become hyphens, and a few names are shortened. Everything else is sorted by topic or year, so search for the address:
 
 ```sh
 grep -F '"https://www.anthropic.com/news/claude-opus-4-6"' index.jsonl | jq -r .path
 ```
 
-This finds a lot of old addresses that redirect now, too. For a Help Center article the number is enough: `grep -F '/articles/8114491-' index.jsonl`. If nothing comes back, search for the last part of the address.
+This also finds a lot of old addresses that redirect now. For a Help Center article, the number is enough: `grep -F '/articles/8114491-' index.jsonl`. If nothing comes back, search for the last part of the address.
 
 <details>
-<summary><b>Got an old link?</b> Some sites moved as a whole. Look those up under the new address.</summary>
+<summary><b>Old links:</b> some sites moved, so search for the new address</summary>
 
-| Old address | Look up |
+| Old address | Search for |
 |---|---|
 | `claude.com/blog/X` | `claude.com/resources/articles/X` |
 | `www.anthropic.com/engineering/X` | `www.anthropic.com/research/X` |
@@ -106,7 +106,7 @@ This finds a lot of old addresses that redirect now, too. For a Help Center arti
 
 Search [`index.jsonl`](./index.jsonl). It has one line per page with its `path`, `url`, `title` and `description`. Some also have `published`, `updated`, or `aliases`, which are other addresses of the same page.
 
-Pointing an agent at this? Start it on [`AGENTS.md`](./AGENTS.md). [`llms.txt`](./llms.txt) is a short map of the folders.
+If you're using an AI agent, have it read [`AGENTS.md`](./AGENTS.md) first. [`llms.txt`](./llms.txt) is a short map of the folders.
 
 ## What a page looks like
 
@@ -124,46 +124,46 @@ updated: 2026-12-19
 
 <dl>
   <dt><code>source_url</code></dt>
-  <dd>The original. Links to pages I have are relative, and all other links go to the original site.</dd>
+  <dd>The original page. Links to pages in this repo are relative, and all other links go to the original site.</dd>
   <dt><code>updated</code></dt>
-  <dd>The day the text last changed, not the day it was checked. If it&rsquo;s missing, the page hasn&rsquo;t changed since I rebuilt this mirror on 25 December 2026, and Anthropic gives no earlier date.</dd>
+  <dd>The day the text was last edited. If it&rsquo;s missing, there have been no edits since we rebuilt this mirror on 25 December 2026, and Anthropic gives no earlier date.</dd>
   <dt><code>published</code></dt>
   <dd>On posts, release notes and papers, when the date is known.</dd>
   <dt><code>description</code></dt>
   <dd>Anthropic&rsquo;s own if there is one. Otherwise it&rsquo;s the first sentence of the page, or for a group of API endpoints, the names of what&rsquo;s in it.</dd>
 </dl>
 
-Once a page is here, its path stays put. The one exception is `papers/unsorted/`, where PDFs wait until I file them.
+A page keeps the same path once it's added. The exception is `papers/unsorted/`, which has the PDFs we haven't sorted yet.
 
 ## Changelog
 
-[`CHANGELOG.md`](./CHANGELOG.md) has one row per day with the highlights. Click a date, like [24 December](./changelog/2026-12/24.md), and you get everything that was added, edited or removed, which headings were touched, and how many lines changed. I only ever add to it.
+[`CHANGELOG.md`](./CHANGELOG.md) has one row per day with the highlights. Click a date, like [24 December](./changelog/2026-12/24.md), to see every page that was added, edited or removed. For edited pages, it also shows the line counts and which sections they're in.
 
-The commits work the same way. One day's commit is that day's edits, so in a full clone (skip `--depth 1`) this is the page's real history:
+The daily commits only have that day's edits. In a full clone (skip `--depth 1`), you can see the history of a page:
 
 ```sh
 git log -p claude-code/hooks.md
 ```
 
 <details>
-<summary>Two kinds of commits that aren&rsquo;t edits by Anthropic</summary>
+<summary>Commits that aren&rsquo;t edits by Anthropic</summary>
 
-A commit can also re-point links to pages that were added or moved, or pick up a fix to my converter. Neither one changes `updated` or counts as an update in the changelog.
+Some commits only fix links to pages that were added or moved, or come from a fix to our converter. We don't count those as updates in the changelog, and the page's `updated` date stays the same.
 
 </details>
 
 <details>
-<summary>Looking for the old numbered folders?</summary>
+<summary>The old numbered folders</summary>
 
-Before 25 December 2026 this repo used folders like `04-API-Reference/`. [This table](./changelog/old-paths.tsv) maps every old path to the new one. If the second column is empty, I don't have that page any more, and the third column is its address upstream.
+Before 25 December 2026 this repo used folders like `04-API-Reference/`. [This table](./changelog/old-paths.tsv) lists every old path with its new one. If the second column is empty, we don't have that page any more, and the third column has its original address.
 
 </details>
 
-## What's in here, and what isn't
+## What's included
 
-It all comes from Anthropic's own sites and GitHub repos, plus the MCP and Agent Skills ones. English only.
+Everything comes from Anthropic's own sites and GitHub repos, and from the MCP and Agent Skills ones. We only have the English pages.
 
-Everything is checked daily, with one exception. There are about 2,400 plugin pages, so I read one again when its entry in the marketplace's list changes, and otherwise once a week.
+We check everything daily except the plugin pages. There are over 2,500 of them, so we check a plugin when its entry in the marketplace's list is updated, or else once a week.
 
 <details>
 <summary><b>Every source</b></summary>
@@ -176,11 +176,11 @@ Everything is checked daily, with one exception. There are about 2,400 plugin pa
 </details>
 
 <details>
-<summary><b>What I leave out</b></summary>
+<summary><b>What we leave out</b></summary>
 
 - Images and videos. Where a picture had a description, it's kept as `*[Image: …]*`.
 - The web guides (`/resources/guides/`) on claude.com. Some of them are in `papers/guides/` as PDFs.
-- What moves by itself in the marketplace: install counts, version numbers, the popular and trending lists, and the plugins suggested next to another. Links to a plugin's source lead to its latest files, not to a fixed commit.
+- Marketplace numbers and lists that update all the time: install counts, version numbers, the popular and trending lists, and the plugins suggested next to another. Links to a plugin's source lead to its latest files, not to a fixed commit.
 - Which filters each service partner is listed under. You get the filters.
 - Job ads. The list of open roles is in `company/careers/jobs.md`, and each one links to its ad.
 - Sign-up and contact forms. For most you get the text around them, but not for webinars and events.
@@ -191,7 +191,7 @@ Everything is checked daily, with one exception. There are about 2,400 plugin pa
 
 </details>
 
-I don't edit what Anthropic wrote, I only turn it into Markdown. There's one thing I can't get around: GitHub refuses to publish anything shaped like a live key, even a made-up one in a paper. When that happens, you'll see `[REDACTED]` in its place, and the original is at the page's `source_url`.
+We don't edit what Anthropic wrote, we just convert it to Markdown. The one exception is text that looks like an API key. GitHub blocks those, even fake ones in a paper, so you'll see `[REDACTED]` there. The original is at the page's `source_url`.
 
 ## License
 
