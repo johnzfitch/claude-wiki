@@ -1,5 +1,6 @@
 # Claude Marketplace: plugins/r
 
+- [Racing Game Design](racing-game-design.md): Describe a racing or driving game and play it, with your own tracks, cars and rivals.
 - [Radix Underwriting](radix-underwriting.md): Skills for the Radix Underwriting MCP server, with the server connection bundled.
 - [RailCore](railcore-connector.md): Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved…
 - [RailCore](railcore.md): Live Indian Railways answers in Claude: train running status, station boards, trains between stations, seats, fares, coach position and PNR status, with saved trips and alerts. Connects to the…
@@ -95,9 +96,12 @@
 - [RocketReach](rocketreach.md): Find the right people and companies with rich search and buyer signals, access verified emails, phone numbers, and social profiles, and enrich accounts with the one-click RocketReach MCP server…
 - [Rockhopper](rockhopper.md): The audit trail and governance layer for every file your team and your AI touch.
 - [Rome2Rio](rome2rio.md): Discover how to get anywhere
+- [Rook Skills](rook-skills.md): Rook by TestMu AI: your coding agent tests, evaluates, red-teams or regression-checks an AI agent you own with the Rook CLI, scans the project's agent files for security problems, and reads saved…
 - [Rootly](rootly-connector.md): Connect AI agents to Rootly for incident management, on-call, and reliability data
 - [Rootly](rootly-rootlyhq.md): Incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives.
 - [Rootly](rootly.md): Full-lifecycle incident management from your IDE. Prevent incidents before deploy, respond in real-time, and learn from post-mortems -- powered by Rootly.
+- [Roots Local Messages Bridge](roots-local-messages-bridge.md): Read and search authorized macOS Messages conversations and send with owner approval. Requires the companion app and does not require Full Disk Access.
+- [RPG Game Design](rpg-game-design.md): Describe a role-playing game and play it: turn-based battles, quests, heroes and story choices.
 - [RPG Maker Helper by oasis-b](rpg-maker-helper-by-oasis-b.md): Claude explains your RPG Maker MV or MZ project and finds its bugs: events, switches, items, maps and plugins, in the words of the editor. Read only.
 - [RSVPify](rsvpify.md): Run your event operations in RSVPify, end-to-end
 - [RT (Request Tracker)](rt-request-tracker.md): MCP server for RT (Request Tracker) — search tickets, manage queues, add comments and replies, and update ticket fields.

@@ -43,7 +43,7 @@ Claude does agentic work in cloud sessions, each running in its own isolated vir
 
 ## Managing cost
 
-Claude Enterprise pricing stays usage-based. The newest Claude models are more efficient than their predecessors: billed through usage, Claude Opus 5.5 [costs 40% less to run](https://claude.dev/blog/what-a-task-costs-on-opus-5-5/) than Claude Opus 5 on typical workloads, and Claude Sonnet 5.5 costs up to 30% less than Claude Sonnet 5 for most work.
+Claude Enterprise pricing stays usage-based. The newest Claude models are more efficient than their predecessors: billed through usage, Claude Opus 5.5 [costs 40% less to run](../../claude-dev/2026/what-a-task-costs-on-opus-5-5.md) than Claude Opus 5 on typical workloads, and Claude Sonnet 5.5 costs up to 30% less than Claude Sonnet 5 for most work.
 
 Depending on the task, agentic work can use more tokens than a quick chat. Claude Enterprise admins have four controls for managing this usage. Efficient mode is a new setting that keeps the unified Claude experience on Sonnet and Haiku models. Model entitlements set which models each role can use. [Spend limits](admin-usage-and-spend-controls.md) apply at the organization, group, and member level, and pooled group budgets give a group one shared monthly amount to draw from.
 

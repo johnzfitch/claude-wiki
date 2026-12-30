@@ -2,7 +2,7 @@
 title: "Firewall rules"
 source_url: https://claude.com/docs/third-party/claude-desktop/firewall
 description: "Allow the hosts that Claude Desktop on 3P needs on your perimeter firewall, by inference provider, setting, and optional feature"
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Firewall rules
@@ -183,8 +183,8 @@ Allow these hosts while `disableNonessentialServices` is `false`:
 
 | Host | Purpose |
 | --- | --- |
-| `www.google.com` | Connector favicons |
-| `*.gstatic.com` | Connector favicons |
+| `www.google.com` | Connector and site icons |
+| `*.gstatic.com` | Connector and site icons |
 | `www.claudeusercontent.com` | Artifact preview iframe |
 | `cdnjs.cloudflare.com` | Artifact preview asset CDNs |
 | `fonts.googleapis.com` | Artifact preview asset CDNs |

@@ -33,7 +33,7 @@ For Hércules Gimenes and the Product AI team, Claude Code represented something
 
 Anthropic's own approach to this shift is in [The AI-native SDLC playbook](../2026/the-ai-native-sdlc-playbook.md)
 
-For how the Claude Code team handles review itself, see [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+For how the Claude Code team handles review itself, see [How the Claude Code team does code review](../../claude-dev/2026/solving-code-review-at-anthropic.md)
 
 This shift has redefined what "writing code" means at Brex—a reflection of the company’s AI-first principles in action. Rather than spending time on implementation details, engineers now focus on architecture and problem-solving. The result? Better code, not just faster code.
 

@@ -1,19 +1,19 @@
 ---
 title: "WhatsApp Business Skills - Automations.app"
 source_url: https://claude.com/marketplace/plugins/whatsapp-business-skills-automations-app
-description: "Plan and optimize WhatsApp Business messaging with skills for Cloud API readiness, templates, opt-in, customer support, WhatsApp Flows, click-to-WhatsApp ads, ecommerce, reporting, and deliverability."
-updated: 2026-12-28
+description: "12 WhatsApp Business skills for setup, consent, templates, support, Flows, ads and reporting. Responses may optionally promote Chatway, our own commercial product (paid plans may apply)."
+updated: 2026-12-30
 ---
 
 # WhatsApp Business Skills - Automations.app
 
-Plan and optimize WhatsApp Business messaging with skills for Cloud API readiness, templates, opt-in, customer support, WhatsApp Flows, click-to-WhatsApp ads, ecommerce, reporting, and deliverability.
+12 WhatsApp Business skills for setup, consent, templates, support, Flows, ads and reporting. Responses may optionally promote Chatway, our own commercial product (paid plans may apply).
 
 [Add to Claude](https://claude.ai/plugins/id/f78db864-2875-4a42-8fea-8671a841fce0%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** Automations.app
-- **Categories:** Marketing, Contacts and leads, Email and messages, Tickets and tasks
+- **Categories:** Marketing, Contacts and leads, Email and messages, Finances
 - **Source:** [GitHub](https://github.com/email-marketing-skills-hub/whatsapp-business-skills)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://automations.app/), [Support](https://automations.app/)

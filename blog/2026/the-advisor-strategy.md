@@ -9,7 +9,7 @@ published: 2026-04-09
 
 Pair Opus as an advisor with Sonnet or Haiku as an executor, and get near Opus-level intelligence in your agents at a fraction of the cost.
 
-Developers who want to better [balance intelligence and cost](https://claude.dev/blog/which-claude-model-should-you-build-with/) have converged on what we call the advisor strategy: pair Opus as an advisor with Sonnet or Haiku as an executor. This brings near Opus-level intelligence to your agents while keeping costs near Sonnet levels.
+Developers who want to better [balance intelligence and cost](../../claude-dev/2026/which-claude-model-should-you-build-with.md) have converged on what we call the advisor strategy: pair Opus as an advisor with Sonnet or Haiku as an executor. This brings near Opus-level intelligence to your agents while keeping costs near Sonnet levels.
 
 Today we're introducing the advisor tool on the [Claude Platform](../../product/platform/api.md) to make the advisor strategy a one-line change in your API call.
 

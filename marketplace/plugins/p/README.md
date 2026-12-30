@@ -17,6 +17,7 @@
 - [Papermark](papermark.md): Manage your data rooms and tracked documents from Claude
 - [PaperOffice](paperoffice.md): Built for companies. Ready for AI agents. The headless DMS for Claude: search, read, extract, approve, send for signing and archive documents in your own accou…
 - [Papers with Code](papers-with-code.md): Search and read AI/ML papers, find related work and paper lineage, browse tasks, methods, conferences, and organizations, and inspect benchmark leaderboards through the public Papers with Code…
+- [Paragrafiq](paragrafiq.md): Czech law research for Claude: a skill that teaches Claude to verify Czech statutes and case law with the Paragrafiq connector.
 - [Parallel Search](parallel-search.md): Web search, web research, and web scraping for public pages. Fact-check claims, find sources, and extract quotes from API docs. Get deep research reports with…
 - [Parallel](parallel.md): Web search, web research, and web scraping for public pages. Search the web and read pages without an account. Find sources for a fact check or competitor analysis. Use Parallel as a web scraper for…
 - [Parcel](parcel.md): Organize your job search. Compare job roles, tailor resumes and cover letters, and prepare for interviews using your saved career profile and job details.
@@ -26,6 +27,8 @@
 - [Pathmode](pathmode.md): Connect AI agents to your Intent Layer. Get strategic context, dependency graphs, and implementation prompts.
 - [Patlytics](patlytics.md): Prior art, claims, and portfolio search
 - [Patsnap IP Plugin](patsnap-ip-plugin.md): Patent search, analytics and IP intelligence in your AI assistant, for prior art, FTO, landscapes and more. Every finding traceable to its source.
+- [Patsnap Life Sciences Plugin](patsnap-life-sciences-plugin.md): Assess targets, compare clinical outcomes, track competitor pipelines and deals, and check drug patents.
+- [Paubox](paubox.md): HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices
 - [Paxton Legal Research](paxton-legal-research.md): Research U.S. law in Claude—with citations you can open and verify.
 - [Paybooc](paybooc-shopping-rewards.md): Paybooc Shopping Rewards links and reward rates for partner online stores
 - [Paycor WISE Assistant](paycor-wise-assistant-paycorinc.md): Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete common Paycor workflow tasks, find workforce insights, and answer HR and payroll…
@@ -62,6 +65,7 @@
 - [Pi Security](pi-security.md): Agentic product security platform
 - [PicPay](picpay.md): PicPay. Seu próximo banco.
 - [Picsart Media Studio](picsart-media-studio.md): Turn your clips and photos into finished videos
+- [Pie Project Management Skills](pie-project-management-skills.md): Connect Claude to Pie and plan a complete Pie project or recipe from a short request, using the same planning rules as Pie's Create from AI.
 - [Pigment](pigment-connector.md): Analyze business data
 - [Pigment](pigment.md): Analyze business data and build planning models in your Pigment workspace
 - [Pinata](pinata.md): Upload, share and manage files on Pinata from Claude: the Pinata MCP server plus the pinata skill
@@ -76,6 +80,7 @@
 - [Pitch Agent](pitch-agent.md): Comps, precedents, LBO to a branded pitch deck, end to end
 - [Pitch](pitch.md): Create, edit, and share presentations, then see who engaged with them
 - [PitchBook Premium](pitchbook.md): PitchBook data, embedded in the way you work.
+- [Pixel Art Game Design](pixel-art-game-design.md): Describe a pixel art game and play it: pets, farms, platformers and dungeons, as a web page, a Windows program or an Android app.
 - [Pixeltable](pixeltable.md): Build multimodal AI applications with Pixeltable -- tables, computed columns, embedding search, UDFs, tool-calling agents, and 25+ AI provider integrations.
 - [PlaceCall](placecall.md): Make AI voice and phone calls to US businesses: book a table, an appointment or a restaurant reservation, or ask a question. You confirm each call and get back…
 - [Plaid Developer Tools](plaid.md): Monitor, debug, and optimize your Plaid integration
@@ -83,7 +88,9 @@
 - [Planday](planday.md): Manage Planday scheduling (Early access)
 - [PlanetScale](planetscale-connector.md): Authenticated access to your Postgres and MySQL DB's
 - [PlanetScale](planetscale.md): An authenticated hosted MCP server that accesses your PlanetScale organizations, databases, branches, schema, and Insights data. Query against your data, surface slow queries, and get organizational…
+- [Planner 5D](planner-5d.md): Import measured floor plans into editable Planner 5D projects, check dimensions and openings, and browse Spaces, projects and documents.
 - [Planning Center](planning-center.md): Interact with your church data
+- [Platformer Game Design](platformer-game-design.md): Describe a platformer and play it, with levels, enemies, coins and a boss, for browser, Windows or Android.
 - [Plaud](plaud.md): Search and extract insights from your Plaud recordings.
 - [Play Sheet Music](play-sheet-music.md): Ask Claude to generate and play some sheet music for you with a visual component
 - [Playground](playground.md): Creates interactive HTML playgrounds — self-contained single-file explorers with visual controls, live preview, and prompt output with copy button
@@ -113,6 +120,7 @@
 - [Popups Design & Copy - Automations.app](popups-design-copy-automations-app.md): Turn your website URL and brand kit into popup design, popup copy, and mobile-ready HTML previews. Write headlines, offers, calls to action, signup forms, and success messages. Design lead capture…
 - [Porkbun](porkbun.md): Register and manage domains, DNS, DNSSEC, SSL, email forwarding, the marketplace, static hosting, and webhooks through the official Porkbun API.
 - [Port IO](port-io.md): Search your context lake and safely run actions
+- [PostFast](postfast.md): Schedule and publish social media posts with PostFast on X, Instagram, Facebook, TikTok, LinkedIn, YouTube, Threads, Pinterest, Bluesky, Telegram and Google Business Profile, answer comments on…
 - [PostHog](posthog-connector.md): Query, analyze, and manage your PostHog insights
 - [PostHog](posthog.md): Access PostHog analytics, feature flags, experiments, error tracking, and insights directly from your AI coding tool. Optionally capture Claude Code sessions to PostHog LLM Analytics.
 - [Postiz](postiz.md): Social media automation CLI: schedule posts, manage integrations, upload media, track analytics (28+ platforms)

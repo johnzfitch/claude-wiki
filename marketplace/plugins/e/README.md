@@ -17,6 +17,7 @@
 - [Elfcare](elfcare.md): Explore your Elfcare test results
 - [Elicit](elicit.md): Search and analyze scientific papers
 - [Elixir LS](elixir-ls-lsp.md): ElixirLS for Claude Code — code intelligence and diagnostics for .ex, .exs, .heex files.
+- [Elmah.io](elmah-io.md): Error monitoring and log management for your production apps. Query logs, investigate errors, track deployments, and check uptime — directly from Claude Code via the elmah.io MCP server.
 - [Email Campaigns - Automations.app](email-campaigns-automations-app.md): 14 practical AI agent skills for email campaign setup and managing email campaigns in Poptin at https://www.poptin.com/. Connect with OAuth, draft newsletters and promotions, use saved templates or…
 - [Email Campaigns & Newsletters - Poptin](email-campaigns-newsletters-poptin.md): Draft and analyze email marketing campaigns, send test emails, and send, schedule, pause, resume, or delete campaigns in Poptin.
 - [Email Design & Copy - Automations.app](email-design-copy-automations-app.md): Create email designs and copy for Poptin at https://www.poptin.com/ or export standalone email drafts. Start with a website URL and optional brand kit to create subject lines, preheaders, calls to…

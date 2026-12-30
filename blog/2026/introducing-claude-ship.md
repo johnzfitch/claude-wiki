@@ -11,7 +11,7 @@ Open a pull request and get back to building. Claude can now review pull request
 
 Anyone who has opened a pull request knows how this goes. They start on the next thing, and then the review comes back. So they stop, dig back into the old code, push a fix, and wait for the review to run again. Then they go find someone to approve it.
 
-There's a good reason it works this way. Most teams want a person to approve every change, and that's easy to keep up with when people write every line. But a lot of developers build with agents now. On the Claude Code team, [Claude writes most of our code](https://claude.dev/blog/solving-code-review-at-anthropic/), and we wanted everything after the PR to move that fast too.
+There's a good reason it works this way. Most teams want a person to approve every change, and that's easy to keep up with when people write every line. But a lot of developers build with agents now. On the Claude Code team, [Claude writes most of our code](../../claude-dev/2026/solving-code-review-at-anthropic.md), and we wanted everything after the PR to move that fast too.
 
 That's why we built [Claude Ship](../../product/claude-ship.md), available today in beta. It can review PRs, fix them, and decide what's ready to merge based on policies each team sets. Teams stay in control of where it runs and which changes need a person. The goal: ship code as fast as teams write it.
 
@@ -23,7 +23,7 @@ Claude Ship is made up of [Code Review](code-review-is-now-generally-available.m
 
 *[Image: Claude Ship helps teams review PRs, fix them, and decides what's ready to merge. Claude Ship uses AI and may miss bugs, security vulnerabilities, or other issues.]*
 
-**Code Review** performs an in-depth review of pull requests against the codebase through multiple lenses. It collects findings, adversarially verifies them, categorizes them, and posts them to a PR. On the Claude Code team, where Claude's review is one layer of a broader process, merged PRs [more than doubled](https://claude.dev/blog/solving-code-review-at-anthropic/) from June to September while the share reverted fell by more than 40%. Code Review gives teams fast reviews, clear findings, and a choice of Quick, Standard, or Deep review levels for each repository.
+**Code Review** performs an in-depth review of pull requests against the codebase through multiple lenses. It collects findings, adversarially verifies them, categorizes them, and posts them to a PR. On the Claude Code team, where Claude's review is one layer of a broader process, merged PRs [more than doubled](../../claude-dev/2026/solving-code-review-at-anthropic.md) from June to September while the share reverted fell by more than 40%. Code Review gives teams fast reviews, clear findings, and a choice of Quick, Standard, or Deep review levels for each repository.
 
 *[Image: Example of Code Review posting findings on a pull request.]*
 

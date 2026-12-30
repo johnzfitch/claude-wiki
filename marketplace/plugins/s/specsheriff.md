@@ -2,7 +2,7 @@
 title: "SpecSheriff"
 source_url: https://claude.com/marketplace/plugins/specsheriff
 description: "Spec-anchored development: the skills, the SpecSheriff guidelines and the SpecSheriff tools that hold a specification, its tests and its code to one another."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # SpecSheriff
@@ -20,10 +20,6 @@ Spec-anchored development: the skills, the SpecSheriff guidelines and the SpecSh
 - **More info:** [Developer website](https://specsheriff.com/), [Privacy policy](https://github.com/non4me/SpecSheriff/blob/release/skills/claude-code/README.md)
 
 ## What’s included
-
-### Connectors
-
-- **Specsheriff**: Runs on your computer
 
 ### Skills
 

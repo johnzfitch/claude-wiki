@@ -2,7 +2,7 @@
 title: "Hunter"
 source_url: https://claude.com/marketplace/plugins/hunter
 description: "Find and verify professional email addresses, search contacts by domain, enrich company and person data, organize leads and lists, run outreach sequences, and push to your CRM -- directly in Claude."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Hunter
@@ -19,7 +19,7 @@ claude plugin install hunter@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Sales, APIs, Contacts and leads, Email and messages
+- **Categories:** Sales, APIs, Contacts and leads
 - **Source:** [GitHub](https://github.com/hunter-io/claude-plugin)
 - **Listed:** March 2026
 - **More info:** [Developer website](https://hunter.io/), [Privacy policy](https://hunter.io/privacy-policy)
@@ -36,6 +36,7 @@ Find and verify professional email addresses, search contacts by domain, and enr
 
 - **build-sequences**: Builds and runs email outreach sequences end to end — create a sequence, add follow-up steps and message templates, add recipients from your leads, then start, pause, resume, or check its stats. Use w…
 - **check-usage**: Reports the Hunter account's plan, remaining credits, and usage. Use when the user asks how many credits they have left, what plan they're on, or how much of their quota they've used.
+- **clone-last-win**: Runs the Hunter "Clone your last win" loop. The loop starts from one won customer. It finds similar companies and the people in the role of the buyer there. After approval, it gets and verifies their…
 - **cold-email-coach**: Review cold email copy against Hunter.io's cold email best practices, suggest improvements, and write three versions to A/B test. ALWAYS use this skill when someone shares a cold email, outbound or pr…
 - **company-enrichment**: Retrieves detailed company information including industry, size, location, and description from a domain name. Use when the user asks about a company, wants company details, or says "tell me about [co…
 - **company-lists**: Saves companies and organizes them into Hunter company lists — save a company, add/remove companies to lists, create and manage lists and folders, and bulk copy/move/delete companies. Use when the use…

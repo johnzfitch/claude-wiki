@@ -27,7 +27,7 @@ We've pulled aggregate data on how developers have been using Claude Code from M
 
 All of this points to developers aiming a harder working, better informed Claude toward bigger, more open-ended tasks. For these types of sessions, the economic impact of context engineering is compounded.
 
-Simply put, Claude reads more tokens. You need to make sure [all the context you are providing is necessary](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models), and that [as much of that context as possible is reading from cache](maximizing-value-claude-code-sessions.md).
+Simply put, Claude reads more tokens. You need to make sure [all the context you are providing is necessary](../../claude-dev/2026/new-rules-of-context-engineering.md), and that [as much of that context as possible is reading from cache](maximizing-value-claude-code-sessions.md).
 
 ## What makes Opus 5.5 cost effective for long, context heavy sessions
 
@@ -53,7 +53,7 @@ We also made the cache more useful for longer-running and delegated sessions. De
 
 Opus 5.5 can need fewer turns than other models to accomplish the same task. Zeta Labs saw fewer turns and tool calls per task than Opus 5, but at nearly half the cost and twice as many of their hardest tasks completed.
 
-This won't hold for every task. In [The cost of a task on Opus 5.5](https://claude.com/blog/what-a-task-costs-on-opus-5-5), Addy wrote, "On a well-scoped task, both models finish in about the same number of turns, and the price cut is all you get. The gap should be biggest on open-ended tasks, where a model can spend many turns on the wrong idea. No single number holds for every codebase, so measure it."
+This won't hold for every task. In [The cost of a task on Opus 5.5](../../claude-dev/2026/what-a-task-costs-on-opus-5-5.md), Addy wrote, "On a well-scoped task, both models finish in about the same number of turns, and the price cut is all you get. The gap should be biggest on open-ended tasks, where a model can spend many turns on the wrong idea. No single number holds for every codebase, so measure it."
 
 In other words, simple, short, and mechanical tasks will take the same amount of turns while longer, harder tasks have more potential for Opus 5.5 to avoid burning tokens on the wrong approach. A reduced turn is even more cost efficient than a cached token.
 
@@ -67,4 +67,4 @@ As agentic coding has matured, organizations have shifted from asking developers
 - Compact before you step away rather than after, and
 - If you're on an API key or cloud provider, set the [one-hour cache lifetime](../../claude-code/prompt-caching.md#choose-the-ttl-yourself) for long sessions.
 
-Point Opus 5.5 at the open-ended, context-heavy work where those habits compound, and see [What a task costs on Opus 5.5](https://claude.com/blog/what-a-task-costs-on-opus-5-5) for the worked numbers.
+Point Opus 5.5 at the open-ended, context-heavy work where those habits compound, and see [What a task costs on Opus 5.5](../../claude-dev/2026/what-a-task-costs-on-opus-5-5.md) for the worked numbers.

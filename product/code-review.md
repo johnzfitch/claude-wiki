@@ -78,7 +78,7 @@ Anyone with write access can comment `@claude review` on a pull request to start
 
 We built Code Review to keep up with the code Claude writes. After months of daily use, it’s one part of how we handle more volume with more coverage and better quality. Our advice is to let it take a first pass on each change, so your reviewers can focus on the riskiest code. Here are the numbers from our own repos in 2026.
 
-[Read how we review code](https://claude.dev/blog/solving-code-review-at-anthropic/)
+[Read how we review code](../claude-dev/2026/solving-code-review-at-anthropic.md)
 
 ### 30,000+ changes merged a day
 

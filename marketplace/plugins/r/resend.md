@@ -2,7 +2,7 @@
 title: "Resend"
 source_url: https://claude.com/marketplace/plugins/resend
 description: "Send and receive emails, build with React Email, follow deliverability best practices"
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Resend
@@ -19,7 +19,7 @@ claude plugin install resend@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** APIs, Email and messages
+- **Categories:** Email and messages
 - **Source:** [GitHub](https://github.com/resend/resend-skills)
 - **Listed:** April 2026
 - **More info:** [Developer website](https://resend.com/)

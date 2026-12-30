@@ -14,7 +14,7 @@ How to run efficient sessions that get the most value from every token.
 ## TL;DR
 
 - **Run `/clear` between tasks.** This prevents prior irrelevant context from being sent back to the model, which can reduce token usage.
-- **Set your model and effort level before you start.** Changing either one mid-conversation can [bust your prompt cache](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/), which can increase token cost.
+- **Set your model and effort level before you start.** Changing either one mid-conversation can [bust your prompt cache](../../claude-dev/2026/lessons-prompt-caching-is-everything.md), which can increase token cost.
 - **@-mention files instead of naming them.** The file gets attached to your message directly, which saves a Read call, or a search if Claude has to go find it.
 - **Add quiet flags to noisy commands, or run them in a subagent.** Command output is added to the conversation just like a file, and stays there for the rest of the session.
 - **Run `/context` once in a fresh session.** It shows what's loaded (`CLAUDE.md`, MCP tool definitions), so you can cut out anything unnecessary.

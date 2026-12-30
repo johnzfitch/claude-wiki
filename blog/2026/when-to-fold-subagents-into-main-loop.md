@@ -56,7 +56,7 @@ The orchestrator-subagent design described above is a reasonable approach to coo
 There are three reasons why this approach can make sense:
 
 - **Shared context produces better answers:** for longer-running agents, we want the context from several different tasks to sit in the main context window. An agent that has seen the result of each earlier step can connect them, which leads to richer outputs and better insights than a set of summaries handed back by subagents. It also means [fewer context windows and fewer lossy handoffs](building-multi-agent-systems.md).
-- **Progressive disclosure prevents context bloat:** this technique allows teams to build single agents that can accomplish a wide variety of tasks without requiring all of the context to be immediately loaded into one long system prompt. This removes the main reason teams previously split work across subagents. In fact, we [reduced Claude Code’s system prompt for more advanced models by over 80%](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/) which included cuts related to progressively disclosing skills and tools.
+- **Progressive disclosure prevents context bloat:** this technique allows teams to build single agents that can accomplish a wide variety of tasks without requiring all of the context to be immediately loaded into one long system prompt. This removes the main reason teams previously split work across subagents. In fact, we [reduced Claude Code’s system prompt for more advanced models by over 80%](../../claude-dev/2026/new-rules-of-context-engineering.md) which included cuts related to progressively disclosing skills and tools.
 - **Models are more capable:** starting with Opus 4.5, models became capable of managing far more in a single loop than most teams expected. You cannot turn off thinking on Opus 5.5, and Fable 5.1, and recent models increasingly narrate their progress and check their work as they go, which makes some harness elements redundant. Each new model lets you move more of the decision-making out of the harness and into the model itself. A simpler loop is also easier to move to the next model; in migrations we have helped customers with, rigid multi-agent structures were often what stopped the new model from doing more of the work.
 
 The single agent loop design requires discipline: a carefully managed system prompt, skill and tool descriptions that trigger at the right times, and deliberate handling of context windows, memory, and note-taking. This article goes deeper into migration and design considerations in subsequent sections.
@@ -150,7 +150,7 @@ To prevent skill sprawl, you can have DRIs per team own their skills and make su
 
 ### Knowledge bases
 
-Knowledge bases are the right fit for reference material the agent only needs some of the time. Facts and reference material (policies, metric definitions, product specs) can sit behind a search or lookup tool the model calls, or ship as reference files inside a skill. Avoid having [code retrieve and paste this context into prompts](https://claude.com/resources/articles/seeing-like-an-agent).
+Knowledge bases are the right fit for reference material the agent only needs some of the time. Facts and reference material (policies, metric definitions, product specs) can sit behind a search or lookup tool the model calls, or ship as reference files inside a skill. Avoid having [code retrieve and paste this context into prompts](../../claude-dev/2026/seeing-like-an-agent.md).
 
 ## Tools to accelerate this work
 

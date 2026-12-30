@@ -2,7 +2,7 @@
 title: "All settings"
 source_url: https://code.claude.com/docs/en/settings-reference
 description: "Reference for Claude Code settings.json keys: where each one goes, its type and default, and a paste-ready example, with an index of keys."
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # All settings
@@ -1555,7 +1555,7 @@ This turns on strict sandbox mode in managed settings:
 
 Commands you type at the [`!` shell-mode prompt](interactive-mode.md#shell-mode-with--prefix) run [outside the sandbox](sandbox-reference.md#what-runs-outside-the-sandbox) in most sessions, whether `allowUnsandboxedCommands` is `true` or `false`.
 
-When you set this key to `false` and `sandbox.enabled` to `true` in managed settings, Claude's iOS Simulator tools are off on Claude Desktop v5.1231.0 or later. To turn them back on, see [Keep simulator tools on with a required sandbox](desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox).
+When you set this key to `false` and `sandbox.enabled` to `true` in managed settings, Claude's iOS Simulator tools can be off on Claude Desktop v5.1231.0 or later. To find out when the tools are off and how to turn them back on, see [Keep simulator tools on with a required sandbox](desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox).
 
 ### `sandbox.filesystem`
 
@@ -6355,8 +6355,8 @@ Let Claude use its tools for the desktop app's iOS Simulator pane where you requ
 Builds and apps that Claude starts with these tools run outside the sandbox. See [Keep simulator tools on with a required sandbox](desktop-ios-simulator.md#keep-simulator-tools-on-with-a-required-sandbox) for where to set the key.
 
 * **Scope**: [`Managed`](#settings-index)
-* **Type**: Boolean; only the Boolean `true` takes effect, and the string `"true"` is ignored
-* **Default**: unset, so Claude's simulator tools are off where managed settings require the sandbox
+* **Type**: Boolean; only the Boolean `true` takes effect
+* **Default**: unset, so Claude's simulator tools can be off where managed settings require the sandbox
 
 **`managed-settings.json`**
 

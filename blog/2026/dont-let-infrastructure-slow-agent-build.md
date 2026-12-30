@@ -77,7 +77,7 @@ In our experience, capacity is a frequently overlooked issue. This is because mo
 
 ### 2. A test case schema and data intake
 
-Before any production launch, you need to evaluate the agent. You gain confidence in it by running evals on realistic data, through the same gateway and runtime it will use in production. Evals also give you a set of target outcomes and a bar to build against as you iterate on your agent's specification in a process known as "[hillclimbing](https://claude.dev/blog/automating-eval-design-and-hillclimbing/)."
+Before any production launch, you need to evaluate the agent. You gain confidence in it by running evals on realistic data, through the same gateway and runtime it will use in production. Evals also give you a set of target outcomes and a bar to build against as you iterate on your agent's specification in a process known as "[hillclimbing](../../claude-dev/2026/automating-eval-design-and-hillclimbing.md)."
 
 We cover many of the best practices and mechanics of agent evals in [*Demystifying evals for AI agents*](../../engineering/demystifying-evals-for-ai-agents.md), so here we will focus on the main dependency, which in this case is expert judgment.
 
@@ -153,7 +153,7 @@ On one engagement, the agent was getting cases wrong, and its summaries only sai
 
 *Figure 6. A mock of an observability platform. Each run has a score. An expert opens a run, picks a failed test case, reads the transcript and the agent's reasoning down to the step that went wrong, and leaves a verdict and a comment.*
 
-Transcripts also make self-improving loops possible, and many of the agents we deploy use one. To accomplish this, a second agent looks for common failure modes across many transcripts and turns the most important ones into evals. It then hillclimbs on those evals by adjusting the first agent or its architecture. Keep some evals out of this loop as a holdout set, so you can tell whether the agent is improving or overfitting. [Automating eval design and hillclimbing with Claude](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) shows how to set this up with Claude Code.
+Transcripts also make self-improving loops possible, and many of the agents we deploy use one. To accomplish this, a second agent looks for common failure modes across many transcripts and turns the most important ones into evals. It then hillclimbs on those evals by adjusting the first agent or its architecture. Keep some evals out of this loop as a holdout set, so you can tell whether the agent is improving or overfitting. [Automating eval design and hillclimbing with Claude](../../claude-dev/2026/automating-eval-design-and-hillclimbing.md) shows how to set this up with Claude Code.
 
 *[Image: Stored transcripts let a second agent improve the first.]*
 
@@ -216,7 +216,7 @@ We recommend prioritizing value over building a holistic system that covers all 
 To learn more, we recommend you:
 
 - Read [Demystifying evals for AI agents](../../engineering/demystifying-evals-for-ai-agents.md) for how to design tasks and graders.
-- Read [Automating eval design and hillclimbing with Claude](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) for how to build evals and improve your agent against them.
+- Read [Automating eval design and hillclimbing with Claude](../../claude-dev/2026/automating-eval-design-and-hillclimbing.md) for how to build evals and improve your agent against them.
 - Read [Building agents that reach production systems with MCP](building-production-agents-with-mcp.md) for how to connect agents to internal systems.
 - Read [Scaling Managed Agents](../../engineering/managed-agents.md) if you would rather not operate the runtime yourself.
 - Read [How Anthropic's engineers turn ideas into AI agents](anthropic-engineers-ideas-into-agents.md) for how our forward deployed engineers take an agent from idea to production.

@@ -2,7 +2,7 @@
 title: "Configuration reference"
 source_url: https://claude.com/docs/third-party/claude-desktop/configuration
 description: "Every managed-configuration key Claude Desktop on 3P supports, and what each key controls"
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Configuration reference
@@ -71,6 +71,7 @@ updated: 2026-12-29
 | [`modelDiscoveryEnabled`](#modeldiscoveryenabled) | Model discovery | Connection | Admin Console |
 | [`modelPrefer1mContext`](#modelprefer1mcontext) | Use 1M wherever it’s available | Connection | Admin Console |
 | [`inferenceModels`](#inferencemodels) | Model list | Connection | Admin Console |
+| [`deniedModels`](#deniedmodels) | Disabled models | Connection | Admin Console |
 | [`defaultModelEffort`](#defaultmodeleffort) | Default model effort | Connection | Admin Console |
 | [`alwaysStartWithDefaultModel`](#alwaysstartwithdefaultmodel) | Always start with the default model | Connection | Admin Console |
 | [`inferenceModelPricingEnabled`](#inferencemodelpricingenabled) | Show estimated cost | Connection | Admin Console |
@@ -104,12 +105,15 @@ updated: 2026-12-29
 | [`skipApprovalsEnabled`](#skipapprovalsenabled) | Allow “Skip all approvals” mode | Capabilities | Admin Console |
 | [`disableBundledSkills`](#disablebundledskills) | Disable bundled skills and workflows | Capabilities | Admin Console |
 | [`skillCreationEnabled`](#skillcreationenabled) | Allow user-created skills | Capabilities | Admin Console |
-| [`skillScanningEnabled`](#skillscanningenabled) | Scan user-created skills | Capabilities | Admin Console |
+| [`skillScanningEnabled`](#skillscanningenabled) | Skill and plugin security scanning | Capabilities | Admin Console |
 | [`userPluginMarketplacesEnabled`](#userpluginmarketplacesenabled) | Allow user-added plugin marketplaces | Capabilities | Admin Console |
 | [`userPluginUploadsEnabled`](#userpluginuploadsenabled) | Allow user-added plugins | Capabilities | Admin Console |
+| [`locationMetadataEnabled`](#locationmetadataenabled) | Location metadata | Capabilities | Admin Console |
 | [`scheduledTasksEnabled`](#scheduledtasksenabled) | Allow scheduled tasks | Capabilities | Admin Console |
 | [`projectsEnabled`](#projectsenabled) | Allow projects | Capabilities | Admin Console |
+| [`managedProjects`](#managedprojects) | Managed projects | Capabilities | Admin Console |
 | [`projectCoordinatorEnabled`](#projectcoordinatorenabled) | Project coordinator | Capabilities | Admin Console |
+| [`incognitoChatsEnabled`](#incognitochatsenabled) | Allow incognito chats | Capabilities | Admin Console |
 | [`keepAwakeEnabled`](#keepawakeenabled) | Allow keep awake | Capabilities | Admin Console |
 | [`developerModeEnabled`](#developermodeenabled) | Allow Developer Mode | Capabilities | Admin Console |
 | [`quickEntryDefaultShortcut`](#quickentrydefaultshortcut) | Default Quick Entry shortcut | Capabilities | Admin Console |
@@ -129,6 +133,7 @@ updated: 2026-12-29
 | [`builtinBrowserDefaultDomainPolicy`](#builtinbrowserdefaultdomainpolicy) | Default site policy in the built-in browser | Capabilities | Admin Console |
 | [`builtinBrowserAllowedDomains`](#builtinbrowseralloweddomains) | Allowed sites in the built-in browser | Capabilities | Admin Console |
 | [`builtinBrowserBlockedDomains`](#builtinbrowserblockeddomains) | Blocked sites in the built-in browser | Capabilities | Admin Console |
+| [`builtinBrowserSignInCodesEnabled`](#builtinbrowsersignincodesenabled) | One-time sign-in codes | Capabilities |  |
 | [`builtinBrowserClientCertificateHosts`](#builtinbrowserclientcertificatehosts) | Sites allowed a client certificate in the built-in browser and preview panes | Capabilities |  |
 | [`claudeAiImport`](#claudeaiimport) | Claude.ai data import | Capabilities | Admin Console |
 | [`artifactsEnabled`](#artifactsenabled) | Allow Artifacts | Capabilities | Admin Console |
@@ -145,6 +150,7 @@ updated: 2026-12-29
 | [`mcpPersistentAlwaysAllowEnabled`](#mcppersistentalwaysallowenabled) | Allow persistent tool approvals | Connectors | Admin Console |
 | [`mcpWriteToolsAlwaysAllowEnabled`](#mcpwritetoolsalwaysallowenabled) | Allow persistent approvals for write tools | Connectors | Admin Console |
 | [`mcpScheduledTaskApprovalLifetimeDays`](#mcpscheduledtaskapprovallifetimedays) | Scheduled-task tool approval lifetime | Connectors | Admin Console |
+| [`mcpAppWidgetsEnabled`](#mcpappwidgetsenabled) | Interactive content | Connectors | Admin Console |
 | [`mcpFileUploadsEnabled`](#mcpfileuploadsenabled) | Allow file uploads to managed MCP servers | Connectors | Admin Console |
 | [`mcpFileDownloadsEnabled`](#mcpfiledownloadsenabled) | Allow file downloads from managed MCP servers | Connectors | Admin Console |
 | [`isLocalDevMcpEnabled`](#islocaldevmcpenabled) | Allow local MCP servers | Connectors | Admin Console |
@@ -168,6 +174,7 @@ updated: 2026-12-29
 | [`otlpResourceAttributes`](#otlpresourceattributes) | Resource attributes | Telemetry & updates | Admin Console |
 | [`usageTags`](#usagetags) | Tags | Telemetry & updates | Admin Console |
 | [`otlpDesktopLogLevel`](#otlpdesktoploglevel) | Desktop telemetry export level | Telemetry & updates | Admin Console |
+| [`rateChatsEnabled`](#ratechatsenabled) | Rate chats | Telemetry & updates | Admin Console |
 | [`otlpContentCapture`](#otlpcontentcapture) | Content capture | Telemetry & updates | Admin Console |
 | [`otlpTracesEnabled`](#otlptracesenabled) | Export traces | Telemetry & updates | Admin Console |
 | [`otlpAttrMaxChars`](#otlpattrmaxchars) | Telemetry attribute length limit | Telemetry & updates | Admin Console |
@@ -1340,7 +1347,7 @@ Use your provider's exact model ID:
 
 Until its built-in check ends, Auto mode on a gateway needs `claude-sonnet-5` here, or an Opus or older Sonnet entry tagged by tier.
 
-**Child attributes (8)**
+**Child attributes (9)**
 
 **name** `string` *required*
 
@@ -1357,6 +1364,14 @@ Adds a 1M-context variant of this model to the picker. Set only if the deploymen
 **prefer1m** `boolean`
 
 Shows one option for this model and requests 1M from your provider. Does nothing unless the entry offers 1M.
+
+**supportsFastMode** `boolean`
+
+Significantly faster output at the same model quality in Code, at a higher rate. Set only if your provider offers it for this model.
+
+**More detail**
+
+If several entries name the same Claude model, set it on all of them. Otherwise none of them gets fast mode. On Vertex AI, it works for Claude Fable 5.2, with `inferenceVertexRegion` set to `global`, `us`, or `eu`.
 
 **anthropicFamilyTier** `enum`
 
@@ -1383,6 +1398,25 @@ If `name` contains a Claude model name with its version, as in `acme-claude-sonn
 Highest effort level offered for this model. Claude Desktop hides higher levels and never requests them. An unrecognized value means low.
 
 One of: `low`, `medium`, `high`, `xhigh`, `max`
+
+***
+
+#### `deniedModels`
+
+string\[]Since 20.10192.0
+
+**Disabled models.** Models that are off in Claude Desktop, even if your model list has them. All others stay available, including new ones.
+
+**More detail**
+
+* `opus`, `sonnet`, `haiku`, or `fable`: that whole family.
+* `claude-opus-5-5`: that version, with any date or provider prefix.
+* `claude-opus-5`: every 5.x version.
+* Any other text: the model or deployment with exactly that name.
+
+A deployment with a name of its own also goes by its `behavesAs`.
+
+Not covered: the Microsoft 365 add-in, Claude Code in a terminal, and sub-agents where an SSH host starts Claude Code through its own launcher.
 
 ***
 
@@ -1800,7 +1834,7 @@ MDM only (You can set the key only in an MDM profile or the local configuration 
 
 Since 1.19367.0
 
-**Block WSL sessions.** Block Code sessions inside WSL, where Windows endpoint policy does not reach. Unset: blocked on managed devices.
+**Block WSL sessions.** Block Code sessions inside WSL, where Windows endpoint policy does not reach. MDM profile only. Unset: blocked on managed devices.
 
 [Admin Console](#the-works-with-column): Not available.
 
@@ -1846,10 +1880,11 @@ Before Claude Desktop 19.28495.0, this key's name is `coworkEgressAllowedHosts`.
 Not covered: web search, models, MCP servers, and EDR.
 
 * **Entries:** a host, a wildcard (`*.corp.com`, subdomains only), `$packageManagers` or `*` for all.
-* **Limited:** `{"host": "*", "tools": ["WebFetch"]}` opens public pages to web fetch. With no plain entry, the rest counts as unset, unless you add `none.invalid`. Older apps and terminal Claude Code read an empty list.
-* **Built-in browser:** limited by any plain entry but `*`, or an empty list.
-* **Charts:** can load from listed library sites.
-* **Code:** any list but `*` locks the shell sandbox on. So does an unset one, unless a local file alone configures the app and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
+* **Limited:** `{"host": "*", "tools": ["WebFetch"]}` opens public pages to web fetch. With no plain entry, the rest is unset unless you add `none.invalid`. Older apps and terminal Claude Code see it empty or unset.
+* **Built-in browser:** limited by an empty list or any plain entry but `*`.
+* **Charts:** listed library sites.
+* **Connectors’ apps:** listed sites.
+* **Code:** any list but `*` locks any shell sandbox on. Unset too, unless only a local file sets up the app and `blockReadsOutsideWorkingDirectories` is off. Claude Code managed settings usually win without `parentSettingsBehavior: merge`.
 
 **Child attributes (3)**
 
@@ -2036,7 +2071,7 @@ booleanSince 20.3155.0
 
 **More detail**
 
-In this mode, Claude uses tools, edits files, and fetches web pages in tasks without asking. Claude in Chrome still asks about websites, unless the user turns that off.
+In this mode, Claude uses tools, edits files, and fetches web pages in tasks without asking. In Claude in Chrome, it stops asking about most websites only if `autoModeEnabled` is `true` and the model supports Auto mode.
 
 Blocked tools stay blocked, and tools that you set to `ask` still ask. `disableBypassPermissionsMode`, or a ban on bypass mode in Claude Code's managed settings, turns this off. To end it in open tasks, write `false`. Code sessions do not use this key.
 
@@ -2066,24 +2101,24 @@ Skills already on the device stay usable. Plugins from your organization and bun
 
 booleanSince 3.1623.0
 
-**Scan user-created skills.** Run a security scan on each skill a user creates or uploads before it can be used. Skills that fail the security scan are blocked.
+**Skill and plugin security scanning.** Run a security scan on each skill or plugin a user creates or uploads before it can be used. Any that fail the security scan are blocked.
 
 [Guide for this setting](extensions.md)
 
 **More detail**
 
-How well the scan catches unsafe skills depends on your model. A skill judged possibly unsafe becomes usable with a caution. Scan tokens count toward the user's usage and token limit.
+How well the scan catches unsafe skills and plugins depends on your model. One judged possibly unsafe becomes usable with a caution. Scan tokens count toward the user's usage and token limit.
 
 The app does not scan:
 
-* plugins
-* skills saved before you turn this on
-* skill files changed any other way, such as by a Code session
-* skills loaded from `.claude/skills` folders
-* files named as PDFs, lock files, or some image, font, audio or video types, whatever they hold
-* most programs and archives, and Office files, which bring a caution
+* plugins from marketplaces
+* anything saved before you turn this on
+* files changed any other way, such as by a Code session
+* skills in `.claude/skills` folders
+* files named as PDFs, Office files, databases, lock files, or most media types
+* most programs and archives, and files such as `.docm`, which bring a caution
 
-With `otlpEndpoint` set and `otlpDesktopLogLevel` not `off`, the app sends your collector one record for each finished scan. It holds the skill's name, a scan id, the verdict and the model's summary, which may quote the skill.
+With `otlpEndpoint` set and `otlpDesktopLogLevel` not `off`, your collector gets one record for each finished scan. It holds the name, a scan id, the verdict and the model's summary, which may quote the files.
 
 ***
 
@@ -2118,6 +2153,20 @@ Applies only while the app runs in third-party mode. A user who chooses Claude.a
 
 ***
 
+#### `locationMetadataEnabled`
+
+booleanSince 20.10192.0
+
+**Location metadata.** Allow Claude to use coarse location metadata (time zone) to improve product experiences. When off, users can’t turn it on.
+
+**More detail**
+
+On unless `false`. While it is on, each user can turn it off for themselves in **Settings → Privacy**. Claude is given no city or region in either case.
+
+When off, Claude isn’t told the user’s time zone. A task or Code session on the user’s computer still goes by that computer’s clock.
+
+***
+
 #### `scheduledTasksEnabled`
 
 booleanSince 2.110.0
@@ -2144,6 +2193,38 @@ A task that is still open in a project keeps working. On the user's own computer
 
 ***
 
+#### `managedProjects`
+
+object\[]Since 20.10192.0
+
+**Managed projects.** Ready-made projects. Each user gets their own copy.
+
+**More detail**
+
+Claude gets a project's instructions in each task in it. Users can change, archive, or delete their copy. Your later changes reach only the copies that users haven't changed. When you remove a project here, users keep their copy.
+
+In **Ask your org**, Claude answers questions about your organization from the connectors that the user has on, as in claude.ai's project of that name.
+
+**Child attributes (4)**
+
+**id** `string` *required*
+
+Identifier of your choice, unique in the list: lowercase letters, digits and hyphens. A new ID makes a new project.
+
+**name** `string` *required*
+
+Shown in the user’s list of projects.
+
+**description** `string`
+
+A short text that users see with the project.
+
+**instructions** `string`
+
+Instructions for Claude in this project.
+
+***
+
 #### `projectCoordinatorEnabled`
 
 booleanSince 18.57950.1
@@ -2157,6 +2238,22 @@ booleanSince 18.57950.1
 If `autoModeEnabled` is `true`, project chats and their threads normally run in Auto mode. A user can pick another mode on the chat's own page.
 
 When you turn this off, people keep their projects and tasks. They can still read their project chats, but cannot send messages in them. Scheduled tasks keep running. To stop them, turn off `scheduledTasksEnabled`.
+
+***
+
+#### `incognitoChatsEnabled`
+
+booleanSince 20.10192.0
+
+**Allow incognito chats.** Let users start incognito chats, which stay out of their history, memory, and search.
+
+**More detail**
+
+Off unless set to `true`.
+
+Your model provider gets what any chat sends. Your telemetry collector gets nothing of incognito chats. A chat on the user’s computer leaves you no record. It is deleted when Claude quits or restarts (after a crash, when that user starts it again), or after 30 unused days (`chatSessionRetentionDays` if set).
+
+Turning this off stops new ones. Existing ones are still deleted.
 
 ***
 
@@ -2263,7 +2360,7 @@ Where `disabledBuiltinTools` lists the tool name `WebFetch`, no lookup is made, 
 
 object: name → valueSince 1.8089.0
 
-**Built-in tool policy.** Approval per tool or rule such as Bash(curl \*). With “ask”, each matching call needs user approval. To block, use Disabled built-in tools.
+**Built-in tool policy.** Approval per tool or rule such as Bash(curl \*). “Always ask”: each matching call needs user approval. To block, use Disabled built-in tools.
 
 **More detail**
 
@@ -2321,9 +2418,9 @@ booleanSince 1.21459.0
 
 **More detail**
 
-On a gateway it is on unless you set it to `false`. It is also on for Vertex AI, Bedrock, and Bedrock Mantle with a base URL at Amazon’s or Google’s own host. On Foundry, and with any other base URL on those three, it is off unless you set it to `true`. With a base URL, and on Foundry, it also switches Claude Code’s other experimental betas.
+On a gateway, it is on unless set to `false`. It is also on for Vertex AI, Bedrock, and Bedrock Mantle with a base URL at Amazon’s or Google’s own host. With any other base URL on those three, and on Foundry, it is off unless set to `true`. With a base URL, and on Foundry, it also switches Claude Code’s other betas.
 
-Claude sends a beta: `advanced-tool-use-2025-11-20` on Foundry, and `tool-search-tool-2025-10-19` elsewhere. If your gateway or provider refuses it with HTTP 400 or 422, Claude retries without tool search.
+Claude sends a beta: `advanced-tool-use-2025-11-20` on Foundry, and `tool-search-tool-2025-10-19` elsewhere. If that is refused with HTTP 400 or 422, Claude retries without tool search.
 
 On the Claude API, and on those three with no base URL, this key has no effect. PrivateLink and Private Service Connect names count as Amazon’s or Google’s.
 
@@ -2449,7 +2546,7 @@ One of: `allow` (default), `block`
 
 **More detail**
 
-An allowed egress hosts list other than `*` applies on top of either value: Claude cannot open sites outside it.
+`allowedEgressHosts` applies on top of either value if it is empty or has a plain entry other than `*`: Claude cannot open sites outside it.
 
 The policy limits what Claude opens, and the frames in a page, even in one that a user opened. A page can load images, styles and scripts from, and exchange data with, any site that neither `builtinBrowserBlockedDomains` nor such a list keeps out.
 
@@ -2487,6 +2584,22 @@ string\[]Since 2.2553.0
 Entries use the format of the plain ones in `allowedEgressHosts`, without `$packageManagers`. `*` blocks every external site under the `allow` policy, and does nothing under `block`. `example.com` also covers `www.example.com`, but no other subdomain.
 
 A blocked site is refused before the site safety check, so its address is never sent to Anthropic.
+
+***
+
+#### `builtinBrowserSignInCodesEnabled`
+
+booleanSince 20.10192.0
+
+**One-time sign-in codes.** Let Claude find a one-time sign-in code in a user’s connected apps, such as email, and offer it for them to approve.
+
+[Admin Console](#the-works-with-column): Not available.
+
+**More detail**
+
+Applies in the built-in browser and in Claude in Chrome. Users can always type a code themselves. Claude offers no code at sites that the app knows as banks or payment sites. Nor does it at the sign-in services of Google, Apple, Microsoft, Okta, Auth0 and GitHub.
+
+A code that Claude finds stays in the chat, and in any logs that hold the chat.
 
 ***
 
@@ -2671,11 +2784,11 @@ On a device, this covers every live artifact. To stop live artifacts altogether,
 
 booleanSince 20.3155.0
 
-**Allow artifacts to use devices.** Let artifacts ask each person for camera, microphone, or motion access.
+**Allow artifacts to use devices.** Let artifacts ask each person for camera or microphone access.
 
 **More detail**
 
-An artifact can save what it captures, or send it to Claude or to other people who have it open. Motion works in a browser only. On a device, this covers live artifacts, which can use the camera and microphone.
+An artifact can save what it captures, or send it to Claude or to other people who have it open. In a browser, an artifact can also ask for motion access. On a device, this covers live artifacts, which can use the camera and microphone.
 
 ***
 
@@ -2734,7 +2847,7 @@ Do not reuse an old name for a different server. It can inherit choices that use
 
 **toolPolicy** `object: name → value`
 
-Sets tool approval. In third-party mode, “ask” and “blocked” stop plugins’ own calls, except to SSH hosts. Hooks differ: some need “allow”.
+Sets tool approval. On third-party, “Always ask” and “Blocked” stop plugins’ own calls, except to SSH hosts. Hooks may need “Always allow”.
 
 **More detail**
 
@@ -2762,7 +2875,7 @@ Your organization’s Microsoft Entra directory (tenant) ID.
 
 **clientId** `string` *required*
 
-OAuth app client ID for this built-in server.
+OAuth app client ID for this built-in server. Optional for GitHub, where people can connect with their GitHub CLI sign-in instead.
 
 **azureCloud** `enum`
 
@@ -2910,9 +3023,17 @@ Which bundled connector this entry turns on. Set instead of a transport; each bu
 
 Must be: `github`
 
-**clientId** `string` *required*
+**clientId** `string`
 
-GitHub OAuth app client ID (device flow must be enabled on the app).
+GitHub OAuth app client ID (device flow must be enabled on the app). If blank, people connect with their GitHub CLI sign-in.
+
+**More detail**
+
+Without `clientId`, **Connect** asks whether Claude may use the person's GitHub CLI (`gh`) sign-in.
+
+* **Access:** Claude gets all of that sign-in's access, within `toolsets`, `readOnly`, and `toolPolicy`. A `scope`, or a `host` with a port, needs a `clientId`.
+* **Sign-in:** people first run `gh auth login`, adding `--hostname` for GitHub Enterprise Server.
+* **Older versions** drop an entry without `clientId`. Update them first.
 
 **host** `string`
 
@@ -2920,7 +3041,7 @@ Leave blank for github.com. For GitHub Enterprise Server, your instance’s base
 
 **scope** `string`
 
-Space-separated GitHub OAuth scopes. Unset: Desktop’s default scopes. Ignored for GitHub Apps: their registration sets the permissions.
+Space-separated GitHub OAuth scopes for the client ID. Unset: Desktop’s defaults. Ignored for GitHub Apps: their registration sets them.
 
 **toolsets** `string`
 
@@ -2948,7 +3069,7 @@ One of: `http`, `sse`
 
 **url** `string` *required*
 
-HTTPS endpoint of the remote MCP server. Use the server’s final address: HTTP redirects are not followed.
+HTTPS endpoint of the remote MCP server. Enter its final address: A redirect is followed only if it adds or drops a slash at the end.
 
 **oauth** `object`
 
@@ -3031,9 +3152,34 @@ One of: `browser`, `broker`
 * The app registration must list the [broker redirect URIs](entra-broker.md).
 * Where the broker is not available, as on Linux, sign-in uses the system browser.
 
+**oauth.autoConnect** `boolean`
+
+Signs each person in without a Connect press, if your identity provider can do it with no prompt. Otherwise they press Connect.
+
+[Guide for this setting](mcp-sign-in.md)
+
+**More detail**
+
+* **Requires:** `clientId`, `scope` (with `openid`, unless `authFlow` is `broker`), and `tenantId`, one `authorizationServer`, or `authorizationUrl` with `tokenUrl`. Otherwise the entry is not loaded.
+* **Windows:** for Entra ID set `authFlow` to `broker`. Another provider must accept the Windows sign-in.
+* **Same person:** the account must carry the user name or email address that the person has in Claude.
+* **If it fails:** `main.log` says why.
+
+**oauth.enterpriseManaged** `boolean`
+
+Your identity provider confirms each person to this server, so nobody presses Connect. If it cannot, they press Connect.
+
+[Guide for this setting](mcp-sign-in.md)
+
+**More detail**
+
+* **Requires:** `clientId`, one `authorizationServer`, and an API `scope`, all from the connector's service.
+* **App sign-in:** `inferenceIdpOidc` with `bearerTokenType` `access_token`, or `bootstrapOidc` with a `clientId` whose ID tokens your gateway never gets. Its `scopes` need `openid`, `profile`, `email`, and `offline_access`.
+* **At your identity provider:** let that client connect to the service. In Okta, make it an AI agent with `Client ID only`.
+
 **oauth.scope** `string`
 
-Space-separated scopes to request. Unset: the scopes the server advertises. Required if Tenant ID is set or the resource parameter omitted.
+Space-separated scopes to request. Unset: the scopes the server advertises. Required with Tenant ID, Auto-connect, or no resource parameter.
 
 **oauth.appendOfflineAccess** `boolean`
 
@@ -3095,7 +3241,7 @@ The exact issuer string(s) that the server’s authorization server advertises, 
 
 **oauth.scope** `string`
 
-Space-separated scopes to request. Unset: the scopes the server advertises. Required if Tenant ID is set or the resource parameter omitted.
+Space-separated scopes to request. Unset: the scopes the server advertises. Required with Tenant ID, Auto-connect, or no resource parameter.
 
 **headers** `object: name → value`
 
@@ -3403,6 +3549,20 @@ integerRange: 0–3,650Since 2.7032.0
 
 ***
 
+#### `mcpAppWidgetsEnabled`
+
+booleanSince 4.4212.0
+
+**Interactive content.** Lets Claude answer with images, or with a chart, quiz, itinerary, or other card.
+
+**More detail**
+
+On the computer, connectors’ widgets (MCP Apps) show whether this is on or off. Claude finds images where web search uses Brave.
+
+If you record Claude’s responses with OpenTelemetry, the cards are missing from them.
+
+***
+
 #### `mcpFileUploadsEnabled`
 
 booleanSince 19.28495.0
@@ -3411,7 +3571,7 @@ booleanSince 19.28495.0
 
 **More detail**
 
-This covers the `http` entries of `managedMcpServers`. Files go only to the server's host, or to one that `allowedEgressHosts` names with no wildcard. Recent versions ask before the first file to each server. Then the tool's policy and the permission mode decide. Local Code sessions ask about each file from outside their folders, except in Bypass permissions. `blockReadsOutsideWorkingDirectories` blocks those. Risk: The server can keep the files.
+This covers `http` entries of `managedMcpServers`. Files go only to the server's host, or one that `allowedEgressHosts` names with no wildcard. Recent versions ask before Claude's first file to each server. Then tool policy and permission mode decide. Local Code sessions ask about files outside their folders, except in Bypass permissions. To stop people saving Claude's files to Google Drive, block `*create_file`. Risk: Servers can keep files.
 
 ***
 
@@ -3423,7 +3583,7 @@ booleanSince 19.28495.0
 
 **More detail**
 
-This covers the `http` entries of `managedMcpServers`. Files come only from the server's host, or from one that sessions may reach (`allowedEgressHosts`). Risk: Claude reads files that the server chose, and a hostile server can hide instructions in them. Recent versions ask before they save the first file from each server. Then the tool's policy and the permission mode decide. Older ones don't ask.
+This covers the `http` entries of `managedMcpServers`. Files come only from the server's host, or one that sessions may reach (`allowedEgressHosts`). Risk: Claude reads files that the server chose, and a hostile server can hide instructions in them. Recent versions ask before the first file from each server. Then tool policy and permission mode decide. A file inside a tool's answer, as from Google Drive or Microsoft 365, is saved at any value.
 
 ***
 
@@ -3435,9 +3595,9 @@ booleanDefault: trueSince 1.2581.0
 
 **More detail**
 
-On third-party deployments, `false` covers `.mcpb` bundles and plugins from any marketplace, your organization's too. In Code there, users' and projects' local servers stop too. The device's org-plugins directory is exempt.
+On third-party installs, `false` covers plugins' `.mcpb` bundles and marketplace plugins, yours too. In Code, users' and projects' local servers stop too. Other org-plugins servers still start.
 
-Hooks still run. Actions they check through a stopped server go ahead by default.
+Hooks and language servers still run. By default, what hooks check through a stopped server goes ahead.
 
 An MDM profile's `false` limits local `managedMcpServers` entries to its own.
 
@@ -3499,7 +3659,7 @@ integerRange: 60–3,600Since 1.37937.0
 
 **More detail**
 
-* **Unset:** the Claude tab uses 180 seconds, and the app sets none in Code. For servers that exchange files, approvals and transfers do not count, and a call can take up to an hour. Calls to user-added local servers also end after 30 minutes without progress.
+* **Unset:** the Claude tab uses 180 seconds, and the app sets none in Code. On the device, forms, approvals, and transfers for `managedMcpServers` do not count, up to an hour a call. Calls to user-added local servers also end after 30 minutes without progress.
 * **Set:** applies in Code too.
 * **One server:** `toolTimeoutSec` on its `managedMcpServers` entry replaces this value.
 * **Shell tool in the Claude tab:** up to 600 seconds, or this value if lower.
@@ -3579,7 +3739,7 @@ booleanDefault: falseSince 1.2581.0
 
 In a third-party deployment, turning this on loads extensions that are already installed. Users cannot install new ones.
 
-Where users sign in with Claude.ai, `false` also stops plugins' `.mcpb` bundles in Code, unless their organization manages Claude Desktop from the Admin Console. Your organization's own bundles stop too. Hooks still run, but cannot check actions through a stopped server. By default those actions go ahead.
+`false` also stops plugins' `.mcpb` bundles, your organization's own too. In a third-party deployment, leaving it unset does not stop them. Hooks still run, but cannot check actions through a stopped server. By default those actions go ahead.
 
 ***
 
@@ -3591,7 +3751,7 @@ booleanDefault: falseSince 1.2581.0
 
 **More detail**
 
-Where users sign in with Claude.ai, `true` stops every plugin's `.mcpb` bundle in Code, unless their organization manages Claude Desktop from the Admin Console. Signed bundles stop too. Hooks still run, but cannot check actions through a stopped server. By default those actions go ahead.
+`true` stops every plugin's `.mcpb` bundle, signed ones too. Hooks still run, but cannot check actions through a stopped server. By default those actions go ahead.
 
 ***
 
@@ -3656,7 +3816,7 @@ Applies only while the app runs in third-party mode. A user who chooses Claude.a
 
 booleanDefault: falseSince 1.2581.0
 
-**Block nonessential services.** Connector icons, hosted previews and MCP Apps widgets, Linux spellcheck, and GitLab and Gerrit status. Blocked widgets show an error.
+**Block nonessential services.** Connector and site icons, hosted previews, MCP Apps widgets, Linux spellcheck, and GitLab and Gerrit status. Blocked widgets show an error.
 
 **More detail**
 
@@ -3809,9 +3969,21 @@ One of: `off`, `error` (default), `warn`, `info`, `debug`
 
 **More detail**
 
-Every level but `off` also sends `lam_vm_edr_extension_install_completed` each time the workspace VM reports that an endpoint security (EDR) package installed. It also lets users rate Claude's replies in the Claude tab. Each rating goes to your collector, as `custom3p_reply_rated`, and names the user as other events do. What the user typed is sent whatever `otlpContentCapture` says.
+Every level but `off` also sends `lam_vm_edr_extension_install_completed` each time the workspace VM reports that an endpoint security (EDR) package installed. Filter on the name to leave it out.
 
-Filter on a name to leave it out.
+At `off`, users also cannot rate Claude's responses.
+
+***
+
+#### `rateChatsEnabled`
+
+booleanSince 20.10192.0
+
+**Rate chats.** Let users rate Claude’s responses in the Claude tab and send that feedback to your collector.
+
+**More detail**
+
+Each rating is sent as `custom3p_reply_rated` and names the user as other events do. What the user typed is sent whatever `otlpContentCapture` says.
 
 ***
 
@@ -4058,20 +4230,21 @@ integerRange: 1–3,650Since 1.52386.0
 
 **More detail**
 
-Applies only in third-party mode. Deletion can start soon after the app gets this configuration. Pinned sessions are not exempt. Opening an old chat or task without continuing it may not keep it.
+Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use.
 
-It does not delete, for example:
+It keeps, for example:
 
-* a session while it is running or open on screen
-* another account's sessions, until that account signs in
-* SSH and WSL Code sessions, unless a separate setting adds them
-* background tasks that the sidebar does not list
+* sessions running or on screen
+* chats and tasks of a project used in the period or with a scheduled task on (scheduled runs only with the project coordinator on)
+* sessions under another computer login
+* SSH and WSL Code sessions, unless a setting adds them
+* unlisted background tasks
 * a task's artifacts
 * Claude Code's prompt history, plans and shell snapshots
 
-A value that cannot be read deletes nothing.
+An unreadable value deletes nothing.
 
-To keep some people's idle sessions, set all three periods to 3650 days in the configuration that sets their periods.
+To exempt people, set all three periods to 3650 days in their configuration.
 
 ***
 
@@ -4085,20 +4258,21 @@ Before Claude Desktop 19.28495.0, this key's name is `coworkSessionRetentionDays
 
 **More detail**
 
-Applies only in third-party mode. Deletion can start soon after the app gets this configuration. Pinned sessions are not exempt. Opening an old chat or task without continuing it may not keep it.
+Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use.
 
-It does not delete, for example:
+It keeps, for example:
 
-* a session while it is running or open on screen
-* another account's sessions, until that account signs in
-* SSH and WSL Code sessions, unless a separate setting adds them
-* background tasks that the sidebar does not list
+* sessions running or on screen
+* chats and tasks of a project used in the period or with a scheduled task on (scheduled runs only with the project coordinator on)
+* sessions under another computer login
+* SSH and WSL Code sessions, unless a setting adds them
+* unlisted background tasks
 * a task's artifacts
 * Claude Code's prompt history, plans and shell snapshots
 
-A value that cannot be read deletes nothing.
+An unreadable value deletes nothing.
 
-To keep some people's idle sessions, set all three periods to 3650 days in the configuration that sets their periods.
+To exempt people, set all three periods to 3650 days in their configuration.
 
 ***
 
@@ -4110,20 +4284,21 @@ integerRange: 1–3,650Since 1.52386.0
 
 **More detail**
 
-Applies only in third-party mode. Deletion can start soon after the app gets this configuration. Pinned sessions are not exempt. Opening an old chat or task without continuing it may not keep it.
+Applies only in third-party mode. Deletion can start soon after the app gets the period. Pinned sessions go too. Opening a session or a project counts as use.
 
-It does not delete, for example:
+It keeps, for example:
 
-* a session while it is running or open on screen
-* another account's sessions, until that account signs in
-* SSH and WSL Code sessions, unless a separate setting adds them
-* background tasks that the sidebar does not list
+* sessions running or on screen
+* chats and tasks of a project used in the period or with a scheduled task on (scheduled runs only with the project coordinator on)
+* sessions under another computer login
+* SSH and WSL Code sessions, unless a setting adds them
+* unlisted background tasks
 * a task's artifacts
 * Claude Code's prompt history, plans and shell snapshots
 
-A value that cannot be read deletes nothing.
+An unreadable value deletes nothing.
 
-To keep some people's idle sessions, set all three periods to 3650 days in the configuration that sets their periods.
+To exempt people, set all three periods to 3650 days in their configuration.
 
 ***
 
@@ -4385,6 +4560,10 @@ booleanDefault: falseSince 1.21459.0
 
 **Hide feature announcements.** Hide unprompted feature announcements: the “What’s new” nudge after an update and new-feature tips. Users can still open release notes.
 
+**More detail**
+
+In Claude Desktop, this also skips the first-start question about a new user's role, and the guided setup of plugins and connectors that follows it. Users can still start the guided setup with `/setup-claude`.
+
 ***
 
 ## Plugins
@@ -4415,10 +4594,10 @@ One of: `available`, `auto_install`, `required`, `by_plugin`
 
 **More detail**
 
-* `available` (default): users add plugins.
-* `auto_install`: installs the plugins, also later ones. One that a user removes stays removed.
-* `required`: reinstalls at every sync.
-* `by_plugin`: `plugins` sets each plugin.
+* **Available** (default): users add plugins.
+* **Added by default** (`auto_install`): installs them, later ones too. A removed one stays removed.
+* **Required**: reinstalls at every sync.
+* **Set for each plugin** (`by_plugin`): in `plugins`.
 
 On a public host, `auto_install` and `required` need a pin: a full commit SHA in `ref`, or `manifestSha256` for `url`. Private repositories with a credential need none, nor do four that Anthropic curates, with no `ref`.
 
@@ -4734,15 +4913,23 @@ If `bootstrapOidc` is unset, the app treats these headers as sufficient authenti
 
 #### `trustBootstrapDelivery`
 
-booleanDefault: false
+boolean
 
 MDM only (You can set the key only in an MDM profile or the local configuration file. Claude Desktop ignores it in a bootstrap server's response. Where a key's description says MDM profile only, you cannot set the key in the local configuration file either.)
 
 Since 1.26832.0
 
-**Trust bootstrap-delivered settings.** Skip the per-user consent prompt for sign-in settings, inference endpoints, helper scripts, and connectors the bootstrap server delivers.
+**Trust bootstrap-delivered settings.** Skip the consent prompt for what the bootstrap server delivers. Unset: skipped only if machine-wide device management set its URL.
+
+[Guide for this setting](bootstrap.md#keys-that-require-user-consent)
 
 [Admin Console](#the-works-with-column): Not available.
+
+**More detail**
+
+The prompt covers settings such as sign-in addresses, inference endpoints, helper scripts, and connectors.
+
+If a machine-wide device management profile sets `bootstrapUrl`, users are asked only if this key is `false`.
 
 ***
 

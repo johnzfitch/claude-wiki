@@ -2,7 +2,7 @@
 title: "Crossword Puzzle Maker"
 source_url: https://claude.com/marketplace/plugins/crossword-puzzle-maker
 description: "Ask Claude for a crossword about a topic, a list of words or a person, and get a sheet to print with the grid, the clues and the answers on the last page. It works for lessons, birthdays and languages you learn."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Crossword Puzzle Maker
@@ -13,7 +13,7 @@ Ask Claude for a crossword about a topic, a list of words or a person, and get a
 
 - **Developer tier:** Verified
 - **Made by:** Pagespool
-- **Categories:** Files and documents
+- **Categories:** Learning, Files and documents, Problems and puzzles
 - **Source:** [GitHub](https://github.com/pagespool-com/pagespool/tree/HEAD/plugins/pagespool-crossword-puzzle-maker)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://pagespool.com/connectors/genxword), [Documentation](https://pagespool.com/connectors/genxword), [Support](https://pagespool.com/support), [Privacy policy](https://pagespool.com/privacy), [Terms of service](https://pagespool.com/terms)

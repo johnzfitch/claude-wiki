@@ -31,7 +31,7 @@ With these points in mind, there are a few practical tips:
 
 ### How to fix it
 
-We’ve [accumulated](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything) a few lessons for prompt cache management:
+We’ve [accumulated](../../claude-dev/2026/lessons-prompt-caching-is-everything.md) a few lessons for prompt cache management:
 
 - **Monitor your prompt cache hit rate carefully**. [Claude Console](../../api-guides/build-with-claude/cache-diagnostics.md) provides prompt cache diagnostics, including reasoning for prompt cache misses (Figure 1). If hits drop unexpectedly, the [cache diagnostics API](../../api-guides/build-with-claude/cache-diagnostics.md) tells you exactly where two requests diverged.
 

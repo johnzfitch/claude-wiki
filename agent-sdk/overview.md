@@ -89,4 +89,4 @@ These resources cover deeper technical detail and example projects for building 
 * [Example agents](https://github.com/anthropics/claude-agent-sdk-demos): demo apps for local development
 * [TypeScript SDK](typescript.md): full TypeScript API reference and examples
 * [Python SDK](python.md): full Python API reference and examples
-* [Agent harness design](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code): how the Claude Code team uses dynamic workflows to orchestrate many subagents at once
+* [Agent harness design](../claude-dev/2026/harness-every-task-dynamic-workflows.md): how the Claude Code team uses dynamic workflows to orchestrate many subagents at once

@@ -393,7 +393,7 @@ To set [how long the main conversation's cache lasts](#choose-the-ttl-yourself) 
 
 ## Related resources
 
-* [Lessons from building Claude Code: Prompt caching is everything](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything): the design rationale for plan mode, deferred tool loading, and compaction
+* [Lessons from building Claude Code: Prompt caching is everything](../claude-dev/2026/lessons-prompt-caching-is-everything.md): the design rationale for plan mode, deferred tool loading, and compaction
 * [Explore the context window](context-window.md): what loads into context and when
 * [Reduce token usage](costs.md#reduce-token-usage): strategies beyond caching for managing context size
 * [Track and reduce costs](../agent-sdk/cost-tracking.md): cache token tracking and TTL configuration for Agent SDK callers

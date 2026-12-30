@@ -2,7 +2,7 @@
 title: "Bondery"
 source_url: https://claude.com/marketplace/plugins/bondery
 description: "A personal relationship manager (PRM) for the people who matter. Brief yourself before a meeting, get to know someone, save a conversation, and know who to reach out to."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Bondery
@@ -13,7 +13,7 @@ A personal relationship manager (PRM) for the people who matter. Brief yourself 
 
 - **Developer tier:** Verified
 - **Made by:** Bondery
-- **Categories:** Family and relationships, Contacts and leads, Email and messages, Notes and memory
+- **Categories:** Family and relationships, Contacts and leads, Notes and memory
 - **Source:** [GitHub](https://github.com/usebondery/bondery/tree/HEAD/llm-plugins/claude)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://usebondery.com/), [Documentation](https://usebondery.com/docs/bondery/mcp), [Support](https://usebondery.com/contact), [Privacy policy](https://usebondery.com/privacy), [Terms of service](https://usebondery.com/terms)

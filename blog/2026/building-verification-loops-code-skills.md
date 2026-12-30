@@ -13,7 +13,7 @@ How to turn your manual checks into skills, so Claude closes its own feedback lo
 
 Most [agentic coding](../2025/introduction-to-agentic-coding.md) sessions follow a loop: you ask for a change, Claude gathers context, takes action, verifies the results, and if needed, loops back to gather additional context.
 
-Verification is [how agents check their work](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) before responding. Claude already does some of this from observing the deterministic signals in your codebase, including type checkers, linters, tests, and runtime errors. Whatever Claude can't infer becomes the steps you take to manually check a feature.
+Verification is [how agents check their work](../../claude-dev/2026/claude-code-team-thinks-verification.md) before responding. Claude already does some of this from observing the deterministic signals in your codebase, including type checkers, linters, tests, and runtime errors. Whatever Claude can't infer becomes the steps you take to manually check a feature.
 
 These manual steps, however, can be transformed into verification loops. In [Claude Code](../../product/claude-code.md), a verification loop is an iterative process where Claude checks and attempts to fix the work.
 

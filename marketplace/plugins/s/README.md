@@ -90,6 +90,7 @@
 - [Shippo](shippo.md): Ship packages with Shippo. Multi-carrier rate shopping, label generation, package tracking, address validation, customs declarations, and batch processing from CSV files.
 - [ShipStatic](shipstatic.md): Upload your HTML and get a link to share.
 - [Shipt](shipt.md): Groceries and more, delivered same-day from your favorite local stores.
+- [Shooter & Tank Game Design](shooter-tank-game-design.md): Describe a shooter or tank battle and play it, with weapons, waves of enemies and upgrades.
 - [Shop](shop.md): All your favorite brands
 - [Shopify AI Toolkit](shopify-ai-toolkit.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
 - [Shopify Customer Support by Chatway](shopify-customer-support-by-chatway.md): Manage Shopify customer support, live chat and sales inquiries with AI. Identify sales opportunities and questions about Shop Pay, discounts and product variants. Draft personalized replies to order…
@@ -107,6 +108,8 @@
 - [SignNow](signnow.md): Automate eSignature workflows directly from Claude
 - [SignWell](signwell.md): Model Context Protocol server that orchestrates SignWell's e-signature workflows — create, send, track, and manage documents and templates.
 - [Similarweb](similarweb.md): Real time web, mobile app, and market data.
+- [Simple Time Tracker](simple-time-tracker.md): Track your own time in plain local files: start and stop a timer, log time entries, keep a task tree in tasks.json, and get reports by task, day, week or month as a table, CSV or JSON. No account and…
+- [Simulation Game Design](simulation-game-design.md): Describe a tycoon, farm, shop or factory game and play it, with money, upgrades and saved progress.
 - [Singlestore](singlestore.md): Official SingleStore plugin for Claude Code: hosted MCP, schema exploration, read-only Starter queries, and local Docker helpers.
 - [Sisense MCP](sisense-mcp.md): Ask your Sisense natural language questions, get visuals and insights
 - [Sitelas](sitelas.md): Build, edit and publish real websites from the conversation. Describe a site and Sitelas designs, writes, hosts and publishes it on your approval, then helps you edit it, answer its contact-form…
@@ -178,6 +181,7 @@
 - [Stack Overflow](stack-overflow.md): Access Stack Overflow's trusted content
 - [StackHawk API](stackhawk-api.md): Query the StackHawk platform API for security posture reporting, findings analysis, and app management. Guides agents through authentication, data retrieval, and result presentation.
 - [StackHawk HawkScan](stackhawk-hawkscan.md): Configure, run, and interpret HawkScan DAST results inside Claude Code. Generates stackhawk.yml configs, runs scans via CLI or Docker, and transforms security findings into prioritized fix tasks for…
+- [Stackin](stackin.md): Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.
 - [StackQL MCP Server](stackql-mcp-server.md): SQL-native query and provisioning engine for cloud infrastructure, served over MCP via 'stackql mcp'. Multiplatform bundle: contains the darwin, linux and wind…
 - [Stagehand](stagehand.md): Stagehand automation for Claude Code. Automate web tasks, extract data, navigate websites using natural language.
 - [Starburst](starburst.md): Securely retrieve data from your federated data sources
@@ -190,6 +194,7 @@
 - [Store Manager for Horoshop by MakeBox](store-manager-for-horoshop-by-makebox.md): Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog…
 - [StoreConnect Agent Skills](storeconnect-agent-skills.md): Portable skills and specialist agents for building, reviewing, and operating StoreConnect storefronts and point of sale (POS).
 - [Strand AI](strand-ai.md): Predict spatial proteomics from H&E histology slides
+- [Strategy Game Design](strategy-game-design.md): Describe a strategy game and play it: tower defense, turn-based tactics and city building.
 - [Strava](strava.md): Analyze, summarize, and explore your Strava data
 - [Streaming Skills Plugin](streaming-skills-plugin.md): Skills for streaming application developers, covering Kafka and Flink client libraries and Schema Registry
 - [Streamline Icons](streamline-icons.md): Insert PNG and SVG icons, illustrations, elements and emojis from Streamline, plus open-source sets like Lucide, Heroicons, Phosphor and Font Awesome.
@@ -221,6 +226,7 @@
 - [Superhuman Docs](superhuman-docs.md): Create, search, update docs and tables
 - [Superhuman Mail](superhuman-mail.md): The best email & calendar assistant for Gmail & Outlook
 - [SuperLawyer](superlawyer.md): Answer Korean law questions, analyze case documents, and browse your cases
+- [SuperMailOS](supermailos.md): Work your SuperMailOS business email from a conversation: triage unread mail, find emails and attachments, draft replies, track follow-ups, and send from your company address when you ask.
 - [SuperMe](superme-connector.md): Ask people who've been there, get multiple perspectives, and make better decisions about your work.
 - [SuperMe](superme.md): Think it through with the people who’ve done the work. SuperMe brings perspectives from top operator profiles across product, growth, and marketing. Ask for advice, ideas, or feedback, and you’ll see…
 - [Supermetrics Marketing Analytics](supermetrics-connector.md): Analyze & manage ad campaigns & social. PPC, SEO, ecommerce & social media analytics. Google Ads, Meta Ads, Facebook Ads, TikTok Ads, LinkedIn Ads, Instagram,…
@@ -233,6 +239,7 @@
 - [Suprsend](suprsend.md): SuprSend for Claude: the hosted SuprSend MCP server (users, preferences, tenants, lists, workflows, templates, events, delivery data) and a skill that guides Claude through it.
 - [Survey Builder](survey-builder.md): Create, edit and share Jotform surveys, manage response collection and explore permitted replies. Connect your Jotform account to work with forms you can access.
 - [SurveyMonkey](surveymonkey.md): Design surveys, collect responses, and analyze results
+- [Survival & Crafting Game Design](survival-crafting-game-design.md): Describe a survival game and play it: gathering, crafting, building and nights full of enemies.
 - [SVG Logo & Icon Maker](svg-logo-icon-maker.md): Get a logo, icon, badge or label as a PNG, PDF or EPS file. Claude draws it as SVG, or takes an SVG you already have, exports it at the size you need and gives you the SVG code to change later.
 - [Swagger Contract Testing](swagger-contract-testing.md): Expert assistant for PactFlow and Pact contract testing — consumer-driven contracts, provider verification, can-i-deploy, BDCT, Drift CLI, and OpenAPI spec parsing. Includes specialized agents for…
 - [Swagger](swagger.md): Build, govern, and document APIs

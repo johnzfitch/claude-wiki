@@ -47,6 +47,7 @@
 - [NumbersGame MCP](numbersgame-mcp.md): Query and update QuickBooks Online and Xero from Claude — invoices, bills, reports, and reconciliations.
 - [NumbersGame Ramp](numbersgame-ramp.md): Read your clients' Ramp spend next to their books
 - [NumbersGame](numbersgame.md): QuickBooks Online and Xero bookkeeping inside Claude: month-end close, book reviews, bank feed coding, reconciliations and client reports, through the NumbersGame MCP servers and the NumbersGame…
+- [Nunify](nunify.md): Plan, build, check and report on Nunify events from Claude: event setup, agenda import, attendee communications, a pre-launch audit and post-event reports.
 - [Nutrient DWS](nutrient-dws.md): Process, sign, redact, and transform documents from Claude Desktop using Nutrient.
 - [Nutrient PDF Editor](nutrient-pdf-editor.md): View, annotate, fill forms, and redact PDFs directly from Claude.
 - [Nutshell CRM](nutshell-crm.md): Connect Claude to Nutshell CRM to search leads, contacts, and companies, pull sales reports, and review deal timelines - all without leaving chat.

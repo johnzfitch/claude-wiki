@@ -2,7 +2,7 @@
 title: "Overview"
 source_url: https://claude.com/docs/third-party/claude-desktop/overview
 description: "Run Claude Desktop against your own cloud inference provider"
-updated: 2026-12-25
+updated: 2026-12-30
 ---
 
 # Overview
@@ -111,9 +111,11 @@ The desktop application itself also connects to Anthropic-operated hosts. [Turn 
 
 ## HIPAA
 
-For Google Cloud's Agent Platform and Amazon Bedrock, Claude Desktop on 3P does not send user data, prompts, or completions to Anthropic, so Anthropic does not interact with PHI a user may upload to Claude Desktop on 3P. Claude Desktop on 3P transmits that data only to your cloud service provider and to any remote MCP servers you choose to configure. For a HIPAA-compliant solution, ensure you have a BAA in place with your cloud service provider and review any MCP servers for HIPAA compliance before connecting them to Claude Desktop on 3P.
+For Google Cloud's Agent Platform and Amazon Bedrock, Claude Desktop on 3P does not send user data, prompts, or completions to Anthropic, so Anthropic does not interact with PHI a user may upload to Claude Desktop on 3P. Claude Desktop on 3P transmits that data only to your cloud service provider and to any remote MCP servers you choose to configure. An exception applies on Google Cloud's Agent Platform: when your organization turns on [data sharing](../../../api-guides/build-with-claude/google-cloud/google-managed.md#turn-on-data-sharing-for-claude-opus-56) for a Claude model, data sharing gives Anthropic access to your users' prompts to that model and to the model's responses. Some models, such as Claude Opus 5.6, require data sharing unless your Google Cloud project is approved to use them with zero data retention. For a HIPAA-compliant solution, ensure you have a BAA in place with your cloud service provider and review any MCP servers for HIPAA compliance before connecting them to Claude Desktop on 3P.
 
 Anthropic's API accessed through Microsoft Foundry (Hosted on Anthropic or Hosted on Azure) is an Eligible Service, as long as you have the HIPAA configuration enabled. Either option requires a BAA with Anthropic. See Anthropic's [Trust Center](https://trust.anthropic.com/resources?s=l1wrssd9hsbi4gak0tp5a6&name=%5Banthropic%5D-hipaa-ready-offering-implementation-guide) for more detail on implementation.
+
+Claude Code and Cowork through Microsoft Foundry aren't Eligible Services, even with the HIPAA configuration enabled, so keep PHI out of Code and Cowork sessions that use Microsoft Foundry. This includes messages sent from the home screen on a device that can run Claude's virtual machine. [Unified Claude](unified-claude.md) is on by default, and it starts a task, which is a Cowork session, for each of those messages.
 
 Anthropic's BAA doesn't cover Claude Desktop on Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), even with HIPAA readiness enabled. Keep PHI out of sessions that use these providers.
 

@@ -1,5 +1,6 @@
 # Claude Marketplace: plugins/c
 
+- [CAD Part Design](cad-part-design.md): Describe a part and get it as a STEP file and a FreeCAD project, ready for your CAD program or a machine shop.
 - [Cafeteria](cafeteria.md): Ask what young consumers think: brand mentions, demographics and real responses from Cafeteria's Gen Next research, scoped to your organization's data.
 - [Caffeine](caffeine.md): Describe an app and Caffeine builds, deploys, and hosts it — no servers, no setup.
 - [CAISey](caisey.md): CAISey gives CAIS platform users access to alternative investment products data made available on the platform.
@@ -49,7 +50,7 @@
 - [Chatamatic](chatamatic.md): Set up comment-to-DM campaigns on Instagram, Facebook, Threads, LinkedIn and WhatsApp from your AI: when someone comments or messages a keyword, Chatamatic sends them your link, freebie or lead…
 - [Chatbase](chatbase.md): Official MCP server for your AI customer support chatbot and help desk: work tickets, fix wrong answers, update knowledge, review conversations, leads and call…
 - [Chattermill](chattermill.md): Connect your AI agent to Chattermill customer feedback. Includes the Chattermill MCP server (sign in with your Chattermill account) and the chattermill-best-practices skill, which covers discovery…
-- [Omnichannel Customer Support - Chatway](chatway-customer-support.md): Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI…
+- [Customer Support, Helpdesk, Chatbot & AI Chat by Chatway](chatway-customer-support.md): Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI…
 - [chDB](chdb.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
 - [Checkatrade](checkatrade.md): Find trusted local tradespeople and book fixed-price jobs — without leaving Claude.
 - [Checkly](checkly-mcp.md): Access and manage your monitors, tests, alerts, and status pages.
@@ -152,6 +153,8 @@
 - [Commit Commands](commit-commands.md): Streamline your git workflow with simple commands for committing, pushing, and creating pull requests
 - [Common Room](common-room-connector.md): Your GTM Copilot
 - [Common Room](common-room.md): Turn Common Room into your GTM copilot. Research accounts and contacts, prep for calls with attendee profiles and talking points, and draft personalized outreach across email, LinkedIn, and phone.
+- [CommonQuant Research](commonquant-research.md): Sign in to CommonQuant to read sourced market ideas, check public discussions and screen companies using dated financial statements.
+- [CommonQuant](commonquant.md): Check stock research and sources. Test rules with virtual cash in historical replay and paper trading where available. Not financial advice.
 - [Community Funding NZ](community-funding-nz.md): Search 380+ New Zealand community grant funders, with deadlines, priorities and application questions, so your AI can find funders and draft applications.
 - [LMTY Skills](competitive-skills-by-lmty.md): AI skills for company and market research: research any company, track how your market and competitors are moving, prepare for competitive deals, and see what people say about you in public. Open…
 - [Competitor Shop Tracker for Etsy](competitor-shop-tracker-for-etsy.md): Track competitor shops on Etsy: save shops to follow, see their public sales, reviews and listing counts, look at their most viewed listings, and find tags your own listing does not use yet.

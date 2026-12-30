@@ -355,9 +355,9 @@ Once you’ve contained an agent to the sandbox, you don’t want it to escape b
 
 #### Cloud sessions
 
-[**Claude Code cloud sessions**](https://claude.dev/blog/claude-code-in-the-cloud/) run on an Anthropic managed environment with each task getting its own VM. Not only does this contain where Claude can execute, it also keeps GitHub credentials outside the VM.
+[**Claude Code cloud sessions**](../../claude-dev/2026/claude-code-in-the-cloud.md) run on an Anthropic managed environment with each task getting its own VM. Not only does this contain where Claude can execute, it also keeps GitHub credentials outside the VM.
 
-Cloud sessions suit work that reads untrusted content or [runs unattended](https://claude.dev/blog/rethinking-claude-code-best-practices/). That’s because they are isolated from the developer’s machine and internal networks by default, and VMs can be discarded at any time.
+Cloud sessions suit work that reads untrusted content or [runs unattended](../../claude-dev/2026/rethinking-claude-code-best-practices.md). That’s because they are isolated from the developer’s machine and internal networks by default, and VMs can be discarded at any time.
 
 *[Image: Anatomy of a Claude Code cloud session: each session runs in a fresh VM with a clone of the repository, while a GitHub proxy and a security proxy sit outside the VM.]*
 

@@ -13,7 +13,7 @@ As General Manager of AI for Business at Rakuten, Yusuke Kaji’s job is to “f
 
 One of those seeds was Claude.
 
-Since March 2025, Rakuten has used Claude to speed up software development with Claude Code, [stand up agents across its business functions](https://claude.dev/blog/building-effective-agent-automations/), and power AI features for millions of customers. According to Kaji, Rakuten chose to partner with Anthropic for its enterprise focus, leadership, and product taste.
+Since March 2025, Rakuten has used Claude to speed up software development with Claude Code, [stand up agents across its business functions](../../claude-dev/2026/building-effective-agent-automations.md), and power AI features for millions of customers. According to Kaji, Rakuten chose to partner with Anthropic for its enterprise focus, leadership, and product taste.
 
 Across nearly a dozen model launches, he's watched the work he can hand to an agent keep growing: first using Claude Code to [ship production software](../../customers/rakuten.md), then building custom [Claude Managed Agents](../../customers/rakuten-qa.md) for teams across the company. He likens testing out new models with embarking on a “new quest.”
 

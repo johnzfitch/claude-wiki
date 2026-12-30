@@ -48,7 +48,9 @@
 - [vidIQ](vidiq-connector.md): Research and create for YouTube, Instagram & TikTok
 - [vidIQ](vidiq.md): Use live vidIQ creator intelligence to research YouTube and short-form video, analyze performance, and make stronger content decisions.
 - [Visier](visier.md): Find people, productivity and business impact insights
+- [Viskel](viskel.md): Create and edit Viskel designs from Claude: boards, comments, sections, collections and claude.ai Design imports, over the Viskel MCP server with OAuth sign-in.
 - [VistaPrint](vistaprint.md): Create custom printed products
+- [Visual Novel & Story Game Design](visual-novel-story-game-design.md): Describe a story and play it with choices, characters and several endings.
 - [Vital Care Finder](vital-care-finder.md): Find and compare US doctors by specialty, medical need, location, and insurance plan.
 - [Vm Disk Cleanup](vm-disk-cleanup.md): Prevent and recover from disk-full errors in Cowork session VMs and Claude Code environments. Clears caches, temp files, build artifacts, and node_modules in phased cleanup.
 - [Vocal Remover](vocal-remover.md): Vocal remover: split a song from your MegaScenes library into the instrumental and the vocals, two files for karaoke, covers, practice and remixes, or into six stems.

@@ -13,7 +13,7 @@ Today we're introducing mods, small TypeScript functions that change how Claude 
 
 Mods run with the same access to your machine as Claude Code itself. They aren’t sandboxed, and you should only install mods from sources you trust, the same way you'd install any code on your computer.
 
-To see what mods can do, [read our guide to building your first mod](https://claude.dev/blog/getting-started-with-claude-code-mods/).
+To see what mods can do, [read our guide to building your first mod](../../claude-dev/2026/getting-started-with-claude-code-mods.md).
 
 ## Why we built mods
 
@@ -56,4 +56,4 @@ Teams can also use mods to build their own controls and functionality. For examp
 
 Mods are available today in the Claude Code CLI and desktop app. Install plugins that include mods from the [Claude directory](https://claude.ai/directory) or by running `/plugin` in the CLI. To share a mod, package it in a plugin and [submit it to the directory](https://claude.ai/directory/manage).
 
-To build your own mods, read our [getting started guide](https://claude.dev/blog/getting-started-with-claude-code-mods/) or see the [documentation](../../claude-code/plugins/mods/overview.md).
+To build your own mods, read our [getting started guide](../../claude-dev/2026/getting-started-with-claude-code-mods.md) or see the [documentation](../../claude-code/plugins/mods/overview.md).

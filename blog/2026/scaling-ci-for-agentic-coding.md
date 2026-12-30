@@ -111,7 +111,7 @@ This has changed the shape of PRs over time at Anthropic as Claude prefers small
 
 My advice to engineering teams is, whether you build or buy, assume your architecture will be at a 25x load within two quarters. Over-engineering as a concept is starting to slightly fade away, or at least the bar is moving much higher. You can now start to account for 10-20x the perceived scale in your v0 designs as long as your budget allows for it.
 
-Instrument your services to act as Claude’s eyes and ears. It allows Claude to [hill-climb and fix problems incrementally](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) much better and faster than we could manually. In particular, ensure that the same number of CI jobs coming in equals the same going out.
+Instrument your services to act as Claude’s eyes and ears. It allows Claude to [hill-climb and fix problems incrementally](../../claude-dev/2026/automating-eval-design-and-hillclimbing.md) much better and faster than we could manually. In particular, ensure that the same number of CI jobs coming in equals the same going out.
 
 Keep state out of the process from the start. I’d also avoid running any critical service as a single instance unless you can measure it and any canary changes. CI is evolving too quickly to proceed any other way.
 

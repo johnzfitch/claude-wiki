@@ -51,7 +51,7 @@ There are two types, and they load differently:
 
 In a shared repository, CLAUDE.md grows the way any unowned config file does: every team appends its own instructions and nothing gets deleted. The cost compounds at scale.
 
-Every line loads into every session for every engineer working in the repo, whether it's relevant to their task or not. This consumes tokens and [dilutes adherence to the instructions that actually matter](https://claude.dev/blog/rethinking-claude-code-best-practices/). As the file grows, push team-specific conventions into path-scoped rules and procedures into skills, where they load only when relevant.
+Every line loads into every session for every engineer working in the repo, whether it's relevant to their task or not. This consumes tokens and [dilutes adherence to the instructions that actually matter](../../claude-dev/2026/rethinking-claude-code-best-practices.md). As the file grows, push team-specific conventions into path-scoped rules and procedures into skills, where they load only when relevant.
 
 **Tip:** Keep CLAUDE.md under 200 lines, give it an owner, and review changes to it like code. The content itself should follow the same rules as any prompt: [writing effective prompts](../2025/best-practices-for-prompt-engineering.md) means being explicit, explaining the why behind constraints, and showing examples.
 
@@ -114,7 +114,7 @@ Not only does the larger instructional context within the body of the subagent n
 
 The subagent then runs in its own fresh context window, and the only thing that returns to your main session is the subagent’s final message (often the aggregated result of many subtasks) plus metadata.
 
-This pattern scales: subagents can nest up to five levels deep, and [dynamic workflows](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code) orchestrate tens to hundreds of background agents without requiring you to specify each detail of the subagent architecture. The orchestration plan and intermediate results live in script variables rather than in Claude’s context window, which enables scale without losing instructional fidelity.
+This pattern scales: subagents can nest up to five levels deep, and [dynamic workflows](../../claude-dev/2026/harness-every-task-dynamic-workflows.md) orchestrate tens to hundreds of background agents without requiring you to specify each detail of the subagent architecture. The orchestration plan and intermediate results live in script variables rather than in Claude’s context window, which enables scale without losing instructional fidelity.
 
 **Tip:** That isolation is one of the main reasons to reach for a subagent instead of a skill. Use a subagent when a side task like deep search, a log analysis pass, or a dependency audit would clutter your main conversation with intermediate results you won't reference again. Use a skill when you want the procedure to play out inside the main thread so you can see and steer each step.
 
@@ -185,7 +185,7 @@ If you find yourself doing one of the following, you may want to consider an alt
 
 ## Getting started with Claude Code customization
 
-You can find more tips and patterns for getting the most out of Claude Code, from configuring your environment to [scaling across parallel sessions](https://claude.dev/blog/claude-code-in-the-cloud/), in our [best practices for Claude Code](../../claude-code/best-practices.md#write-an-effective-claude-md) documentation.
+You can find more tips and patterns for getting the most out of Claude Code, from configuring your environment to [scaling across parallel sessions](../../claude-dev/2026/claude-code-in-the-cloud.md), in our [best practices for Claude Code](../../claude-code/best-practices.md#write-an-effective-claude-md) documentation.
 
 Once you have a few of these working, you can bundle many of them (skills, subagents, hooks, output styles) as a [plugin](../../claude-code/plugins/overview.md) to share a coherent setup across teammates or projects.
 

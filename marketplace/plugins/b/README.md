@@ -54,6 +54,7 @@
 - [Bitpanda](bitpanda.md): Build with Bitpanda
 - [Bitrise MCP](bitrise-mcp.md): Set up and manage mobile CI/CD on Bitrise: build, test, and distribute iOS, Android, Flutter, and React Native apps from your AI assistant.
 - [Bitsight](bitsight.md): Ask about security ratings, vendor risk, findings, alerts, and threat intelligence in plain language, using your existing Bitsight access.
+- [BizAITEH](bizaiteh.md): Teaches Claude to work correctly with your BizAITEH instance (AITEH's ERP and CRM): accounts, opportunities, projects, tasks, sprints, tags and automated follow-up messages, a networking event end to…
 - [Black Diamond](black-diamond.md): Client, portfolio, and performance data for advisors
 - [Black Duck Security Scanner](black-duck-security-scanner.md): AI-powered security vulnerability scanning via Black Duck Signal.
 - [Blackbaud](blackbaud.md): Search, explore, and query Blackbaud data
@@ -83,6 +84,7 @@
 - [Bonsai](bonsai.md): CRM, proposals, contracts, time tracking and invoices for freelancers and consultants
 - [Bonusly](bonusly.md): Bonusly recognition, rewards, and reporting tools for Claude Code.
 - [Booking.com](booking.md): Find hotels, homes and more
+- [Bookipi](bookipi.md): Run your business from chat — invoices, customers, expenses, deals, proposals, eSign contracts, meetings, reports and your website. Connects the hosted Bookipi connector; sign in with your Bookipi…
 - [Borders.me](borders.md): Ask Claude how long the line is at a land border crossing or an airport's passport control, now or at any hour of the week: U.S. borders, Ukraine's borders with the EU and Moldova, and Hong Kong…
 - [Bota](bota.md): Search, read and play back your Bota recordings and transcripts in Claude
 - [Botify MCP](botify-mcp.md): AI search visibility, from insight to action
@@ -111,6 +113,7 @@
 - [Brisk Teaching](brisk-teaching.md): Turn your ideas into interactive student activities, standards-aligned materials, and teaching resources
 - [Broken Link Checker](broken-link-checker.md): Find the broken links and missing images of your website, or of one page, and get a short list of repairs. Claude groups the dead links by cause and tells you for each where it is, what is wrong and…
 - [Bronto](bronto.md): Query your Observability data in plain language, then turn what you find into monitors, saved searches, and Investigation Reports.
+- [Browser Game Design](browser-game-design.md): Describe a game and get one web page that plays in the browser and that you can send to friends.
 - [Browser Use](browser-use.md): Give Claude a real browser — your Chrome or a Browser Use Cloud browser. Use it whenever a task involves a website or web app: browsing, scraping and data extraction, filling forms, testing sites…
 - [Bruno](bruno.md): Discover, inspect, edit, and run your Bruno API collections from Claude. Requests, folders, and environments stay as plain files on your machine.
 - [Bubble Letter Generator](bubble-letter-generator.md): Turn a name, a list of names, a few words or the alphabet into bubble letters: a colored sign, graffiti style, a page to color in for each name, or letters to cut out for a wall. As a PDF to print, a…

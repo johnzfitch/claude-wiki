@@ -23,7 +23,7 @@ The difference is the surrounding architecture, which is built from primitives t
 
 The resurgence is largely due to recent model advancements, which have made always-on agents more practical to run. First, the latest models have better judgment: they’re more reliable at understanding user intent and knowing when to check in. Second, intelligence is becoming cheaper, with long-horizon tasks benefiting the most. For example, on [one long-horizon coding benchmark](../../api-guides/about-claude/models/optimizing-for-cost-and-intelligence.md), Opus 5.5 cost 78% less per solved task than Opus 5, compared with 40% less on typical workloads.
 
-Customers have started to ask us how to integrate this type of experience into their own products. Some companies want to make their existing agents more proactive, while others are looking to [build them from the ground up](https://claude.dev/blog/building-effective-agent-automations/).
+Customers have started to ask us how to integrate this type of experience into their own products. Some companies want to make their existing agents more proactive, while others are looking to [build them from the ground up](../../claude-dev/2026/building-effective-agent-automations.md).
 
 This post breaks down the primitives behind always-on agents and walks through how they fit together.
 
@@ -149,7 +149,7 @@ Most always-on agents can get by with a “send” tool that delivers the messag
 
 The outbox is a separate table of outgoing messages, analogous to the event inbox. There’s also a dispatcher, usually a background service, that’s analogous to the worker. The dispatcher reads the pending messages, decides what to deliver, and sends those to the user. A request from a deferred tool call can either go through the outbox or be shown directly in the interface.
 
-Beyond delivery, it’s important to tune how many messages the agent sends. An agent that sends too many becomes noisy, while an agent that doesn’t send enough misses things that the user needs to know. We recommend [building evals](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) to find the right balance. In practice, it’s better for the agent to start quiet and then earn more of the user’s attention over time.
+Beyond delivery, it’s important to tune how many messages the agent sends. An agent that sends too many becomes noisy, while an agent that doesn’t send enough misses things that the user needs to know. We recommend [building evals](../../claude-dev/2026/automating-eval-design-and-hillclimbing.md) to find the right balance. In practice, it’s better for the agent to start quiet and then earn more of the user’s attention over time.
 
 | Primitive | What it does | Where it lives | What runs it |
 | --- | --- | --- | --- |
@@ -191,7 +191,7 @@ Together, these form a cycle. A run can set a timer that wakes the agent again l
 >
 > You can use [scheduled deployments](../../api-guides/managed-agents/scheduled-deployments.md) for a **schedule timer**, which starts a session directly without going through the inbox. You still build follow-up timers, the inbox, and, if you need one, the outbox, as described above.
 >
-> To get started, see [how to build a scheduled agent with Claude Managed Agents](https://claude.dev/blog/building-effective-agent-automations/).
+> To get started, see [how to build a scheduled agent with Claude Managed Agents](../../claude-dev/2026/building-effective-agent-automations.md).
 
 *[Image: Animated diagram of an always-on agent built with Claude Managed Agents. Schedules, memory, permissions, and the session and run are built in; follow-up timers, the event inbox, and the outbox are parts you build. A scheduled deployment starts a session directly, without going through the inbox.]*
 

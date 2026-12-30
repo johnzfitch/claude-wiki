@@ -2,7 +2,7 @@
 title: "Duda"
 source_url: https://claude.com/marketplace/plugins/duda
 description: "Create Duda Editor websites and Vibe projects (sites and apps), manage blogs, ecommerce, bookings and collections, run marketing automation and AI search visibility (AEO), and handle client accounts and site access."
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Duda
@@ -12,7 +12,7 @@ Create Duda Editor websites and Vibe projects (sites and apps), manage blogs, ec
 [Add to Claude](https://claude.ai/plugins/id/87709e21-a0db-4461-bce2-eca7dcd31f09%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
-- **Categories:** Operations, Agencies and staffing, APIs, Designs and media, Email and messages, Files and documents, Websites
+- **Categories:** Operations, Agencies and staffing, Contacts and leads, Email and messages, Files and documents, Notes and memory, Websites
 - **Source:** [GitHub](https://github.com/duda-co/duda-plugin)
 - **Listed:** September 2026
 - **More info:** [Developer website](https://developer.duda.co/docs/dudas-mcp), [Documentation](https://developer.duda.co/docs/dudas-mcp), [Support](https://support.duda.co/hc/en-us), [Privacy policy](https://www.duda.co/legal/privacy), [Terms of service](https://www.duda.co/legal/terms)
@@ -34,7 +34,7 @@ Create Duda Editor websites and Vibe projects (sites and apps), manage blogs, ec
 - **migrate-to-vibe**: Use when the user wants to move or rebuild an existing website (WordPress, Wix, Squarespace, an older site, anything with a public URL) as a new Duda Vibe project — "migrate my site to Duda", "rebuild…
 - **qa-editor-site**: Use when the user wants to check or QA a Duda Editor site (not a Vibe project) — "QA my site", "check it on mobile", "test the contact form", "is it ready to publish?", "review it before I send it to…
 - **qa-vibe-project**: Use when the user wants to check or QA a Duda Vibe website (a project where \`get_site_details\` shows \`editor: VIBE\`) — "QA my Vibe site", "check it on mobile", "test the contact form", "is it ready to…
-- **setup**: Guides connecting the Duda connector to Claude if it isn't already connected, and helps locate the account/site identifiers other Duda skills and commands need. Use on first use of the Duda plugin, wh…
+- **start**: Get started with Duda in an AI assistant, and connect the Duda connector. Checks the connection, asks what the user wants to do, explains the Duda Editor and Duda Vibe, helps them pick a first task, a…
 - **vibe-projects**: Use when the user wants to build, change, or understand a Duda Vibe project — a website or app built and edited by Duda's AI agent from prompts. Covers creating an empty Vibe project, starting a new c…
 
 ### Commands

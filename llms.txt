@@ -13,6 +13,7 @@ To find a page by its address or topic, search index.jsonl: one JSON object per 
 - [Model Context Protocol](mcp/README.md): MCP docs, specification versions, SEPs, registry, extensions and reference servers
 - [Agent Skills](agent-skills/README.md): The open Agent Skills format
 - [Cookbook](cookbook/README.md): Example notebooks, plus Claude Code plugins, mods and commands, from Anthropic's GitHub
+- [claude.dev](claude-dev/README.md): Anthropic's blog for developers, by year; the Champion Kit and a gallery of Claude Code mods
 - [Claude apps](claude-apps/README.md): Docs for Claude on the web, desktop, Slack and Office: connectors, plugins, skills, Cowork, Claude Tag
 - [Help Center](help/README.md): Claude apps, plans, billing, accounts, connectors, privacy
 - [Claude Academy](academy/README.md): Step-by-step tutorials and use cases, with example prompts

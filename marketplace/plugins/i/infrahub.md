@@ -2,7 +2,7 @@
 title: "Infrahub"
 source_url: https://claude.com/marketplace/plugins/infrahub
 description: "A Claude Code plugin to support developing on top of Infrahub. Includes skills for schemas, objects, checks, generators, transforms, menus, data analysis, repo auditing, concept teaching, and ecosystem issue reporting."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Infrahub
@@ -13,7 +13,7 @@ A Claude Code plugin to support developing on top of Infrahub. Includes skills f
 
 - **Developer tier:** Verified
 - **Made by:** OpsMill
-- **Categories:** Engineering, Code, Databases, Files and documents, Logs and errors, Automation and workflows, Servers and cloud
+- **Categories:** Engineering, APIs, Code, Databases, Files and documents, Logs and errors, Automation and workflows, Servers and cloud
 - **Source:** [GitHub](https://github.com/opsmill/infrahub-skills)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://opsmill.com/), [Documentation](https://docs.infrahub.app/skills), [Support](https://github.com/opsmill/infrahub-skills/issues), [Privacy policy](https://opsmill.com/privacy-policy/)

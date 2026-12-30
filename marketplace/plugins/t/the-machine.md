@@ -2,7 +2,7 @@
 title: "The Machine"
 source_url: https://claude.com/marketplace/plugins/the-machine
 description: "Finds what needs doing in your email, chats and calendar, and gets the next step ready. Go through your to-dos, promises and people in Claude. Nothing goes out without your OK."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # The Machine
@@ -13,7 +13,7 @@ Finds what needs doing in your email, chats and calendar, and gets the next step
 
 - **Developer tier:** Verified
 - **Made by:** The Machine
-- **Categories:** Operations, Claude history, Contacts and leads, Email and messages, Notes and memory, Tickets and tasks
+- **Categories:** Operations, Contacts and leads, Email and messages, Notes and memory, Tickets and tasks
 - **Source:** [GitHub](https://github.com/salesflare/themachine/tree/HEAD/claude-plugin)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://themachine.computer/), [Privacy policy](https://themachine.computer/privacy)

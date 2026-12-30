@@ -822,7 +822,7 @@ Each level trades token spend against capability. The default suits most coding 
 | `xhigh` | Deeper reasoning at higher token spend |
 | `max` | Hard problems you want Claude to work through without you, such as finding security vulnerabilities. `max` may show diminishing returns and is prone to overthinking, so test before adopting it broadly |
 
-To see the same tasks run at each level, read [Using Claude Code: Spending your effort](https://claude.dev/blog/spending-your-effort/) on the blog.
+To see the same tasks run at each level, read [Using Claude Code: Spending your effort](../claude-dev/2026/spending-your-effort.md) on the blog.
 
 The effort scale is calibrated per model, so the same level name does not represent the same underlying value across models.
 

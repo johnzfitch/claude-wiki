@@ -179,6 +179,6 @@ Every explainer, brainstorm, interview, prototype, and reference is a cheap way 
 
 So start your next project by asking Claude to help you find your unknowns.
 
-For the context side of working with Fable-generation models, see [the new rules of context engineering](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models).
+For the context side of working with Fable-generation models, see [the new rules of context engineering](../../claude-dev/2026/new-rules-of-context-engineering.md).
 
 *This article was written by Thariq Shihipar, member of technical staff, Anthropic.*

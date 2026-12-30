@@ -10,6 +10,7 @@
 - [Gainsight (CS)](gainsight-cs.md): Query, write back and automate with real-time CS data
 - [Gainsight (Customer Communities)](gainsight-customer-communities.md): Ask your AI for the community insights you need
 - [Gainsight (Staircase AI)](gainsight-staircase-ai.md): Power AI Workflows with Customer Context
+- [Game Tester for Godot](game-tester-for-godot.md): Paste your Godot code and have it played in the engine: you get pictures, the errors and the tested fix.
 - [Gamma](gamma.md): Create presentations, docs, socials, and sites with AI
 - [GC AI](gc-ai.md): Work in your GC AI legal knowledge base from Claude: upload documents, run review playbooks, and ask questions grounded in your own files, all as you.
 - [Geekbot](geekbot.md): Run standups and polls
@@ -64,6 +65,7 @@
 - [Google Drive](google-drive.md): Search, read, and upload files instantly
 - [Google Merchant Center - Automations.app](google-merchant-center-automations-app.md): Audit product feeds, diagnose disapprovals and missing free-listing visibility, and prioritize catalog, shipping and promotion fixes from Merchant Center exports or authorized read-only reports…
 - [Google Merchant Center by Markifact](google-merchant-center-by-markifact.md): Fix, manage and report on Merchant Center in Claude. Markifact's Google Merchant Center MCP finds disapproved products, updates products, promotions and shipping, and reports on product performance…
+- [Google Merchant Center & Shopping Feed Audit by HYPD](google-merchant-shopping-feed-audit-hypd.md): Audit your Google Merchant Center account in plain language: product feed health, disapproved products and why, single product checks, Google Shopping performance by product, brand and category…
 - [Google Search Console – Automations.app](google-search-console-automations-app.md): Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 read-only…
 - [Google Search Console by Markifact](google-search-console-by-markifact.md): Track rankings, clicks and indexing in Claude. Markifact's Google Search Console MCP pulls queries, pages, clicks and positions, including AI Overviews and AI Mode results, inspects URLs for indexing…
 - [Google Search Console by PaidSync.ai](google-search-console-by-paidsync-ai.md): Google Search Console skills for site owners and SEOs: why pages are not on Google, which queries and pages are losing clicks, which pages earn too few clicks for their rankings with title and…
@@ -99,6 +101,7 @@
 - [Griffin31](griffin31.md): Work a Griffin31 account: pick where to start, plan what to fix, remediate it in the Microsoft portals, and track the work in Griffin31 cases.
 - [groundcover](groundcover.md): Investigate production issues with authorized groundcover observability data and compose advanced gcQL queries.
 - [GrowSurf](growsurf.md): Build and manage GrowSurf referral and affiliate programs with Claude.
+- [Growth Method](growth-method.md): Plan, launch and analyse marketing campaigns from Claude, using your team's live data and the record of every campaign in Growth Method.
 - [Growthbook](growthbook-connector.md): MCP Server for interacting with GrowthBook - an open source feature flagging and experimentation platform
 - [GrowthBook Skills](growthbook.md): Domain skills for the full GrowthBook feature flag, experimentation, and product analytics lifecycle.
 - [GrowthX](growthx.md): GrowthX for Claude: write and edit briefs and articles, check drafts against the workspace's Learned Rules, keep the Context current, plan the strategy, analyze the site and read reports, through the…

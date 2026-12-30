@@ -23,7 +23,7 @@ This guide breaks down each building block, explains when to use what, and shows
 
 Skills are folders containing instructions, scripts, and resources that Claude discovers and loads dynamically when relevant to a task. Think of them as specialized training manuals that give Claude expertise in specific domains—from working with Excel spreadsheets to following your organization's brand guidelines.
 
-**How Skills work:** When Claude encounters a task, it scans available Skills to find relevant matches. Skills use [progressive disclosure](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/): metadata loads first (~100 tokens), providing just enough information for Claude to know when a Skill is relevant. Full instructions load when needed (<5k tokens), and bundled files or scripts load only as required.
+**How Skills work:** When Claude encounters a task, it scans available Skills to find relevant matches. Skills use [progressive disclosure](../../claude-dev/2026/lessons-how-we-use-skills.md): metadata loads first (~100 tokens), providing just enough information for Claude to know when a Skill is relevant. Full instructions load when needed (<5k tokens), and bundled files or scripts load only as required.
 
 **When to use Skills:** Choose Skills when you need Claude to perform specialized tasks consistently and efficiently. They're ideal for:
 

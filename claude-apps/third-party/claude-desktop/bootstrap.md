@@ -2,7 +2,7 @@
 title: "Deploy with a bootstrap server"
 source_url: https://claude.com/docs/third-party/claude-desktop/bootstrap
 description: "Host an HTTPS endpoint that returns each user's configuration, for organizations without MDM or with role-based configuration too complex for per-group profiles"
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Deploy with a bootstrap server
@@ -553,13 +553,19 @@ If `bootstrapOidc` is unset, the app treats these headers as sufficient authenti
 
 ### `trustBootstrapDelivery`
 
-booleanDefault: false
+boolean
 
 MDM only (You can set the key only in an MDM profile or the local configuration file. Claude Desktop ignores it in a bootstrap server's response. Where a key's description says MDM profile only, you cannot set the key in the local configuration file either.)
 
 Since 1.26832.0
 
-**Trust bootstrap-delivered settings.** Skip the per-user consent prompt for sign-in settings, inference endpoints, helper scripts, and connectors the bootstrap server delivers.
+**Trust bootstrap-delivered settings.** Skip the consent prompt for what the bootstrap server delivers. Unset: skipped only if machine-wide device management set its URL.
+
+**More detail**
+
+The prompt covers settings such as sign-in addresses, inference endpoints, helper scripts, and connectors.
+
+If a machine-wide device management profile sets `bootstrapUrl`, users are asked only if this key is `false`.
 
 ***
 

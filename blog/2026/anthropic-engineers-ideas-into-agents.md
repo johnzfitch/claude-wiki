@@ -216,7 +216,7 @@ A team building agents typically runs the build in five steps:
 - Set up production; and
 - Run the agent in production shadow mode alongside the team that does the work today.
 
-In practice, the steps overlap, as we keep adding to the evals and [hillclimbing](https://claude.dev/blog/automating-eval-design-and-hillclimbing/) through production shadow mode, but we find it useful to start them in this order.
+In practice, the steps overlap, as we keep adding to the evals and [hillclimbing](../../claude-dev/2026/automating-eval-design-and-hillclimbing.md) through production shadow mode, but we find it useful to start them in this order.
 
 ### 06 Build the agent prototype
 

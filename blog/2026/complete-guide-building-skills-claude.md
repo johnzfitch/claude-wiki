@@ -33,4 +33,4 @@ If you know the top 2-3 workflows you want to automate, expect about 15-30 minut
 
 Download the guide [here](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf?hsLang=en).
 
-For a shorter walkthrough with examples, see [How to create Skills: Key steps, limitations, and examples](../2025/how-to-create-skills.md), and [how the Claude Code team uses skills day to day](https://claude.dev/blog/lessons-from-building-claude-code-how-we-use-skills/).
+For a shorter walkthrough with examples, see [How to create Skills: Key steps, limitations, and examples](../2025/how-to-create-skills.md), and [how the Claude Code team uses skills day to day](../../claude-dev/2026/lessons-how-we-use-skills.md).

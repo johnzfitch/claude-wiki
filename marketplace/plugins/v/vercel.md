@@ -2,7 +2,7 @@
 title: "Vercel"
 source_url: https://claude.com/marketplace/plugins/vercel
 description: "Build and deploy web apps and agents"
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
 # Vercel
@@ -19,7 +19,7 @@ claude plugin install vercel@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Engineering, AI models and agents, Code, Automation and workflows, Servers and cloud, Websites
+- **Categories:** Engineering, AI models and agents, APIs, Code, Automation and workflows, Servers and cloud
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/vercel/vercel-plugin)
 - **Listed:** March 2026

@@ -43,7 +43,7 @@ We ultimately landed on Managed Agents for the following reasons:
 - **Tech & non-tech contributors.** Engineering owned the code, but sales and content leads reviewed and edited the system prompt directly in the Console. Changes went to our staging agent first, so anyone could try a tweak before it reached customers.
 - **Focus on the domain, not the harness.** Managed Agents runs the agent loop, sessions and hosting. We spent our time on the prompt, the tools, and the knowledge base—the three things that are specific to selling.
 - **Versioning makes iteration less expensive.** Every change to the agent is saved as its own version. We were on v7 about a week into internal testing, and we kept shipping prompt changes weekly after launch. When needed, we could easily point new sessions back to a previous version.
-- **Flexibility to support more use cases.** Today, customers discover the agent on our website. Managed Agents supports [scheduled runs](https://claude.dev/blog/building-effective-agent-automations/), which gives us a path to explore other types of customer engagement.
+- **Flexibility to support more use cases.** Today, customers discover the agent on our website. Managed Agents supports [scheduled runs](../../claude-dev/2026/building-effective-agent-automations.md), which gives us a path to explore other types of customer engagement.
 
 ## What we learned building the buying agent
 

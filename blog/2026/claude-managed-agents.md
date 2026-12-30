@@ -11,7 +11,7 @@ Announcing Claude Managed Agents, Anthropic's new suite of composable APIs for b
 
 ## Claude Managed Agents explained
 
-Claude Managed Agents is a suite of composable APIs for building and deploying cloud-hosted agents at scale. It pairs an Anthropic-managed harness with production infrastructure for state, memory, permissions, and [scheduled execution](https://claude.dev/blog/building-effective-agent-automations/).
+Claude Managed Agents is a suite of composable APIs for building and deploying cloud-hosted agents at scale. It pairs an Anthropic-managed harness with production infrastructure for state, memory, permissions, and [scheduled execution](../../claude-dev/2026/building-effective-agent-automations.md).
 
 Prior to today's launch, building agents meant spending development cycles on secure infrastructure, state management, permissioning, and reworking your agent loops for every model upgrade. Managed Agents combines an agent harness tuned for performance with production infrastructure to go from prototype to launch in days rather than months.
 

@@ -184,7 +184,7 @@ Other examples include summarizing thousands of legal documents with subagents (
 
 > **Tip**
 >
-> [Dynamic workflows](https://claude.dev/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code/) can be used to fan multiple subagents to analyze large amounts of data in parallel or to conduct an adversarial review of another agent's work. When using a model like Claude Opus or Claude Fable say "fan out multiple subagents," or "use a workflow."
+> [Dynamic workflows](../../claude-dev/2026/harness-every-task-dynamic-workflows.md) can be used to fan multiple subagents to analyze large amounts of data in parallel or to conduct an adversarial review of another agent's work. When using a model like Claude Opus or Claude Fable say "fan out multiple subagents," or "use a workflow."
 
 ## 03. Trust, but verify
 
@@ -248,7 +248,7 @@ The final point Uriah makes is that this process can take some work. "It didn't 
 >
 > AI agents are not deterministic, but a lot of highly regulated work requires processes to be done the same way every time. Claude Code has features that can help combine frontier intelligence with deterministic processes.
 >
-> [Hooks](../../claude-code/hooks.md) are user-defined commands that fire at fixed points in Claude Code's lifecycle and can [serve as hard gates](https://claude.dev/blog/rethinking-claude-code-best-practices/). They execute every time regardless of what the model decides. For example they can be used to block a write that fails a lint, require a test pass before commit, or [strip secrets before anything leaves the sandbox](enterprise-guide-securing-coding-agents.md#04-enforcing-fixed-boundaries).
+> [Hooks](../../claude-code/hooks.md) are user-defined commands that fire at fixed points in Claude Code's lifecycle and can [serve as hard gates](../../claude-dev/2026/rethinking-claude-code-best-practices.md). They execute every time regardless of what the model decides. For example they can be used to block a write that fails a lint, require a test pass before commit, or [strip secrets before anything leaves the sandbox](enterprise-guide-securing-coding-agents.md#04-enforcing-fixed-boundaries).
 >
 > [Dynamic workflows](../../claude-code/workflows.md#orchestrate-subagents-at-scale-with-dynamic-workflows) orchestrate subagents with deterministic sequencing, separate context windows, and focused goals. `/goal` is helpful for long complex tasks where Claude may prematurely call the job done, prefer its own findings when reviewing, and drift from its original goals.
 

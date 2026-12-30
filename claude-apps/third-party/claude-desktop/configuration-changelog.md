@@ -2,12 +2,68 @@
 title: "Configuration changelog"
 source_url: https://claude.com/docs/third-party/claude-desktop/configuration-changelog
 description: "Managed configuration keys by the Claude Desktop release they first shipped in"
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Configuration changelog
 
 Configuration keys by Claude Desktop release. Each section lists keys added in that release, with the MDM key name (for plist/registry deployment) and the equivalent JSON shape (for local-file or bootstrap remote configuration).
+
+## v20.10192.0
+
+2026-12-29
+
+| MDM key | Type | Description |
+| --- | --- | --- |
+| [`rateChatsEnabled`](configuration.md#ratechatsenabled) | `boolean` | Rate chats |
+| [`deniedModels`](configuration.md#deniedmodels) | `string[]` | Disabled models |
+| [`mcpAppWidgetsEnabled`](configuration.md#mcpappwidgetsenabled) | `boolean` | Interactive content |
+| [`incognitoChatsEnabled`](configuration.md#incognitochatsenabled) | `boolean` | Allow incognito chats |
+| [`locationMetadataEnabled`](configuration.md#locationmetadataenabled) | `boolean` | Location metadata |
+| [`managedProjects`](configuration.md#managedprojects) | `object[]` | Managed projects |
+| [`builtinBrowserSignInCodesEnabled`](configuration.md#builtinbrowsersignincodesenabled) | `boolean` | One-time sign-in codes |
+
+**JSON (e.g. for non-MDM users or Bootstrap):**
+
+```json
+{
+  "otlp": {
+    "rateChatsEnabled": "<boolean>"
+  },
+  "models": {
+    "deniedModels": ["<string>"]
+  },
+  "mcp": {
+    "appWidgetsEnabled": "<boolean>"
+  },
+  "workspace": {
+    "incognitoChatsEnabled": "<boolean>",
+    "locationMetadataEnabled": "<boolean>",
+    "managedProjects": [
+      {
+        "id": "<string>",
+        "name": "<string>",
+        "description": "<string>",
+        "instructions": "<string>"
+      }
+    ]
+  },
+  "builtinBrowser": {
+    "signInCodesEnabled": "<boolean>"
+  }
+}
+```
+
+**Changed:**
+
+* `inferenceModels`: an entry can set `supportsFastMode` to offer fast mode in Code. If several entries name the same Claude model, set it on all of them.
+* `managedMcpServers`: remote entries can set `oauth.autoConnect` (Windows) or `oauth.enterpriseManaged` (your identity provider), so that users don't have to press Connect. An entry that lacks what these need isn't loaded.
+* `isDesktopExtensionEnabled`, `isDesktopExtensionSignatureRequired`: where tasks run on the user's computer, set the first to `false` (unset isn't enough) or the second to `true` to keep off MCP bundles that plugins pack, signed ones too. Elsewhere, `isLocalDevMcpEnabled` decides.
+* `mcpFileUploadsEnabled`: `true` now also lets Claude attach files to Gmail messages and save files to Google Drive.
+* `skillScanningEnabled`: now also scans plugins that people upload.
+* `skipApprovalsEnabled`: in tasks, now also covers Claude in Chrome. Claude still asks about websites there unless `autoModeEnabled` is `true` and the model supports Auto mode.
+* `disableFeatureDiscovery`: `true` now also skips the first-start question about a new user's role, and the guided setup that follows it.
+* `otlpResourceAttributes`: values can now be numbers, `true`, or `false` without quotes.
 
 ## v20.3155.2
 

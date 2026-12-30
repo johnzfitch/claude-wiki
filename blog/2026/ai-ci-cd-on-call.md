@@ -75,7 +75,7 @@ The key takeaway here is that the alerting process is deterministic, while on-ca
 
 It's one thing to have Claude filter through the alert noise, but the real savings come from the investigation. Claude posts its first evidence-grounded analysis a median of 14 minutes after an incident opens, and in the fastest cases names the root cause within 4 minutes in its first report.
 
-When an alert has been escalated to an incident, Claude is often ready in our Slack channel with a hypothesis grounded in evidence that we can review. Claude Tag kicks off a [dynamic workflow](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code) with an orchestration agent that spins up executor subagents to investigate each dependency and source of truth.
+When an alert has been escalated to an incident, Claude is often ready in our Slack channel with a hypothesis grounded in evidence that we can review. Claude Tag kicks off a [dynamic workflow](../../claude-dev/2026/harness-every-task-dynamic-workflows.md) with an orchestration agent that spins up executor subagents to investigate each dependency and source of truth.
 
 For us that’s Grafana, our log store, PagerDuty, GitHub, Kubernetes and Slack incident channels–all wired up via [MCP Connectors](../../claude-code/mcp.md). Claude can chase multiple leads in parallel, helping to reduce MTTR (mean time to resolution).
 

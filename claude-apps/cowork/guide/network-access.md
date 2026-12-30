@@ -2,7 +2,7 @@
 title: "Network access for shell commands"
 source_url: https://claude.com/docs/cowork/guide/network-access
 description: "Which hosts the shell commands in a Cowork task can reach, and what works on package registries and GitHub."
-updated: 2026-12-22
+updated: 2026-12-30
 ---
 
 # Network access for shell commands
@@ -60,6 +60,12 @@ Package registries are download-only inside Cowork: publishing, unpublishing and
 ```
 
 Two errors don't say why. With an SSH remote, `git` reports a closed connection, for both fetch and push. Git LFS reports an `Authorization error`. To clone or fetch from an SSH remote, use its `https://github.com/` URL instead.
+
+## Servers with outdated encryption
+
+Starting January 4, 2027, shell commands might not connect to servers that support only finite field Diffie-Hellman key exchange or DSA keys. PostgreSQL clients, such as `psql`, might connect to those servers without encryption instead. To prevent that, set `sslmode=require`.
+
+For repositories on Azure DevOps or AWS CodeCommit, use `https://` URLs in tasks instead of SSH remotes. For other servers, see how to check and update [SSH and SFTP servers](../../third-party/claude-desktop/older-servers.md#check-an-ssh-or-sftp-server) and [HTTPS servers](../../third-party/claude-desktop/older-servers.md#check-an-https-server). Before restarting an SSH server, run `sshd -t`, because the server won't start with settings that it doesn't support.
 
 ## Push or publish from your own computer
 

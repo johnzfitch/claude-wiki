@@ -221,7 +221,7 @@ Other examples include summarizing thousands of legal documents with subagents
 
 (Crosby), sweeping claims data to flag anomalies across sites (Commure), and continuously mining hospital financial data for warning signs no analyst team could catch in time (Translucent).
 
-Tip: [Dynamic workflows](https://claude.com/blog/a-harness-for-every-task-dynamic-workflows-in-claude-code) can be used to fan multiple subagents to analyze large amounts of data in parallel or to conduct an adversarial review of another agent’s work. When using a model like Claude Opus or Claude Fable say “fan out multiple subagents,” or “use a workflow.”
+Tip: [Dynamic workflows](../../claude-dev/2026/harness-every-task-dynamic-workflows.md) can be used to fan multiple subagents to analyze large amounts of data in parallel or to conduct an adversarial review of another agent’s work. When using a model like Claude Opus or Claude Fable say “fan out multiple subagents,” or “use a workflow.”
 
 03
 

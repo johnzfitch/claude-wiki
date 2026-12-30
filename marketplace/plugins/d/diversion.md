@@ -1,19 +1,19 @@
 ---
 title: "Diversion"
 source_url: https://claude.com/marketplace/plugins/diversion
-description: "Link Claude Code conversations to commits in Diversion and synced Git repos to ask why a change was made. Session recording is off by default. Run /plugin configure diversion@diversion, turn on \"Record sessions\" and restart Claude Code. Requires dv."
-updated: 2026-12-28
+description: "Diversion is scalable version control for game development, Unreal Engine, Unity, 3D and AI, a modern alternative to Perforce, Git, and SVN. With this plugin, Claude uses Diversion to commit, branch, and merge, and can tell you why code changed by reading the Claude Code conversations linked to your commits. To link your own conversations, turn on transcript upload in the plugin settings…"
+updated: 2026-12-30
 ---
 
 # Diversion
 
-Link Claude Code conversations to commits in Diversion and synced Git repos to ask why a change was made. Session recording is off by default. Run /plugin configure diversion@diversion, turn on "Record sessions" and restart Claude Code. Requires dv.
+Diversion is scalable version control for game development, Unreal Engine, Unity, 3D and AI, a modern alternative to Perforce, Git, and SVN. With this plugin, Claude uses Diversion to commit, branch, and merge, and can tell you why code changed by reading the Claude Code conversations linked to your commits. To link your own conversations, turn on transcript upload in the plugin settings. Requires a Diversion account and Diversion installed on your computer.
 
 [Add to Claude](https://claude.ai/plugins/id/20a6b8c7-7f45-4c7b-9461-f4a3ff318426%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** Diversion
-- **Categories:** Engineering, Claude history, Code, Pull requests
+- **Categories:** Engineering, Software and SaaS, Claude history, Code
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/diversioncompany/diversion-ai-plugins/tree/HEAD/plugins/diversion)
 - **Listed:** December 2026
@@ -23,8 +23,8 @@ Link Claude Code conversations to commits in Diversion and synced Git repos to a
 
 ### Commands
 
-- **/ask**: Investigate AI conversations behind commits, files, or features. A sub-agent blames files, walks the commit log, fetches the linked Claude Code transcripts for any commits it discovers, and synthesize…
-- **/checkpoint-status**: Show the Diversion plugin checkpoint state for the current session.
+- **/ask**: Ask why a commit, file, or feature changed. Claude finds the relevant commits, reads the conversations linked to them, and summarizes the answer.
+- **/checkpoint-status**: Check whether this session's transcript is uploaded and ready to link to your next commit.
 
 ### Agents
 

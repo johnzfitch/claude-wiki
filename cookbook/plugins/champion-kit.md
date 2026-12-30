@@ -8,7 +8,7 @@ description: "Help Claude Code champions run hackathons and office hours, find p
 
 Commands and routines for Claude Code champions. Claude does the prep on your real repo, and you stay in charge of what gets used.
 
-It builds on the public [Claude Code champion kit](https://code.claude.com/docs/en/champion-kit) and adds this kit's own steps of AI adoption and plays, which aren't part of the Claude Code docs. Run any command below, or ask in your own words and Claude picks the right one.
+It builds on the public [Claude Code champion kit](../../claude-dev/champion-kit.md) and adds this kit's own steps of AI adoption and plays, which aren't part of the Claude Code docs. Run any command below, or ask in your own words and Claude picks the right one.
 
 ## Install
 
@@ -73,7 +73,7 @@ Type a command with nothing after it, such as `/champion-kit:hackathon`. It says
 
 ## Learn more
 
-- [Champion kit](https://code.claude.com/docs/en/champion-kit)
+- [Champion kit](../../claude-dev/champion-kit.md)
 - [Communications kit](../../help/claude-code/communications-kit.md), for admins and leads
 - [Plugins](../../claude-code/plugins/overview.md)
 - [Scheduled tasks](../../claude-code/routines.md)

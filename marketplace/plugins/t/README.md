@@ -8,6 +8,8 @@
 - [Tally](tally.md): Create beautiful forms
 - [Tana](tana.md): Your meetings, decisions, and docs as Claude context.
 - [Tango](tango.md): Search for US Government Contracting Data
+- [Tanqory Partners](tanqory-partners.md): Tanqory Partners connects a partner organization to Claude. Compare theme versions and check validation results. With approval, create development stores, install drafts and manage review submissions.
+- [Tanqory Store](tanqory-store.md): Tanqory Store connects one shop to Claude. Audit products, prices and inventory, check orders and review storefront data with the permissions you approve.
 - [Taokeh](taokeh.md): Accounting and payroll for Malaysian small businesses. Claude reads your live books and files drafts you approve in Taokeh. Nothing posts by itself.
 - [Taplio](taplio.md): Run your LinkedIn by talking to Claude. Schedule content, pull inspiration from 5M+ viral posts, and get your analytics as plain answers.
 - [Task Manager for GoHighLevel](task-manager-for-gohighlevel.md): Run your GoHighLevel tasks from the chat: a plan for today, overdue and open tasks by person, new tasks from plain words, new dates, done marks, and your project boards when Project Management is on…
@@ -52,9 +54,11 @@
 - [TikTok Ads Skills by PaidSync.ai](tiktok-ads-skills-by-paidsync-ai.md): TikTok Ads skills: account audit, wasted spend, pixel and Events API check, creative fatigue, campaign build and results recap. Work from your TikTok Ads Manager exports, or live through the bundled…
 - [TikTok for Business](tiktok-for-business.md): Create, manage, and analyze advertising campaigns on TikTok
 - [TikTok Organic Skills - Automations.app](tiktok-organic-skills-automations-app.md): Plan TikTok organic content, hooks, scripts, search discovery, retention, audience growth, community insights and creative experiments. Includes 16 draft-only and read-only agent skills by…
+- [TikTok Posts Skills - Automations.app](tiktok-posts-skills-automations-app.md): Turn approved briefs and owned media into editor-ready individual TikTok video and photo post packages. Includes 16 draft-only skills for assets, editing, cover, copy, accessibility, rights and QA by…
 - [Tiller](tiller.md): Connect to your transactions in your Tiller spreadsheet
 - [Timebase Atlas](timebase-atlas.md): Timebase Atlas is the knowledge model for industrial manufacturing data - a DataOps modeling tool that turns tags, rows and topics from across your plant into a knowledge graph people and agents can…
 - [Timebase Historian](timebase-historian.md): Timebase Historian is a time series historian for industrial manufacturing data management and DataOps, built for easy adoption, fast industrial data ingestion, and millisecond queries. Run it…
+- [TimeCamp](timecamp.md): Track time, fill timesheets from your own computer activity, and report on hours, projects, attendance, and budgets in TimeCamp.
 - [Tineo](tineo.md): Connect Tineo to Claude to review trips, flights, hotels and activities, and add or update itinerary details. Organize and share plans with friends in Tineo.
 - [Tines 3B](tines-3b.md): Create, test, and ship apps, agents, and automations on Tines 3B without leaving Claude.
 - [Tines](tines.md): Securely deploy servers in a matter of seconds in Tines
@@ -109,6 +113,7 @@
 - [Turkish Airlines](turkish-airlines.md): Search flights, plan trips, and manage bookings
 - [Turo](turo.md): Search Turo car rentals
 - [Turquoise](turquoise.md): Query Turquoise's proprietary healthcare pricing data
+- [Tutor Modes](tutor-modes.md): Nine teaching styles for learning, review and quizzing on any topic, with a versioned mode table and tool-agnostic session rules. By Lex from SigmaStudioz.
 - [Twelve Data](twelvedata.md): Real-time prices, 100+ technical indicators, and fundamentals for stocks, forex, crypto, and ETFs — ask in plain English, no API knowledge needed.
 - [TwelveLabs](twelvelabs.md): TwelveLabs video AI integration. Index, search, and analyze videos using TwelveLabs' multimodal AI platform.
 - [Twilio](twilio-developer-kit.md): Build on Twilio from Claude Code. Send SMS, WhatsApp, RCS and Twilio Email, make and receive calls, build voice AI agents, verify users with OTP, and get through A2P 10DLC and toll-free registration…

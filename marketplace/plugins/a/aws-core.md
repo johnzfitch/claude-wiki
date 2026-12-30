@@ -2,7 +2,7 @@
 title: "AWS Core"
 source_url: https://claude.com/marketplace/plugins/aws-core
 description: "Build, deploy, and operate applications on AWS. Skills to author infrastructure-as-code (CDK, CloudFormation), use core services (Lambda, API Gateway, Step Functions, ECS/Fargate, ECR, IAM, Amazon Bedrock with Knowledge Bases and Guardrails, AWS Blocks, AWS Amplify), select and operate databases across relational, key-value, document, wide-column, graph, time-series, and in-memory engines (Aurora…"
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # AWS Core
@@ -19,7 +19,7 @@ claude plugin install aws-core@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Engineering, AI models and agents, APIs, Code, Databases, Logs and errors, Automation and workflows, Servers and cloud
+- **Categories:** Engineering, AI models and agents, Code, Databases, Logs and errors, Automation and workflows, Servers and cloud
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/HEAD/plugins/aws-core)
 - **Listed:** May 2026
@@ -56,7 +56,7 @@ Build, deploy, and operate applications on AWS. Skills to author infrastructure-
 - **aws-observability**: Investigates root cause on the Omni context graph and Intelligence observations; builds/configures/debugs AWS observability - detecting Omni vs classic. CloudWatch on a reporting service: fleet health…
 - **aws-sdk-usage**: Writes and reviews application code that calls AWS services through the AWS SDK for Java 2.x, the AWS SDK for Python (Boto3), the AWS SDK for JavaScript v3, or the AWS SDK for Swift. Covers dependenci…
 - **aws-secrets-manager**: Secret safety for AWS Secrets Manager, secret management, credentials, API keys, tokens, and passwords. Prevents AI agents from directly fetching secret values and teaches runtime dynamic references w…
-- **aws-security**: AWS security service suitability, coverage and cost recommendations: WAF/origin overlap, AWS Network Firewall inspection coverage and policy review, VPC endpoint, Transit Gateway/Cloud WAN segmentatio…
+- **aws-security**: Covers AWS security services and workflows — Security Hub V2 (OCSF) findings, connectors, aggregators, automation rules, and security posture summaries; Security Hub CSPM (V1/ASFF) controls and compli…
 - **aws-serverless**: Routes serverless requests to a compute form factor and the skill that owns it. Applies to Lambda, API Gateway, EventBridge, Step Functions and event-driven work while the compute, orchestration or in…
 - **aws-storage**: Selects, investigates, and compares AWS object, file, and block storage services, and answers cost, performance, configuration, security, and troubleshooting questions about storage services. Applies…
 - **aws-well-architected-review**: Performs a full AWS Well-Architected Framework review evaluating every framework question across all pillars discovered from the live AWS documentation by analyzing code, IaC, and configurations to pr…

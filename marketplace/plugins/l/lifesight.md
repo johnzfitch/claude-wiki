@@ -1,13 +1,13 @@
 ---
 title: "Lifesight"
 source_url: https://claude.com/marketplace/plugins/lifesight
-description: "Lifesight is an agentic marketing measurement platform that combines MMM and Causal Attribution to measure incremental ROI, forecast outcomes and optimize budg…"
-updated: 2026-12-28
+description: "Analyze marketing performance and ROAS across Google Ads, Meta Ads and TikTok Ads in your Lifesight workspace. Measure incremental sales, forecast revenue and…"
+updated: 2026-12-30
 ---
 
 # Lifesight
 
-Lifesight is an agentic marketing measurement platform that combines MMM and Causal Attribution to measure incremental ROI, forecast outcomes and optimize budgets.
+Analyze marketing performance and ROAS across Google Ads, Meta Ads and TikTok Ads in your Lifesight workspace. Measure incremental sales, forecast revenue and optimize budgets with MMM.
 
 [Add to Claude](https://claude.ai/directory/8715f713-424b-4f8e-afc7-77981074d7a1)
 
@@ -19,15 +19,29 @@ Lifesight is an agentic marketing measurement platform that combines MMM and Cau
 - **Listed:** October 2026
 - **More info:** [Documentation](https://docs.lifesight.io/docs/lifesight-connector-claude), [Support](mailto:support@lifesight.io), [Privacy policy](https://lifesight.io/privacy-policy/)
 
-Lifesight is an agentic marketing measurement platform that combines Marketing Mix Modeling (MMM) and Causal Attribution to help teams understand incremental marketing ROI and make confident budget decisions.
+Which channels drove sales, and where should you spend your next dollar? Use Claude to compare marketing performance across Google Ads, Meta Ads, TikTok Ads and other channels in your Lifesight workspace.
 
-Lifesight connects Claude to your workspace so you can explore channel contributions, saturation, causal attribution, geo experiments, creative and tactic spend, data-source health, spend anomalies and saved plans—all through natural-language questions.
+Start with “Help me analyze my marketing performance and ROAS across Google Ads, Meta Ads and TikTok.” Compare platform-reported return on ad spend with incremental ROAS where the data supports it. See where marketing mix modeling (MMM), causal attribution and lift experiments agree or disagree.
 
-Compare budget scenarios, forecast outcomes, create scratch optimizations and save named plans when requested. Making a plan the workspace default requires separate human approval inside Lifesight. These actions do not transfer money, make payments or change spending on advertising platforms.
+Try asking Claude
 
-The connector provides 22 tools for marketing measurement and budget planning, with example questions in the setup guide to help you get started. Results include units and provenance, with unavailable data and limitations clearly identified. Access follows your Lifesight account’s workspace membership and permissions.
+\- “Why did ROAS drop last week? Check for missing data and unusual spend.”
 
-An existing Lifesight account and access to a populated workspace are required. Available insights depend on your models, experiments and connected data sources. Authentication uses OAuth, and you can revoke the connection in Lifesight. The optional Claude Code plugin is distributed separately.
+\- “How much more can I spend on Google Ads before returns fall?”
+
+\- “How should I split next quarter’s budget across channels?”
+
+\- “What happens to revenue if I cut spend 10%, hold it flat or increase it 20%?”
+
+\- “Which creative tactics should I scale or refresh?”
+
+\- “What did our last geo lift test show, and where should we test next?”
+
+\- “Summarize weekly marketing performance for the board.”
+
+Use your Lifesight account to authorize access to an eligible workspace. Results depend on the connected sources, models, dates and experiments available there. Forecasts are estimates. You can revoke access in Lifesight.
+
+Budget comparisons can create temporary scenarios. With permission, you can save named plans and request a change to the workspace default. That change requires separate approval in Lifesight. The connector cannot change ad platform spending or move money.
 
 ## Tools
 

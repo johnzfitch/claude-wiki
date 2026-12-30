@@ -2,7 +2,7 @@
 title: "Carta Investors"
 source_url: https://claude.com/marketplace/plugins/carta-investors
 description: "Carta Investors plugin — write-capable skills for querying and updating investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server"
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Carta Investors
@@ -19,7 +19,7 @@ claude plugin install carta-investors@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Finance, Financial services, APIs, Databases, Designs and media, Files and documents, Finances
+- **Categories:** Finance, Financial services, APIs, Contacts and leads, Databases, Designs and media, Files and documents
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/carta/plugins/tree/HEAD/plugins/carta-investors)
 - **Listed:** April 2026
@@ -45,7 +45,7 @@ Carta Investors plugin — skills for querying investor data, performance benchm
 - **carta-fund-admin-requests**: Tracks the GP's Carta Fund Admin requests, and sends one when the Carta Workhub can't open or the user attached files. Reads and answers Carta's replies. TRIGGER: "check on my request", "did Carta rep…
 - **carta-fund-forecasting**: Fund Forecasting (Tactyc) read-only analytics — fund performance and per-investment metrics for funds IN FUND FORECASTING (Tactyc) ONLY, a separate system from Carta Web / Fund Admin. Metrics: TVPI, D…
 - **carta-fund-modeling**: Fund Modeling: model what-if scenarios on a firm's whole portfolio in conversation, kept in Carta Fund Admin and shown on the Fund Modeling page in Carta. "fund modeling for Great Basin Capital Partne…
-- **carta-fund-performance**: Fund performance for a Carta firm. Publishes a standalone Fund Performance live artifact that fetches its data from Carta each time it opens, and answers peer-benchmark questions in chat: a fund's Net…
+- **carta-fund-performance**: Fund performance for a Carta firm. Opens the Fund Performance app in Claude where the host can show it, otherwise publishes a standalone live artifact that refreshes from Carta when opened; also answe…
 - **carta-home-build**: Builds or rebuilds the Carta Home live artifact — a Cowork dashboard home page that works for any Carta firm. Summary cards for Schedule of Investments, Fund Performance and LP summary, plus a Skill D…
 - **carta-investment-companion**: Use before any Carta connector tool, in the main chat, never a subagent: open the firm's Investments page or one holding's page beside the chat and answer from Carta reads. Use to list, show or pull u…
 - **carta-kyc-fill-form**: Fills in the user's own Carta KYC forms from their documents, an investor's task or a GP's fund KYC, from a Carta Workhub KYC card or when asked. Use for "help me fill in my KYC form", "what does my K…

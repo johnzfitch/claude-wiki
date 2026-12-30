@@ -11,13 +11,13 @@ By Michael Segner
 
 ## Our advice: start smart
 
-One of the most frequent questions we hear is “[what model should I choose for this workload?](https://claude.dev/blog/which-claude-model-should-you-build-with/)” As we have released more model classes and versions, the answer has become more nuanced.
+One of the most frequent questions we hear is “[what model should I choose for this workload?](../../claude-dev/2026/which-claude-model-should-you-build-with.md)” As we have released more model classes and versions, the answer has become more nuanced.
 
 This article covers those details including a description of each model class, the top questions to ask when selecting a model, and other best practices.
 
-But to put aside the nuance for a moment, our default recommendation is to start with the most intelligent generally available model and [use effort level to dial in performance and cost](https://claude.dev/blog/spending-your-effort/).
+But to put aside the nuance for a moment, our default recommendation is to start with the most intelligent generally available model and [use effort level to dial in performance and cost](../../claude-dev/2026/spending-your-effort.md).
 
-[Cost-per-task](https://claude.dev/blog/what-a-task-costs-on-opus-5-5/) is often lower for more intelligent models, especially at lower effort levels, even if the price-per-token is higher. This is because more capable models often take fewer turns and less thinking time to get most tasks right. Starting with a smaller model can also make it harder to distinguish between model failures and setup failures.
+[Cost-per-task](../../claude-dev/2026/what-a-task-costs-on-opus-5-5.md) is often lower for more intelligent models, especially at lower effort levels, even if the price-per-token is higher. This is because more capable models often take fewer turns and less thinking time to get most tasks right. Starting with a smaller model can also make it harder to distinguish between model failures and setup failures.
 
 Of course, as use cases arise that are more latency or cost-sensitive, you can test lower tier models until you find your ideal fit.
 

@@ -1,11 +1,11 @@
 ---
-title: "Omnichannel Customer Support - Chatway"
+title: "Customer Support, Helpdesk, Chatbot & AI Chat by Chatway"
 source_url: https://claude.com/marketplace/plugins/chatway-customer-support
 description: "Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI to answer questions from your knowledge base, prioritize and assign tickets, hand off to human agents and analyze support trends. Chatway also offers a built-in AI chatbot, automations and native…"
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
-# Omnichannel Customer Support - Chatway
+# Customer Support, Helpdesk, Chatbot & AI Chat by Chatway
 
 Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI to answer questions from your knowledge base, prioritize and assign tickets, hand off to human agents and analyze support trends. Chatway also offers a built-in AI chatbot, automations and native mobile apps. Works with Shopify, WordPress, Wix and any website. Learn more at https://chatway.app
 

@@ -1,11 +1,11 @@
 ---
-title: "Kane CLI Agent Tests"
+title: "Kane CLI"
 source_url: https://claude.com/marketplace/plugins/kane-cli-agent-tests
 description: "Testing skills for your coding agent. It reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them."
-updated: 2026-12-28
+updated: 2026-12-30
 ---
 
-# Kane CLI Agent Tests
+# Kane CLI
 
 Testing skills for your coding agent. It reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them.
 
@@ -13,7 +13,7 @@ Testing skills for your coding agent. It reads your repo, proposes what to test,
 
 - **Developer tier:** Verified
 - **Made by:** TestMu AI
-- **Categories:** Engineering, Code, Logs and errors, Pull requests
+- **Categories:** Engineering, Code, Pull requests
 - **Source:** [GitHub](https://github.com/lambdatest/kane-cli-plugin)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://github.com/LambdaTest/kane-cli-plugin), [Documentation](https://github.com/LambdaTest/kane-cli-plugin), [Support](https://www.testmuai.com/contact-us/), [Privacy policy](https://www.testmuai.com/legal/privacy/), [Terms of service](https://www.testmuai.com/legal/terms-of-service/)

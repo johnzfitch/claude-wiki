@@ -2549,7 +2549,7 @@ On average across the three tasks, Sonnet 5.6 matched or outperformed Fable 5.2,
 
 #### 8.12.2 Multi-agent harness
 
-For the evaluations in Section 8.12.1, we used the harness architecture described in [Safely scaling multi-agent teams with Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/). A fixed team of one lead and N−1 helpers works concurrently for up to 18 hours. All agents use the same model and see the full task description, and the lead is asked to divide the work. Each agent has its own sandbox with no internet access. Agents coordinate through a shared SQL database and share code through a Git repository, which is used for grading. Teams can also send jobs to a shared pool of CPUs that grows with team size, so larger teams have more compute as well as more agents.
+For the evaluations in Section 8.12.1, we used the harness architecture described in [Safely scaling multi-agent teams with Fable 5.2](../../claude-dev/2026/safely-scaling-multi-agent-teams.md). A fixed team of one lead and N−1 helpers works concurrently for up to 18 hours. All agents use the same model and see the full task description, and the lead is asked to divide the work. Each agent has its own sandbox with no internet access. Agents coordinate through a shared SQL database and share code through a Git repository, which is used for grading. Teams can also send jobs to a shared pool of CPUs that grows with team size, so larger teams have more compute as well as more agents.
 
 ### 8.13 Multimodal
 
