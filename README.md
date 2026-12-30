@@ -42,6 +42,7 @@ Each binder on the shelf is one of these folders, as thick as its page count. Th
   <tr><td><a href="./mcp/"><code>mcp/</code></a></td><td>Model Context Protocol: docs, every spec version, <abbr title="Specification Enhancement Proposals">SEPs</abbr>, registry, reference servers</td></tr>
   <tr><td><a href="./agent-skills/"><code>agent-skills/</code></a></td><td>The open Agent Skills format</td></tr>
   <tr><td><a href="./cookbook/"><code>cookbook/</code></a></td><td>Example notebooks, and Claude Code plugins, mods and commands, from GitHub</td></tr>
+  <tr><td><a href="./claude-dev/"><code>claude-dev/</code></a></td><td>The developer blog on claude.dev, by year, with the Champion Kit and a gallery of Claude Code mods</td></tr>
   <tr><th colspan="2" align="left">Using Claude &nbsp;<sub>cream binders</sub></th></tr>
   <tr><td><a href="./release-notes/"><code>release-notes/</code></a></td><td>What Anthropic shipped, one page per change, by year</td></tr>
   <tr><td><a href="./claude-apps/"><code>claude-apps/</code></a></td><td>Claude on the web, desktop, Slack and Office: connectors, plugins, skills, Cowork, Claude Tag</td></tr>
@@ -169,7 +170,7 @@ Everything is checked daily, with one exception. There are about 2,400 plugin pa
 
 - **Docs:** [platform.claude.com](https://platform.claude.com/docs), [code.claude.com](https://code.claude.com/docs), [claude.com/docs](https://claude.com/docs), [modelcontextprotocol.io](https://modelcontextprotocol.io), [agentskills.io](https://agentskills.io)
 - **Help:** [support.claude.com](https://support.claude.com), [privacy.claude.com](https://privacy.claude.com), [academy.claude.com](https://academy.claude.com)
-- **Sites:** [claude.com](https://claude.com), [anthropic.com](https://www.anthropic.com)
+- **Sites:** [claude.com](https://claude.com), [claude.dev](https://claude.dev), [anthropic.com](https://www.anthropic.com)
 - **GitHub:** the docs in [`claude-cookbooks`](https://github.com/anthropics/claude-cookbooks), [`claude-code`](https://github.com/anthropics/claude-code), [`claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) and [`modelcontextprotocol/servers`](https://github.com/modelcontextprotocol/servers), and the READMEs of the MCP Python and TypeScript SDKs
 
 </details>
@@ -185,7 +186,7 @@ Everything is checked daily, with one exception. There are about 2,400 plugin pa
 - Sign-up and contact forms. For most you get the text around them, but not for webinars and events.
 - Formulas in the example spreadsheets. You get the values.
 - The courses of Claude Academy.
-- The developer blog on [claude.dev](https://claude.dev). Its terms don't allow republishing.
+- The titles of some charts on claude.dev, and the calculator in [one post](./claude-dev/2026/what-a-task-costs-on-opus-5-5.md). The Markdown that Anthropic serves doesn't have them.
 - The per-language copies of the API reference. You get the language-neutral one.
 
 </details>
