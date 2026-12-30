@@ -31,7 +31,7 @@ Just browsing on GitHub? Press <kbd>t</kbd> and start typing a file name.
 
 ## Folders
 
-Each binder on the shelf is one of these folders, as thick as its page count. The orange sheets are the pages that changed on the date on the card. The pale ones sticking up changed in the days before that.
+Each binder on the shelf is one of these folders, and the more pages it has, the thicker it is. The orange sheets are the pages that changed on the date on the card. The pale ones sticking up changed in the days before that.
 
 <table>
   <tr><th colspan="2" align="left">Building with Claude &nbsp;<sub>dark binders</sub></th></tr>
