@@ -2,7 +2,7 @@
 title: "Manage remote MCP servers in plugins"
 source_url: https://claude.com/docs/third-party/claude-desktop/plugin-mcp-servers
 description: "Set up sign-in and tool permissions for the remote MCP servers that plugins bring to Claude Desktop on 3P, and limit or replace those servers."
-updated: 2026-12-15
+updated: 2026-12-31
 ---
 
 # Manage remote MCP servers in plugins
@@ -85,7 +85,7 @@ To choose which plugin servers sessions connect to, set [`allowedPluginMcpServer
 
 If a [`managedMcpServers`](managed-mcp-servers.md) entry has the same `url` or the same name as a plugin's remote server, Claude Desktop uses your entry in place of the plugin server. Give the entry a `transport`, the plugin server's `url`, and one of these:
 
-* **[`oauth`](mcp-sign-in.md)**: each user clicks **Connect** next to your entry's name under **Plugins > Your plugins > Show all** and signs in once for tasks, chats, and Code sessions
+* **[`oauth`](mcp-sign-in.md)**: each user opens **Plugins**, clicks **Add** next to your entry's name under **From your organization**, and signs in once for tasks, chats, and Code sessions
 * **[`headersHelper`](managed-mcp-servers.md#short-lived-credentials-with-a-headers-helper)**: use this field, rather than the plugin's `.mcp.json`, for a server that takes its token from a script
 
 ## Troubleshoot a plugin server

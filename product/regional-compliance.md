@@ -2,6 +2,7 @@
 title: "Regional compliance"
 source_url: https://claude.com/regional-compliance
 description: "Deploy Claude confidently, wherever you are. Regional data residency and processing on AWS, Vertex AI, and Microsoft Foundry with enterprise compliance certifications."
+updated: 2026-12-31
 ---
 
 # Regional compliance
@@ -55,7 +56,6 @@ Claude gives you control over where your data is stored, requests are processed,
 
 Organizations in financial services, healthcare, life sciences, government, and legal services accelerate sensitive, mission-critical workflows with Claude while maintaining compliance standards.
 
-- NBIM: **$1.7T** Norges Bank Investment Management handles $1.7T in assets with European data protection compliance. ([story](https://claude.com/customers/nbim))
 - European Parliament: **2.1M** The European Parliament transformed 2.1M archive documents accessibility with Claude via AWS Bedrock.
 
 ## Compliance and certifications

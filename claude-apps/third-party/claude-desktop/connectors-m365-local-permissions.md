@@ -2,7 +2,7 @@
 title: "Local Microsoft 365 connector permissions"
 source_url: https://claude.com/docs/third-party/claude-desktop/connectors-m365-local-permissions
 description: "Choose what Claude can read and change through the local Microsoft 365 connector with Microsoft Graph scopes, tool approvals, and sensitivity labels."
-updated: 2026-12-23
+updated: 2026-12-31
 ---
 
 # Local Microsoft 365 connector permissions
@@ -28,6 +28,8 @@ With no `scope` field, the connector requests the standard read set at sign-in:
 | `offline_access` | Refresh tokens without re-prompting |
 
 To request a different set, list scopes in the entry's `scope` field (**Access** in the admin console and the in-app configuration window). The connector then requests exactly that list (plus `User.Read` and `offline_access`, which are always included), so to add [optional read scopes](#optional-read-scopes) or [write scopes](#grant-write-scopes), also list the standard scopes that you want to keep. Whatever you list must also be consented on the [app registration](connectors-m365-local.md#set-up-the-local-connector). Keep the two lists in sync.
+
+Once **Access** differs from the default scopes, the form shows the link **Approve in Microsoft Entra**, with which a Microsoft Entra administrator can consent to everything under **Access** at once. To send the link to that administrator, click **Copy link**. The admin console shows the link, and so does the in-app configuration window in Claude Desktop 20.10192.0 or later.
 
 Check these before you add a scope:
 

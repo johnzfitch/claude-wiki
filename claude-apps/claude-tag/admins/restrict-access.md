@@ -2,7 +2,7 @@
 title: "Restrict where Claude Tag operates"
 source_url: https://claude.com/docs/claude-tag/admins/restrict-access
 description: "Claude Tag responds only where it has been added and addressed. See who can invoke it, what changes in guest and Slack Connect channels, the per-scope version setting, how to limit it to chosen channels, how to delegate administration or a channel's setup, and how to quiet or remove it."
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Restrict where Claude Tag operates
@@ -442,7 +442,7 @@ A spend limit is a cap on how much of your organization's usage balance Claude T
 * **Organization-wide limit.** Caps total Claude Tag spend across every channel.
 * **Default spend limit.** A default limit applied to each channel that doesn't have its own.
 * **Per-channel limits.** Set on any channel from its row in the per-channel spend table, in addition to the organization limit. A channel doesn't need its own scope to take a limit.
-* **Per-channel spend.** How much each channel has spent against its limit in the current billing period, at list price, on the same page. Usage covered by a promotional credit isn't counted here and shows as $0.00. The **Spend by channel** table at [`claude.ai/analytics/claude-tag`](https://claude.ai/analytics/claude-tag) shows list-price spend including covered usage.
+* **Per-channel spend.** How much each channel has spent against its limit in the current billing period, on the same page. Usage covered by a promotional credit isn't counted here and shows as $0.00. The **Spend by channel** table at [`claude.ai/analytics/claude-tag`](https://claude.ai/analytics/claude-tag) shows list-price spend including covered usage.
 
 Work that would exceed a limit is declined rather than silently truncated. A user blocked by a limit can request more usage from their admin in Slack, and the admin notification names whether the usage balance or the limit caused the block.
 

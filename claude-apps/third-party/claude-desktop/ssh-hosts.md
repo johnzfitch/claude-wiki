@@ -2,7 +2,7 @@
 title: "Prepare hosts for SSH remote sessions"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-hosts
 description: "Check that a host meets the requirements for SSH remote sessions, and preinstall the programs where home directories can't run them"
-updated: 2026-12-24
+updated: 2026-12-31
 ---
 
 # Prepare hosts for SSH remote sessions
@@ -284,7 +284,7 @@ With Claude Desktop 19.39161.1 or later, you can leave device updates on if you 
 
 Where a host lacks a device's own version of a program, Claude Desktop runs the newest older one that it accepts:
 
-* **Claude Code**: a version whose last number is up to ten below the device's own, but nothing before 2.1.347. For example, a device that needs 2.1.360 accepts 2.1.350 through 2.1.360
+* **Claude Code**: a version whose last number is up to ten below the device's own, but nothing before 2.1.347. Claude Desktop 20.3155.0, which needs 2.1.358, accepts up to 13 below, so it accepts 2.1.347 through 2.1.358. Don't plan for 13, because a later release can go back to ten
 * **The remote server**: one that shipped with a Claude Code version in that range
 
 A host needs an accepted version of both programs. Without it, the device can't connect to the host or reach work that already runs on it.

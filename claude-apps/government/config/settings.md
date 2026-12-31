@@ -2,7 +2,7 @@
 title: "Available settings"
 source_url: https://claude.com/docs/government/config/settings
 description: "Config page settings in Claude for Government, such as session timeouts, network and folder access, tool approvals, connectors, plugins, telemetry, and updates."
-updated: 2026-12-22
+updated: 2026-12-31
 ---
 
 # Available settings
@@ -27,7 +27,7 @@ Where **Applies to** gives a version, earlier versions ignore the setting. The *
 | **Artifact types > Design** (beta) | Lets members ask Claude for [a design](../desktop/design-and-slides.md), such as a mockup, poster, or web page, and edit it with Claude. While it is off, members cannot start new designs. Turning it off does not delete the designs they have. | Off | Claude Desktop 6.6395.0 or later |
 | **Artifact types > Slides** (beta) | Lets members ask Claude for [a slide deck](../desktop/design-and-slides.md) and edit it with Claude. While it is off, members cannot start new decks. Turning it off does not delete the decks they have. | Off | Claude Desktop 6.6395.0 or later |
 | **Export and import between computers** | Lets members [export their Claude Desktop data to a zip file and import it on another computer](../desktop/import.md#move-your-data-to-another-computer). The zip file [isn't encrypted](../security/security-and-data-handling.md#data-storage-and-retention). | Off | Claude Desktop 6.6395.0 or later |
-| **Inline visualizations** | Lets Claude draw charts, diagrams, and question forms in conversations without asking first. They run on the member's computer with no network access, but can ask the member to open a link. | Off | Claude Desktop 19.9903.0 or later |
+| **Inline visualizations** | Lets Claude draw interactive charts, diagrams, and question forms in its replies, without asking first. The drawings run on the member's computer, can include links, and have no network access by default. At most, they can reach [cdnjs, jsDelivr, unpkg, esm.sh, and Google Fonts](../../third-party/claude-desktop/telemetry.md#drawings-and-charts-in-conversations), each only if [**Allowed network hosts**](#allowed-network-hosts) allows it. | Off | Claude Desktop 19.9903.0 or later |
 | **Claude Code** | Makes the [Claude Code command-line tool](../deploy-claude-code/configure.md) available. | Off | Claude Code |
 | **Claude for Microsoft 365** | Makes [Claude for Microsoft 365](../deploy-microsoft-365/configure.md), the add-in for Excel, Word, and PowerPoint, available. | Off | Claude for Microsoft 365 |
 
@@ -68,7 +68,7 @@ If members are asked to sign in more often than you intend, check which level se
 
 ### Allowed network hosts
 
-The list covers [web fetch and shell commands](../../third-party/claude-desktop/configuration.md#allowedegresshosts) in Chat and Cowork, the [sandboxed shell commands](../security/security-and-data-handling.md#code-in-claude-desktop) of Code sessions on macOS and Linux, and those of the Claude Code command-line tool while [**Shell command sandbox**](#claude-code) is **On**. Web search, connectors, and the app's own connections do not use this list.
+The list covers [web fetch and shell commands](../../third-party/claude-desktop/configuration.md#allowedegresshosts) in Chat and Cowork, [inline visualizations](#product-availability), the [sandboxed shell commands](../security/security-and-data-handling.md#code-in-claude-desktop) of Code sessions on macOS and Linux, and those of the Claude Code command-line tool while [**Shell command sandbox**](#claude-code) is **On**. Web search, connectors, and the app's own connections do not use this list.
 
 On Claude Desktop 6.6395.0 or later, the list also limits the Code tab's preview: once your agency has saved a list at any level that applies to a member, even an empty list, previewed pages load content only from the listed hosts and `localhost`. To see whether a saved list applies to a member, look up the member in [**Compare config across levels**](overview.md#comparing-settings-across-levels) and select **Final only**. **Set by** reads **Anthropic default** when your agency has saved no list for them.
 

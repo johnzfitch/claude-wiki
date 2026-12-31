@@ -2,7 +2,7 @@
 title: "Troubleshoot installation and setup"
 source_url: https://claude.com/docs/third-party/claude-desktop/installation-troubleshooting
 description: "Fix configuration, download, and Windows policy problems in Claude Desktop on 3P, allow it in endpoint security software, or generate a diagnostic report."
-updated: 2026-12-23
+updated: 2026-12-31
 ---
 
 # Troubleshoot installation and setup
@@ -80,7 +80,7 @@ The virtual machine runs under an account in the built-in `NT VIRTUAL MACHINE\Vi
 Run these checks on an affected device, or before rollout on a device that your policy applies to:
 
 * **Readiness check**: run the [readiness check](installation.md#check-device-readiness) as an administrator on a device that has Virtual Machine Platform enabled. When the group lacks the right or is denied it, the **VM service logon right** line reads "SeServiceLogonRight not granted to S-1-5-83-0" or "SeDenyServiceLogonRight is set for S-1-5-83-0".
-* **Policy that sets the right**: in an elevated Command Prompt, run `gpresult /scope computer /h gpresult.html`, then open `gpresult.html` from the current folder. Use the report to find which Group Policy Object sets **Log on as a service** for the device.
+* **Policy that sets the right**: in an elevated Command Prompt, run `gpresult /scope computer /h gpresult.html`, then open `gpresult.html` from the current folder. On an Arm64 device, run `%windir%\SysWOW64\gpresult.exe /scope computer /h "%USERPROFILE%\gpresult.html"` instead, then open `gpresult.html` from the `%USERPROFILE%` folder. Microsoft's [gpresult reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult) says that on Arm64 versions of Windows, only the copy of `gpresult` in `SysWOW64` works with `/h`. Use the report to find which Group Policy Object sets **Log on as a service** for the device.
 
 ### Grant the service logon right
 

@@ -1,0 +1,32 @@
+---
+title: "Notetrix"
+source_url: https://claude.com/marketplace/plugins/notetrix
+description: "Collaborative notes for you, your team and Claude. Save conversations and meeting notes in Notetrix, find and edit them later, share notes with your approval, assign tasks with due dates, and organize everything in folders."
+updated: 2026-12-31
+---
+
+# Notetrix
+
+Collaborative notes for you, your team and Claude. Save conversations and meeting notes in Notetrix, find and edit them later, share notes with your approval, assign tasks with due dates, and organize everything in folders.
+
+[Add to Claude](https://claude.ai/plugins/id/4cc9faf9-f1a5-4c62-a3a0-795085f14da2%40anthropic-plugin-directory)
+
+- **Developer tier:** Verified
+- **Made by:** PagesX
+- **Categories:** Notes and memory, Tickets and tasks
+- **Source:** [GitHub](https://github.com/pagesx/notetrix-claude-plugin)
+- **Listed:** December 2026
+- **More info:** [Developer website](https://notetrix.app/), [Documentation](https://notetrix.app/docs/ai-apps), [Support](https://notetrix.app/docs/ai-apps), [Privacy policy](https://notetrix.app/privacy), [Terms of service](https://notetrix.app/terms)
+
+## What’s included
+
+### Connectors
+
+- **Notetrix**: Connects to notetrix.app
+
+### Skills
+
+- **find-and-edit-notes**: Find a note in Notetrix, read or summarize it, add to it or rewrite a part. Use when the user mentions a note they already have in Notetrix or wants to use it in this conversation.
+- **organize-notes**: Organize notes in Notetrix by making folders, moving notes, renaming folders, and restoring notes from the trash. Use when the user asks to tidy, sort, group or clean up their Notetrix notes, for exam…
+- **save-to-notetrix**: Save this conversation, a summary, meeting notes, a plan or a checklist as a note in Notetrix and return its link. Use when the user asks to write something down or keep it in Notetrix, for example "s…
+- **tasks-and-sharing**: List, add, assign, schedule and finish tasks in Notetrix, read or leave comments on them, and share a note or folder with someone. Use when the user asks what is due in Notetrix, gives a task to a per…

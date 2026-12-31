@@ -2,7 +2,7 @@
 title: "Answer when Claude asks to fetch a web page"
 source_url: https://claude.com/docs/cowork/guide/web-links
 description: "Which links Claude fetches without asking in a Cowork task that runs on your computer, and when it asks you first."
-updated: 2026-12-15
+updated: 2026-12-31
 ---
 
 # Answer when Claude asks to fetch a web page
@@ -44,7 +44,15 @@ When a scheduled task starts on its schedule, Claude can't ask you, even if you'
 
 In some organizations, web fetch isn't available, and Claude fetches no links. An admin can also require a prompt before each fetch. **Allow all for this website** might then cover only the current link.
 
-If your organization deploys Claude Desktop with its own model provider, this page doesn't apply. Your admin's [list of allowed hosts](../../third-party/claude-desktop/web-tools.md#web-fetch) decides which pages Claude can fetch. Your admin can instead set up a connector that fetches pages for Claude. That connector, not the list of allowed hosts, then decides which pages Claude can fetch.
+If your organization deploys Claude Desktop with its own model provider, the sections above don't apply. Your admin's [list of allowed hosts](../../third-party/claude-desktop/web-tools.md#web-fetch) decides which pages Claude can fetch. Your admin can instead set up a connector that fetches pages for Claude. That connector, not the list of allowed hosts, then decides which pages Claude can fetch.
+
+## Open links in an HTML file that Claude wrote
+
+This section is about links that you click yourself, in the preview of an HTML file. It also applies if your organization deploys Claude Desktop with its own model provider.
+
+When you click a link to a website, Claude Desktop opens the website in your browser. For some links, Claude Desktop shows the full address and asks you first, for example if the address is very long or leads to a Claude page. Select **Open link** to open the website, or **Cancel** to stay in the file.
+
+In a file that's in a folder on your computer, a link does nothing if the text of the file doesn't contain its address. For example, a script in the file can make the address when you click.
 
 ## Related
 

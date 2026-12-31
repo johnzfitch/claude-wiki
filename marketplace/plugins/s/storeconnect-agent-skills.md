@@ -2,7 +2,7 @@
 title: "StoreConnect Agent Skills"
 source_url: https://claude.com/marketplace/plugins/storeconnect-agent-skills
 description: "Portable skills and specialist agents for building, reviewing, and operating StoreConnect storefronts and point of sale (POS)."
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # StoreConnect Agent Skills
@@ -12,7 +12,7 @@ Portable skills and specialist agents for building, reviewing, and operating Sto
 [Add to Claude](https://claude.ai/plugins/id/8467d2f4-6bd5-4b19-a9e3-a353610db5f4%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
-- **Categories:** Engineering, Retail and e-commerce, Code, Databases, Files and documents, Websites
+- **Categories:** Engineering, Retail and e-commerce, Code, Files and documents, Servers and cloud, Websites
 - **Source:** [GitHub](https://github.com/getstoreconnect/ai/tree/HEAD/providers/claude/storeconnect)
 - **Listed:** September 2026
 - **More info:** [Developer website](https://support.storeconnect.com/ai), [Documentation](https://support.storeconnect.com/ai), [Support](https://support.storeconnect.com/), [Privacy policy](https://storeconnect.com/privacy-policy), [Terms of service](https://storeconnect.com/terms-and-conditions)

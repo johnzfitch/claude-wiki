@@ -2,7 +2,7 @@
 title: "Troubleshoot SSH remote sessions"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-troubleshooting
 description: "Find the cause and the fix for an error in an SSH remote session, from connection and sign-in failures to setup on the host"
-updated: 2026-12-17
+updated: 2026-12-31
 ---
 
 # Troubleshoot SSH remote sessions
@@ -229,6 +229,8 @@ Have the user start a new session at the top of the repository. On a Linux host 
 With Claude Desktop 4.4212.0 or later and the device's OpenSSH client, the first message can wait up to ten seconds (`Setting up your MCP servers on <host>…`) for the local servers that the user added under **Settings > Developer**.
 
 If the engine doesn't get them in time, the user sees `This message went without your MCP servers. If you need them, send it again once they're connected.` Have the user wait until Claude finishes responding before they resend it.
+
+In Claude Desktop 20.10192.0 or later, the first message of a new session can also go out without a server that takes more than about five seconds to start. Claude can use that server's tools in a later message, once the server has connected. Where [tool search is off](gateway-requirements.md#mcp-tool-search), and in earlier versions, the first message waits up to about 30 seconds for such a server.
 
 ### Claude Code fails to start because of the settings file on the host
 

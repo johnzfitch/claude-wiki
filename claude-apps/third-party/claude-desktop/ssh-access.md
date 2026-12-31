@@ -2,7 +2,7 @@
 title: "Control SSH connections and file downloads"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-access
 description: "Pre-configure SSH connections, allow jump hosts, turn off local Code sessions, and limit which files users download from a host"
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # Control SSH connections and file downloads
@@ -98,7 +98,7 @@ To find and add the jump hosts, open a terminal on a user's device:
 
 ### Interaction with Claude Code managed settings on the device
 
-Claude Code has its own `sshHostAllowlist` setting. On devices where users applied the configuration locally, deploy the allowlist in a [Claude Code managed-settings file](../../../claude-code/settings.md#settings-files-and-who-they-affect) or OS policy.
+Claude Code has its own `sshHostAllowlist` setting. On devices where users applied the configuration locally, deploy the allowlist in a [Claude Code managed-settings file](../../../claude-code/settings.md#settings-files-and-who-they-affect) or OS policy. To turn SSH off there, write an empty list, `[]`. In Claude Desktop 20.10192.0 or later, a word in place of the list, such as `"none"`, counts as the name of a host.
 
 Claude Desktop looks for `sshHostAllowlist` in this order, and SSH remote sessions are off if it finds none:
 

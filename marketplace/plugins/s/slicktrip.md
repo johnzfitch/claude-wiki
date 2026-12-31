@@ -2,7 +2,7 @@
 title: "SlickTrip"
 source_url: https://claude.com/marketplace/plugins/slicktrip
 description: "Search flights, hotels and seats, then get alerted the moment a price drops."
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # SlickTrip
@@ -19,15 +19,15 @@ Search flights, hotels and seats, then get alerted the moment a price drops.
 - **Listed:** September 2026
 - **More info:** [Documentation](https://slicktrip.com/connector), [Support](mailto:support@slicktrip.com), [Privacy policy](https://slicktrip.com/policy)
 
-SlickTrip watches travel prices so you do not have to refresh a search.
+SlickTrip watches travel prices so you do not have to refresh a search. It is a price tracker for flights, hotels and other lodging.
 
-Search flights and hotels with live prices, see the cheapest days for a route on a calendar, look up which seats are still open on a specific flight, and read a trip someone shared with you.
+Planning a trip or a vacation? Search airfare and hotels with live prices, see the cheapest days for a route on a calendar, find the cheapest places to go, and check a flight's seat map to see which seats are still open.
 
-Then set an alert and SlickTrip keeps checking on its own: a specific fare, a hotel stay, a seat or a row with two seats together, or a bucket list for a route or a place with flexible dates and a price you are willing to pay. When the price drops or a seat opens, SlickTrip emails or texts you.
+Then set an alert and SlickTrip keeps checking on its own: a specific fare, a hotel or other accommodation, a seat or a row with two seats together, or a bucket list for a route or a place with flexible dates and a price you are willing to pay. When the price drops or a seat opens, SlickTrip emails or texts you.
 
-Ask what you are tracking at any time, change an alert's price bar or channel, stop one, or share a trip as a link. Connecting asks for a free SlickTrip account (Google, Apple or email). After that, search, alerts and saved lists all work right inside Claude.
+Ask what you are tracking at any time, change an alert's price bar or channel, stop one, or share a search as a link. Connecting asks for a free SlickTrip account (Google, Apple or email). After that, search, alerts and saved lists all work right inside Claude.
 
-SlickTrip does not sell tickets and takes no payment. When you are ready to buy, it lists the sellers currently offering that itinerary or stay and hands you to the airline's or seller's own checkout.
+When you are ready to buy, SlickTrip lists the sellers currently offering those plane tickets or that hotel stay and takes you to the airline's or seller's own checkout.
 
 ## Tools
 

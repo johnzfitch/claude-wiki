@@ -2,7 +2,7 @@
 title: "GrowthBook Skills"
 source_url: https://claude.com/marketplace/plugins/growthbook
 description: "Domain skills for the full GrowthBook feature flag, experimentation, and product analytics lifecycle."
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # GrowthBook Skills
@@ -19,7 +19,7 @@ claude plugin install growthbook@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Product, AI models and agents, Automation and workflows
+- **Categories:** Product, Software and SaaS, AI models and agents, Automation and workflows
 - **Source:** [GitHub](https://github.com/growthbook/skills)
 - **Listed:** July 2026
 

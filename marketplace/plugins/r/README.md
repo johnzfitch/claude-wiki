@@ -23,6 +23,7 @@
 - [Razorpay](razorpay.md): Turn Claude into your Razorpay Dashboard Assistant
 - [React Aria](react-aria.md): Build accessible UI components with React Aria.
 - [React Spectrum (S2)](react-spectrum-s2.md): Build apps with Adobe's React Spectrum component library.
+- [ReactVision XR Builder](reactvision-xr-builder.md): Build, preview, validate and render ViroReact AR and VR scenes with ReactVision's MCP: Viro Live 3D previews of your own code, component docs, examples, Studio scenes to code and 8th Wall migration.
 - [Read AI – AI Meeting Notes, Transcripts & Summaries](read-ai.md): Meeting notes, transcripts & action items in Claude
 - [Read and Send iMessages](read-and-send-imessages.md): Send, read, and manage messages through Apple's Messages app
 - [Read and Write Apple Notes](read-and-write-apple-notes.md): Read, write, and manage notes in Apple Notes
@@ -51,6 +52,7 @@
 - [Remesh](remesh.md): Research conversations with real people at scale. Design studies, recruit audiences, launch conversations, and explore results without leaving your workflow.
 - [Remote](remote-com-connector.md): Connect any AI to your Remote employment infrastructure
 - [Remote.com](remote-com.md): Access Remote's HR, payroll, contractor, time-off, and expense tools directly from Claude Code via the Remote MCP server.
+- [Remotion](remotion.md): Create videos with React. On request, Remotion writes project files, assets and configuration, and installs or updates project dependencies.
 - [Render](render-connector.md): Create, deploy, and manage your Render cloud infrastructure with natural language.
 - [Render](render.md): Deploy, debug, and monitor applications on Render. Includes skills, an agent, slash commands, a render.yaml validation hook, and the Render MCP server preconfigured over OAuth.
 - [Replacement Part Design for 3D Printing](replacement-part-design-for-3d-printing.md): Measure the broken part and get a new one for your 3D printer: knobs, clips, gears, battery covers, caps and feet. Claude tells you which measurements to take and designs the part as an STL file.
@@ -98,6 +100,8 @@
 - [RocketReach](rocketreach-connector.md): Verified work emails and phones from 700M+ contacts
 - [RocketReach](rocketreach.md): Find the right people and companies with rich search and buyer signals, access verified emails, phone numbers, and social profiles, and enrich accounts with the one-click RocketReach MCP server…
 - [Rockhopper](rockhopper.md): The audit trail and governance layer for every file your team and your AI touch.
+- [Roconta Romanian Accounting](roconta-romanian-accounting.md): Informational Romanian 2026 PFA/SRL/Art. 312 tax calculators (not professional tax advice) + RO e-Factura ANAF SPV & invoicing MCP.
+- [Rollie: AI Trading Portfolio](rollie-ai-trading-portfolio.md): Turn your trade ideas into one sized portfolio and test it. Position sizing, risk and replays for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.
 - [Rome2Rio](rome2rio.md): Discover how to get anywhere
 - [Rook Skills](rook-skills.md): Rook by TestMu AI: your coding agent tests, evaluates, red-teams or regression-checks an AI agent you own with the Rook CLI, scans the project's agent files for security problems, and reads saved…
 - [Rootly](rootly-connector.md): Connect AI agents to Rootly for incident management, on-call, and reliability data

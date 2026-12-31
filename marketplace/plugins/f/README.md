@@ -2,6 +2,7 @@
 
 - [Facebook Ads by Markifact](facebook-ads-by-markifact.md): Create, manage and report on Facebook Ads in Claude. Markifact's Facebook Ads MCP builds Facebook and Instagram campaigns, ad sets and ads, manages budgets, bids, audiences and creatives, and pulls…
 - [Facebook Ads Optimizer - Automations.app](facebook-ads-optimizer-automations-app.md): Audit Facebook and Instagram ads, check Meta Pixel and Conversions API, draft creative, and plan read-only Meta Ads improvements. Includes 10 instruction-only skills.
+- [Facebook Messenger Customer Support by Chatway](facebook-messenger-customer-support.md): Manage Facebook Messenger customer support for your business Pages with AI and a shared team inbox. Check each Page's connection, see who is waiting and whether you can still reply, find out why a…
 - [Facebook Posts Skills - Automations.app](facebook-posts-skills-automations-app.md): 12 organic Facebook Page post Agent Skills for editorial briefs, captions, calendars, link previews, accessible visuals, approval packets, post inventory, insights, format reviews, comment drafts…
 - [FactSet AI-Ready Data](factset.md): Access institutional-quality financial data and analytics
 - [Fakechat](fakechat.md): Localhost iMessage-style web chat for Claude Code — test surface with file upload and edits. No tokens, no access control.
@@ -23,6 +24,7 @@
 - [FiftyOne](fiftyone.md): Build high-quality datasets and computer vision models. Visualize datasets, analyze models, find duplicates, run infe...
 - [Figma](figma-connector.md): Generate diagrams and better code from Figma context
 - [Figma](figma.md): Figma integration: access design files, extract components, read tokens, translate to code. Bridge design-development gap.
+- [File Your Taxes](file-your-taxes.md): E-file your tax return from your AI assistant; you review and sign on one hosted page.
 - [Files.com](files-com.md): The Secure File Orchestration Platform
 - [Filesystem](filesystem.md): Let Claude access your filesystem to read and write files.
 - [Filevine](filevine-api.md): Connect Claude to Filevine through the Filevine API to securely access and work with Filevine data and functionality.
@@ -43,17 +45,20 @@
 - [Firefox Control](firefox-control.md): Control Mozilla Firefox: tabs, history and web content (privacy aware)
 - [Firestore Native](firestore-native.md): Connect and interact with Firestore databases, collections, and documents.
 - [Firetiger](firetiger.md): Claude Code plugin for Firetiger observability workflows and MCP-powered investigations.
+- [First Leads by Zarmumia](first-leads-by-zarmumia.md): A step-by-step coach that helps freelancers, young businesses and founders get their first leads, pilot partners and collaborations without paying for ads: it finds the right conversations in…
 - [Fiscal.ai](fiscal-ai-connector.md): Clean Public Equity Fundamental Data
 - [Fiscal.ai](fiscal-ai.md): Source-linked public-company financial data and research through the production Fiscal.ai MCP.
 - [Fitch Solutions](fitch-solutions.md): Fitch credit intelligence, inside your AI workflow
 - [Fiverr](fiverr-mcp.md): Find and hire freelancers
 - [Flai Google](flai-google.md): Read-only Google Ads and Google Analytics 4 (GA4) analysis with skills for wasted spend, search terms, negative keywords, key event checks, landing pages and conversions.
+- [Flaim Fantasy](flaim-fantasy.md): Fantasy sports analysis across ESPN, Yahoo, and Sleeper. Get roster advice, standings, matchups, waiver wire picks, and start/sit decisions for football, baseball, basketball, and hockey. Flaim only…
 - [Flask](flask.md): Make better videos by giving better feedback. Talk and draw over the video to share what you really mean, and your agent makes the next version from it. For Flask (flask.do), the video review app…
 - [Flexpa](flexpa.md): All your health records, from your doctor's office to your health insurance, in one place
 - [Flexport](flexport.md): Make global trade so easy that there will be more of it.
 - [Flint](flint.md): Build and manage websites with Flint's AI website builder through natural conversation.
 - [Flipsnack](flipsnack.md): Find, create, update, share, embed, and get analytics for the flipbooks in your Flipsnack account.
 - [FlitIQ — FMCSA Carrier Intelligence](flitiq-fmcsa-carrier-intelligence.md): Look up U.S. motor carriers, check CSA safety scores, verify insurance, and save carriers to your FlitIQ pipeline — all inside Claude. Requires a FlitIQ Pro or…
+- [Floor Plan Design](floor-plan-design.md): Describe the rooms and get a floor plan to scale, with doors, windows and dimensions, as DWG, DXF and PDF.
 - [Floot](floot-mcp-updated.md): Build and host websites and mobile apps using your own Claude subscription.
 - [Flourish Financial](flourish-financial.md): Securely access and analyze Flourish client data from Claude
 - [Flourish](flourish-studio.md): Turn data into interactive charts you can edit

@@ -82,6 +82,8 @@
 - [Meridian Connector for QuickBooks](meridian-connector-for-quickbooks.md): Make changes to QuickBooks Online from within Claude.
 - [Meridian Connector for Xero](meridian-connector-for-xero.md): Delegate client accounting work to Meridian Starter from Claude or Cowork.
 - [Mermaid Chart](mermaid-chart.md): Validates Mermaid syntax, renders diagrams as high-quality SVG, and displays them instantly in an interactive UI where users can preview, zoom, and iterate in…
+- [Mesajecomenzi Whatsapp](mesajecomenzi-whatsapp.md): 15 WhatsApp Business MCP tools with OAuth 2.1 PKCE: free Meta UTILITY template audit, 1-tap COD & AWB alerts, 24h inbox, appointments, session packages, campaigns, product catalog, AI sales leads &…
+- [Meshive](meshive.md): Check GPU rental prices and manage Meshive pods, storage, model deployments, and tasks, with skills for deploying, fixing and migrating pods.
 - [Meshy](meshy.md): Generate 3D models, textures, and images, rig and animate characters, and prepare models for 3D printing with the Meshy AI API.
 - [Meta Ads Audit & Management by HYPD for Facebook & Instagram Ads](meta-ads-audit-management-hypd-facebook.md): Audit and manage your Meta ad accounts on Facebook and Instagram in plain language: Meta Ads audits, weekly and monthly performance reports, performance drops, creative analysis and creative fatigue…
 - [Meta Ads by Markifact](meta-ads-by-markifact.md): Create, manage and report on Meta Ads in Claude. Markifact's Meta Ads MCP builds Facebook and Instagram campaigns, ad sets and ads, manages budgets, bids, audiences and creatives, and pulls reports…
@@ -108,6 +110,7 @@
 - [Microsoft Docs](microsoft-docs.md): Access official Microsoft documentation, API references, and code samples for Azure, .NET, Windows, and more.
 - [Microsoft Learn](microsoft-learn.md): Search trusted Microsoft docs to power your development
 - [Middesk](middesk.md): Business verification, orders, and instant risk signals from Middesk, via Middesk's hosted MCP server.
+- [Midify](midify.md): Compose and play MIDI music, edit arrangements, and reopen saved songs from your Midify library.
 - [Midpage Legal Research](midpage.md): Research US case law, statutes, and regulations, plus live dockets from federal and state courts.
 - [Miggo](miggo.md): MCP server for Miggo's public API - query services, endpoints, vulnerabilities, findings, dependencies, and third-party integrations
 - [Migma](migma.md): Run your entire email marketing from Claude. Migma designs on-brand campaigns, sends when you approve, and gets better with every send.

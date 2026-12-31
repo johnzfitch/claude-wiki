@@ -16,10 +16,12 @@
 - [Taskaid](taskaid-connector.md): Personal workspace for task management and day-planning between you and your agents, so work continues across conversations and assistants
 - [Taskaid](taskaid.md): Task management between you and your agents. Keep work, context and next steps connected across conversations and assistants.
 - [Taskrabbit Booking Assistance](taskrabbit.md): Find & book local Taskrabbit services near you
+- [Tattoo Studio CRM by MakeBox](tattoo-studio-crm-by-makebox.md): For tattoo studios and artists: a tattoo studio CRM in the chat for requests, consultations, deposits, sessions, aftercare in your own words and touch-ups. It works with a CRM connected through…
 - [Tavily](tavily-connector.md): Connect your AI agents to the web
 - [Tavily](tavily.md): Build AI applications with real-time web data using Tavily's search, extract, crawl, and research APIs.
 - [TaxAct](taxact.md): Estimate your refund, and check what documents you need
 - [Teable](teable.md): Work with your Teable projects from Claude: browse tables and fields, query, create, update and delete records, run read-only SQL, reach the rest of the Teable API, and build Teable apps locally with…
+- [Team Playbook by Zarmumia](team-playbook-by-zarmumia.md): For small business owners with a team: turn how your business really works into a written playbook. Claude interviews you, your team answers a short form each, and you get who owns what, step-by-step…
 - [TeamCity CLI](teamcity-cli.md): Agent skill for interacting with TeamCity CI/CD using the teamcity CLI. Enables Claude to explore builds, view logs, start jobs, manage queues, agents, and more.
 - [Teamtailor](teamtailor.md): Chat with your recruitment data: jobs, candidates, pipelines, and todos from Teamtailor.
 - [Techpool](techpool.md): Techpool field service operations in Claude: missions, schedules, field work reports, timesheets, expenses, invoices and clients, through the Techpool MCP connector. Your admin installs it once…
@@ -99,6 +101,7 @@
 - [Trello](trello.md): Get things done in Trello
 - [TreppMCP](treppmcp.md): Bring Trepp's trusted CRE, CMBS, CRE CLO, and Lending data, analytics, and market intelligence directly into your AI workflows.
 - [TRES Finance Plugin](tres-finance-plugin.md): The first official TRES Finance plugin for Claude Code — blockchain accounting workflows, ledger management, and transaction analysis. Connects to the hosted TRES Finance MCP server; collects no…
+- [TribuJus](tribujus.md): Fundamentação da peça com o voto vencedor, pesquisa de jurisprudência brasileira com inteiro teor, jurimetria do acervo, súmulas e temas com a situação da fonte e conferência das citações de uma…
 - [Tripadvisor](tripadvisor.md): Find your perfect hotel based on Tripadvisor reviews
 - [Triple Whale](triple-whale.md): Analyze your real-time data across every channel
 - [Trivago](trivago.md): Use trivago's powerful metasearch to find your ideal hotel and compare prices from multiple providers.
@@ -123,3 +126,4 @@
 - [Type](type.md): Bring your team's context, tools, and work to Claude
 - [Typefully - Social Media Scheduler](typefully.md): Social media scheduler for great writing on X (Twitter), LinkedIn, Substack, Threads, Bluesky, and Mastodon.
 - [TypeScript LSP](typescript-lsp.md): TypeScript/JavaScript language server for enhanced code intelligence
+- [Tziroi.gr](tziroi-gr.md): Check Greek company identities, reviewed annual turnover and net profit against public GEMI filings. Includes a 2025 ranking of reviewed accounts above €10 million.

@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop on 3P with Claude Models on Google Cloud (Anthropic managed)"
 source_url: https://claude.com/docs/third-party/claude-desktop/google-cloud-anthropic-managed
 description: "Connect Claude Desktop on 3P to Claude Models on Google Cloud (Anthropic managed) with in-app Google sign-in, gcloud, a credentials file, or a helper script"
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Deploy Claude Desktop on 3P with Claude Models on Google Cloud (Anthropic managed)
@@ -170,6 +170,10 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
 
 Your inference provider is Claude Models on Google Cloud (Anthropic managed), which Anthropic operates. Your users' conversations are [sent to Anthropic](#conversation-data-handling).
+
+## Code sessions in WSL
+
+In Claude Desktop 20.10192.0 or later, Code sessions in Windows Subsystem for Linux (WSL) work with in-app Google sign-in, if you leave **Google OAuth scopes** empty. Claude Code in the WSL distribution then gets the user's short-lived access token. An earlier version can refuse to start these sessions. With gcloud sign-in or a credentials file, Claude Desktop refuses them, so use a helper script instead.
 
 ## Code sessions over SSH
 

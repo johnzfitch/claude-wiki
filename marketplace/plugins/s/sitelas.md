@@ -1,13 +1,13 @@
 ---
-title: "Sitelas"
+title: "Website Builder by Sitelas"
 source_url: https://claude.com/marketplace/plugins/sitelas
-description: "Build, edit and publish real websites from the conversation. Describe a site and Sitelas designs, writes, hosts and publishes it on your approval, then helps you edit it, answer its contact-form messages and connect your own domain."
-updated: 2026-12-28
+description: "The website builder for AI agents. Build, edit and publish a real website or landing page from the conversation: describe a small business site, portfolio, event or waitlist, and Sitelas designs, writes and hosts it, and publishes on your approval. Then edit it by chat, answer its contact-form messages and connect your own domain."
+updated: 2026-12-31
 ---
 
-# Sitelas
+# Website Builder by Sitelas
 
-Build, edit and publish real websites from the conversation. Describe a site and Sitelas designs, writes, hosts and publishes it on your approval, then helps you edit it, answer its contact-form messages and connect your own domain.
+The website builder for AI agents. Build, edit and publish a real website or landing page from the conversation: describe a small business site, portfolio, event or waitlist, and Sitelas designs, writes and hosts it, and publishes on your approval. Then edit it by chat, answer its contact-form messages and connect your own domain.
 
 [Add to Claude](https://claude.ai/plugins/id/2e6b3a34-e7bf-45ab-a990-035ac9b8948c%40anthropic-plugin-directory)
 

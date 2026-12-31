@@ -2,7 +2,7 @@
 title: "Connect a gateway"
 source_url: https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway
 description: "Connect a gateway you run so Claude Tag can call your internal services with a short-lived identity token instead of a stored credential. Covers what the gateway must check, how to register it in the console, and how to verify the connection."
-updated: 2026-12-21
+updated: 2026-12-31
 ---
 
 # Connect a gateway
@@ -80,7 +80,7 @@ The **Gateways** table lists each gateway with its **Access bundles**, its **Con
 
 ## Let agents reach the gateway
 
-Claude uses the gateway in the channels where its bundle applies. A bundle you created in the connect dialog applies nowhere until you choose places; see [Manage federated connections on the Connectors tab](overview.md#manage-federated-connections-on-the-connectors-tab).
+Claude uses the gateway in the channels where its bundle applies, within the [limits for channels with guests and Slack Connect channels](limits.md#channels-with-guests-and-slack-connect-channels). A bundle you created in the connect dialog applies nowhere until you choose places; see [Manage federated connections on the Connectors tab](overview.md#manage-federated-connections-on-the-connectors-tab).
 
 Claude also needs to know the gateway exists. Add a line like this to the scope's [custom instructions](../attach-to-scope.md#add-custom-instructions):
 

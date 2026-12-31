@@ -2,7 +2,7 @@
 title: "Connect an authorization server"
 source_url: https://claude.com/docs/claude-tag/admins/federated-access/authorization-server
 description: "Let Claude exchange a short-lived identity token for an access token from an OAuth 2.0 authorization server you run, then call your APIs with it. Covers what your token endpoint receives and must check, what it returns, and how to register it in the console."
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Connect an authorization server
@@ -93,7 +93,7 @@ The **Authorization servers** table lists each server by its **Token endpoint**,
 
 ## Let agents use the APIs
 
-Claude uses the connection in the channels where its bundle applies. A bundle you created in the connect dialog applies nowhere until you choose places; see [Manage federated connections on the Connectors tab](overview.md#manage-federated-connections-on-the-connectors-tab).
+Claude uses the connection in the channels where its bundle applies, within the [limits for channels with guests and Slack Connect channels](limits.md#channels-with-guests-and-slack-connect-channels). A bundle you created in the connect dialog applies nowhere until you choose places; see [Manage federated connections on the Connectors tab](overview.md#manage-federated-connections-on-the-connectors-tab).
 
 Claude also needs to know what the APIs are for. Add a line like this to the scope's [custom instructions](../attach-to-scope.md#add-custom-instructions):
 

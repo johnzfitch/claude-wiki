@@ -78,12 +78,14 @@
 - [Sequenzy](sequenzy.md): Run Sequenzy email marketing from Claude: subscribers, segments, campaigns, sequences, templates, transactional email and delivery stats.
 - [Serena](serena.md): Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.
 - [Server4Agent](server4agent.md): Publish the apps your AI builds. Web pages, sites, APIs, bots and scheduled jobs go live at their own URL on a server that keeps them running.
+- [Serversmtp Deliverability](serversmtp-deliverability.md): Audit SPF, DKIM, DMARC, MX, and BIMI DNS records and send idempotent transactional emails & SMS via ServerSMTP.ro / SMTPWarden.com MCP.
 - [ServiceNow SDK](servicenow-sdk.md): Create, edit, and deploy ServiceNow applications with the Fluent SDK effortlessly through Claude. Helps developers build, extend, and manage ServiceNow applications, workflows, and agents using the…
 - [ServiceNow](servicenow.md): Trigger, automate, and orchestrate enterprise workflows
 - [Session Notes](session-notes.md): A private notepad for each Claude Code session (/notes), saved as a plain file on your computer and never sent to Claude
 - [Session Report](session-report.md): Generate an explorable HTML report of Claude Code session usage — tokens, cache efficiency, subagents, skills, and the most expensive prompts — from local ~/.claude/projects transcripts.
 - [Shadcn UI](shadcn-ui.md): A Model Context Protocol (MCP) server for shadcn/ui components, providing AI assistants with access to component source code, demos, blocks, and metadata.
 - [Shapes](shapes.md): Analyse your live people data, right in Claude
+- [Shared Email Inbox & Team Email Management by Chatway](shared-email-inbox-team-email-management.md): Manage shared email inboxes such as support@ and billing@ with your team and AI. See which emails wait for a reply, find open questions and promises in long threads, avoid double replies and wrong…
 - [ShipBob](shipbob.md): Your orders, inventory, and shipments from any prompt
 - [ShipHero MCP](shiphero-mcp.md): Manage your ShipHero operations from Claude.
 - [Shippo](shippo-connector.md): Multi-carrier shipping, from a single package to high volume: compare live rates across USPS, UPS, FedEx, DHL, and 40+ carriers, then buy labels, validate addr…
@@ -107,12 +109,13 @@
 - [Signeasy](signeasy.md): Track contract status, activity, and signers
 - [SignNow](signnow.md): Automate eSignature workflows directly from Claude
 - [SignWell](signwell.md): Model Context Protocol server that orchestrates SignWell's e-signature workflows — create, send, track, and manage documents and templates.
+- [SigRank | SignalAF Analyst](sigrank-signalaf-analyst.md): Performative stats and benchmarks for AI users, not models. Explore SignalAF’s AI Operator Leaderboard, understand token-flow metrics and archetypes, and compare public operators in Claude.
 - [Similarweb](similarweb.md): Real time web, mobile app, and market data.
 - [Simple Time Tracker](simple-time-tracker.md): Track your own time in plain local files: start and stop a timer, log time entries, keep a task tree in tasks.json, and get reports by task, day, week or month as a table, CSV or JSON. No account and…
 - [Simulation Game Design](simulation-game-design.md): Describe a tycoon, farm, shop or factory game and play it, with money, upgrades and saved progress.
 - [Singlestore](singlestore.md): Official SingleStore plugin for Claude Code: hosted MCP, schema exploration, read-only Starter queries, and local Docker helpers.
 - [Sisense MCP](sisense-mcp.md): Ask your Sisense natural language questions, get visuals and insights
-- [Sitelas](sitelas.md): Build, edit and publish real websites from the conversation. Describe a site and Sitelas designs, writes, hosts and publishes it on your approval, then helps you edit it, answer its contact-form…
+- [Website Builder by Sitelas](sitelas.md): The website builder for AI agents. Build, edit and publish a real website or landing page from the conversation: describe a small business site, portfolio, event or waitlist, and Sitelas designs…
 - [Sketch](sketch.md): Connect to Sketch's local MCP server to explore your designs, organize your documents, generate code, export assets, and more.
 - [Trimble SketchUp](sketchup.md): Create and iterate 3D models for use in SketchUp
 - [Skill Campfire](skill-campfire.md): Turn your installed Cowork skills into living characters who hang out, joke, argue, and bond around a virtual campfire. Zero config — works with any skill set.
@@ -184,12 +187,14 @@
 - [Stackin](stackin.md): Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.
 - [StackQL MCP Server](stackql-mcp-server.md): SQL-native query and provisioning engine for cloud infrastructure, served over MCP via 'stackql mcp'. Multiplatform bundle: contains the darwin, linux and wind…
 - [Stagehand](stagehand.md): Stagehand automation for Claude Code. Automate web tasks, extract data, navigate websites using natural language.
+- [Standardpin Pin AI](standardpin-pin-ai.md): Standardpin이 만들고 운영하는 병원 홈페이지를 ChatGPT·Claude에서 말로 관리합니다: 공지·안내 글 게시, 진료시간, 수정 요청, 방문 반응.
 - [Starburst](starburst.md): Securely retrieve data from your federated data sources
 - [Statement Auditor](statement-auditor.md): Audits pre-generated LP statements before distribution
 - [Stats Compass](stats-compass.md): Multiple data science tools for data loading, cleaning, visualization, and ML workflows
 - [Statsig](statsig.md): Explore experiments, inspect feature flags, and manage Statsig project configuration from Claude.
 - [Steadybit](steadybit-connector.md): Find reliability risks in your systems: design, run, and analyze chaos experiments.
 - [Steadybit](steadybit.md): Explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit.
+- [Stelllink](stelllink.md): Cloud file storage for your Claude conversations. Save files and documents to Stelllink Drive, organize files in folders, reopen them in another chat from one link, and restore earlier versions.
 - [STEP File & CNC Part Design](step-file-cnc-part-design.md): Describe a milled or turned part and get the STEP file and the drawing a machine shop needs.
 - [Stewdio](stewdio.md): Create motion graphics, brand assets, and animations by describing them to Claude, then refine them in Stewdio's visual editor.
 - [Store Manager for Horoshop by MakeBox](store-manager-for-horoshop-by-makebox.md): Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog…
@@ -249,6 +254,7 @@
 - [Sybill](sybill.md): Ask AI about your sales calls, deals & pipeline
 - [Synapse.org](synapse-org.md): Search and metadata tools for Synapse scientific data
 - [Synapse](synapse.md): Synapse.org MCP server by Sage Bionetworks for collaborative research data management
+- [Synoptic](synoptic.md): Read news, SEC filings and economic releases alongside updates from X, Telegram and GitHub. Build a dashboard or publish your own feed.
 - [Synthesize Bio](synthesize-bio.md): Generate gene expression from a virtual human
 - [Synthflow](synthflow-connector.md): Build and manage AI voice agents from chat
 - [Synthflow](synthflow.md): Connects Claude Code to the Synthflow AI voice-agent platform through its hosted MCP server, with skills for reviewing calls and auditing agent prompts, plus a docs-search connector.

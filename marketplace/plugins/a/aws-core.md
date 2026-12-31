@@ -2,7 +2,7 @@
 title: "AWS Core"
 source_url: https://claude.com/marketplace/plugins/aws-core
 description: "Build, deploy, and operate applications on AWS. Skills to author infrastructure-as-code (CDK, CloudFormation), use core services (Lambda, API Gateway, Step Functions, ECS/Fargate, ECR, IAM, Amazon Bedrock with Knowledge Bases and Guardrails, AWS Blocks, AWS Amplify), select and operate databases across relational, key-value, document, wide-column, graph, time-series, and in-memory engines (Aurora…"
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # AWS Core
@@ -19,7 +19,7 @@ claude plugin install aws-core@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Engineering, AI models and agents, Code, Databases, Logs and errors, Automation and workflows, Servers and cloud
+- **Categories:** Engineering, AI models and agents, APIs, Code, Databases, Logs and errors, Automation and workflows, Servers and cloud
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/aws/agent-toolkit-for-aws/tree/HEAD/plugins/aws-core)
 - **Listed:** May 2026

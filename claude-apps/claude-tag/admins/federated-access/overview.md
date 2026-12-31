@@ -2,7 +2,7 @@
 title: "Federated agent access"
 source_url: https://claude.com/docs/claude-tag/admins/federated-access/overview
 description: "Claude Tag proves its identity to your systems with a short-lived signed token instead of a credential stored in Claude. Learn how the token works and which of the four connection types to use."
-updated: 2026-12-21
+updated: 2026-12-31
 ---
 
 # Federated agent access
@@ -63,7 +63,7 @@ Anthropic doesn't review your gateway, trust policy, or authorization server. Wh
 * **Federated agent access** appears under **Claude Tag** in the console's left navigation. It's missing for organizations whose compliance configuration excludes federated agent access.
 * An organization Owner, or an admin with full Claude Tag management permission, makes the connection in the console.
 * Your cloud or gateway administrator configures the system on your side: the gateway operator, your AWS or Google Cloud IAM administrator, or your authorization server's operator. Each setup page lists the values they configure.
-* You know which channels, workspaces, or all of Slack Claude should use the connection in. A connection applies wherever its [bundle](../../concepts/glossary.md#bundle) applies. A gateway can also be added to more than one bundle; an AWS role or authorization server is connected in one bundle only.
+* You know which channels, workspaces, or all of Slack Claude should use the connection in. A connection applies wherever its [bundle](../../concepts/glossary.md#bundle) applies, within the [limits for channels with guests and Slack Connect channels](limits.md#channels-with-guests-and-slack-connect-channels). A gateway can also be added to more than one bundle; an AWS role or authorization server is connected in one bundle only.
 
 Federated connections work in Slack channels, where Claude acts under your organization's agent identity. They don't work in one-to-one direct messages from members who have connected a Claude account, which run under [the individual's own account](../../concepts/agent-identity.md#direct-message-channels).
 

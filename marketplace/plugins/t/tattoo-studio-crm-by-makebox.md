@@ -1,0 +1,46 @@
+---
+title: "Tattoo Studio CRM by MakeBox"
+source_url: https://claude.com/marketplace/plugins/tattoo-studio-crm-by-makebox
+description: "For tattoo studios and artists: a tattoo studio CRM in the chat for requests, consultations, deposits, sessions, aftercare in your own words and touch-ups. It works with a CRM connected through MakeBox: the MakeBox CRM or your GoHighLevel. You get all MakeBox tools for GoHighLevel, not only the tattoo studio: more than 700 actions for contacts, conversations, calendars, deals, workflows…"
+updated: 2026-12-31
+---
+
+# Tattoo Studio CRM by MakeBox
+
+For tattoo studios and artists: a tattoo studio CRM in the chat for requests, consultations, deposits, sessions, aftercare in your own words and touch-ups. It works with a CRM connected through MakeBox: the MakeBox CRM or your GoHighLevel. You get all MakeBox tools for GoHighLevel, not only the tattoo studio: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for
+
+[Add to Claude](https://claude.ai/plugins/id/beeabc8e-3a29-44d1-907e-dadcc08ac2b0%40anthropic-plugin-directory)
+
+- **Developer tier:** Verified
+- **Made by:** MakeBox AI
+- **Categories:** Operations, Media and entertainment, Contacts and leads, Designs and media, Email and messages, Finances, Tickets and tasks
+- **Source:** [GitHub](https://github.com/russol07/makebox-tattoo-studio-crm-plugin)
+- **Listed:** December 2026
+- **More info:** [Developer website](https://makebox.ai/gohighlevel-plugins), [Documentation](https://makebox.ai/gohighlevel-plugins), [Support](https://mcp.makebox.ai/account/support-ghl.html), [Privacy policy](https://mcp.makebox.ai/account/privacy-ghl.html), [Terms of service](https://mcp.makebox.ai/account/terms-ghl.html)
+
+## What’s included
+
+### Connectors
+
+- **Makebox Ghl**: Connects to mcp.makebox.ai
+
+### Skills
+
+- **account-and-setup**: Answer questions about what this plugin needs to work, namely the MakeBox account, its plan and a CRM. Use when someone has no GoHighLevel or no CRM yet, asks how to start or connect a location, sends…
+- **answer-tattoo-request**: Turn a client's tattoo request into a clear design brief with idea, placement, size, style, color, references and budget, and write one reply that asks only for what is missing. Use when someone gets…
+- **ask-for-reviews**: Ask tattoo clients for an honest review after a finished piece and write answers to reviews. Use when someone says ask for reviews, get more Google reviews, who has not been asked for a review, reply…
+- **book-consultation**: Offer a tattoo client real free times for a consultation and book, move or cancel it after approval. Use when someone says book a consultation or consult, when can she come in to talk about her tattoo…
+- **confirm-and-prepare**: Check who confirmed coming tattoo sessions and consultations, send the rest a short confirmation with the studio's own preparation notes and the photo ID reminder, and follow up on a missed session. U…
+- **more-gohighlevel-tools**: Read or change any other part of GoHighLevel than the tattoo studio, and show everything MakeBox can do there. Use when no other installed skill fits, always before the first tool call, also for a sho…
+- **plan-sessions**: Plan and book tattoo sessions, also several sessions for one large piece, find openings in an artist's calendar, move or cancel a session, and offer a freed slot. Use when someone says book a session,…
+- **plan-touch-ups**: Find clients whose finished tattoo is due for a touch-up look or who have not been back for a long time, write to them after approval, and book the touch-up. Use when someone asks who needs a touch-up…
+- **post-finished-work**: Write portfolio posts about finished tattoos, flash days and free slots for Instagram, Facebook, TikTok or Google, check the client's photo permission first, and save the post as a draft or schedule i…
+- **request-deposit**: Prepare a deposit invoice for a tattoo, send it after approval, see who has paid a deposit and who has not, and write one friendly reminder. Use when someone says ask for a deposit, send the deposit,…
+- **send-aftercare**: Send tattoo clients the artist's own aftercare text after a session, word for word, see who has not got it yet, and pass questions about healing to the artist. Use when someone says send aftercare, sh…
+- **set-up-studio**: Guide a tattoo studio owner through the first days, check what is ready in the CRM and fill in what is missing, such as studio name, booking and review links, deposit note, prep and aftercare texts, a…
+- **show-studio-board**: Show the tattoo studio's day and every open tattoo by stage, such as new requests, waiting for details, consultations, deposits still open, sessions booked and touch-ups, with the next step for each.
+- **studio-report**: Sum up a week or month of the tattoo studio, with new requests, consultations, deposits, sessions held, no-shows and finished pieces, compared with the period before. Use when someone asks how was my…
+
+### Agents
+
+- **studio-manager**: Studio manager for a tattoo studio or artist. Handles tattoo requests, consultations, deposits, sessions, aftercare in the artist's own words, touch-ups, reviews and portfolio posts in a MakeBox CRM o…

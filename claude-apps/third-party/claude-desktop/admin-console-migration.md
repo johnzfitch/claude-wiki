@@ -2,7 +2,7 @@
 title: "Migrate to the admin console or use it with MDM"
 source_url: https://claude.com/docs/third-party/claude-desktop/admin-console-migration
 description: "Move a Claude Desktop fleet and its users' work to the Enterprise Admin Console, see which settings a managed profile still controls, or return to MDM."
-updated: 2026-12-15
+updated: 2026-12-31
 ---
 
 # Migrate to the admin console or use it with MDM
@@ -110,6 +110,7 @@ Claude Desktop 5.11492.0 or later migrates these items in the background. The or
 * Plugins that users uploaded, unless [`userPluginUploadsEnabled`](configuration.md#userpluginuploadsenabled) is `false`
 * Skills that users saved, unless [`skillCreationEnabled`](configuration.md#skillcreationenabled) is `false`
 * Optional organization plugins that users turned on, if you offer them from your plugins directory, from a marketplace that your inference gateway serves, or from a marketplace at the same repository or URL as before
+* Users' choices to turn off or remove plugins that your organization installs automatically, with Claude Desktop 20.10192.0 or later. On earlier versions, these plugins are installed and turned on again.
 * Sessions that users imported from a [Claude Desktop export](move-to-new-device.md#move-data-with-an-export) or a folder, and the projects and scheduled tasks of an export that they imported with **Import as my own**
 
 ### What is not migrated

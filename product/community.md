@@ -2,7 +2,7 @@
 title: "Community"
 source_url: https://claude.com/community
 description: "Get involved in the Claude Community to share solutions, help each other, and push the boundaries of what's possible with AI."
-updated: 2026-12-29
+updated: 2026-12-31
 ---
 
 # Community
@@ -22,11 +22,11 @@ Claude Community Events are hosted globally by Claude Community Ambassadors. Mee
 - [Taipei | Claude Meetup Year End Party, Xicun Village, TW, December 30, 2026](https://luma.com/claude-u287)
 - [Claude Community Bhopal - Year End Meetup, Bhopal, IN, December 30, 2026](https://luma.com/claude-y475)
 - [Claude Community Bhopal: New Year Meetup 2027 🎉, Bhopal, IN, January 1, 2027](https://luma.com/claude-7zj4)
+- [Istanbul | Claude Show Your Project Night, Şişli, TR, January 5, 2027](https://luma.com/claude-4wno)
 - [Revenue Build Night | Claude Community x Big Sister | Jan 5, Austin, US, January 5, 2027](https://luma.com/claude-o2ga)
 - [Boston | Claude Gov AI Impact Lab, Cambridge, US, January 9, 2027](https://luma.com/claude-njf8)
 - [Sacramento | Claude Conversation, Sacramento, US, January 9, 2027](https://luma.com/claude-k2kz)
 - [Mumbai | Claude & Coffee Part 2: The Refill, Mumbai, IN, January 9, 2027](https://luma.com/claude-coffee-mumbai)
-- [Las Vegas | Beginner Claude Workshop for Small Business, Las Vegas, US, January 12, 2027](https://luma.com/claude-qm28)
 
 ## Bring your big ideas in to the world
 

@@ -2,7 +2,7 @@
 title: "SSH remote sessions in Claude Desktop on 3P"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions
 description: "Turn on SSH remote sessions, choose the hosts that users can reach, and check that your credential works there"
-updated: 2026-12-17
+updated: 2026-12-31
 ---
 
 # SSH remote sessions in Claude Desktop on 3P
@@ -95,6 +95,11 @@ Which credential kinds work on a remote host depends on the provider:
 When the configured credential is a refused kind, the session fails at session start unless a [launcher](code-launcher.md) starts Claude Code. See [SSH sessions can't use your model provider settings](ssh-troubleshooting.md#ssh-sessions-cant-use-your-model-provider-settings).
 
 The host needs its own network route to the inference endpoint and must trust the endpoint's certificate. Claude Desktop passes the endpoint address to the remote engine but not the device's proxy settings, CA certificates, or the `AWS_*` and `GOOGLE_*` variables in the user's shell. A gateway at `localhost` on the device is refused for remote sessions.
+
+If a Linux host reaches the endpoint only through a proxy, name the proxy in one of these places:
+
+* **Claude Code's settings on the host**: set `HTTPS_PROXY` under `env` in the SSH user's `~/.claude/settings.json` or in the host's managed settings, not in a project's settings, as described under [Network configuration](../../../claude-code/network-config.md). If you create the host's first managed settings for this, also set `parentSettingsBehavior` to `"merge"` in them. Otherwise, they [replace the policy that Claude Desktop supplies](ssh-policy.md#managed-configuration-on-the-remote-host) for sessions on the host
+* **The SSH user's login shell**, for example in `/etc/profile.d`: in Claude Desktop 20.3155.0 or later, Claude Desktop uses the login shell's proxy and certificate variables, but only after a first failure. When a message fails because Claude Code on the host can't connect, the user sends another message, and Claude Code then starts with these variables. To avoid the failed message, use Claude Code's settings instead. Claude Desktop doesn't use these variables if Claude Code managed settings, on the device or on the host, set a proxy or certificate variable.
 
 ### Credentials that are already on the host
 

@@ -2,7 +2,7 @@
 title: "Built-in connectors"
 source_url: https://claude.com/docs/third-party/claude-desktop/built-in-connectors
 description: "MCP servers bundled inside Claude Desktop on 3P: which servers ship in the app, how built-in entries work, and where each one is documented"
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Built-in connectors
@@ -29,14 +29,14 @@ A built-in entry names the bundled server in a `server` field, in place of the `
 All built-in servers work the same way:
 
 * **Managed configuration only.** A built-in server activates only from a `managedMcpServers` entry. Users cannot add one themselves and cannot remove one you deploy.
-* **Sign-in on the device.** Where the server needs user credentials (Microsoft 365 and GitHub), the user signs in from the app, and tokens are stored encrypted on the device. **Disconnect** in connector settings signs the user out. The web search server has no user sign-in, so you [supply the search key with a helper script](web-tools.md#built-in-web-search).
+* **Sign-in on the device.** Where the server needs user credentials (Microsoft 365 and GitHub), the user signs in from the app, and tokens are stored encrypted on the device. If users sign in to GitHub with [GitHub CLI](connectors-github.md#sign-in-with-github-cli), GitHub CLI keeps the token instead. **Disconnect** in connector settings signs the user out of the connector, but not out of GitHub CLI. The web search server has no user sign-in, so you [supply the search key with a helper script](web-tools.md#built-in-web-search).
 * **Versioned with the app.** Each built-in server requires a Claude Desktop version that includes it. On older versions, the server is missing from the **Add server** menu, **Test this connection** reports that it is not included, and a deployed entry is dropped. The fix is to upgrade Claude Desktop.
 
 ### Approvals for built-in tools
 
 Each entry accepts the same per-tool [`toolPolicy`](configuration.md#managedmcpservers) as any managed server:
 
-* **No policy**: Claude asks the user before each call to a built-in write tool, except [in a task in Auto mode](#write-tools-in-auto-mode). In Claude Desktop 19.28495.1 or later, the prompt in a task or a chat can also offer **Allow for this task**, which covers that tool until the user archives or deletes the task or quits Claude Desktop.
+* **No policy**: Claude asks the user before each call to a built-in write tool, except [in a task in Auto mode](#write-tools-in-auto-mode). In Claude Desktop 19.28495.1 or later, the prompt in a task or a chat can also offer **Allow for this task**, which covers that tool until the user archives or deletes the task or quits Claude Desktop. In Claude Desktop 20.3155.0 or later, Claude uses the Microsoft 365 connector's read-only tools [without asking the user](configuration.md#read-only-tools-that-run-without-a-prompt) in the Claude tab.
 * **`"ask"`**: Claude asks before every call to the tool.
 * **`"allow"` for `"*"` or a wildcard**: the rule doesn't cover a small set of irreversible GitHub actions, such as merging a pull request, or the Microsoft 365 tools that send mail, post in Teams, or create or change an event. To have Claude use one of those without asking, set `"allow"` under the tool's exact name, as the [GitHub](connectors-github.md#approvals-for-github-write-tools) and [Microsoft 365](connectors-m365-local-permissions.md#approvals-for-send-tools) pages describe.
 

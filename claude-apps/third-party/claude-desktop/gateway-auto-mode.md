@@ -2,7 +2,7 @@
 title: "Auto mode checks on an LLM gateway"
 source_url: https://claude.com/docs/third-party/claude-desktop/gateway-auto-mode
 description: "Prepare and test your LLM gateway so that the model provider can review Claude's actions in Auto mode, and see what users get when no verdict arrives"
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Auto mode checks on an LLM gateway
@@ -57,7 +57,7 @@ For the provider's review, your gateway needs to pass these parts through unchan
 
 | What to pass through | Where it appears |
 | --- | --- |
-| The `dangerous-tool-use-2026-09-03` value | The `anthropic-beta` request header |
+| The `dangerous-tool-use-2026-09-03` value, or in newer versions of Claude Code the `dangerous-tool-use-2026-10-15` value. Accept both, because a request carries one or the other | The `anthropic-beta` request header |
 | The `safeguards` field | The top level of the request body |
 | The `safeguard_results` field | The `delta` object of the `message_delta` streaming event, or the top level of a non-streaming response |
 | The `id` of each `tool_use` content block | The `content_block_start` streaming events, or the `content` array of a non-streaming response |
@@ -76,7 +76,7 @@ Have your gateway accept unknown keys anywhere in the `safeguards` field and pas
 
 The Converse API doesn't pass the review through. Have your gateway send requests in one of these ways:
 
-* **In the [InvokeModel format](../../../claude-code/llm-gateway-protocol.md#api-formats)**: Amazon Bedrock reads beta values from the `anthropic_beta` body field, not from the `anthropic-beta` header. For each request whose `anthropic-beta` header carries the `dangerous-tool-use-2026-09-03` value, have your gateway put the value in the `anthropic_beta` field.
+* **In the [InvokeModel format](../../../claude-code/llm-gateway-protocol.md#api-formats)**: Amazon Bedrock reads beta values from the `anthropic_beta` body field, not from the `anthropic-beta` header. For each request whose `anthropic-beta` header carries the `dangerous-tool-use-2026-09-03` or the `dangerous-tool-use-2026-10-15` value, have your gateway put that value in the `anthropic_beta` field.
 * **To an endpoint that implements the Anthropic Messages API**, such as [Amazon Bedrock Mantle](mantle.md)
 
 ## Test Auto mode checks on one device
@@ -124,7 +124,7 @@ Each `cli_api_auto_mode_server_check` line's `data` holds a `state`, a `switch`,
 
 | Reason | What it means | What to do |
 | --- | --- | --- |
-| `beta_rejected` | Your gateway, or the provider behind it, returned a `400`, `403`, `422`, `500`, or `502` to an earlier request that asked for the review, so the session stopped asking. | Check your gateway's logs for which of the two refused the request. If your gateway did, have it accept [the `dangerous-tool-use-2026-09-03` value and the `safeguards` field](#gateway-requirements-for-auto-mode-checks). If the provider did, follow the [`server_unsupported` row](#lines-with-no_verdict). |
+| `beta_rejected` | Your gateway, or the provider behind it, returned a `400`, `403`, `422`, `500`, or `502` to an earlier request that asked for the review, so the session stopped asking. | Check your gateway's logs for which of the two refused the request. If your gateway did, have it accept [both `dangerous-tool-use` values and the `safeguards` field](#gateway-requirements-for-auto-mode-checks). If the provider did, follow the [`server_unsupported` row](#lines-with-no_verdict). |
 | `betas_disabled`, `switch` is `off` | **Server-side Auto mode checks** is off on this device. You turned it off, Claude Desktop can't read the key's value, or the key isn't set on an earlier version of Claude Desktop, where the setting is off by default. | [Turn the setting on for the device](#test-auto-mode-checks-on-one-device). On an earlier version, you can update Claude Desktop instead. |
 | `betas_disabled`, `switch` is `on` | The device's own Claude Code managed settings or a compliance policy turn experimental betas off, which takes priority. | If a `requested` line follows, ignore this line. If none follows, check whether the device's [Claude Code managed settings](../../../claude-code/managed-settings.md) set `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS`. |
 | `third_party_switch_off` or `user_switch_off` | The `CLAUDE_CODE_AUTO_MODE_SERVER` variable turns off the provider's review. | Remove the variable from the test device. |

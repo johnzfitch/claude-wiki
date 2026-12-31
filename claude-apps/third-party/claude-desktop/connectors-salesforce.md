@@ -2,7 +2,7 @@
 title: "Connect to Salesforce"
 source_url: https://claude.com/docs/third-party/claude-desktop/connectors-salesforce
 description: "Give Claude access to your Salesforce org through Salesforce's plugin and hosted MCP server, set up in the Enterprise Admin Console or managed configuration."
-updated: 2026-12-15
+updated: 2026-12-31
 ---
 
 # Connect to Salesforce
@@ -77,7 +77,7 @@ Devices need git installed to fetch the marketplace, and outbound HTTPS access t
 
 **4. Have users install the plugin and connect**
 
-Each user opens **Plugins** in Claude Desktop. In the section that has your marketplace's name, the user selects the Salesforce plugin and clicks **Add** to install it. The user then opens **Plugins > Your plugins > Show all**, clicks **Connect** next to **salesforce**, and signs in to Salesforce in the browser.
+Each user opens **Plugins** in Claude Desktop. In the section that has your marketplace's name, the user selects the Salesforce plugin and clicks **Add** to install it. The user then goes back to **Plugins**, clicks **Add** next to **salesforce** under **From your organization**, and signs in to Salesforce in the browser.
 
 ## Move from the Salesforce beta
 

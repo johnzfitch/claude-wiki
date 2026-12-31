@@ -2,7 +2,7 @@
 title: "LLM gateway requirements"
 source_url: https://claude.com/docs/third-party/claude-desktop/gateway-requirements
 description: "Check what an LLM gateway must forward for Claude Desktop on 3P: caching, streaming, usage, errors, preserved thinking, and MCP tool search"
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # LLM gateway requirements
@@ -87,10 +87,30 @@ Keep forwarding the rejection unchanged, because the session doesn't send the tw
 
 ### Repeated requests after your gateway refuses a request
 
-In Claude Desktop 18.19841.1 or later, on any model, a `400` or `422` with only your gateway's own text can lead to [two more requests](../../../claude-code/llm-gateway-protocol.md#retry-unchanged-then-without-earlier-thinking), first unchanged and then without the earlier thinking blocks. This can happen when the refused request carries thinking blocks, even when the response carries `x-should-retry: false`. Examples are a refusal by your gateway's content filter and another provider error that your gateway rewrote, such as the too-long error.
+In Claude Desktop 18.19841.1 or later, on any model, a `400` or `422` with only your gateway's own text can lead to [two more requests](../../../claude-code/llm-gateway-protocol.md#retry-unchanged-then-without-earlier-thinking), first unchanged and then without the earlier thinking blocks. This can happen when the refused request carries thinking blocks, even when the response carries `x-should-retry: false`. Examples are a refusal by your gateway's content filter without the [code for a content policy](#refuse-a-message-under-your-content-policy) and another provider error that your gateway rewrote, such as the too-long error.
 
 * **What your gateway receives**: both requests go through your gateway, and the second one has no `thinking` or `redacted_thinking` blocks in its `messages`. A refusal at a later message can lead to two more requests.
 * **What the user sees**: if your gateway refuses every request for one message this way, the user sees the error, which can end with `If other sessions work and this one keeps failing, start a new session.`
+
+### Refuse a message under your content policy
+
+To refuse a message for what it contains, for example under a data loss prevention rule, have your gateway answer `400` with `dlp_request_denied` in `error.details.error_code` and your own text in `error.message`:
+
+```json
+{
+  "type": "error",
+  "error": {
+    "type": "invalid_request_error",
+    "message": "Account numbers can't be sent to Claude. Questions? Write to data-protection@example.com.",
+    "details": { "error_code": "dlp_request_denied" }
+  }
+}
+```
+
+* **What the user sees**: the Claude and Code tabs show a **Blocked by your organization’s policy** card with your message as plain text. Keep the message under 1,000 characters, because the card cuts off a longer one.
+* **What your gateway receives**: with this code, the session doesn't send the refused request again. The refused message stays in the conversation, so each later request carries it too, until the user edits the message in the Claude tab, selects **Rewind** in Code, or starts a new task or session. Have your gateway check the whole conversation in each request, not only the newest message.
+
+When a user reaches a budget, use the [response for a spend limit](gateway-spend-limits.md#block-requests-at-a-spend-limit) instead.
 
 ## MCP tool search
 

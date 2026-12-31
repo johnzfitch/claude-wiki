@@ -2,7 +2,7 @@
 title: "How configuration keys apply in Code sessions"
 source_url: https://claude.com/docs/third-party/claude-desktop/code-keys
 description: "Look up what each Claude Desktop on 3P configuration key does in Code sessions, and whether Claude Code managed settings can replace it"
-updated: 2026-12-27
+updated: 2026-12-31
 ---
 
 # How configuration keys apply in Code sessions
@@ -36,7 +36,9 @@ These keys are passed directly to the Claude Code process as environment variabl
 
 [`mcpPersistentAlwaysAllowEnabled`](configuration.md#mcppersistentalwaysallowenabled) also applies to Code sessions. When it's `false`, the approval prompt for an MCP tool offers **Allow for this session** in place of **Always allow**, and the approval isn't saved to Claude Code's settings files. Allow rules already in those files, and hooks, keep allowing the tool until someone removes them.
 
-[`mcpWriteToolsAlwaysAllowEnabled`](configuration.md#mcpwritetoolsalwaysallowenabled) doesn't apply to Code sessions. For scheduled tasks, see [Tool approvals on scheduled tasks](configuration.md#tool-approvals-on-scheduled-tasks).
+[`mcpWriteToolsAlwaysAllowEnabled`](configuration.md#mcpwritetoolsalwaysallowenabled) doesn't apply to local Code sessions. For scheduled tasks, see [Tool approvals on scheduled tasks](configuration.md#tool-approvals-on-scheduled-tasks).
+
+In Claude Desktop 20.10192.0 or later, when a user chooses **Always allow** in a Code session on an SSH host for a tool of one of your `managedMcpServers`, Claude Desktop keeps the approval for later sessions on that host if the connection uses the device's OpenSSH client. Over the app's [built-in SSH client](ssh-clients.md#choose-the-ssh-client), the approval lasts only for the session. Claude asks again if you change how the server's entry connects, such as its address. Users can remove these approvals in **Settings > Code**, under **Allowed connector tools for SSH**. If you set `mcpPersistentAlwaysAllowEnabled` or `mcpWriteToolsAlwaysAllowEnabled` to `false`, Claude Desktop neither keeps nor uses these approvals.
 
 ### Token budget in Code sessions
 
@@ -45,13 +47,17 @@ These tokens also count toward the budget from [`inferenceMaxTokensPerWindow`](c
 * **Claude Desktop 5.1231.0 or later**: tokens from [subagents](../../../claude-code/sub-agents.md) and [conversation compaction](gateway-context-window.md)
 * **Claude Desktop 6.6395.0 or later**: tokens from Claude Code's [built-in safety check](auto-mode.md#choose-the-auto-mode-classifier-model) in **Auto mode**, and from responses that users stop partway
 
+In Claude Desktop 20.10192.0 or later, a local Code session, or one on an SSH host, that the budget stopped can continue by itself when the next window starts. Claude Desktop sends the session a message that asks Claude to continue, even while nobody is at the device, and the session keeps its permission mode. The new tokens count toward the new window. Claude Desktop doesn't continue the session if the next window starts more than 24 hours later.
+
+A user can prevent this by clearing **Auto-continue when limits reset** on the card that reports the limit. The choice applies to all of the user's Code sessions on the device, until the user selects the checkbox again. To have the checkbox start out cleared for everyone, set `autoContinueAtUsageLimit` to `false` in Claude Code managed settings on users' devices, as described in [Add a key to Claude Code managed settings](code-managed-settings.md).
+
 ## Applied as managed policy
 
 These keys are translated into Claude Code [managed settings](../../../claude-code/settings.md#settings-files-and-who-they-affect) and supplied to the session as policy. They take precedence over user and project settings, but a [separate Claude Code policy](code.md#interaction-with-claude-codes-own-managed-settings), if you have deployed one, can replace them. For the MCP keys, also see [MCP servers that load in Code sessions](#mcp-servers-that-load-in-code-sessions).
 
 | Claude Desktop on 3P key | Claude Code policy it produces |
 | --- | --- |
-| `allowedEgressHosts` | A network sandbox restricted to your hosts, `allowManagedDomainsOnly`, and `WebFetch` allow rules for the same hosts, which [don't block other hosts](web-tools.md#how-the-egress-allowlist-applies-in-code-sessions). See [Allowed network hosts](code-sandbox.md#allowed-network-hosts). |
+| `allowedEgressHosts` | A network sandbox restricted to your hosts, `allowManagedDomainsOnly`, and `WebFetch` allow rules for the same hosts, which [don't block other hosts](web-tools.md#how-the-egress-allowlist-applies-in-code-sessions). Entries that are [objects](web-tools.md#open-public-pages-or-package-sites) can apply differently. See [Allowed network hosts](code-sandbox.md#allowed-network-hosts). |
 | `allowedWorkspaceFolders` | A filesystem sandbox for shell commands. The roots are also passed as `additionalDirectories` at launch, which is always applied independent of managed-settings precedence. See [Allowed workspace folders](code-sandbox.md#allowed-workspace-folders). |
 | `blockReadsOutsideWorkingDirectories` | Claude Code's `permissions.blockReadsOutsideWorkingDirectories` for Code sessions. See [Reads outside the working directories](code-sandbox.md#reads-outside-the-working-directories). |
 | `managedMcpServers` | `strictPluginOnlyCustomization` set to `["mcp"]`. Per-tool [`toolPolicy`](configuration.md#tool-permissions-for-managed-mcp-servers) values on each server become `permissions.deny` (for `blocked`) or `permissions.ask` (for `ask`) rules against the corresponding `mcp__<server>__<tool>` names. In local Code sessions and Code sessions on an SSH host, `allow` doesn't pre-approve the tool. |
@@ -72,8 +78,9 @@ If you use the Enterprise Admin Console, also see [which of its Claude Code sett
 A user can define MCP servers on Claude Code's side, in `~/.claude.json`, in a project's `.mcp.json`, or with `claude mcp add`. The policy from each key decides which servers load:
 
 * **`managedMcpServers`**: the Code session doesn't load MCP servers that users define on Claude Code's side. Your managed servers, which the app connects and supplies to the session itself, and MCP servers bundled in plugins still load.
-* **`isLocalDevMcpEnabled` set to `false`, with `allowedPluginMcpServers` unset**: the Code session refuses local (stdio) servers bundled in plugins from marketplaces, or in plugins users install themselves, and local servers that users define on Claude Code's side. Those plugins' remote servers still connect. Your managed servers and the servers from the organization plugins directory aren't subject to this limit.
-* **`allowedPluginMcpServers`**: the Code session doesn't load MCP servers that users define on Claude Code's side. MCP servers bundled in plugins from marketplaces, or in plugins users install themselves, connect only when their URL matches an entry. No such plugin's local (stdio) server is admitted, and an empty list admits none. Your managed servers and the servers from the organization plugins directory still load.
+* **`isLocalDevMcpEnabled` set to `false`, with `allowedPluginMcpServers` unset**: the Code session refuses local (stdio) servers bundled in plugins from marketplaces, or in plugins users install themselves, and local servers that users define on Claude Code's side. Those plugins' remote servers still connect. Your managed servers and the servers from the organization plugins directory aren't subject to this limit, except that directory's `.mcpb` and `.dxt` files.
+* **`isDesktopExtensionEnabled` set to `false`, or `isDesktopExtensionSignatureRequired` set to `true`**: in Claude Desktop 20.10192.0 or later, the Code session doesn't start the servers that plugins bundle as `.mcpb` or `.dxt` files. See [Restrict MCP servers](extensions.md#restrict-mcp-servers).
+* **`allowedPluginMcpServers`**: the Code session doesn't load MCP servers that users define on Claude Code's side. MCP servers bundled in plugins from marketplaces, or in plugins users install themselves, connect only when their URL matches an entry. No such plugin's local (stdio) server is admitted, and an empty list admits none. Your managed servers and the servers from the organization plugins directory still load. If `isLocalDevMcpEnabled` is also `false`, that directory's `.mcpb` and `.dxt` files don't start.
 * **`deniedPluginMcpServers`**: when the key is unset or its list is empty, the app sets no `deniedMcpServers` list. When the value is not a list, or holds an entry that the app can't read, the app sets a list whose one entry is `*`, a pattern that matches every URL. See the [`deniedPluginMcpServers` reference](configuration.md#deniedpluginmcpservers) for what the setting does and what an entry matches.
 
 > [!NOTE]

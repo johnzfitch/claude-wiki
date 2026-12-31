@@ -11,6 +11,7 @@
 - [Jetpost](jetpost.md): Pass notes between your agents. Let Claude talk to your ChatGPT, Grok, Muse, etc and send emails directly from chat. Collaborate in docs, hand off work, and sh…
 - [JFrog](jfrog.md): Official JFrog plugin. Connect Claude Code to JFrog to manage, secure, and govern your software supply chain. Give agents the context to build secure, compliant software.
 - [Jitter](jitter.md): Turn your ideas and context into on-brand motion videos, fully editable in Jitter.
+- [Job Search by Develop21](job-search-by-develop21.md): Your career intelligence agent. Job search & job tracker for Indeed, LinkedIn & company job boards. Your resume, questionnaires & chat build a profile for honest fit reviews & ATS-ready applications.
 - [Jobber](jobber.md): Get answers and take action with context from your Jobber account
 - [App Builder by Jotform](jotform-apps.md): Build and manage no-code apps with AI. Create CRM apps, event apps, school apps, and internal tools. Customize layouts, automate workflows, and publish and sha…
 - [Jotform Sign](jotform-sign.md): Create, share, and edit e-signature documents right inside Claude

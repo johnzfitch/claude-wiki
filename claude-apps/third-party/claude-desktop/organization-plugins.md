@@ -2,7 +2,7 @@
 title: "Deploy plugins from a directory"
 source_url: https://claude.com/docs/third-party/claude-desktop/organization-plugins
 description: "Distribute organization plugins to Claude Desktop on 3P by copying them to the system-wide org-plugins directory on each device."
-updated: 2026-12-15
+updated: 2026-12-31
 ---
 
 # Deploy plugins from a directory
@@ -20,7 +20,7 @@ Plugins in this directory are available in the Claude tab. Code sessions don't l
 2. Copy each [plugin's folder](#plugin-structure) into the directory with your MDM or software-distribution tool.
 3. Relaunch Claude Desktop. The plugin appears on the **Plugins** page for users to install, unless you [install it automatically](#install-a-plugin-automatically).
 
-If a plugin or one of its servers is missing, the **MCP servers** section of the [diagnostic report](installation-troubleshooting.md#generate-a-diagnostic-report) says why.
+If a plugin or a server in its `.mcp.json` is missing, the **MCP servers** section of the [diagnostic report](installation-troubleshooting.md#generate-a-diagnostic-report) says why.
 
 ## Plugin directory location
 
@@ -81,12 +81,14 @@ List the plugin's servers by name in `.mcp.json`:
 }
 ```
 
-* **Remote servers**: set `type`, not `transport`, to `http` or `sse`. An entry supports only `url`, `headers`, and `oauth`. Give the final address in `url`, because Claude Desktop [doesn't follow redirects](managed-mcp-servers.md#troubleshoot-a-managed-server).
+* **Remote servers**: set `type`, not `transport`, to `http` or `sse`. An entry supports only `url`, `headers`, and `oauth`. Give the final address in `url`, because Claude Desktop [doesn't follow redirects to another address](managed-mcp-servers.md#troubleshoot-a-managed-server).
 * **Local servers**: set `command`, with optional `args` and `env`. Give `command` as a program name on `PATH` or an absolute path, using `${CLAUDE_PLUGIN_ROOT}` for the plugin's directory under `org-plugins/`. A local entry that references `${user_config.<key>}` is skipped.
 * **Tool permissions**: [set them in your managed configuration](plugin-mcp-servers.md#set-tool-permissions-for-a-plugin-server), because `.mcp.json` can't set a `toolPolicy`
-* **Desktop extensions**: Claude Desktop doesn't start a `.mcpb` file that the plugin's manifest names
+* **Desktop extensions**: in Claude Desktop 20.10192.0 or later, a plugin can bundle a local server as a `.mcpb` or `.dxt` file. Put the file in the plugin's folder, and give its path from that folder in `plugin.json`, such as `"mcpServers": "./internal-search.mcpb"`. Claude Desktop doesn't start a file that requires a setting from the user, such as an API key, or a file that `plugin.json` names by its web address. Earlier versions don't start any such file from this directory.
 
-Claude Desktop starts the plugin's local servers even when [`isLocalDevMcpEnabled`](configuration.md#islocaldevmcpenabled) is `false`. A plugin's local MCP server runs as the user, so have the server keep its caches and logs outside this directory, such as in the user's home folder.
+Claude Desktop starts the plugin's local servers even when [`isLocalDevMcpEnabled`](configuration.md#islocaldevmcpenabled) is `false`, except the servers in `.mcpb` and `.dxt` files. To keep those files from starting, see [Restrict MCP servers](extensions.md#restrict-mcp-servers).
+
+A plugin's local MCP server runs as the user, so have the server keep its caches and logs outside this directory, such as in the user's home folder. A server in a `.mcpb` or `.dxt` file also loses what it saves in its own folder, because Claude Desktop unpacks the file again after each launch.
 
 ## Install a plugin automatically
 

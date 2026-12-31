@@ -3,6 +3,7 @@ title: "Claude Enterprise, now available self-serve"
 source_url: https://claude.com/resources/articles/self-serve-enterprise
 description: "Starting today, any organization can purchase Claude Enterprise directly on our website with no sales conversation required. Set up your workspace, configure SSO, and start inviting team members in minutes."
 published: 2026-02-12
+updated: 2026-12-31
 ---
 
 # Claude Enterprise, now available self-serve
@@ -37,8 +38,6 @@ With Claude, each team can accelerate their work and transform what individuals 
 > “"The AI tools that stick are the ones teams actually reach for every day. With Claude Enterprise, our team has access to Claude Code, Cowork, and Skills — and they've earned that spot at Zapier. Skills especially have spread like lightning, letting our experts create systems that turn individual productivity into company-wide leverage." - Anna Marie Clifton, Director of Product, AI & Agents at Zapier”
 
 > ““Deloitte is making this significant investment in Anthropic’s AI platform because our approach to responsible AI is very aligned, and together we can reshape how enterprises operate over the next decade. Claude continues to be a leading choice for many clients and our own AI transformation.” - Ranjit Bawa, Global Technology and Ecosystems and Alliances Leader at Deloitte”
-
-> ““Claude consistently performed best on analysis and reasoning tasks, and in maintaining context over long analytical sessions involving multiple documents.” - Stian Kirkeberg, Head of ML and AI at NBIM”
 
 ## Pricing
 

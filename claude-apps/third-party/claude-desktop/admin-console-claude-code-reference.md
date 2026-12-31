@@ -2,7 +2,7 @@
 title: "How Claude Code in the terminal applies your console settings"
 source_url: https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code-reference
 description: "Look up which Enterprise Admin Console settings Claude Code in the terminal applies, how it uses your connection, and where data goes."
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # How Claude Code in the terminal applies your console settings
@@ -25,7 +25,7 @@ This table shows the fields under **Organization settings > Desktop 3P** that Cl
 | **Capabilities** | **Built-in tool policy** | Asks the developer before a call that matches an `ask` entry, and refuses it where nobody can answer, as in `claude -p`. `allow` entries have no effect. |
 | **Capabilities** | **Disable bypass permissions mode** | Refuses bypass permissions mode |
 | **Capabilities** | **Allow Auto mode** | When it's off, developers can't use Auto mode |
-| **Capabilities** | **Allowed egress hosts** | On macOS, Linux, and WSL2, Bash commands run in the [sandbox](../../../claude-code/sandboxing.md). They can reach the hosts you list, your OpenTelemetry endpoint, and `api.anthropic.com` unless **Block nonessential telemetry** is on. A developer can exclude a command from the sandbox in their own settings. On native Windows, or where the sandbox can't start, the list doesn't limit Bash commands. A list that has a `*` entry has no effect in the terminal. |
+| **Capabilities** | **Allowed egress hosts** | On macOS, Linux, and WSL2, Bash commands run in the [sandbox](../../../claude-code/sandboxing.md). They can reach the hosts you list, your OpenTelemetry endpoint, and `api.anthropic.com` unless **Block nonessential telemetry** is on. A developer can exclude a command from the sandbox in their own settings. On native Windows, or where the sandbox can't start, the list doesn't limit Bash commands. A list that has a `*` entry has no effect in the terminal. Claude Code in the terminal ignores entries that are [objects](web-tools.md#open-public-pages-or-package-sites), so if every entry is an object, Bash commands in the sandbox reach none of your hosts. |
 | **Capabilities** | **Block reads outside working directories** | Claude's file tools can't read files outside the session's working directories. Claude Code asks before a Bash command that names such a path. |
 | **Capabilities** | **Skip WebFetch domain check** | Skips the [domain safety check](../../../claude-code/data-usage.md#webfetch-domain-safety-check) |
 | **Capabilities** | **Disable bundled skills and workflows** | Turns off the bundled skills and workflows |
@@ -34,7 +34,7 @@ This table shows the fields under **Organization settings > Desktop 3P** that Cl
 | **Connectors** | **MCP tool call timeout** | Sets the default time limit for an MCP tool call |
 | **Connectors** | **Managed MCP servers** | Not added in the terminal. Each entry's **Tool policy** applies to a plugin's MCP server with the same name or URL. |
 | **Connectors** | **Allow local MCP servers** | When it's off, Claude Code doesn't start the local (stdio) MCP servers that developers, projects, and plugins add, including plugins from your **Plugin marketplaces**. In sessions that use the developer's sign-in to your organization, Claude Code also follows the switch in VS Code, in `claude -p` scripts, and in Agent SDK apps. The switch doesn't cover servers that Claude Code reaches at a URL, including a `localhost` address. Requires Claude Code 2.1.335 or later. For exceptions and earlier versions, see [Keep a local MCP server running](#keep-a-local-mcp-server-running). |
-| **Plugins** | **Plugin marketplaces** | `/plugin` in Claude Code lists your marketplaces as `offered by your organization`. It skips some, such as ones that need a helper script. Developers can't use the plugin directory (`/plugin directory`), and plugins installed from it don't load. |
+| **Plugins** | **Plugin marketplaces** | `/plugin` in Claude Code lists your marketplaces as `offered by your organization`. It skips some, such as ones that need a helper script or that set [a level for each plugin](plugin-marketplaces.md#set-a-level-for-each-plugin). Developers can't use the plugin directory (`/plugin directory`), and plugins installed from it don't load. |
 | **Plugins** | **Organization plugin settings** | On a plugin's MCP server with that **Server name**, Claude can't use a tool set to **Blocked**. Claude Code asks before it uses a tool set to **Ask each time**. If **Managed MCP servers** has an entry with the same name, Claude Code uses only that entry's **Tool policy**, even if the entry has none. Set **Blocked** and **Ask each time** there. |
 | **Telemetry & updates** | **Block essential telemetry** | Sends no [error reports](../../../claude-code/data-usage.md#telemetry-services) |
 | **Telemetry & updates** | **Block nonessential telemetry** | Turns off automatic updates and `/feedback` |
@@ -200,7 +200,7 @@ To keep such a job running, run `claude auth login` again in the job's account a
 To see which developers have downloaded your settings, turn on the **Report desktop usage to this organization** switch on the **Telemetry & updates** page under **Desktop 3P** in **Organization settings**. The switch also makes users' Claude Desktop apps report session, token, and estimated-cost counts to Anthropic, as described under [Usage analytics](admin-console-analytics.md#usage-analytics). While the switch is on, the console shows [Claude Code settings downloads](admin-console-analytics.md#claude-code-settings-downloads) in these places:
 
 * **The Claude Code page**: how many members have downloaded your settings since the last saved change to your console settings, including a change to any group's policy
-* **The Team table on the Desktop usage page**: the Claude Code version and time of each member's last download that month. While your saved JSON or any group's JSON has hooks, a **Hooks ignored** badge marks a download by a version before 2.1.336. The table shows a member's latest such download if it's the member's last download, or if it came in the 24 hours before the last download.
+* **The Team table on the Desktop usage page**: the Claude Code version and time of each member's last download in the period that you choose on the page. While your saved JSON or any group's JSON has hooks, a **Hooks ignored** badge marks a download by a version before 2.1.336. The table shows a member's latest such download if it's the member's last download, or if it came in the 24 hours before the last download.
 
 A download [shows only that Claude Code received your settings](admin-console-analytics.md#claude-code-settings-downloads). To confirm that your hooks run, see [Check your hooks on every computer](admin-console-claude-code-hooks.md#check-your-hooks-on-every-computer).
 

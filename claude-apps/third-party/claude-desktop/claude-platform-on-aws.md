@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop on 3P with Claude Platform on AWS"
 source_url: https://claude.com/docs/third-party/claude-desktop/claude-platform-on-aws
 description: "Connect Claude Desktop on 3P to Claude Platform on AWS with AWS sign-in, an AWS profile, an API key, or a helper script"
-updated: 2026-12-18
+updated: 2026-12-31
 ---
 
 # Deploy Claude Desktop on 3P with Claude Platform on AWS
@@ -192,6 +192,10 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
 
 Your inference provider is Claude Platform on AWS, which Anthropic operates. Your users' conversations are [sent to Anthropic](#data-handling-on-claude-platform-on-aws).
+
+## Code sessions in WSL
+
+In Claude Desktop 20.10192.0 or later, Code sessions in Windows Subsystem for Linux (WSL) work with AWS sign-in. The WSL distribution must mount the Windows drive, as it does by default. An earlier version can refuse to start these sessions. With an AWS profile, Claude Desktop refuses them, so use an API key or a helper script instead.
 
 ## Code sessions over SSH
 

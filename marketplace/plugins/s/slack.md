@@ -2,7 +2,7 @@
 title: "Slack"
 source_url: https://claude.com/marketplace/plugins/slack
 description: "Slack AI tools for users and developers: interact with your workspace via the Slack MCP server and use skills to develop Slack apps."
-updated: 2026-12-30
+updated: 2026-12-31
 ---
 
 # Slack
@@ -19,7 +19,7 @@ claude plugin install slack@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** [Claude](https://claude.ai/desktop/customize/plugins/new?marketplace=anthropics/knowledge-work-plugins&plugin=slack)
-- **Categories:** Engineering, Code, Email and messages
+- **Categories:** Engineering, Code, Email and messages, Files and documents
 - **Source:** [GitHub](https://github.com/slackapi/slack-mcp-plugin)
 - **Listed:** February 2026
 - **More info:** [Developer website](https://docs.slack.dev/ai/slack-skills-plugin)

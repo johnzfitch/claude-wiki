@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop on 3P with an LLM gateway"
 source_url: https://claude.com/docs/third-party/claude-desktop/gateway
 description: "Configure Claude Desktop on 3P to use Claude models on a self-hosted gateway that implements the Anthropic Messages API"
-updated: 2026-12-25
+updated: 2026-12-31
 ---
 
 # Deploy Claude Desktop on 3P with an LLM gateway
@@ -152,6 +152,7 @@ Follow the guide for your task:
 * Meet the requirements for [preserved thinking](gateway-requirements.md#gateway-requirements-for-preserved-thinking)
 * Turn [MCP tool search](gateway-requirements.md#mcp-tool-search) on or off
 * [Block requests at a spend limit](gateway-spend-limits.md) with your own message, or [warn users first](gateway-spend-limits.md#warn-users-before-the-spend-limit)
+* [Refuse a message under your content policy](gateway-requirements.md#refuse-a-message-under-your-content-policy) with your own message
 * [Troubleshoot](gateway-troubleshooting.md) gateway errors
 
 ## Configuration keys

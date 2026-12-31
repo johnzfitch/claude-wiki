@@ -2,7 +2,7 @@
 title: "Novu"
 source_url: https://claude.com/marketplace/plugins/novu
 description: "Skills for building multi-channel notifications with Novu: design workflows, author Dashboard step content, trigger notifications, manage subscribers and preferences, add the in-app Inbox, define workflows in code with @novu/framework, and connect a Novu managed agent to a channel."
-updated: 2026-12-28
+updated: 2026-12-31
 ---
 
 # Novu
@@ -13,7 +13,7 @@ Skills for building multi-channel notifications with Novu: design workflows, aut
 
 - **Developer tier:** Verified
 - **Made by:** Novu
-- **Categories:** Engineering, Code, Contacts and leads, Email and messages
+- **Categories:** Email and messages
 - **Source:** [GitHub](https://github.com/novuhq/skills)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://novu.co/), [Documentation](https://docs.novu.co/), [Support](https://github.com/novuhq/skills/issues), [Privacy policy](https://novu.co/privacy), [Terms of service](https://novu.co/terms)

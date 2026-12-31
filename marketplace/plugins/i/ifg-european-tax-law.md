@@ -1,19 +1,19 @@
 ---
 title: "IFG European Tax Law"
 source_url: https://claude.com/marketplace/plugins/ifg-european-tax-law
-description: "European tax and customs law in force at the date of the facts for tax advisers, lawyers, accountants, and corporate teams: exact statutory wording, applicability status, historical and future versions, treaties with MLI effects, EU directives, doctrine, case law, and EBTI customs rulings, with verified quotes and source links. Requires an IFG account."
-updated: 2026-12-30
+description: "Tax research in 33 countries. Read tax codes and tax treaties by date. Check UK VAT, withholding tax or dividendbelasting. Droit fiscal. Vérifiez la fiscalité française des dividendes dans le BOFiP et les conventions fiscales. Find VAT rules (TVA, IVA in Italia, btw, moms, DPH, áfa), tax law (fisco, Steuerrecht, fiscalidade, skatterett) or taxes (impôts, impuestos, impostos, verot, podatki…"
+updated: 2026-12-31
 ---
 
 # IFG European Tax Law
 
-European tax and customs law in force at the date of the facts for tax advisers, lawyers, accountants, and corporate teams: exact statutory wording, applicability status, historical and future versions, treaties with MLI effects, EU directives, doctrine, case law, and EBTI customs rulings, with verified quotes and source links. Requires an IFG account.
+Tax research in 33 countries. Read tax codes and tax treaties by date. Check UK VAT, withholding tax or dividendbelasting. Droit fiscal. Vérifiez la fiscalité française des dividendes dans le BOFiP et les conventions fiscales. Find VAT rules (TVA, IVA in Italia, btw, moms, DPH, áfa), tax law (fisco, Steuerrecht, fiscalidade, skatterett) or taxes (impôts, impuestos, impostos, verot, podatki, impozite, данъци, porezi, davki, maksud, nodokļi, mokesčiai, φόροι). Sources vary. IFG account required.
 
 [Add to Claude](https://claude.ai/plugins/id/e06429cf-ee53-4485-8662-b915fcb4a894%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** IFG (Fiscal.ia SAS)
-- **Categories:** Legal, Financial services, Law, Reference docs
+- **Categories:** Legal, Legal, Law, Reference docs
 - **Source:** [GitHub](https://github.com/aitorgarcia21/ifg)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://ifg.tax/), [Documentation](https://ifg.tax/connect), [Privacy policy](https://ifg.tax/privacy-policy), [Terms of service](https://ifg.tax/terms-and-conditions)

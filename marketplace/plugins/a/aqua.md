@@ -1,19 +1,19 @@
 ---
 title: "Aqua"
 source_url: https://claude.com/marketplace/plugins/aqua
-description: "AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow that takes a new project from idea, or an existing codebase, to shipped features: adaptation of existing code or stack research, deployment setup and cold start, toolkit and agents, then a feature loop built on GitHub Spec Kit, Ponytail and security skills."
-updated: 2026-12-28
+description: "Builds your app with you in Claude Code, step by step. Give it an idea or a project you already have: AQUA asks a few questions with recommended answers, sets the project up, and takes every large feature through a spec, a security review and tests. Open a folder in Claude Code and type /aqua:aqua to start."
+updated: 2026-12-31
 ---
 
 # Aqua
 
-AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow that takes a new project from idea, or an existing codebase, to shipped features: adaptation of existing code or stack research, deployment setup and cold start, toolkit and agents, then a feature loop built on GitHub Spec Kit, Ponytail and security skills.
+Builds your app with you in Claude Code, step by step. Give it an idea or a project you already have: AQUA asks a few questions with recommended answers, sets the project up, and takes every large feature through a spec, a security review and tests. Open a folder in Claude Code and type /aqua:aqua to start.
 
 [Add to Claude](https://claude.ai/plugins/id/8059726a-be58-42f6-b524-c8455bc7d0d6%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** AppWave
-- **Categories:** Engineering, Code, Designs and media, Files and documents, Automation and workflows, Pull requests
+- **Categories:** Engineering, AI models and agents, Code, Designs and media, Files and documents
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/openwave-appwave/aqua/tree/HEAD/plugins/aqua)
 - **Listed:** December 2026
@@ -23,7 +23,7 @@ AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow t
 
 ### Skills
 
-- **aqua**: AQUA (AI-powered Quality & Unified Application Engineering): the entry point and router for a staged project workflow. Use when the user says "aqua", wants to start a new project from an idea, wants t…
+- **aqua**: Start here. Builds an app with the user step by step, from an idea or from code they already have, and always says what comes next. Use when the user says "aqua", wants to start a new project from an…
 - **aqua-adapt**: AQUA stage 1 for existing code, in place of Discover, Deploy and Init. Brings a project that already exists into AQUA, so work continues as if AQUA had built it. Surveys the code, runs the project's o…
 - **aqua-agents**: AQUA stage 5. Creates the project's subagents. Designs a small team of agents, each with one job, the skills it uses and the tools it may touch, and writes them to .claude/agents. Use after aqua-toolk…
 - **aqua-dashboard**: AQUA optional extension. Starts a local dashboard on 127.0.0.1 for an AQUA project: the product map, to look at, change and approve, the Spec Kit specs rendered, the chosen tech stack and its rational…
@@ -40,3 +40,4 @@ AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow t
 ### Hooks
 
 - **PreToolUse**: Runs before a tool call
+- **SessionStart**: Runs when a session starts

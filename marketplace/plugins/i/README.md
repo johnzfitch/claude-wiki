@@ -9,7 +9,7 @@
 - [idealista](idealista.md): Find properties to buy or rent
 - [Idiolect](idiolect.md): Make Claude write in your real writing voice.
 - [IDMP Plugin](idmp-plugin.md): TDengine IDMP plugin with packaged skills for discovery, schema inspection, and safe operational workflows.
-- [IFG European Tax Law](ifg-european-tax-law.md): European tax and customs law in force at the date of the facts for tax advisers, lawyers, accountants, and corporate teams: exact statutory wording, applicability status, historical and future…
+- [IFG European Tax Law](ifg-european-tax-law.md): Tax research in 33 countries. Read tax codes and tax treaties by date. Check UK VAT, withholding tax or dividendbelasting. Droit fiscal. Vérifiez la fiscalité française des dividendes dans le BOFiP…
 - [IFTTT](ifttt.md): Connect, control, and automate 1,000+ apps with IFTTT
 - [iHatePosting](ihateposting.md): Social media automation skill for the iHatePosting CLI, for scheduling posts, managing integrations, uploading media, and tracking analytics across 15 platforms including X, LinkedIn (profiles and…
 - [IHME GBD](ihme-gbd.md): Explore IHME Global Burden of Disease data: causes of death, disease burden, and risk factors worldwide.
@@ -37,6 +37,7 @@
 - [Insider One](insider-one.md): Query Insider One CDP and APIs using natural language
 - [Insight Timer](insight-timer.md): Emotional health & sleep
 - [Instacart](instacart.md): Groceries and more delivered as fast as 30 minutes
+- [Instagram DMs & Customer Support by Chatway](instagram-dms-customer-support-chatway.md): Manage Instagram DMs with AI and a shared team inbox. See which story, post, product or ad a DM is about, check if you can still reply, draft answers and turn buying questions into a lead brief for…
 - [Instagram Insights – Automations.app](instagram-insights-automations-app.md): Analyze Instagram Insights for professional accounts: Reels, Stories, carousels, reach, engagement, retention, and follower growth. Nine read-only skills for reporting and experiments from authorized…
 - [Instagram Posts Skills - Automations.app](instagram-posts-skills-automations-app.md): 12 practical Instagram Posts Agent Skills for static feed post briefs, single-image design, carousel storyboards, captions, educational and product posts, offers, social proof, brand voice…
 - [Instagram Reels Skills - Automations.app](instagram-reels-skills-automations-app.md): 12 instruction-only Instagram Reels skills for concepts, hooks, scripts, storyboards, pacing, captions, covers, accessible editing, production briefs, series, Insights analysis and creative tests.
@@ -62,6 +63,7 @@
 - [Investment Banking](investment-banking.md): Investment banking productivity tools: client and market insights, deck creation, financial analysis, and transaction management
 - [Invezgo](invezgo.md): Indonesian stock market data (IDX/BEI): prices, broker summary, foreign flow, shareholders, financials, and screener, plus your Invezgo portfolio and watchlist.
 - [Invoices & Payments for GoHighLevel](invoices-payments-for-gohighlevel.md): See who owes you money in GoHighLevel and for how long, send invoices and payment reminders you approve first, set up recurring invoices, check what was paid, and record cash or bank payments. You…
+- [InvoicifyAI](invoicifyai.md): Review saved calls, prepare invoice drafts, check receivables, and request Call for Me outbound AI calls (each call opens by announcing an AI assistant on a recorded line) in InvoicifyAI.
 - [Involve.me](involve-me.md): Save leads from your own website or app to the involve.me CRM with the headless CRM API, and manage contacts, funnels and responses from Claude.
 - [IONOS Cloud MCP](ionoscloud-mcp.md): Inspect and manage IONOS CLOUD infrastructure via MCP
 - [IP Author](ip-author.md): Patent search and analysis

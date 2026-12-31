@@ -2,7 +2,7 @@
 title: "Connect a Google Cloud identity"
 source_url: https://claude.com/docs/claude-tag/admins/federated-access/gcp
 description: "Let Claude call Google Cloud through workload identity federation with a short-lived identity token instead of a service account key. Covers the pool, provider, and IAM grants to create, with or without a service account, and how to connect the identity in the console."
-updated: 2026-12-24
+updated: 2026-12-31
 ---
 
 # Connect a Google Cloud identity
@@ -44,6 +44,10 @@ Create a workload identity pool and an OpenID Connect (OIDC) provider in it with
 Google doesn't require an attribute condition, and nothing checks it for you. Without one, agents of every other Claude Tag organization can authenticate to your pool, because every organization's tokens come from the same issuer; see [Authorize on the subject](token-reference.md#authorize-on-the-subject). The condition on `assertion.sub` is the subject check every connection type needs. The exact form accepts only the agents you list, and the prefix form accepts every agent in your organization, because every subject carries your organization ID between `/org/` and `/agent/`.
 
 Listing exact subjects is the strongest form. The prefix form is the minimum, and it admits every agent in your organization to the pool. With the prefix form, you can still grant IAM roles only to individual agents' `principal://` members, as shown under [Grant access](#grant-access). Claude's admin settings don't show agent IDs, so you learn a subject from Cloud Audit Logs after a first exchange. When a Slack channel is deleted and recreated, the new channel's agent has a new ID. A channel's agent ID can also change when it's [shared with another workspace in your Enterprise Grid](token-reference.md#subject) or stops being shared. In either case, update the condition, the grants, and the [VPC Service Controls rules](#allow-the-connection-through-a-vpc-service-controls-perimeter) that name the agent. Before you add a subject to any of them, check that it starts with your **Subject prefix**.
+
+A condition that lists exact subjects [refuses each new agent](troubleshooting.md#a-connection-works-in-one-channel-but-not-in-a-new-one) until you add its subject. If your [IAM grants](#grant-access) or [VPC Service Controls rules](#allow-the-connection-through-a-vpc-service-controls-perimeter) name individual agents, add the new agent to those too, whichever form the condition uses. A new channel gets its own agent, except in cases such as a public channel shared across workspaces in your Enterprise Grid. Each group DM also gets its own agent, and so does each [direct message from a member without a Claude account](../restrict-access.md#direct-messages-from-members-without-a-claude-account).
+
+After a public channel is shared inside your Enterprise Grid, [other sessions can use its agent ID](token-reference.md#subject), such as sessions in other public channels shared the same way. A rule pinned to that agent's subject accepts tokens from all of them.
 
 Mapping `attribute.org` from `assertion.tenant` is optional. The `tenant` claim carries the same organization ID as the subject, so the condition `attribute.org == "<your organization ID>"` is the prefix check in claim form. The mapping is standard Google attribute mapping.
 
@@ -133,7 +137,7 @@ The **Cloud roles** table has **Role**, **Access bundle**, **Allowed hosts**, **
 
 ## Let agents use the identity
 
-Claude uses the identity in the channels where its bundle applies. A bundle you created in the connect dialog applies nowhere until you choose places; see [Manage federated connections on the Connectors tab](overview.md#manage-federated-connections-on-the-connectors-tab).
+Claude uses the identity in the channels where its bundle applies, within the [limits for channels with guests and Slack Connect channels](limits.md#channels-with-guests-and-slack-connect-channels). A bundle you created in the connect dialog applies nowhere until you choose places; see [Manage federated connections on the Connectors tab](overview.md#manage-federated-connections-on-the-connectors-tab).
 
 Claude also needs to know what the identity is for. Add a line like this to the scope's [custom instructions](../attach-to-scope.md#add-custom-instructions):
 

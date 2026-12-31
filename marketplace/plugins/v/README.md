@@ -24,6 +24,7 @@
 - [Vercel](vercel-connector.md): Analyze, debug, and manage projects and deployments
 - [Vercel](vercel.md): Build and deploy web apps and agents
 - [VeriActa](veriacta.md): Official EU and national law for AI assistants: cited provisions as in force on any date.
+- [Veridu](veridu.md): Independent review of the change Claude just made, before you commit: Veridu's reviewers check it and Claude fixes the findings that hold up.
 - [Verisk Underwriting Intelligence](verisk-underwriting-intelligence.md): Ask questions. Get underwriting insights from Verisk.
 - [Verisk XactRestore](verisk-xactrestore.md): Natural-language estimating for XactRestore
 - [Verity by Codacy](verity-by-codacy.md): A pair programmer for coding agents. Verity works alongside the agent, catches logic errors, intent gaps and security flaws before the code reaches Git, and hands the fix back. On logic where the…
@@ -31,6 +32,7 @@
 - [Versori Skills](versori-skills.md): Skills for building data integrations using the Versori platform and versori-run SDK. Claude can bootstrap projects, ...
 - [Vertiso Memory](vertiso-memory.md): Portable, durable memory for every AI agent you use
 - [viaNexus vAST](vianexus-vast.md): Power AI workflows with viaNexus: a financial data marketplace delivering prices, news, fundamentals, and global macro economic data directly from trusted prov…
+- [viaSocket](viasocket.md): viaSocket for Claude: connect 2,300+ apps, build automations, and add AI agents, AI memory and an MCP server to a product. Bundles the viaSocket MCP connector and the viaSocket integrations skill.
 - [Viator](viator.md): Book travel experiences around the world
 - [Vibe AI](vibe-ai.md): Transcripts, summaries, action items, and memos from your Vibe Bot and Vibe Dot meetings
 - [Vibe.co](vibe-co.md): Plan, launch and measure TV ads wherever you use Claude
