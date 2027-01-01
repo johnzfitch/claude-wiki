@@ -10,9 +10,11 @@
 - [Gainsight (CS)](gainsight-cs.md): Query, write back and automate with real-time CS data
 - [Gainsight (Customer Communities)](gainsight-customer-communities.md): Ask your AI for the community insights you need
 - [Gainsight (Staircase AI)](gainsight-staircase-ai.md): Power AI Workflows with Customer Context
+- [Game Menu & HUD Design for Godot](game-menu-hud-design-for-godot.md): Describe the menus of your game and try them: title, pause, settings, inventory, health bars, for your own Godot project.
 - [Game Tester for Godot](game-tester-for-godot.md): Paste your Godot code and have it played in the engine: you get pictures, the errors and the tested fix.
 - [Gamma](gamma.md): Create presentations, docs, socials, and sites with AI
 - [GC AI](gc-ai.md): Work in your GC AI legal knowledge base from Claude: upload documents, run review playbooks, and ask questions grounded in your own files, all as you.
+- [Gear & Mechanism Design](gear-mechanism-design.md): Design gears, hinges, cranks and other moving parts to 3D print, tested for jams, with an STL of every part.
 - [Geekbot](geekbot.md): Run standups and polls
 - [Gem](gem.md): Access, analyze, and manage your Gem data in Claude
 - [Gemini](gemini-mcp.md): Connect AI assistants to live crypto markets, prediction markets, your trading accounts, all through our secure read-only plugin

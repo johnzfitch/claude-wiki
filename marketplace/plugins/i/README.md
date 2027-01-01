@@ -9,7 +9,7 @@
 - [idealista](idealista.md): Find properties to buy or rent
 - [Idiolect](idiolect.md): Make Claude write in your real writing voice.
 - [IDMP Plugin](idmp-plugin.md): TDengine IDMP plugin with packaged skills for discovery, schema inspection, and safe operational workflows.
-- [IFG European Tax Law](ifg-european-tax-law.md): Tax research in 33 countries. Read tax codes and tax treaties by date. Check UK VAT, withholding tax or dividendbelasting. Droit fiscal. Vérifiez la fiscalité française des dividendes dans le BOFiP…
+- [IFG Tax Law](ifg-european-tax-law.md): Tax research in 33 European countries. Read tax codes and tax treaties by date. Check UK VAT, withholding tax or dividendbelasting. Droit fiscal. Vérifiez la fiscalité française des dividendes dans…
 - [IFTTT](ifttt.md): Connect, control, and automate 1,000+ apps with IFTTT
 - [iHatePosting](ihateposting.md): Social media automation skill for the iHatePosting CLI, for scheduling posts, managing integrations, uploading media, and tracking analytics across 15 platforms including X, LinkedIn (profiles and…
 - [IHME GBD](ihme-gbd.md): Explore IHME Global Burden of Disease data: causes of death, disease burden, and risk factors worldwide.
@@ -44,6 +44,7 @@
 - [Instagram](instagram.md): Answer Instagram DMs and comments from Claude: sign in with Instagram to see your conversations and comments and send the replies you approve, or paste a conversation to get a reply drafted in your…
 - [Instrumentl](instrumentl.md): Find, evaluate, and manage your grants
 - [Intapp Celeste](intapp-celeste.md): Securely, compliantly access Intapp Celeste products
+- [Interactive 3D Website Design](interactive-3d-website-design.md): A website with a 3D scene that moves while visitors scroll, looked at on a computer and a phone screen before you get it.
 - [Interactive Brokers (IBKR)](interactive-brokers.md): Trade, invest, analyze, and manage global markets
 - [Intercom](intercom-connector.md): Access to Intercom data for better customer insights
 - [Intercom](intercom.md): Intercom integration for Claude Code. Search conversations, analyze customer support patterns, look up contacts and companies, and install the Intercom Messenger. Connect your Intercom workspace to…

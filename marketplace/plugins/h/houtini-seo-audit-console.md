@@ -1,19 +1,19 @@
 ---
 title: "Houtini SEO Audit Console"
 source_url: https://claude.com/marketplace/plugins/houtini-seo-audit-console
-description: "Technical SEO in Claude Code, worked from your own data: Google Search Console history, a first-party crawl, URL Inspection and optional DataForSEO, Majestic and CrUX, joined in one local database. Skills for a prioritised audit, traffic-drop diagnosis, striking-distance rewrites and link-equity recovery."
-updated: 2026-12-30
+description: "Ask Claude to audit your site and get a list of fixes, most clicks for the least effort first"
+updated: 2027-01-01
 ---
 
 # Houtini SEO Audit Console
 
-Technical SEO in Claude Code, worked from your own data: Google Search Console history, a first-party crawl, URL Inspection and optional DataForSEO, Majestic and CrUX, joined in one local database. Skills for a prioritised audit, traffic-drop diagnosis, striking-distance rewrites and link-equity recovery.
+Ask Claude to audit your site and get a list of fixes, most clicks for the least effort first
 
 [Add to Claude](https://claude.ai/plugins/id/00ef5ac1-2c75-479d-9cb1-0eff0377e786%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** Houtini Ltd
-- **Categories:** Marketing, APIs, Logs and errors, Reference docs, Websites
+- **Categories:** Marketing, Logs and errors, Websites
 - **Source:** [GitHub](https://github.com/houtini-ai/houtini-plugins/tree/HEAD/plugins/houtini-seo)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://github.com/houtini-ai/seo-audit), [Documentation](https://github.com/houtini-ai/seo-audit), [Support](https://houtini.com/contact), [Privacy policy](https://houtini.com/privacy-policy)

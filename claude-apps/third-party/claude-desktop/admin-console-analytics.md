@@ -2,7 +2,7 @@
 title: "Admin console analytics and audit logs"
 source_url: https://claude.com/docs/third-party/claude-desktop/admin-console-analytics
 description: "Turn on usage analytics to see each user's Claude Desktop sessions, tokens, and estimated cost, and keep an audit record of administrator changes."
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Admin console analytics and audit logs
@@ -69,7 +69,7 @@ Go to **Organization settings > Desktop 3P > Telemetry & updates**:
 * **To stop reporting**: turn off the **Report desktop usage to this organization** switch. Users' apps stop reporting at their next configuration check and discard any counts they haven't sent, and Anthropic stops recording Claude Code settings downloads. Turning the switch off hides the counts on the **Desktop usage** page, but doesn't delete counts or records that Anthropic has already stored.
 * **To delete stored counts and download records**: click **Delete** next to **Stored usage data**, and then click **Delete usage data**. Anthropic keeps a record of the request, with your organization's ID, the administrator's account ID, and the time.
 
-If you remove a user from the organization, your totals still include the user's counts, shown without a name or email.
+If you remove a user from the organization, the **Desktop usage** page still includes the user's counts in your totals, and shows the counts without a name or email.
 
 ## Audit administrator changes
 

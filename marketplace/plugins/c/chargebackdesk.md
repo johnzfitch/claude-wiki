@@ -2,7 +2,7 @@
 title: "ChargebackDesk"
 source_url: https://claude.com/marketplace/plugins/chargebackdesk
 description: "Respond to Stripe chargebacks and disputes before the deadline: see each dispute, gather evidence from your own records and review the response. It is sent from our website, by your tap or Autopilot."
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # ChargebackDesk
@@ -13,7 +13,7 @@ Respond to Stripe chargebacks and disputes before the deadline: see each dispute
 
 - **Developer tier:** Verified
 - **Made by:** ChargebackDesk
-- **Categories:** Finance, APIs, Finances, Tickets and tasks
+- **Categories:** Finance, Financial services, APIs, Tickets and tasks
 - **Source:** [GitHub](https://github.com/dheerajitbhu/chargebackdesk-plugin)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://thechargebackdesk.com/), [Privacy policy](https://thechargebackdesk.com/privacy)

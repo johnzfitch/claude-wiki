@@ -21,6 +21,7 @@
 - [Kindora Funder Discovery](kindora-funder-discovery.md): Find funders who support causes like yours
 - [Kit](kit-mcp.md): Email marketing for creators. Analyze newsletter performance, draft and schedule emails, manage subscribers and tags, and build sequences.
 - [Kit NR Tech Adv](kit-nr-tech-adv.md): Skills para advogados brasileiros: verificação de citações em fonte oficial, limpeza de rastros de IA, perfil de voz do advogado, cronologia probatória, mapa de provas, petição em Word e auditoria…
+- [Kitchen Design](kitchen-design.md): Describe your kitchen and get it in 3D with every cabinet to size, drawings of each wall and a list of the cabinets.
 - [Kiteworks MCP Server](kiteworks-mcp-server.md): Securely connect AI assistants to your Kiteworks instance for file, folder, and search operations
 - [KitScout](kitscout.md): Let AI look beyond the question. Before you build something new, KitScout researches first, weighs every route including not building at all, and asks only what you alone know. It finds and verifies…
 - [Kiwi.com](kiwi-com.md): Search flights in Claude

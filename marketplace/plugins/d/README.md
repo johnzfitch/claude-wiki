@@ -71,6 +71,7 @@
 - [Differ](differ.md): Make, publish and diff interactive bits on Differ.
 - [Diffit](diffit.md): Quality, classroom-ready resources for anything
 - [Digits](digits.md): Track and analyze your finances with Digits
+- [DingDuff Legal Skills](dingduff-legal-skills.md): Legal research for lawyers using Claude: bundles the DingDuff legal-research connector together with the skills that drive it — legal research (find, read, and validate cases, statutes, and…
 - [DirectBooker](directbooker.md): Find great hotels, then book direct. Search, availability, and reservations.
 - [Discord Messages Skills by Automations.app](discord-messages-skills-automations-app.md): Independent writing skills developed by Automations.app for use with Discord. Not affiliated with, sponsored by, or endorsed by Discord. Draft channel messages, announcements, replies, forum posts…
 - [Discord](discord.md): Discord channel for Claude Code — messaging bridge with built-in access control. Manage pairing, allowlists, and policy via /discord:access.

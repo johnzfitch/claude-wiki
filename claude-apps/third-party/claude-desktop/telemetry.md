@@ -2,7 +2,7 @@
 title: "Telemetry and connections to Anthropic"
 source_url: https://claude.com/docs/third-party/claude-desktop/telemetry
 description: "What Claude Desktop on 3P sends to Anthropic, how to turn telemetry and other connections off, and which connections remain"
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Telemetry and connections to Anthropic
@@ -83,7 +83,9 @@ Each category has its own key. Check [where the telemetry keys apply](#where-the
 
 Essential telemetry is crash reports, error stack traces, and performance timings. It contains diagnostic metadata (app version, OS, error type, redacted stack frames) but **never prompt or response content**. It's tagged with an organization ID. Set [`deploymentOrganizationUuid`](configuration.md#deploymentorganizationuuid) so Anthropic support can find issues you report.
 
-With `disableEssentialTelemetry` set to `true`, no crash or error data leaves the device. The default is `false` (`true` with a bootstrap server). For where the reports go, see [Essential telemetry hosts](firewall.md#essential-telemetry-hosts).
+With `disableEssentialTelemetry` set to `true`, the app and Claude Code send Anthropic no crash or error reports. [Product analytics](#non-essential-telemetry), with [Claude Code's usage telemetry](#claude-code-usage-telemetry), can continue, and some of these events describe errors, such as a failed request. To stop them, also set `disableNonessentialTelemetry` to `true`.
+
+The default of `disableEssentialTelemetry` is `false` (`true` with a bootstrap server). For where the reports go, see [Essential telemetry hosts](firewall.md#essential-telemetry-hosts).
 
 In Claude Desktop 20.3155.0 or later, an app that gets its configuration from the [Enterprise Admin Console](admin-console.md) keeps these reports on the device until a user signs in and Anthropic tells the app which data terms your organization has. If your organization has any of these terms, the app deletes the reports and sends none:
 
@@ -95,7 +97,7 @@ In Claude Desktop 20.3155.0 or later, an app that gets its configuration from th
 One report can still leave the device: if the app fails to start before it has read your organization's terms for the first time, it sends a report about that failed start. To get help while the app sends no reports, collect application logs from affected devices yourself and send them to Anthropic.
 
 > [!WARNING]
-> Disabling essential telemetry opts you into a **manual support model**. Anthropic will have zero remote visibility into failures on your fleet, so to get help with an issue your team will need to collect application logs from affected machines and send them to Anthropic directly. Leave this enabled during initial rollout.
+> Disabling essential telemetry opts you into a **manual support model**. Anthropic receives no crash or error reports from your fleet, so to get help with an issue your team will need to collect application logs from affected machines and send them to Anthropic directly. Leave this enabled during initial rollout.
 
 On Claude Desktop 2.7032.0 and later, the [**Keep only your organization ID and restrictions on disk**](admin-console-data.md#configuration-kept-on-devices) switch in the [Enterprise Admin Console](admin-console.md) also stops the app's crash reports, even while `disableEssentialTelemetry` is `false`. Error stack traces and performance timings still leave the device while `disableEssentialTelemetry` is `false`.
 

@@ -35,6 +35,7 @@
 - [Endform](endform.md): Set up Playwright end-to-end testing on Endform and run your suite in parallel, up to 10x faster. Verify user-facing changes with endform verify, replay test runs step by step, and fix failing, flaky…
 - [Endgame](endgame.md): Use your Endgame customer and prospect context to prepare for meetings, write follow-ups, review pipeline and calls, map stakeholders, summarize customer evidence, and more.
 - [Energy Aspects](energy-aspects.md): Access Energy Aspects' energy market research and data
+- [Engine & Machine Simulation Design](engine-machine-simulation-design.md): See how a machine works: an engine, a gearbox, a pump or a clock in 3D that runs, can be cut open and comes apart.
 - [Engineering Spikes](engineering-spikes.md): Plan timeboxed engineering spikes, trace evidence to decisions, and deliver separate stakeholder and technical documents for Confluence. By Lex from SigmaStudioz.
 - [Engineering](engineering.md): Streamline engineering workflows — standups, code review, architecture decisions, incident response, and technical documentation. Works with your existing tools or standalone.
 - [Enginy](enginy.md): Find B2B prospects by hiring signals, enrich contacts and preview personalized campaigns. See credit estimates before import and track replies after launch. Include an unsubscribe option in every…

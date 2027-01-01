@@ -28,8 +28,10 @@
 - [Read and Send iMessages](read-and-send-imessages.md): Send, read, and manage messages through Apple's Messages app
 - [Read and Write Apple Notes](read-and-write-apple-notes.md): Read, write, and manage notes in Apple Notes
 - [Readwise](readwise.md): Save, read, search, and learn
+- [Real City Game Design](real-city-game-design.md): Name a real town and get a 3D game in it: drive, walk or race through its streets on a real map.
 - [Real City Map Design for Minecraft](real-city-map-design-for-minecraft.md): Walk down your own street in Minecraft: name a town and get a world with its real streets, houses and hills. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 - [Realistic 3D Game Design](realistic-3d-game-design.md): Make a 3D game look real: light, shadows, materials, weather and film colors, for your own idea or a game you made here.
+- [Realistic 3D Graphics Design for Browser Games](realistic-3d-graphics-design-browser.md): Make a three.js game look real, one step at a time: snow, wet roads, water, evening light. You see before and after for each step.
 - [Realize Plugin](realize-plugin.md): Query Realize campaigns, pull performance reports, and create/update campaigns, ad items, and conversion rules through natural language — powered by the Realize remote MCP.
 - [Receipts](receipts.md): A personal Claude Code impact report for justifying your usage to a manager or a self-review: what you shipped, which projects it went to, and each project's share of your usage. Reads your…
 - [Recipe360](recipe360.md): Your AI runs your data workflows the same way every time, on any model, with a record of every run. Your data stays on your computer.
@@ -47,7 +49,7 @@
 - [Referent](referent.md): Legal AI Native CRM for law firms. Connects Claude to your firm's workspace over MCP: clients, matters, tasks, time tracking, calendar, documents, and billing.
 - [Regulatory Legal](regulatory-legal.md): Watches regulatory feeds, diffs new rules against your policy library, tracks comment deadlines and open gaps, and writes the digest your team reads Monday morning.
 - [Relativity](relativity.md): Organize Data. Discover the Truth. Act on It.
-- [RelayOrb](relayorb.md): Set up the RelayOrb LLM gateway for Claude Code, Codex or your apps, manage keys and budgets, share MCP tools and A2A agents, explain refused requests, and record MCP servers.
+- [RelayOrb](relayorb.md): Say "set up RelayOrb" to get your own LLM gateway running for Claude Code, Codex or your apps. Then manage keys and budgets, share MCP tools and A2A agents, explain refused requests, and record MCP…
 - [Remember](remember.md): Continuous memory for Claude Code: extracts, summarizes, compresses conversations into tiered daily logs.
 - [Remesh](remesh.md): Research conversations with real people at scale. Design studies, recruit audiences, launch conversations, and explore results without leaving your workflow.
 - [Remote](remote-com-connector.md): Connect any AI to your Remote employment infrastructure
@@ -66,6 +68,7 @@
 - [Resend](resend.md): Send and receive emails, build with React Email, follow deliverability best practices
 - [Resolume Arena MCP Server](resolume-arena-mcp-server.md): Control Resolume Arena using natural language
 - [Resolume Wire MCP Server](resolume-wire-mcp-server.md): Control Resolume Wire using natural language
+- [Restaurant Layout Design](restaurant-layout-design.md): Lay out a restaurant or café to scale, with seats counted and walkways measured, as a floor plan and in 3D.
 - [Restream](restream.md): Create and manage live streams on 30+ destinations
 - [Resy](resy.md): Find and book restaurants instantly
 - [Reteno](reteno.md): Reteno email creation, editing, localization, analytics, deliverability, Business Profile updates, segments and workflows
@@ -95,19 +98,21 @@
 - [Roam Research](roam-research.md): Let Claude read, search, and write in your Roam graphs
 - [Robin (Workplace)](robin-powered.md): Robin is the workplace platform teams use to manage desks, rooms, and hybrid office schedules, and optimize how their workplace is planned and used.
 - [Roboflow](roboflow.md): Build, search, and run computer vision with Roboflow
+- [Robot & RC Car Design for 3D Printing](robot-rc-car-design-for-3d-printing.md): Design robot arms, grippers, walking robots and RC cars to 3D print, with every joint moved to find where parts hit.
 - [Robutler](robutler.md): Build, remix, and run apps with agents, together
 - [Rocket Lawyer](rocketlawyer.md): Attorney access for contract reviews & legal protection
 - [RocketReach](rocketreach-connector.md): Verified work emails and phones from 700M+ contacts
 - [RocketReach](rocketreach.md): Find the right people and companies with rich search and buyer signals, access verified emails, phone numbers, and social profiles, and enrich accounts with the one-click RocketReach MCP server…
 - [Rockhopper](rockhopper.md): The audit trail and governance layer for every file your team and your AI touch.
 - [Roconta Romanian Accounting](roconta-romanian-accounting.md): Informational Romanian 2026 PFA/SRL/Art. 312 tax calculators (not professional tax advice) + RO e-Factura ANAF SPV & invoicing MCP.
+- [Roguelike & Dungeon Game Design](roguelike-dungeon-game-design.md): Describe a dungeon game and play it, with new rooms on every run, loot, upgrades and bosses.
 - [Rollie: AI Trading Portfolio](rollie-ai-trading-portfolio.md): Turn your trade ideas into one sized portfolio and test it. Position sizing, risk and replays for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.
 - [Rome2Rio](rome2rio.md): Discover how to get anywhere
 - [Rook Skills](rook-skills.md): Rook by TestMu AI: your coding agent tests, evaluates, red-teams or regression-checks an AI agent you own with the Rook CLI, scans the project's agent files for security problems, and reads saved…
 - [Rootly](rootly-connector.md): Connect AI agents to Rootly for incident management, on-call, and reliability data
 - [Rootly](rootly-rootlyhq.md): Incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives.
 - [Rootly](rootly.md): Full-lifecycle incident management from your IDE. Prevent incidents before deploy, respond in real-time, and learn from post-mortems -- powered by Rootly.
-- [Roots Local Messages Bridge](roots-local-messages-bridge.md): Read and search authorized macOS Messages conversations and send with owner approval. Requires the companion app and does not require Full Disk Access.
+- [Roots Local Messages Bridge](roots-local-messages-bridge.md): Read, search and summarize iMessage and SMS conversations in the Messages app on your Mac, open photos and PDFs from a chat, and send replies you approve. No Full Disk Access. Requires the free…
 - [RPG Game Design](rpg-game-design.md): Describe a role-playing game and play it: turn-based battles, quests, heroes and story choices.
 - [RPG Maker Helper by oasis-b](rpg-maker-helper-by-oasis-b.md): Claude explains your RPG Maker MV or MZ project and finds its bugs: events, switches, items, maps and plugins, in the words of the editor. Read only.
 - [RSVPify](rsvpify.md): Run your event operations in RSVPify, end-to-end

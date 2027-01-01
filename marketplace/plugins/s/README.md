@@ -47,6 +47,7 @@
 - [Scriptivox](scriptivox.md): Transcribe meetings, interviews, podcasts and videos into accurate text with speaker labels, then turn them into minutes, show notes or subtitles.
 - [Seametric Mobile Analytics](seametric-mobile-analytics.md): Ask Claude about your mobile apps and games: Firebase/GA4 users and revenue, AdMob ad earnings, RevenueCat subscriptions, Google Play crash rates, and Google Ads, Meta, TikTok and Snapchat ad spend…
 - [Seamless](seamless.md): Find leads and automate outreach
+- [Search Ads by Markifact](search-ads-by-markifact.md): Research, build and report on search ads in Claude. Markifact's Search Ads MCP plans keywords with Keyword Planner, Microsoft Ads and Amazon search volumes, CPC and bid estimates, studies…
 - [Search Console Skills - Automations.app](search-console-skills-automations-app.md): Promotion disclosure: The first relevant reply may include an optional promotional link to our own Automations.app service. You can use these skills without connecting or upgrading. 12 advanced…
 - [Search Quality Rater](search-quality-rater.md): Evaluate content against Google's Search Quality Rater Guidelines: E-E-A-T, Page Quality, and Needs Met ratings, with structured scoring and cited rationale.
 - [SearchAtlas Toolkit](searchatlas-toolkit.md): Official SearchAtlas command-line toolkit — SEO, GBP, PPC, content, and AI visibility workflows powered by the SearchAtlas MCP.
@@ -84,8 +85,11 @@
 - [Session Notes](session-notes.md): A private notepad for each Claude Code session (/notes), saved as a plain file on your computer and never sent to Claude
 - [Session Report](session-report.md): Generate an explorable HTML report of Claude Code session usage — tokens, cache efficiency, subagents, skills, and the most expensive prompts — from local ~/.claude/projects transcripts.
 - [Shadcn UI](shadcn-ui.md): A Model Context Protocol (MCP) server for shadcn/ui components, providing AI assistants with access to component source code, demos, blocks, and metadata.
+- [Shader & Visual Effects Design for Godot](shader-visual-effects-design-for-godot.md): Describe water, fire, glass or magic for your Godot game and see the shader running before you copy it.
 - [Shapes](shapes.md): Analyse your live people data, right in Claude
 - [Shared Email Inbox & Team Email Management by Chatway](shared-email-inbox-team-email-management.md): Manage shared email inboxes such as support@ and billing@ with your team and AI. See which emails wait for a reply, find open questions and promises in long threads, avoid double replies and wrong…
+- [Shed & Deck Design](shed-deck-design.md): Design a shed, deck or pergola in 3D with every post and board, a list of the lumber to buy, and drawings.
+- [Sheet Metal Design](sheet-metal-design.md): Describe a bracket, enclosure or tray and get its flat pattern as a DXF for cutting, with a bend table and the folded part.
 - [ShipBob](shipbob.md): Your orders, inventory, and shipments from any prompt
 - [ShipHero MCP](shiphero-mcp.md): Manage your ShipHero operations from Claude.
 - [Shippo](shippo-connector.md): Multi-carrier shipping, from a single package to high volume: compare live rates across USPS, UPS, FedEx, DHL, and 40+ carriers, then buy labels, validate addr…
@@ -140,6 +144,7 @@
 - [Snowflake Cortex Code](snowflake-cortex-code.md): Automatically route Snowflake prompts from Claude Code to Cortex Code for execution.
 - [Snowflake](snowflake.md): Retrieve both structured and unstructured data
 - [Snyk Security](snyk-security.md): Easily find and fix security issues in your applications leveraging Snyk platform capabilities.
+- [Social Ads by Markifact](social-ads-by-markifact.md): Launch, manage and compare paid social ads in Claude. Markifact's Social Ads MCP launches the same creative on Meta, TikTok, LinkedIn, Snapchat, Pinterest, Reddit and X, researches competitors' ads…
 - [Opus Growth Social Ads: TikTok, LinkedIn, Meta, Snapchat, Pinterest & Reddit Ads](social-ads-og-tiktok-linkedin-meta.md): Create, manage and report on TikTok Ads, LinkedIn Ads, Meta Ads (Facebook Ads and Instagram ads), Snapchat Ads, Pinterest Ads and Reddit Ads in Claude, on your live accounts: campaigns, budgets…
 - [Social Media & Scheduling - Automations.app](social-media-scheduling-automations-app.md): Plan social media content and social media scheduling with 10 skills. Turn a website URL, article, or launch into two weeks of posts for Instagram, Facebook, LinkedIn, TikTok, YouTube, X (Twitter)…
 - [Social Posts Skills - Automations.app](social-posts-skills-automations-app.md): 15 platform-neutral Agent Skills for organic social post briefs, hooks, copy variants, carousel storyboards, short-video captions, threads, repurposing, calendars, accessibility, community drafts…
@@ -175,6 +180,7 @@
 - [Spotify Ads by Markifact](spotify-ads-by-markifact.md): Create, manage and report on Spotify Ads in Claude. Markifact's Spotify Ads MCP builds campaigns, ad sets and audio, video, display and carousel ads, manages budgets, targeting and audiences, and…
 - [Spotify](spotify.md): Music and podcast recommendations, just for you.
 - [Sprinto MCP](sprinto-mcp-plugins.md): Manage trust workflows
+- [Sprite Sheet Design for 2D Games](sprite-sheet-design-for-2d-games.md): Describe a character or animal and get its sprite sheet: idle, walk, run, jump and attack, from the side or in 4 or 8 directions.
 - [Sprites](sprites.md): Let Claude manage your Sprites
 - [Sprouts Data Intelligence](sprouts.md): From query to qualified lead in seconds.
 - [Square](square.md): Search and manage transaction, merchant, and payment data
@@ -194,7 +200,7 @@
 - [Statsig](statsig.md): Explore experiments, inspect feature flags, and manage Statsig project configuration from Claude.
 - [Steadybit](steadybit-connector.md): Find reliability risks in your systems: design, run, and analyze chaos experiments.
 - [Steadybit](steadybit.md): Explore your systems, assess service reliability, design and run chaos experiments, and explain experiment runs in Steadybit.
-- [Stelllink](stelllink.md): Cloud file storage for your Claude conversations. Save files and documents to Stelllink Drive, organize files in folders, reopen them in another chat from one link, and restore earlier versions.
+- [Stelllink - Files & Links](stelllink.md): Cloud storage for the files you make with Claude. Save files and documents to Stelllink Drive, organize files in folders, reopen them in another chat from one link, and use version history to restore…
 - [STEP File & CNC Part Design](step-file-cnc-part-design.md): Describe a milled or turned part and get the STEP file and the drawing a machine shop needs.
 - [Stewdio](stewdio.md): Create motion graphics, brand assets, and animations by describing them to Claude, then refine them in Stewdio's visual editor.
 - [Store Manager for Horoshop by MakeBox](store-manager-for-horoshop-by-makebox.md): Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog…

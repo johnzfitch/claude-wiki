@@ -1,19 +1,19 @@
 ---
 title: "Ankra"
 source_url: https://claude.com/marketplace/plugins/ankra
-description: "Build, ship and operate Kubernetes with Ankra. Connects the hosted Ankra MCP server and adds agent skills for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, observability, security and troubleshooting, plus slash commands to stand up a cluster, ship a service and triage a failure. Some tools pass work to Ankra AI, a model service run by Ankra AB through OpenRouter and Groq; the README…"
-updated: 2026-12-28
+description: "Connect a repository. Ankra builds it, deploys it on Kubernetes and helps your team and AI agents keep it running, on your cloud or your own servers. Ask Claude to put your GitHub repository online, or which of your clusters need attention and why. New to Ankra? Ask for a playground, a small Kubernetes cluster we run for you, free for 24 hours with no card. Also covers Helm add-ons, GitOps…"
+updated: 2027-01-01
 ---
 
 # Ankra
 
-Build, ship and operate Kubernetes with Ankra. Connects the hosted Ankra MCP server and adds agent skills for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, observability, security and troubleshooting, plus slash commands to stand up a cluster, ship a service and triage a failure. Some tools pass work to Ankra AI, a model service run by Ankra AB through OpenRouter and Groq; the README says which.
+Connect a repository. Ankra builds it, deploys it on Kubernetes and helps your team and AI agents keep it running, on your cloud or your own servers. Ask Claude to put your GitHub repository online, or which of your clusters need attention and why. New to Ankra? Ask for a playground, a small Kubernetes cluster we run for you, free for 24 hours with no card. Also covers Helm add-ons, GitOps, CI/CD, secrets, logs, security and cost. Some tools pass work to Ankra AI, a model service run by Ankra AB
 
 [Add to Claude](https://claude.ai/plugins/id/3cc8d445-da88-4f80-8baf-548cf928baa7%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** Ankra
-- **Categories:** Engineering, APIs, Code, Dependencies and packages, Logs and errors, Automation and workflows, Pull requests, Servers and cloud
+- **Categories:** Engineering, Code, Dependencies and packages, Logs and errors, Automation and workflows, Pull requests, Servers and cloud
 - **Source:** [GitHub](https://github.com/ankraio/agent-plugins/tree/HEAD/plugins/ankra)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://ankra.ai/), [Documentation](https://docs.ankra.ai/integrations/agent-skills), [Support](https://github.com/ankraio/agent-plugins/issues), [Privacy policy](https://ankra.ai/privacy), [Terms of service](https://ankra.ai/terms)

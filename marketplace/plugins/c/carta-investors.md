@@ -2,7 +2,7 @@
 title: "Carta Investors"
 source_url: https://claude.com/marketplace/plugins/carta-investors
 description: "Carta Investors plugin — write-capable skills for querying and updating investors data, performance benchmarks, regulatory reporting, AGM deck generation, brand extraction, and more via the Carta MCP server"
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Carta Investors
@@ -19,7 +19,7 @@ claude plugin install carta-investors@claude-plugins-official
 
 - **Developer tier:** Verified
 - **Install in:** Claude Code
-- **Categories:** Finance, Financial services, APIs, Databases, Designs and media, Files and documents
+- **Categories:** Finance, Financial services, APIs, Contacts and leads, Databases, Designs and media, Files and documents
 - **Safety and access:** Can run code without asking
 - **Source:** [GitHub](https://github.com/carta/plugins/tree/HEAD/plugins/carta-investors)
 - **Listed:** April 2026

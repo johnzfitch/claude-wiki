@@ -1,13 +1,13 @@
 ---
-title: "Flask"
+title: "Flask Video Review"
 source_url: https://claude.com/marketplace/plugins/flask
-description: "Make better videos by giving better feedback. Talk and draw over the video to share what you really mean, and your agent makes the next version from it. For Flask (flask.do), the video review app, not the Python web framework."
-updated: 2026-12-29
+description: "Video review and recorded feedback for Claude Code. Upload renders, let humans talk and draw over the cut, and iterate version by version. For Flask (flask.do), not the Python web framework."
+updated: 2027-01-01
 ---
 
-# Flask
+# Flask Video Review
 
-Make better videos by giving better feedback. Talk and draw over the video to share what you really mean, and your agent makes the next version from it. For Flask (flask.do), the video review app, not the Python web framework.
+Video review and recorded feedback for Claude Code. Upload renders, let humans talk and draw over the cut, and iterate version by version. For Flask (flask.do), not the Python web framework.
 
 [Add to Claude](https://claude.ai/plugins/id/cede72eb-2e1f-4809-8f41-b1c98591f8f0%40anthropic-plugin-directory)
 

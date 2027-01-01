@@ -2,7 +2,7 @@
 title: "Jobs"
 source_url: https://www.anthropic.com/careers/jobs
 description: "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # Jobs
@@ -318,6 +318,7 @@ updated: 2026-12-30
 - [Senior Manager, Infrastructure Lease Accounting](https://job-boards.greenhouse.io/anthropic/jobs/5357951008): San Francisco, CA | Seattle, WA
 - [SOX and Internal Audit Lead, IT](https://job-boards.greenhouse.io/anthropic/jobs/5512137008): San Francisco, CA
 - [SOX and Internal Audit, Corporate Accounting](https://job-boards.greenhouse.io/anthropic/jobs/5513054008): San Francisco, CA
+- [SOX Lead, Technical Accounting](https://job-boards.greenhouse.io/anthropic/jobs/5514304008): San Francisco, CA
 - [SOX, Order-to-Cash](https://job-boards.greenhouse.io/anthropic/jobs/5512234008): San Francisco, CA
 - [Staff Software Engineer, Finance Engineering](https://job-boards.greenhouse.io/anthropic/jobs/5457716008): New York City, NY; San Francisco, CA; Seattle, WA
 - [Strategic Deals Lead, Compute & Infrastructure](https://job-boards.greenhouse.io/anthropic/jobs/5418014008): San Francisco, CA

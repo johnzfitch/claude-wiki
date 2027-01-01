@@ -2,7 +2,7 @@
 title: "Connect a gateway"
 source_url: https://claude.com/docs/claude-tag/admins/federated-access/connect-a-gateway
 description: "Connect a gateway you run so Claude Tag can call your internal services with a short-lived identity token instead of a stored credential. Covers what the gateway must check, how to register it in the console, and how to verify the connection."
-updated: 2026-12-31
+updated: 2027-01-01
 ---
 
 # Connect a gateway
@@ -52,7 +52,7 @@ With the sample gateway, set `audience` in `config.yaml` to your registered addr
 
 By default the sample accepts only the subjects listed under `principals`; an agent that isn't listed gets 403, and the sample logs its full subject. Before you add a logged subject to `principals`, check that it starts with your **Subject prefix**. Don't add a subject that fails this check, and remove any listed subject that fails it. To accept every agent in your organization instead, add an `organization_principals` entry keyed by your **Subject prefix**. The control subject still needs its exact `principals` entry either way.
 
-Never forward the Claude Tag token downstream; replace the `Authorization` header with your own credential.
+Never forward the Claude Tag token downstream; replace the `Authorization` header with your own credential. Treat the request's path as untrusted, and add your credential only after checking that the exact address you're about to call still points at your own service, and that the service will read it as a route the agent may use.
 
 ## Register the gateway in the console
 

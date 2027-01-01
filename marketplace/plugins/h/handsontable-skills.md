@@ -2,7 +2,7 @@
 title: "Handsontable Skills"
 source_url: https://claude.com/marketplace/plugins/handsontable-skills
 description: "Claude skills for Handsontable DataGrid (JavaScript data grid component) and HyperFormula (headless spreadsheet calculation engine)"
-updated: 2026-12-30
+updated: 2027-01-01
 ---
 
 # Handsontable Skills
@@ -22,4 +22,4 @@ Claude skills for Handsontable DataGrid (JavaScript data grid component) and Hyp
 ### Skills
 
 - **handsontable**: Use this skill whenever the user asks about Handsontable DataGrid — a JavaScript data grid with spreadsheet-like UX. Triggers include: mentions of "handsontable", "HotTable", "data grid", "@handsontab…
-- **hyperformula**: Use this skill when the user works with HyperFormula (HF) — a headless, open-source TypeScript spreadsheet calculation engine. Use it when the user: mentions HyperFormula or HF; wants to integrate Exc…
+- **hyperformula**: Use this skill when the user works with HyperFormula (HF) — a headless, TypeScript spreadsheet calculation engine. Use it when the user: mentions HyperFormula or HF; wants to integrate Excel-like form…

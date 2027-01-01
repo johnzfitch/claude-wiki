@@ -66,6 +66,7 @@
 - [LinkTwin](linktwin.md): Create short links and deep links that open YouTube, Amazon, Spotify and 100+ apps, QR codes, UTM links and click analytics in your LinkTwin account. Sign in with LinkTwin, no API key needed.
 - [Liquid LSP](liquid-lsp.md): LSP integration for Shopify Liquid templates via the Shopify CLI theme language server.
 - [Liquid Skills](liquid-skills.md): Liquid language fundamentals, CSS/JS/HTML coding standards, and WCAG accessibility patterns for Shopify themes
+- [LISP Routines for CAD](lisp-routines-for-cad.md): Say what your CAD program should do for you and get an AutoLISP routine that has run on a test drawing.
 - [Listen Labs](listen-labs.md): Analyze user insights from Listen Labs
 - [Litera](litera.md): Compare documents with a legal-grade redline and search your firm’s clients, matters, relationships, finances, and experience, all inside Claude.
 - [Litigation Legal](litigation-legal.md): Manages the litigation portfolio — matters, deadlines, holds, demands, outside counsel — and does the work: claim charts (patent and civil), chronologies, depo prep, privilege logs, brief drafting…

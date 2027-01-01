@@ -8,6 +8,7 @@
 - [Fakechat](fakechat.md): Localhost iMessage-style web chat for Claude Code — test surface with file upload and edits. No tokens, no access control.
 - [Fantastical](fantastical.md): Read events and tasks, create new items, make basic edits, and delete items from Fantastical for Mac.
 - [Faraday](faraday.md): Get the context you need to engage your customers effectively
+- [Farming & Cozy Game Design](farming-cozy-game-design.md): Describe a cozy game and play it: a farm, a village or a small shop that grows from day to day.
 - [Fastly Agent Toolkit](fastly-agent-toolkit.md): Fastly development tools and platform skills
 - [Fastmail](fastmail.md): An MCP server for Fastmail customers and accounts
 - [Fathom – Your Meeting Intelligence Layer](fathom.md): Your meeting notes, transcripts, and context – now part of every Claude conversation
@@ -37,6 +38,7 @@
 - [Find Your Great](find-your-great.md): Understand your work impact — ask about what you actually did, decided, and changed.
 - [Fingerprint](fingerprint-connector.md): Fraud prevention through device intelligence. Query identification events and manage your Fingerprint workspace to detect bots, account takeovers, and suspicio…
 - [Fingerprint](fingerprint.md): Fingerprint Device Intelligence
+- [Finish Line](finish-line.md): Shows when Claude expects to finish the current work and the minutes left, next to the model, effort and usage limits, in one line under the prompt. Finish times are corrected from how long past work…
 - [FINNY](finny.md): Your FINNY campaigns, website visitor tracking, and prospect uploads in Claude.
 - [Firebase](firebase.md): Google Firebase MCP integration. Manage Firestore databases, authentication, cloud functions, hosting, and storage. Build and manage your Firebase backend directly from your development workflow.
 - [Firecrawl](firecrawl-connector.md): Search and extract web data
@@ -50,9 +52,9 @@
 - [Fiscal.ai](fiscal-ai.md): Source-linked public-company financial data and research through the production Fiscal.ai MCP.
 - [Fitch Solutions](fitch-solutions.md): Fitch credit intelligence, inside your AI workflow
 - [Fiverr](fiverr-mcp.md): Find and hire freelancers
-- [Flai Google](flai-google.md): Read-only Google Ads and Google Analytics 4 (GA4) analysis with skills for wasted spend, search terms, negative keywords, key event checks, landing pages and conversions.
+- [Flai Google](flai-google.md): Read-only Google Ads and Google Analytics 4 (GA4) analysis with skills for Google Ads account audits, wasted spend, search terms, negative keywords, key event checks, landing pages and conversions.
 - [Flaim Fantasy](flaim-fantasy.md): Fantasy sports analysis across ESPN, Yahoo, and Sleeper. Get roster advice, standings, matchups, waiver wire picks, and start/sit decisions for football, baseball, basketball, and hockey. Flaim only…
-- [Flask](flask.md): Make better videos by giving better feedback. Talk and draw over the video to share what you really mean, and your agent makes the next version from it. For Flask (flask.do), the video review app…
+- [Flask Video Review](flask.md): Video review and recorded feedback for Claude Code. Upload renders, let humans talk and draw over the cut, and iterate version by version. For Flask (flask.do), not the Python web framework.
 - [Flexpa](flexpa.md): All your health records, from your doctor's office to your health insurance, in one place
 - [Flexport](flexport.md): Make global trade so easy that there will be more of it.
 - [Flint](flint.md): Build and manage websites with Flint's AI website builder through natural conversation.

@@ -1,22 +1,22 @@
 ---
 title: "OneSignal"
 source_url: https://claude.com/marketplace/plugins/onesignal
-description: "OneSignal onboarding for coding agents: install the OneSignal SDK, set up your push credentials, and verify that a real notification reaches your device."
-updated: 2026-12-28
+description: "Use OneSignal in Claude to send email, push notifications, and SMS, create in-app messages, build Journeys and segments, compare campaign results, and set up the OneSignal SDK."
+updated: 2027-01-01
 ---
 
 # OneSignal
 
-OneSignal onboarding for coding agents: install the OneSignal SDK, set up your push credentials, and verify that a real notification reaches your device.
+Use OneSignal in Claude to send email, push notifications, and SMS, create in-app messages, build Journeys and segments, compare campaign results, and set up the OneSignal SDK.
 
 [Add to Claude](https://claude.ai/plugins/id/7d5c50b2-217d-4380-bb16-2c09f680b79e%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Works with:** Claude Code
-- **Categories:** Engineering, Code, Servers and cloud
+- **Categories:** Marketing, Code, Email and messages, Servers and cloud
 - **Source:** [GitHub](https://github.com/onesignal/onesignal-agent-plugin)
 - **Listed:** September 2026
-- **More info:** [Developer website](https://documentation.onesignal.com/), [Documentation](https://documentation.onesignal.com/), [Support](https://github.com/OneSignal/onesignal-agent-plugin/issues), [Privacy policy](https://onesignal.com/privacy_policy), [Terms of service](https://onesignal.com/tos)
+- **More info:** [Developer website](https://onesignal.com/), [Documentation](https://documentation.onesignal.com/docs/en/model-context-protocol), [Support](https://github.com/OneSignal/onesignal-agent-plugin/issues), [Privacy policy](https://onesignal.com/privacy_policy), [Terms of service](https://onesignal.com/tos)
 
 The OneSignal plugin onboards your own app onto OneSignal from Claude Code. Point Claude at your project and it detects your platform, installs and initializes the OneSignal SDK, sets up your push credentials, and then proves the integration works by sending a real test notification to your device. It supports web, iOS, Android, React Native, Expo, Flutter, Cordova, Ionic, Capacitor and Unity projects.
 

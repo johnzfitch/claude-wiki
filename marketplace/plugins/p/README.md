@@ -31,6 +31,7 @@
 - [Patlytics](patlytics.md): Prior art, claims, and portfolio search
 - [Patsnap IP Plugin](patsnap-ip-plugin.md): Patent search, analytics and IP intelligence in your AI assistant, for prior art, FTO, landscapes and more. Every finding traceable to its source.
 - [Patsnap Life Sciences Plugin](patsnap-life-sciences-plugin.md): Assess targets, compare clinical outcomes, track competitor pipelines and deals, and check drug patents.
+- [Patsnap Value Engineering](patsnap-value-engineering.md): Explore new design concepts, assess feasibility and reduce product costs with TRIZ, DFMA, patent insights and engineering case studies.
 - [Paubox](paubox.md): HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices
 - [Paxton Legal Research](paxton-legal-research.md): Research U.S. law in Claude—with citations you can open and verify.
 - [Paybooc](paybooc-shopping-rewards.md): Paybooc Shopping Rewards links and reward rates for partner online stores
@@ -101,9 +102,10 @@
 - [Playground](playground.md): Creates interactive HTML playgrounds — self-contained single-file explorers with visual controls, live preview, and prompt output with copy button
 - [PlayMCP](playmcp.md): Connect and use PlayMCP servers in your toolbox
 - [Playwright](playwright.md): Browser automation and end-to-end testing MCP server by Microsoft. Enables Claude to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing…
+- [PLC & Ladder Logic Design](plc-ladder-logic-design.md): Describe a machine and get its PLC program, tried on a simulated machine, with ladder diagram and timing.
 - [Pliant](pliant.md): Query and manage your Pliant corporate spend, cards, team, and accounting directly in Claude.
 - [Plintify](plintify.md): Il mestiere della documentazione edile italiana per Claude: computo metrico dalle carte del progetto, capitolato, POS, SAL, verbale dei nuovi prezzi, cronoprogramma, chiusura del cantiere e computi…
-- [Ploten](ploten.md): Work alongside Claude Code in the Power BI report you have open. Ask for a page or a chart and Ploten adds it in Power BI Desktop. Drag things where you want them, then ask Claude to carry on. It…
+- [Ploten for Power BI](ploten.md): Build Power BI dashboards with Claude. Ask for a page or a chart, and Ploten adds it to the report you have open in Power BI Desktop. There's no reload, and your unsaved work stays. Work alongside…
 - [Plotly Cloud](plotly-cloud.md): Build and deploy Plotly Dash apps to Plotly Cloud from a conversation with Claude.
 - [Ploy](ploy.md): Make your website self-optimizing. Grow revenue.
 - [Plugin Developer Toolkit](plugin-dev.md): Plugin development toolkit with skills for creating agents, commands, hooks, MCP integrations, and comprehensive plugin structure guidance
@@ -177,6 +179,7 @@
 - [Pulumi](pulumi.md): Build cloud infrastructure with Pulumi. Skills for writing infrastructure as code, troubleshooting deployments, managing secrets, and migrating from Terraform, CloudFormation, AWS CDK, or Azure ARM.
 - [Pursuit](pursuit.md): Find & Win Public Sector Opportunities Early
 - [Pushwoosh ManyMoney](pushwoosh-manymoney.md): Drive your Pushwoosh project in natural language — build segments, presets, and customer journeys, diagnose delivery, and analyze campaign performance, right f…
+- [Puzzle Game Design](puzzle-game-design.md): Describe a puzzle game and play it: your own rules, and a solver that checks the levels.
 - [Pydantic AI](pydantic-ai.md): Write accurate Pydantic AI code from the start. Up-to-date patterns, decision trees, and common gotchas for agents, t...
 - [Pylon](pylon.md): Search and manage Pylon support issues
 - [Pyright LSP](pyright-lsp.md): Python language server (Pyright) for type checking and code intelligence

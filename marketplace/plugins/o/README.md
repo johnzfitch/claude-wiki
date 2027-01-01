@@ -18,7 +18,7 @@
 - [OnChainDiligence](onchaindiligence.md): Inspect autonomous payments before execution and independently verify evidence afterward.
 - [OnePay](onepay.md): Get answers about your OnePay accounts from Claude
 - [OneSignal](onesignal-connector.md): Agentic access to OneSignal’s customer engagement platform for messaging, users, and analytics.
-- [OneSignal](onesignal.md): OneSignal onboarding for coding agents: install the OneSignal SDK, set up your push credentials, and verify that a real notification reaches your device.
+- [OneSignal](onesignal.md): Use OneSignal in Claude to send email, push notifications, and SMS, create in-app messages, build Journeys and segments, compare campaign results, and set up the OneSignal SDK.
 - [Oneteam](oneteam.md): The modern Employee Experience platform to connect, train, and retain the people who represent your brand every day.
 - [Onfire](onfire.md): GTM intelligence, prospecting, and buying signals
 - [OnlyFonts](onlyfonts.md): Ask Claude for free fonts and icons for whatever you are making, and get the code to use them on a website. Ask for a font like a paid one and get the closest free fonts, each shown in your own…

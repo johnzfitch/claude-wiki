@@ -124,6 +124,7 @@
 - [CMO Studio](cmo-studio.md): Put apps online from Claude Code, Cursor or any AI agent: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place. The agent does the work over…
 - [CMS Coverage](cms-coverage.md): Access the CMS Coverage Database
 - [中央社新聞 CNA TAIWAN NEWS](cna-mcp.md): 把中央社可信新聞接進你的 AI｜Taiwan CNA news, sourced answers
+- [CNC Router Design](cnc-router-design.md): Describe a sign, a tray or a panel and get the G-code for your CNC router, cut in a simulation first.
 - [Cobrief](cobrief.md): Search European procurement data and manage your tender pipeline.
 - [CockroachDB](cockroachdb.md): CockroachDB plugin for Claude Code — explore schemas, write SQL, debug queries, manage clusters
 - [CoCounsel Legal](cocounsel-legal-connector.md): Thomson Reuters CoCounsel Legal, in Claude
