@@ -2,7 +2,7 @@
 title: "Disconnects and time limits in SSH remote sessions"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-disconnects
 description: "See what keeps running on an SSH host when Claude Desktop disconnects, let long turns finish, alert users, and set a time limit"
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # Disconnects and time limits in SSH remote sessions
@@ -100,7 +100,7 @@ For a turn that may outlast the credential, have the user keep the device awake 
 * **Identity provider sign-in**: the identity provider must issue a refresh token.
 * **LLM gateway**: the gateway must answer an expired token with HTTP 401 or 403. Renewal after a 403 requires Claude Desktop 5.11492.5 or later.
 
-If the host's [launcher](code-launcher.md) starts Claude Code, or the engine signs in with [the host's own AWS profile](ssh-bedrock.md#amazon-bedrock-with-a-named-profile), Claude Desktop passes no inference credential, so it renews none.
+If the host's [launcher](code-launcher.md) starts Claude Code, or the engine uses [an AWS or Google sign-in on the host](ssh-remote-sessions.md#sign-in-on-the-host-with-aws-or-google), Claude Desktop passes no inference credential, so it renews none.
 
 ### Use a credential that outlives the turn
 

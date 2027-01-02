@@ -1,13 +1,13 @@
 ---
-title: "Google Tag Manager Skills by PaidSync.ai"
+title: "Google Tag Manager Skills by PaidSync.ai for GTM"
 source_url: https://claude.com/marketplace/plugins/google-tag-manager-skills-by-paidsync-ai
-description: "Google Tag Manager skills: container audit, conversion tags check, consent mode check, tag build, publish review with rollback, and cleanup of unused tags, triggers and variables. Work from your container export, or live through the bundled PaidSync connector and the skills ask for your approval before any change."
-updated: 2026-12-28
+description: "Connect Google Tag Manager to Claude and audit, build and clean your GTM container by asking. PaidSync.ai's Google Tag Manager connector (MCP) and skills check conversion tags for Google Ads, Meta Ads and GA4, check consent mode, build tags, review a version before you publish with a way back, and clean up unused tags, triggers and variables. Live, or from your container export. The skills show…"
+updated: 2027-01-02
 ---
 
-# Google Tag Manager Skills by PaidSync.ai
+# Google Tag Manager Skills by PaidSync.ai for GTM
 
-Google Tag Manager skills: container audit, conversion tags check, consent mode check, tag build, publish review with rollback, and cleanup of unused tags, triggers and variables. Work from your container export, or live through the bundled PaidSync connector and the skills ask for your approval before any change.
+Connect Google Tag Manager to Claude and audit, build and clean your GTM container by asking. PaidSync.ai's Google Tag Manager connector (MCP) and skills check conversion tags for Google Ads, Meta Ads and GA4, check consent mode, build tags, review a version before you publish with a way back, and clean up unused tags, triggers and variables. Live, or from your container export. The skills show each change first and wait for your approval.
 
 [Add to Claude](https://claude.ai/plugins/id/5b7bb434-02a5-44ad-a057-53bf9697591f%40anthropic-plugin-directory)
 

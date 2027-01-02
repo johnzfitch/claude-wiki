@@ -25,7 +25,7 @@
 - [FiftyOne](fiftyone.md): Build high-quality datasets and computer vision models. Visualize datasets, analyze models, find duplicates, run infe...
 - [Figma](figma-connector.md): Generate diagrams and better code from Figma context
 - [Figma](figma.md): Figma integration: access design files, extract components, read tokens, translate to code. Bridge design-development gap.
-- [File Your Taxes](file-your-taxes.md): E-file your tax return from your AI assistant; you review and sign on one hosted page.
+- [File Your Taxes](file-your-taxes.md): Let Claude file your taxes directly with the IRS. Terminal Tax is tax software: it calculates and checks your return; you review and sign on one private page.
 - [Files.com](files-com.md): The Secure File Orchestration Platform
 - [Filesystem](filesystem.md): Let Claude access your filesystem to read and write files.
 - [Filevine](filevine-api.md): Connect Claude to Filevine through the Filevine API to securely access and work with Filevine data and functionality.

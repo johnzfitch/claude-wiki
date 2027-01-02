@@ -2,7 +2,7 @@
 title: "Infrahub"
 source_url: https://claude.com/marketplace/plugins/infrahub
 description: "A Claude Code plugin to support developing on top of Infrahub. Includes skills for schemas, objects, checks, generators, transforms, menus, data analysis, repo auditing, concept teaching, and ecosystem issue reporting."
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Infrahub
@@ -13,7 +13,7 @@ A Claude Code plugin to support developing on top of Infrahub. Includes skills f
 
 - **Developer tier:** Verified
 - **Made by:** OpsMill
-- **Categories:** Engineering, Code, Databases, Files and documents, Logs and errors, Automation and workflows, Servers and cloud
+- **Categories:** Engineering, Code, Databases, Files and documents, Logs and errors, Automation and workflows, Reference docs, Servers and cloud
 - **Source:** [GitHub](https://github.com/opsmill/infrahub-skills)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://opsmill.com/), [Documentation](https://docs.infrahub.app/skills), [Support](https://github.com/opsmill/infrahub-skills/issues), [Privacy policy](https://opsmill.com/privacy-policy/)
@@ -22,7 +22,7 @@ A Claude Code plugin to support developing on top of Infrahub. Includes skills f
 
 ### Skills
 
-- **infrahub-analyzing-data**: Analyzes and correlates live Infrahub data via the MCP server — answers operational questions, detects drift, and investigates impact. TRIGGER when: querying infrastructure data, checking compliance,…
+- **infrahub-analyzing-data**: Compares live Infrahub data with a policy or a design via the MCP server — finds compliance violations, drift and gaps. TRIGGER when: checking live data against a policy, naming convention, required v…
 - **infrahub-analyzing-diagnostics**: Analyze an already-collected infrahub-collect diagnostic bundle — traceback and failure triage across service logs, incident correlation, and known-issue matching against opsmill/infrahub GitHub issue…
 - **infrahub-auditing-repo**: Audits an Infrahub repository against best practices and rules, producing a structured compliance report. TRIGGER when: reviewing repo for compliance, onboarding to existing project, pre-deployment va…
 - **infrahub-collecting-diagnostics**: Collect a redacted local diagnostic bundle (logs, config, version, state) for an OpsMill expert hand-off. TRIGGER when: Infrahub is broken/failing/erroring, the user asks for help debugging, wants to…

@@ -2,7 +2,7 @@
 title: "Deploy and restrict hooks"
 source_url: https://claude.com/docs/third-party/claude-desktop/hooks
 description: "Run a hook for every user of Claude Desktop on 3P, turn off the hooks that users add, and make hooks work on Windows devices without Git."
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Deploy and restrict hooks
@@ -50,7 +50,7 @@ A plugin's source decides where its hooks run:
 | Your [marketplaces](plugin-marketplaces.md) | Yes | Yes |
 | The [`org-plugins/` directory](organization-plugins.md) | Yes | No |
 | Uploaded by the user | Yes | Yes |
-| Installed by the user from another marketplace | If installed outside **Code** | If installed for Claude Code |
+| Installed by the user from another marketplace | If installed outside **Code** | If installed for Claude Code. In local Code sessions in Claude Desktop 20.12914.0 or later, also [most plugins installed outside **Code**](extensions.md#user-extensions) |
 
 Hooks in chats require Claude Desktop 1.52386.0 or later, and marketplace hooks in Code sessions require 1.32352.0 or later. In an SSH session, plugin hooks [run on the remote host, within limits](ssh-plugins.md#plugin-hooks-on-the-remote-host).
 

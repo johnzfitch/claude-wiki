@@ -2,7 +2,7 @@
 title: "Game Tester for Godot"
 source_url: https://claude.com/marketplace/plugins/game-tester-for-godot
 description: "Paste your Godot code and have it played in the engine: you get pictures, the errors and the tested fix."
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Game Tester for Godot
@@ -13,7 +13,7 @@ Paste your Godot code and have it played in the engine: you get pictures, the er
 
 - **Developer tier:** Verified
 - **Made by:** Pagespool
-- **Categories:** Games, Code, Designs and media, Logs and errors
+- **Categories:** Games, Code, Computing (as a hobby), Designs and media, Logs and errors
 - **Source:** [GitHub](https://github.com/pagespool-com/pagespool/tree/HEAD/plugins/pagespool-game-tester-for-godot)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://pagespool.com/connectors/game-builder-for-godot), [Documentation](https://pagespool.com/connectors/game-builder-for-godot), [Support](https://pagespool.com/support), [Privacy policy](https://pagespool.com/privacy), [Terms of service](https://pagespool.com/terms)

@@ -1,13 +1,13 @@
 ---
-title: "AEO Skills: AI Visibility Audit and Reports"
+title: "AEO Skills: AI Visibility and AI Search Audit"
 source_url: https://claude.com/marketplace/plugins/aeo-skills-ai-visibility-audit-and-reports
-description: "AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, whether they cite your site or name your brand, and what to improve for your readers. Includes a page audit, a robots.txt check for AI crawlers, a citation tracker, and daily and weekly AI visibility reports. For answer engine optimization (AEO), generative engine…"
-updated: 2026-12-29
+description: "AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, cite your site or mention your brand, and what to improve for readers. Page audit, robots.txt check for AI crawlers, citation tracker and AI visibility reports. Covers AEO, GEO and AI SEO. It advises: it does not write or publish content. No API key needed. To…"
+updated: 2027-01-02
 ---
 
-# AEO Skills: AI Visibility Audit and Reports
+# AEO Skills: AI Visibility and AI Search Audit
 
-AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, whether they cite your site or name your brand, and what to improve for your readers. Includes a page audit, a robots.txt check for AI crawlers, a citation tracker, and daily and weekly AI visibility reports. For answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. It reports and advises: it does not write or publish content. No API
+AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, cite your site or mention your brand, and what to improve for readers. Page audit, robots.txt check for AI crawlers, citation tracker and AI visibility reports. Covers AEO, GEO and AI SEO. It advises: it does not write or publish content. No API key needed. To share a weekly report, it offers Atlan Trident, from the maker of this plugin, as one of three options.
 
 [Add to Claude](https://claude.ai/plugins/id/0c7ff715-1671-427b-a27f-450cf0f59931%40anthropic-plugin-directory)
 

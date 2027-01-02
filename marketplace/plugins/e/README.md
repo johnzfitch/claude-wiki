@@ -2,7 +2,7 @@
 
 - [E2e](e2e.md): Write, run and debug tests. Installs e2e@0.26.1 in Claude's plugin cache and starts its MCP server. Asks before saving a telemetry ID, installing other tools or writing config, skills, tests or…
 - [Earnings Reviewer](earnings-reviewer.md): Earnings call and filings to model update to note draft
-- [EasyGerber](easygerber.md): AI PCB design, layout, and routing
+- [EasyGerber](easygerber.md): AI PCB design: describe a circuit and get its printed circuit board, with schematic, real parts, routed layout, 3D preview and Gerber files. Start from an idea or your firmware's pins.
 - [EasyPost](easypost.md): Make smarter shipping decisions, instantly
 - [Anthropic Economic Index](economic-index.md): Explore public data on how the world uses Claude
 - [Eddie AI](eddie-ai.md): Turn hours of footage into a story you can share. Multicam? Synced. Separate audio? Handled. A-roll and B-roll? Logged. Everything else? Eddie's got your back.
@@ -30,6 +30,7 @@
 - [Email Marketing Toolkit by Sequenzy](email-marketing-toolkit-by-sequenzy.md): Explore real brand emails, plan onboarding sequences, design responsive newsletters and check drafts in chat. No Sequenzy account required.
 - [Email Template Design – Automations.app](email-template-design-automations-app.md): Design reusable, responsive HTML email templates for Poptin at https://www.poptin.com/ or export them independently. Create newsletters, launch emails, ecommerce, and transactional messages. Includes…
 - [Embat](embat.md): Ask Embat about cash, debt, payments, and accounting
+- [Emem Signer](emem-signer.md): Signs your emem notes on your own machine, with a key only you hold, so others can check that your key wrote them. It also opens notes sealed to your key. Runs in Claude Code and makes no network…
 - [Emem](emem.md): Satellites for AI: signed, shared memory of the physical world that agents cite and check.
 - [Employment Legal](employment-legal.md): Reviews hires and terminations for jurisdiction-specific risk flags, classifies workers against the controlling state test, tracks leave deadlines before they're missed, runs internal investigations…
 - [Endform](endform.md): Set up Playwright end-to-end testing on Endform and run your suite in parallel, up to 10x faster. Verify user-facing changes with endform verify, replay test runs step by step, and fix failing, flaky…

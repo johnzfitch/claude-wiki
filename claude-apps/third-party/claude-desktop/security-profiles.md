@@ -2,7 +2,7 @@
 title: "Recommended security profiles"
 source_url: https://claude.com/docs/third-party/claude-desktop/security-profiles
 description: "Start your Claude Desktop on 3P configuration from a Standard, Restricted, or Locked down example, and see which connections remain when locked down."
-updated: 2026-12-25
+updated: 2027-01-02
 ---
 
 # Recommended security profiles
@@ -47,7 +47,7 @@ For air-gapped or maximally restricted environments. **The app's own traffic goe
 * **Virtual machine**: Claude's virtual machine still [checks for its own updates](firewall.md#updates-inside-the-virtual-machine) directly.
 * **Shell commands**: Code sessions on Windows, and on Linux without Claude Code's sandbox dependencies, [run shell commands unsandboxed](code-sandbox.md#where-the-sandbox-runs), so those commands can reach any host your network allows. To prevent that, [turn off Code](code.md#turn-off-code) on those devices.
 * **Logs and updates**: with this profile, Anthropic receives no telemetry or logs from the app and does not deliver updates, so your team owns log collection and update distribution.
-* **Conversation content**: on Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](overview.md#data-handling-by-provider). The same is true on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed).
+* **Conversation content**: on Microsoft Foundry, the Claude models behind your inference endpoint run in an Anthropic-operated service, so conversation content still reaches Anthropic-operated infrastructure under this profile, as described under [Data handling by provider](overview.md#data-handling-by-provider). The same is true on the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed).
 
 | Key | Value |
 | --- | --- |

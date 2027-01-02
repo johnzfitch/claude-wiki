@@ -2,7 +2,7 @@
 title: "Connect to Salesforce"
 source_url: https://claude.com/docs/third-party/claude-desktop/connectors-salesforce
 description: "Give Claude access to your Salesforce org through Salesforce's plugin and hosted MCP server, set up in the Enterprise Admin Console or managed configuration."
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Connect to Salesforce
@@ -73,7 +73,7 @@ Enter exactly one URL as the authorization server. To send users to your org's M
 
 For a Salesforce sandbox org, complete step 1 in the sandbox and enter the sandbox's login URL as the authorization server, for example `["https://test.salesforce.com"]`. Set the URL to `https://api.salesforce.com/platform/mcp/v1/sandbox/platform/headless`.
 
-Devices need git installed to fetch the marketplace, and outbound HTTPS access to `github.com`, `api.salesforce.com`, and your Salesforce login host.
+Before Claude Desktop 20.12914.0, devices need Git installed to fetch the marketplace. On every version, they need outbound HTTPS access to `github.com`, `api.salesforce.com`, and your Salesforce login host.
 
 **4. Have users install the plugin and connect**
 

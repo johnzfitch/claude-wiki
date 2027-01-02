@@ -2,7 +2,7 @@
 title: "Customer Support, Helpdesk, Chatbot & AI Chat by Chatway"
 source_url: https://claude.com/marketplace/plugins/chatway-customer-support
 description: "Manage omnichannel customer support from Claude with Chatway. Reply to customers across website live chat, WhatsApp Business, Facebook Messenger, Instagram DMs and email in one shared inbox. Use AI to answer questions from your knowledge base, prioritize and assign tickets, hand off to human agents and analyze support trends. Chatway also offers a built-in AI chatbot, automations and native…"
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # Customer Support, Helpdesk, Chatbot & AI Chat by Chatway
@@ -13,7 +13,7 @@ Manage omnichannel customer support from Claude with Chatway. Reply to customers
 
 - **Developer tier:** Verified
 - **Made by:** Chatway
-- **Categories:** Customer support, Email and messages, Tickets and tasks, Websites
+- **Categories:** Customer support, Email and messages, Notes and memory, Tickets and tasks, Websites
 - **Source:** [GitHub](https://github.com/chatway-app/chatway-mcp-server/tree/HEAD/claude)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://chatway.app/), [Documentation](https://chatway.app/help/chatway-for-ai-agents/how-to-connect-chatway-with-claude-desktop), [Support](https://chatway.app/contact-us), [Privacy policy](https://chatway.app/privacy-policy), [Terms of service](https://chatway.app/terms-of-service)

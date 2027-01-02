@@ -2,12 +2,12 @@
 title: "Desktop and filesystem access"
 source_url: https://claude.com/docs/third-party/claude-desktop/local-access
 description: "How Claude Desktop on 3P reads and writes files on the user's machine, and how to constrain it"
-updated: 2026-12-18
+updated: 2027-01-02
 ---
 
 # Desktop and filesystem access
 
-Like [standard Claude Desktop](../../cowork/overview.md), Claude Desktop on third-party (3P) works directly with files on the user's computer. Users attach one or more **workspace folders** to a session; the agent can then read, create, and modify files anywhere inside those folders, and run code against them inside the sandbox VM.
+Like [standard Claude Desktop](../../cowork/overview.md), Claude Desktop on third-party (3P) works directly with files on the user's computer. Users attach one or more **workspace folders** to a session; the agent can then read, create, and modify files inside those folders, and run code against them inside the sandbox VM.
 
 ## Workspace folder allowlist
 
@@ -15,7 +15,7 @@ Set [`allowedWorkspaceFolders`](configuration.md#allowedworkspacefolders) in the
 
 | Value | Behavior |
 | --- | --- |
-| Unset | Unrestricted. Users can attach any folder they have OS-level access to, matching standard Claude Desktop. |
+| Unset | Users can attach folders that they have OS-level access to, as in standard Claude Desktop. The Claude tab refuses protected folders, such as `~/.ssh` and the app's own data folder. |
 | `["~/Documents/Claude", "/Volumes/Shared/Projects"]` | Users may attach only folders **inside** one of the listed roots. |
 | `[]` | No folders may be attached, and Code sessions don't start. The agent can still create files in its own sandbox scratch space and work with the files that Claude Desktop keeps for the user, such as skills, live artifacts, and memory notes. The agent cannot read or write the rest of the user's filesystem, except through programs that run as the user, such as local MCP servers, [plugin hooks](hooks.md), and [mods](code-mods.md). |
 
@@ -32,12 +32,12 @@ Each entry is either a plain path string or an object with these fields:
 For example, `[{"path": "~/Documents/Claude"}, {"path": "/Volumes/Shared/Reference", "mode": "ro"}]` lets users work in their own folder and consult the shared reference folder without changing it.
 
 > [!WARNING]
-> List the folders that users work in, such as `~/Documents/Claude`, rather than the home folder or a folder that contains it, such as `/Users`. The home folder holds SSH keys and shell startup files, and Claude can read every listed folder, whatever `mode` the entry sets. Setting `mode` to `ro` on a home folder keeps Claude from changing it in tasks in the Claude tab, but not in Code sessions.
+> List the folders that users work in, such as `~/Documents/Claude`, rather than the home folder or a folder that contains it, such as `/Users`. The home folder holds credentials and shell startup files, and Claude can read every listed folder, whatever `mode` the entry sets. Setting `mode` to `ro` on a home folder keeps Claude from changing it in tasks in the Claude tab, but not in Code sessions.
 
 > [!NOTE]
 > The allowlist controls what users can **attach**. In a task in the Claude tab, Claude can also read the listed folders without the user attaching them. In [**Auto**](configuration.md#automodeenabled) mode, Claude can also change files there, unless the entry's `mode` is `ro`. The allowlist doesn't limit [local MCP servers](extensions.md#user-extensions), which run as the user.
 >
-> * **Within an attached read/write folder**: the agent can read and write every file the user's OS account can reach.
+> * **Within an attached read/write folder**: the agent can read and write the files that the user's OS account can reach. In the Claude tab, Claude Desktop blocks a set of protected locations, such as `~/.ssh`. That set doesn't include every file that holds credentials.
 > * **Outside the allowed roots**: folders can't be attached in the Claude tab. In Code sessions, Claude's file tools can't open files outside the allowed roots, apart from [plugin files](code-sandbox.md#plugin-files-under-allowedworkspacefolders) and, in a local session, Claude Code's own plan files.
 >
 > A Code session's shell commands are confined only by the sandbox described under [Code](code.md#how-configuration-reaches-a-code-session). Where it applies, they can't change most files outside the roots. They can still read files outside the roots, except in the locations that [`blockReadsOutsideWorkingDirectories`](configuration.md#blockreadsoutsideworkingdirectories) hides if you set it. Where it does not apply (Windows devices, hosts without the sandbox dependencies), the allowlist does not confine them. There, `blockReadsOutsideWorkingDirectories` hides no files from shell commands, and [only some commands need approval](code-sandbox.md#reads-outside-the-working-directories).

@@ -2,7 +2,7 @@
 title: "Fragua Data Spain"
 source_url: https://claude.com/marketplace/plugins/fragua-data-spain
 description: "Spanish real estate insights from Fragua by Atlas Real Estate Analytics."
-updated: 2026-12-28
+updated: 2027-01-02
 ---
 
 # Fragua Data Spain
@@ -26,5 +26,5 @@ Spanish real estate insights from Fragua by Atlas Real Estate Analytics.
 
 ### Skills
 
-- **fragua-data-spain-governance**: Guides Spanish real-estate analyses using Fragua Data Spain, including valuations, comparables, cadastre, market metrics, demographics, demand, land developments, senior living, flex living, PBSA, and…
+- **fragua-data-spain-governance**: Answers questions about real estate in Spain with Fragua Data Spain: sale prices and rents, €/m², comparable listings (comps), property valuations, yields, supply and demand, cadastre, demographics, f…
 - **get-started**: How to ask Fragua Data Spain for Spanish real estate market data, listings and demographics.

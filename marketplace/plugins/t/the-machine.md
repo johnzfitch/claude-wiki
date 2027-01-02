@@ -2,7 +2,7 @@
 title: "The Machine"
 source_url: https://claude.com/marketplace/plugins/the-machine
 description: "Finds what needs doing in your email, chats and calendar, and gets the next step ready. Go through your to-dos, promises and people in Claude. Nothing goes out without your OK."
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # The Machine
@@ -13,7 +13,7 @@ Finds what needs doing in your email, chats and calendar, and gets the next step
 
 - **Developer tier:** Verified
 - **Made by:** The Machine
-- **Categories:** Operations, Contacts and leads, Email and messages, Notes and memory, Tickets and tasks
+- **Categories:** Operations, Claude history, Contacts and leads, Email and messages, Notes and memory, Tickets and tasks
 - **Source:** [GitHub](https://github.com/salesflare/themachine/tree/HEAD/claude-plugin)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://themachine.computer/), [Privacy policy](https://themachine.computer/privacy)
@@ -32,5 +32,5 @@ Finds what needs doing in your email, chats and calendar, and gets the next step
 - **make-any-skill-proactive**: Makes a skill, prompt or chore the person keeps starting by hand run by itself, when a message like an invoice or complaint comes in or on a rhythm, after a try on past messages. Use when they want so…
 - **never-miss-a-follow-up**: Finds what you promised, what others promised you and messages still waiting for a reply, then checks whether each is already settled. Use when someone asks what they owe people, who owes them somethi…
 - **personal-crm**: Answers from and updates a CRM that keeps itself, built from the person's own mail, chats and meetings. Use to see their customers, suppliers, companies, projects or people, who does what there, where…
-- **the-machine**: Asks the person's own Machine for their rules, preferences, facts and voice, sending it the topic, and updates their to-dos, promises and routines there. Use when they ask you to remember, correct or…
+- **the-machine**: Asks the person's own Machine for their rules, preferences, facts and voice, sending it the topic, and updates their to-dos, promises and routines there. Use when they ask what they bought, what you k…
 - **what-did-i-miss**: Catches someone up after time away, a day of meetings or a holiday, across their mail and chats, with only what still needs them and what changed, and without what got settled meanwhile. Use for "what…

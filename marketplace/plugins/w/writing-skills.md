@@ -1,13 +1,13 @@
 ---
-title: "Writing Skills"
+title: "Writing Skills: Plain Language, Press Releases and Style Guides"
 source_url: https://claude.com/marketplace/plugins/writing-skills
-description: "21 production writing-style skills for AI agents: 14 measurable frameworks (plain language, ASD-STE100, AP journalism, GOV.UK, Microsoft style, Google SRE postmortems, Amazon PR/FAQ, de-AI) and 7 character voices, as portable SKILL.md files."
-updated: 2026-12-28
+description: "Rewrite or draft text to a named standard: plain language, AP-style press releases, GOV.UK, Microsoft and Google developer style guides, business memos, blameless postmortems, Amazon PR/FAQs, and removing signs of AI writing. Each skill has clear rules and worked examples. No account needed. 21 skills, including 7 character voices."
+updated: 2027-01-02
 ---
 
-# Writing Skills
+# Writing Skills: Plain Language, Press Releases and Style Guides
 
-21 production writing-style skills for AI agents: 14 measurable frameworks (plain language, ASD-STE100, AP journalism, GOV.UK, Microsoft style, Google SRE postmortems, Amazon PR/FAQ, de-AI) and 7 character voices, as portable SKILL.md files.
+Rewrite or draft text to a named standard: plain language, AP-style press releases, GOV.UK, Microsoft and Google developer style guides, business memos, blameless postmortems, Amazon PR/FAQs, and removing signs of AI writing. Each skill has clear rules and worked examples. No account needed. 21 skills, including 7 character voices.
 
 [Add to Claude](https://claude.ai/plugins/id/bbd4f0fa-ae91-4f6c-bde3-cb4eca0c2e52%40anthropic-plugin-directory)
 
@@ -15,7 +15,7 @@ updated: 2026-12-28
 - **Categories:** Files and documents
 - **Source:** [GitHub](https://github.com/surendranb/writing-skills)
 - **Listed:** August 2026
-- **More info:** [Developer website](https://writing-skills.builditwithai.xyz/)
+- **More info:** [Developer website](https://github.com/atlan-oss/writing-skills), [Documentation](https://github.com/atlan-oss/writing-skills), [Support](https://github.com/atlan-oss/writing-skills/issues), [Privacy policy](https://github.com/atlan-oss/writing-skills/blob/main/PRIVACY.md)
 
 ## What’s included
 

@@ -2,6 +2,7 @@
 title: "Knowledge Graph Memory Server"
 source_url: https://github.com/modelcontextprotocol/servers/blob/main/src/memory/README.md
 description: "A basic implementation of persistent memory using a local knowledge graph."
+updated: 2027-01-02
 ---
 
 # Knowledge Graph Memory Server
@@ -141,6 +142,7 @@ Example:
     - Entity names
     - Entity types
     - Observation content
+  - Matches the whole query as one substring, ignoring case (the Greek letter sigma matches in all its forms: Σ, σ and ς)
   - Returns matching entities and their relations
   - Optional input:
     - `limit` (integer, 1 or more): return at most this many matches (the first, in stored order), with the relations that touch them

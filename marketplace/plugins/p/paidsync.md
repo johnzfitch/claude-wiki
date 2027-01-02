@@ -1,13 +1,13 @@
 ---
 title: "PaidSync"
 source_url: https://claude.com/marketplace/plugins/paidsync
-description: "Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector it brings. Skills for wasted spend, search terms, Meta audits, creative fatigue, tracking, budget pacing, reports and competitor ads. Commands to audit, connect, launch, cut waste and report, plus an…"
-updated: 2026-12-31
+description: "Connect ten ad platforms to Claude with one ads connector (MCP): Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, Microsoft Ads and five more, plus Google Analytics, Google Tag Manager, Search Console and Merchant Center. Commands and skills for paid media audits, launches, wasted ad spend, search terms, creative fatigue, budget pacing, conversion tracking and reporting. For PPC managers…"
+updated: 2027-01-02
 ---
 
 # PaidSync
 
-Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector it brings. Skills for wasted spend, search terms, Meta audits, creative fatigue, tracking, budget pacing, reports and competitor ads. Commands to audit, connect, launch, cut waste and report, plus an agent for long reviews. Claude is instructed to change an account only after your yes.
+Connect ten ad platforms to Claude with one ads connector (MCP): Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, Microsoft Ads and five more, plus Google Analytics, Google Tag Manager, Search Console and Merchant Center. Commands and skills for paid media audits, launches, wasted ad spend, search terms, creative fatigue, budget pacing, conversion tracking and reporting. For PPC managers, marketers and agencies. Claude is instructed to change an account only after your yes.
 
 [Add to Claude](https://claude.ai/plugins/id/289dce77-11e3-4d25-9fa7-fcecd906bfb8%40anthropic-plugin-directory)
 
@@ -28,7 +28,6 @@ Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advert
 
 - **budget-pacing**: Use when someone asks if they will overspend the monthly budget, about pacing, where to add or move budget, which channel is worth it, whether to scale, a spend cap or alert, or a promo budget. Reads…
 - **campaign-check**: Use when a campaign is not spending or has 0 impressions, an ad was disapproved, an account is suspended or a payment failed, or to check a campaign before launch, on any platform. Checks the account…
-- **competitor-ads-scan**: Use when someone asks what competitors are running, for competitor ads, Ad Library research or new ad angles. Reads named competitors' ads in Meta's Ad Library, groups their themes, checks each agains…
 - **creative-fatigue-scan**: Use when someone asks which Meta ads are tired, about creative fatigue, why Meta results slide as frequency climbs, or what creative to brief next. Reads Meta's own fatigue flag and rankings first, co…
 - **meta-ads-audit**: Use for a Meta or Facebook Ads audit, a health check, or taking over a Meta account. Checks account status, the pixel against reported results, attribution windows, structure, delivery, placements, au…
 - **paidsync**: Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGP…

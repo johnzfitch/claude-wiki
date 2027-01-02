@@ -1,13 +1,13 @@
 ---
 title: "Ploten for Power BI"
 source_url: https://claude.com/marketplace/plugins/ploten
-description: "Build Power BI dashboards with Claude. Ask for a page or a chart, and Ploten adds it to the report you have open in Power BI Desktop. There's no reload, and your unsaved work stays. Work alongside Claude: drag things where you want them, then ask it to carry on from there."
-updated: 2027-01-01
+description: "Build Power BI dashboards with Ploten, a Power BI MCP server for reports. Ask for a page or a chart, and it's added to the report you have open in Power BI Desktop. There's no reload, and your unsaved work stays. Work alongside Claude: drag things where you want them, then ask it to carry on from there."
+updated: 2027-01-02
 ---
 
 # Ploten for Power BI
 
-Build Power BI dashboards with Claude. Ask for a page or a chart, and Ploten adds it to the report you have open in Power BI Desktop. There's no reload, and your unsaved work stays. Work alongside Claude: drag things where you want them, then ask it to carry on from there.
+Build Power BI dashboards with Ploten, a Power BI MCP server for reports. Ask for a page or a chart, and it's added to the report you have open in Power BI Desktop. There's no reload, and your unsaved work stays. Work alongside Claude: drag things where you want them, then ask it to carry on from there.
 
 [Add to Claude](https://claude.ai/plugins/id/0f33026a-5b9a-4a23-9d0a-00850e9c2fff%40anthropic-plugin-directory)
 

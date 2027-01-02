@@ -2,7 +2,7 @@
 title: "Configure server-managed settings"
 source_url: https://code.claude.com/docs/en/server-managed-settings
 description: "Centrally configure Claude Code for your organization through server-delivered settings, without requiring device management infrastructure."
-updated: 2026-12-26
+updated: 2027-01-02
 ---
 
 # Configure server-managed settings
@@ -92,11 +92,11 @@ To configure the [auto mode](permission-modes.md#eliminate-permission-prompts-wi
 
 **3. Save and deploy**
 
-Save your changes. Claude Code clients receive the updated settings on their next startup or hourly polling cycle.
+Save your changes, even if you see [an error for a valid setting](#managed-settings-editor-shows-an-error-for-a-valid-setting). Claude Code clients receive the updated settings on their next startup or hourly polling cycle.
 
-The editor checks your JSON against the published JSON schema for Claude Code settings. If it finds a problem in JSON that parses, it shows a warning and relabels the save button. The label is **Update with errors** when settings are already saved, and **Add with errors** when no settings are saved yet. That button still saves, because a schema warning doesn't block the save.
+### Managed settings editor shows an error for a valid setting
 
-The schema [can lag behind the newest releases](settings.md#edit-a-settings-file), so the editor can flag a key or value that the [settings reference](settings-reference.md#all-settings) documents. Claude Code receives the keys and values you saved and runs [its own validation](#invalid-entries-in-delivered-settings) when it loads them.
+You can still save when the managed settings editor on claude.ai shows `Errors detected in schema`. The editor's schema can lag behind Claude Code releases. If the underlined part of your JSON is a documented [setting value](settings-reference.md#all-settings) or [hook event](hooks.md#hook-events) and isn't a duplicate key, click **Save with errors**. Claude Code [validates your settings](#invalid-entries-in-delivered-settings) when it loads them.
 
 ### Verify settings delivery
 

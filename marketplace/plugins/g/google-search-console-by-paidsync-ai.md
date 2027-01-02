@@ -1,13 +1,13 @@
 ---
 title: "Google Search Console by PaidSync.ai"
 source_url: https://claude.com/marketplace/plugins/google-search-console-by-paidsync-ai
-description: "Google Search Console skills for site owners and SEOs: why pages are not on Google, which queries and pages are losing clicks, which pages earn too few clicks for their rankings with title and description fixes, and a sitemap and robots.txt check. Work from your Search Console exports, or live through the bundled PaidSync connector. The connector also manages ad accounts, and any change it makes…"
-updated: 2026-12-28
+description: "Connect Google Search Console to Claude and ask about your SEO data in plain words. PaidSync.ai's Search Console connector (MCP) and skills find indexing problems that keep pages off Google, queries and pages losing clicks, and pages that earn too few clicks for their ranking, with new titles and descriptions, and check sitemap and robots.txt. Live, or from your exports. These skills only read…"
+updated: 2027-01-02
 ---
 
 # Google Search Console by PaidSync.ai
 
-Google Search Console skills for site owners and SEOs: why pages are not on Google, which queries and pages are losing clicks, which pages earn too few clicks for their rankings with title and description fixes, and a sitemap and robots.txt check. Work from your Search Console exports, or live through the bundled PaidSync connector. The connector also manages ad accounts, and any change it makes is shown to you first and made only after you approve it.
+Connect Google Search Console to Claude and ask about your SEO data in plain words. PaidSync.ai's Search Console connector (MCP) and skills find indexing problems that keep pages off Google, queries and pages losing clicks, and pages that earn too few clicks for their ranking, with new titles and descriptions, and check sitemap and robots.txt. Live, or from your exports. These skills only read. The same connector covers Google Analytics, Google Ads and Meta Ads.
 
 [Add to Claude](https://claude.ai/plugins/id/6792f506-e054-45d4-a6ff-1625fd18b346%40anthropic-plugin-directory)
 

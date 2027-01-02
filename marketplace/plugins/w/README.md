@@ -93,6 +93,6 @@
 - [WP Theme Design](wp-theme-design.md): Describe your website and get a theme for WordPress as a ZIP to upload. Claude tries it on a test site and looks at its pages on a computer and a phone.
 - [Wrike](wrike.md): Manage, update and move work forward from Claude
 - [Writesonic](writesonic.md): Meet your AI thinking partner. Tackle complex problems, analyze data, write code, and collaborate on challenging projects.
-- [Writing Skills](writing-skills.md): 21 production writing-style skills for AI agents: 14 measurable frameworks (plain language, ASD-STE100, AP journalism, GOV.UK, Microsoft style, Google SRE postmortems, Amazon PR/FAQ, de-AI) and 7…
+- [Writing Skills: Plain Language, Press Releases and Style Guides](writing-skills.md): Rewrite or draft text to a named standard: plain language, AP-style press releases, GOV.UK, Microsoft and Google developer style guides, business memos, blameless postmortems, Amazon PR/FAQs, and…
 - [Wyatt](wyatt.md): Connect Claude to your Wyatt workspace to work with documents, tasks, context, and background agents.
 - [Wyndham Hotels and Resorts](wyndham-hotels.md): Book thousands of hotels

@@ -2,7 +2,7 @@
 title: "2D Game Design"
 source_url: https://claude.com/marketplace/plugins/2d-game-design
 description: "Describe a 2D game and play it: puzzle, shooter, arcade or top-down adventure, as a web page, a Windows program or an Android app."
-updated: 2026-12-30
+updated: 2027-01-02
 ---
 
 # 2D Game Design
@@ -13,7 +13,7 @@ Describe a 2D game and play it: puzzle, shooter, arcade or top-down adventure, a
 
 - **Developer tier:** Verified
 - **Made by:** Pagespool
-- **Categories:** Games, Code, Designs and media, Files and documents
+- **Categories:** Games, Code, Designs and media
 - **Source:** [GitHub](https://github.com/pagespool-com/pagespool/tree/HEAD/plugins/pagespool-2d-game-design)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://pagespool.com/connectors/game-builder-for-godot), [Documentation](https://pagespool.com/connectors/game-builder-for-godot), [Support](https://pagespool.com/support), [Privacy policy](https://pagespool.com/privacy), [Terms of service](https://pagespool.com/terms)

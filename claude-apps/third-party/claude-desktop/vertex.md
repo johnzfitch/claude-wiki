@@ -2,7 +2,7 @@
 title: "Deploy Claude Desktop on 3P with Google Cloud's Agent Platform"
 source_url: https://claude.com/docs/third-party/claude-desktop/vertex
 description: "Set up Google Cloud, choose an authentication path for your organization, and configure Claude Desktop on 3P to use Claude models on Google Cloud's Agent Platform"
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Deploy Claude Desktop on 3P with Google Cloud's Agent Platform
@@ -14,7 +14,7 @@ This page is for IT administrators who deploy Claude Desktop on 3P with Google C
 
 ## Choose an authentication approach
 
-Claude Desktop authenticates to Google Cloud's Agent Platform with Google Cloud Application Default Credentials, which you can supply in several ways. The right way depends on whether your users have Google identities and whether you need per-user attribution in Cloud Audit Logs.
+Claude Desktop can authenticate to Google Cloud's Agent Platform in several ways. The right way depends on whether your users have Google identities and whether you need per-user attribution in Cloud Audit Logs.
 
 | Scenario | Use | Per-device prerequisite | Per-user Cloud Audit Logs identity | Notes |
 | --- | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ For the other authentication approaches, select a different **Credential kind**:
 With the **Vertex AI** provider selected in the [in-app configuration window](in-app-configuration.md#open-the-configuration-window), what the **Test connection** button does depends on **Credential kind**:
 
 * **Cloud vendor profile**: the button sends a short test request to a model from your **Model list** through the app's Claude Code runtime.
-* **Any other credential kind**: the button doesn't send a test request to Google Cloud. If your credential helper fails, the result names the error. Otherwise, the result says that the app can't send a test request with this credential kind.
+* **Any other credential kind**: the button doesn't send a test request to Google Cloud. If your credential helper fails, the result names the error. Otherwise, the result says that the app doesn't test this credential kind.
 
 In earlier releases, the button sends no test request with any credential kind, and the result reads `Vertex auth cannot be probed from the main process.`
 
@@ -412,7 +412,7 @@ In Claude Desktop 19.39161.1 or later, a session in the Claude tab in **Manual**
 
 * **What the provider receives**: each request of such a session describes the session, with details such as folder paths and a user name.
 * **If the review flags a command**: the command doesn't run, and Claude doesn't ask the user.
-* **If a command gets no verdict**: your [`builtinToolPolicy`](configuration.md#builtintoolpolicy) decides. By default, the command runs. With `Bash` set to `"ask"`, Claude asks the user first.
+* **If a command gets no verdict**: your [`builtinToolPolicy`](configuration.md#builtintoolpolicy) decides. By default, the command runs, but Claude can refuse it if the request's content prevented the review, for example because the request was too long. With `Bash` set to `"ask"`, Claude asks the user first.
 * **If you send requests through your own proxy**: have the proxy pass each request through unchanged. If the proxy refuses requests that ask for the review, turns in the Claude tab can fail.
 
 ## What users experience

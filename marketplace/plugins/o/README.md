@@ -14,7 +14,7 @@
 - [Omni Analytics](omni-analytics.md): Ask questions about your business through Omni's semantic model
 - [Omnicasa](omnicasa.md): Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.
 - [Omnisend MCP](omnisend-mcp.md): Build, analyze, and improve your Omnisend marketing
-- [OnArrival Travel](onarrival-travel.md): Search and book flights and hotels on your OnArrival account. Every booking ends in a payment link you pay on Razorpay's secure page.
+- [OnArrival Travel](onarrival-travel.md): Search and compare flights and hotels. On your OnArrival account, Claude can create, edit or delete saved traveller profiles, hold flights and rooms, add travellers and extras, release unpaid holds…
 - [OnChainDiligence](onchaindiligence.md): Inspect autonomous payments before execution and independently verify evidence afterward.
 - [OnePay](onepay.md): Get answers about your OnePay accounts from Claude
 - [OneSignal](onesignal-connector.md): Agentic access to OneSignal’s customer engagement platform for messaging, users, and analytics.
@@ -71,6 +71,7 @@
 - [Outliner](outliner.md): Your Apple Notes, Reminders, Calendar, Contacts, Messages, Mail and Maps in Claude, through the free Outliner app on your Mac: the outliner command in Claude Code, the Outliner connector everywhere…
 - [Output.ai](outputai.md): Workflow development tools
 - [Outreach](outreach.md): Unleash your team's best performance with Outreach AI
+- [Ovenlight](ovenlight.md): Bring the web apps on your computer to your phone, and share them with family and friends. Send someone an invite link, and they install Ovenlight, tap Join and open your app on their phone. Your app…
 - [Overstappen.nl](overstappen-nl.md): Vergelijk en bespaar op je vaste lasten
 - [Owkin](owkin-connector.md): Interact with AI agents built for biology
 - [Owkin](owkin.md): Interact with AI agents built for biology. Owkin build AI agents for biology to accelerate drug discovery and de-risk clinical trials. The Owkin connector currently powers HistoPLUS, an agent that…

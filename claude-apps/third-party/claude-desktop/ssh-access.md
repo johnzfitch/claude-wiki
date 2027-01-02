@@ -2,7 +2,7 @@
 title: "Control SSH connections and file downloads"
 source_url: https://claude.com/docs/third-party/claude-desktop/ssh-access
 description: "Pre-configure SSH connections, allow jump hosts, turn off local Code sessions, and limit which files users download from a host"
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Control SSH connections and file downloads
@@ -35,6 +35,7 @@ For example, these keys in [Claude Desktop's Linux configuration file](configura
 * **Other formats**: in a `.mobileconfig` or registry policy, write the array as a [JSON string](configuration-format.md#value-types-in-a-profile-or-registry-policy). In a bootstrap response, the key goes inside the `codeSurface` object and is one of the [keys that require user consent](bootstrap.md#keys-that-require-user-consent).
 * **Allowed hosts**: `sshConfigs` doesn't turn SSH remote sessions on. A connection whose resolved hostname matches no `sshHostAllowlist` entry still appears, but Claude Desktop [refuses to connect to it](ssh-troubleshooting.md#your-organization-doesnt-allow-this-ssh-connection).
 * **Invalid entries**: Claude Desktop ignores an entry with a missing or invalid field, such as `sshPort` in quotes, and keeps the other entries.
+* **Default folder**: in Claude Desktop 20.12914.0 or later, add `startDirectory` to an entry to name the folder on the host where new sessions start. Its value begins with `/` or `~/`, such as `~/projects`. Users still confirm that they trust the folder.
 * **What users can change**: in the app, users can add their own connections but can't edit or delete a managed one. A connection with the same `id` in the user's own Claude Code settings replaces the managed one.
 
 ### Connections in Claude Code managed settings

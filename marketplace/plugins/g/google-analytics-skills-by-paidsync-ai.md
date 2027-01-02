@@ -1,19 +1,19 @@
 ---
-title: "Google Analytics Skills by PaidSync.ai"
+title: "Google Analytics Skills by PaidSync.ai for GA4"
 source_url: https://claude.com/marketplace/plugins/google-analytics-skills-by-paidsync-ai
-description: "Google Analytics 4 skills: property audit, key events check, traffic drop diagnosis, paid traffic quality, results recap, and tracking fixes for key events, custom dimensions, data retention and the Google Ads link. Work from your GA4 exports, or live through the bundled PaidSync connector and the skills ask for your approval before any change."
-updated: 2026-12-28
+description: "Connect Google Analytics to Claude and ask about your GA4 data in plain words. PaidSync.ai's Google Analytics connector (MCP) and skills audit the property, find the cause of a traffic drop, check key events, judge the traffic you pay for in Google Ads and Meta Ads, recap results for a report, and fix key events, custom dimensions, data retention and the Google Ads link. Live, or from your GA4…"
+updated: 2027-01-02
 ---
 
-# Google Analytics Skills by PaidSync.ai
+# Google Analytics Skills by PaidSync.ai for GA4
 
-Google Analytics 4 skills: property audit, key events check, traffic drop diagnosis, paid traffic quality, results recap, and tracking fixes for key events, custom dimensions, data retention and the Google Ads link. Work from your GA4 exports, or live through the bundled PaidSync connector and the skills ask for your approval before any change.
+Connect Google Analytics to Claude and ask about your GA4 data in plain words. PaidSync.ai's Google Analytics connector (MCP) and skills audit the property, find the cause of a traffic drop, check key events, judge the traffic you pay for in Google Ads and Meta Ads, recap results for a report, and fix key events, custom dimensions, data retention and the Google Ads link. Live, or from your GA4 exports. The skills show each change first and wait for your approval.
 
 [Add to Claude](https://claude.ai/plugins/id/8579f688-e0f5-4f75-a00e-894e560120cd%40anthropic-plugin-directory)
 
 - **Developer tier:** Verified
 - **Made by:** PaidSync
-- **Categories:** Marketing, Logs and errors, Websites
+- **Categories:** Marketing, Finances, Websites
 - **Source:** [GitHub](https://github.com/paidsync/paidsync-google-analytics-skills)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://paidsync.ai/connect), [Documentation](https://github.com/PaidSync/paidsync-google-analytics-skills), [Support](https://github.com/PaidSync/paidsync-google-analytics-skills/issues), [Privacy policy](https://paidsync.ai/privacy), [Terms of service](https://paidsync.ai/terms)

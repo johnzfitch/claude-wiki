@@ -2,7 +2,7 @@
 title: "Migrate to the admin console or use it with MDM"
 source_url: https://claude.com/docs/third-party/claude-desktop/admin-console-migration
 description: "Move a Claude Desktop fleet and its users' work to the Enterprise Admin Console, see which settings a managed profile still controls, or return to MDM."
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Migrate to the admin console or use it with MDM
@@ -111,6 +111,7 @@ Claude Desktop 5.11492.0 or later migrates these items in the background. The or
 * Skills that users saved, unless [`skillCreationEnabled`](configuration.md#skillcreationenabled) is `false`
 * Optional organization plugins that users turned on, if you offer them from your plugins directory, from a marketplace that your inference gateway serves, or from a marketplace at the same repository or URL as before
 * Users' choices to turn off or remove plugins that your organization installs automatically, with Claude Desktop 20.10192.0 or later. On earlier versions, these plugins are installed and turned on again.
+* Users' choices to turn off tools and connectors, or to have Claude ask before it uses a tool, with Claude Desktop 20.12914.0 or later. These choices don't carry over to a connector that has a different name in your organization. On some earlier versions, these tools are on again after the move.
 * Sessions that users imported from a [Claude Desktop export](move-to-new-device.md#move-data-with-an-export) or a folder, and the projects and scheduled tasks of an export that they imported with **Import as my own**
 
 ### What is not migrated
@@ -121,7 +122,7 @@ Users set up these items again:
 * [Design systems that they added on the computer](design-and-slides.md#add-a-design-system-on-one-computer)
 * Sidebar pins of sessions and scheduled tasks
 * Marketplaces that they added, the plugins from those marketplaces, and optional organization plugins that the migration skipped
-* App preferences for the model, per-tool permissions, and notifications
+* App preferences for the model and notifications, and per-tool permissions other than those under [What is migrated](#what-is-migrated)
 * "Always allow" choices in tasks in the Claude tab and in scheduled tasks
 * Files attached to Code sessions, and some files attached in the Claude tab. These include configuration files such as `CLAUDE.md`, `.mcp.json`, and `.env`, and files that a nearly full disk had no room for.
 * The sign-in to any connector that asks them to click **Connect**. If users sign in with your identity provider (OIDC), every connector they had signed in to asks again. A server that accepts a token in a header can use a [**Headers helper script**](admin-console.md#keep-secrets-out-of-the-console) instead.

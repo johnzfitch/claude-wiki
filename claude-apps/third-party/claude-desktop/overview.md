@@ -2,7 +2,7 @@
 title: "Overview"
 source_url: https://claude.com/docs/third-party/claude-desktop/overview
 description: "Run Claude Desktop against your own cloud inference provider"
-updated: 2026-12-31
+updated: 2027-01-02
 ---
 
 # Overview
@@ -15,7 +15,7 @@ You get the full Claude Desktop experience (the Claude and Code tabs, including 
 
 Claude Desktop on 3P is designed for organizations whose security, regulatory, or contractual requirements prevent them from sending data through Anthropic's first-party products (claude.ai or the Claude API).
 
-How far a deployment is separated from Anthropic depends on the provider you choose. On Google Cloud's Agent Platform and Amazon Bedrock, the cloud provider processes conversation data in the regions that your configuration allows. On Microsoft Foundry, Anthropic operates the Claude models, and residency depends on the Foundry deployment type. On Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), conversations are sent to Anthropic. Review [Data handling by provider](#data-handling-by-provider) and [Data residency and international deployment](#data-residency-and-international-deployment) before choosing a provider.
+How far a deployment is separated from Anthropic depends on the provider you choose. On Google Cloud's Agent Platform and Amazon Bedrock, the cloud provider processes conversation data in the regions that your configuration allows. On Microsoft Foundry, Anthropic operates the Claude models, and residency depends on the Foundry deployment type. On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), conversations are sent to Anthropic. Review [Data handling by provider](#data-handling-by-provider) and [Data residency and international deployment](#data-residency-and-international-deployment) before choosing a provider.
 
 If your organization can use Anthropic's first-party products directly, [standard Claude Desktop](../../cowork/overview.md) on a Team or Enterprise plan is simpler to deploy and releases new features more quickly than Claude Desktop on 3P.
 

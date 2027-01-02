@@ -2,7 +2,7 @@
 title: "Legal and compliance"
 source_url: https://claude.com/docs/third-party/claude-desktop/legal
 description: "Legal agreements, compliance, and security information for Claude Desktop on 3P"
-updated: 2026-12-17
+updated: 2027-01-02
 ---
 
 # Legal and compliance
@@ -35,6 +35,8 @@ Microsoft Foundry offers Claude models in two hosting options, Hosted on Azure a
 See [hosting options for Claude in Microsoft Foundry](../../../api-guides/build-with-claude/claude-in-microsoft-foundry.md#hosting-options) for details.
 
 When using Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed), conversations are sent to Anthropic and governed by Anthropic's [Commercial Terms of Service](../../../company/legal/commercial-terms.md).
+
+When using the [Claude API](claude-api.md), Anthropic processes conversation data under your Anthropic agreement.
 
 See the [Overview](overview.md) for the architecture and [Data handling by provider](overview.md#data-handling-by-provider) for each provider's data path.
 

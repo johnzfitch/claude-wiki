@@ -2,7 +2,7 @@
 title: "Get started with Claude Code in the cloud"
 source_url: https://code.claude.com/docs/en/web-quickstart
 description: "Run Claude Code in the cloud from your browser or phone. Connect a GitHub repository, submit a task, and review the PR without local setup."
-updated: 2026-12-21
+updated: 2027-01-02
 ---
 
 # Get started with Claude Code in the cloud
@@ -169,7 +169,6 @@ You can prefill the prompt, repositories, and environment for a new session by a
 | Parameter | Description |
 | :--- | :--- |
 | `prompt` | Prompt text to prefill in the input box. The alias `q` is also accepted. |
-| `prompt_url` | URL to fetch the prompt text from, for prompts too long to embed in a query string. The URL must allow cross-origin requests. Ignored when `prompt` is also set. |
 | `repositories` | Comma-separated list of `owner/repo` slugs to preselect. The alias `repo` is also accepted. |
 | `environment` | Name or ID of the [environment](#connect-github) to preselect. |
 

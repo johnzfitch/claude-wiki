@@ -2,7 +2,7 @@
 title: "Living World Kit Lite for RPG Maker by oasis-b"
 source_url: https://claude.com/marketplace/plugins/living-world-kit-lite-for-rpg-maker-by-oasis-b
 description: "Claude finds the bugs in your RPG Maker MV or MZ project and shows how to fix them. Comes with its own MCP server, so big projects are checked faster and more exactly. Free and read only."
-updated: 2026-12-28
+updated: 2027-01-02
 ---
 
 # Living World Kit Lite for RPG Maker by oasis-b
@@ -13,7 +13,7 @@ Claude finds the bugs in your RPG Maker MV or MZ project and shows how to fix th
 
 - **Developer tier:** Verified
 - **Made by:** oasis-b
-- **Categories:** Games, Code, Files and documents
+- **Categories:** Games, Code
 - **Source:** [GitHub](https://github.com/oasis-b/living-world-kit-lite/tree/HEAD/living-world-kit-lite)
 - **Listed:** December 2026
 - **More info:** [Developer website](https://oasis-b.com/claude/), [Documentation](https://oasis-b.com/docs/claude.html), [Support](https://github.com/oasis-b/living-world-kit-lite/issues), [Privacy policy](https://oasis-b.com/privacy.html), [Terms of service](https://github.com/oasis-b/living-world-kit-lite/blob/main/LICENSE)

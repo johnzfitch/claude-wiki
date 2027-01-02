@@ -2,7 +2,7 @@
 title: "Jobs"
 source_url: https://www.anthropic.com/careers/jobs
 description: "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
-updated: 2027-01-01
+updated: 2027-01-02
 ---
 
 # Jobs
@@ -287,6 +287,7 @@ updated: 2027-01-01
 - [Finance & Strategy, Deal Strategy - APAC](https://job-boards.greenhouse.io/anthropic/jobs/5448886008): Singapore
 - [Finance & Strategy, Deal Strategy](https://job-boards.greenhouse.io/anthropic/jobs/5358090008): San Francisco, CA | New York City, NY
 - [Finance & Strategy, GTM - Korea](https://job-boards.greenhouse.io/anthropic/jobs/5079133008): Seoul, South Korea
+- [Finance & Strategy, GTM AMER Sales](https://job-boards.greenhouse.io/anthropic/jobs/5505693008): San Francisco, CA
 - [Finance Systems Analyst, Tax](https://job-boards.greenhouse.io/anthropic/jobs/5510796008): San Francisco, CA
 - [Finance Systems Integration Engineer](https://job-boards.greenhouse.io/anthropic/jobs/5515771008): San Francisco, CA
 - [Finance Systems Lead, International](https://job-boards.greenhouse.io/anthropic/jobs/5475456008): Dublin, IE
